@@ -70,10 +70,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/pull/4037#issuecomment-7366082555
-    issue: https://github.com/aurora-silicon/linux/pull/3760
-    kernel: 9ccc8a20bfed
-    note: '2/2 committed deep PASS with #4037; default-on needs #3760'
+    evidence: https://github.com/aurora-silicon/linux/pull/4076
+    kernel: 19dbc9dbb395
+    note: '3 committed deep (default cmdline, mem_sleep s2idle [deep]) + 1 s2idle
+      PASS on #3760 head with J615 apple,sleep-tested DTB; default-on for J615 lands
+      with #4076 (main DT still opt-in)'
     state: partial
   display:
     aura: 1.0.0b18
