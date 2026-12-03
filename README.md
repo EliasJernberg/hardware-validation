@@ -45,7 +45,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Keyboard backlight | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Camera privacy indicator LED | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4111) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/linux/pull/4075) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4103) | ⬜ | ⬜ | ⬜ | ⬜ |
-| NFC (Stockholm SPMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| NFC (Stockholm SPMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4112) | ⬜ | ⬜ | ⬜ | ⬜ |
 | OLED touchscreen (Kiwi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366752294) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551704) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551275) | ⬜ | ⬜ |
@@ -84,6 +84,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j516s** Keyboard backlight: 0/64/255/128 written and read back, aurora-kbd-light active; light not looked at (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
 - ❌ **j516s** Camera privacy indicator LED: no camera indicator LED device (https://github.com/aurora-silicon/linux/issues/4111)
 - ❌ **j516s** Hardware AES crypto engine (apple-aes): crypto@28900c000 unbound: apple,t6030-aes missing in apple-aes (https://github.com/aurora-silicon/linux/issues/4103)
+- ❌ **j516s** NFC (Stockholm SPMI): no NFC device or driver bound (https://github.com/aurora-silicon/linux/issues/4112)
 - ⚠️ **j516s** Geekbench 6 GPU (Vulkan + OpenCL): GB 6.7.1 Vulkan done on Mesa f4a749126043; OpenCL not run; receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944 (https://browser.geekbench.com/v6/compute/7001188)
 - ⚠️ **j516c** Panel refresh rates (ProMotion 120/60/... switching, no DCP crash): 27.2 stub: verified PASS on PR #4059 (3456x2234 @ 120/60/59.94/50/48/47.95 Hz seamless allow_modeset=0, 0 DCP errors); main locked to 120 Hz until #4059 merges (https://github.com/aurora-silicon/linux/pull/4059)
 - ❌ **j516c** External display (USB-C/TB/HDMI): 27.2 stub: dcpext0 disabled on main; local aura+linux prototype booted cleanly on J516c (PMP ACK, DPTX0/1, crossbar, DP-1..3 registered), awaiting attached USB-C monitor HPD=1 for live EDID/modeset/page-flip before opening PRs (https://github.com/aurora-silicon/linux/issues/4021)

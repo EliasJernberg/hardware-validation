@@ -183,6 +183,15 @@ features:
     note: HPAI 48 kHz 3-ch live, -78 dBFS RMS in a quiet room, default effect_output.j516-mic,
       LPAI hidden; no tone or voice check
     state: partial
+  nfc:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    issue: https://github.com/aurora-silicon/linux/issues/4112
+    kernel: cff875630c61+4056+4057
+    note: no NFC device or driver bound
+    state: broken
   power-profiles:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
