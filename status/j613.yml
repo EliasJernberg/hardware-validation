@@ -80,6 +80,16 @@ features:
       macsmc-battery/ac + apple-cpufreq (E 744-2748 MHz, P 696-4056 MHz) + apple_pmp
       hwmon
     state: working
+  crypto-aes:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/4075
+    kernel: 6f9c47e7
+    note: 'apple,t8122-aes (#4075 merged 6f9c47e7): 2a100c000.crypto ecb/cbc/ctr-aes-apple-sio
+      selftest PASS, dm-crypt 6/6 modes bit-exact vs aes-ce (41,344 req / 21.17 MiB,
+      0 err), ps_aes off-0 idle + post-sleep CBC-256 PASS, 0 DART faults'
+    state: working
   deep-sleep:
     date: '2026-12-03'
     evidence: https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7369638407
