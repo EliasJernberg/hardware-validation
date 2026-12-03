@@ -100,6 +100,15 @@ features:
     note: CS42L84 and jack detection state read (off, nothing plugged); no headset
       tested
     state: partial
+  input:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    kernel: cff875630c61+4056+4057
+    note: keyboard, 16-slot trackpad, Force Click, lid switch bound; no key or touch
+      events exercised
+    state: partial
   mics:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
