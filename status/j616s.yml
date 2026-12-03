@@ -1,5 +1,19 @@
 # Status for j616s. Edit with tools/hv set; history: git log -p status/j616s.yml
 features:
+  bluetooth:
+    aura: 70d844e3e3c0
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917
+    kernel: e7109a0e77bd
+    note: controller up and back after s2idle/deep; no pairing test
+    state: working
+  boot:
+    aura: 70d844e3e3c0
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917
+    kernel: e7109a0e77bd
+    note: M4 tip row on the macOS 26.6.2 stub; default cmdline, 0 kernel errors
+    state: working
   camera:
     aura: 1.0.0b18
     by: RyanTheTide
@@ -8,6 +22,34 @@ features:
     kernel: 7.3.0-aurora-fleet94
     note: 'xdg-desktop-portal Camera -> PipeWire -> pipewiresrc: 1920x1080 NV12 30.6
       fps'
+    state: working
+  deep-sleep:
+    aura: 70d844e3e3c0
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917
+    kernel: e7109a0e77bd
+    note: first deep cycle per boot works (0.41 s); then dwc3-apple 392280000.usb
+      fails to restart (-110) and later sleeps abort at prepare; same on fleet94
+    state: partial
+  display:
+    aura: 70d844e3e3c0
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917
+    kernel: e7109a0e77bd
+    note: eDP 3456x2234, backlight, DCP 3/3 bound
+    state: working
+  gpu:
+    aura: 70d844e3e3c0
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917
+    kernel: e7109a0e77bd
+    note: glmark2 22758, vkcube 300 (mesa f4a74912), effort_full under load, 0 recoveries
+    state: working
+  input:
+    aura: 70d844e3e3c0
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917
+    kernel: e7109a0e77bd
     state: working
   jpeg:
     aura: 1.0.0b18
@@ -28,6 +70,13 @@ features:
     kernel: 7.3.0-aurora-fleet94
     note: encode p0-p5 7/7 decodable, decode 1080/2160/4320 8/8 at 70.9-80.9 dB vs
       ffmpeg
+    state: working
+  s2idle:
+    aura: 70d844e3e3c0
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917
+    kernel: e7109a0e77bd
+    note: rtc1 apple-pmu-rtc wake, resume 0.37 s
     state: working
   scaler:
     aura: 1.0.0b18
@@ -61,3 +110,9 @@ features:
     note: 'H.264/HEVC/Main10 1080p+2160p 6/6 decode clean; no MCTF node (T6040 layout
       unqualified, #4105)'
     state: partial
+  wifi:
+    aura: 70d844e3e3c0
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917
+    kernel: e7109a0e77bd
+    state: working
