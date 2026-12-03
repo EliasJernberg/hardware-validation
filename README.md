@@ -34,7 +34,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Neural Engine | [❌](https://github.com/aurora-silicon/linux/pull/3887) | [❌](https://github.com/aurora-silicon/linux/pull/3887) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4022) | ⬜ | ⬜ |
 | Video decode (AVD: H.264/HEVC/VP9/AV1) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| JPEG encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| JPEG encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4101) | ⬜ | ⬜ | ⬜ | ⬜ |
 | ProRes encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware scaler / colour converter (M2M) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4079) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332) | ⬜ | ⬜ |
@@ -73,6 +73,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j516s** SMC battery + charging (incl. charge limit): full, AC online, charge limit 80/75 written, read back and restored; charging below 100 % not observed (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
 - ⚠️ **j516s** Power profiles (low power / balanced / performance, macOS-like budgets): power-saver caps 12 threads 46.2 -> 14.3 W and back; only balanced + power-saver offered, no performance profile (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
 - ❌ **j516s** Deep sleep (SoC off) + wake: #3818 v2 reset on first real cycle (https://github.com/aurora-silicon/linux/pull/3818)
+- ⚠️ **j516s** JPEG encode + decode (hardware): encode on both engines NV12+NV16 16/16 frames, Y 42.8-43.6 dB at q75; no hardware decode path (#4101) (https://github.com/aurora-silicon/linux/issues/4101)
 - ⚠️ **j516s** AOP sensors (ambient light / TrueTone, lid angle, accel/gyro): ALS, ALS temperature, lid angle, devmotion6 present; accelerometer and gyro nodes missing (#4109) (https://github.com/aurora-silicon/linux/issues/4109)
 - ⚠️ **j516s** Keyboard backlight: 0/64/255/128 written and read back, aurora-kbd-light active; light not looked at (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
 - ⚠️ **j516s** Geekbench 6 GPU (Vulkan + OpenCL): GB 6.7.1 Vulkan done on Mesa f4a749126043; OpenCL not run; receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944 (https://browser.geekbench.com/v6/compute/7001188)
