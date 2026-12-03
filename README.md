@@ -27,7 +27,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Touch ID / SEP | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Battery, charging, cpufreq | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3762#issuecomment-7364700508) | ⬜ | ⬜ | ⬜ | ⬜ |
-| Deep sleep (SoC off) + wake | [⚠️](https://github.com/aurora-silicon/linux/pull/4037) | [⚠️](https://github.com/aurora-silicon/linux/pull/3760) | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | ⬜ | ⬜ | ⬜ |
+| Deep sleep (SoC off) + wake | [⚠️](https://github.com/aurora-silicon/linux/pull/3760) | [⚠️](https://github.com/aurora-silicon/linux/pull/3760) | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Neural Engine | [❌](https://github.com/aurora-silicon/linux/pull/3887) | [❌](https://github.com/aurora-silicon/linux/pull/3887) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Video decode/encode (AVD/AVE) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -39,8 +39,8 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 
 ### Not working / partial
 
-- ⚠️ **j613** Deep sleep (SoC off) + wake: 2 consecutive committed deep cycles PASS at 9ccc8a20bfed (#4037, resumes 0->1->2, xART diff 0); pending #4037 + #3760 merge (https://github.com/aurora-silicon/linux/pull/4037)
-- ❌ **j613** Neural Engine: no /dev/accel* on main yet; T8122 ANE enablement tracked in #3887 (https://github.com/aurora-silicon/linux/pull/3887)
+- ⚠️ **j613** Deep sleep (SoC off) + wake: 2/2 committed deep sleep PASS on J613 27.2 at #4037 exact head 8660886a8e42 (resumes 0->1->2, 0 faults); default-on needs #3760 (https://github.com/aurora-silicon/linux/pull/3760)
+- ❌ **j613** Neural Engine: main: no /dev/accel* yet (J613 DT disabled + missing dma-coherent). Verified PASS on J613 27.2 with #3887 (779176a88ceb) + #4052 (add128/mul128/gelu/pow3t x50 pre+post s2idle, 0 faults) (https://github.com/aurora-silicon/linux/pull/3887)
 - ⚠️ **j613** USB-C data, USB4/Thunderbolt: Type-C PD 2.0 (port0-2), phy-apple-atc, thunderbolt-apple-acio bound; physical USB4/TB peripheral row on 27.2 pending (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525)
 - ⚠️ **j615** Speakers (speakerguardd v2): nightly silent SGv2 self-check PASS (sgd eccb71c2); no audible playback verified; lab J615 sgd predates #3212 pairing (switchtest fails on 12-02+ kernels) (https://github.com/aurora-silicon/linux/issues/4021)
 - ⚠️ **j615** Headphone jack: live 12-03 with Ryan: detection + auto-switch to headphones and back, L/R sound heard, buttons vol+/vol-/play-pause OK, headset mic records voice (-7 dBFS peak). Gap: default INPUT doesn't switch to the headset mic (asahi-audio#53) (https://github.com/aurora-silicon/asahi-audio/issues/53)

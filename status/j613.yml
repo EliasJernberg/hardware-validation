@@ -6,7 +6,9 @@ features:
     date: '2026-12-02'
     issue: https://github.com/aurora-silicon/linux/pull/3887
     kernel: 110d84f8
-    note: 'no /dev/accel* on main yet; T8122 ANE enablement tracked in #3887'
+    note: 'main: no /dev/accel* yet (J613 DT disabled + missing dma-coherent). Verified
+      PASS on J613 27.2 with #3887 (779176a88ceb) + #4052 (add128/mul128/gelu/pow3t
+      x50 pre+post s2idle, 0 faults)'
     state: broken
   battery:
     aura: 1.0.0b18-g16648d69
@@ -72,11 +74,11 @@ features:
     aura: 1.0.0b18-g16648d69
     by: satchlj
     date: '2026-12-02'
-    evidence: https://github.com/aurora-silicon/linux/pull/4037
-    issue: https://github.com/aurora-silicon/linux/pull/4037
-    kernel: 9ccc8a20bfed
-    note: '2 consecutive committed deep cycles PASS at 9ccc8a20bfed (#4037, resumes
-      0->1->2, xART diff 0); pending #4037 + #3760 merge'
+    evidence: https://github.com/aurora-silicon/linux/pull/4037#issuecomment-7367653997
+    issue: https://github.com/aurora-silicon/linux/pull/3760
+    kernel: 8660886a8e42
+    note: '2/2 committed deep sleep PASS on J613 27.2 at #4037 exact head 8660886a8e42
+      (resumes 0->1->2, 0 faults); default-on needs #3760'
     state: partial
   display:
     aura: 1.0.0b18-g16648d69
