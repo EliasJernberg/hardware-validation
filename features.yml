@@ -2,6 +2,9 @@
 features:
   - {id: boot, name: "Boot to desktop (default cmdline, 27.2 stub)"}
   - {id: display, name: "Internal display + brightness"}
+  - {id: refresh, name: "Panel refresh rates (ProMotion 120/60/... switching, no DCP crash)"}
+  - {id: vrr, name: "Variable refresh rate (VRR / adaptive sync)"}
+  - {id: hdr, name: "HDR (internal XDR panel)"}
   - {id: ext-display, name: "External display (USB-C/TB/HDMI)"}
   - {id: gpu, name: "GPU full clocks + GL/Vulkan"}
   - {id: speakers, name: "Speakers (speakerguardd v2)"}
