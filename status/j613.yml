@@ -3,13 +3,12 @@ features:
   ane:
     aura: 1.0.0b18-g16648d69
     by: satchlj
-    date: '2026-12-02'
-    issue: https://github.com/aurora-silicon/linux/pull/3887
-    kernel: 110d84f8
-    note: 'main: no /dev/accel* yet (J613 DT disabled + missing dma-coherent). Verified
-      PASS on J613 27.2 with #3887 (779176a88ceb) + #4052 (add128/mul128/gelu/pow3t
-      x50 pre+post s2idle, 0 faults)'
-    state: broken
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/4052
+    kernel: afef8e30
+    note: 'H15 M3 ANE on main (#4052 merged bbb91e2a + #3887 merged afef8e30): verified
+      PASS on J613 27.2 (add128/mul128/gelu/pow3t x50 pre+post s2idle, 0 faults)'
+    state: working
   battery:
     aura: 1.0.0b18-g16648d69
     by: satchlj
