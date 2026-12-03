@@ -1,11 +1,35 @@
 # Status for j516s. Edit with tools/hv set; history: git log -p status/j516s.yml
 features:
+  bluetooth:
+    aura: 1.0.0b17
+    by: djdevsbot
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/pull/3763#issuecomment-7364700958
+    kernel: 5d5060423c0e
+    note: hci_bcm4377 UP RUNNING across s2idle
+    state: working
+  boot:
+    aura: 1.0.0b17
+    by: djdevsbot
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7363854136
+    kernel: 622a059b0df6
+    note: 27.2 stub, default cmdline, main t6030-j516s.dtb, 0 failed units
+    state: working
   deep-sleep:
     by: DjDeveloperr
     date: '2026-12-03'
     issue: https://github.com/aurora-silicon/linux/pull/3818
     note: '#3818 v2 reset on first real cycle'
     state: broken
+  display:
+    aura: 1.0.0b17
+    by: djdevsbot
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/pull/3361#issuecomment-7363973540
+    kernel: a90e4cddaaf4
+    note: Internal eDP display + backlight brightness
+    state: working
   gpu:
     by: DjDeveloperr
     date: '2026-12-03'
@@ -14,8 +38,35 @@ features:
     note: S8 1380 MHz, 3970 GFLOP/s
     state: working
   s2idle:
-    by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021
-    note: nightly row
+    aura: 1.0.0b17
+    by: djdevsbot
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/pull/3762#issuecomment-7364700508
+    kernel: 5d5060423c0e
+    note: rtcwake s2idle + wake verified with SIO/Wi-Fi/BT intact
+    state: working
+  speakers:
+    aura: 1.0.0b17
+    by: djdevsbot
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/pull/3810#issuecomment-7343745412
+    kernel: 973ced809eba
+    note: speakerguardd v2 silent check passed
+    state: working
+  touchid:
+    aura: 1.0.0b17
+    by: djdevsbot
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/pull/3814#issuecomment-7345197553
+    issue: https://github.com/aurora-silicon/linux/pull/3818
+    kernel: 973ced809eba
+    note: 'SEP Touch ID works across sleep; deep sleep fix pending in #3818'
+    state: partial
+  wifi:
+    aura: 1.0.0b17
+    by: djdevsbot
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/pull/3818#issuecomment-7343840467
+    kernel: 973ced809eba
+    note: brcmfmac Wi-Fi associated and active
     state: working
