@@ -33,7 +33,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366752294) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://browser.geekbench.com/v6/compute/7000677) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
 33 of 264 cells working.
 
@@ -53,7 +53,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j615** Deep sleep (SoC off) + wake: 2/2 committed deep PASS with #4037; default-on needs #3760 (https://github.com/aurora-silicon/linux/pull/3760)
 - ❌ **j615** Neural Engine: main: no /dev/accel (-95, missing dma-coherent). Fix verified on J615 at #3887 779176a8: https://github.com/aurora-silicon/linux/pull/3887#issuecomment-7367371615 (https://github.com/aurora-silicon/linux/pull/3887)
 - ⚠️ **j615** USB-C data, USB4/Thunderbolt: USB4 tbnet 8.59/7.48 Gb/s to M1 Pro; dwc3 gadget never attaches; USB-C host w/ a device needs hands (https://github.com/aurora-silicon/linux/issues/4021)
-- ⚠️ **j615** Geekbench 6 GPU (Vulkan + OpenCL): Vulkan done (no device loss); OpenCL n/a: no rusticl ICD on the image (https://browser.geekbench.com/v6/compute/7000677)
+- ⚠️ **j615** Geekbench 6 GPU (Vulkan + OpenCL): Vulkan GB6 ok; OpenCL (rusticl 26.3.0-34) clBuildProgram 'nir_shader not fully linked' (https://github.com/aurora-silicon/mesa/issues/1571)
 - ⚠️ **j516s** Speakers (speakerguardd v2): speakerguardd v2 silent check passed; audible playback at safe level not yet run on main (https://github.com/aurora-silicon/linux/pull/3810#issuecomment-7343745412)
 - ⚠️ **j516s** Touch ID / SEP: SEP Touch ID works across sleep; deep sleep fix pending in #3818 (https://github.com/aurora-silicon/linux/pull/3818)
 - ❌ **j516s** Deep sleep (SoC off) + wake: #3818 v2 reset on first real cycle (https://github.com/aurora-silicon/linux/pull/3818)
