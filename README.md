@@ -43,7 +43,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Wired Ethernet (1GbE / 10GbE) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ | ⬜ |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4109) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Keyboard backlight | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | ⬜ | ⬜ | ⬜ |
-| Camera privacy indicator LED | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Camera privacy indicator LED | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4111) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/linux/pull/4075) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4103) | ⬜ | ⬜ | ⬜ | ⬜ |
 | NFC (Stockholm SPMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | OLED touchscreen (Kiwi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ | ⬜ |
@@ -82,6 +82,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ❌ **j516s** HDMI-CEC (/dev/cec0): no /dev/cec0 (external display path is off) (https://github.com/aurora-silicon/linux/issues/4117)
 - ⚠️ **j516s** AOP sensors (ambient light / TrueTone, lid angle, accel/gyro): ALS, ALS temperature, lid angle, devmotion6 present; accelerometer and gyro nodes missing (#4109) (https://github.com/aurora-silicon/linux/issues/4109)
 - ⚠️ **j516s** Keyboard backlight: 0/64/255/128 written and read back, aurora-kbd-light active; light not looked at (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
+- ❌ **j516s** Camera privacy indicator LED: no camera indicator LED device (https://github.com/aurora-silicon/linux/issues/4111)
 - ❌ **j516s** Hardware AES crypto engine (apple-aes): crypto@28900c000 unbound: apple,t6030-aes missing in apple-aes (https://github.com/aurora-silicon/linux/issues/4103)
 - ⚠️ **j516s** Geekbench 6 GPU (Vulkan + OpenCL): GB 6.7.1 Vulkan done on Mesa f4a749126043; OpenCL not run; receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944 (https://browser.geekbench.com/v6/compute/7001188)
 - ⚠️ **j516c** Panel refresh rates (ProMotion 120/60/... switching, no DCP crash): 27.2 stub: verified PASS on PR #4059 (3456x2234 @ 120/60/59.94/50/48/47.95 Hz seamless allow_modeset=0, 0 DCP errors); main locked to 120 Hz until #4059 merges (https://github.com/aurora-silicon/linux/pull/4059)
