@@ -19,6 +19,15 @@ features:
     note: '27.2 stub: macsmc-battery 100% Full, macsmc-ac online, 4x tps6598x PD ports,
       3 cpufreq schedutil policies (16/16 cores)'
     state: working
+  bench-cpu:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://browser.geekbench.com/v6/cpu/19551275
+    kernel: cff875630c61
+    note: '27.2 stub: Geekbench 6.7.1 AArch64 CPU on AC after 2 min idle (4.91 W),
+      0 faults; scores on linked page (receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948)'
+    state: working
   bench-gpu:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
@@ -56,6 +65,15 @@ features:
     kernel: cff875630c61
     note: '27.2 stub: /dev/video0 (apple-isp, sensor 0x558, 1920x1080 NV12) 10/10
       frames streamed live to /dev/null rc=0'
+    state: working
+  cpu-info:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    kernel: cff875630c61
+    note: '27.2 stub: 16/16 cores online (6P 4056 MHz + 4E 2568 MHz + 6P 4056 MHz);
+      all 3 clusters verified reaching exact max clocks under load and GB6'
     state: working
   deep-sleep:
     aura: 1.0.0b19-15-g8e806074
