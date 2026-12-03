@@ -10,12 +10,12 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 
 | Feature | MacBook Air 13" M3<br>`j613` T8122 | MacBook Air 15" M3<br>`j615` T8122 | MacBook Pro 14" M3<br>`j504` T8122 | iMac 24" M3 (2 ports)<br>`j433` T8122 | iMac 24" M3 (4 ports)<br>`j434` T8122 | MacBook Pro 14" M3 Pro<br>`j514s` T6030 | MacBook Pro 16" M3 Pro<br>`j516s` T6030 | MacBook Pro 14" M3 Max (16-core)<br>`j514c` T6031 | MacBook Pro 16" M3 Max (16-core)<br>`j516c` T6031 | MacBook Pro 14" M3 Max (14-core)<br>`j514m` T6034 | MacBook Pro 16" M3 Max (14-core)<br>`j516m` T6034 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Boot to desktop (default cmdline, 27.2 stub) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7363854136) | ⬜ | ⬜ | ⬜ | ⬜ |
-| Internal display + brightness | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3361#issuecomment-7363973540) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
-| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Variable refresh rate (VRR / adaptive sync) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| HDR (internal XDR panel) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| External display (USB-C/TB/HDMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Boot to desktop (default cmdline, 27.2 stub) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7363854136) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
+| Internal display + brightness | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3361#issuecomment-7363973540) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
+| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/4059) | ⬜ | ⬜ |
+| Variable refresh rate (VRR / adaptive sync) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
+| HDR (internal XDR panel) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
+| External display (USB-C/TB/HDMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7363854136) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/speakerguardd/pull/332#issuecomment-7369948475) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/3810#issuecomment-7343745412) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Headphone jack | ⬜ | [⚠️](https://github.com/aurora-silicon/asahi-audio/issues/53) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -35,7 +35,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-34 of 264 cells working.
+38 of 264 cells working.
 
 ### Not working / partial
 
@@ -56,5 +56,6 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j516s** Speakers (speakerguardd v2): speakerguardd v2 silent check passed; audible playback at safe level not yet run on main (https://github.com/aurora-silicon/linux/pull/3810#issuecomment-7343745412)
 - ⚠️ **j516s** Touch ID / SEP: SEP Touch ID works across sleep; deep sleep fix pending in #3818 (https://github.com/aurora-silicon/linux/pull/3818)
 - ❌ **j516s** Deep sleep (SoC off) + wake: #3818 v2 reset on first real cycle (https://github.com/aurora-silicon/linux/pull/3818)
-- ❌ **j516c** Internal display + brightness: 27.2 stub: no PMP handoff (aura looks for /arm-io/pmp, 27.2 ADT has pmp0), no DCP (simpledrm), GPU disabled (firmware-family unknown). Works on 14.7 (Naeem). Acelogic 12-03 (https://github.com/aurora-silicon/linux/issues/4021)
+- ⚠️ **j516c** Panel refresh rates (ProMotion 120/60/... switching, no DCP crash): 27.2 stub: locked to 120 Hz via only_120hz_modes (#4049) to avoid 120->60 DCP crash; paced fixed rates pending #4059 / real fw-27 modeset (https://github.com/aurora-silicon/linux/pull/4059)
+- ❌ **j516c** External display (USB-C/TB/HDMI): 27.2 stub: all 4 dcpext0..3 (apple,t6031-dcpext) nodes status=disabled in t6031-dieX.dtsi; only internal eDP-1 exposed (https://github.com/aurora-silicon/linux/issues/4021)
 - ❌ **j516c** GPU full clocks + GL/Vulkan: 27.2 stub: no PMP handoff (aura looks for /arm-io/pmp, 27.2 ADT has pmp0), no DCP (simpledrm), GPU disabled (firmware-family unknown). Works on 14.7 (Naeem). Acelogic 12-03 (https://github.com/aurora-silicon/linux/issues/4021)
