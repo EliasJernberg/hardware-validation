@@ -1,9 +1,143 @@
 # Status for j613. Edit with tools/hv set; history: git log -p status/j613.yml
 features:
-  deep-sleep:
+  ane:
+    aura: 1.0.0b18-g16648d69
     by: satchlj
-    date: '2026-12-03'
+    date: '2026-12-02'
+    issue: https://github.com/aurora-silicon/linux/pull/3887
+    kernel: 110d84f8
+    note: 'no /dev/accel* on main yet; T8122 ANE enablement tracked in #3887'
+    state: broken
+  battery:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: macsmc-battery/ac + apple-cpufreq (E 744-2748 MHz, P 696-4056 MHz) + apple_pmp
+      hwmon
+    state: working
+  bluetooth:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: hci_bcm4377 Powered:yes, hardware reset + BD_ADDR restore across committed
+      deep sleep
+    state: working
+  boot:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: 27.2 stub, default cmdline, greeter+session up, 0 failed units
+    state: working
+  camera:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: apple-isp sensor 0x558 + /dev/video0 + PipeWire FaceTime HD Camera source
+      probed; live frame capture on 27.2 pending
+    state: partial
+  deep-sleep:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
     evidence: https://github.com/aurora-silicon/linux/pull/4037
     issue: https://github.com/aurora-silicon/linux/pull/4037
-    note: '2 committed deep cycles PASS with #4037 (not merged yet)'
+    kernel: 9ccc8a20bfed
+    note: '2 consecutive committed deep cycles PASS at 9ccc8a20bfed (#4037, resumes
+      0->1->2, xART diff 0); pending #4037 + #3760 merge'
     state: partial
+  display:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: 28ec00000.dcp eDP 2560x1664 + apple-panel-bl 168/525 write/readback PASS
+    state: working
+  gpu:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: aurora-g16 G15G C0, limit=S8 1338 MHz, Borealis 1.4.363, glmark2 2070 FPS,
+      0 faults
+    state: working
+  input:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: dockchannel-hid keyboard, multi-touch trackpad, Force Click, and MTP haptic
+      actuator bound
+    state: working
+  mics:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: apple_aop HPAI/LPAI; PipeWire default effect_output.j613-mic, lpai hidden
+      via 99-asahi.conf
+    state: working
+  s2idle:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: default cmdline [s2idle], rtcwake -s 10 PASS (success=1 fail=0, 0 failed
+      units, 0 faults)
+    state: working
+  speakers:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: speakerguardd-v2 active, silent self-check & 8 V/I switches PASS (audible
+      playback awaits owner OK)
+    state: working
+  touchid:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: apple_sep xart_guard=1, 0 refused, enrolled identity restored, survives
+      deep sleep (xART diff 0)
+    state: working
+  usb:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: Type-C PD 2.0 (port0-2), phy-apple-atc, thunderbolt-apple-acio bound; physical
+      USB4/TB peripheral row on 27.2 pending
+    state: partial
+  video:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: AVD, AVE, ProRes, JPEG V4L2 nodes + PipeWire Video Devices probed cleanly;
+      live decode/encode stream test on 27.2 pending
+    state: partial
+  wifi:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: brcmfmac wlan0 5 GHz UP, survives s2idle and committed deep sleep
+    state: working
