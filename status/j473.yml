@@ -1,0 +1,11 @@
+# Status for j473. Edit with tools/hv set; history: git log -p status/j473.yml
+features:
+  deep-sleep:
+    aura: 1.0.0b18
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/3786#issuecomment-7391263205
+    issue: https://github.com/aurora-silicon/linux/issues/4226
+    kernel: 05b93489675c
+    note: 'main d6e13dec + #3786 + #4207, own DTB via aura-try, 27.2: commit hangs
+      -> 60 s watchdog reset 4/4; s2idle works'
+    state: broken

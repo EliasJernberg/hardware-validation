@@ -268,3 +268,105 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j700** Video decode (AVD: H.264/HEVC/VP9/AV1): 17/19 clips bit-exact (H.264, HEVC 8/10/HDR10 to 8K, VP9 p0/p2, AV1 8/10-bit multi-tile to 4K); AV1 8K x2 fail (FIFO overflow, #3896 merged, not in this kernel) (https://github.com/aurora-silicon/linux/pull/3896)
 - ⚠️ **j700** JPEG encode + decode (hardware): default kernel: encode on both engines (16/16, Y 36.8 dB q75), no decode node. Fix https://github.com/aurora-silicon/linux/pull/4160 verified on this Mac: HW decode max diff 1 vs ffmpeg on 20 files, gst v4l2jpegdec (https://github.com/aurora-silicon/linux/issues/4101)
 - ⚠️ **j700** Hardware scaler / colour converter (M2M): default kernel: same-size CSC correct, resize returns the source size. Fix https://github.com/aurora-silicon/linux/pull/4165 verified on this Mac: 11/11 scaled at requested size, 1080p->720p Y 49.8 dB vs lanczos (https://github.com/aurora-silicon/linux/issues/4102)
+
+## M1
+
+| Feature | MacBook Pro 16" M1 Pro<br>`j316s` T6000 |
+|---|---|
+| Boot to desktop (default cmdline, 27.2 stub) | ⬜ |
+| Internal display + brightness | ⬜ |
+| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ |
+| Variable refresh rate (VRR / adaptive sync) | ⬜ |
+| HDR (internal XDR panel) | ⬜ |
+| External display (USB-C/TB/HDMI) | ⬜ |
+| GPU full clocks + GL/Vulkan | ⬜ |
+| Speakers (speakerguardd v2) | ⬜ |
+| Headphone jack | ⬜ |
+| Microphones (HQ default, LP hidden) | ⬜ |
+| Camera | ⬜ |
+| Wi-Fi | ⬜ |
+| Bluetooth | ⬜ |
+| Keyboard, trackpad, Force Touch | ⬜ |
+| Touch ID / SEP | ⬜ |
+| SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ |
+| SMC battery + charging (incl. charge limit) | ⬜ |
+| Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ |
+| CPU frequency scaling (all clusters reach max, idle down) | ⬜ |
+| Sleep (s2idle) + wake | ⬜ |
+| Deep sleep (SoC off) + wake | [❌](https://github.com/aurora-silicon/linux/issues/2198) |
+| Neural Engine | ⬜ |
+| Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ |
+| JPEG encode + decode (hardware) | ⬜ |
+| ProRes encode + decode (hardware) | ⬜ |
+| Hardware scaler / colour converter (M2M) | ⬜ |
+| USB-C data, USB4/Thunderbolt | ⬜ |
+| HDMI-CEC (/dev/cec0) | ⬜ |
+| SDXC card reader (PCIe GL9755) | ⬜ |
+| Wired Ethernet (1GbE / 10GbE) | ⬜ |
+| AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ |
+| Keyboard backlight | ⬜ |
+| Camera privacy indicator LED | ⬜ |
+| Hardware AES crypto engine (apple-aes) | ⬜ |
+| NFC (Stockholm SPMI) | ⬜ |
+| OLED touchscreen (Kiwi) | ⬜ |
+| CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ |
+| Geekbench 6 CPU (single / multi) | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
+
+0 of 40 applicable cells working (0 not applicable).
+
+### Not working / partial
+
+- ❌ **j316s** Deep sleep (SoC off) + wake: #3534 305ef36c + J316s &sleep node, own DTB via aura-try, OS 13.5 / system fw 26.2: reset ~30 s after entry 2/2 (https://github.com/aurora-silicon/linux/issues/2198)
+
+## M2
+
+| Feature | MacBook Air 13" M2<br>`j413` T8112 | Mac mini M2<br>`j473` T8112 |
+|---|---|---|
+| Boot to desktop (default cmdline, 27.2 stub) | ⬜ | ⬜ |
+| Internal display + brightness | ⬜ | ⬜ |
+| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ | ⬜ |
+| Variable refresh rate (VRR / adaptive sync) | ⬜ | ⬜ |
+| HDR (internal XDR panel) | ⬜ | ⬜ |
+| External display (USB-C/TB/HDMI) | ⬜ | ⬜ |
+| GPU full clocks + GL/Vulkan | ⬜ | ⬜ |
+| Speakers (speakerguardd v2) | ⬜ | ⬜ |
+| Headphone jack | ⬜ | ⬜ |
+| Microphones (HQ default, LP hidden) | ⬜ | ⬜ |
+| Camera | ⬜ | ⬜ |
+| Wi-Fi | ⬜ | ⬜ |
+| Bluetooth | ⬜ | ⬜ |
+| Keyboard, trackpad, Force Touch | ⬜ | ⬜ |
+| Touch ID / SEP | ⬜ | ⬜ |
+| SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ | ⬜ |
+| SMC battery + charging (incl. charge limit) | ⬜ | ⬜ |
+| Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | ⬜ |
+| CPU frequency scaling (all clusters reach max, idle down) | ⬜ | ⬜ |
+| Sleep (s2idle) + wake | ⬜ | ⬜ |
+| Deep sleep (SoC off) + wake | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4226) |
+| Neural Engine | ⬜ | ⬜ |
+| Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ | ⬜ |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | ⬜ |
+| JPEG encode + decode (hardware) | ⬜ | ⬜ |
+| ProRes encode + decode (hardware) | ⬜ | ⬜ |
+| Hardware scaler / colour converter (M2M) | ⬜ | ⬜ |
+| USB-C data, USB4/Thunderbolt | ⬜ | ⬜ |
+| HDMI-CEC (/dev/cec0) | ⬜ | ⬜ |
+| SDXC card reader (PCIe GL9755) | ⬜ | ⬜ |
+| Wired Ethernet (1GbE / 10GbE) | ⬜ | ⬜ |
+| AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ | ⬜ |
+| Keyboard backlight | ⬜ | ⬜ |
+| Camera privacy indicator LED | ⬜ | ⬜ |
+| Hardware AES crypto engine (apple-aes) | ⬜ | ⬜ |
+| NFC (Stockholm SPMI) | ⬜ | ⬜ |
+| OLED touchscreen (Kiwi) | ⬜ | ⬜ |
+| CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | ⬜ |
+| Geekbench 6 CPU (single / multi) | ⬜ | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ |
+
+0 of 80 applicable cells working (0 not applicable).
+
+### Not working / partial
+
+- ❌ **j473** Deep sleep (SoC off) + wake: main d6e13dec + #3786 + #4207, own DTB via aura-try, 27.2: commit hangs -> 60 s watchdog reset 4/4; s2idle works (https://github.com/aurora-silicon/linux/issues/4226)

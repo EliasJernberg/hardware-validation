@@ -26,3 +26,6 @@ boards:
   - {id: j575c, name: "Mac Studio M4 Max", soc: T6041, group: M4, tester: 7robertodantas}
   - {id: k114s, name: 'MacBook Pro 14" M5 Pro (OLED)', soc: T6050, group: M5, tester: RyanTheTide}
   - {id: j700, name: "MacBook Neo", soc: T8140, group: A18 Pro, tester: RyanTheTide}
+  - {id: j316s, name: 'MacBook Pro 16" M1 Pro', soc: T6000, group: M1, tester: RyanTheTide}
+  - {id: j413, name: 'MacBook Air 13" M2', soc: T8112, group: M2, tester: "RyanTheTide, satchlj"}
+  - {id: j473, name: "Mac mini M2", soc: T8112, group: M2, tester: RyanTheTide}
