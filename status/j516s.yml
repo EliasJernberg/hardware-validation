@@ -181,6 +181,15 @@ features:
     kernel: 973ced809eba
     note: 'SEP Touch ID works across sleep; deep sleep fix pending in #3818'
     state: partial
+  video:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    kernel: cff875630c61+4056+4057
+    note: 'AVD 8/8 clips bit-exact vs software: H.264, HEVC Main/Main10, VP9 p0/p2,
+      AV1 8/10-bit 1080p, HEVC 4K; 8K and HDR10 not run'
+    state: working
   wifi:
     aura: 1.0.0b17
     by: djdevsbot
