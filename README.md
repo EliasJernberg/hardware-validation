@@ -2,7 +2,7 @@
 
 Live status of every feature on every Mac, written by the team's agents and people as rows run.
 
-✅ working · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested. Click a mark for the receipt.
+✅ working · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested · ➖ not applicable (this Mac lacks the hardware). Click a mark for the receipt.
 
 Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIBUTING.md). Every change is a commit, so `git log -p status/<board>.yml` shows the history.
 
@@ -12,9 +12,9 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Boot to desktop (default cmdline, 27.2 stub) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7363854136) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3361#issuecomment-7363973540) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
-| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/4059) | ⬜ | ⬜ |
-| Variable refresh rate (VRR / adaptive sync) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
-| HDR (internal XDR panel) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
+| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/4059) | ⬜ | ⬜ |
+| Variable refresh rate (VRR / adaptive sync) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
+| HDR (internal XDR panel) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | External display (USB-C/TB/HDMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7363854136) | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4051) | ⬜ | ⬜ |
 | Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/speakerguardd/pull/332#issuecomment-7369948475) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/3810#issuecomment-7343745412) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
@@ -25,7 +25,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Bluetooth | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3763#issuecomment-7364700958) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Keyboard, trackpad, Force Touch | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Touch ID / SEP | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
-| Battery, charging, cpufreq | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
+| Battery, charging, cpufreq | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3762#issuecomment-7364700508) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Deep sleep (SoC off) + wake | [✅](https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7369638407) | [⚠️](https://github.com/aurora-silicon/linux/pull/4076) | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Neural Engine | [❌](https://github.com/aurora-silicon/linux/pull/3887) | [❌](https://github.com/aurora-silicon/linux/pull/3887) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4022) | ⬜ | ⬜ |
@@ -35,15 +35,12 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551275) | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4051) | ⬜ | ⬜ |
 
-44 of 264 cells working.
+44 of 256 applicable cells working (8 not applicable).
 
 ### Not working / partial
 
 - ❌ **j613** Neural Engine: main: no /dev/accel* yet (J613 DT disabled + missing dma-coherent). Verified PASS on J613 27.2 with #3887 (779176a88ceb) + #4052 (add128/mul128/gelu/pow3t x50 pre+post s2idle, 0 faults) (https://github.com/aurora-silicon/linux/pull/3887)
 - ⚠️ **j613** USB-C data, USB4/Thunderbolt: Type-C PD 2.0 (port0-2), phy-apple-atc, thunderbolt-apple-acio bound; physical USB4/TB peripheral row on 27.2 pending (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525)
-- ⚠️ **j615** Panel refresh rates (ProMotion 120/60/... switching, no DCP crash): n/a: 60 Hz-only non-ProMotion panel, vrr_capable 0, no HDR on eDP (https://github.com/aurora-silicon/linux/issues/4021)
-- ⚠️ **j615** Variable refresh rate (VRR / adaptive sync): n/a: 60 Hz-only non-ProMotion panel, vrr_capable 0, no HDR on eDP (https://github.com/aurora-silicon/linux/issues/4021)
-- ⚠️ **j615** HDR (internal XDR panel): n/a: 60 Hz-only non-ProMotion panel, vrr_capable 0, no HDR on eDP (https://github.com/aurora-silicon/linux/issues/4021)
 - ⚠️ **j615** Speakers (speakerguardd v2): silent SGv2 0.70 (ddbb58f6) active: MacBook Air Speakers (sgv2.voicing.j615) + MacBook Air Speakers (Spatial Audio) + External Headphones; no audible playback verified (https://github.com/aurora-silicon/speakerguardd/pull/332#issuecomment-7369948475)
 - ⚠️ **j615** Headphone jack: live 12-03 with Ryan: detection + auto-switch to headphones and back, L/R sound heard, buttons vol+/vol-/play-pause OK, headset mic records voice (-7 dBFS peak). Gap: default INPUT doesn't switch to the headset mic (asahi-audio#53) (https://github.com/aurora-silicon/asahi-audio/issues/53)
 - ⚠️ **j615** Bluetooth: controller powered; no device paired or transfer tested (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766)

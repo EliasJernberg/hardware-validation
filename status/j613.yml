@@ -94,6 +94,10 @@ features:
     note: aurora-g16 G15G C0, limit=S8 1338 MHz, Borealis 1.4.363, glmark2 2070 FPS,
       0 faults
     state: working
+  hdr:
+    date: '2026-12-03'
+    note: MacBook Air panel is not an XDR/HDR display
+    state: na
   input:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -112,6 +116,10 @@ features:
     note: apple_aop HPAI/LPAI; PipeWire default effect_output.j613-mic, lpai hidden
       via 99-asahi.conf
     state: working
+  refresh:
+    date: '2026-12-03'
+    note: 60 Hz panel, no ProMotion
+    state: na
   s2idle:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -157,6 +165,10 @@ features:
     note: AVE 720p30 H.264 HW encode (7.36x) -> AVD v4l2slh264dec HW decode (12.4
       ms EOS) round-trip PASS
     state: working
+  vrr:
+    date: '2026-12-03'
+    note: MacBook Air panel has no variable refresh
+    state: na
   wifi:
     aura: 1.0.0b18-g16648d69
     by: satchlj

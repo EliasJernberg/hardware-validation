@@ -16,6 +16,7 @@ States:
 - **partial** (⚠️): works with a known gap. Needs `--evidence`; add `--issue` and `--note` for the gap.
 - **broken** (❌): tested and not working. Needs `--issue` where the fix is tracked.
 - **untested** (⬜): the default. Set it back to untested when a change invalidates an old result.
+- **na** (➖): not applicable, because this Mac does not have the hardware (e.g. VRR/HDR on a MacBook Air, battery on an iMac). Needs `--note` saying why. Not a failure and not counted.
 
 Test the default install: default kernel cmdline, the 27.2 stub, and the kernel booted with its own DTBs.
 Record the exact kernel commit and aura version. `--push` rebases and retries if someone else pushed first.

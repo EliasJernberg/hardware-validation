@@ -15,7 +15,7 @@ import argparse, datetime, os, subprocess, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STATES = {"working": "✅", "partial": "⚠️", "broken": "❌", "untested": "⬜"}
+STATES = {"working": "✅", "partial": "⚠️", "broken": "❌", "untested": "⬜", "na": "➖"}
 
 
 def load(name):
@@ -76,12 +76,16 @@ def validate():
                 errs.append(f"{where}: {st} needs evidence")
             if st == "broken" and not e.get("issue"):
                 errs.append(f"{where}: broken needs issue")
+            if st == "na" and not e.get("note"):
+                errs.append(f"{where}: na needs a note saying why the hardware lacks it")
     return errs
 
 
 def cell(e):
     if not e or e.get("state", "untested") == "untested":
         return STATES["untested"]
+    if e["state"] == "na":
+        return STATES["na"]
     icon = STATES[e["state"]]
     link = e.get("issue") if e["state"] in ("broken", "partial") and e.get("issue") else e.get("evidence")
     return f"[{icon}]({link})" if link else icon
@@ -91,7 +95,7 @@ def render():
     bl, fl = boards(), features()
     out = ["# Aurora hardware validation board", "",
            "Live status of every feature on every Mac, written by the team's agents and people as rows run.",
-           "", "✅ working · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested. Click a mark for the receipt.",
+           "", "✅ working · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested · ➖ not applicable (this Mac lacks the hardware). Click a mark for the receipt.",
            "", "Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIBUTING.md). "
            "Every change is a commit, so `git log -p status/<board>.yml` shows the history.", ""]
     groups = []
@@ -107,7 +111,8 @@ def render():
         for f in fl:
             out.append(f"| {f['name']} | " + " | ".join(cell(st[b["id"]].get(f["id"])) for b in gb) + " |")
         done = sum(1 for b in gb for f in fl if (st[b["id"]].get(f["id"]) or {}).get("state") == "working")
-        out += ["", f"{done} of {len(gb) * len(fl)} cells working.", ""]
+        na = sum(1 for b in gb for f in fl if (st[b["id"]].get(f["id"]) or {}).get("state") == "na")
+        out += ["", f"{done} of {len(gb) * len(fl) - na} applicable cells working ({na} not applicable).", ""]
         broken = [(b, f, st[b["id"]][f["id"]]) for b in gb for f in fl
                   if (st[b["id"]].get(f["id"]) or {}).get("state") in ("broken", "partial")]
         if broken:
@@ -160,6 +165,8 @@ def main():
         die(f"{a.state} needs --evidence URL")
     if a.state == "broken" and not a.issue:
         die("broken needs --issue URL")
+    if a.state == "na" and not a.note:
+        die("na needs --note saying why this Mac lacks the hardware")
     if a.push:
         git("pull", "--rebase", "-q")
     st = read_status(a.board)

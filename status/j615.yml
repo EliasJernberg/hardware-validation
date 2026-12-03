@@ -93,14 +93,9 @@ features:
     note: main d1ae4f29 + own DTB trial checklist PASS
     state: working
   hdr:
-    aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: aurora-edge-933f8226
-    note: 'n/a: 60 Hz-only non-ProMotion panel, vrr_capable 0, no HDR on eDP'
-    state: partial
+    note: MacBook Air panel is not an XDR/HDR display
+    state: na
   headphones:
     by: RyanTheTide
     date: '2026-12-03'
@@ -131,14 +126,9 @@ features:
       frames, -55.5 dBFS RMS)
     state: working
   refresh:
-    aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: aurora-edge-933f8226
-    note: 'n/a: 60 Hz-only non-ProMotion panel, vrr_capable 0, no HDR on eDP'
-    state: partial
+    note: 60 Hz panel, no ProMotion
+    state: na
   s2idle:
     aura: 1.0.0b18
     by: RyanTheTide
@@ -185,14 +175,9 @@ features:
       back
     state: working
   vrr:
-    aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: aurora-edge-933f8226
-    note: 'n/a: 60 Hz-only non-ProMotion panel, vrr_capable 0, no HDR on eDP'
-    state: partial
+    note: MacBook Air panel has no variable refresh
+    state: na
   wifi:
     aura: 1.0.0b18
     by: RyanTheTide

@@ -1,0 +1,6 @@
+# Status for j434. Edit with tools/hv set; history: git log -p status/j434.yml
+features:
+  battery:
+    date: '2026-12-03'
+    note: 'iMac: no battery'
+    state: na
