@@ -25,7 +25,8 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Bluetooth | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3763#issuecomment-7364700958) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Keyboard, trackpad, Force Touch | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Touch ID / SEP | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
-| Battery, charging, cpufreq | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
+| Battery + charging (incl. charge limit) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
+| CPU frequency scaling (all clusters reach max, idle down) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3762#issuecomment-7364700508) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Deep sleep (SoC off) + wake | [✅](https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7369638407) | [⚠️](https://github.com/aurora-silicon/linux/pull/4076) | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Neural Engine | [❌](https://github.com/aurora-silicon/linux/pull/3887) | [❌](https://github.com/aurora-silicon/linux/pull/3887) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4022) | ⬜ | ⬜ |
@@ -35,7 +36,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551275) | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4051) | ⬜ | ⬜ |
 
-44 of 256 applicable cells working (8 not applicable).
+47 of 267 applicable cells working (8 not applicable).
 
 ### Not working / partial
 

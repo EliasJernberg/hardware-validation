@@ -66,6 +66,15 @@ features:
     kernel: d1ae4f29
     note: 8/8 online; P 4056 MHz and E 2748 MHz reached under GB6 MC
     state: working
+  cpufreq:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: carried from the old combined battery/charging/cpufreq row; re-confirm separately.
+      macsmc-battery 100% Full, AC online; cpufreq 2 policies schedutil
+    state: working
   deep-sleep:
     aura: 1.0.0b19
     by: RyanTheTide

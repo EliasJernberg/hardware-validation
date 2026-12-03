@@ -2,5 +2,5 @@
 features:
   battery:
     date: '2026-12-03'
-    note: 'iMac: no battery'
+    note: 'iMac: no battery (charging n/a)'
     state: na

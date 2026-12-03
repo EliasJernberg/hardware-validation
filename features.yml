@@ -15,7 +15,8 @@ features:
   - {id: bluetooth, name: "Bluetooth"}
   - {id: input, name: "Keyboard, trackpad, Force Touch"}
   - {id: touchid, name: "Touch ID / SEP"}
-  - {id: battery, name: "Battery, charging, cpufreq"}
+  - {id: battery, name: "Battery + charging (incl. charge limit)"}
+  - {id: cpufreq, name: "CPU frequency scaling (all clusters reach max, idle down)"}
   - {id: s2idle, name: "Sleep (s2idle) + wake"}
   - {id: deep-sleep, name: "Deep sleep (SoC off) + wake"}
   - {id: ane, name: "Neural Engine"}

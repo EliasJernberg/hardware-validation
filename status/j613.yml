@@ -70,6 +70,16 @@ features:
     kernel: cf03d96bf209
     note: 8/8 cores online (4P 4.056 GHz + 4E 2.748 GHz verified live peak via cpu-x/lscpu/cpufreq)
     state: working
+  cpufreq:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    kernel: 110d84f8
+    note: carried from the old combined battery/charging/cpufreq row; re-confirm separately.
+      macsmc-battery/ac + apple-cpufreq (E 744-2748 MHz, P 696-4056 MHz) + apple_pmp
+      hwmon
+    state: working
   deep-sleep:
     date: '2026-12-03'
     evidence: https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7369638407

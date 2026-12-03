@@ -75,6 +75,16 @@ features:
     note: '27.2 stub: 16/16 cores online (6P 4056 MHz + 4E 2568 MHz + 6P 4056 MHz);
       all 3 clusters verified reaching exact max clocks under load and GB6'
     state: working
+  cpufreq:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    kernel: cff875630c61
+    note: 'carried from the old combined battery/charging/cpufreq row; re-confirm
+      separately. 27.2 stub: macsmc-battery 100% Full, macsmc-ac online, 4x tps6598x
+      PD ports, 3 cpufreq schedutil policies (16/16 cores)'
+    state: working
   deep-sleep:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
