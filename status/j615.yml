@@ -142,12 +142,14 @@ features:
     note: SEP bound, aurora-sep active, fprintd sees 1 device; no enroll/verify run
     state: partial
   usb:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
-    kernel: d1ae4f29
-    note: 'presence only: 3 Type-C ports, 1 TB domain; no peripheral attached'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: aurora-edge-933f8226
+    note: USB4 tbnet 8.59/7.48 Gb/s to M1 Pro; dwc3 gadget never attaches; USB-C host
+      w/ a device needs hands
     state: partial
   video:
     aura: 1.0.0b19
