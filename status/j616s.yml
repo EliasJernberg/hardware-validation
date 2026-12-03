@@ -39,11 +39,12 @@ features:
     note: eDP 3456x2234, backlight, DCP 3/3 bound
     state: working
   gpu:
-    aura: 70d844e3e3c0
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917
-    kernel: e7109a0e77bd
-    note: glmark2 22758, vkcube 300 (mesa f4a74912), effort_full under load, 0 recoveries
+    aura: 1.0.0b19-g70d844e3
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/4020#issuecomment-7387201640
+    kernel: c9ff3ad23af9
+    note: 'linux#4020 A/B: timeline CTS 5753/5753 both arms, chain CRC ok, 0 faults;
+      d=16 chain median latency 218->40 ms'
     state: working
   input:
     aura: 70d844e3e3c0
