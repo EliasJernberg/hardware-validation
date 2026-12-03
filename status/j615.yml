@@ -116,6 +116,15 @@ features:
     kernel: d1ae4f29
     note: 1 s capture via PipeWire source sgv2.mic.j615 (139264 bytes, discarded)
     state: working
+  refresh:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: aurora-edge-933f8226
+    note: 'n/a: 60 Hz-only non-ProMotion panel, vrr_capable 0, no HDR on eDP'
+    state: partial
   s2idle:
     aura: 1.0.0b18
     by: RyanTheTide
