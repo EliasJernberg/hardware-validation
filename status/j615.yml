@@ -123,9 +123,11 @@ features:
     aura: 1.0.0b18
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
-    kernel: d1ae4f29
-    note: 1 s capture via PipeWire source sgv2.mic.j615 (139264 bytes, discarded)
+    evidence: https://github.com/aurora-silicon/speakerguardd/pull/332#issuecomment-7369948475
+    kernel: 933f8226
+    note: MacBook Air Microphone (default sgv2.mic.j615) + External Microphone; sgv2.mic.raw.j615
+      hidden (Audio/Source/Internal, absent from pactl); 1s silent capture PASS (142336
+      frames, -55.5 dBFS RMS)
     state: working
   refresh:
     aura: 1.0.0b19
