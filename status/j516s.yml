@@ -51,8 +51,9 @@ features:
     date: '2026-12-02'
     evidence: https://github.com/aurora-silicon/linux/pull/3810#issuecomment-7343745412
     kernel: 973ced809eba
-    note: speakerguardd v2 silent check passed
-    state: working
+    note: speakerguardd v2 silent check passed; audible playback at safe level not
+      yet run on main
+    state: partial
   touchid:
     aura: 1.0.0b17
     by: djdevsbot
