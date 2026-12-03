@@ -150,10 +150,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: 9177b2d4
-    note: 'nightly silent SGv2 self-check PASS (sgd eccb71c2); no audible playback
-      verified; lab J615 sgd predates #3212 pairing (switchtest fails on 12-02+ kernels)'
+    evidence: https://github.com/aurora-silicon/speakerguardd/pull/332#issuecomment-7369948475
+    kernel: 933f8226
+    note: 'silent SGv2 0.70 (ddbb58f6) active: MacBook Air Speakers (sgv2.voicing.j615)
+      + MacBook Air Speakers (Spatial Audio) + External Headphones; no audible playback
+      verified'
     state: partial
   touchid:
     aura: 1.0.0b18
