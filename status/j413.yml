@@ -1,0 +1,11 @@
+# Status for j413. Edit with tools/hv set; history: git log -p status/j413.yml
+features:
+  deep-sleep:
+    aura: 1.0.0b18
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/3786#issuecomment-7393104818
+    kernel: 05b93489675c
+    note: '#3786 + #4207 on main d6e13dec, own DTBs via aura-try, 27.2: deep 3/3 +
+      s2idle PASS with TB eGPU drivers off; bound eGPU -> deep refused (PCIe-C -95),
+      no s2idle fallback; not default on main until #3786 lands'
+    state: partial

@@ -344,7 +344,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | ⬜ |
 | CPU frequency scaling (all clusters reach max, idle down) | ⬜ | ⬜ |
 | Sleep (s2idle) + wake | ⬜ | ⬜ |
-| Deep sleep (SoC off) + wake | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4226) |
+| Deep sleep (SoC off) + wake | [⚠️](https://github.com/aurora-silicon/linux/pull/3786#issuecomment-7393104818) | [❌](https://github.com/aurora-silicon/linux/issues/4226) |
 | Neural Engine | ⬜ | ⬜ |
 | Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ | ⬜ |
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | ⬜ |
@@ -369,4 +369,5 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 
 ### Not working / partial
 
+- ⚠️ **j413** Deep sleep (SoC off) + wake: #3786 + #4207 on main d6e13dec, own DTBs via aura-try, 27.2: deep 3/3 + s2idle PASS with TB eGPU drivers off; bound eGPU -> deep refused (PCIe-C -95), no s2idle fallback; not default on main until #3786 lands (https://github.com/aurora-silicon/linux/pull/3786#issuecomment-7393104818)
 - ❌ **j473** Deep sleep (SoC off) + wake: main d6e13dec + #3786 + #4207, own DTB via aura-try, 27.2: commit hangs -> 60 s watchdog reset 4/4; s2idle works (https://github.com/aurora-silicon/linux/issues/4226)
