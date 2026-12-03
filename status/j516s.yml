@@ -257,13 +257,14 @@ features:
       lid and power button events need hands
     state: partial
   speakers:
-    aura: 1.0.0b17
-    by: djdevsbot
-    date: '2026-12-02'
-    evidence: https://github.com/aurora-silicon/linux/pull/3810#issuecomment-7343745412
-    kernel: 973ced809eba
-    note: speakerguardd v2 silent check passed; audible playback at safe level not
-      yet run on main
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    issue: https://github.com/aurora-silicon/speakerguardd/pull/269
+    kernel: cff875630c61+4056+4057
+    note: 'silent switch test fails with EIO on this Mac since #3212: installed speakerguardd-v2
+      alpha.2-3 predates #269 (pairing not proven); no audible playback'
     state: partial
   touchid:
     aura: 1.0.0b17
