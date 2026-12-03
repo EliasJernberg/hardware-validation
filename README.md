@@ -87,7 +87,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Speakers (speakerguardd v2) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Headphone jack | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Microphones (HQ default, LP hidden) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Camera | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Camera | [✅](https://github.com/aurora-silicon/linux/issues/4094) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wi-Fi | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Bluetooth | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Keyboard, trackpad, Force Touch | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -99,21 +99,24 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Sleep (s2idle) + wake | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Deep sleep (SoC off) + wake | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Neural Engine | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| JPEG encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| ProRes encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Hardware scaler / colour converter (M2M) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Video decode (AVD: H.264/HEVC/VP9/AV1) | [⚠️](https://github.com/aurora-silicon/linux/pull/3896) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/linux/issues/4105) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/linux/issues/4101) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/linux/issues/4094) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Hardware scaler / colour converter (M2M) | [⚠️](https://github.com/aurora-silicon/linux/issues/4102) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-0 of 372 applicable cells working (0 not applicable).
+2 of 372 applicable cells working (0 not applicable).
 
 ### Not working / partial
 
-- ⚠️ **j616s** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave present but no apple-ave-mctf node (Neo exposes it): check whether the hardware has MCTF (https://github.com/aurora-silicon/linux/issues/4021)
+- ⚠️ **j616s** Video decode (AVD: H.264/HEVC/VP9/AV1): 17/19 clips bit-exact (H.264, HEVC 8/10/HDR10 to 8K, VP9 p0/p2, AV1 8/10-bit multi-tile to 4K); AV1 8K x2 fail (FIFO overflow, #3896 merged, not in this kernel) (https://github.com/aurora-silicon/linux/pull/3896)
+- ⚠️ **j616s** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264/HEVC/Main10 1080p+2160p 6/6 decode clean; no MCTF node (T6040 layout unqualified, #4105) (https://github.com/aurora-silicon/linux/issues/4105)
+- ⚠️ **j616s** JPEG encode + decode (hardware): encode on both engines NV12+NV16 16/16 frames, Y 36.8 dB at q75; no hardware decode path (#4101) (https://github.com/aurora-silicon/linux/issues/4101)
+- ⚠️ **j616s** Hardware scaler / colour converter (M2M): same-size CSC correct (BGRA->NV12 Y 69.5 dB, P010->NV12 identical); resize requests return the source size (#4102) (https://github.com/aurora-silicon/linux/issues/4102)
 
 ## M5
 
@@ -129,7 +132,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Speakers (speakerguardd v2) | ⬜ |
 | Headphone jack | ⬜ |
 | Microphones (HQ default, LP hidden) | ⬜ |
-| Camera | ⬜ |
+| Camera | [✅](https://github.com/aurora-silicon/linux/issues/4094) |
 | Wi-Fi | ⬜ |
 | Bluetooth | ⬜ |
 | Keyboard, trackpad, Force Touch | ⬜ |
@@ -141,22 +144,24 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Sleep (s2idle) + wake | ⬜ |
 | Deep sleep (SoC off) + wake | ⬜ |
 | Neural Engine | ⬜ |
-| Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ |
-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) |
-| JPEG encode + decode (hardware) | ⬜ |
-| ProRes encode + decode (hardware) | ⬜ |
-| Hardware scaler / colour converter (M2M) | [❌](https://github.com/aurora-silicon/linux/issues/4021) |
+| Video decode (AVD: H.264/HEVC/VP9/AV1) | [⚠️](https://github.com/aurora-silicon/linux/pull/3896) |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/linux/issues/4105) |
+| JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/linux/issues/4101) |
+| ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/linux/issues/4094) |
+| Hardware scaler / colour converter (M2M) | [❌](https://github.com/aurora-silicon/linux/issues/4104) |
 | USB-C data, USB4/Thunderbolt | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-0 of 31 applicable cells working (0 not applicable).
+2 of 31 applicable cells working (0 not applicable).
 
 ### Not working / partial
 
-- ⚠️ **k114s** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave present but no apple-ave-mctf node (Neo exposes it): check whether the hardware has MCTF (https://github.com/aurora-silicon/linux/issues/4021)
-- ❌ **k114s** Hardware scaler / colour converter (M2M): both scaler@2285000000 and scaler@23a1000000 are status=disabled in t6050 DT: no /dev/video scaler (DT must describe full capability) (https://github.com/aurora-silicon/linux/issues/4021)
+- ⚠️ **k114s** Video decode (AVD: H.264/HEVC/VP9/AV1): 17/19 clips bit-exact; AV1 8K x2 fail (#3896 merged, not in this kernel) (https://github.com/aurora-silicon/linux/pull/3896)
+- ⚠️ **k114s** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264/HEVC/Main10 1080p+2160p 6/6 decode clean; no MCTF layout for T6050 (#4105) (https://github.com/aurora-silicon/linux/issues/4105)
+- ⚠️ **k114s** JPEG encode + decode (hardware): encode on both engines NV12+NV16 16/16 frames; no hardware decode path (#4101) (https://github.com/aurora-silicon/linux/issues/4101)
+- ❌ **k114s** Hardware scaler / colour converter (M2M): both T6050 scalers status=disabled in DT, no apple,t6050-scaler match (#4104) (https://github.com/aurora-silicon/linux/issues/4104)
 
 ## A18 Pro
 
@@ -172,7 +177,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Speakers (speakerguardd v2) | ⬜ |
 | Headphone jack | ⬜ |
 | Microphones (HQ default, LP hidden) | ⬜ |
-| Camera | ⬜ |
+| Camera | [✅](https://github.com/aurora-silicon/linux/issues/4094) |
 | Wi-Fi | ⬜ |
 | Bluetooth | ⬜ |
 | Keyboard, trackpad, Force Touch | ⬜ |
@@ -184,14 +189,20 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Sleep (s2idle) + wake | ⬜ |
 | Deep sleep (SoC off) + wake | ⬜ |
 | Neural Engine | ⬜ |
-| Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ |
-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ |
-| JPEG encode + decode (hardware) | ⬜ |
-| ProRes encode + decode (hardware) | ⬜ |
-| Hardware scaler / colour converter (M2M) | ⬜ |
+| Video decode (AVD: H.264/HEVC/VP9/AV1) | [⚠️](https://github.com/aurora-silicon/linux/pull/3896) |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [✅](https://github.com/aurora-silicon/linux/issues/4094) |
+| JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/linux/issues/4101) |
+| ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/linux/issues/4094) |
+| Hardware scaler / colour converter (M2M) | [⚠️](https://github.com/aurora-silicon/linux/issues/4102) |
 | USB-C data, USB4/Thunderbolt | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-0 of 31 applicable cells working (0 not applicable).
+3 of 31 applicable cells working (0 not applicable).
+
+### Not working / partial
+
+- ⚠️ **j700** Video decode (AVD: H.264/HEVC/VP9/AV1): 17/19 clips bit-exact (H.264, HEVC 8/10/HDR10 to 8K, VP9 p0/p2, AV1 8/10-bit multi-tile to 4K); AV1 8K x2 fail (FIFO overflow, #3896 merged, not in this kernel) (https://github.com/aurora-silicon/linux/pull/3896)
+- ⚠️ **j700** JPEG encode + decode (hardware): encode on both engines NV12+NV16 16/16 frames, Y 36.8 dB at q75; no hardware decode path (#4101) (https://github.com/aurora-silicon/linux/issues/4101)
+- ⚠️ **j700** Hardware scaler / colour converter (M2M): same-size CSC correct (BGRA->NV12 Y 69.5 dB, P010->NV12 identical); resize requests return the source size (#4102) (https://github.com/aurora-silicon/linux/issues/4102)

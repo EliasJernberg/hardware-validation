@@ -1,0 +1,60 @@
+# Status for j700. Edit with tools/hv set; history: git log -p status/j700.yml
+features:
+  camera:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    kernel: 7.3.0-aurora-fleet94
+    note: 'xdg-desktop-portal Camera -> PipeWire -> pipewiresrc: 1920x1080 NV12 30.6
+      fps'
+    state: working
+  jpeg:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    issue: https://github.com/aurora-silicon/linux/issues/4101
+    kernel: 7.3.0-aurora-fleet94
+    note: encode on both engines NV12+NV16 16/16 frames, Y 36.8 dB at q75; no hardware
+      decode path (#4101)
+    state: partial
+  prores:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    kernel: 7.3.0-aurora-fleet94
+    note: encode p0-p5 7/7 decodable, decode 1080/2160/4320 8/8 at 70.9-80.9 dB vs
+      ffmpeg
+    state: working
+  scaler:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    issue: https://github.com/aurora-silicon/linux/issues/4102
+    kernel: 7.3.0-aurora-fleet94
+    note: same-size CSC correct (BGRA->NV12 Y 69.5 dB, P010->NV12 identical); resize
+      requests return the source size (#4102)
+    state: partial
+  video:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    issue: https://github.com/aurora-silicon/linux/pull/3896
+    kernel: 7.3.0-aurora-fleet94
+    note: '17/19 clips bit-exact (H.264, HEVC 8/10/HDR10 to 8K, VP9 p0/p2, AV1 8/10-bit
+      multi-tile to 4K); AV1 8K x2 fail (FIFO overflow, #3896 merged, not in this
+      kernel)'
+    state: partial
+  video-enc:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    kernel: 7.3.0-aurora-fleet94
+    note: H.264 Baseline/High + HEVC Main/Main10 1080p/2160p 6/6 decode clean (HEVC
+      1080p 37.3 dB); MCTF noisy 25.5 -> 30.7 dB
+    state: working

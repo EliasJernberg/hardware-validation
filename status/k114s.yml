@@ -1,16 +1,55 @@
 # Status for k114s. Edit with tools/hv set; history: git log -p status/k114s.yml
 features:
+  camera:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    kernel: 7.3.0-k114sstack9
+    note: 'portal Camera -> PipeWire: 1920x1080 NV12 30.5 fps (temporary desktop login;
+      default is the greeter)'
+    state: working
+  jpeg:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    issue: https://github.com/aurora-silicon/linux/issues/4101
+    kernel: 7.3.0-k114sstack9
+    note: encode on both engines NV12+NV16 16/16 frames; no hardware decode path (#4101)
+    state: partial
+  prores:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    kernel: 7.3.0-k114sstack9
+    note: encode p0-p5 7/7, decode 8/8 to 8K at 70.9-80.9 dB vs ffmpeg
+    state: working
   scaler:
+    aura: 1.0.0b18
     by: RyanTheTide
     date: '2026-12-03'
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    note: 'both scaler@2285000000 and scaler@23a1000000 are status=disabled in t6050
-      DT: no /dev/video scaler (DT must describe full capability)'
+    issue: https://github.com/aurora-silicon/linux/issues/4104
+    kernel: 7.3.0-k114sstack9
+    note: both T6050 scalers status=disabled in DT, no apple,t6050-scaler match (#4104)
     state: broken
-  video-enc:
+  video:
+    aura: 1.0.0b18
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021
-    note: 'apple-ave present but no apple-ave-mctf node (Neo exposes it): check whether
-      the hardware has MCTF'
+    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    issue: https://github.com/aurora-silicon/linux/pull/3896
+    kernel: 7.3.0-k114sstack9
+    note: 17/19 clips bit-exact; AV1 8K x2 fail (#3896 merged, not in this kernel)
+    state: partial
+  video-enc:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    issue: https://github.com/aurora-silicon/linux/issues/4105
+    kernel: 7.3.0-k114sstack9
+    note: H.264/HEVC/Main10 1080p+2160p 6/6 decode clean; no MCTF layout for T6050
+      (#4105)
     state: partial
