@@ -99,6 +99,15 @@ features:
     kernel: 5d5060423c0e
     note: rtcwake s2idle + wake verified with SIO/Wi-Fi/BT intact
     state: working
+  smc:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    kernel: cff875630c61+4056+4057
+    note: 22 sensors, AC, fan tach (0 rpm, stayed off to 74.7 C), RTC read; fan spin,
+      lid and power button events need hands
+    state: partial
   speakers:
     aura: 1.0.0b17
     by: djdevsbot
