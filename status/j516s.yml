@@ -91,6 +91,15 @@ features:
       gpubench 23/23 valid, S8, 0 faults, recoveries 0 (12-03, main cff875630c61 +
       #4056 + #4057)'
     state: working
+  headphones:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    kernel: cff875630c61+4056+4057
+    note: CS42L84 and jack detection state read (off, nothing plugged); no headset
+      tested
+    state: partial
   mics:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
