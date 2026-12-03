@@ -1,13 +1,13 @@
 # Status for j615. Edit with tools/hv set; history: git log -p status/j615.yml
 features:
   ane:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-03'
-    issue: https://github.com/aurora-silicon/linux/pull/3887
-    kernel: d1ae4f29
-    note: 'main: no /dev/accel (-95, missing dma-coherent). Fix verified on J615 at
-      #3887 779176a8: https://github.com/aurora-silicon/linux/pull/3887#issuecomment-7367371615'
-    state: broken
+    evidence: https://github.com/aurora-silicon/linux/pull/3887#issuecomment-7367371615
+    kernel: 779176a88ceb
+    note: '#3887 merged 12-03 (coherent H15 DMA); J615 ANE row PASS at 779176a8'
+    state: working
   battery:
     aura: 1.0.0b18
     by: RyanTheTide
