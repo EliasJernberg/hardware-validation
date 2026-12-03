@@ -33,7 +33,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Deep sleep (SoC off) + wake | [✅](https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7369638407) | [✅](https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7370687784) | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Neural Engine | [❌](https://github.com/aurora-silicon/linux/pull/3887) | [❌](https://github.com/aurora-silicon/linux/pull/3887) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4022) | ⬜ | ⬜ |
 | Video decode (AVD: H.264/HEVC/VP9/AV1) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4089) | ⬜ | ⬜ | ⬜ | ⬜ |
 | JPEG encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4101) | ⬜ | ⬜ | ⬜ | ⬜ |
 | ProRes encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4093) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware scaler / colour converter (M2M) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/2804) | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -73,6 +73,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j516s** SMC battery + charging (incl. charge limit): full, AC online, charge limit 80/75 written, read back and restored; charging below 100 % not observed (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
 - ⚠️ **j516s** Power profiles (low power / balanced / performance, macOS-like budgets): power-saver caps 12 threads 46.2 -> 14.3 W and back; only balanced + power-saver offered, no performance profile (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
 - ❌ **j516s** Deep sleep (SoC off) + wake: #3818 v2 reset on first real cycle (https://github.com/aurora-silicon/linux/pull/3818)
+- ❌ **j516s** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: video-encoder@2cd100000 is disabled in the DT, no encoder device (https://github.com/aurora-silicon/linux/issues/4089)
 - ⚠️ **j516s** JPEG encode + decode (hardware): encode on both engines NV12+NV16 16/16 frames, Y 42.8-43.6 dB at q75; no hardware decode path (#4101) (https://github.com/aurora-silicon/linux/issues/4101)
 - ❌ **j516s** ProRes encode + decode (hardware): no ProRes node or T6030 match, no device (https://github.com/aurora-silicon/linux/issues/4093)
 - ❌ **j516s** Hardware scaler / colour converter (M2M): scaler@391000000 unbound: apple,t6030-scaler missing in the driver (#2804 adds it) (https://github.com/aurora-silicon/linux/pull/2804)
