@@ -53,10 +53,11 @@ features:
   camera:
     aura: 1.0.0b18
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
-    kernel: d1ae4f29
-    note: /dev/video0 10 frames streamed to /dev/null
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/4203#issuecomment-7383439562
+    kernel: 2d24189c+4203
+    note: '1080p NV12 30/30 frames, gst 30.40 fps, before and after 2 deep cycles
+      with #4203 (main DTB: -62 after deep)'
     state: working
   cpu-info:
     aura: 1.0.0b18
