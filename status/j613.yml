@@ -17,6 +17,23 @@ features:
     note: macsmc-battery/ac + apple-cpufreq (E 744-2748 MHz, P 696-4056 MHz) + apple_pmp
       hwmon
     state: working
+  bench-cpu:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://browser.geekbench.com/v6/cpu/19550737
+    kernel: cf03d96bf209
+    note: Geekbench 6.7.1 AArch64 on AC after 120s idle (load 0.05); see https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144
+    state: working
+  bench-gpu:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://browser.geekbench.com/v6/compute/7000665
+    kernel: cf03d96bf209
+    note: 'Vulkan (Borealis) + OpenCL (rusticl, 10 CU 1338 MHz, Mesa bf62a48b55):
+      https://browser.geekbench.com/v6/compute/7000668'
+    state: working
   bluetooth:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -42,6 +59,14 @@ features:
     kernel: 110d84f8
     note: apple-isp 1920x1080 NV12 5-frame live capture PASS + PipeWire FaceTime HD
       Camera source
+    state: working
+  cpu-info:
+    aura: 1.0.0b18-g16648d69
+    by: satchlj
+    date: '2026-12-02'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144
+    kernel: cf03d96bf209
+    note: 8/8 cores online (4P 4.056 GHz + 4E 2.748 GHz verified live peak via cpu-x/lscpu/cpufreq)
     state: working
   deep-sleep:
     aura: 1.0.0b18-g16648d69
