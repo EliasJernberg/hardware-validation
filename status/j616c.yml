@@ -1,27 +1,66 @@
 # Status for j616c. Edit with tools/hv set; history: git log -p status/j616c.yml
 features:
-  deep-sleep:
-    aura: 54ef935bd24d
-    by: AxxzyWasTaken
+  bench-gpu:
+    aura: 1.0.0b19-g70d844e3
+    by: Axxzy
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/pull/2215#issuecomment-7306734681
-    kernel: 429e7e15f122
-    note: '32-core, 27.2; main + #3687 #3688 #3690 #3670 (all merged since)'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
+    kernel: e7109a0e77bd
+    note: glmark2-wayland 5477; gpubench-vk matches last good
+    state: working
+  bluetooth:
+    aura: 1.0.0b19-g70d844e3
+    by: Axxzy
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
+    kernel: e7109a0e77bd
+    state: working
+  boot:
+    aura: 1.0.0b19-g70d844e3
+    by: Axxzy
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
+    kernel: e7109a0e77bd
+    state: working
+  deep-sleep:
+    aura: 1.0.0b19-g70d844e3
+    by: Axxzy
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
+    kernel: e7109a0e77bd
     state: working
   display:
-    aura: 54ef935bd24d
-    by: AxxzyWasTaken
+    aura: 1.0.0b19-g70d844e3
+    by: Axxzy
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/pull/2215#issuecomment-7306734681
-    kernel: 429e7e15f122
-    note: 3456x2234@120, backlight back after a deep sleep
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
+    kernel: e7109a0e77bd
     state: working
   gpu:
-    aura: 54ef935bd24d
-    by: AxxzyWasTaken
+    aura: 1.0.0b19-g70d844e3
+    by: Axxzy
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/pull/2215#issuecomment-7306734681
-    kernel: 429e7e15f122
-    note: '32-core, 27.2 26B123; gpubench-vk 0 faults after a deep sleep. 40-core
-      needs #4157 for deep sleep'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
+    kernel: e7109a0e77bd
+    state: working
+  input:
+    aura: 1.0.0b19-g70d844e3
+    by: Axxzy
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
+    kernel: e7109a0e77bd
+    state: working
+  s2idle:
+    aura: 1.0.0b19-g70d844e3
+    by: Axxzy
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
+    kernel: e7109a0e77bd
+    state: working
+  wifi:
+    aura: 1.0.0b19-g70d844e3
+    by: Axxzy
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
+    kernel: e7109a0e77bd
     state: working
