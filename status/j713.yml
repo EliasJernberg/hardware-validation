@@ -1,0 +1,16 @@
+# Status for j713. Edit with tools/hv set; history: git log -p status/j713.yml
+features:
+  display:
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/4005#issuecomment-7362296894
+    kernel: 0e74ade174e8
+    note: 27.2, 2560x1664, backlight to 500
+    state: working
+  s2idle:
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/4005#issuecomment-7362296894
+    kernel: 0e74ade174e8
+    note: 27.2, 1 cycle
+    state: working
