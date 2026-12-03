@@ -56,20 +56,21 @@ features:
     aura: 1.0.0b19-gdfe97a4b
     by: satchlj
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390
-    issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: 585ac4ae570e
-    note: no camera privacy LED or apple,camera-indicator wired in t8122-j613.dts
-      yet (#4111)
-    state: broken
+    evidence: https://github.com/aurora-silicon/linux/pull/4201
+    kernel: 2d24189cb84a
+    note: 't8122-j613 apple,camera-indicator slot 3 (#4201 merged 2d24189cb84a, refs
+      #4111): CRTC blend CRC 0xc246b05c <-> 0xba56ec2a on 3/3 pre-sleep + 1/1 post-s2idle
+      1080p streams (30.03 fps, 0 faults)'
+    state: working
   camera:
-    aura: 1.0.0b18-g16648d69
+    aura: 1.0.0b19-gdfe97a4b
     by: satchlj
-    date: '2026-12-02'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438
-    kernel: 110d84f8
-    note: apple-isp 1920x1080 NV12 5-frame live capture PASS + PipeWire FaceTime HD
-      Camera source
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/4203
+    kernel: f0b6f4bec87c
+    note: apple-isp 1920x1080 NV12 capture + PipeWire FaceTime HD Camera source; isp_dart0
+      DAPF replay (#4203 merged f0b6f4bec87c) verified 15/15 frames pre-sleep and
+      after 2x hardware deep sleep (mem, 0 faults)
     state: working
   cpu-info:
     aura: 1.0.0b18-g16648d69
