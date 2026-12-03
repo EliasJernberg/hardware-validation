@@ -32,6 +32,14 @@ features:
     kernel: 622a059b0df6
     note: 27.2 stub, default cmdline, main t6030-j516s.dtb, 0 failed units
     state: working
+  cpu-info:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    kernel: cff875630c61+4056+4057
+    note: 12/12 online; 12 threads hold 6P 4056 MHz and 6E 2748 MHz (lscpu + cpufreq)
+    state: working
   cpufreq:
     aura: 1.0.0b17
     by: djdevsbot
