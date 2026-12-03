@@ -29,13 +29,13 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3762#issuecomment-7364700508) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Deep sleep (SoC off) + wake | [⚠️](https://github.com/aurora-silicon/linux/pull/3760) | [⚠️](https://github.com/aurora-silicon/linux/pull/3760) | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Neural Engine | [❌](https://github.com/aurora-silicon/linux/pull/3887) | [❌](https://github.com/aurora-silicon/linux/pull/3887) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Video decode/encode (AVD/AVE) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Video decode/encode (AVD/AVE) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366752294) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://browser.geekbench.com/v6/compute/7000677) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-32 of 264 cells working.
+33 of 264 cells working.
 
 ### Not working / partial
 
@@ -49,7 +49,6 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j615** Touch ID / SEP: SEP bound, aurora-sep active, fprintd sees 1 device; no enroll/verify run (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766)
 - ⚠️ **j615** Deep sleep (SoC off) + wake: 2/2 committed deep PASS with #4037; default-on needs #3760 (https://github.com/aurora-silicon/linux/pull/3760)
 - ❌ **j615** Neural Engine: main: no /dev/accel (-95, missing dma-coherent). Fix verified on J615 at #3887 779176a8: https://github.com/aurora-silicon/linux/pull/3887#issuecomment-7367371615 (https://github.com/aurora-silicon/linux/pull/3887)
-- ⚠️ **j615** Video decode/encode (AVD/AVE): presence only: avd + apple-prores-decode decoders, apple-ave encoder nodes; not exercised on J615 yet (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766)
 - ⚠️ **j615** USB-C data, USB4/Thunderbolt: presence only: 3 Type-C ports, 1 TB domain; no peripheral attached (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766)
 - ⚠️ **j615** Geekbench 6 GPU (Vulkan + OpenCL): Vulkan done (no device loss); OpenCL n/a: no rusticl ICD on the image (https://browser.geekbench.com/v6/compute/7000677)
 - ⚠️ **j516s** Speakers (speakerguardd v2): speakerguardd v2 silent check passed; audible playback at safe level not yet run on main (https://github.com/aurora-silicon/linux/pull/3810#issuecomment-7343745412)
