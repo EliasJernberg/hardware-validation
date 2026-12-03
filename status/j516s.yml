@@ -300,6 +300,11 @@ features:
     kernel: 973ced809eba
     note: 'SEP Touch ID works across sleep; deep sleep fix pending in #3818'
     state: partial
+  touchscreen:
+    by: DjDeveloperr
+    date: '2026-12-03'
+    note: MacBook Pro J516s has no touchscreen
+    state: na
   usb:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
