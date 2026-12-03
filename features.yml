@@ -22,7 +22,11 @@ features:
   - {id: s2idle, name: "Sleep (s2idle) + wake"}
   - {id: deep-sleep, name: "Deep sleep (SoC off) + wake"}
   - {id: ane, name: "Neural Engine"}
-  - {id: video, name: "Video decode/encode (AVD/AVE)"}
+  - {id: video, name: "Video decode (AVD: H.264/HEVC/VP9/AV1)"}
+  - {id: video-enc, name: "Video encode (AVE: H.264/HEVC) + MCTF pre-filter"}
+  - {id: jpeg, name: "JPEG encode + decode (hardware)"}
+  - {id: prores, name: "ProRes encode + decode (hardware)"}
+  - {id: scaler, name: "Hardware scaler / colour converter (M2M)"}
   - {id: usb, name: "USB-C data, USB4/Thunderbolt"}
   - {id: cpu-info, name: "CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks"}
   - {id: bench-cpu, name: "Geekbench 6 CPU (single / multi)"}

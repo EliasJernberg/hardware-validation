@@ -1,0 +1,16 @@
+# Status for k114s. Edit with tools/hv set; history: git log -p status/k114s.yml
+features:
+  scaler:
+    by: RyanTheTide
+    date: '2026-12-03'
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    note: 'both scaler@2285000000 and scaler@23a1000000 are status=disabled in t6050
+      DT: no /dev/video scaler (DT must describe full capability)'
+    state: broken
+  video-enc:
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021
+    note: 'apple-ave present but no apple-ave-mctf node (Neo exposes it): check whether
+      the hardware has MCTF'
+    state: partial

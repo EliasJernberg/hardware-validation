@@ -1,0 +1,9 @@
+# Status for j616s. Edit with tools/hv set; history: git log -p status/j616s.yml
+features:
+  video-enc:
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021
+    note: 'apple-ave present but no apple-ave-mctf node (Neo exposes it): check whether
+      the hardware has MCTF'
+    state: partial

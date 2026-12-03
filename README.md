@@ -32,13 +32,17 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3762#issuecomment-7364700508) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Deep sleep (SoC off) + wake | [✅](https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7369638407) | [⚠️](https://github.com/aurora-silicon/linux/pull/4076) | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Neural Engine | [❌](https://github.com/aurora-silicon/linux/pull/3887) | [❌](https://github.com/aurora-silicon/linux/pull/3887) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4022) | ⬜ | ⬜ |
-| Video decode/encode (AVD/AVE) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
+| Video decode (AVD: H.264/HEVC/VP9/AV1) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| JPEG encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| ProRes encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Hardware scaler / colour converter (M2M) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4079) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366752294) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551275) | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4051) | ⬜ | ⬜ |
 
-47 of 289 applicable cells working (8 not applicable).
+47 of 333 applicable cells working (8 not applicable).
 
 ### Not working / partial
 
@@ -67,6 +71,129 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j516c** Sleep (s2idle) + wake: 27.2 stub: mem_sleep=[s2idle], but t6031-die0.dtsi rtc0 lacks wakealarm nvmem cells and t6031-j516c.dts lacks fw-27 sleep-*-args; unattended rtcwake not exercised (https://github.com/aurora-silicon/linux/issues/4021)
 - ❌ **j516c** Deep sleep (SoC off) + wake: 27.2 stub: apple,t6031-sleep not yet implemented in drivers/soc/apple/sleep.c or t6031-j516c.dts (mem_sleep=[s2idle] only) (https://github.com/aurora-silicon/linux/issues/4021)
 - ❌ **j516c** Neural Engine: 27.2 stub: no ANE device node in t6031 DT on main (no /dev/accel*); T603x ANE description/refusal tracked in #4022 (https://github.com/aurora-silicon/linux/pull/4022)
-- ⚠️ **j516c** Video decode/encode (AVD/AVE): 27.2 stub: AVD /dev/video12 (libva-v4l2-request-avd) H.264/VP9/AV1 1080p30 3/3 bit-exact vs sw (IRQ-proven: 120/120/62) + JPEG enc bound; Gap: ave0/ave1 disabled in t6031-peripherals.dtsi (https://github.com/aurora-silicon/linux/issues/4021)
+- ⚠️ **j516c** Video decode (AVD: H.264/HEVC/VP9/AV1): 27.2 stub: AVD /dev/video12 (libva-v4l2-request-avd) H.264/VP9/AV1 1080p30 3/3 bit-exact vs sw (IRQ-proven: 120/120/62) + JPEG enc bound; Gap: ave0/ave1 disabled in t6031-peripherals.dtsi (https://github.com/aurora-silicon/linux/issues/4021)
 - ⚠️ **j516c** USB-C data, USB4/Thunderbolt: 27.2 stub: USB4/TB4 (20 Gb/s x2) live 4-stream TCP 11.88 Gbit/s J516c->Mac / 8.76 Gbit/s Mac->J516c, 4 Type-C PD ports + UDC bound; physical USB-C host peripheral needs hands (https://github.com/aurora-silicon/linux/issues/4021)
 - ❌ **j516c** Geekbench 6 GPU (Vulkan + OpenCL): 27.2 stub: no GPU render node yet (blocked on T6031 G15C 27.2 runtime after #4051) (https://github.com/aurora-silicon/linux/pull/4051)
+
+## M4
+
+| Feature | MacBook Pro 16" M4 Pro<br>`j616s` T6040 | MacBook Air 13" M4<br>`j713` T8132 |
+|---|---|---|
+| Boot to desktop (default cmdline, 27.2 stub) | ⬜ | ⬜ |
+| Internal display + brightness | ⬜ | ⬜ |
+| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ | ⬜ |
+| Variable refresh rate (VRR / adaptive sync) | ⬜ | ⬜ |
+| HDR (internal XDR panel) | ⬜ | ⬜ |
+| External display (USB-C/TB/HDMI) | ⬜ | ⬜ |
+| GPU full clocks + GL/Vulkan | ⬜ | ⬜ |
+| Speakers (speakerguardd v2) | ⬜ | ⬜ |
+| Headphone jack | ⬜ | ⬜ |
+| Microphones (HQ default, LP hidden) | ⬜ | ⬜ |
+| Camera | ⬜ | ⬜ |
+| Wi-Fi | ⬜ | ⬜ |
+| Bluetooth | ⬜ | ⬜ |
+| Keyboard, trackpad, Force Touch | ⬜ | ⬜ |
+| Touch ID / SEP | ⬜ | ⬜ |
+| SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ | ⬜ |
+| SMC battery + charging (incl. charge limit) | ⬜ | ⬜ |
+| Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | ⬜ |
+| CPU frequency scaling (all clusters reach max, idle down) | ⬜ | ⬜ |
+| Sleep (s2idle) + wake | ⬜ | ⬜ |
+| Deep sleep (SoC off) + wake | ⬜ | ⬜ |
+| Neural Engine | ⬜ | ⬜ |
+| Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ | ⬜ |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ |
+| JPEG encode + decode (hardware) | ⬜ | ⬜ |
+| ProRes encode + decode (hardware) | ⬜ | ⬜ |
+| Hardware scaler / colour converter (M2M) | ⬜ | ⬜ |
+| USB-C data, USB4/Thunderbolt | ⬜ | ⬜ |
+| CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | ⬜ |
+| Geekbench 6 CPU (single / multi) | ⬜ | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ |
+
+0 of 62 applicable cells working (0 not applicable).
+
+### Not working / partial
+
+- ⚠️ **j616s** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave present but no apple-ave-mctf node (Neo exposes it): check whether the hardware has MCTF (https://github.com/aurora-silicon/linux/issues/4021)
+
+## M5
+
+| Feature | MacBook Pro 14" M5 Pro (OLED)<br>`k114s` T6050 |
+|---|---|
+| Boot to desktop (default cmdline, 27.2 stub) | ⬜ |
+| Internal display + brightness | ⬜ |
+| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ |
+| Variable refresh rate (VRR / adaptive sync) | ⬜ |
+| HDR (internal XDR panel) | ⬜ |
+| External display (USB-C/TB/HDMI) | ⬜ |
+| GPU full clocks + GL/Vulkan | ⬜ |
+| Speakers (speakerguardd v2) | ⬜ |
+| Headphone jack | ⬜ |
+| Microphones (HQ default, LP hidden) | ⬜ |
+| Camera | ⬜ |
+| Wi-Fi | ⬜ |
+| Bluetooth | ⬜ |
+| Keyboard, trackpad, Force Touch | ⬜ |
+| Touch ID / SEP | ⬜ |
+| SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ |
+| SMC battery + charging (incl. charge limit) | ⬜ |
+| Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ |
+| CPU frequency scaling (all clusters reach max, idle down) | ⬜ |
+| Sleep (s2idle) + wake | ⬜ |
+| Deep sleep (SoC off) + wake | ⬜ |
+| Neural Engine | ⬜ |
+| Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) |
+| JPEG encode + decode (hardware) | ⬜ |
+| ProRes encode + decode (hardware) | ⬜ |
+| Hardware scaler / colour converter (M2M) | [❌](https://github.com/aurora-silicon/linux/issues/4021) |
+| USB-C data, USB4/Thunderbolt | ⬜ |
+| CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ |
+| Geekbench 6 CPU (single / multi) | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
+
+0 of 31 applicable cells working (0 not applicable).
+
+### Not working / partial
+
+- ⚠️ **k114s** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: apple-ave present but no apple-ave-mctf node (Neo exposes it): check whether the hardware has MCTF (https://github.com/aurora-silicon/linux/issues/4021)
+- ❌ **k114s** Hardware scaler / colour converter (M2M): both scaler@2285000000 and scaler@23a1000000 are status=disabled in t6050 DT: no /dev/video scaler (DT must describe full capability) (https://github.com/aurora-silicon/linux/issues/4021)
+
+## A18 Pro
+
+| Feature | MacBook Neo<br>`j700` T8140 |
+|---|---|
+| Boot to desktop (default cmdline, 27.2 stub) | ⬜ |
+| Internal display + brightness | ⬜ |
+| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ |
+| Variable refresh rate (VRR / adaptive sync) | ⬜ |
+| HDR (internal XDR panel) | ⬜ |
+| External display (USB-C/TB/HDMI) | ⬜ |
+| GPU full clocks + GL/Vulkan | ⬜ |
+| Speakers (speakerguardd v2) | ⬜ |
+| Headphone jack | ⬜ |
+| Microphones (HQ default, LP hidden) | ⬜ |
+| Camera | ⬜ |
+| Wi-Fi | ⬜ |
+| Bluetooth | ⬜ |
+| Keyboard, trackpad, Force Touch | ⬜ |
+| Touch ID / SEP | ⬜ |
+| SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ |
+| SMC battery + charging (incl. charge limit) | ⬜ |
+| Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ |
+| CPU frequency scaling (all clusters reach max, idle down) | ⬜ |
+| Sleep (s2idle) + wake | ⬜ |
+| Deep sleep (SoC off) + wake | ⬜ |
+| Neural Engine | ⬜ |
+| Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ |
+| JPEG encode + decode (hardware) | ⬜ |
+| ProRes encode + decode (hardware) | ⬜ |
+| Hardware scaler / colour converter (M2M) | ⬜ |
+| USB-C data, USB4/Thunderbolt | ⬜ |
+| CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ |
+| Geekbench 6 CPU (single / multi) | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
+
+0 of 31 applicable cells working (0 not applicable).
