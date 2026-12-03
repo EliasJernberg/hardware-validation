@@ -1,16 +1,66 @@
 # Status for j713. Edit with tools/hv set; history: git log -p status/j713.yml
 features:
-  display:
+  bluetooth:
+    aura: 1.0.0b19-g70d844e3
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/pull/4005#issuecomment-7362296894
-    kernel: 0e74ade174e8
-    note: 27.2, 2560x1664, backlight to 500
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896
+    kernel: e7109a0e77bd
+    note: 'M4 tip row: linux main e7109a0e + aura main 70d844e3 own DTB, 27.2'
+    state: working
+  boot:
+    aura: 1.0.0b19-g70d844e3
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896
+    kernel: e7109a0e77bd
+    note: 'M4 tip row: linux main e7109a0e + aura main 70d844e3 own DTB, 27.2'
+    state: working
+  deep-sleep:
+    aura: 1.0.0b19-g70d844e3
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896
+    kernel: e7109a0e77bd
+    note: 'M4 tip row: linux main e7109a0e + aura main 70d844e3 own DTB, 27.2'
+    state: working
+  display:
+    aura: 1.0.0b19-g70d844e3
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896
+    kernel: e7109a0e77bd
+    note: 'M4 tip row: linux main e7109a0e + aura main 70d844e3 own DTB, 27.2'
+    state: working
+  gpu:
+    aura: 1.0.0b19-g70d844e3
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896
+    kernel: e7109a0e77bd
+    note: 'M4 tip row: linux main e7109a0e + aura main 70d844e3 own DTB, 27.2'
+    state: working
+  input:
+    aura: 1.0.0b19-g70d844e3
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896
+    kernel: e7109a0e77bd
+    note: 'M4 tip row: linux main e7109a0e + aura main 70d844e3 own DTB, 27.2'
     state: working
   s2idle:
+    aura: 1.0.0b19-g70d844e3
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/pull/4005#issuecomment-7362296894
-    kernel: 0e74ade174e8
-    note: 27.2, 1 cycle
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896
+    kernel: e7109a0e77bd
+    note: 'M4 tip row: linux main e7109a0e + aura main 70d844e3 own DTB, 27.2'
+    state: working
+  wifi:
+    aura: 1.0.0b19-g70d844e3
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896
+    kernel: e7109a0e77bd
+    note: 'M4 tip row: linux main e7109a0e + aura main 70d844e3 own DTB, 27.2'
     state: working
