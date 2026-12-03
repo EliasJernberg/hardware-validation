@@ -30,7 +30,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU frequency scaling (all clusters reach max, idle down) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3762#issuecomment-7364700508) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
-| Deep sleep (SoC off) + wake | [✅](https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7369638407) | [⚠️](https://github.com/aurora-silicon/linux/pull/4076) | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
+| Deep sleep (SoC off) + wake | [✅](https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7369638407) | [✅](https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7370687784) | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Neural Engine | [❌](https://github.com/aurora-silicon/linux/pull/3887) | [❌](https://github.com/aurora-silicon/linux/pull/3887) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4022) | ⬜ | ⬜ |
 | Video decode (AVD: H.264/HEVC/VP9/AV1) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -42,7 +42,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551275) | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4051) | ⬜ | ⬜ |
 
-47 of 333 applicable cells working (8 not applicable).
+48 of 333 applicable cells working (8 not applicable).
 
 ### Not working / partial
 
@@ -53,7 +53,6 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j615** Bluetooth: controller powered; no device paired or transfer tested (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766)
 - ⚠️ **j615** Keyboard, trackpad, Force Touch: keyboard, multitouch and Force Click devices bound, no MT start timeout; no remote input events exercised (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766)
 - ⚠️ **j615** Touch ID / SEP: SEP bound, aurora-sep active, fprintd sees 1 device; no enroll/verify run (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766)
-- ⚠️ **j615** Deep sleep (SoC off) + wake: 3 committed deep (default cmdline, mem_sleep s2idle [deep]) + 1 s2idle PASS on #3760 head with J615 apple,sleep-tested DTB; default-on for J615 lands with #4076 (main DT still opt-in) (https://github.com/aurora-silicon/linux/pull/4076)
 - ❌ **j615** Neural Engine: main: no /dev/accel (-95, missing dma-coherent). Fix verified on J615 at #3887 779176a8: https://github.com/aurora-silicon/linux/pull/3887#issuecomment-7367371615 (https://github.com/aurora-silicon/linux/pull/3887)
 - ⚠️ **j615** USB-C data, USB4/Thunderbolt: USB4 tbnet 8.59/7.48 Gb/s to M1 Pro; dwc3 device mode never attaches with data_role device (#4079); USB-C host w/ a device needs hands (https://github.com/aurora-silicon/linux/issues/4079)
 - ⚠️ **j615** Geekbench 6 GPU (Vulkan + OpenCL): Vulkan GB6 ok; OpenCL (rusticl 26.3.0-34) clBuildProgram 'nir_shader not fully linked' (https://github.com/aurora-silicon/mesa/issues/1571)
