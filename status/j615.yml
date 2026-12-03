@@ -91,11 +91,12 @@ features:
   headphones:
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    note: '12-03 03:40Z live: plug -> Headphone Jack + Headset Mic Jack on, default
-      sink auto-switched to HiFi Headphones; unplug -> back to sgv2.voicing speakers.
-      Audible L/R + headset mic capture not yet verified'
+    evidence: https://github.com/aurora-silicon/asahi-audio/issues/53
+    issue: https://github.com/aurora-silicon/asahi-audio/issues/53
+    kernel: d1ae4f29
+    note: 'live 12-03 with Ryan: detection + auto-switch to headphones and back, L/R
+      sound heard, buttons vol+/vol-/play-pause OK, headset mic records voice (-7
+      dBFS peak). Gap: default INPUT doesn''t switch to the headset mic (asahi-audio#53)'
     state: partial
   input:
     aura: 1.0.0b18
