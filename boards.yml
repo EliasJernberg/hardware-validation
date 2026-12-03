@@ -9,6 +9,6 @@ boards:
   - {id: j514s, name: 'MacBook Pro 14" M3 Pro', soc: T6030, group: M3, tester: ""}
   - {id: j516s, name: 'MacBook Pro 16" M3 Pro', soc: T6030, group: M3, tester: DjDeveloperr}
   - {id: j514c, name: 'MacBook Pro 14" M3 Max (16-core)', soc: T6031, group: M3, tester: ""}
-  - {id: j516c, name: 'MacBook Pro 16" M3 Max (16-core)', soc: T6031, group: M3, tester: "Naeem, Acelogic"}
+  - {id: j516c, name: 'MacBook Pro 16" M3 Max (16-core)', soc: T6031, group: M3, tester: "Naeem, Miguel (Acelogic)"}
   - {id: j514m, name: 'MacBook Pro 14" M3 Max (14-core)', soc: T6034, group: M3, tester: ""}
   - {id: j516m, name: 'MacBook Pro 16" M3 Max (14-core)', soc: T6034, group: M3, tester: ""}
