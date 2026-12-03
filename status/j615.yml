@@ -169,6 +169,15 @@ features:
     note: AVD h264/vp9/av1 bit-exact vs sw (IRQ-proven); AVE h264+hevc encode decodes
       back
     state: working
+  vrr:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: aurora-edge-933f8226
+    note: 'n/a: 60 Hz-only non-ProMotion panel, vrr_capable 0, no HDR on eDP'
+    state: partial
   wifi:
     aura: 1.0.0b18
     by: RyanTheTide
