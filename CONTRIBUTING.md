@@ -22,3 +22,16 @@ Record the exact kernel commit and aura version. `--push` rebases and retries if
 History: `git log -p status/<board>.yml`.
 
 To add a Mac, append it to `boards.yml`. To add a feature, append it to `features.yml`. Then run `tools/hv render` and commit.
+
+## Benchmarks (every board, every run of the checklist)
+
+Ryan 2026-12-03: everyone runs a quick CPU-Z-style check and Geekbench 6 CPU + GPU.
+
+- **cpu-info**: CPU-Z is Windows/Android only, so use **CPU-X** (the Linux equivalent): `cpu-x --dump` (or `lscpu` plus
+  `/sys/devices/system/cpu/cpufreq/policy*/cpuinfo_max_freq` if CPU-X isn't packaged). Check every core and cluster is
+  online and reaches its max clock. Evidence = a gist or comment with the dump.
+- **bench-cpu**: Geekbench 6 for Linux AArch64, `geekbench6` (no options), on AC power, idle desktop, after 2 minutes idle.
+  Evidence = the browser.geekbench.com result URL; put scores in `--note "SC 3000 / MC 15000"`.
+- **bench-gpu**: `geekbench6 --gpu Vulkan` and `geekbench6 --gpu OpenCL` (if OpenCL is installed: rusticl on our Mesa).
+  Evidence = both result URLs (one in --evidence, the other in --note with the scores).
+- Record the kernel commit and aura version, and the macOS score for the same Mac if you have it (as the comparison target).

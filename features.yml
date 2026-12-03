@@ -18,3 +18,6 @@ features:
   - {id: ane, name: "Neural Engine"}
   - {id: video, name: "Video decode/encode (AVD/AVE)"}
   - {id: usb, name: "USB-C data, USB4/Thunderbolt"}
+  - {id: cpu-info, name: "CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks"}
+  - {id: bench-cpu, name: "Geekbench 6 CPU (single / multi)"}
+  - {id: bench-gpu, name: "Geekbench 6 GPU (Vulkan + OpenCL)"}
