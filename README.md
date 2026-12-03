@@ -38,7 +38,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | ProRes encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4093) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware scaler / colour converter (M2M) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/2804) | ⬜ | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4079) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332) | ⬜ | ⬜ |
-| HDMI-CEC (/dev/cec0) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| HDMI-CEC (/dev/cec0) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4117) | ⬜ | ⬜ | ⬜ | ⬜ |
 | SDXC card reader (PCIe GL9755) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wired Ethernet (1GbE / 10GbE) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ | ⬜ |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4109) | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -79,6 +79,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j516s** JPEG encode + decode (hardware): encode on both engines NV12+NV16 16/16 frames, Y 42.8-43.6 dB at q75; no hardware decode path (#4101) (https://github.com/aurora-silicon/linux/issues/4101)
 - ❌ **j516s** ProRes encode + decode (hardware): no ProRes node or T6030 match, no device (https://github.com/aurora-silicon/linux/issues/4093)
 - ❌ **j516s** Hardware scaler / colour converter (M2M): scaler@391000000 unbound: apple,t6030-scaler missing in the driver (#2804 adds it) (https://github.com/aurora-silicon/linux/pull/2804)
+- ❌ **j516s** HDMI-CEC (/dev/cec0): no /dev/cec0 (external display path is off) (https://github.com/aurora-silicon/linux/issues/4117)
 - ⚠️ **j516s** AOP sensors (ambient light / TrueTone, lid angle, accel/gyro): ALS, ALS temperature, lid angle, devmotion6 present; accelerometer and gyro nodes missing (#4109) (https://github.com/aurora-silicon/linux/issues/4109)
 - ⚠️ **j516s** Keyboard backlight: 0/64/255/128 written and read back, aurora-kbd-light active; light not looked at (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
 - ❌ **j516s** Hardware AES crypto engine (apple-aes): crypto@28900c000 unbound: apple,t6030-aes missing in apple-aes (https://github.com/aurora-silicon/linux/issues/4103)
