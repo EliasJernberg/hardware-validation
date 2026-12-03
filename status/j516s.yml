@@ -109,6 +109,11 @@ features:
     kernel: a90e4cddaaf4
     note: Internal eDP display + backlight brightness
     state: working
+  ethernet:
+    by: DjDeveloperr
+    date: '2026-12-03'
+    note: MacBook Pro J516s has no built-in wired Ethernet
+    state: na
   ext-display:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
