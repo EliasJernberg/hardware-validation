@@ -1,12 +1,43 @@
 # Status for j615. Edit with tools/hv set; history: git log -p status/j615.yml
 features:
-  boot:
-    aura: 1.0.0b19
+  ane:
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: 9177b2d4
-    note: nightly 2026-12-03 full row
+    issue: https://github.com/aurora-silicon/linux/pull/3887
+    kernel: d1ae4f29
+    note: 'no /dev/accel; H16 stage program refused -95 (missing dma-coherent); #3887'
+    state: broken
+  battery:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: macsmc-battery 100% Full, AC online; cpufreq 2 policies schedutil
+    state: working
+  bluetooth:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: controller powered
+    state: working
+  boot:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: main d1ae4f29 + own DTB trial checklist PASS
+    state: working
+  camera:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: /dev/video0 10 frames streamed to /dev/null
     state: working
   deep-sleep:
     aura: 1.0.0b19
@@ -18,27 +49,53 @@ features:
     note: '2/2 committed deep PASS with #4037; default-on needs #3760'
     state: partial
   display:
-    aura: 1.0.0b19
+    aura: 1.0.0b18
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: 9177b2d4
-    note: nightly 2026-12-03 full row
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: main d1ae4f29 + own DTB trial checklist PASS
     state: working
   gpu:
+    aura: 1.0.0b18
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7364130213
-    kernel: 9177b2d4
-    note: S8 under load; nightly glmark2 6074
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: main d1ae4f29 + own DTB trial checklist PASS
+    state: working
+  headphones:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: jack input + kcontrols present, Headphone Jack detect off (nothing plugged);
+      main d1ae4f29 + own DTB trial
+    state: working
+  input:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: keyboard + multitouch + Force Click present, no MT start timeout
+    state: working
+  mics:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: 1 s capture via PipeWire source sgv2.mic.j615 (139264 bytes, discarded)
     state: working
   s2idle:
-    aura: 1.0.0b19
+    aura: 1.0.0b18
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: 9177b2d4
-    note: nightly 2026-12-03 full row
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: main d1ae4f29 + own DTB trial checklist PASS
     state: working
   speakers:
     aura: 1.0.0b19
@@ -47,4 +104,37 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4021
     kernel: 9177b2d4
     note: nightly 2026-12-03 full row
+    state: working
+  touchid:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: apple_sep bound, aurora-sep active, fprintd sees 1 device (no enrollment)
+    state: working
+  usb:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: 'presence only: 3 Type-C ports, 1 TB domain; no peripheral attached'
+    state: partial
+  video:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: 'presence only: avd + apple-prores-decode decoders, apple-ave encoder nodes;
+      not exercised on J615 yet'
+    state: partial
+  wifi:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
+    kernel: d1ae4f29
+    note: wld0 connected, gateway ping 3/3, -59 dBm
     state: working
