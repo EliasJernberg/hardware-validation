@@ -155,6 +155,15 @@ features:
     note: power-saver caps 12 threads 46.2 -> 14.3 W and back; only balanced + power-saver
       offered, no performance profile
     state: partial
+  prores:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    issue: https://github.com/aurora-silicon/linux/issues/4093
+    kernel: cff875630c61+4056+4057
+    note: no ProRes node or T6030 match, no device
+    state: broken
   s2idle:
     aura: 1.0.0b17
     by: djdevsbot
