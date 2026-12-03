@@ -26,11 +26,11 @@ features:
     state: working
   display:
     aura: 1.0.0b19-g70d844e3
-    by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896
-    kernel: e7109a0e77bd
-    note: 'M4 tip row: linux main e7109a0e + aura main 70d844e3 own DTB, 27.2'
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/3300#issuecomment-7384204356
+    kernel: a601a4f903c0
+    note: 'linux#3300 exact head (PMC interface toggle): internal DPMS 4/4, s2idle
+      + deep PASS, 0 PMC/DART errors; no ext monitor attached'
     state: working
   gpu:
     aura: 1.0.0b19-g70d844e3
