@@ -38,11 +38,11 @@ features:
     aura: 1.0.0b18-g16648d69
     by: satchlj
     date: '2026-12-02'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438
     kernel: 110d84f8
-    note: apple-isp sensor 0x558 + /dev/video0 + PipeWire FaceTime HD Camera source
-      probed; live frame capture on 27.2 pending
-    state: partial
+    note: apple-isp 1920x1080 NV12 5-frame live capture PASS + PipeWire FaceTime HD
+      Camera source
+    state: working
   deep-sleep:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -128,11 +128,11 @@ features:
     aura: 1.0.0b18-g16648d69
     by: satchlj
     date: '2026-12-02'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438
     kernel: 110d84f8
-    note: AVD, AVE, ProRes, JPEG V4L2 nodes + PipeWire Video Devices probed cleanly;
-      live decode/encode stream test on 27.2 pending
-    state: partial
+    note: AVE 720p30 H.264 HW encode (7.36x) -> AVD v4l2slh264dec HW decode (12.4
+      ms EOS) round-trip PASS
+    state: working
   wifi:
     aura: 1.0.0b18-g16648d69
     by: satchlj
