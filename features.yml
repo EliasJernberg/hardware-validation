@@ -1,0 +1,20 @@
+# Feature rows of the board. Keys are stable ids used by tools/hv.
+features:
+  - {id: boot, name: "Boot to desktop (default cmdline, 27.2 stub)"}
+  - {id: display, name: "Internal display + brightness"}
+  - {id: ext-display, name: "External display (USB-C/TB/HDMI)"}
+  - {id: gpu, name: "GPU full clocks + GL/Vulkan"}
+  - {id: speakers, name: "Speakers (speakerguardd v2)"}
+  - {id: headphones, name: "Headphone jack"}
+  - {id: mics, name: "Microphones (HQ default, LP hidden)"}
+  - {id: camera, name: "Camera"}
+  - {id: wifi, name: "Wi-Fi"}
+  - {id: bluetooth, name: "Bluetooth"}
+  - {id: input, name: "Keyboard, trackpad, Force Touch"}
+  - {id: touchid, name: "Touch ID / SEP"}
+  - {id: battery, name: "Battery, charging, cpufreq"}
+  - {id: s2idle, name: "Sleep (s2idle) + wake"}
+  - {id: deep-sleep, name: "Deep sleep (SoC off) + wake"}
+  - {id: ane, name: "Neural Engine"}
+  - {id: video, name: "Video decode/encode (AVD/AVE)"}
+  - {id: usb, name: "USB-C data, USB4/Thunderbolt"}

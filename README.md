@@ -1,0 +1,37 @@
+# Aurora hardware validation board
+
+Live status of every feature on every Mac, written by the team's agents and people as rows run.
+
+✅ working · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested. Click a mark for the receipt.
+
+Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIBUTING.md). Every change is a commit, so `git log -p status/<board>.yml` shows the history.
+
+## M3
+
+| Feature | MacBook Air 13" M3<br>`j613` T8122 | MacBook Air 15" M3<br>`j615` T8122 | MacBook Pro 14" M3<br>`j504` T8122 | iMac 24" M3 (2 ports)<br>`j433` T8122 | iMac 24" M3 (4 ports)<br>`j434` T8122 | MacBook Pro 14" M3 Pro<br>`j514s` T6030 | MacBook Pro 16" M3 Pro<br>`j516s` T6030 | MacBook Pro 14" M3 Max (16-core)<br>`j514c` T6031 | MacBook Pro 16" M3 Max (16-core)<br>`j516c` T6031 | MacBook Pro 14" M3 Max (14-core)<br>`j514m` T6034 | MacBook Pro 16" M3 Max (14-core)<br>`j516m` T6034 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Boot to desktop (default cmdline, 27.2 stub) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Internal display + brightness | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| External display (USB-C/TB/HDMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| GPU full clocks + GL/Vulkan | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7364130213) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7363854136) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7364130213) | ⬜ | ⬜ |
+| Speakers (speakerguardd v2) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Headphone jack | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Microphones (HQ default, LP hidden) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Camera | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Wi-Fi | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Bluetooth | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Keyboard, trackpad, Force Touch | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Touch ID / SEP | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Battery, charging, cpufreq | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Sleep (s2idle) + wake | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ |
+| Deep sleep (SoC off) + wake | [⚠️](https://github.com/aurora-silicon/linux/pull/4037) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | ⬜ | ⬜ | ⬜ |
+| Neural Engine | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Video decode/encode (AVD/AVE) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| USB-C data, USB4/Thunderbolt | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+
+8 of 198 cells working.
+
+### Not working / partial
+
+- ⚠️ **j613** Deep sleep (SoC off) + wake: 2 committed deep cycles PASS with #4037 (not merged yet) (https://github.com/aurora-silicon/linux/pull/4037)
+- ❌ **j516s** Deep sleep (SoC off) + wake: #3818 v2 reset on first real cycle (https://github.com/aurora-silicon/linux/pull/3818)

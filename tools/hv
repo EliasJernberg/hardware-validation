@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""hv: read and update the Aurora hardware validation board.
+
+  hv set <board> <feature> <working|partial|broken|untested> --evidence URL [--issue URL]
+         [--kernel SHA] [--aura VER] [--note TEXT] [--by NAME] [--push]
+  hv show [board]
+  hv render            # rewrite README.md from status/*.yml
+  hv check             # validate every status file (CI runs this)
+
+Rules: 'working' and 'partial' need --evidence (a receipt: PR comment, issue, log).
+'broken' needs --issue (where the fix is tracked). History lives in git: every
+change is one commit, so `git log -p status/<board>.yml` shows what changed when.
+"""
+import argparse, datetime, os, subprocess, sys
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATES = {"working": "✅", "partial": "⚠️", "broken": "❌", "untested": "⬜"}
+
+
+def load(name):
+    with open(os.path.join(ROOT, name)) as f:
+        return yaml.safe_load(f)
+
+
+def boards():
+    return load("boards.yml")["boards"]
+
+
+def features():
+    return load("features.yml")["features"]
+
+
+def status_path(board):
+    return os.path.join(ROOT, "status", f"{board}.yml")
+
+
+def read_status(board):
+    p = status_path(board)
+    if not os.path.exists(p):
+        return {}
+    with open(p) as f:
+        return (yaml.safe_load(f) or {}).get("features", {}) or {}
+
+
+def write_status(board, data):
+    with open(status_path(board), "w") as f:
+        f.write(f"# Status for {board}. Edit with tools/hv set; history: git log -p {os.path.relpath(status_path(board), ROOT)}\n")
+        yaml.safe_dump({"features": data}, f, sort_keys=True, allow_unicode=True)
+
+
+def die(msg):
+    print(f"hv: {msg}", file=sys.stderr)
+    sys.exit(2)
+
+
+def validate():
+    errs = []
+    bids = {b["id"] for b in boards()}
+    fids = {f["id"] for f in features()}
+    for name in sorted(os.listdir(os.path.join(ROOT, "status"))):
+        if not name.endswith(".yml"):
+            continue
+        b = name[:-4]
+        if b not in bids:
+            errs.append(f"status/{name}: unknown board {b}")
+            continue
+        for fid, e in read_status(b).items():
+            where = f"status/{name}:{fid}"
+            if fid not in fids:
+                errs.append(f"{where}: unknown feature")
+            st = (e or {}).get("state")
+            if st not in STATES:
+                errs.append(f"{where}: state must be one of {sorted(STATES)}")
+            if st in ("working", "partial") and not e.get("evidence"):
+                errs.append(f"{where}: {st} needs evidence")
+            if st == "broken" and not e.get("issue"):
+                errs.append(f"{where}: broken needs issue")
+    return errs
+
+
+def cell(e):
+    if not e or e.get("state", "untested") == "untested":
+        return STATES["untested"]
+    icon = STATES[e["state"]]
+    link = e.get("issue") if e["state"] in ("broken", "partial") and e.get("issue") else e.get("evidence")
+    return f"[{icon}]({link})" if link else icon
+
+
+def render():
+    bl, fl = boards(), features()
+    out = ["# Aurora hardware validation board", "",
+           "Live status of every feature on every Mac, written by the team's agents and people as rows run.",
+           "", "✅ working · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested. Click a mark for the receipt.",
+           "", "Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIBUTING.md). "
+           "Every change is a commit, so `git log -p status/<board>.yml` shows the history.", ""]
+    groups = []
+    for b in bl:
+        if b["group"] not in groups:
+            groups.append(b["group"])
+    for g in groups:
+        gb = [b for b in bl if b["group"] == g]
+        st = {b["id"]: read_status(b["id"]) for b in gb}
+        out += [f"## {g}", ""]
+        out.append("| Feature | " + " | ".join(f"{b['name']}<br>`{b['id']}` {b['soc']}" for b in gb) + " |")
+        out.append("|---|" + "---|" * len(gb))
+        for f in fl:
+            out.append(f"| {f['name']} | " + " | ".join(cell(st[b["id"]].get(f["id"])) for b in gb) + " |")
+        done = sum(1 for b in gb for f in fl if (st[b["id"]].get(f["id"]) or {}).get("state") == "working")
+        out += ["", f"{done} of {len(gb) * len(fl)} cells working.", ""]
+        broken = [(b, f, st[b["id"]][f["id"]]) for b in gb for f in fl
+                  if (st[b["id"]].get(f["id"]) or {}).get("state") in ("broken", "partial")]
+        if broken:
+            out += ["### Not working / partial", ""]
+            for b, f, e in broken:
+                note = f": {e['note']}" if e.get("note") else ""
+                out.append(f"- {STATES[e['state']]} **{b['id']}** {f['name']}{note} ({e.get('issue') or e.get('evidence')})")
+            out.append("")
+    with open(os.path.join(ROOT, "README.md"), "w") as fh:
+        fh.write("\n".join(out))
+
+
+def git(*a):
+    return subprocess.run(["git", "-C", ROOT, *a], check=True, capture_output=True, text=True).stdout
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="hv")
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    s = sp.add_parser("set")
+    s.add_argument("board"); s.add_argument("feature"); s.add_argument("state", choices=sorted(STATES))
+    for o in ("evidence", "issue", "kernel", "aura", "note", "by"):
+        s.add_argument(f"--{o}")
+    s.add_argument("--push", action="store_true")
+    sh = sp.add_parser("show"); sh.add_argument("board", nargs="?")
+    sp.add_parser("render"); sp.add_parser("check")
+    a = ap.parse_args()
+
+    if a.cmd == "check":
+        errs = validate()
+        print("\n".join(errs) or "ok")
+        sys.exit(1 if errs else 0)
+    if a.cmd == "render":
+        render(); return
+    if a.cmd == "show":
+        for b in boards():
+            if a.board and b["id"] != a.board:
+                continue
+            st = read_status(b["id"])
+            print(f"{b['id']} ({b['name']})")
+            for f in features():
+                e = st.get(f["id"]) or {}
+                print(f"  {STATES[e.get('state', 'untested')]} {f['id']:12} {e.get('evidence') or e.get('issue') or ''}")
+        return
+    if a.board not in {b["id"] for b in boards()}:
+        die(f"unknown board {a.board} (see boards.yml)")
+    if a.feature not in {f["id"] for f in features()}:
+        die(f"unknown feature {a.feature} (see features.yml)")
+    if a.state in ("working", "partial") and not a.evidence:
+        die(f"{a.state} needs --evidence URL")
+    if a.state == "broken" and not a.issue:
+        die("broken needs --issue URL")
+    if a.push:
+        git("pull", "--rebase", "-q")
+    st = read_status(a.board)
+    e = {"state": a.state, "date": datetime.date.today().isoformat()}
+    for o in ("evidence", "issue", "kernel", "aura", "note", "by"):
+        if getattr(a, o):
+            e[o] = getattr(a, o)
+    st[a.feature] = e
+    write_status(a.board, st)
+    render()
+    if a.push:
+        git("add", "status", "README.md")
+        git("commit", "-q", "-m", f"{a.board}: {a.feature} {a.state}")
+        for _ in range(3):
+            try:
+                git("push", "-q"); break
+            except subprocess.CalledProcessError:
+                git("pull", "--rebase", "-q")
+        else:
+            die("push failed after 3 tries")
+    print(f"{a.board} {a.feature} -> {STATES[a.state]} {a.state}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,14 @@
+# Columns of the board: one per Mac model (board id = Apple J-code, lowercase).
+# group orders the README sections; tester is who usually runs rows on that board.
+boards:
+  - {id: j613, name: 'MacBook Air 13" M3', soc: T8122, group: M3, tester: satchlj}
+  - {id: j615, name: 'MacBook Air 15" M3', soc: T8122, group: M3, tester: RyanTheTide}
+  - {id: j504, name: 'MacBook Pro 14" M3', soc: T8122, group: M3, tester: ""}
+  - {id: j433, name: 'iMac 24" M3 (2 ports)', soc: T8122, group: M3, tester: ""}
+  - {id: j434, name: 'iMac 24" M3 (4 ports)', soc: T8122, group: M3, tester: ""}
+  - {id: j514s, name: 'MacBook Pro 14" M3 Pro', soc: T6030, group: M3, tester: ""}
+  - {id: j516s, name: 'MacBook Pro 16" M3 Pro', soc: T6030, group: M3, tester: DjDeveloperr}
+  - {id: j514c, name: 'MacBook Pro 14" M3 Max (16-core)', soc: T6031, group: M3, tester: ""}
+  - {id: j516c, name: 'MacBook Pro 16" M3 Max (16-core)', soc: T6031, group: M3, tester: "Naeem, Acelogic"}
+  - {id: j514m, name: 'MacBook Pro 14" M3 Max (14-core)', soc: T6034, group: M3, tester: ""}
+  - {id: j516m, name: 'MacBook Pro 16" M3 Max (14-core)', soc: T6034, group: M3, tester: ""}

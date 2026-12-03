@@ -1,0 +1,9 @@
+# Status for j613. Edit with tools/hv set; history: git log -p status/j613.yml
+features:
+  deep-sleep:
+    by: satchlj
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/4037
+    issue: https://github.com/aurora-silicon/linux/pull/4037
+    note: '2 committed deep cycles PASS with #4037 (not merged yet)'
+    state: partial

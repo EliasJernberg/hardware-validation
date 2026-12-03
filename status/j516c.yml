@@ -1,0 +1,8 @@
+# Status for j516c. Edit with tools/hv set; history: git log -p status/j516c.yml
+features:
+  gpu:
+    by: Naeem
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7364130213
+    note: 'g15, 14.7 stub: state 8 = 1380 MHz under vkmark; 27.2 row pending'
+    state: working

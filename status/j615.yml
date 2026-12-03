@@ -1,0 +1,41 @@
+# Status for j615. Edit with tools/hv set; history: git log -p status/j615.yml
+features:
+  boot:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: 9177b2d4
+    note: nightly 2026-12-03 full row
+    state: working
+  display:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: 9177b2d4
+    note: nightly 2026-12-03 full row
+    state: working
+  gpu:
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7364130213
+    kernel: 9177b2d4
+    note: S8 under load; nightly glmark2 6074
+    state: working
+  s2idle:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: 9177b2d4
+    note: nightly 2026-12-03 full row
+    state: working
+  speakers:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: 9177b2d4
+    note: nightly 2026-12-03 full row
+    state: working

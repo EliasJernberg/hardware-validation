@@ -1,0 +1,21 @@
+# Status for j516s. Edit with tools/hv set; history: git log -p status/j516s.yml
+features:
+  deep-sleep:
+    by: DjDeveloperr
+    date: '2026-12-03'
+    issue: https://github.com/aurora-silicon/linux/pull/3818
+    note: '#3818 v2 reset on first real cycle'
+    state: broken
+  gpu:
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7363854136
+    kernel: 622a059b
+    note: S8 1380 MHz, 3970 GFLOP/s
+    state: working
+  s2idle:
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021
+    note: nightly row
+    state: working

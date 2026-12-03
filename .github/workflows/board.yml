@@ -1,0 +1,18 @@
+name: board
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml==6.0.2
+      - run: python3 tools/hv check
+      - name: README matches status
+        run: |
+          python3 tools/hv render
+          git diff --exit-code README.md || { echo "README.md is stale: run tools/hv render and commit it"; exit 1; }
