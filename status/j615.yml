@@ -91,9 +91,11 @@ features:
   headphones:
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
-    note: only the jack controls/codec are present; nothing was plugged in (Headphone
-      Jack=off), so detection, routing and sound are NOT verified
+    evidence: https://github.com/aurora-silicon/linux/issues/4021
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    note: '12-03 03:40Z live: plug -> Headphone Jack + Headset Mic Jack on, default
+      sink auto-switched to HiFi Headphones; unplug -> back to sgv2.voicing speakers.
+      Audible L/R + headset mic capture not yet verified'
     state: partial
   input:
     aura: 1.0.0b18
