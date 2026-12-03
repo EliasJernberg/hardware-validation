@@ -89,14 +89,12 @@ features:
     note: main d1ae4f29 + own DTB trial checklist PASS
     state: working
   headphones:
-    aura: 1.0.0b18
     by: RyanTheTide
     date: '2026-12-03'
     evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
-    kernel: d1ae4f29
-    note: jack input + kcontrols present, Headphone Jack detect off (nothing plugged);
-      main d1ae4f29 + own DTB trial
-    state: working
+    note: only the jack controls/codec are present; nothing was plugged in (Headphone
+      Jack=off), so detection, routing and sound are NOT verified
+    state: partial
   input:
     aura: 1.0.0b18
     by: RyanTheTide
