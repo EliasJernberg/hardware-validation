@@ -39,7 +39,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Hardware scaler / colour converter (M2M) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/2804) | ⬜ | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4079) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332) | ⬜ | ⬜ |
 | HDMI-CEC (/dev/cec0) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4117) | ⬜ | ⬜ | ⬜ | ⬜ |
-| SDXC card reader (PCIe GL9755) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| SDXC card reader (PCIe GL9755) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wired Ethernet (1GbE / 10GbE) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ | ⬜ |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4109) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Keyboard backlight | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -80,6 +80,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ❌ **j516s** ProRes encode + decode (hardware): no ProRes node or T6030 match, no device (https://github.com/aurora-silicon/linux/issues/4093)
 - ❌ **j516s** Hardware scaler / colour converter (M2M): scaler@391000000 unbound: apple,t6030-scaler missing in the driver (#2804 adds it) (https://github.com/aurora-silicon/linux/pull/2804)
 - ❌ **j516s** HDMI-CEC (/dev/cec0): no /dev/cec0 (external display path is off) (https://github.com/aurora-silicon/linux/issues/4117)
+- ⚠️ **j516s** SDXC card reader (PCIe GL9755): GL9755 bound, mmc0 up; no card inserted (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
 - ⚠️ **j516s** AOP sensors (ambient light / TrueTone, lid angle, accel/gyro): ALS, ALS temperature, lid angle, devmotion6 present; accelerometer and gyro nodes missing (#4109) (https://github.com/aurora-silicon/linux/issues/4109)
 - ⚠️ **j516s** Keyboard backlight: 0/64/255/128 written and read back, aurora-kbd-light active; light not looked at (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
 - ❌ **j516s** Camera privacy indicator LED: no camera indicator LED device (https://github.com/aurora-silicon/linux/issues/4111)

@@ -228,6 +228,14 @@ features:
     note: 'scaler@391000000 unbound: apple,t6030-scaler missing in the driver (#2804
       adds it)'
     state: broken
+  sdcard:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    kernel: cff875630c61+4056+4057
+    note: GL9755 bound, mmc0 up; no card inserted
+    state: partial
   sensors-aop:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
