@@ -131,8 +131,8 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 
 - ⚠️ **j616s** Video decode (AVD: H.264/HEVC/VP9/AV1): 17/19 clips bit-exact (H.264, HEVC 8/10/HDR10 to 8K, VP9 p0/p2, AV1 8/10-bit multi-tile to 4K); AV1 8K x2 fail (FIFO overflow, #3896 merged, not in this kernel) (https://github.com/aurora-silicon/linux/pull/3896)
 - ⚠️ **j616s** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264/HEVC/Main10 1080p+2160p 6/6 decode clean; no MCTF node (T6040 layout unqualified, #4105) (https://github.com/aurora-silicon/linux/issues/4105)
-- ⚠️ **j616s** JPEG encode + decode (hardware): encode on both engines NV12+NV16 16/16 frames, Y 36.8 dB at q75; no hardware decode path (#4101) (https://github.com/aurora-silicon/linux/issues/4101)
-- ⚠️ **j616s** Hardware scaler / colour converter (M2M): same-size CSC correct (BGRA->NV12 Y 69.5 dB, P010->NV12 identical); resize requests return the source size (#4102) (https://github.com/aurora-silicon/linux/issues/4102)
+- ⚠️ **j616s** JPEG encode + decode (hardware): default kernel: encode on both engines (16/16, Y 36.8 dB q75), no decode node. Fix https://github.com/aurora-silicon/linux/pull/4160 verified on this Mac: HW decode max diff 1 vs ffmpeg on 20 files, gst v4l2jpegdec (https://github.com/aurora-silicon/linux/issues/4101)
+- ⚠️ **j616s** Hardware scaler / colour converter (M2M): default kernel: same-size CSC correct, resize returns the source size. Fix https://github.com/aurora-silicon/linux/pull/4165 verified on this Mac: 11/11 scaled at requested size, 1080p->720p Y 49.8 dB vs lanczos (https://github.com/aurora-silicon/linux/issues/4102)
 - ❌ **j773g** Deep sleep (SoC off) + wake: refused on main: no ANS PCIe windows (#4007), no display-power on dcpext0/1 (https://github.com/aurora-silicon/linux/pull/4007)
 - ❌ **j614s** Deep sleep (SoC off) + wake: node disabled; 26.6.2 test of the bare node reset the Mac, #4158 carries the rest of the J616s wiring (https://github.com/aurora-silicon/linux/pull/4158)
 
@@ -187,8 +187,8 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 
 - ⚠️ **k114s** Video decode (AVD: H.264/HEVC/VP9/AV1): 17/19 clips bit-exact; AV1 8K x2 fail (#3896 merged, not in this kernel) (https://github.com/aurora-silicon/linux/pull/3896)
 - ⚠️ **k114s** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264/HEVC/Main10 1080p+2160p 6/6 decode clean; no MCTF layout for T6050 (#4105) (https://github.com/aurora-silicon/linux/issues/4105)
-- ⚠️ **k114s** JPEG encode + decode (hardware): encode on both engines NV12+NV16 16/16 frames; no hardware decode path (#4101) (https://github.com/aurora-silicon/linux/issues/4101)
-- ❌ **k114s** Hardware scaler / colour converter (M2M): both T6050 scalers status=disabled in DT, no apple,t6050-scaler match (#4104) (https://github.com/aurora-silicon/linux/issues/4104)
+- ⚠️ **k114s** JPEG encode + decode (hardware): encode on both engines 16/16; no decode node. T6050 decode samples correct but 1 byte/row written (row-width reg unknown), not in #4160 (https://github.com/aurora-silicon/linux/issues/4101)
+- ❌ **k114s** Hardware scaler / colour converter (M2M): default DT: both T6050 scalers disabled. Fix https://github.com/aurora-silicon/linux/pull/4156 verified on this Mac (aura-try trial): both bound at boot, 1218 jobs 0 errors (https://github.com/aurora-silicon/linux/issues/4104)
 
 ## A18 Pro
 
@@ -240,5 +240,5 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 ### Not working / partial
 
 - ⚠️ **j700** Video decode (AVD: H.264/HEVC/VP9/AV1): 17/19 clips bit-exact (H.264, HEVC 8/10/HDR10 to 8K, VP9 p0/p2, AV1 8/10-bit multi-tile to 4K); AV1 8K x2 fail (FIFO overflow, #3896 merged, not in this kernel) (https://github.com/aurora-silicon/linux/pull/3896)
-- ⚠️ **j700** JPEG encode + decode (hardware): encode on both engines NV12+NV16 16/16 frames, Y 36.8 dB at q75; no hardware decode path (#4101) (https://github.com/aurora-silicon/linux/issues/4101)
-- ⚠️ **j700** Hardware scaler / colour converter (M2M): same-size CSC correct (BGRA->NV12 Y 69.5 dB, P010->NV12 identical); resize requests return the source size (#4102) (https://github.com/aurora-silicon/linux/issues/4102)
+- ⚠️ **j700** JPEG encode + decode (hardware): default kernel: encode on both engines (16/16, Y 36.8 dB q75), no decode node. Fix https://github.com/aurora-silicon/linux/pull/4160 verified on this Mac: HW decode max diff 1 vs ffmpeg on 20 files, gst v4l2jpegdec (https://github.com/aurora-silicon/linux/issues/4101)
+- ⚠️ **j700** Hardware scaler / colour converter (M2M): default kernel: same-size CSC correct, resize returns the source size. Fix https://github.com/aurora-silicon/linux/pull/4165 verified on this Mac: 11/11 scaled at requested size, 1080p->720p Y 49.8 dB vs lanczos (https://github.com/aurora-silicon/linux/issues/4102)

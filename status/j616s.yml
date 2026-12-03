@@ -16,8 +16,9 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4094
     issue: https://github.com/aurora-silicon/linux/issues/4101
     kernel: 7.3.0-aurora-fleet94
-    note: encode on both engines NV12+NV16 16/16 frames, Y 36.8 dB at q75; no hardware
-      decode path (#4101)
+    note: 'default kernel: encode on both engines (16/16, Y 36.8 dB q75), no decode
+      node. Fix https://github.com/aurora-silicon/linux/pull/4160 verified on this
+      Mac: HW decode max diff 1 vs ffmpeg on 20 files, gst v4l2jpegdec'
     state: partial
   prores:
     aura: 1.0.0b18
@@ -35,8 +36,9 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4094
     issue: https://github.com/aurora-silicon/linux/issues/4102
     kernel: 7.3.0-aurora-fleet94
-    note: same-size CSC correct (BGRA->NV12 Y 69.5 dB, P010->NV12 identical); resize
-      requests return the source size (#4102)
+    note: 'default kernel: same-size CSC correct, resize returns the source size.
+      Fix https://github.com/aurora-silicon/linux/pull/4165 verified on this Mac:
+      11/11 scaled at requested size, 1080p->720p Y 49.8 dB vs lanczos'
     state: partial
   video:
     aura: 1.0.0b18

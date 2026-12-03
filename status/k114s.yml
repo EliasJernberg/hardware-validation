@@ -16,7 +16,8 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4094
     issue: https://github.com/aurora-silicon/linux/issues/4101
     kernel: 7.3.0-k114sstack9
-    note: encode on both engines NV12+NV16 16/16 frames; no hardware decode path (#4101)
+    note: 'encode on both engines 16/16; no decode node. T6050 decode samples correct
+      but 1 byte/row written (row-width reg unknown), not in #4160'
     state: partial
   prores:
     aura: 1.0.0b18
@@ -32,7 +33,8 @@ features:
     date: '2026-12-03'
     issue: https://github.com/aurora-silicon/linux/issues/4104
     kernel: 7.3.0-k114sstack9
-    note: both T6050 scalers status=disabled in DT, no apple,t6050-scaler match (#4104)
+    note: 'default DT: both T6050 scalers disabled. Fix https://github.com/aurora-silicon/linux/pull/4156
+      verified on this Mac (aura-try trial): both bound at boot, 1218 jobs 0 errors'
     state: broken
   video:
     aura: 1.0.0b18
