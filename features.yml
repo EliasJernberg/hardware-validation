@@ -17,6 +17,7 @@ features:
   - {id: touchid, name: "Touch ID / SEP"}
   - {id: smc, name: "SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake"}
   - {id: battery, name: "SMC battery + charging (incl. charge limit)"}
+  - {id: power-profiles, name: "Power profiles (low power / balanced / performance, macOS-like budgets)"}
   - {id: cpufreq, name: "CPU frequency scaling (all clusters reach max, idle down)"}
   - {id: s2idle, name: "Sleep (s2idle) + wake"}
   - {id: deep-sleep, name: "Deep sleep (SoC off) + wake"}
