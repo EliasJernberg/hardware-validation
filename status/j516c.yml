@@ -1,5 +1,25 @@
 # Status for j516c. Edit with tools/hv set; history: git log -p status/j516c.yml
 features:
+  ane:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    issue: https://github.com/aurora-silicon/linux/pull/4022
+    kernel: cff875630c61
+    note: '27.2 stub: no ANE device node in t6031 DT on main (no /dev/accel*); T603x
+      ANE description/refusal tracked in #4022'
+    state: broken
+  bench-gpu:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/4051#issuecomment-7369871209
+    issue: https://github.com/aurora-silicon/linux/pull/4051
+    kernel: 07241d9b821b
+    note: '27.2 stub: no GPU render node yet (blocked on T6031 G15C 27.2 runtime after
+      #4051)'
+    state: broken
   boot:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
@@ -32,14 +52,15 @@ features:
       in t6031-dieX.dtsi; only internal eDP-1 exposed'
     state: broken
   gpu:
-    aura: 1.0.0b19
+    aura: 1.0.0b19-15-g8e806074
     by: acelogic
     date: '2026-12-03'
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: 9177b2d4
-    note: '27.2 stub: no PMP handoff (aura looks for /arm-io/pmp, 27.2 ADT has pmp0),
-      no DCP (simpledrm), GPU disabled (firmware-family unknown). Works on 14.7 (Naeem).
-      Acelogic 12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/4051#issuecomment-7369871209
+    issue: https://github.com/aurora-silicon/linux/pull/4051
+    kernel: 07241d9b821b
+    note: '27.2 stub: #656+#4051 hand off & admit g15c 27.2 b000 (sha256 a158cd77...,
+      14 ADT perf states, pmgr-before==after, gfx off-0, +13 mW idle) and refuse start
+      -524; no render node until G15C 27.2 runtime lands'
     state: broken
   hdr:
     aura: 1.0.0b19-15-g8e806074
@@ -61,6 +82,16 @@ features:
     note: '27.2 stub: locked to 120 Hz via only_120hz_modes (#4049) to avoid 120->60
       DCP crash; paced fixed rates pending #4059 / real fw-27 modeset'
     state: partial
+  touchid:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: cff875630c61
+    note: '27.2 stub: apple_sep reports no platform profile for this SoC (SEP stays
+      disabled); fprintd fails to activate'
+    state: broken
   vrr:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
