@@ -169,10 +169,10 @@ features:
     by: RyanTheTide
     date: '2026-12-03'
     evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622
-    issue: https://github.com/aurora-silicon/linux/issues/4021
+    issue: https://github.com/aurora-silicon/linux/issues/4079
     kernel: aurora-edge-933f8226
-    note: USB4 tbnet 8.59/7.48 Gb/s to M1 Pro; dwc3 gadget never attaches; USB-C host
-      w/ a device needs hands
+    note: USB4 tbnet 8.59/7.48 Gb/s to M1 Pro; dwc3 device mode never attaches with
+      data_role device (#4079); USB-C host w/ a device needs hands
     state: partial
   video:
     aura: 1.0.0b19
