@@ -27,10 +27,10 @@ features:
   display:
     aura: 1.0.0b19-g70d844e3
     date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/pull/3300#issuecomment-7384204356
-    kernel: a601a4f903c0
-    note: 'linux#3300 exact head (PMC interface toggle): internal DPMS 4/4, s2idle
-      + deep PASS, 0 PMC/DART errors; no ext monitor attached'
+    evidence: https://github.com/aurora-silicon/linux/pull/3289#issuecomment-7385278606
+    kernel: fb84ed7145a0
+    note: 'linux#3289 exact head: idle-cache state-4 replay entered + exits/re-enters
+      (content, cursor, fbcon, DIRTYFB, DPMS, s2idle); idle -86..-138 mW vs base'
     state: working
   gpu:
     aura: 1.0.0b19-g70d844e3
