@@ -15,6 +15,22 @@ features:
     kernel: d1ae4f29
     note: macsmc-battery 100% Full, AC online; cpufreq 2 policies schedutil
     state: working
+  bench-cpu:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://browser.geekbench.com/v6/cpu/19550758
+    kernel: d1ae4f29
+    note: GB 6.7.1; scores on the result page (receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366752294)
+    state: working
+  bench-gpu:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://browser.geekbench.com/v6/compute/7000677
+    kernel: d1ae4f29
+    note: 'Vulkan done (no device loss); OpenCL n/a: no rusticl ICD on the image'
+    state: partial
   bluetooth:
     aura: 1.0.0b18
     by: RyanTheTide
@@ -38,6 +54,14 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
     kernel: d1ae4f29
     note: /dev/video0 10 frames streamed to /dev/null
+    state: working
+  cpu-info:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366752294
+    kernel: d1ae4f29
+    note: 8/8 online; P 4056 MHz and E 2748 MHz reached under GB6 MC
     state: working
   deep-sleep:
     aura: 1.0.0b19
