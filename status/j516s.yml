@@ -67,6 +67,15 @@ features:
     note: 'apple-cpufreq schedutil: policy0 (6P) 696-4056 MHz (hits 4056, idles 696),
       policy1 (6E) 744-2748 MHz (hits 2748, idles 1044)'
     state: working
+  crypto-aes:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    issue: https://github.com/aurora-silicon/linux/issues/4103
+    kernel: cff875630c61+4056+4057
+    note: 'crypto@28900c000 unbound: apple,t6030-aes missing in apple-aes'
+    state: broken
   deep-sleep:
     by: DjDeveloperr
     date: '2026-12-03'
