@@ -28,6 +28,15 @@ features:
   - {id: prores, name: "ProRes encode + decode (hardware)"}
   - {id: scaler, name: "Hardware scaler / colour converter (M2M)"}
   - {id: usb, name: "USB-C data, USB4/Thunderbolt"}
+  - {id: hdmi-cec, name: "HDMI-CEC (/dev/cec0)"}
+  - {id: sdcard, name: "SDXC card reader (PCIe GL9755)"}
+  - {id: ethernet, name: "Wired Ethernet (1GbE / 10GbE)"}
+  - {id: sensors-aop, name: "AOP sensors (ambient light / TrueTone, lid angle, accel/gyro)"}
+  - {id: kbd-backlight, name: "Keyboard backlight"}
+  - {id: cam-privacy-led, name: "Camera privacy indicator LED"}
+  - {id: crypto-aes, name: "Hardware AES crypto engine (apple-aes)"}
+  - {id: nfc, name: "NFC (Stockholm SPMI)"}
+  - {id: touchscreen, name: "OLED touchscreen (Kiwi)"}
   - {id: cpu-info, name: "CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks"}
   - {id: bench-cpu, name: "Geekbench 6 CPU (single / multi)"}
   - {id: bench-gpu, name: "Geekbench 6 GPU (Vulkan + OpenCL)"}
