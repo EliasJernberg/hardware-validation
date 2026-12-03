@@ -221,6 +221,16 @@ features:
     kernel: cff875630c61+4056+4057
     note: no ProRes node or T6030 match, no device
     state: broken
+  refresh:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/4058#issuecomment-7371559147
+    issue: https://github.com/aurora-silicon/linux/pull/4058
+    kernel: cff875630c61+4058
+    note: '120 Hz only with #4058 (draft); main lists 60/59.94/50/48/47.95 whose mode
+      set is untested on T6030 and crashes the DCP on T6031; paced rates are #4059'
+    state: partial
   s2idle:
     aura: 1.0.0b17
     by: djdevsbot
