@@ -138,6 +138,16 @@ features:
     kernel: cff875630c61+4056+4057
     note: no /dev/cec0 (external display path is off)
     state: broken
+  hdr:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/4058#issuecomment-7371559147
+    issue: https://github.com/aurora-silicon/linux/issues/4171
+    kernel: cff875630c61+4058
+    note: 'row by the M3 lead: EDR switches cleanly, but PQ 100/203/1600 nits all
+      draw 27 W'
+    state: partial
   headphones:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
