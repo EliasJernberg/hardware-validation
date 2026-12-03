@@ -16,6 +16,15 @@ features:
     kernel: 622a059b0df6
     note: 27.2 stub, default cmdline, main t6030-j516s.dtb, 0 failed units
     state: working
+  cpufreq:
+    aura: 1.0.0b17
+    by: djdevsbot
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371510574
+    kernel: cff875630c61
+    note: 'apple-cpufreq schedutil: policy0 (6P) 696-4056 MHz (hits 4056, idles 696),
+      policy1 (6E) 744-2748 MHz (hits 2748, idles 1044)'
+    state: working
   deep-sleep:
     by: DjDeveloperr
     date: '2026-12-03'
