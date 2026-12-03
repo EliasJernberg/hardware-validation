@@ -1,5 +1,13 @@
 # Status for j516s. Edit with tools/hv set; history: git log -p status/j516s.yml
 features:
+  bench-cpu:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://browser.geekbench.com/v6/cpu/19551704
+    kernel: cff875630c61+4056+4057
+    note: Geekbench 6.7.1 AArch64, AC, idle; receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    state: working
   bluetooth:
     aura: 1.0.0b17
     by: djdevsbot
