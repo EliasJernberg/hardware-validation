@@ -150,12 +150,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/speakerguardd/pull/332#issuecomment-7369948475
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371470399
     kernel: 933f8226
-    note: 'silent SGv2 0.70 (ddbb58f6) active: MacBook Air Speakers (sgv2.voicing.j615)
-      + MacBook Air Speakers (Spatial Audio) + External Headphones; no audible playback
-      verified'
-    state: partial
+    note: 'audible: 1 kHz + 200 Hz tones via sgv2.voicing at 50 %, +50..60 dB on all
+      3 own mics (traces/audio/20261203-j615-speakers-audible); SGv2 0.70 ddbb58f6'
+    state: working
   touchid:
     aura: 1.0.0b18
     by: RyanTheTide

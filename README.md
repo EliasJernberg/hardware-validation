@@ -17,7 +17,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | HDR (internal XDR panel) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | External display (USB-C/TB/HDMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7363854136) | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4051) | ⬜ | ⬜ |
-| Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/speakerguardd/pull/332#issuecomment-7369948475) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/3810#issuecomment-7343745412) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
+| Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371470399) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/3810#issuecomment-7343745412) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Headphone jack | ⬜ | [⚠️](https://github.com/aurora-silicon/asahi-audio/issues/53) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Microphones (HQ default, LP hidden) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/speakerguardd/pull/332#issuecomment-7369948475) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | Camera | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
@@ -42,13 +42,12 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551275) | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4051) | ⬜ | ⬜ |
 
-48 of 333 applicable cells working (8 not applicable).
+49 of 333 applicable cells working (8 not applicable).
 
 ### Not working / partial
 
 - ❌ **j613** Neural Engine: main: no /dev/accel* yet (J613 DT disabled + missing dma-coherent). Verified PASS on J613 27.2 with #3887 (779176a88ceb) + #4052 (add128/mul128/gelu/pow3t x50 pre+post s2idle, 0 faults) (https://github.com/aurora-silicon/linux/pull/3887)
 - ⚠️ **j613** USB-C data, USB4/Thunderbolt: Type-C PD 2.0 (port0-2), phy-apple-atc, thunderbolt-apple-acio bound; physical USB4/TB peripheral row on 27.2 pending (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525)
-- ⚠️ **j615** Speakers (speakerguardd v2): silent SGv2 0.70 (ddbb58f6) active: MacBook Air Speakers (sgv2.voicing.j615) + MacBook Air Speakers (Spatial Audio) + External Headphones; no audible playback verified (https://github.com/aurora-silicon/speakerguardd/pull/332#issuecomment-7369948475)
 - ⚠️ **j615** Headphone jack: live 12-03 with Ryan: detection + auto-switch to headphones and back, L/R sound heard, buttons vol+/vol-/play-pause OK, headset mic records voice (-7 dBFS peak). Gap: default INPUT doesn't switch to the headset mic (asahi-audio#53) (https://github.com/aurora-silicon/asahi-audio/issues/53)
 - ⚠️ **j615** Bluetooth: controller powered; no device paired or transfer tested (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766)
 - ⚠️ **j615** Keyboard, trackpad, Force Touch: keyboard, multitouch and Force Click devices bound, no MT start timeout; no remote input events exercised (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766)
