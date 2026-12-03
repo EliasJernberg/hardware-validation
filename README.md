@@ -75,41 +75,41 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 
 ## M4
 
-| Feature | MacBook Pro 16" M4 Pro<br>`j616s` T6040 | MacBook Air 13" M4<br>`j713` T8132 |
-|---|---|---|
-| Boot to desktop (default cmdline, 27.2 stub) | ⬜ | ⬜ |
-| Internal display + brightness | ⬜ | ⬜ |
-| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ | ⬜ |
-| Variable refresh rate (VRR / adaptive sync) | ⬜ | ⬜ |
-| HDR (internal XDR panel) | ⬜ | ⬜ |
-| External display (USB-C/TB/HDMI) | ⬜ | ⬜ |
-| GPU full clocks + GL/Vulkan | ⬜ | ⬜ |
-| Speakers (speakerguardd v2) | ⬜ | ⬜ |
-| Headphone jack | ⬜ | ⬜ |
-| Microphones (HQ default, LP hidden) | ⬜ | ⬜ |
-| Camera | ⬜ | ⬜ |
-| Wi-Fi | ⬜ | ⬜ |
-| Bluetooth | ⬜ | ⬜ |
-| Keyboard, trackpad, Force Touch | ⬜ | ⬜ |
-| Touch ID / SEP | ⬜ | ⬜ |
-| SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ | ⬜ |
-| SMC battery + charging (incl. charge limit) | ⬜ | ⬜ |
-| Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | ⬜ |
-| CPU frequency scaling (all clusters reach max, idle down) | ⬜ | ⬜ |
-| Sleep (s2idle) + wake | ⬜ | ⬜ |
-| Deep sleep (SoC off) + wake | ⬜ | ⬜ |
-| Neural Engine | ⬜ | ⬜ |
-| Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ | ⬜ |
-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ |
-| JPEG encode + decode (hardware) | ⬜ | ⬜ |
-| ProRes encode + decode (hardware) | ⬜ | ⬜ |
-| Hardware scaler / colour converter (M2M) | ⬜ | ⬜ |
-| USB-C data, USB4/Thunderbolt | ⬜ | ⬜ |
-| CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | ⬜ |
-| Geekbench 6 CPU (single / multi) | ⬜ | ⬜ |
-| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ |
+| Feature | MacBook Pro 16" M4 Pro<br>`j616s` T6040 | MacBook Air 13" M4<br>`j713` T8132 | MacBook Pro 14" M4<br>`j604` T8132 | MacBook Air 15" M4<br>`j715` T8132 | Mac mini M4<br>`j773g` T8132 | iMac 24" M4 (2 ports)<br>`j623` T8132 | iMac 24" M4 (4 ports)<br>`j624` T8132 | MacBook Pro 14" M4 Pro<br>`j614s` T6040 | Mac mini M4 Pro<br>`j773s` T6040 | MacBook Pro 14" M4 Max<br>`j614c` T6041 | MacBook Pro 16" M4 Max<br>`j616c` T6041 | Mac Studio M4 Max<br>`j575c` T6041 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Boot to desktop (default cmdline, 27.2 stub) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Internal display + brightness | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Variable refresh rate (VRR / adaptive sync) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| HDR (internal XDR panel) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| External display (USB-C/TB/HDMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| GPU full clocks + GL/Vulkan | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Speakers (speakerguardd v2) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Headphone jack | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Microphones (HQ default, LP hidden) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Camera | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Wi-Fi | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Bluetooth | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Keyboard, trackpad, Force Touch | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Touch ID / SEP | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| SMC battery + charging (incl. charge limit) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| CPU frequency scaling (all clusters reach max, idle down) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Sleep (s2idle) + wake | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Deep sleep (SoC off) + wake | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Neural Engine | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| JPEG encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| ProRes encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Hardware scaler / colour converter (M2M) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| USB-C data, USB4/Thunderbolt | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-0 of 62 applicable cells working (0 not applicable).
+0 of 372 applicable cells working (0 not applicable).
 
 ### Not working / partial
 

@@ -14,5 +14,15 @@ boards:
   - {id: j516m, name: 'MacBook Pro 16" M3 Max (14-core)', soc: T6034, group: M3, tester: ""}
   - {id: j616s, name: 'MacBook Pro 16" M4 Pro', soc: T6040, group: M4, tester: RyanTheTide}
   - {id: j713, name: 'MacBook Air 13" M4', soc: T8132, group: M4, tester: RyanTheTide}
+  - {id: j604, name: 'MacBook Pro 14" M4', soc: T8132, group: M4, tester: "IronsideXXVI, espentrydal"}
+  - {id: j715, name: 'MacBook Air 15" M4', soc: T8132, group: M4, tester: kazuhidet}
+  - {id: j773g, name: "Mac mini M4", soc: T8132, group: M4, tester: DjDeveloperr}
+  - {id: j623, name: 'iMac 24" M4 (2 ports)', soc: T8132, group: M4, tester: ""}
+  - {id: j624, name: 'iMac 24" M4 (4 ports)', soc: T8132, group: M4, tester: ""}
+  - {id: j614s, name: 'MacBook Pro 14" M4 Pro', soc: T6040, group: M4, tester: ""}
+  - {id: j773s, name: "Mac mini M4 Pro", soc: T6040, group: M4, tester: eXsoR65}
+  - {id: j614c, name: 'MacBook Pro 14" M4 Max', soc: T6041, group: M4, tester: joske}
+  - {id: j616c, name: 'MacBook Pro 16" M4 Max', soc: T6041, group: M4, tester: AxxzyWasTaken}
+  - {id: j575c, name: "Mac Studio M4 Max", soc: T6041, group: M4, tester: 7robertodantas}
   - {id: k114s, name: 'MacBook Pro 14" M5 Pro (OLED)', soc: T6050, group: M5, tester: RyanTheTide}
   - {id: j700, name: "MacBook Neo", soc: T8140, group: A18 Pro, tester: RyanTheTide}
