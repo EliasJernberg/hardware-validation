@@ -28,8 +28,8 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | SMC battery + charging (incl. charge limit) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| CPU frequency scaling (all clusters reach max, idle down) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371510574) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
-| Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3762#issuecomment-7364700508) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
+| CPU frequency scaling (all clusters reach max, idle down) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371510574) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332) | ⬜ | ⬜ |
+| Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3762#issuecomment-7364700508) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4159) | ⬜ | ⬜ |
 | Deep sleep (SoC off) + wake | [✅](https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7369638407) | [✅](https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7370687784) | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Neural Engine | [❌](https://github.com/aurora-silicon/linux/pull/3887) | [❌](https://github.com/aurora-silicon/linux/pull/3887) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4022) | ⬜ | ⬜ |
 | Video decode (AVD: H.264/HEVC/VP9/AV1) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
@@ -37,21 +37,21 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | JPEG encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | ProRes encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware scaler / colour converter (M2M) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4079) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
+| USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4079) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332) | ⬜ | ⬜ |
 | HDMI-CEC (/dev/cec0) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | SDXC card reader (PCIe GL9755) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Wired Ethernet (1GbE / 10GbE) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Wired Ethernet (1GbE / 10GbE) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ | ⬜ |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Keyboard backlight | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Camera privacy indicator LED | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/linux/pull/4075) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | NFC (Stockholm SPMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| OLED touchscreen (Kiwi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| OLED touchscreen (Kiwi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366752294) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551275) | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4051) | ⬜ | ⬜ |
 
-51 of 432 applicable cells working (8 not applicable).
+53 of 430 applicable cells working (10 not applicable).
 
 ### Not working / partial
 
@@ -67,19 +67,17 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j516s** Speakers (speakerguardd v2): speakerguardd v2 silent check passed; audible playback at safe level not yet run on main (https://github.com/aurora-silicon/linux/pull/3810#issuecomment-7343745412)
 - ⚠️ **j516s** Touch ID / SEP: SEP Touch ID works across sleep; deep sleep fix pending in #3818 (https://github.com/aurora-silicon/linux/pull/3818)
 - ❌ **j516s** Deep sleep (SoC off) + wake: #3818 v2 reset on first real cycle (https://github.com/aurora-silicon/linux/pull/3818)
-- ⚠️ **j516c** Panel refresh rates (ProMotion 120/60/... switching, no DCP crash): 27.2 stub: locked to 120 Hz via only_120hz_modes (#4049) to avoid 120->60 DCP crash; paced fixed rates pending #4059 / real fw-27 modeset (https://github.com/aurora-silicon/linux/pull/4059)
-- ❌ **j516c** External display (USB-C/TB/HDMI): 27.2 stub: all 4 dcpext0..3 (apple,t6031-dcpext) nodes status=disabled in t6031-dieX.dtsi; only internal eDP-1 exposed (https://github.com/aurora-silicon/linux/issues/4021)
+- ⚠️ **j516c** Panel refresh rates (ProMotion 120/60/... switching, no DCP crash): 27.2 stub: verified PASS on PR #4059 (3456x2234 @ 120/60/59.94/50/48/47.95 Hz seamless allow_modeset=0, 0 DCP errors); main locked to 120 Hz until #4059 merges (https://github.com/aurora-silicon/linux/pull/4059)
+- ❌ **j516c** External display (USB-C/TB/HDMI): 27.2 stub: dcpext0 disabled on main; local aura+linux prototype booted cleanly on J516c (PMP ACK, DPTX0/1, crossbar, DP-1..3 registered), awaiting attached USB-C monitor HPD=1 for live EDID/modeset/page-flip before opening PRs (https://github.com/aurora-silicon/linux/issues/4021)
 - ❌ **j516c** GPU full clocks + GL/Vulkan: 27.2 stub: #656+#4051 hand off & admit g15c 27.2 b000 (sha256 a158cd77..., 14 ADT perf states, pmgr-before==after, gfx off-0, +13 mW idle) and refuse start -524; no render node until G15C 27.2 runtime lands (https://github.com/aurora-silicon/linux/pull/4051)
 - ⚠️ **j516c** Speakers (speakerguardd v2): 27.2 stub: macaudio (AppleJ516)+cs42l84+Speaker Sense bound; aurora-speaker-upgrade keeps kernel floor (AID29 unqualified); silent check only, no audible playback run (https://github.com/aurora-silicon/linux/issues/4021)
 - ⚠️ **j516c** Headphone jack: 27.2 stub: cs42l84 rev 36 + MacBook Pro J516 Headphone Jack evdev + ALSA jack/DAC/ADC kctls bound (presence only; no headset plugged remotely) (https://github.com/aurora-silicon/linux/issues/4021)
 - ⚠️ **j516c** Bluetooth: 27.2 stub: hci_bcm4377 (hci0) Powered: yes (presence only; no device paired or transfer tested) (https://github.com/aurora-silicon/linux/issues/4021)
 - ⚠️ **j516c** Keyboard, trackpad, Force Touch: 27.2 stub: Apple MTP keyboard, multi-touch, Force Click & SMC power/lid bound, 0 MT start timeouts (presence only; no remote events injected) (https://github.com/aurora-silicon/linux/issues/4021)
 - ❌ **j516c** Touch ID / SEP: 27.2 stub: apple_sep reports no platform profile for this SoC (SEP stays disabled); fprintd fails to activate (https://github.com/aurora-silicon/linux/issues/4021)
-- ⚠️ **j516c** Sleep (s2idle) + wake: 27.2 stub: mem_sleep=[s2idle], but t6031-die0.dtsi rtc0 lacks wakealarm nvmem cells and t6031-j516c.dts lacks fw-27 sleep-*-args; unattended rtcwake not exercised (https://github.com/aurora-silicon/linux/issues/4021)
-- ❌ **j516c** Deep sleep (SoC off) + wake: 27.2 stub: apple,t6031-sleep not yet implemented in drivers/soc/apple/sleep.c or t6031-j516c.dts (mem_sleep=[s2idle] only) (https://github.com/aurora-silicon/linux/issues/4021)
+- ❌ **j516c** Deep sleep (SoC off) + wake: 27.2 stub: aura publishes aurora,s2r-mailbox, but apple,t6031-sleep (dual-bank Max PMGR, 3 CPU clusters, 8 AMCCs/32 DCSs) requires a T6031 macOS HV sleep trace for unobservable commit/retention/MCC/APCIE/wake sequences (https://github.com/aurora-silicon/linux/issues/4021)
 - ❌ **j516c** Neural Engine: 27.2 stub: no ANE device node in t6031 DT on main (no /dev/accel*); T603x ANE description/refusal tracked in #4022 (https://github.com/aurora-silicon/linux/pull/4022)
 - ⚠️ **j516c** Video decode (AVD: H.264/HEVC/VP9/AV1): 27.2 stub: AVD /dev/video12 (libva-v4l2-request-avd) H.264/VP9/AV1 1080p30 3/3 bit-exact vs sw (IRQ-proven: 120/120/62) + JPEG enc bound; Gap: ave0/ave1 disabled in t6031-peripherals.dtsi (https://github.com/aurora-silicon/linux/issues/4021)
-- ⚠️ **j516c** USB-C data, USB4/Thunderbolt: 27.2 stub: USB4/TB4 (20 Gb/s x2) live 4-stream TCP 11.88 Gbit/s J516c->Mac / 8.76 Gbit/s Mac->J516c, 4 Type-C PD ports + UDC bound; physical USB-C host peripheral needs hands (https://github.com/aurora-silicon/linux/issues/4021)
 - ❌ **j516c** Geekbench 6 GPU (Vulkan + OpenCL): 27.2 stub: no GPU render node yet (blocked on T6031 G15C 27.2 runtime after #4051) (https://github.com/aurora-silicon/linux/pull/4051)
 
 ## M4

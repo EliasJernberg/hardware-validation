@@ -76,24 +76,25 @@ features:
       all 3 clusters verified reaching exact max clocks under load and GB6'
     state: working
   cpufreq:
-    aura: 1.0.0b19-15-g8e806074
+    aura: 70d844e3
     by: acelogic
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
-    kernel: cff875630c61
-    note: 'carried from the old combined battery/charging/cpufreq row; re-confirm
-      separately. 27.2 stub: macsmc-battery 100% Full, macsmc-ac online, 4x tps6598x
-      PD ports, 3 cpufreq schedutil policies (16/16 cores)'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332
+    kernel: d0a919f1f087
+    note: '27.2 stub: apple-cpufreq schedutil 3 policies live-verified scaling to
+      max and idling down: policy0 (6P) 1092-4056 MHz, policy1 (4E) 1020-2568 MHz,
+      policy10 (6P) 1092-4056 MHz'
     state: working
   deep-sleep:
-    aura: 1.0.0b19-15-g8e806074
+    aura: 70d844e3
     by: acelogic
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332
     issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: cff875630c61
-    note: '27.2 stub: apple,t6031-sleep not yet implemented in drivers/soc/apple/sleep.c
-      or t6031-j516c.dts (mem_sleep=[s2idle] only)'
+    kernel: d0a919f1f087
+    note: '27.2 stub: aura publishes aurora,s2r-mailbox, but apple,t6031-sleep (dual-bank
+      Max PMGR, 3 CPU clusters, 8 AMCCs/32 DCSs) requires a T6031 macOS HV sleep trace
+      for unobservable commit/retention/MCC/APCIE/wake sequences'
     state: broken
   display:
     aura: 1.0.0b19-15-g8e806074
@@ -104,15 +105,22 @@ features:
     note: '27.2 stub: native 386c00000.dcp eDP-1 3456x2234@120 Hz + apple-panel-bl
       140->200->140/500, PMP+AFK clean (#654+#4049)'
     state: working
-  ext-display:
-    aura: 1.0.0b19-15-g8e806074
+  ethernet:
     by: acelogic
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    note: MacBook Pro J516c has no built-in wired Ethernet NIC
+    state: na
+  ext-display:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332
     issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: cff875630c61
-    note: '27.2 stub: all 4 dcpext0..3 (apple,t6031-dcpext) nodes status=disabled
-      in t6031-dieX.dtsi; only internal eDP-1 exposed'
+    kernel: d0a919f1f087
+    note: '27.2 stub: dcpext0 disabled on main; local aura+linux prototype booted
+      cleanly on J516c (PMP ACK, DPTX0/1, crossbar, DP-1..3 registered), awaiting
+      attached USB-C monitor HPD=1 for live EDID/modeset/page-flip before opening
+      PRs'
     state: broken
   gpu:
     aura: 1.0.0b19-15-g8e806074
@@ -165,26 +173,26 @@ features:
       (576,044 bytes, discarded); WirePlumber 99-asahi.conf hides lpai'
     state: working
   refresh:
-    aura: 1.0.0b19-15-g8e806074
+    aura: 70d844e3
     by: acelogic
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    evidence: https://github.com/aurora-silicon/linux/pull/4059#issuecomment-7370530005
     issue: https://github.com/aurora-silicon/linux/pull/4059
-    kernel: cff875630c61
-    note: '27.2 stub: locked to 120 Hz via only_120hz_modes (#4049) to avoid 120->60
-      DCP crash; paced fixed rates pending #4059 / real fw-27 modeset'
+    kernel: d0a919f1f087
+    note: '27.2 stub: verified PASS on PR #4059 (3456x2234 @ 120/60/59.94/50/48/47.95
+      Hz seamless allow_modeset=0, 0 DCP errors); main locked to 120 Hz until #4059
+      merges'
     state: partial
   s2idle:
-    aura: 1.0.0b19-15-g8e806074
+    aura: 70d844e3
     by: acelogic
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: cff875630c61
-    note: '27.2 stub: mem_sleep=[s2idle], but t6031-die0.dtsi rtc0 lacks wakealarm
-      nvmem cells and t6031-j516c.dts lacks fw-27 sleep-*-args; unattended rtcwake
-      not exercised'
-    state: partial
+    evidence: https://github.com/aurora-silicon/linux/pull/4159
+    kernel: d0a919f1f087
+    note: '27.2 stub (PR #4159): PMU chapel RTC wakealarm IRQ 2 + 2/2 unattended rtcwake
+      -m freeze -s 15 (17 s, success=2 fail=0); eDP-1/backlight/NVMe/TB/Wi-Fi/BT/USB-C
+      hub restored cleanly, 0 faults'
+    state: working
   speakers:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
@@ -206,17 +214,21 @@ features:
     note: '27.2 stub: apple_sep reports no platform profile for this SoC (SEP stays
       disabled); fprintd fails to activate'
     state: broken
-  usb:
-    aura: 1.0.0b19-15-g8e806074
+  touchscreen:
     by: acelogic
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: cff875630c61
-    note: '27.2 stub: USB4/TB4 (20 Gb/s x2) live 4-stream TCP 11.88 Gbit/s J516c->Mac
-      / 8.76 Gbit/s Mac->J516c, 4 Type-C PD ports + UDC bound; physical USB-C host
-      peripheral needs hands'
-    state: partial
+    note: MacBook Pro J516c has no touchscreen
+    state: na
+  usb:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332
+    kernel: d0a919f1f087
+    note: '27.2 stub: USB4/TB4 (20 Gb/s x2) 4-stream TCP 11.88/8.76 Gbit/s + physical
+      USB-C host peripheral (0bda:5411 USB 2.1 hub on Left-Back USB-C) enumerated
+      on xhci-hcd and intact across s2idle'
+    state: working
   video:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
