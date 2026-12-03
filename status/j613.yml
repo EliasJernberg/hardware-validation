@@ -52,6 +52,16 @@ features:
     kernel: 110d84f8
     note: 27.2 stub, default cmdline, greeter+session up, 0 failed units
     state: working
+  cam-privacy-led:
+    aura: 1.0.0b19-gdfe97a4b
+    by: satchlj
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390
+    issue: https://github.com/aurora-silicon/linux/issues/4111
+    kernel: 585ac4ae570e
+    note: no camera privacy LED or apple,camera-indicator wired in t8122-j613.dts
+      yet (#4111)
+    state: broken
   camera:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -93,11 +103,11 @@ features:
     aura: 1.0.0b19-gdfe97a4b
     by: satchlj
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/aura/pull/659
-    kernel: 6985e45a
-    note: '27.2 default cmdline (#3760 + aura#659 merged dfe97a4b): mem_sleep=s2idle
-      [deep], 5/5 hardware deep sleeps (boot object resumes 0->5, wake NUB.SPMI0.SW3),
-      CPUs 0-7, Borealis/Wi-Fi/BT/audio/SEP xART diff 0, 0 faults'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390
+    kernel: 585ac4ae570e
+    note: '6/6 consecutive hardware deep-sleep cycles (boot object resumes 0 -> 6,
+      wake source NUB.SPMI0.SW3) on merged aura#659 (dfe97a4b) + main: BT/Wi-Fi/audio/Borealis/SEP
+      XART_LIST_DIFF=0, 0 failed units, 0 faults'
     state: working
   display:
     aura: 1.0.0b18-g16648d69
@@ -130,6 +140,16 @@ features:
     date: '2026-12-03'
     note: MacBook Air panel is not an XDR/HDR display
     state: na
+  headphones:
+    aura: 1.0.0b19-gdfe97a4b
+    by: satchlj
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390
+    kernel: 585ac4ae570e
+    note: CS42L84 rev 36 + MacBook Air J613 Headphone Jack (/dev/input/event5) probe
+      cleanly, SW_HEADPHONE_INSERT=False (nothing plugged); physical headset not yet
+      tested
+    state: partial
   input:
     aura: 1.0.0b18-g16648d69
     by: satchlj
