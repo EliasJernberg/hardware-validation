@@ -1,5 +1,8 @@
 # Status for j516c. Edit with tools/hv set; history: git log -p status/j516c.yml
 features:
+  deep-sleep:
+    date: '2026-12-03'
+    state: untested
   display:
     aura: 1.0.0b19
     by: acelogic

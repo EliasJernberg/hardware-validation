@@ -24,7 +24,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Touch ID / SEP | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Battery, charging, cpufreq | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3762#issuecomment-7364700508) | ⬜ | ⬜ | ⬜ | ⬜ |
-| Deep sleep (SoC off) + wake | [⚠️](https://github.com/aurora-silicon/linux/pull/4037) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | ⬜ | ⬜ | ⬜ |
+| Deep sleep (SoC off) + wake | [⚠️](https://github.com/aurora-silicon/linux/pull/4037) | [⚠️](https://github.com/aurora-silicon/linux/pull/3760) | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/3818) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Neural Engine | [❌](https://github.com/aurora-silicon/linux/pull/3887) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Video decode/encode (AVD/AVE) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -36,6 +36,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j613** Deep sleep (SoC off) + wake: 2 consecutive committed deep cycles PASS at 9ccc8a20bfed (#4037, resumes 0->1->2, xART diff 0); pending #4037 + #3760 merge (https://github.com/aurora-silicon/linux/pull/4037)
 - ❌ **j613** Neural Engine: no /dev/accel* on main yet; T8122 ANE enablement tracked in #3887 (https://github.com/aurora-silicon/linux/pull/3887)
 - ⚠️ **j613** USB-C data, USB4/Thunderbolt: Type-C PD 2.0 (port0-2), phy-apple-atc, thunderbolt-apple-acio bound; physical USB4/TB peripheral row on 27.2 pending (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525)
+- ⚠️ **j615** Deep sleep (SoC off) + wake: 2/2 committed deep PASS with #4037; default-on needs #3760 (https://github.com/aurora-silicon/linux/pull/3760)
 - ⚠️ **j516s** Speakers (speakerguardd v2): speakerguardd v2 silent check passed; audible playback at safe level not yet run on main (https://github.com/aurora-silicon/linux/pull/3810#issuecomment-7343745412)
 - ⚠️ **j516s** Touch ID / SEP: SEP Touch ID works across sleep; deep sleep fix pending in #3818 (https://github.com/aurora-silicon/linux/pull/3818)
 - ❌ **j516s** Deep sleep (SoC off) + wake: #3818 v2 reset on first real cycle (https://github.com/aurora-silicon/linux/pull/3818)

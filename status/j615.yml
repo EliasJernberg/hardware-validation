@@ -8,6 +8,15 @@ features:
     kernel: 9177b2d4
     note: nightly 2026-12-03 full row
     state: working
+  deep-sleep:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/4037#issuecomment-7366082555
+    issue: https://github.com/aurora-silicon/linux/pull/3760
+    kernel: 9ccc8a20bfed
+    note: '2/2 committed deep PASS with #4037; default-on needs #3760'
+    state: partial
   display:
     aura: 1.0.0b19
     by: RyanTheTide
