@@ -40,9 +40,9 @@ features:
     date: '2026-12-03'
     evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
     kernel: cff875630c61+4056+4057
-    note: 'hci_bcm4377 powered, scan found 14 devices; no device paired. UP across
-      s2idle in an earlier row: https://github.com/aurora-silicon/linux/pull/3763#issuecomment-7364700958'
-    state: partial
+    note: hci_bcm4377 powered, scan found 14 devices (no device paired); UP RUNNING
+      across s2idle in linux PR 3763 comment 7364700958
+    state: working
   boot:
     aura: 1.0.0b17
     by: djdevsbot
