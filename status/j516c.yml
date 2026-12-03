@@ -10,6 +10,15 @@ features:
     note: '27.2 stub: no ANE device node in t6031 DT on main (no /dev/accel*); T603x
       ANE description/refusal tracked in #4022'
     state: broken
+  battery:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    kernel: cff875630c61
+    note: '27.2 stub: macsmc-battery 100% Full, macsmc-ac online, 4x tps6598x PD ports,
+      3 cpufreq schedutil policies (16/16 cores)'
+    state: working
   bench-gpu:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
@@ -20,6 +29,16 @@ features:
     note: '27.2 stub: no GPU render node yet (blocked on T6031 G15C 27.2 runtime after
       #4051)'
     state: broken
+  bluetooth:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: cff875630c61
+    note: '27.2 stub: hci_bcm4377 (hci0) Powered: yes (presence only; no device paired
+      or transfer tested)'
+    state: partial
   boot:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
@@ -39,8 +58,15 @@ features:
       frames streamed live to /dev/null rc=0'
     state: working
   deep-sleep:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
     date: '2026-12-03'
-    state: untested
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: cff875630c61
+    note: '27.2 stub: apple,t6031-sleep not yet implemented in drivers/soc/apple/sleep.c
+      or t6031-j516c.dts (mem_sleep=[s2idle] only)'
+    state: broken
   display:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
@@ -91,6 +117,16 @@ features:
     note: '27.2 stub: cs42l84 rev 36 + MacBook Pro J516 Headphone Jack evdev + ALSA
       jack/DAC/ADC kctls bound (presence only; no headset plugged remotely)'
     state: partial
+  input:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: cff875630c61
+    note: '27.2 stub: Apple MTP keyboard, multi-touch, Force Click & SMC power/lid
+      bound, 0 MT start timeouts (presence only; no remote events injected)'
+    state: partial
   mics:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
@@ -109,6 +145,17 @@ features:
     kernel: cff875630c61
     note: '27.2 stub: locked to 120 Hz via only_120hz_modes (#4049) to avoid 120->60
       DCP crash; paced fixed rates pending #4059 / real fw-27 modeset'
+    state: partial
+  s2idle:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: cff875630c61
+    note: '27.2 stub: mem_sleep=[s2idle], but t6031-die0.dtsi rtc0 lacks wakealarm
+      nvmem cells and t6031-j516c.dts lacks fw-27 sleep-*-args; unattended rtcwake
+      not exercised'
     state: partial
   speakers:
     aura: 1.0.0b19-15-g8e806074
@@ -131,6 +178,17 @@ features:
     note: '27.2 stub: apple_sep reports no platform profile for this SoC (SEP stays
       disabled); fprintd fails to activate'
     state: broken
+  usb:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: cff875630c61
+    note: '27.2 stub: USB4/TB4 (20 Gb/s x2) live 4-stream TCP 11.88 Gbit/s J516c->Mac
+      / 8.76 Gbit/s Mac->J516c, 4 Type-C PD ports + UDC bound; physical USB-C host
+      peripheral needs hands'
+    state: partial
   video:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
@@ -150,4 +208,13 @@ features:
     kernel: cff875630c61
     note: '27.2 stub: vrr_capable=1, VRR_ENABLED 0<->1 & VRR+HDR atomic rc=0 (no modeset),
       240 Hz-tick ProMotion cadence verified 26.7-120 Hz (EDID floor 47 Hz until #4059)'
+    state: working
+  wifi:
+    aura: 1.0.0b19-15-g8e806074
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    kernel: cff875630c61
+    note: '27.2 stub: wld0 (brcmfmac, BCM4388/4) 5 GHz 80 MHz HE-MCS 11 (1200.9 MBit/s
+      TX/RX, -34 dBm), gateway ping 3/3'
     state: working
