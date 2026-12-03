@@ -80,21 +80,24 @@ features:
       hwmon
     state: working
   crypto-aes:
-    aura: 1.0.0b18-g16648d69
+    aura: 1.0.0b19-gdfe97a4b
     by: satchlj
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/pull/4075
-    kernel: 6f9c47e7
-    note: 'apple,t8122-aes (#4075 merged 6f9c47e7): 2a100c000.crypto ecb/cbc/ctr-aes-apple-sio
-      selftest PASS, dm-crypt 6/6 modes bit-exact vs aes-ce (41,344 req / 21.17 MiB,
-      0 err), ps_aes off-0 idle + post-sleep CBC-256 PASS, 0 DART faults'
+    evidence: https://github.com/aurora-silicon/linux/pull/4182
+    kernel: dfa11ad4cd95
+    note: 'apple,t8122-aes (#4075 + #4182 merged dfa11ad4 42-bit DMA v5): 2a100c000.crypto
+      ecb/cbc/ctr selftest PASS, 6/6 dm-crypt modes bit-exact vs aes-ce + post-deep-sleep
+      CBC-256 (33,152 req / 16.97 MB, 0 err), ps_aes off-0, 0 DART faults'
     state: working
   deep-sleep:
+    aura: 1.0.0b19-gdfe97a4b
+    by: satchlj
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7369638407
-    note: '27.2 default cmdline (#3760 merged 6985e45a): mem_sleep=s2idle [deep],
-      3/3 deep sleeps resumes 0->1->2->3 + 1/1 s2idle, Borealis/audio/Wi-Fi/0 faults/0
-      xART diffs'
+    evidence: https://github.com/aurora-silicon/aura/pull/659
+    kernel: 6985e45a
+    note: '27.2 default cmdline (#3760 + aura#659 merged dfe97a4b): mem_sleep=s2idle
+      [deep], 5/5 hardware deep sleeps (boot object resumes 0->5, wake NUB.SPMI0.SW3),
+      CPUs 0-7, Borealis/Wi-Fi/BT/audio/SEP xART diff 0, 0 faults'
     state: working
   display:
     aura: 1.0.0b18-g16648d69
@@ -104,6 +107,11 @@ features:
     kernel: 110d84f8
     note: 28ec00000.dcp eDP 2560x1664 + apple-panel-bl 168/525 write/readback PASS
     state: working
+  ethernet:
+    by: satchlj
+    date: '2026-12-03'
+    note: MacBook Air has no wired Ethernet port
+    state: na
   gpu:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -113,6 +121,11 @@ features:
     note: aurora-g16 G15G C0, limit=S8 1338 MHz, Borealis 1.4.363, glmark2 2070 FPS,
       0 faults
     state: working
+  hdmi-cec:
+    by: satchlj
+    date: '2026-12-03'
+    note: MacBook Air has no built-in HDMI port
+    state: na
   hdr:
     date: '2026-12-03'
     note: MacBook Air panel is not an XDR/HDR display
@@ -126,6 +139,24 @@ features:
     note: dockchannel-hid keyboard, multi-touch trackpad, Force Click, and MTP haptic
       actuator bound
     state: working
+  jpeg:
+    aura: 1.0.0b19-gdfe97a4b
+    by: satchlj
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276
+    issue: https://github.com/aurora-silicon/linux/issues/4101
+    kernel: 6985e45a
+    note: both engines (/dev/video10 + /dev/video11) encode 720p NV12+NV16 Y 42.93
+      dB, jpg off-0, 0 faults; no hardware decode path (#4101)
+    state: partial
+  kbd-backlight:
+    aura: 1.0.0b19-gdfe97a4b
+    by: satchlj
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276
+    kernel: 6985e45a
+    note: kbd_backlight 64/255/128/0 write+readback PASS, aurora-kbd-light active
+    state: working
   mics:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -134,6 +165,30 @@ features:
     kernel: 110d84f8
     note: apple_aop HPAI/LPAI; PipeWire default effect_output.j613-mic, lpai hidden
       via 99-asahi.conf
+    state: working
+  nfc:
+    by: satchlj
+    date: '2026-12-03'
+    note: MacBook Air has no Stockholm NFC
+    state: na
+  power-profiles:
+    aura: 1.0.0b19-gdfe97a4b
+    by: satchlj
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276
+    kernel: 6985e45a
+    note: power-profiles-daemon switches balanced <-> power-saver (P-cluster 4056
+      -> 2424 MHz and back); only balanced + power-saver offered, no performance profile
+    state: partial
+  prores:
+    aura: 1.0.0b19-gdfe97a4b
+    by: satchlj
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276
+    kernel: 6985e45a
+    note: 'apple-prores (/dev/video13 enc + /dev/video14 dec): 720p NV16->PRES->NV16
+      HW decode Y 69.62 dB, ffmpeg decode Y 66.05 dB, scodec/scodec_stream off-0,
+      0 faults'
     state: working
   refresh:
     date: '2026-12-03'
@@ -148,6 +203,40 @@ features:
     note: default cmdline [s2idle], rtcwake -s 10 PASS (success=1 fail=0, 0 failed
       units, 0 faults)
     state: working
+  scaler:
+    aura: 1.0.0b19-gdfe97a4b
+    by: satchlj
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/4183
+    kernel: 585ac4ae570e
+    note: 'apple,t8122-scaler (#4183 merged 585ac4ae): /dev/video16 hw_version=16,
+      1080p NV12/P010/AL8V bit-exact + BX24 BT.709, deep-sleep wake + reload PASS,
+      msr_ase_core/msr/aft0 off-0'
+    state: working
+  sdcard:
+    by: satchlj
+    date: '2026-12-03'
+    note: MacBook Air has no SDXC card reader
+    state: na
+  sensors-aop:
+    aura: 1.0.0b19-gdfe97a4b
+    by: satchlj
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276
+    kernel: 6985e45a
+    note: '4/4 AOP IIO sensors live: als-temp (21.4 C), lid angle (las), ALS (illuminance
+      + color temp), devmotion6 (6-axis IMU quaternion)'
+    state: working
+  smc:
+    aura: 1.0.0b19-gdfe97a4b
+    by: satchlj
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276
+    kernel: 6985e45a
+    note: macsmc_hwmon 22 temps + 3 powers (fanless), macsmc_ac/battery, power/lid
+      input event4, apple-pmu-rtc (/dev/rtc1) 5/5 deep-sleep wakes; physical lid/power-button
+      press needs hands
+    state: partial
   speakers:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -166,6 +255,11 @@ features:
     note: apple_sep xart_guard=1, 0 refused, enrolled identity restored, survives
       deep sleep (xART diff 0)
     state: working
+  touchscreen:
+    by: satchlj
+    date: '2026-12-03'
+    note: MacBook Air has no touchscreen
+    state: na
   usb:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -184,6 +278,17 @@ features:
     note: AVE 720p30 H.264 HW encode (7.36x) -> AVD v4l2slh264dec HW decode (12.4
       ms EOS) round-trip PASS
     state: working
+  video-enc:
+    aura: 1.0.0b19-gdfe97a4b
+    by: satchlj
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276
+    issue: https://github.com/aurora-silicon/linux/issues/4105
+    kernel: 6985e45a
+    note: 'apple-ave (/dev/video15): 1080p30 H.264 Y 41.28 dB, HEVC 8-bit Y 43.42
+      dB, HEVC 10-bit P010 ffmpeg decode PASS, venc_* off-0, 0 faults; no MCTF pre-filter
+      on T8122 (#4105)'
+    state: partial
   vrr:
     date: '2026-12-03'
     note: MacBook Air panel has no variable refresh
