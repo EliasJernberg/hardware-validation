@@ -301,10 +301,11 @@ features:
     note: video-encoder@2cd100000 is disabled in the DT, no encoder device
     state: broken
   wifi:
-    aura: 1.0.0b17
-    by: djdevsbot
-    date: '2026-12-02'
-    evidence: https://github.com/aurora-silicon/linux/pull/3818#issuecomment-7343840467
-    kernel: 973ced809eba
-    note: brcmfmac Wi-Fi associated and active
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    kernel: cff875630c61+4056+4057
+    note: 5 GHz 80 MHz 866.7 Mbit/s link; TCP 4 streams out 203-218, in 106-188 Mbit/s
+      with the peer on the same AP
     state: working
