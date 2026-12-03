@@ -76,14 +76,13 @@ features:
       macsmc-battery 100% Full, AC online; cpufreq 2 policies schedutil
     state: working
   deep-sleep:
-    aura: 1.0.0b19
+    aura: 1.0.0b19-23-gdfe97a4b
     by: RyanTheTide
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7370687784
-    issue: https://github.com/aurora-silicon/linux/pull/4076
-    kernel: 19dbc9dbb395
-    note: 'default cmdline: mem_sleep s2idle [deep], 3 committed deep + 1 s2idle PASS
-      with the J615 apple,sleep-tested DTB that #4076 (merged) puts on main'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377621066
+    kernel: dbfe45ac89b6
+    note: 'tips: default deep (#3760/#4076) 3/3 + s2idle on main dbfe45ac + aura main
+      with #659; aura #639 without #659 cold-boots on wake (aura#659 A/B)'
     state: working
   display:
     aura: 1.0.0b18
