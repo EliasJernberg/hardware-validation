@@ -3,10 +3,12 @@ features:
   ane:
     by: RyanTheTide
     date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/3887
     issue: https://github.com/aurora-silicon/linux/pull/3887
-    kernel: d1ae4f29
-    note: 'no /dev/accel; H16 stage program refused -95 (missing dma-coherent); #3887'
-    state: broken
+    kernel: 779176a8
+    note: 'PASS with #3887 (not merged): H15 accel0, add/mul exact 0 ulp ~105 us p50,
+      0 DART faults; on main it fails (-95)'
+    state: partial
   battery:
     aura: 1.0.0b18
     by: RyanTheTide
