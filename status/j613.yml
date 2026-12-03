@@ -71,15 +71,12 @@ features:
     note: 8/8 cores online (4P 4.056 GHz + 4E 2.748 GHz verified live peak via cpu-x/lscpu/cpufreq)
     state: working
   deep-sleep:
-    aura: 1.0.0b18-g16648d69
-    by: satchlj
-    date: '2026-12-02'
-    evidence: https://github.com/aurora-silicon/linux/pull/4037#issuecomment-7367653997
-    issue: https://github.com/aurora-silicon/linux/pull/3760
-    kernel: 8660886a8e42
-    note: '2/2 committed deep sleep PASS on J613 27.2 at #4037 exact head 8660886a8e42
-      (resumes 0->1->2, 0 faults); default-on needs #3760'
-    state: partial
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/pull/3760#issuecomment-7369638407
+    note: '27.2 default cmdline (#3760 merged 6985e45a): mem_sleep=s2idle [deep],
+      3/3 deep sleeps resumes 0->1->2->3 + 1/1 s2idle, Borealis/audio/Wi-Fi/0 faults/0
+      xART diffs'
+    state: working
   display:
     aura: 1.0.0b18-g16648d69
     by: satchlj
