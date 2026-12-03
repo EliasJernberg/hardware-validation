@@ -8,6 +8,14 @@ features:
     kernel: cff875630c61+4056+4057
     note: Geekbench 6.7.1 AArch64, AC, idle; receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
     state: working
+  bench-gpu:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-03'
+    evidence: https://browser.geekbench.com/v6/compute/7001188
+    kernel: cff875630c61+4056+4057
+    note: GB 6.7.1 Vulkan done on Mesa f4a749126043; OpenCL not run; receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    state: partial
   bluetooth:
     aura: 1.0.0b17
     by: djdevsbot
