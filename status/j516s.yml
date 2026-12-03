@@ -40,11 +40,14 @@ features:
     note: Internal eDP display + backlight brightness
     state: working
   gpu:
+    aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
     date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7363854136
-    kernel: 622a059b
-    note: S8 1380 MHz, 3970 GFLOP/s
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    kernel: cff875630c61+4056+4057
+    note: 'Borealis aurora-wip f4a749126043: api.smoke 8/8 + 3 CTS lists 0 fails,
+      gpubench 23/23 valid, S8, 0 faults, recoveries 0 (12-03, main cff875630c61 +
+      #4056 + #4057)'
     state: working
   s2idle:
     aura: 1.0.0b17
