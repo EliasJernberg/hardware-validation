@@ -51,7 +51,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Deep sleep (SoC off) + wake | `deep-sleep` | 0/11 | 1/12 | 3/12 | 2/12 | 0/14 | 0/3 | 0/1 |
 | Reboot, power off, watchdog | `reboot` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | Boot NVRAM: set startup disk, reboot to macOS / recovery | `nvram` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |
-| Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | `nvme` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |
+| Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | `nvme` | 0/11 | 0/12 | 1/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | Neural Engine | `ane` | 0/11 | 0/12 | 2/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | `video` | 0/11 | 2/12 | 3/12 | 2/12 | 1/14 | 0/3 | 1/1 |
 | AV1 hardware decode (M3 / A18 Pro and later) (only j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `av1` |  |  | 1/12 | 0/12 | 0/14 | 0/3 | 0/1 |

@@ -246,6 +246,15 @@ features:
     note: '27.2 stub: no Stockholm NFC DT node, /dev/nfc* device, or driver bound
       (#4112)'
     state: broken
+  nvme:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
+    kernel: eda745a42a74
+    note: '27.2 stub: nvme-apple 34dcc0000.nvme (RTKit v12, APPLE SSD AP2048Z): 4.5
+      GB/s direct read, fstrim 448.2 GiB rc=0, clean across s2idle cycles (#4159)'
+    state: working
   power-profiles:
     aura: 70d844e3
     by: acelogic
