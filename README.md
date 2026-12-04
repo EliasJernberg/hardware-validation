@@ -183,7 +183,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Camera | [✅](https://github.com/aurora-silicon/linux/issues/4094) |
 | Wi-Fi | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
 | Bluetooth | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
-| Keyboard, trackpad, Force Touch | ⬜ |
+| Keyboard, trackpad, Force Touch | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
 | Touch ID / SEP | ⬜ |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ |
 | SMC battery + charging (incl. charge limit) | ⬜ |
@@ -211,7 +211,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-7 of 38 applicable cells working (2 not applicable).
+8 of 38 applicable cells working (2 not applicable).
 
 ### Not working / partial
 
