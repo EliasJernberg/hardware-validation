@@ -135,7 +135,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/linux/issues/4105) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/linux/issues/4101) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/linux/issues/4094) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Hardware scaler / colour converter (M2M) | [⚠️](4094) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Hardware scaler / colour converter (M2M) | [⚠️](4094) | [⚠️](https://github.com/aurora-silicon/linux/issues/4102) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | HDMI-CEC (/dev/cec0) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | SDXC card reader (PCIe GL9755) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -161,6 +161,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j616s** Hardware scaler / colour converter (M2M): scales (11/11 at requested size, PSNR as PR) with unmerged linux#4165; main still converts only (4094)
 - ⚠️ **j713** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264 55.3 dB; HEVC 43.2 dB but duplicate pts (2 extra frames on decode); MCTF not checked (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log)
 - ⚠️ **j713** JPEG encode + decode (hardware): hardware encode 39.5 dB; no hardware decode node exposed (both apple-jpeg nodes encode) (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log)
+- ⚠️ **j713** Hardware scaler / colour converter (M2M): converts but ignores the CAPTURE size (640x360 -> 320x180 returns 640x360); scaling is linux#4165 (https://github.com/aurora-silicon/linux/issues/4102)
 - ❌ **j773g** Deep sleep (SoC off) + wake: refused on main: no ANS PCIe windows (#4007), no display-power on dcpext0/1 (https://github.com/aurora-silicon/linux/pull/4007)
 - ❌ **j614s** Deep sleep (SoC off) + wake: node disabled; 26.6.2 test of the bare node reset the Mac, #4158 carries the rest of the J616s wiring (https://github.com/aurora-silicon/linux/pull/4158)
 
