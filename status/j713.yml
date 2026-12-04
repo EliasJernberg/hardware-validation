@@ -142,6 +142,15 @@ features:
     kernel: e7015fb2d11e
     note: no SD card reader
     state: na
+  sensors-aop:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: ALS lux, lid angle, accel, gyro, device-motion quaternion, ALS temp all
+      live
+    state: working
   smc:
     aura: 1.0.0b18
     by: RyanTheTide
