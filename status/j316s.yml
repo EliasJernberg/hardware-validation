@@ -1,5 +1,13 @@
 # Status for j316s. Edit with tools/hv set; history: git log -p status/j316s.yml
 features:
+  battery:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: capacity/status/cycles read; charge limit 80 set and restored
+    state: working
   boot:
     aura: 1.0.0b19
     by: RyanTheTide
