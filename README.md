@@ -45,7 +45,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Keyboard backlight | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406) | ⬜ | ⬜ |
 | Camera privacy indicator LED | [✅](https://github.com/aurora-silicon/linux/pull/4201) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4111) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4111) | ⬜ | ⬜ |
 | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/linux/pull/4182) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4103) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4103) | ⬜ | ⬜ |
-| NFC (Stockholm SPMI) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4112) | ⬜ | ⬜ | ⬜ | ⬜ |
+| NFC (Stockholm SPMI) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4112) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4112) | ⬜ | ⬜ |
 | OLED touchscreen (Kiwi) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ | ➖ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366752294) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551704) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551275) | ⬜ | ⬜ |
@@ -117,6 +117,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j516c** Keyboard backlight: 27.2 stub: white:kbd_backlight (max 255) write/readback 0/64/255/128/0 exact, aurora-kbd-light 0.1.0-6 active on ALS+lid; physical LED not visually verified remotely (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406)
 - ❌ **j516c** Camera privacy indicator LED: 27.2 stub: no camera privacy indicator LED device in /sys/class/leds/ or DT (#4111) (https://github.com/aurora-silicon/linux/issues/4111)
 - ❌ **j516c** Hardware AES crypto engine (apple-aes): 27.2 stub: crypto@39100c000 (apple,t6031-aes) present in DT, but apple-aes lacks T6031 match on main; unbound (#4103) (https://github.com/aurora-silicon/linux/issues/4103)
+- ❌ **j516c** NFC (Stockholm SPMI): 27.2 stub: no Stockholm NFC DT node, /dev/nfc* device, or driver bound (#4112) (https://github.com/aurora-silicon/linux/issues/4112)
 - ❌ **j516c** Geekbench 6 GPU (Vulkan + OpenCL): 27.2 stub: no GPU render node yet (blocked on T6031 G15C 27.2 runtime after #4051) (https://github.com/aurora-silicon/linux/pull/4051)
 
 ## M4
