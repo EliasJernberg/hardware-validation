@@ -48,6 +48,13 @@ features:
     kernel: e7109a0e77bd
     note: 'M4 tip row: linux main e7109a0e + aura main 70d844e3 own DTB, 27.2'
     state: working
+  refresh:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    kernel: e7015fb2d11e
+    note: 60 Hz panel, no ProMotion on the MacBook Air
+    state: na
   s2idle:
     aura: 1.0.0b19-g70d844e3
     by: RyanTheTide
