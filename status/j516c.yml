@@ -396,6 +396,17 @@ features:
       USB-C host peripheral (0bda:5411 USB 2.1 hub on Left-Back USB-C) enumerated
       on xhci-hcd and intact across s2idle'
     state: working
+  usb-pd:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: eda745a42a74
+    note: '27.2 stub: 4x tps6598x bound, 2 live USB-PD contracts (port2 LG display
+      043e:9c18 PD+VCONN+DP alt-mode, port3 Dell hub 413c:b070 PD, macsmc-ac 65 W
+      limit); per-port swap/fast-charge ramp not physically tested remotely'
+    state: partial
   video:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
