@@ -129,14 +129,14 @@ features:
       did not hand them over; no monitor attached'
     state: broken
   gpu:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    kernel: cff875630c61+4056+4057
-    note: 'Borealis aurora-wip f4a749126043: api.smoke 8/8 + 3 CTS lists 0 fails,
-      gpubench 23/23 valid, S8, 0 faults, recoveries 0 (12-03, main cff875630c61 +
-      #4056 + #4057)'
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401877789
+    kernel: 35ddf947b124
+    note: 'Borealis aurora-wip 2a823d9921ed: vkcube + gpubench 14/14 ok, 0 bad CRCs,
+      0 faults/recoveries pre- and post-4 deep + s2idle + 120s hold (render.deferred
+      2990/5850 -> 2960/5780 fps, copy.bw 52.01/61.74 -> 51.00/61.74 GB/s)'
     state: working
   hdmi-cec:
     aura: 1.0.0b17-g683a128b
