@@ -4,7 +4,7 @@
   hv set <board> <feature> <working|partial|broken|untested> --evidence URL [--issue URL]
          [--kernel SHA] [--aura VER] [--note TEXT] [--by NAME] [--push]
   hv show [board]
-  hv render            # rewrite README.md from status/*.yml
+  hv render            # rewrite README.md, Features.md and Series/*.md from status/*.yml
   hv check             # validate every status file (CI runs this)
 
 Rules: 'working' and 'partial' need --evidence (a receipt: PR comment, issue, log).
@@ -99,39 +99,100 @@ def cell(e):
     return f"[{icon}]({link})" if link else icon
 
 
-def render():
-    bl, fl = boards(), features()
-    out = ["# Aurora hardware validation board", "",
-           "Live status of every feature on every Mac, written by the team's agents and people as rows run.",
-           "", "✅ working · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested · ➖ not applicable (this Mac lacks the hardware). Click a mark for the receipt.",
-           "", "Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIBUTING.md). "
-           "Every change is a commit, so `git log -p status/<board>.yml` shows the history.", ""]
-    groups = []
-    for b in bl:
-        if b["group"] not in groups:
-            groups.append(b["group"])
-    for g in groups:
-        gb = [b for b in bl if b["group"] == g]
-        st = {b["id"]: read_status(b["id"]) for b in gb}
-        out += [f"## {g}", ""]
-        out.append("| Feature | " + " | ".join(f"{b['name']}<br>`{b['id']}` {b['soc']}" for b in gb) + " |")
-        out.append("|---|" + "---|" * len(gb))
-        for f in fl:
-            if not any(applies(f, b["id"]) for b in gb):
+LEGEND = ("✅ working · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested · "
+          "➖ not applicable (this Mac lacks the hardware). Click a mark for the receipt.")
+
+
+def series_list():
+    """Series in natural order (M1, M2, ... then others), from boards.yml groups."""
+    seen = []
+    for b in boards():
+        if b["group"] not in seen:
+            seen.append(b["group"])
+    def key(g):
+        return (0, int(g[1:])) if g[:1] == "M" and g[1:].isdigit() else (1, g)
+    return sorted(seen, key=key)
+
+
+def series_file(g):
+    return "Series/" + g.replace(" ", "-") + ".md"
+
+
+def series_counts(g):
+    gb = [b for b in boards() if b["group"] == g]
+    st = {b["id"]: read_status(b["id"]) for b in gb}
+    cells = [(b, f) for b in gb for f in features() if applies(f, b["id"])]
+    done = sum(1 for b, f in cells if (st[b["id"]].get(f["id"]) or {}).get("state") == "working")
+    na = sum(1 for b, f in cells if (st[b["id"]].get(f["id"]) or {}).get("state") == "na")
+    return gb, st, cells, done, na
+
+
+def render_series(g):
+    fl = features()
+    gb, st, cells, done, na = series_counts(g)
+    out = [f"# {g} series", "", f"[Back to the board](../README.md) · [All features](../Features.md)", "", LEGEND, ""]
+    out.append("| Feature | " + " | ".join(f"{b['name']}<br>`{b['id']}` {b['soc']}" for b in gb) + " |")
+    out.append("|---|" + "---|" * len(gb))
+    for f in fl:
+        if not any(applies(f, b["id"]) for b in gb):
+            continue
+        out.append(f"| {f['name']} | " + " | ".join(cell(st[b["id"]].get(f["id"])) if applies(f, b["id"]) else "" for b in gb) + " |")
+    out += ["", f"{done} of {len(cells) - na} applicable cells working ({na} not applicable).", ""]
+    broken = [(b, f, st[b["id"]][f["id"]]) for b, f in cells
+              if (st[b["id"]].get(f["id"]) or {}).get("state") in ("broken", "partial")]
+    if broken:
+        out += ["## Not working / partial", ""]
+        for b, f, e in broken:
+            note = f": {e['note']}" if e.get("note") else ""
+            out.append(f"- {STATES[e['state']]} **{b['id']}** {f['name']}{note} ({e.get('issue') or e.get('evidence')})")
+        out.append("")
+    return "\n".join(out)
+
+
+def render_features():
+    bl, fl, sl = boards(), features(), series_list()
+    out = ["# Tracked features", "", "[Back to the board](README.md)", "",
+           "Every feature the board tracks, and which series it applies to. A series only shows the features "
+           "its Macs have (for example the OLED touchscreen exists only on the M5 Pro OLED MacBook Pros). "
+           "Cells: working / applicable Macs in that series.", ""]
+    out.append("| Feature | id | " + " | ".join(f"[{g}]({series_file(g)})" for g in sl) + " |")
+    out.append("|---|---|" + "---|" * len(sl))
+    for f in fl:
+        row = []
+        for g in sl:
+            gb = [b for b in bl if b["group"] == g and applies(f, b["id"])]
+            if not gb:
+                row.append("")
                 continue
-            out.append(f"| {f['name']} | " + " | ".join(cell(st[b["id"]].get(f["id"])) if applies(f, b["id"]) else "" for b in gb) + " |")
-        cells = [(b, f) for b in gb for f in fl if applies(f, b["id"])]
-        done = sum(1 for b, f in cells if (st[b["id"]].get(f["id"]) or {}).get("state") == "working")
-        na = sum(1 for b, f in cells if (st[b["id"]].get(f["id"]) or {}).get("state") == "na")
-        out += ["", f"{done} of {len(cells) - na} applicable cells working ({na} not applicable).", ""]
-        broken = [(b, f, st[b["id"]][f["id"]]) for b, f in cells
-                  if (st[b["id"]].get(f["id"]) or {}).get("state") in ("broken", "partial")]
-        if broken:
-            out += ["### Not working / partial", ""]
-            for b, f, e in broken:
-                note = f": {e['note']}" if e.get("note") else ""
-                out.append(f"- {STATES[e['state']]} **{b['id']}** {f['name']}{note} ({e.get('issue') or e.get('evidence')})")
-            out.append("")
+            w = sum(1 for b in gb if (read_status(b["id"]).get(f["id"]) or {}).get("state") == "working")
+            row.append(f"{w}/{len(gb)}")
+        only = f" (only {', '.join(f['boards'])})" if f.get("boards") else ""
+        out.append(f"| {f['name']}{only} | `{f['id']}` | " + " | ".join(row) + " |")
+    return "\n".join(out) + "\n"
+
+
+def render():
+    os.makedirs(os.path.join(ROOT, "Series"), exist_ok=True)
+    wanted = set()
+    out = ["# Aurora hardware validation board", "",
+           "Live status of every feature on every Mac, written by the team's agents and people as rows run.", "",
+           LEGEND, "",
+           "Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIBUTING.md). "
+           "Every change is a commit, so `git log -p status/<board>.yml` shows the history.", "",
+           "## Series", "", "| Series | Macs | Working |", "|---|---|---|"]
+    for g in series_list():
+        gb, st, cells, done, na = series_counts(g)
+        fn = series_file(g)
+        wanted.add(fn)
+        with open(os.path.join(ROOT, fn), "w") as fh:
+            fh.write(render_series(g) + "\n")
+        out.append(f"| [{g}]({fn}) | {len(gb)} | {done} of {len(cells) - na} |")
+    out += ["", "All tracked features and where they apply: [Features.md](Features.md).", ""]
+    for name in os.listdir(os.path.join(ROOT, "Series")):
+        if name.endswith(".md") and "Series/" + name not in wanted:
+            os.remove(os.path.join(ROOT, "Series", name))
+    with open(os.path.join(ROOT, "Features.md"), "w") as fh:
+        fh.write(render_features())
     with open(os.path.join(ROOT, "README.md"), "w") as fh:
         fh.write("\n".join(out))
 
@@ -193,7 +254,7 @@ def main():
     write_status(a.board, st)
     render()
     if a.push:
-        git("add", "status", "README.md")
+        git("add", "status", "README.md", "Features.md", "Series")
         git("commit", "-q", "-m", f"{a.board}: {a.feature} {a.state}")
         for _ in range(3):
             try:

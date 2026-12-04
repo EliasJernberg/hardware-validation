@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install pyyaml==6.0.2
       - run: python3 tools/hv check
-      - name: README matches status
+      - name: generated pages match status
         run: |
           python3 tools/hv render
-          git diff --exit-code README.md || { echo "README.md is stale: run tools/hv render and commit it"; exit 1; }
+          git add -N Series Features.md 2>/dev/null; git diff --exit-code README.md Features.md Series || { echo "README.md / Features.md / Series/ are stale: run tools/hv render and commit them"; exit 1; }

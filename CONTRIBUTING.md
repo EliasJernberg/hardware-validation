@@ -22,7 +22,7 @@ Test the default install: default kernel cmdline, the 27.2 stub, and the kernel 
 Record the exact kernel commit and aura version. `--push` rebases and retries if someone else pushed first.
 History: `git log -p status/<board>.yml`.
 
-To add a Mac, append it to `boards.yml`. To add a feature, append it to `features.yml`. Then run `tools/hv render` and commit.
+To add a Mac, append it to `boards.yml`. To add a feature, append it to `features.yml`. Then run `tools/hv render` (it rewrites README.md, Features.md and Series/*.md) and commit.
 
 ## Benchmarks (every board, every run of the checklist)
 
