@@ -115,6 +115,14 @@ features:
     kernel: 1675a62307d2
     note: power-profiles D-Bus answers (balanced); per-profile budgets not verified
     state: partial
+  prores:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: apple-prores encode + decode nodes bound; no ProRes run in this check
+    state: partial
   s2idle:
     aura: 1.0.0b19
     by: RyanTheTide
