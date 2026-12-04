@@ -82,6 +82,14 @@ features:
     kernel: 1675a62307d2
     note: brightness max/0 written and read back, restored (visual not checked)
     state: working
+  mics:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: capture records room ambience at -49.8 dBFS, but no default source is set
+    state: partial
   power-profiles:
     aura: 1.0.0b19
     by: RyanTheTide
