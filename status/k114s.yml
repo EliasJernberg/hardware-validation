@@ -9,6 +9,13 @@ features:
     note: 'portal Camera -> PipeWire: 1920x1080 NV12 30.5 fps (temporary desktop login;
       default is the greeter)'
     state: working
+  ethernet:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    kernel: f8a3f3d1d283
+    note: no built-in Ethernet (a dock's USB adapter is not counted)
+    state: na
   jpeg:
     aura: 1.0.0b18
     by: RyanTheTide
