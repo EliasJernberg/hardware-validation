@@ -1,14 +1,14 @@
 # Status for j516c. Edit with tools/hv set; history: git log -p status/j516c.yml
 features:
   ane:
-    aura: 1.0.0b19-15-g8e806074
+    aura: 70d844e3
     by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
-    issue: https://github.com/aurora-silicon/linux/pull/4022
-    kernel: cff875630c61
-    note: '27.2 stub: no ANE device node in t6031 DT on main (no /dev/accel*); T603x
-      ANE description/refusal tracked in #4022'
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7420153929
+    issue: https://github.com/aurora-silicon/linux/issues/4330
+    kernel: 93596d5574dd
+    note: '27.2 stub: #4022 added disabled apple,t6031-ane DT node + clean driver
+      refusal on main; no /dev/accel* yet (#4330)'
     state: broken
   battery:
     aura: 1.0.0b19-15-g8e806074
