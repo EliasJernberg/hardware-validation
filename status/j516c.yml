@@ -244,6 +244,15 @@ features:
     note: '27.2 stub: scaler@407000000 and @3c7000000 (apple,t6031-scaler) present
       in DT, but apple-scaler lacks T6031 match on main; both unbound (#2804)'
     state: broken
+  sdcard:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
+    kernel: eda745a42a74
+    note: '27.2 stub: PCI 02:00.0 Genesys Logic GL9755 (17a0:9755) bound to sdhci-pci
+      (ADMA 64-bit), mmc0 host up; no SD card inserted'
+    state: partial
   smc:
     aura: 70d844e3
     by: acelogic
