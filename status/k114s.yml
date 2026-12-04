@@ -106,14 +106,14 @@ features:
     note: encode p0-p5 7/7, decode 8/8 to 8K at 70.9-80.9 dB vs ffmpeg
     state: working
   scaler:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-03'
-    issue: https://github.com/aurora-silicon/linux/issues/4104
-    kernel: 7.3.0-k114sstack9
-    note: 'default DT: both T6050 scalers disabled. Fix https://github.com/aurora-silicon/linux/pull/4156
-      verified on this Mac (aura-try trial): both bound at boot, 1218 jobs 0 errors'
-    state: broken
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log
+    kernel: 1675a62307d2
+    note: 'EDGE re-test: apple-scaler downscales 640x360 -> 320x180 via V4L2 and gst
+      v4l2convert (34.3 dB vs lanczos); #4104 fix confirmed'
+    state: working
   sensors-aop:
     aura: 1.0.0b18
     by: RyanTheTide
