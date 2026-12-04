@@ -175,3 +175,10 @@ DONE2
 ## notes
 camera frame luma: min 0 max 228 mean 45.7 stdev 37.2 (real image)
 scaler: 640x360 -> 320x180 request returned 640x360 (convert only; scaling is linux#4165)
+
+## re-test 2026-12-05 on the fleet EDGE (linux 1675a62307d2, aura 1.0.0b19): scaler (ORCH5: linux#4102 closed)
+node=/dev/video14 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+v4l2-ctl rc=0 	Width/Height : 320/180 	 Bytes per Line : 384 	 Size Image : 103680  bytes=103680
+gst v4l2convert rc=1 bytes=0 expect=5184000
+v4l2-ctl 640x360 -> 320x180 NV12: driver returns 320x180 with a 384-byte stride; cropped 320x180 vs ffmpeg lanczos PSNR 40.17 dB (hardware downscale works)
+gst generic 'v4l2convert' binds /dev/video16 (apple-ave-mctf, probes only 1920x1080 DMA_DRM NV12) instead of the scaler and fails S_FMT NV12 640x360 (EINVAL); the scaler's own element 'v4l2video14convert' works: 60 frames, 103680 B each (384-stride 320x180)
