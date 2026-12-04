@@ -140,13 +140,12 @@ features:
   gpu:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
-    date: '2026-12-03'
+    date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/linux/pull/4051#issuecomment-7369871209
-    issue: https://github.com/aurora-silicon/linux/pull/4051
+    issue: https://github.com/aurora-silicon/linux/pull/4168
     kernel: 07241d9b821b
-    note: '27.2 stub: #656+#4051 hand off & admit g15c 27.2 b000 (sha256 a158cd77...,
-      14 ADT perf states, pmgr-before==after, gfx off-0, +13 mW idle) and refuse start
-      -524; no render node until G15C 27.2 runtime lands'
+    note: '27.2 stub: admitted on main (#4051, clean refusal -524); T6031 G15C runtime
+      bring-up tracked in #4168'
     state: broken
   hdmi-cec:
     aura: 70d844e3
