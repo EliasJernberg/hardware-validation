@@ -143,7 +143,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Keyboard backlight | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Camera privacy indicator LED | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Hardware AES crypto engine (apple-aes) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Hardware AES crypto engine (apple-aes) | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4106) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | NFC (Stockholm SPMI) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | OLED touchscreen (Kiwi) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -162,6 +162,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j713** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264 55.3 dB; HEVC 43.2 dB but duplicate pts (2 extra frames on decode); MCTF not checked (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log)
 - ⚠️ **j713** JPEG encode + decode (hardware): hardware encode 39.5 dB; no hardware decode node exposed (both apple-jpeg nodes encode) (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log)
 - ⚠️ **j713** Hardware scaler / colour converter (M2M): converts but ignores the CAPTURE size (640x360 -> 320x180 returns 640x360); scaling is linux#4165 (https://github.com/aurora-silicon/linux/issues/4102)
+- ❌ **j713** Hardware AES crypto engine (apple-aes): apple-aes loads but no T8132 AES node on main; nothing registered (https://github.com/aurora-silicon/linux/pull/4106)
 - ❌ **j773g** Deep sleep (SoC off) + wake: refused on main: no ANS PCIe windows (#4007), no display-power on dcpext0/1 (https://github.com/aurora-silicon/linux/pull/4007)
 - ❌ **j614s** Deep sleep (SoC off) + wake: node disabled; 26.6.2 test of the bare node reset the Mac, #4158 carries the rest of the J616s wiring (https://github.com/aurora-silicon/linux/pull/4158)
 
