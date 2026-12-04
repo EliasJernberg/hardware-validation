@@ -32,6 +32,14 @@ features:
     kernel: f8a3f3d1d283
     note: no built-in Ethernet (a dock's USB adapter is not counted)
     state: na
+  ext-display:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log
+    kernel: f8a3f3d1d283
+    note: DP-5 1920x1080 via a USB-C dock, enabled alongside the panel
+    state: working
   jpeg:
     aura: 1.0.0b18
     by: RyanTheTide

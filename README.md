@@ -175,7 +175,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ |
 | Variable refresh rate (VRR / adaptive sync) | ⬜ |
 | HDR (internal XDR panel) | ⬜ |
-| External display (USB-C/TB/HDMI) | ⬜ |
+| External display (USB-C/TB/HDMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
 | GPU full clocks + GL/Vulkan | ⬜ |
 | Speakers (speakerguardd v2) | ⬜ |
 | Headphone jack | ⬜ |
@@ -211,7 +211,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-4 of 38 applicable cells working (2 not applicable).
+5 of 38 applicable cells working (2 not applicable).
 
 ### Not working / partial
 
