@@ -191,6 +191,14 @@ features:
     kernel: 933f8226
     note: no SD card reader
     state: na
+  sensors-aop:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log
+    kernel: 933f8226
+    note: ALS lux, lid angle, device-motion quaternion, ALS temp live
+    state: working
   smc:
     aura: 1.0.0b18
     by: RyanTheTide
