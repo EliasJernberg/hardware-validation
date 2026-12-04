@@ -276,6 +276,16 @@ features:
     note: '27.2 stub: spi0.0 mtd3/mtd4 + asahi-nvram read rc=0 (31 keys parsed); startup-disk
       write / reboot to macOS not exercised remotely'
     state: partial
+  perf-pmu:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: eda745a42a74
+    note: '27.2 stub: no hardware CPU PMU in /sys/bus/event_source/devices/; t6031.dtsi
+      lacks cpu_pmu and apple_m1_cpu_pmu.c lacks apple,t6031-pmu on main (b3954aa35)'
+    state: broken
   power-profiles:
     aura: 70d844e3
     by: acelogic
