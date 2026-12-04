@@ -155,17 +155,13 @@ features:
       exposes only internal AppleJ516'
     state: broken
   ext-display:
-    aura: 70d844e3
-    by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: d0a919f1f087
-    note: '27.2 stub: dcpext0 disabled on main; local aura+linux prototype booted
-      cleanly on J516c (PMP ACK, DPTX0/1, crossbar, DP-1..3 registered), awaiting
-      attached USB-C monitor HPD=1 for live EDID/modeset/page-flip before opening
-      PRs'
-    state: broken
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/4359
+    kernel: 11306b42248e
+    note: dcpext0 (306c00000.dcp) USB-C DP 4K60 (3840x2160@60 Hz) active alongside
+      internal eDP-1 on macOS 27.2 (26B123) via aura#675 + linux#4359; clean s2idle
+      freeze/wake
+    state: working
   gpu:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
