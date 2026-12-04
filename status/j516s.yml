@@ -44,12 +44,13 @@ features:
       across s2idle in linux PR 3763 comment 7364700958
     state: working
   boot:
-    aura: 1.0.0b17
-    by: djdevsbot
-    date: '2026-12-02'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7363854136
-    kernel: 622a059b0df6
-    note: 27.2 stub, default cmdline, main t6030-j516s.dtb, 0 failed units
+    aura: 1.0.0b19-36-g9fecef9d
+    by: DjDeveloperr
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401877789
+    kernel: 35ddf947b124
+    note: 27.2 stub, default cmdline (s2idle [deep]), main t6030-j516s.dtb, 0 bad
+      klog
     state: working
   cam-privacy-led:
     aura: 1.0.0b17-g683a128b
