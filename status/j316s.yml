@@ -41,6 +41,14 @@ features:
     note: '#3534 305ef36c + J316s &sleep node, own DTB via aura-try, OS 13.5 / system
       fw 26.2: reset ~30 s after entry 2/2'
     state: broken
+  kbd-backlight:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: brightness max/0 written and read back, restored (visual not checked)
+    state: working
   smc:
     aura: 1.0.0b19
     by: RyanTheTide
