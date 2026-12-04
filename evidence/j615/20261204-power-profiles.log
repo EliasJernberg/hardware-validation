@@ -55,3 +55,27 @@ balanced:gpu BUDGET {"profile": "performance", "capping": false, "budget_mw": 25
 balanced:cpugpu BUDGET {"profile": "performance", "capping": false, "budget_mw": 2503}
 
 ## scripts: pp.sh, cpuload.py, analyze.py (kits/test/20261204-m3rows2 on the lab store)
+
+## performance floor check (fresh edge boot, same build): not reproduced
+11:59:43 after start: tuned= balanced min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+11:59:51 after performance: tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+11:59:59 after balanced: tuned= balanced min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:07 after power-saver: tuned= powersave min0=696000 max0=2424000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:15 after performance: tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:23 after balanced: tuned= balanced min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:31 after power-saver: tuned= powersave min0=696000 max0=2424000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:39 after balanced: tuned= balanced min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:48 after performance: tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:00:56 after power-saver: tuned= powersave min0=696000 max0=2424000 min1=744000 max1=2748000 boost=1 gov=schedutil
+12:01:04 after balanced: tuned= balanced min0=696000 max0=4056000 min1=744000 max1=2748000 boost=1 gov=schedutil
+== tuned.log during the run
+
+12:01:24 ps tuned= powersave min0=696000 max0=2424000 min1=744000 max1=2748000
+12:01:44 ps-after-load tuned= powersave min0=696000 max0=1092000 min1=744000 max1=2748000
+12:02:01 perf+2s tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000
+12:02:03 perf+4s tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000
+12:02:05 perf+6s tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000
+12:02:07 perf+8s tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000
+12:02:09 perf+10s tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000
+12:02:11 perf+12s tuned= aurora-performance min0=696000 max0=4056000 min1=744000 max1=2748000
+12:02:16 bal tuned= balanced min0=696000 max0=4056000 min1=744000 max1=2748000
