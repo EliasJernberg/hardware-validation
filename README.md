@@ -40,7 +40,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4079) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332) | ⬜ | ⬜ |
 | HDMI-CEC (/dev/cec0) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4117) | ⬜ | ⬜ | ⬜ | ⬜ |
 | SDXC card reader (PCIe GL9755) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | ⬜ | ⬜ | ⬜ |
-| Wired Ethernet (1GbE / 10GbE) | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ | ➖ | ⬜ | ⬜ |
+| Wired Ethernet (1GbE / 10GbE) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ | ➖ | ⬜ | ⬜ |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4109) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Keyboard backlight | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Camera privacy indicator LED | [✅](https://github.com/aurora-silicon/linux/pull/4201) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4111) | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -51,7 +51,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551704) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551275) | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://browser.geekbench.com/v6/compute/7001188) | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4051) | ⬜ | ⬜ |
 
-66 of 421 applicable cells working (19 not applicable).
+66 of 420 applicable cells working (20 not applicable).
 
 ### Not working / partial
 
