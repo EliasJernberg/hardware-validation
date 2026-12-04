@@ -9,6 +9,24 @@ features:
     note: '27.2 sys / 27.0 stub: H17 /dev/accel/accel0 ABI 3, unet-320 bit-exact pre
       & post 2/2 s2idle, clean idle park ane_sys off-0'
     state: working
+  av1:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: AVD /dev/video13 VA-API v4l2_request AV1 VLD: 1080p8
+      NV12, 1080p10 P010, and 4K8 NV12 all bit-exact vs sw ffmpeg, 0 AVD errors'
+    state: working
+  bluetooth:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: btcentauri_t6050 hci0 powered, 5s scan sees 13 nearby
+      devices'
+    state: working
   boot:
     aura: 1.0.0b19-2cc1b30a
     by: satchlj
@@ -70,6 +88,16 @@ features:
     note: '27.2 sys / 27.0 stub: G17C B1 Borealis 5a1358eec378, dEQP-VK.api.smoke
       8/8 + sync.smoke 12/12, full clocks, 6-boot ABBAAB, 0 faults'
     state: working
+  gpu-neural:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: G17C B1 Borealis 5a1358eec378 VK_KHR_cooperative_matrix
+      + VK_NV_cooperative_matrix2, vkpeak fp16-matrix 63.66 TFLOPS, int8-matrix 127.32
+      TOPS, bf16-matrix 29.91 TFLOPS, fp8/bf8-matrix 60.64 TFLOPS'
+    state: working
   gpu-rt-mesh:
     aura: 1.0.0b19-b226aae1
     by: satchlj
@@ -114,6 +142,13 @@ features:
     note: '27.2 sys / 27.0 stub: booted with MTE enabled on default cmdline (no arm64.nomte),
       0 faults'
     state: working
+  nfc:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    kernel: 7c5a2a9dbc3b
+    note: no NFC hardware on Mac Studio J775c
+    state: na
   nvme:
     aura: 1.0.0b19-b226aae1
     by: satchlj
@@ -122,6 +157,15 @@ features:
     kernel: 7c5a2a9dbc3b
     note: '27.2 sys / 27.0 stub: APPLE SSD AP2048Z 1.8T, TRIM enabled, survives s2idle'
     state: working
+  nvram:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: spi-nor nvram MTD present, asahi-nvram reads 34 vars,
+      aurora-bless enumerates and switches macOS/Linux boot volumes'
+    state: working
   perf-pmu:
     aura: 1.0.0b19-b226aae1
     by: satchlj
@@ -129,6 +173,15 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
     kernel: 7c5a2a9dbc3b
     note: '27.2 sys / 27.0 stub: apple_t6050_pmu registered'
+    state: working
+  power-profiles:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: apple-clpc platform_profile low-power/balanced/performance
+      switches and reads back cleanly'
     state: working
   prores:
     aura: 1.0.0b19-b226aae1

@@ -86,3 +86,50 @@ Bus 002 Device 002: ID 05ac:800e Apple, Inc. USB3.1 Hub
 RuntimeWatchdogUSec=1min
 crw------- 1 root root  10, 130 Dec  4 17:29 /dev/watchdog
 crw------- 1 root root 248,   0 Dec  4 17:29 /dev/watchdog0
+
+=== ADDITIONAL DEFAULT-BOOT CHECKS (2026-12-04, 7.3.0-1-56.20261204-ARCH, 7c5a2a9dbc3b) ===
+
+=== GPU-NEURAL (Borealis coopmat + vkpeak) ===
+deviceName        = Apple M5 Max (G17C B1)
+driverInfo        = Mesa 26.3.0-devel (git-5a1358eec3), Borealis
+VK_KHR_cooperative_matrix : extension revision 2
+VK_NV_cooperative_matrix2 : extension revision 1
+vkpeak (Apple M5 Max G17C B1):
+  fp16-scalar  = 32559.68 GFLOPS
+  fp16-vec4    = 32088.01 GFLOPS
+  fp16-matrix  = 63659.45 GFLOPS
+  int8-dotprod = 65233.09 GIOPS
+  int8-matrix  = 127320.22 GIOPS
+  bf16-matrix  = 29908.97 GFLOPS
+  fp8-matrix   = 60644.01 GFLOPS
+  bf8-matrix   = 60643.68 GFLOPS
+
+=== AV1 HARDWARE DECODE (AVD /dev/video13, VA-API v4l2_request) ===
+vainfo: VAProfileAV1Profile0: VAEntrypointVLD
+v4l2-ctl -d /dev/video13 --list-formats-out: [3]: 'AV1F' (AV1 Frame, compressed)
+1080p8  (nv12):   SW MD5=620f5ba5d95adcc859ff931bfeccf45e == HW MD5=620f5ba5d95adcc859ff931bfeccf45e (BIT-EXACT)
+1080p10 (p010le): SW MD5=c5aaf467c859100263957c149c0dafaa == HW MD5=c5aaf467c859100263957c149c0dafaa (BIT-EXACT)
+4k8     (nv12):   SW MD5=a9e2ca62a791b2e4fa1d33d4d59ddc68 == HW MD5=a9e2ca62a791b2e4fa1d33d4d59ddc68 (BIT-EXACT)
+dmesg avd errors: 0
+
+=== BLUETOOTH ===
+rfkill: hci0 Bluetooth Soft blocked: no, Hard blocked: no
+module: btcentauri, btcentauri_t6050
+bluetoothctl show: Powered: yes, PowerState: on, Roles: central/peripheral
+bluetoothctl --timeout 5 scan on: Discovery started, 13 nearby devices discovered (addresses redacted)
+
+=== POWER-PROFILES (apple-clpc) ===
+/sys/class/platform-profile/platform-profile-0/name: apple-clpc
+choices: low-power balanced performance
+set low-power -> readback=low-power
+set performance -> readback=performance
+set balanced -> readback=balanced
+
+=== NVRAM ===
+spi-nor spi0.0: nvram window [0x700000, 0x7c0000): 12 stores
+/dev/mtd/by-name/{adt,aura_stage1.log,aura_stage2.log,nvram} present
+asahi-nvram read: 34 variables read cleanly
+aurora-bless --list-volumes: 3 boot volumes enumerated (macOS / Aura)
+
+=== NFC ===
+/proc/device-tree/soc/spmi@*/stockholm*: none (no NFC hardware on Mac Studio J775c)
