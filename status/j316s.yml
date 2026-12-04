@@ -1,5 +1,13 @@
 # Status for j316s. Edit with tools/hv set; history: git log -p status/j316s.yml
 features:
+  boot:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: EDGE default (main 1675a623 + aura b19) boots, 0 failed units, Enforcing
+    state: working
   deep-sleep:
     aura: 1.0.0b18
     date: '2026-12-04'
