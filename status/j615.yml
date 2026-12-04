@@ -49,6 +49,13 @@ features:
     kernel: d1ae4f29
     note: main d1ae4f29 + own DTB trial checklist PASS
     state: working
+  cam-privacy-led:
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-camera-led.log
+    kernel: 7.3.0-mrp4289
+    note: LED on while the ISP streams, off after (Ryan hands-on)
+    state: working
   camera:
     aura: 1.0.0b18
     by: RyanTheTide
