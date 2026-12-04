@@ -257,7 +257,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | HDMI-CEC (/dev/cec0) | ➖ |
 | SDXC card reader (PCIe GL9755) | ⬜ |
 | Wired Ethernet (1GbE / 10GbE) | ➖ |
-| AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ |
+| AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Keyboard backlight | ⬜ |
 | Camera privacy indicator LED | ⬜ |
 | Hardware AES crypto engine (apple-aes) | ⬜ |
@@ -275,6 +275,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j700** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264 encode 55.6 dB; HEVC encode not scored here; MCTF node present, not checked (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log)
 - ⚠️ **j700** JPEG encode + decode (hardware): hardware JPEG encode works (640x360); both apple-jpeg nodes are encoders, no decode node (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log)
 - ⚠️ **j700** Hardware scaler / colour converter (M2M): converts but ignores the CAPTURE size; scaling is linux#4165 (https://github.com/aurora-silicon/linux/issues/4102)
+- ⚠️ **j700** AOP sensors (ambient light / TrueTone, lid angle, accel/gyro): ALS lux live; no accel/gyro/lid-angle devices exposed (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log)
 
 ## M1
 

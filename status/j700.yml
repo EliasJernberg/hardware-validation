@@ -131,6 +131,14 @@ features:
     kernel: e7015fb2d11e
     note: converts but ignores the CAPTURE size; scaling is linux#4165
     state: partial
+  sensors-aop:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: ALS lux live; no accel/gyro/lid-angle devices exposed
+    state: partial
   smc:
     aura: 1.0.0b18
     by: RyanTheTide
