@@ -195,3 +195,4 @@ h264 encode (v4l2h264enc): 60 frames, PSNR 54.82 dB vs source
 hevc encode (v4l2h265enc): 62 frames for 60 inputs (duplicate pts); aligned (skip 2) PSNR 43.19 dB
 jpeg encode (v4l2jpegenc, apple-jpeg): 640x360, PSNR 39.49 dB; both apple-jpeg nodes encode-only
 scaler (v4l2convert 640x360 -> 320x180 on apple-scaler): 20736000 bytes for 5184000 expected = frames stay 640x360 (convert only; scaling is linux#4165)
+input devices: "Apple DisplayPort HDMI/DP";"Apple USB-C DisplayPort HDMI/DP";"Apple MTP keyboard";"Apple MTP multi-touch Force Click";"Apple MTP multi-touch";"Apple SMC power/lid events"; (presence only; typing/clicks/Force Touch not exercised)
