@@ -32,7 +32,7 @@
 | Hardware scaler / colour converter (M2M) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | HDMI-CEC (/dev/cec0) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| SDXC card reader (PCIe GL9755) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| SDXC card reader (PCIe GL9755) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wired Ethernet (1GbE / 10GbE) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Keyboard backlight | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -43,7 +43,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-15 of 244 applicable cells working (8 not applicable).
+15 of 243 applicable cells working (9 not applicable).
 
 ## Not working / partial
 
