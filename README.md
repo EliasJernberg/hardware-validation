@@ -207,11 +207,11 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Hardware AES crypto engine (apple-aes) | ⬜ |
 | NFC (Stockholm SPMI) | ➖ |
 | OLED touchscreen (Kiwi) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
-| CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ |
+| CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-8 of 38 applicable cells working (2 not applicable).
+9 of 38 applicable cells working (2 not applicable).
 
 ### Not working / partial
 
