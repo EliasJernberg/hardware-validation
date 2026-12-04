@@ -163,6 +163,17 @@ features:
     note: '27.2 stub: Apple MTP keyboard, multi-touch, Force Click & SMC power/lid
       bound, 0 MT start timeouts (presence only; no remote events injected)'
     state: partial
+  jpeg:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
+    issue: https://github.com/aurora-silicon/linux/issues/4101
+    kernel: eda745a42a74
+    note: '27.2 stub: both apple-jpeg engines (/dev/video10 + /dev/video11, HWREV
+      0xf0008) encode 1280x720 q75 NV12+NV16 (Y 42.43 dB, 16/16 IRQs each, 0 errors);
+      encode-only, no hardware decode path (#4101)'
+    state: partial
   mics:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
