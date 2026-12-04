@@ -41,13 +41,13 @@ features:
     note: ctr/cbc/ecb(aes) apple-sio drivers registered, kernel self-tests passed
     state: working
   deep-sleep:
-    aura: 1.0.0b18
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/pull/3786#issuecomment-7391263205
+    by: M1M2-DEEP
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/linux/issues/4226#issuecomment-7415997385
     issue: https://github.com/aurora-silicon/linux/issues/4226
-    kernel: 05b93489675c
-    note: 'main d6e13dec + #3786 + #4207, own DTB via aura-try, 27.2: commit hangs
-      -> 60 s watchdog reset 4/4; s2idle works'
+    kernel: 7.3.0-aurora-m1m2j4n
+    note: 'main 1675a623 + LAB notes: commit completes (note 0x7c), never wakes, WD2
+      60 s reset; stays s2idle by default'
     state: broken
   ethernet:
     aura: 1.0.0b18
