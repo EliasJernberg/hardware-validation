@@ -148,6 +148,13 @@ features:
       hidden (Audio/Source/Internal, absent from pactl); 1s silent capture PASS (142336
       frames, -55.5 dBFS RMS)
     state: working
+  nfc:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    kernel: 933f8226
+    note: no NFC
+    state: na
   refresh:
     date: '2026-12-03'
     note: 60 Hz panel, no ProMotion
