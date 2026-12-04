@@ -1,0 +1,134 @@
+# Status for j775c. Edit with tools/hv set; history: git log -p status/j775c.yml
+features:
+  ane:
+    aura: 1.0.0b19-2cc1b30a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448
+    kernel: 9a170f847fc0
+    note: '27.2 sys / 27.0 stub: H17 /dev/accel/accel0 ABI 3, unet-320 bit-exact pre
+      & post 2/2 s2idle, clean idle park ane_sys off-0'
+    state: working
+  boot:
+    aura: 1.0.0b19-2cc1b30a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448
+    kernel: 9a170f847fc0
+    note: '27.2 sys / 27.0 stub: default cmdline, MTE enabled, desktop up, 0 failed
+      units, 0 faults'
+    state: working
+  cpufreq:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/3853#issuecomment-7330907744
+    kernel: 3ff34efddeab
+    note: '27.2 sys / 27.0 stub: 18 CPUs (2x6 M-clusters + 6 P-cluster), schedutil
+      scaling with clock-latency-ns=120000'
+    state: working
+  ext-display:
+    aura: 1.0.0b19-d8eb8ad4
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/3682#issuecomment-7326725139
+    kernel: bb01f44ff47e
+    note: '27.2 sys / 27.0 stub: HDMI-A-1 2560x1440@60 via apple-dcp, survives s2idle'
+    state: working
+  gpu:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/4366
+    kernel: a665a66e57a3
+    note: '27.2 sys / 27.0 stub: G17C B1 Borealis 5a1358eec378, dEQP-VK.api.smoke
+      8/8 + sync.smoke 12/12, full clocks, 6-boot ABBAAB, 0 faults'
+    state: working
+  gpu-rt-mesh:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/4366
+    kernel: a665a66e57a3
+    note: '27.2 sys / 27.0 stub: Borealis Vulkan ray query rt.scene exact CRC d8b92e4d
+      across 6/6 boots (8,464 fps light d2), 0 faults'
+    state: working
+  hdmi-out:
+    aura: 1.0.0b19-d8eb8ad4
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/3682#issuecomment-7326725139
+    kernel: bb01f44ff47e
+    note: '27.2 sys / 27.0 stub: native HDMI-A-1 2560x1440@60 via apple-dcp (dcpext0),
+      3/3 consecutive boots'
+    state: working
+  headphones:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/3848
+    kernel: 9af323b42c4b
+    note: '27.2 sys / 27.0 stub: AOP RTKit v12 + cs42l84 rev 36 + snd-soc-macaudio
+      card0 [AppleJ775] bound across 2 boots + s2idle, 0 faults'
+    state: working
+  jpeg:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/3832
+    kernel: 63987ae93524
+    note: '27.2 sys / 27.0 stub: JPEG0/1 hardware verified (39.50 dB PSNR), 0 faults'
+    state: working
+  mte:
+    aura: 1.0.0b19-2cc1b30a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448
+    kernel: 9a170f847fc0
+    note: '27.2 sys / 27.0 stub: booted with MTE enabled on default cmdline (no arm64.nomte),
+      0 faults'
+    state: working
+  prores:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/3832
+    kernel: 63987ae93524
+    note: '27.2 sys / 27.0 stub: ProRes hardware verified (68.02 dB PSNR), 0 faults'
+    state: working
+  s2idle:
+    aura: 1.0.0b19-2cc1b30a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448
+    kernel: 9a170f847fc0
+    note: '27.2 sys / 27.0 stub: 2/2 RTC s2idle cycles (suspend_stats 2/0), post-wake
+      ANE/GPU/TB intact, 0 faults'
+    state: working
+  usb:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/4267
+    kernel: 3a2352f2ea94
+    note: '27.2 sys / 27.0 stub: thunderbolt0 USB4/TB networking 34.3 Gbit/s 1-str
+      RX / 34.0 Gbit/s 4-str RX, 0 RX errors across 201.8 GB, survives 3/3 s2idle'
+    state: working
+  video:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/3832
+    kernel: 63987ae93524
+    note: '27.2 sys / 27.0 stub: AVD 2309080000.avd hw 40020 VA-API H.264/HEVC/VP9
+      decode verified, 0 faults'
+    state: working
+  video-enc:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/3837
+    kernel: 572c22542557
+    note: '27.2 sys / 27.0 stub: AVE0 (H.264 49.71 dB / HEVC 53.58 dB PSNR) + AVE1
+      live, 0 faults'
+    state: working
