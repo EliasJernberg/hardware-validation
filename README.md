@@ -4,7 +4,11 @@ Live status of every feature on every Mac, written by the team's agents and peop
 
 ## Quick links
 
-[M1](Series/M1.md) · [M2](Series/M2.md) · [M3](Series/M3.md) · [M4](Series/M4.md) · [M5](Series/M5.md) · [M6](Series/M6.md) · [A18 Pro](Series/A18-Pro.md) · [All features](Features.md) · [How to update](CONTRIBUTING.md)
+Series: [M1](Series/M1.md) · [M2](Series/M2.md) · [M3](Series/M3.md) · [M4](Series/M4.md) · [M5](Series/M5.md) · [M6](Series/M6.md) · [A18 Pro](Series/A18-Pro.md)
+
+Platform: [MacBook Air](Platform/MacBook-Air.md) · [MacBook Pro](Platform/MacBook-Pro.md) · [MacBook Neo](Platform/MacBook-Neo.md) · [iMac](Platform/iMac.md) · [Mac mini](Platform/Mac-mini.md) · [Mac Studio](Platform/Mac-Studio.md) · [Mac Pro](Platform/Mac-Pro.md)
+
+[All features](Features.md) · [How to update](CONTRIBUTING.md)
 
 ## Series tracker
 
@@ -18,6 +22,18 @@ Live status of every feature on every Mac, written by the team's agents and peop
 | [M6](Series/M6.md) | 3 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 117 | 0 |
 | [A18 Pro](Series/A18-Pro.md) | 1 | `████░░░░░░` 44% | 16 | 5 | 0 | 15 | 3 |
 | **All** | 65 | `█░░░░░░░░░` 6% | 154 | 58 | 29 | 2266 | 32 |
+
+## Platform tracker
+
+| Platform | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
+|---|---|---|---|---|---|---|---|
+| [MacBook Air](Platform/MacBook-Air.md) | 9 | `██░░░░░░░░` 19% | 63 | 18 | 1 | 248 | 21 |
+| [MacBook Pro](Platform/MacBook-Pro.md) | 32 | `█░░░░░░░░░` 6% | 71 | 35 | 26 | 1114 | 6 |
+| [MacBook Neo](Platform/MacBook-Neo.md) | 1 | `████░░░░░░` 44% | 16 | 5 | 0 | 15 | 3 |
+| [iMac](Platform/iMac.md) | 7 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 271 | 2 |
+| [Mac mini](Platform/Mac-mini.md) | 7 | `░░░░░░░░░░` 1% | 4 | 0 | 2 | 267 | 0 |
+| [Mac Studio](Platform/Mac-Studio.md) | 8 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 312 | 0 |
+| [Mac Pro](Platform/Mac-Pro.md) | 1 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 39 | 0 |
 
 Progress = working cells / applicable cells. ✅ working · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested · ➖ not applicable (this Mac lacks the hardware). Click a mark for the receipt.
 

@@ -103,6 +103,26 @@ LEGEND = ("✅ working · ⚠️ partial · ❌ not working (links to its issue)
           "➖ not applicable (this Mac lacks the hardware). Click a mark for the receipt.")
 
 
+PLATFORMS = ["MacBook Air", "MacBook Pro", "MacBook Neo", "iMac", "Mac mini", "Mac Studio", "Mac Pro"]
+
+
+def platform_of(b):
+    """Product family, from the model name (stays in sync with boards.yml)."""
+    for p in sorted(PLATFORMS, key=len, reverse=True):
+        if b["name"].startswith(p):
+            return p
+    return "Other"
+
+
+def platform_list():
+    have = {platform_of(b) for b in boards()}
+    return [p for p in PLATFORMS + ["Other"] if p in have]
+
+
+def platform_file(p):
+    return "Platform/" + p.replace(" ", "-") + ".md"
+
+
 def series_list():
     """Series in natural order (M1, M2, ... then others), from boards.yml groups."""
     seen = []
@@ -118,8 +138,8 @@ def series_file(g):
     return "Series/" + g.replace(" ", "-") + ".md"
 
 
-def series_counts(g):
-    gb = [b for b in boards() if b["group"] == g]
+def series_counts(g, by="group"):
+    gb = [b for b in boards() if (b["group"] if by == "group" else platform_of(b)) == g]
     st = {b["id"]: read_status(b["id"]) for b in gb}
     cells = [(b, f) for b in gb for f in features() if applies(f, b["id"])]
     done = sum(1 for b, f in cells if (st[b["id"]].get(f["id"]) or {}).get("state") == "working")
@@ -127,10 +147,11 @@ def series_counts(g):
     return gb, st, cells, done, na
 
 
-def render_series(g):
+def render_series(g, by="group"):
     fl = features()
-    gb, st, cells, done, na = series_counts(g)
-    out = [f"# {g} series", "", f"[Back to the board](../README.md) · [All features](../Features.md)", "", LEGEND, ""]
+    gb, st, cells, done, na = series_counts(g, by)
+    title = f"# {g} series" if by == "group" else f"# {g}"
+    out = [title, "", f"[Back to the board](../README.md) · [All features](../Features.md)", "", LEGEND, ""]
     out.append("| Feature | " + " | ".join(f"{b['name']}<br>`{b['id']}` {b['soc']}" for b in gb) + " |")
     out.append("|---|" + "---|" * len(gb))
     for f in fl:
@@ -183,7 +204,9 @@ def render():
     out = ["# Aurora hardware validation board", "",
            "Live status of every feature on every Mac, written by the team's agents and people as rows run.", "",
            "## Quick links", "",
-           " · ".join(f"[{g}]({series_file(g)})" for g in sl) + " · [All features](Features.md) · [How to update](CONTRIBUTING.md)", "",
+           "Series: " + " · ".join(f"[{g}]({series_file(g)})" for g in sl), "",
+           "Platform: " + " · ".join(f"[{p}]({platform_file(p)})" for p in platform_list()), "",
+           "[All features](Features.md) · [How to update](CONTRIBUTING.md)", "",
            "## Series tracker", "",
            "| Series | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
            "|---|---|---|---|---|---|---|---|"]
@@ -205,6 +228,26 @@ def render():
     app = sum(tot.values()) - tot["na"]
     pct = tot["working"] / app if app else 0
     out.append(f"| **All** | {len(boards())} | `{bar(pct)}` {pct:.0%} | {tot['working']} | {tot['partial']} | {tot['broken']} | {tot['untested']} | {tot['na']} |")
+    out += ["", "## Platform tracker", "",
+            "| Platform | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
+            "|---|---|---|---|---|---|---|---|"]
+    os.makedirs(os.path.join(ROOT, "Platform"), exist_ok=True)
+    pwanted = set()
+    for p in platform_list():
+        gb, st, cells, done, na = series_counts(p, "platform")
+        c = {"working": 0, "partial": 0, "broken": 0, "untested": 0, "na": 0}
+        for b, f in cells:
+            c[(st[b["id"]].get(f["id"]) or {}).get("state", "untested")] += 1
+        app = len(cells) - c["na"]
+        pct = c["working"] / app if app else 0
+        fn = platform_file(p)
+        pwanted.add(fn)
+        with open(os.path.join(ROOT, fn), "w") as fh:
+            fh.write(render_series(p, "platform") + "\n")
+        out.append(f"| [{p}]({fn}) | {len(gb)} | `{bar(pct)}` {pct:.0%} | {c['working']} | {c['partial']} | {c['broken']} | {c['untested']} | {c['na']} |")
+    for name in os.listdir(os.path.join(ROOT, "Platform")):
+        if name.endswith(".md") and "Platform/" + name not in pwanted:
+            os.remove(os.path.join(ROOT, "Platform", name))
     out += ["", "Progress = working cells / applicable cells. " + LEGEND, "",
             "Update with `tools/hv set <board> <feature> <state> --evidence URL` (see [CONTRIBUTING.md](CONTRIBUTING.md)). "
             "Every change is a commit, so `git log -p status/<board>.yml` shows the history.", ""]
@@ -274,7 +317,7 @@ def main():
     write_status(a.board, st)
     render()
     if a.push:
-        git("add", "status", "README.md", "Features.md", "Series")
+        git("add", "status", "README.md", "Features.md", "Series", "Platform")
         git("commit", "-q", "-m", f"{a.board}: {a.feature} {a.state}")
         for _ in range(3):
             try:

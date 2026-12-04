@@ -15,4 +15,4 @@ jobs:
       - name: generated pages match status
         run: |
           python3 tools/hv render
-          git add -N Series Features.md 2>/dev/null; git diff --exit-code README.md Features.md Series || { echo "README.md / Features.md / Series/ are stale: run tools/hv render and commit them"; exit 1; }
+          git add -N Series Platform Features.md 2>/dev/null; git diff --exit-code README.md Features.md Series Platform || { echo "README.md / Features.md / Series/ / Platform/ are stale: run tools/hv render and commit them"; exit 1; }
