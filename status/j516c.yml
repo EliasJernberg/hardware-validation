@@ -457,6 +457,17 @@ features:
       043e:9c18 PD+VCONN+DP alt-mode, port3 Dell hub 413c:b070 PD, macsmc-ac 65 W
       limit); per-port swap/fast-charge ramp not physically tested remotely'
     state: partial
+  usb4-pcie:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: eda745a42a74
+    note: '27.2 stub: USB4/TB4 host router up (20 Gb/s link), but t6031 DT on main
+      (b3954aa35) has only pciec0-2_dart/piodma and no apple,*-pciec PCIe tunnel controller
+      nodes'
+    state: broken
   video:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
