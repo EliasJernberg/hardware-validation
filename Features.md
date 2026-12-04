@@ -22,7 +22,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Bluetooth | `bluetooth` | 0/11 | 0/12 | 3/12 | 3/12 | 1/14 | 0/3 | 1/1 |
 | Keyboard, trackpad, Force Touch | `input` | 0/11 | 0/12 | 1/12 | 3/12 | 1/14 | 0/3 | 1/1 |
 | Touch ID / SEP | `touchid` | 0/11 | 0/12 | 2/12 | 0/12 | 0/14 | 0/3 | 0/1 |
-| SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | `smc` | 0/11 | 2/12 | 1/12 | 2/12 | 1/14 | 0/3 | 1/1 |
+| SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | `smc` | 1/11 | 2/12 | 1/12 | 2/12 | 1/14 | 0/3 | 1/1 |
 | SMC battery + charging (incl. charge limit) | `battery` | 0/11 | 1/12 | 3/12 | 2/12 | 1/14 | 0/3 | 1/1 |
 | Power profiles (low power / balanced / performance, macOS-like budgets) | `power-profiles` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | CPU frequency scaling (all clusters reach max, idle down) | `cpufreq` | 1/11 | 2/12 | 4/12 | 2/12 | 1/14 | 0/3 | 0/1 |
