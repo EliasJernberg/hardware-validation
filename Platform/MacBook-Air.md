@@ -9,32 +9,52 @@
 | Boot to desktop (default cmdline) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | ⬜ |
 | On the 27.2 stub (stub + system firmware upgraded) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log) | ⬜ | ⬜ | ⬜ |
 | Internal display + brightness | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | [✅](https://github.com/aurora-silicon/linux/pull/3289#issuecomment-7385278606) | ⬜ | ⬜ | ⬜ |
+| Notch / Dynamic Island: desktop kept below the camera housing, full panel usable | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | External display (USB-C/TB/HDMI) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4301) | ⬜ | ⬜ | ⬜ | ⬜ |
+| External displays at Apple's maximum count for the chip (2 / 3 / 4 / 5 / 8 at once) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | GPU full clocks + GL/Vulkan | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | ⬜ |
+| GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| GPU Neural Accelerators (per-core matrix units, compute) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
 | Speakers (speakerguardd v2) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371470399) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Headphone jack | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390) | [⚠️](https://github.com/aurora-silicon/asahi-audio/issues/53) | ⬜ | ⬜ | ⬜ | ⬜ |
+| High-impedance headphones (auto 1.25 / 3 V RMS output) | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Microphones (HQ default, LP hidden) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/speakerguardd/pull/332#issuecomment-7369948475) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
+| Mic hardware disconnect on lid close (capture recovers on open) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Camera | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4203) | [✅](https://github.com/aurora-silicon/linux/pull/4203#issuecomment-7383439562) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
+| 12MP Center Stage camera: full-resolution modes, auto-framing crop, Desk View | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wi-Fi | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | ⬜ |
+| Wi-Fi 6 GHz band (Wi-Fi 6E / 7) | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Wi-Fi 7 (320 MHz, MLO) on Apple N1 | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
 | Bluetooth | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-bluetooth.log) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | ⬜ |
+| Thread radio (802.15.4) on Apple N1 | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
 | Keyboard, trackpad, Force Touch | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | ⬜ |
-| Touch ID / SEP | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-touchid-forcetouch.log) | ⬜ | ⬜ | ⬜ | ⬜ |
+| Touch ID (built-in, or Magic Keyboard with Touch ID on desktops) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-touchid-forcetouch.log) | ⬜ | ⬜ | ⬜ | ⬜ |
+| Secure Enclave: mailbox, secure storage, TRNG | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
 | SMC battery + charging (incl. charge limit) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
+| MagSafe 3 charging + charge LED (amber/green) | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| USB-C power delivery: charge from any USB-C port, fast charge, power to devices | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [⚠️](https://github.com/aurora-silicon/linux/issues/4306) | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU frequency scaling (all clusters reach max, idle down) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
+| CPU idle states (deep idle, residency) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| CPU performance counters (perf on every core type) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Arm SME matrix unit (M4 and later) | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
 | Sleep (s2idle) + wake | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | ⬜ |
 | Deep sleep (SoC off) + wake | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/3786#issuecomment-7393104818) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377621066) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | ⬜ |
+| Reboot, power off, watchdog | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Boot NVRAM: set startup disk, reboot to macOS / recovery | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Neural Engine | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4052) | [✅](https://github.com/aurora-silicon/linux/pull/3887#issuecomment-7367371615) | ⬜ | ⬜ | ⬜ | ⬜ |
-| Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
+| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365908438) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
+| AV1 hardware decode (M3 / A18 Pro and later) | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4105) | [⚠️](https://github.com/aurora-silicon/linux/issues/4105) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
 | JPEG encode + decode (hardware) | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4101) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
-| ProRes encode + decode (hardware) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| ProRes encode + decode (hardware) | ➖ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware scaler / colour converter (M2M) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4183) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4102) | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4079) | ⬜ | ⬜ | ⬜ | ⬜ |
-| HDMI-CEC (/dev/cec0) | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
-| SDXC card reader (PCIe GL9755) | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
-| Wired Ethernet (1GbE / 10GbE) | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
+| Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
 | Keyboard backlight | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
 | Camera privacy indicator LED | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4201) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-camera-led.log) | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -44,7 +64,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ |
 
-71 of 321 applicable cells working (12 not applicable).
+71 of 459 applicable cells working (3 not applicable).
 
 ## Not working / partial
 

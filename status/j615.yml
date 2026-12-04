@@ -99,13 +99,6 @@ features:
     kernel: d1ae4f29
     note: main d1ae4f29 + own DTB trial checklist PASS
     state: working
-  ethernet:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: 933f8226
-    note: no Ethernet port
-    state: na
   ext-display:
     by: RyanTheTide
     date: '2026-12-04'
@@ -122,13 +115,6 @@ features:
     kernel: d1ae4f29
     note: main d1ae4f29 + own DTB trial checklist PASS
     state: working
-  hdmi-cec:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: 933f8226
-    note: no HDMI port
-    state: na
   headphones:
     by: RyanTheTide
     date: '2026-12-03'
@@ -200,13 +186,6 @@ features:
     kernel: d1ae4f29
     note: main d1ae4f29 + own DTB trial checklist PASS
     state: working
-  sdcard:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: 933f8226
-    note: no SD card reader
-    state: na
   sensors-aop:
     aura: 1.0.0b18
     by: RyanTheTide

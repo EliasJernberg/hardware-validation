@@ -115,11 +115,6 @@ features:
     note: Internal eDP 3456x2234 + plasmalogin active + vkcube rc=0 pre and post 4
       committed deep + s2idle cycles
     state: working
-  ethernet:
-    by: DjDeveloperr
-    date: '2026-12-03'
-    note: MacBook Pro J516s has no built-in wired Ethernet
-    state: na
   ext-display:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr

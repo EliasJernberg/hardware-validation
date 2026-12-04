@@ -118,11 +118,6 @@ features:
     kernel: 110d84f8
     note: 28ec00000.dcp eDP 2560x1664 + apple-panel-bl 168/525 write/readback PASS
     state: working
-  ethernet:
-    by: satchlj
-    date: '2026-12-03'
-    note: MacBook Air has no wired Ethernet port
-    state: na
   gpu:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -132,11 +127,6 @@ features:
     note: aurora-g16 G15G C0, limit=S8 1338 MHz, Borealis 1.4.363, glmark2 2070 FPS,
       0 faults
     state: working
-  hdmi-cec:
-    by: satchlj
-    date: '2026-12-03'
-    note: MacBook Air has no built-in HDMI port
-    state: na
   headphones:
     aura: 1.0.0b19-gdfe97a4b
     by: satchlj
@@ -226,11 +216,6 @@ features:
       1080p NV12/P010/AL8V bit-exact + BX24 BT.709, deep-sleep wake + reload PASS,
       msr_ase_core/msr/aft0 off-0'
     state: working
-  sdcard:
-    by: satchlj
-    date: '2026-12-03'
-    note: MacBook Air has no SDXC card reader
-    state: na
   sensors-aop:
     aura: 1.0.0b19-gdfe97a4b
     by: satchlj

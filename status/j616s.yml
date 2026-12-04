@@ -71,13 +71,6 @@ features:
     kernel: e7109a0e77bd
     note: eDP 3456x2234, backlight, DCP 3/3 bound
     state: working
-  ethernet:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: e7015fb2d11e
-    note: no Ethernet port
-    state: na
   ext-display:
     aura: 1.0.0b18
     by: RyanTheTide

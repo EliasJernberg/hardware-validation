@@ -66,13 +66,6 @@ features:
     kernel: e7015fb2d11e
     note: internal eDP 2408x1506 enabled
     state: working
-  ethernet:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: e7015fb2d11e
-    note: no Ethernet port
-    state: na
   gpu:
     aura: 1.0.0b18
     by: RyanTheTide
@@ -81,13 +74,6 @@ features:
     kernel: e7015fb2d11e
     note: vkcube 300 frames, 0 GPU fault lines
     state: working
-  hdmi-cec:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: e7015fb2d11e
-    note: no HDMI port
-    state: na
   input:
     aura: 1.0.0b18
     by: RyanTheTide

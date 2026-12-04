@@ -125,11 +125,6 @@ features:
     note: '27.2 stub: native 386c00000.dcp eDP-1 3456x2234@120 Hz + apple-panel-bl
       140->200->140/500, PMP+AFK clean (#654+#4049)'
     state: working
-  ethernet:
-    by: acelogic
-    date: '2026-12-03'
-    note: MacBook Pro J516c has no built-in wired Ethernet NIC
-    state: na
   ext-display:
     aura: 70d844e3
     by: acelogic
