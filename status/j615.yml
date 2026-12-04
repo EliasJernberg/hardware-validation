@@ -99,6 +99,14 @@ features:
     kernel: 933f8226
     note: no Ethernet port
     state: na
+  ext-display:
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-ext-display-hotplug.log
+    issue: https://github.com/aurora-silicon/linux/issues/4301
+    kernel: 7.3.0-aurora-edge
+    note: USB-C DP alt mode video 1920x1080, unplug/replug OK; no DP audio (linux#4301)
+    state: partial
   gpu:
     aura: 1.0.0b18
     by: RyanTheTide
