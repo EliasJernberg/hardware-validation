@@ -130,6 +130,14 @@ features:
     note: encode p0-p5 7/7 decodable, decode 1080/2160/4320 8/8 at 70.9-80.9 dB vs
       ffmpeg
     state: working
+  s2idle:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-s2idle.log
+    kernel: e7015fb2d11e
+    note: 'rtcwake on the PMU RTC: success +1, panel back, Wi-Fi back within ~10 s'
+    state: working
   scaler:
     aura: 1.0.0b18
     by: RyanTheTide

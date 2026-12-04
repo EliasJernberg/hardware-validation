@@ -247,7 +247,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | SMC battery + charging (incl. charge limit) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ |
 | CPU frequency scaling (all clusters reach max, idle down) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
-| Sleep (s2idle) + wake | ⬜ |
+| Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-s2idle.log) |
 | Deep sleep (SoC off) + wake | ⬜ |
 | Neural Engine | ⬜ |
 | Video decode (AVD: H.264/HEVC/VP9/AV1) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
@@ -269,7 +269,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-15 of 36 applicable cells working (4 not applicable).
+16 of 36 applicable cells working (4 not applicable).
 
 ### Not working / partial
 
