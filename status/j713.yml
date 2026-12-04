@@ -103,6 +103,14 @@ features:
     note: hardware encode 39.5 dB; no hardware decode node exposed (both apple-jpeg
       nodes encode)
     state: partial
+  kbd-backlight:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: max/0 brightness writes taken and restored
+    state: working
   nfc:
     aura: 1.0.0b18
     by: RyanTheTide
