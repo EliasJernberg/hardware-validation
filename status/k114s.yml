@@ -17,6 +17,14 @@ features:
     note: 'portal Camera -> PipeWire: 1920x1080 NV12 30.5 fps (temporary desktop login;
       default is the greeter)'
     state: working
+  display:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log
+    kernel: f8a3f3d1d283
+    note: internal eDP 3024x1986 enabled
+    state: working
   ethernet:
     aura: 1.0.0b18
     by: RyanTheTide
