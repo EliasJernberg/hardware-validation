@@ -107,12 +107,13 @@ features:
       0 GPU faults, 0 brcm fw-death/DART sigs'
     state: working
   display:
-    aura: 1.0.0b17
-    by: djdevsbot
-    date: '2026-12-02'
-    evidence: https://github.com/aurora-silicon/linux/pull/3361#issuecomment-7363973540
-    kernel: a90e4cddaaf4
-    note: Internal eDP display + backlight brightness
+    aura: 1.0.0b19-36-g9fecef9d
+    by: DjDeveloperr
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401877789
+    kernel: 35ddf947b124
+    note: Internal eDP 3456x2234 + plasmalogin active + vkcube rc=0 pre and post 4
+      committed deep + s2idle cycles
     state: working
   ethernet:
     by: DjDeveloperr
