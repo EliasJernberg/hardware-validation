@@ -8,6 +8,14 @@ features:
     kernel: e7015fb2d11e
     note: saved default fleet94 boots to GNOME, 0 failed units, Enforcing
     state: working
+  cpu-info:
+    aura: 1.0.0b18-g16648d69
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: 'lscpu: 8 CPUs online, 2 clusters (4E+4P), cpufreq policies present'
+    state: working
   deep-sleep:
     aura: 1.0.0b18
     date: '2026-12-04'
