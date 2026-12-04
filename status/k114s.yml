@@ -150,12 +150,10 @@ features:
   video-enc:
     aura: 1.0.0b18
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4094
-    issue: https://github.com/aurora-silicon/linux/issues/4105
-    kernel: 7.3.0-k114sstack9
-    note: H.264/HEVC/Main10 1080p+2160p 6/6 decode clean; no MCTF layout for T6050
-      (#4105)
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log
+    kernel: f8a3f3d1d283
+    note: H.264 encode 55.3 dB; HEVC encode not scored here; MCTF not checked
     state: partial
   wifi:
     aura: 1.0.0b18
