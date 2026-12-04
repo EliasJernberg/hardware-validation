@@ -112,6 +112,11 @@ features:
     kernel: 1675a62307d2
     note: capture records room ambience at -49.8 dBFS, but no default source is set
     state: partial
+  nfc:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: no NFC
+    state: na
   power-profiles:
     aura: 1.0.0b19
     by: RyanTheTide
