@@ -49,6 +49,11 @@ features:
     note: 'main d6e13dec + #3786 + #4207, own DTB via aura-try, 27.2: commit hangs
       -> 60 s watchdog reset 4/4; s2idle works'
     state: broken
+  display:
+    by: RyanTheTide
+    date: '2026-12-04'
+    note: 'Mac mini: no built-in display (external HDMI is ext-display)'
+    state: na
   ethernet:
     aura: 1.0.0b18
     by: RyanTheTide
