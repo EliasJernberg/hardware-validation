@@ -116,6 +116,11 @@ features:
     kernel: e7015fb2d11e
     note: default source sgv2.mic.j413 records room ambience at -47 dBFS (silent check)
     state: working
+  nfc:
+    by: RyanTheTide
+    date: '2026-12-04'
+    note: no NFC
+    state: na
   power-profiles:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
