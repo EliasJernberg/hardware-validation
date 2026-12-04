@@ -137,6 +137,15 @@ features:
     note: encode p0-p5 7/7 decodable, decode 1080/2160/4320 8/8 at 70.9-80.9 dB vs
       ffmpeg
     state: working
+  refresh:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-refresh.log
+    kernel: e7015fb2d11e
+    note: eDP 120 -> 60 -> 48 -> 120 Hz switches via Mutter, panel on each time, 0
+      DCP/DRM errors
+    state: working
   s2idle:
     aura: 70d844e3e3c0
     date: '2026-12-03'
