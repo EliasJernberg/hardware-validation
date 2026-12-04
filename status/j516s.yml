@@ -1,13 +1,13 @@
 # Status for j516s. Edit with tools/hv set; history: git log -p status/j516s.yml
 features:
   ane:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    issue: https://github.com/aurora-silicon/linux/pull/4022
-    kernel: cff875630c61+4056+4057
-    note: no ANE node on main's T6030 DT, no /dev/accel
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7415530080
+    issue: https://github.com/aurora-silicon/linux/issues/4330
+    kernel: 16a732e9c8e0
+    note: no ANE node on main T6030 DT, no /dev/accel (#4330)
     state: broken
   battery:
     aura: 1.0.0b17-g683a128b
@@ -88,14 +88,14 @@ features:
       policy1 (6E) 744-2748 MHz (hits 2748, idles 1044)'
     state: working
   crypto-aes:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    issue: https://github.com/aurora-silicon/linux/issues/4103
-    kernel: cff875630c61+4056+4057
-    note: 'crypto@28900c000 unbound: apple,t6030-aes missing in apple-aes'
-    state: broken
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7415530080
+    kernel: 16a732e9c8e0
+    note: 'apple-sio-aes-crypto 28900c000.crypto rev 5 ready (42-bit DMA); ecb/cbc/ctr-aes-apple-sio
+      all selftest: passed in /proc/crypto'
+    state: working
   deep-sleep:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
@@ -228,14 +228,14 @@ features:
     note: no ProRes node or T6030 match, no device
     state: broken
   refresh:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/pull/4058#issuecomment-7371559147
-    issue: https://github.com/aurora-silicon/linux/pull/4058
-    kernel: cff875630c61+4058
-    note: '120 Hz only with #4058 (draft); main lists 60/59.94/50/48/47.95 whose mode
-      set is untested on T6030 and crashes the DCP on T6031; paced rates are #4059'
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7415530080
+    issue: https://github.com/aurora-silicon/linux/issues/4059
+    kernel: 16a732e9c8e0
+    note: '120 Hz preferred mode on main (#4058 merged), vrr_capable present; paced
+      lower refresh rates tracked in #4059'
     state: partial
   s2idle:
     aura: 1.0.0b19-36-g9fecef9d
@@ -293,14 +293,24 @@ features:
       declared); sgv2.voicing.j516 played at 5% volume (pw-play rc=0, protection granted,
       0 amp faults) post-hold and post-deep5
     state: working
+  stub-272:
+    aura: 1.0.0b19-36-g9fecef9d
+    by: DjDeveloperr
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7415530080
+    kernel: 16a732e9c8e0
+    note: os_fw=27.2, sys_fw=27.2, apple-sleep T6030 27.2 deep sleep resumes 0->1
+      clean
+    state: working
   touchid:
-    aura: 1.0.0b17
-    by: djdevsbot
-    date: '2026-12-02'
-    evidence: https://github.com/aurora-silicon/linux/pull/3814#issuecomment-7345197553
-    issue: https://github.com/aurora-silicon/linux/pull/3818
-    kernel: 973ced809eba
-    note: 'SEP Touch ID works across sleep; deep sleep fix pending in #3818'
+    aura: 1.0.0b19-36-g9fecef9d
+    by: DjDeveloperr
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7415530080
+    kernel: 16a732e9c8e0
+    note: apple_sep T6030 (12/12 endpoints, touchid=ready, sensor=online, aurora-sep-ready
+      rc=0) survives committed deep sleep (sleeps 0->1, stac_onlines 1->2, 0 refusals/failures);
+      partial because no fingerprint enrolled (restore=empty)
     state: partial
   usb:
     aura: 1.0.0b19-36-g9fecef9d
