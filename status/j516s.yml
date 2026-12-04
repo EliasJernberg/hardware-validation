@@ -9,6 +9,14 @@ features:
     kernel: 16a732e9c8e0
     note: no ANE node on main T6030 DT, no /dev/accel (#4330)
     state: broken
+  av1:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: 'VA-API v4l2_request AV1 VLD via /dev/video13 [avd]: 1080p 8-bit NV12, 1080p
+      10-bit P010, and 4K 8-bit NV12 all bit-exact vs software ffmpeg with 0 AVD errors'
+    state: working
   battery:
     aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
@@ -88,6 +96,14 @@ features:
     note: 'apple-cpufreq schedutil: policy0 (6P) 696-4056 MHz (hits 4056, idles 696),
       policy1 (6E) 744-2748 MHz (hits 2748, idles 1044)'
     state: working
+  cpuidle:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: state0 WFI and state1 CPU PD active on all 12 cores (94-95% CPU PD residency
+      across P+E clusters over 3s idle)
+    state: working
   crypto-aes:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
@@ -136,6 +152,14 @@ features:
       0 faults/recoveries pre- and post-4 deep + s2idle + 120s hold (render.deferred
       2990/5850 -> 2960/5780 fps, copy.bw 52.01/61.74 -> 51.00/61.74 GB/s)'
     state: working
+  gpu-rt-mesh:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: Vulkan RT/ray-query works on G15S B1 (516/516 dEQP-VK.ray_query.builtin.*
+      PASS, 0 faults); VK_EXT_mesh_shader not yet exposed on G15S
+    state: partial
   hdmi-cec:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
@@ -193,6 +217,14 @@ features:
     note: 0/64/255/128 written and read back, aurora-kbd-light active; light not looked
       at
     state: partial
+  magsafe:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: port0 (1-06) MagSafe 3 negotiates USB PD sink and charges battery (macsmc-ac
+      online); charge LED color not visually inspected
+    state: partial
   mics:
     aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
@@ -211,6 +243,38 @@ features:
     note: 'apple-stockholm 3-09 (spmi@3748d4000, #4340): nci=1.0, nfcee expected=1
       reported=1 ok=0 parked=yes and se_probe ok=0 parked=yes pre- and post-2 deep
       sleeps'
+    state: working
+  notch:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: apple-dcp detects 74px notch (shown), apple,notch-height DT present, eDP-1
+      native 3456x2234 mode active
+    state: working
+  nvme:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: 'APPLE SSD AP0512Z (38dcc0000.nvme, TRIM 4K/2T): 128 MiB fsync write 504
+      MB/s, cold read 1.7 GB/s, bit-exact sha256 verified across committed deep sleep'
+    state: working
+  nvram:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: mtd nvram/adt/firmware/aura logs present and asahi-nvram read returns 33
+      variables; write and reboot-to-macOS not exercised remotely
+    state: partial
+  perf-pmu:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: apple_t6030_pmu type=10 verified via perf_event_open (hw cycles/insns +
+      raw 0x02/0x8c) on all 12 cores (6P+6E)
     state: working
   power-profiles:
     aura: 1.0.0b17-g683a128b
@@ -231,6 +295,14 @@ features:
       #4332/#4211): encode (icpf) + HW decode (Y_PSNR=99.00 dB) PASS pre- and post-2
       deep sleeps, runtime_status=suspended'
     state: working
+  reboot:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: apple-watchdog (1min) armed and clean systemctl reboot via macsmc-reboot
+      verified repeatedly; full power-off needs physical power button
+    state: partial
   refresh:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
@@ -275,6 +347,15 @@ features:
     kernel: e715eccf8cdd
     note: '6/6 AOP IIO sensors live pre- and post-2 deep sleeps (#4331/#4109): ALS,
       ALS temp, lid angle, accel (label=accel-base, |g|=9.79 m/s^2), gyro, devmotion6'
+    state: working
+  sep:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: apple_sep T6030 bound, xART .gl resolved (170 slots, 12 live, 0 malformed),
+      7/7 KUnit (95/95) PASS, /dev/hwrng TRNG and aurora-sep-ready pass pre/post deep
+      sleep
     state: working
   smc:
     aura: 1.0.0b19-40-g2cf23900
@@ -323,6 +404,23 @@ features:
     note: USB4 dock + hubs + SSD + LAN (17/17 devices) intact across 4 committed deep
       + s2idle cycles
     state: working
+  usb-pd:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: All 4 TPS6598x SPMI ports bound with PD/source-psy/macsmc-ac online; multi-port
+      hot-plug charging and downstream sourcing need hands
+    state: partial
+  usb4-pcie:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: 40 Gbps USB4 tunnel + PCIe dock/NVMe enclosure (nvme1n1) 588 MB/s direct
+      read with 0 DART/PCIe errors; cleanly quiesced and re-enumerated across deep
+      sleep
+    state: working
   video:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
@@ -360,3 +458,11 @@ features:
     note: wld0 reconnects across 4 committed deep (6.09-6.16 s) + s2idle (1.02 s)
       + 120 s hold, 0 brcm fw-death/DART signatures
     state: working
+  wifi-6ghz:
+    aura: aura:main 1.0.0b19-40-g2cf23900
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
+    kernel: linux:main e715eccf8cdd
+    note: BCM4388 wld0 advertises 6 GHz Band 4 channels (6015+ MHz, 30 dBm) in iw
+      list; no 6 GHz AP associated yet
+    state: partial
