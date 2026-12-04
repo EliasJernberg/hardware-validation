@@ -66,13 +66,13 @@ features:
     note: ctr/cbc/ecb(aes) apple-sio drivers registered, kernel self-tests passed
     state: working
   deep-sleep:
-    aura: 1.0.0b18
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/pull/3534#issuecomment-7391264104
+    by: M1M2-DEEP
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/linux/pull/3534#issuecomment-7416001962
     issue: https://github.com/aurora-silicon/linux/issues/2198
-    kernel: 206ff3dbcabe
-    note: '#3534 305ef36c + J316s &sleep node, own DTB via aura-try, OS 13.5 / system
-      fw 26.2: reset ~30 s after entry 2/2'
+    kernel: 7.3.0-aurora-m1m2t6n
+    note: '#3534 dea5e8b9 + J316s node: reset ~30 s after entry, notes 0x7a (commit
+      step 9), no wake'
     state: broken
   gpu:
     aura: 1.0.0b19
