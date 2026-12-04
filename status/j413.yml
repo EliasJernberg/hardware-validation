@@ -138,6 +138,15 @@ features:
     note: H.264/HEVC/VP9 hardware decode bit-exact vs ffmpeg; no AV1 decoder in T8112
       hardware
     state: working
+  video-enc:
+    aura: 1.0.0b18-g16648d69
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: H.264 enc 54.8 dB; HEVC enc 43.2 dB aligned but 62 frames for 60 inputs
+      (duplicate pts)
+    state: partial
   wifi:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
