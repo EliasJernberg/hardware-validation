@@ -33,7 +33,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | JPEG encode + decode (hardware) | `jpeg` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | ProRes encode + decode (hardware) | `prores` | 0/11 | 0/12 | 1/12 | 1/12 | 1/14 | 0/3 | 1/1 |
 | Hardware scaler / colour converter (M2M) | `scaler` | 0/11 | 0/12 | 1/12 | 0/12 | 0/14 | 0/3 | 0/1 |
-| USB-C data, USB4/Thunderbolt | `usb` | 0/11 | 0/12 | 2/12 | 1/12 | 1/14 | 0/3 | 1/1 |
+| USB-C data, USB4/Thunderbolt | `usb` | 0/11 | 1/12 | 2/12 | 1/12 | 1/14 | 0/3 | 1/1 |
 | HDMI-CEC (/dev/cec0) | `hdmi-cec` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | SDXC card reader (PCIe GL9755) | `sdcard` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | Wired Ethernet (1GbE / 10GbE) | `ethernet` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |

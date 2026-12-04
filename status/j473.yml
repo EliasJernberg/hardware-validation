@@ -66,3 +66,12 @@ features:
     kernel: e7015fb2d11e
     note: macsmc hwmon rails/fan/temps, power/lid input device, PMU RTC with wakealarm
     state: working
+  usb:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: USB3 mass storage at 5 Gb/s on xhci; USB4/TB host link up (thunderbolt-net
+      40 Gb/s)
+    state: working
