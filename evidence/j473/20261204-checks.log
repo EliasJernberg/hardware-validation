@@ -175,6 +175,9 @@ DONEX
 wifi scan (nmcli dev wifi rescan; list ifname wld0): 14 APs seen; wld0 not associated (this Mac uses Ethernet end0)
 vkcube --c 300 (Wayland, user session): rc=0, 'Selected GPU 0: Apple M2 (G14G B0)', no GPU faults in the kernel log
 
+s2idle on the default boot (rtcwake -d rtc1 [apple-pmu-rtc] -m freeze -s 20): rc=0 success_delta=1 fail_delta=0, suspend entry (s2idle); after resume end0 carrier=1, HDMI-A-1 connected, thunderbolt0 carrier=1
+failed units on the default boot: 0; SELinux Enforcing
+
 ## reference comparisons (x86 ffmpeg 8.1.2)
 decode md5 hardware == ffmpeg software reference: h264 afe1f8b90959, hevc c8edf2aa3279, vp9 fca3b51896a9 (all equal); av1: no AV1 decoder on T8112 (none expected)
 h264 encode (v4l2h264enc): 60 frames, PSNR 55.37 dB vs source
