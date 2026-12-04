@@ -244,7 +244,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ |
 | SMC battery + charging (incl. charge limit) | ⬜ |
 | Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ |
-| CPU frequency scaling (all clusters reach max, idle down) | ⬜ |
+| CPU frequency scaling (all clusters reach max, idle down) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Sleep (s2idle) + wake | ⬜ |
 | Deep sleep (SoC off) + wake | ⬜ |
 | Neural Engine | ⬜ |
@@ -271,6 +271,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 
 ### Not working / partial
 
+- ⚠️ **j700** CPU frequency scaling (all clusters reach max, idle down): 1-core load: E reaches 2424/2424 MHz; P reaches 3756 of 4044 MHz (93%); both drop at idle (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log)
 - ⚠️ **j700** Video decode (AVD: H.264/HEVC/VP9/AV1): 17/19 clips bit-exact (H.264, HEVC 8/10/HDR10 to 8K, VP9 p0/p2, AV1 8/10-bit multi-tile to 4K); AV1 8K x2 fail (FIFO overflow, #3896 merged, not in this kernel) (https://github.com/aurora-silicon/linux/pull/3896)
 - ⚠️ **j700** JPEG encode + decode (hardware): default kernel: encode on both engines (16/16, Y 36.8 dB q75), no decode node. Fix https://github.com/aurora-silicon/linux/pull/4160 verified on this Mac: HW decode max diff 1 vs ffmpeg on 20 files, gst v4l2jpegdec (https://github.com/aurora-silicon/linux/issues/4101)
 - ⚠️ **j700** Hardware scaler / colour converter (M2M): default kernel: same-size CSC correct, resize returns the source size. Fix https://github.com/aurora-silicon/linux/pull/4165 verified on this Mac: 11/11 scaled at requested size, 1080p->720p Y 49.8 dB vs lanczos (https://github.com/aurora-silicon/linux/issues/4102)
