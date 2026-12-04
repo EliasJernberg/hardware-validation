@@ -9,36 +9,48 @@ features:
     note: controller powered, scan sees 42 devices; no pairing in this check
     state: partial
   boot:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: saved default fleet94 boots to GNOME, 0 failed units, Enforcing
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: default 1675a623 boots to the GNOME Wayland session, 0 failed units, next_entry
+      empty, Enforcing
     state: working
   cpu-info:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'lscpu: 8 CPUs online, 2 clusters (4E+4P), cpufreq policies present'
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: all CPUs online, every cpufreq cluster listed with its max clock (see cpu-info)
     state: working
   cpufreq:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: every cluster reaches >= 95 % of cpuinfo_max under 1-core load and drops
+      at idle (P 3204, E 2424 MHz)
+    state: working
+  cpuidle:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'apple_idle: deep idle state entered on every core, see cpuidle residency
+      over 3 s idle'
     state: working
   crypto-aes:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: ctr/cbc/ecb(aes) apple-sio drivers registered, kernel self-tests passed
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'dm-crypt with the apple-sio driver: cbc(aes) + ctr(aes) 128/256-bit 8 MiB
+      ciphertext bit-exact vs aes-ce, decrypt round trip OK'
     state: working
   deep-sleep:
     by: M1M2-DEEP
@@ -49,13 +61,22 @@ features:
     note: 'main 1675a623 + LAB notes: commit completes (note 0x7c), never wakes, WD2
       60 s reset; stays s2idle by default'
     state: broken
-  ethernet:
-    aura: 1.0.0b18
+  display-audio:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: tg3 end0 1000 Mb/s, carrier, ping OK
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: HDMI1 PipeWire sink present with the Acer connected; audible output not
+      checked (needs a listen or capture)
+    state: untested
+  ethernet:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'BCM57762 end0: link up 1000 Mb/s full duplex, carries the Mac''s traffic'
     state: working
   ext-display:
     aura: 1.0.0b18
@@ -65,15 +86,44 @@ features:
     kernel: e7015fb2d11e
     note: HDMI-A-1 connected + enabled 1920x1080, Apple HDMI audio card present
     state: working
-  gpu:
-    aura: 1.0.0b18
+  ext-display-max:
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: Vulkan 1.4 Borealis on Apple M2 (G14G B0); vkcube 300 frames rc 0, no GPU
-      faults
+    date: '2026-12-05'
+    note: 'needs hands: Apple''s maximum number of external monitors attached at once'
+    state: untested
+  gpu:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'Borealis G14G B0 (Mesa d4ad4a4dce): gpubench render.light Vulkan + GL ran,
+      0 GPU faults'
     state: working
+  hdmi-cec:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    issue: https://github.com/aurora-silicon/linux/issues/4117
+    kernel: 1675a62307d2
+    note: no /dev/cec0 on the HDMI port (Acer connected)
+    state: broken
+  hdmi-out:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'HDMI-A-1: Acer QG270 S3 connected, enabled at 1920x1080 (modes to 180 Hz
+      listed)'
+    state: working
+  headphones-hiz:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: 'needs hands: a high-impedance headphone (>150 ohm) plugged in to check
+      the 1.25/3 V RMS switch'
+    state: untested
   input:
     by: RyanTheTide
     date: '2026-12-04'
@@ -92,6 +142,33 @@ features:
     date: '2026-12-04'
     note: no NFC
     state: na
+  nvme:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'APPLE SSD AP0256Z: 256 MiB fsync write 2498 MB/s, cold read 1221 MB/s,
+      sha256 MATCH, fstrim OK, 0 new NVMe errors'
+    state: working
+  nvram:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: asahi-nvram reads 36 variables from the nvram mtd; set startup disk + reboot
+      to macOS/recovery not run (needs a reboot window, hands on Macs without a tether)
+    state: untested
+  perf-pmu:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'apple_avalanche_pmu + apple_blizzard_pmu: cycles + instructions count on
+      the first core of every cluster'
+    state: working
   power-profiles:
     aura: 1.0.0b18
     by: RyanTheTide
@@ -100,29 +177,50 @@ features:
     kernel: e7015fb2d11e
     note: power-profiles D-Bus answers (balanced); per-profile budgets not verified
     state: partial
-  s2idle:
-    aura: 1.0.0b18
+  reboot:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'rtcwake -m freeze 20 s via PMU RTC: success, Ethernet/HDMI/TB link back'
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: clean reboot on nightly 1675a623 in the journal (boots -4 and -2 ended in
+      a reboot), next boot came up; Apple SoC watchdog present (runtime 1 min); power-off
+      not exercised
+    state: working
+  s2idle:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: s2idle entry + exit logged on boots -5 and -4 of 1675a623 (journal)
     state: working
   scaler:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'apple-scaler converts but keeps 640x360 (no downscale yet: linux#4165)'
-    state: partial
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'apple-scaler via v4l2convert: 640x360 -> 320x180 NV12, correct size, 35.8
+      dB vs ffmpeg bilinear (linux#4165 in this nightly)'
+    state: working
+  sep:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: apple_sep bound, hwrng=apple-sep (64 B reads, 257/256 byte values in 4 KiB),
+      trusted key (source applesep) sealed a 226 B blob in a session keyring
+    state: working
   smc:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: macsmc hwmon rails/fan/temps, power/lid input device, PMU RTC with wakealarm
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'SMC hwmon sensors, power button input and the PMU RTC (wakealarm) present
+      (desktop: no battery/lid)'
     state: working
   stub-272:
     by: ORCH5
@@ -144,14 +242,41 @@ features:
     note: USB3 mass storage at 5 Gb/s on xhci; USB4/TB host link up (thunderbolt-net
       40 Gb/s)
     state: working
-  video:
-    aura: 1.0.0b18
+  usb-a:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: H.264/HEVC/VP9 hardware decode bit-exact vs ffmpeg; no AV1 decoder in T8112
-      hardware
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'ASM3142 xHCI (PCIe): VIA USB3 hub + USB3 flash drive enumerate at 5 Gb/s
+      (usb-storage)'
+    state: working
+  usb-pd:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: USB-C Back-left sources PD to a device (power_role source, partner PD);
+      desktop has no sink role
+    state: working
+  usb4-pcie:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: USB4 XDomain networking to the J616s at 2x20 Gb/s works; no USB4/TB PCIe
+      device attached; needs a TB dock/NVMe enclosure (hands)
+    state: untested
+  video:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: H.264, HEVC and VP9 hardware decode (v4l2sl*) bit-exact vs ffmpeg reference
+      YUVs, 60 frames each
     state: working
   video-enc:
     aura: 1.0.0b18
@@ -162,6 +287,15 @@ features:
     note: H.264 enc 55.4 dB; HEVC enc 43.2 dB aligned but 62 frames for 60 inputs
       (duplicate pts)
     state: partial
+  wake-on-lan:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'ethtool: Supports Wake-on g, Wake-on g armed; magic-packet wake from sleep
+      not run'
+    state: untested
   wifi:
     aura: 1.0.0b18
     by: RyanTheTide
@@ -170,3 +304,12 @@ features:
     kernel: e7015fb2d11e
     note: brcmfmac scans 14 APs; not associated here (this Mac runs on Ethernet)
     state: partial
+  wifi-6ghz:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 59 6 GHz channels listed under the world regdomain (00); not associated
+      (this Mac runs on Ethernet); needs a 6 GHz AP
+    state: untested
