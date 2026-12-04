@@ -358,15 +358,15 @@ features:
       hub restored cleanly, 0 faults'
     state: working
   scaler:
-    aura: 70d844e3
+    aura: 79f1c3d9
     by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
-    issue: https://github.com/aurora-silicon/linux/pull/2804
-    kernel: eda745a42a74
-    note: '27.2 stub: scaler@407000000 and @3c7000000 (apple,t6031-scaler) present
-      in DT, but apple-scaler lacks T6031 match on main; both unbound (#2804)'
-    state: broken
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
+    kernel: b3954aa35
+    note: '27.2 stub: both Apple scaler/CSC engines (/dev/video14 @3c7000000 and /dev/video12
+      @407000000) bound via apple-scaler (02e1d6b5d); 640x480->320x240 NV12 M2M scale
+      passed on both with bit-identical output, 0 faults'
+    state: working
   sdcard:
     aura: 70d844e3
     by: acelogic
