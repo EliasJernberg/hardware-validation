@@ -6,7 +6,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 
 | Feature | id | [M1](Series/M1.md) | [M2](Series/M2.md) | [M3](Series/M3.md) | [M4](Series/M4.md) | [M5](Series/M5.md) | [M6](Series/M6.md) | [A18 Pro](Series/A18-Pro.md) |
 |---|---|---|---|---|---|---|---|---|
-| Boot to desktop (default cmdline, 27.2 stub) | `boot` | 0/11 | 0/12 | 4/12 | 4/12 | 1/14 | 0/3 | 1/1 |
+| Boot to desktop (default cmdline, 27.2 stub) | `boot` | 0/11 | 1/12 | 4/12 | 4/12 | 1/14 | 0/3 | 1/1 |
 | Internal display + brightness | `display` | 0/11 | 0/12 | 4/12 | 3/12 | 1/14 | 0/3 | 1/1 |
 | Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | `refresh` | 0/11 | 0/12 | 0/12 | 1/12 | 0/14 | 0/3 | 0/1 |
 | Variable refresh rate (VRR / adaptive sync) | `vrr` | 0/11 | 0/12 | 2/12 | 0/12 | 0/14 | 0/3 | 0/1 |
