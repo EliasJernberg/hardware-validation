@@ -277,14 +277,15 @@ features:
       raw 0x02/0x8c) on all 12 cores (6P+6E)
     state: working
   power-profiles:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    kernel: cff875630c61+4056+4057
-    note: power-saver caps 12 threads 46.2 -> 14.3 W and back; only balanced + power-saver
-      offered, no performance profile
-    state: partial
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7423587000
+    kernel: cf66a34212f5
+    note: pure main apple-clpc (low-power/balanced/performance); 12-thread load 44.0
+      W balanced -> 23.9 W / 2808 MHz P-cluster cap in low-power, performance accepted,
+      deep sleep + post-wake toggle, 23/23 CLPC KUnit pass
+    state: working
   prores:
     aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
