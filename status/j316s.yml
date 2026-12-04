@@ -16,6 +16,14 @@ features:
     kernel: 1675a62307d2
     note: 'lscpu: 10 CPUs online, 3 clusters (2E + 2x4P), cpufreq policies present'
     state: working
+  cpufreq:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
+    state: working
   deep-sleep:
     aura: 1.0.0b18
     date: '2026-12-04'
