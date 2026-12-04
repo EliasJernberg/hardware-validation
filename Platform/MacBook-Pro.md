@@ -72,9 +72,9 @@
 | OLED touchscreen (Kiwi) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-touchscreen.log) | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ➖ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551704) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551275) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://browser.geekbench.com/v6/compute/7001188) | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4168) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7001188) | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4168) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-106 of 1888 applicable cells working (3 not applicable).
+107 of 1888 applicable cells working (3 not applicable).
 
 ## Not working / partial
 
@@ -111,7 +111,6 @@
 - ❌ **j516s** HDMI-CEC (/dev/cec0): no /dev/cec0 (external display path is off) (https://github.com/aurora-silicon/linux/issues/4117)
 - ⚠️ **j516s** SDXC card reader: GL9755 bound, mmc0 up; no card inserted (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
 - ⚠️ **j516s** Keyboard backlight: 0/64/255/128 written and read back, aurora-kbd-light active; light not looked at (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
-- ⚠️ **j516s** Geekbench 6 GPU (Vulkan + OpenCL): GB 6.7.1 Vulkan done on Mesa f4a749126043; OpenCL not run; receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944 (https://browser.geekbench.com/v6/compute/7001188)
 - ⚠️ **j516c** Panel refresh rates (ProMotion 120/60/... switching, no DCP crash): 27.2 stub: verified PASS on PR #4059 (3456x2234 @ 120/60/59.94/50/48/47.95 Hz seamless allow_modeset=0, 0 DCP errors); main locked to 120 Hz until #4059 merges (https://github.com/aurora-silicon/linux/pull/4059)
 - ⚠️ **j516c** Notch / Dynamic Island: desktop kept below the camera housing, full panel usable: 27.2 stub: 386c00000.dcp detects 74 px notch (shown), eDP-1 exposes full 3456x2234 (3456x2160 below-notch boot mode); desktop safe-area below camera housing not visually verified remotely (https://github.com/aurora-silicon/linux/issues/4021)
 - ❌ **j516c** External display (USB-C/TB/HDMI): 27.2 stub: dcpext0 disabled on main; local aura+linux prototype booted cleanly on J516c (PMP ACK, DPTX0/1, crossbar, DP-1..3 registered), awaiting attached USB-C monitor HPD=1 for live EDID/modeset/page-flip before opening PRs (https://github.com/aurora-silicon/linux/issues/4021)

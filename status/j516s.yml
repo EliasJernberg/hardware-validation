@@ -37,12 +37,12 @@ features:
     state: working
   bench-gpu:
     aura: 1.0.0b17-g683a128b
-    by: DjDeveloperr
-    date: '2026-12-03'
+    date: '2026-12-04'
     evidence: https://browser.geekbench.com/v6/compute/7001188
-    kernel: cff875630c61+4056+4057
-    note: GB 6.7.1 Vulkan done on Mesa f4a749126043; OpenCL not run; receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    state: partial
+    kernel: 7.3.0-f3822
+    note: GB 6.7.1 Vulkan (, Borealis Mesa f4a749126043, https://browser.geekbench.com/v6/compute/7001188)
+      + OpenCL (, rusticl 18 CU 1380 MHz Mesa d1c183b2c3, 0 faults, https://browser.geekbench.com/v6/compute/7002843)
+    state: working
   bluetooth:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
