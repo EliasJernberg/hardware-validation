@@ -125,7 +125,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Boot to desktop (default cmdline, 27.2 stub) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3629#issuecomment-7362265408) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614) | ⬜ |
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917) | [✅](https://github.com/aurora-silicon/linux/pull/3289#issuecomment-7385278606) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614) | ⬜ |
 | Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-refresh.log) | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Variable refresh rate (VRR / adaptive sync) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Variable refresh rate (VRR / adaptive sync) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-refresh.log) | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | HDR (internal XDR panel) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | External display (USB-C/TB/HDMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-checks.log) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3629#issuecomment-7362265408) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/linux/pull/4020#issuecomment-7387201640) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3699#issuecomment-7369521316) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614) | ⬜ |
@@ -167,6 +167,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 
 ### Not working / partial
 
+- ⚠️ **j616s** Variable refresh rate (VRR / adaptive sync): +vrr modes (60/120) accepted and shown as current; adaptive frame pacing not measured (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-refresh.log)
 - ⚠️ **j616s** Deep sleep (SoC off) + wake: first deep cycle per boot works (0.41 s); then dwc3-apple 392280000.usb fails to restart (-110) and later sleeps abort at prepare; same on fleet94 (https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917)
 - ⚠️ **j616s** Video decode (AVD: H.264/HEVC/VP9/AV1): 17/19 clips bit-exact (H.264, HEVC 8/10/HDR10 to 8K, VP9 p0/p2, AV1 8/10-bit multi-tile to 4K); AV1 8K x2 fail (FIFO overflow, #3896 merged, not in this kernel) (https://github.com/aurora-silicon/linux/pull/3896)
 - ⚠️ **j616s** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264/HEVC/Main10 1080p+2160p 6/6 decode clean; no MCTF node (T6040 layout unqualified, #4105) (https://github.com/aurora-silicon/linux/issues/4105)

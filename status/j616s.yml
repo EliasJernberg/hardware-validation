@@ -214,6 +214,15 @@ features:
     note: 'H.264/HEVC/Main10 1080p+2160p 6/6 decode clean; no MCTF node (T6040 layout
       unqualified, #4105)'
     state: partial
+  vrr:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-refresh.log
+    kernel: e7015fb2d11e
+    note: +vrr modes (60/120) accepted and shown as current; adaptive frame pacing
+      not measured
+    state: partial
   wifi:
     aura: 70d844e3e3c0
     date: '2026-12-03'
