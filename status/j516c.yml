@@ -447,3 +447,13 @@ features:
     note: '27.2 stub: wld0 (brcmfmac, BCM4388/4) 5 GHz 80 MHz HE-MCS 11 (1200.9 MBit/s
       TX/RX, -34 dBm), gateway ping 3/3'
     state: working
+  wifi-6ghz:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: eda745a42a74
+    note: '27.2 stub: BCM4388 iw phy lists Band 4 6 GHz channels (6015-6335+ MHz,
+      no IR), live 5 GHz link 1200.9 MBit/s HE-MCS 11; no 6 GHz AP available to associate'
+    state: partial
