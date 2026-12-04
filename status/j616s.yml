@@ -136,6 +136,14 @@ features:
     note: scales (11/11 at requested size, PSNR as PR) with unmerged linux#4165; main
       still converts only
     state: partial
+  sensors-aop:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: lid angle, ALS lux, device-motion quaternion, accel, ALS temp live
+    state: working
   smc:
     aura: 1.0.0b18
     by: RyanTheTide
