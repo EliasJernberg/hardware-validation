@@ -28,7 +28,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Sleep (s2idle) + wake | `s2idle` | 0/11 | 1/12 | 4/12 | 4/12 | 0/14 | 0/3 | 1/1 |
 | Deep sleep (SoC off) + wake | `deep-sleep` | 0/11 | 0/12 | 3/12 | 2/12 | 0/14 | 0/3 | 0/1 |
 | Neural Engine | `ane` | 0/11 | 0/12 | 2/12 | 0/12 | 0/14 | 0/3 | 0/1 |
-| Video decode (AVD: H.264/HEVC/VP9/AV1) | `video` | 0/11 | 0/12 | 3/12 | 1/12 | 1/14 | 0/3 | 1/1 |
+| Video decode (AVD: H.264/HEVC/VP9/AV1) | `video` | 0/11 | 1/12 | 3/12 | 1/12 | 1/14 | 0/3 | 1/1 |
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | `video-enc` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | JPEG encode + decode (hardware) | `jpeg` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | ProRes encode + decode (hardware) | `prores` | 0/11 | 0/12 | 1/12 | 1/12 | 1/14 | 0/3 | 1/1 |

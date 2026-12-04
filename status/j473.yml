@@ -91,3 +91,12 @@ features:
     note: USB3 mass storage at 5 Gb/s on xhci; USB4/TB host link up (thunderbolt-net
       40 Gb/s)
     state: working
+  video:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: H.264/HEVC/VP9 hardware decode bit-exact vs ffmpeg; no AV1 decoder in T8112
+      hardware
+    state: working
