@@ -123,6 +123,15 @@ features:
     kernel: 1675a62307d2
     note: 'rtcwake -m freeze 20 s via PMU RTC: success, Wi-Fi back, 0 failed units'
     state: working
+  scaler:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: hardware downscale correct via V4L2 (40.2 dB vs lanczos); gst v4l2convert
+      passes the 384 stride through
+    state: partial
   sensors-aop:
     aura: 1.0.0b19
     by: RyanTheTide
