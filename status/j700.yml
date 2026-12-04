@@ -92,13 +92,11 @@ features:
   jpeg:
     aura: 1.0.0b18
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4094
-    issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: 7.3.0-aurora-fleet94
-    note: 'default kernel: encode on both engines (16/16, Y 36.8 dB q75), no decode
-      node. Fix https://github.com/aurora-silicon/linux/pull/4160 verified on this
-      Mac: HW decode max diff 1 vs ffmpeg on 20 files, gst v4l2jpegdec'
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: hardware JPEG encode works (640x360); both apple-jpeg nodes are encoders,
+      no decode node
     state: partial
   mics:
     aura: 1.0.0b18
