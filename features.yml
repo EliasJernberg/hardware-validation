@@ -1,6 +1,7 @@
 # Feature rows of the board. Keys are stable ids used by tools/hv.
 features:
-  - {id: boot, name: "Boot to desktop (default cmdline, 27.2 stub)"}
+  - {id: boot, name: "Boot to desktop (default cmdline)"}
+  - {id: stub-272, name: "On the 27.2 stub (stub + system firmware upgraded)"}
   - {id: display, name: "Internal display + brightness"}
   - {id: refresh, name: "Panel refresh rates (ProMotion 120/60/... switching, no DCP crash)", boards: [j316s, j314s, j314c, j316c, j414s, j414c, j416s, j416c, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j604, j614s, j614c, j616c, k114s, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c]}
   - {id: vrr, name: "Variable refresh rate (VRR / adaptive sync)", boards: [j316s, j314s, j314c, j316c, j414s, j414c, j416s, j416c, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j604, j614s, j614c, j616c, k114s, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c]}
