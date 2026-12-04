@@ -233,6 +233,14 @@ features:
     note: AVD h264/vp9/av1 bit-exact vs sw (IRQ-proven); AVE h264+hevc encode decodes
       back
     state: working
+  video-enc:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log
+    kernel: 933f8226
+    note: H.264 encode 55.4 dB; HEVC encode not scored here; MCTF not checked
+    state: partial
   vrr:
     date: '2026-12-03'
     note: MacBook Air panel has no variable refresh
