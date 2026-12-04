@@ -346,6 +346,16 @@ features:
     note: '27.2 stub: AOP IIO live for ALS (lux + colortemp), ALS temp, lid angle
       (las), and devmotion6; accelerometer and gyro nodes missing (#4109)'
     state: partial
+  sep:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
+    issue: https://github.com/aurora-silicon/linux/issues/3698
+    kernel: eda745a42a74
+    note: '27.2 stub: sep@38a40000 present in DT, apple_sep logs no platform profile
+      for this SoC and stays disabled on main (b3954aa35); no /dev/sep*, hw_random=none'
+    state: broken
   smc:
     aura: 70d844e3
     by: acelogic
