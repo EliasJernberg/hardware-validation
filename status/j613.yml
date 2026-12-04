@@ -9,6 +9,15 @@ features:
     note: 'H15 M3 ANE on main (#4052 merged bbb91e2a + #3887 merged afef8e30): verified
       PASS on J613 27.2 (add128/mul128/gelu/pow3t x50 pre+post s2idle, 0 faults)'
     state: working
+  av1:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: 'VA-API v4l2-request /dev/video12 (avd AV1F): 1080p 8-bit NV12, 1080p 10-bit
+      P010, and 4K 8-bit NV12 bit-exact vs ffmpeg, 0 AVD errors'
+    state: working
   battery:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -90,6 +99,15 @@ features:
       macsmc-battery/ac + apple-cpufreq (E 744-2748 MHz, P 696-4056 MHz) + apple_pmp
       hwmon
     state: working
+  cpuidle:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: state0 WFI + state1 CPU PD active on all 8 cores (4P+4E), 98.7-99.5% CPU
+      PD residency over 3s idle
+    state: working
   crypto-aes:
     aura: 1.0.0b19-gdfe97a4b
     by: satchlj
@@ -127,6 +145,16 @@ features:
     note: aurora-g16 G15G C0, limit=S8 1338 MHz, Borealis 1.4.363, glmark2 2070 FPS,
       0 faults
     state: working
+  gpu-rt-mesh:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: 'Borealis (Mesa efcf9044fb) G15G C0: VK_KHR_ray_query (534.7 fps / 355.3
+      Mray/s) + VK_KHR_ray_tracing_pipeline (517.3 fps / 336.2 Mray/s, matching CRC
+      b500519b, 0 faults); VK_EXT_mesh_shader not yet exposed'
+    state: partial
   headphones:
     aura: 1.0.0b19-gdfe97a4b
     by: satchlj
@@ -164,6 +192,15 @@ features:
     kernel: 6985e45a
     note: kbd_backlight 64/255/128/0 write+readback PASS, aurora-kbd-light active
     state: working
+  magsafe:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: MagSafe 3 TPS6598x sink-only controller (port0, spmi-1/1-08) bound; physical
+      MagSafe 3 cable + charge LED pending hands
+    state: partial
   mics:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -178,6 +215,42 @@ features:
     date: '2026-12-03'
     note: MacBook Air has no Stockholm NFC
     state: na
+  notch:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: apple-dcp 64 px notch (apple,notch-height=0x40), eDP-1 native 2560x1664
+    state: working
+  nvme:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: 'APPLE SSD AP0512Z (TRIM 4K/2T): 128 MiB fsync write 1049.5 MB/s, cold read
+      1243.9 MB/s, bit-exact sha256, 0 errors across 2x deep sleep'
+    state: working
+  nvram:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: mtd0..3 present and asahi-nvram read returns 39 variables; write + reboot-to-macOS
+      round-trip pending hands
+    state: partial
+  perf-pmu:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: 5bce6852512b
+    note: No cpu_pmu node in t8122.dtsi or apple,t8122-pmu in apple_m1_cpu_pmu.c;
+      perf_event_open returns ENOENT on all 8 cores
+    state: broken
   power-profiles:
     aura: 1.0.0b19-gdfe97a4b
     by: satchlj
@@ -197,6 +270,15 @@ features:
       HW decode Y 69.62 dB, ffmpeg decode Y 66.05 dB, scodec/scodec_stream off-0,
       0 faults'
     state: working
+  reboot:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: Apple SoC Watchdog (/dev/watchdog0, 30s) armed and clean macsmc-reboot verified
+      live; physical power-off pending hands
+    state: partial
   s2idle:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -217,13 +299,22 @@ features:
       msr_ase_core/msr/aft0 off-0'
     state: working
   sensors-aop:
-    aura: 1.0.0b19-gdfe97a4b
+    aura: 1.0.0b19-g647f1d5a
     by: satchlj
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276
-    kernel: 6985e45a
-    note: '4/4 AOP IIO sensors live: als-temp (21.4 C), lid angle (las), ALS (illuminance
-      + color temp), devmotion6 (6-axis IMU quaternion)'
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: '6/6 AOP IIO sensors live pre+post 2x deep sleep (incl. #4328): als, als-temp,
+      las, accel (accel-base, 9.80 m/s^2), gyro, devmotion6'
+    state: working
+  sep:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: apple_sep 29e400000.sep bound, xART .gl resolved (170 slots, 12 live, xart_guard=1),
+      trusted_key applesep + /dev/hwrng 64B TRNG PASS
     state: working
   smc:
     aura: 1.0.0b19-gdfe97a4b
@@ -244,6 +335,14 @@ features:
     note: speakerguardd-v2 active, silent self-check & 8 V/I switches PASS (audible
       playback awaits owner OK)
     state: working
+  stub-272:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: OS + System FW 27.2 (mBoot-20457.41.3) confirmed via DT and Stage 1 mtd0
+    state: working
   touchid:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -261,6 +360,15 @@ features:
     kernel: 110d84f8
     note: Type-C PD 2.0 (port0-2), phy-apple-atc, thunderbolt-apple-acio bound; physical
       USB4/TB peripheral row on 27.2 pending
+    state: partial
+  usb-pd:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: All 3 TPS6598x SPMI ports bound; port2 (1-0a) USB PD sink + port1 (1-0c)
+      USB PD source verified live; multi-port hot-plug/fast-charge swap pending hands
     state: partial
   video:
     aura: 1.0.0b18-g16648d69
@@ -290,3 +398,12 @@ features:
     kernel: 110d84f8
     note: brcmfmac wlan0 5 GHz UP, survives s2idle and committed deep sleep
     state: working
+  wifi-6ghz:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
+    kernel: 5bce6852512b
+    note: BCM4388 wlan0 advertises 6 GHz Band 4 channels (5955-6395+ MHz, 30 dBm)
+      in iw list; no 6 GHz AP associated yet
+    state: partial
