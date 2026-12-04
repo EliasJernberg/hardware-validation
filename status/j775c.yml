@@ -18,6 +18,15 @@ features:
     note: '27.2 sys / 27.0 stub: default cmdline, MTE enabled, desktop up, 0 failed
       units, 0 faults'
     state: working
+  cpu-info:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: 18 CPUs online (0-17), 3 clusters (2x 6M 4380 MHz,
+      6P 4608 MHz)'
+    state: working
   cpufreq:
     aura: 1.0.0b19-b226aae1
     by: satchlj
@@ -26,6 +35,23 @@ features:
     kernel: 3ff34efddeab
     note: '27.2 sys / 27.0 stub: 18 CPUs (2x6 M-clusters + 6 P-cluster), schedutil
       scaling with clock-latency-ns=120000'
+    state: working
+  cpuidle:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: apple_idle + menu active, state0/state1 residency
+      accumulating on M/P clusters'
+    state: working
+  ethernet:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: end0 UP 1000Mb/s Full Duplex'
     state: working
   ext-display:
     aura: 1.0.0b19-d8eb8ad4
@@ -88,6 +114,22 @@ features:
     note: '27.2 sys / 27.0 stub: booted with MTE enabled on default cmdline (no arm64.nomte),
       0 faults'
     state: working
+  nvme:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: APPLE SSD AP2048Z 1.8T, TRIM enabled, survives s2idle'
+    state: working
+  perf-pmu:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: apple_t6050_pmu registered'
+    state: working
   prores:
     aura: 1.0.0b19-b226aae1
     by: satchlj
@@ -95,6 +137,15 @@ features:
     evidence: https://github.com/aurora-silicon/linux/pull/3832
     kernel: 63987ae93524
     note: '27.2 sys / 27.0 stub: ProRes hardware verified (68.02 dB PSNR), 0 faults'
+    state: working
+  reboot:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: clean reboots across trials, systemd RuntimeWatchdogUSec=1min
+      on /dev/watchdog0'
     state: working
   s2idle:
     aura: 1.0.0b19-2cc1b30a
@@ -105,6 +156,23 @@ features:
     note: '27.2 sys / 27.0 stub: 2/2 RTC s2idle cycles (suspend_stats 2/0), post-wake
       ANE/GPU/TB intact, 0 faults'
     state: working
+  smc:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: macsmc_hwmon temps & dual fans (~1000 RPM), macsmc_soc_die,
+      macsmc-rtc wakealarm=yes'
+    state: working
+  sme:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: sme, sme2, sme2p1 advertised in /proc/cpuinfo'
+    state: working
   usb:
     aura: 1.0.0b19-b226aae1
     by: satchlj
@@ -113,6 +181,15 @@ features:
     kernel: 3a2352f2ea94
     note: '27.2 sys / 27.0 stub: thunderbolt0 USB4/TB networking 34.3 Gbit/s 1-str
       RX / 34.0 Gbit/s 4-str RX, 0 RX errors across 201.8 GB, survives 3/3 s2idle'
+    state: working
+  usb-a:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: Apple USB2.0/USB3.1 hubs and connected HID device
+      active'
     state: working
   video:
     aura: 1.0.0b19-b226aae1
@@ -131,4 +208,13 @@ features:
     kernel: 572c22542557
     note: '27.2 sys / 27.0 stub: AVE0 (H.264 49.71 dB / HEVC 53.58 dB PSNR) + AVE1
       live, 0 faults'
+    state: working
+  wifi:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: wlan0 UP 5 GHz (5765 MHz, -44 dBm), active RX/TX
+      traffic'
     state: working
