@@ -119,6 +119,14 @@ features:
     note: scales (11/11 at requested size, PSNR as PR) with unmerged linux#4165; main
       still converts only
     state: partial
+  smc:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: SMC power/temperature sensors, AC, lid/power input, PMU RTC present
+    state: working
   touchscreen:
     aura: 1.0.0b18
     by: RyanTheTide
