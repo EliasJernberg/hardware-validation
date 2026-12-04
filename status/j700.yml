@@ -1,5 +1,10 @@
 # Status for j700. Edit with tools/hv set; history: git log -p status/j700.yml
 features:
+  ane:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs an ANE inference row on 1675a623 (/dev/accel0 bound)
+    state: untested
   av1:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -18,6 +23,17 @@ features:
     note: capacity/status/cycles read, charge_control_end_threshold 80 set, read back,
       restored
     state: working
+  bench-cpu:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs a Geekbench 6 CPU run on 1675a623 (geekbench6 is not on the lab image)
+    state: untested
+  bench-gpu:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs Geekbench 6 Vulkan + OpenCL runs on 1675a623 (geekbench6 is not on
+      the lab image)
+    state: untested
   bluetooth:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -35,6 +51,12 @@ features:
     note: default 1675a623 boots to the GNOME Wayland session, 0 failed units, next_entry
       empty, Enforcing
     state: working
+  cam-privacy-led:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: no LED class device; needs eyes on the indicator during a capture (linux#4111
+      tracks the DT wiring)
+    state: untested
   camera:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -78,14 +100,30 @@ features:
     note: 'dm-crypt with the apple-sio driver: cbc(aes) + ctr(aes) 128/256-bit 8 MiB
       ciphertext bit-exact vs aes-ce, decrypt round trip OK'
     state: working
-  display:
-    aura: 1.0.0b18
+  deep-sleep:
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: internal eDP 2408x1506 enabled
+    date: '2026-12-05'
+    note: needs a short deep sleep row (mem_sleep offers deep)
+    state: untested
+  display:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: eDP-1 connected and enabled at its native mode; apple-panel-bl write 262/525
+      taken and restored
     state: working
+  display-audio:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs an external monitor with speakers attached and a listen or capture
+    state: untested
+  ext-display:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: no external monitor attached at sweep time; needs a USB-C/TB monitor (hands)
+    state: untested
   ext-display-max:
     by: RyanTheTide
     date: '2026-12-05'
@@ -109,22 +147,29 @@ features:
     note: ray query, acceleration structure, RT pipeline, mesh + task shaders exposed;
       gpubench rt.rays 409 Mrays/s, 0 GPU faults (mesh not exercised)
     state: working
+  headphones:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: 'needs hands: headphones plugged in (jack detect, auto-switch, playback)'
+    state: untested
   input:
     aura: 1.0.0b18
     by: RyanTheTide
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
     kernel: e7015fb2d11e
-    note: MTP keyboard + multi-touch trackpad, SMC lid/power
+    note: 'MTP keyboard + multi-touch trackpad, SMC lid/power. 12-05 BOARD-SYNC: receipt
+      predates nightly 1675a623; a re-test needs hands on keyboard/trackpad'
     state: working
   jpeg:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: hardware JPEG encode works (640x360); both apple-jpeg nodes are encoders,
-      no decode node
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
+    issue: https://github.com/aurora-silicon/linux/issues/4101
+    kernel: 1675a62307d2
+    note: hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg
+      nodes are encoders, no hardware decode (linux#4101)
     state: partial
   mic-lid-disconnect:
     by: RyanTheTide
@@ -173,14 +218,22 @@ features:
     note: 'apple_t8140_pmu: cycles + instructions count on the first core of every
       cluster'
     state: working
+  power-profiles:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: 'needs a per-profile budget row (power lanes): CPU/GPU caps and SoC power
+      per profile'
+    state: untested
   prores:
     aura: 1.0.0b18
     by: RyanTheTide
     date: '2026-12-03'
     evidence: https://github.com/aurora-silicon/linux/issues/4094
     kernel: 7.3.0-aurora-fleet94
-    note: encode p0-p5 7/7 decodable, decode 1080/2160/4320 8/8 at 70.9-80.9 dB vs
-      ffmpeg
+    note: 'encode p0-p5 7/7 decodable, decode 1080/2160/4320 8/8 at 70.9-80.9 dB vs
+      ffmpeg. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs
+      an encode row (12-05: HW decode re-verified 64.0 dB vs ffmpeg on 1675a623, see
+      the board-sync log)'
     state: working
   reboot:
     aura: 1.0.0b19
@@ -216,7 +269,9 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
     kernel: e7015fb2d11e
-    note: ALS lux live; no accel/gyro/lid-angle devices exposed
+    note: 'ALS lux live; no accel/gyro/lid-angle devices exposed. 12-05 BOARD-SYNC:
+      receipt predates nightly 1675a623; a re-test needs nothing new: 12-05 sweep
+      shows the same live/missing sensors'
     state: partial
   sep:
     aura: 1.0.0b19
@@ -236,6 +291,12 @@ features:
     note: SMC hwmon sensors, AC state, lid/power input device and the PMU RTC (wakealarm)
       present
     state: working
+  speakers:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs a protected speaker row on 1675a623 (speakerguardd v2 ladder + own-mic
+      capture; SGV2 lanes); the 12-05 sweep was silent
+    state: untested
   stub-272:
     by: ORCH5
     date: '2026-12-04'
@@ -243,6 +304,11 @@ features:
     issue: https://github.com/aurora-silicon/aurora-installer/pull/238
     note: stub + system fw 26.6.2; revive pending (DFU host role fix)
     state: partial
+  touchid:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: 'needs hands: a finger to enroll + verify (fprintd)'
+    state: untested
   touchid-lid-disable:
     by: RyanTheTide
     date: '2026-12-05'
@@ -255,7 +321,8 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
     kernel: e7015fb2d11e
-    note: a USB hub enumerates on the USB-C port; typec roles reported
+    note: 'a USB hub enumerates on the USB-C port; typec roles reported. 12-05 BOARD-SYNC:
+      receipt predates nightly 1675a623; a re-test needs USB-C device + host rows'
     state: working
   usb-pd:
     aura: 1.0.0b19
@@ -281,8 +348,10 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
     kernel: e7015fb2d11e
-    note: H.264 encode 55.6 dB; HEVC encode not scored here; MCTF node present, not
-      checked
+    note: 'H.264 encode 55.6 dB; HEVC encode not scored here; MCTF node present, not
+      checked. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs
+      an encode quality row (the 12-05 sweep encoded fine, rc 0, but its PSNR harness
+      was not trustworthy)'
     state: partial
   wifi:
     aura: 1.0.0b19
