@@ -153,6 +153,13 @@ features:
     kernel: d1ae4f29
     note: main d1ae4f29 + own DTB trial checklist PASS
     state: working
+  sdcard:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    kernel: 933f8226
+    note: no SD card reader
+    state: na
   speakers:
     aura: 1.0.0b19
     by: RyanTheTide
