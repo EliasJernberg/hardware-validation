@@ -177,3 +177,10 @@ mic check recorded the dock's DisplayLink USB audio input (the default source), 
 ethernet: the connected wired link is the dock's USB adapter; the Mac has no built-in Ethernet.
 camera frame luma: min 0 max 166 mean 85.7 stdev 39.3 (real image)
 kernel err lines (9): DCP AV-service admissions (-19), undeclared provider clock index, dockchannel unknown iface 8, ASoC 'no backend DAIs' for Secondary; 0 Oops
+
+## re-test 2026-12-05 on the fleet EDGE (linux 1675a62307d2, aura 1.0.0b19): scaler (ORCH5: linux#4104 closed)
+node=/dev/video17 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+v4l2-ctl rc=0 	Width/Height : 320/180 	 Bytes per Line : 320 	 Size Image : 86400  bytes=86400
+gst v4l2convert rc=0 bytes=5184000 expect=5184000
+v4l2-ctl 640x360 -> 320x180 NV12: 320x180, 320-byte stride; vs ffmpeg lanczos PSNR 34.28 dB (real downscale; T6050 scaler filter differs from the 40.2 dB of T6000/T8132/T8140)
+gst v4l2convert: 60 frames x 86400 B (tight 320x180), frame 0 identical to the v4l2-ctl output (34.28 dB vs lanczos)
