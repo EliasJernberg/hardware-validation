@@ -241,12 +241,13 @@ features:
       set is untested on T6030 and crashes the DCP on T6031; paced rates are #4059'
     state: partial
   s2idle:
-    aura: 1.0.0b17
-    by: djdevsbot
-    date: '2026-12-02'
-    evidence: https://github.com/aurora-silicon/linux/pull/3762#issuecomment-7364700508
-    kernel: 5d5060423c0e
-    note: rtcwake s2idle + wake verified with SIO/Wi-Fi/BT intact
+    aura: 1.0.0b19-36-g9fecef9d
+    by: DjDeveloperr
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401877789
+    kernel: 35ddf947b124
+    note: rtcwake s2idle committed on default cmdline (s2idle [deep]), Wi-Fi back
+      1017 ms, USB/dock 17/17, eDP 3456x2234 + vkcube rc=0, 0 errors
     state: working
   scaler:
     aura: 1.0.0b17-g683a128b
