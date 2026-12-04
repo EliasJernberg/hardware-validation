@@ -83,6 +83,14 @@ features:
     note: Vulkan device enumerates (Borealis, G13S C0); no render test (headless,
       no display)
     state: partial
+  jpeg:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: apple-jpeg encode 39.5 dB; both nodes encode-only, no hardware JPEG decode
+    state: partial
   kbd-backlight:
     aura: 1.0.0b19
     by: RyanTheTide
