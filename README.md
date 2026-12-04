@@ -237,7 +237,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Headphone jack | ⬜ |
 | Microphones (HQ default, LP hidden) | ⬜ |
 | Camera | [✅](https://github.com/aurora-silicon/linux/issues/4094) |
-| Wi-Fi | ⬜ |
+| Wi-Fi | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Bluetooth | ⬜ |
 | Keyboard, trackpad, Force Touch | ⬜ |
 | Touch ID / SEP | ⬜ |
@@ -267,7 +267,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-6 of 36 applicable cells working (4 not applicable).
+7 of 36 applicable cells working (4 not applicable).
 
 ### Not working / partial
 
