@@ -35,13 +35,12 @@ features:
       fully linked'
     state: partial
   bluetooth:
-    aura: 1.0.0b18
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
-    kernel: d1ae4f29
-    note: controller powered; no device paired or transfer tested
-    state: partial
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-bluetooth.log
+    kernel: 7.3.0-aurora-edge
+    note: AirPods Pro audio out + mic in; Xbox controller input (Ryan hands-on)
+    state: working
   boot:
     aura: 1.0.0b18
     by: RyanTheTide
