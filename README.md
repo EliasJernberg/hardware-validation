@@ -262,12 +262,12 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Camera privacy indicator LED | ⬜ |
 | Hardware AES crypto engine (apple-aes) | ⬜ |
 | NFC (Stockholm SPMI) | ➖ |
-| OLED touchscreen (Kiwi) | ⬜ |
+| OLED touchscreen (Kiwi) | ➖ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-3 of 38 applicable cells working (2 not applicable).
+3 of 37 applicable cells working (3 not applicable).
 
 ### Not working / partial
 

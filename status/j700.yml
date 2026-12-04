@@ -54,6 +54,13 @@ features:
       Fix https://github.com/aurora-silicon/linux/pull/4165 verified on this Mac:
       11/11 scaled at requested size, 1080p->720p Y 49.8 dB vs lanczos'
     state: partial
+  touchscreen:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    kernel: e7015fb2d11e
+    note: no touchscreen
+    state: na
   video:
     aura: 1.0.0b18
     by: RyanTheTide
