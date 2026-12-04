@@ -140,6 +140,11 @@ features:
     kernel: e7015fb2d11e
     note: 'apple-scaler converts but keeps 640x360 (no downscale yet: linux#4165)'
     state: partial
+  sdcard:
+    by: RyanTheTide
+    date: '2026-12-04'
+    note: 'MacBook Air: no SD card slot'
+    state: na
   sensors-aop:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide

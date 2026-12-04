@@ -33,7 +33,7 @@
 | Hardware scaler / colour converter (M2M) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4183) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4102) | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4079) | ⬜ | ⬜ | ⬜ | ⬜ |
 | HDMI-CEC (/dev/cec0) | ⬜ | ➖ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
-| SDXC card reader (PCIe GL9755) | ⬜ | ⬜ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
+| SDXC card reader (PCIe GL9755) | ⬜ | ➖ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
 | Wired Ethernet (1GbE / 10GbE) | ⬜ | ➖ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
 | Keyboard backlight | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
@@ -44,7 +44,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ |
 
-81 of 319 applicable cells working (14 not applicable).
+81 of 318 applicable cells working (15 not applicable).
 
 ## Not working / partial
 
