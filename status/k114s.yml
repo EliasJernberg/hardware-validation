@@ -49,6 +49,14 @@ features:
     kernel: f8a3f3d1d283
     note: 1-core load reaches cpuinfo_max on all 3 clusters, drops at idle
     state: working
+  crypto-aes:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    issue: https://github.com/aurora-silicon/linux/pull/4107
+    kernel: f8a3f3d1d283
+    note: no T6050 AES engine registered on this kernel
+    state: broken
   display:
     aura: 1.0.0b18
     by: RyanTheTide

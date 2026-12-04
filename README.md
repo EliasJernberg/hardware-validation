@@ -204,7 +204,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
 | Keyboard backlight | ⬜ |
 | Camera privacy indicator LED | ⬜ |
-| Hardware AES crypto engine (apple-aes) | ⬜ |
+| Hardware AES crypto engine (apple-aes) | [❌](https://github.com/aurora-silicon/linux/pull/4107) |
 | NFC (Stockholm SPMI) | ➖ |
 | OLED touchscreen (Kiwi) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
@@ -219,6 +219,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **k114s** JPEG encode + decode (hardware): hardware JPEG encode works (640x360); both apple-jpeg nodes are encoders, no decode node (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log)
 - ❌ **k114s** Hardware scaler / colour converter (M2M): default DT: both T6050 scalers disabled. Fix https://github.com/aurora-silicon/linux/pull/4156 verified on this Mac (aura-try trial): both bound at boot, 1218 jobs 0 errors (https://github.com/aurora-silicon/linux/issues/4104)
 - ⚠️ **k114s** AOP sensors (ambient light / TrueTone, lid angle, accel/gyro): ALS lux and ALS temp live; device-motion quaternion empty, no accel/gyro/lid-angle devices (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log)
+- ❌ **k114s** Hardware AES crypto engine (apple-aes): no T6050 AES engine registered on this kernel (https://github.com/aurora-silicon/linux/pull/4107)
 - ⚠️ **k114s** OLED touchscreen (Kiwi): Apple MTP touch screen enumerates (INPUT_PROP_DIRECT); touches not exercised (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log)
 
 ## A18 Pro
