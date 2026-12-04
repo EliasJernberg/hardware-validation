@@ -32,6 +32,14 @@ features:
     note: '14 CPUs online, 3 clusters: 2x P 4512 MHz (cpus 0,5-8 / 9-13), E 2592 MHz
       (cpus 1-4)'
     state: working
+  cpufreq:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: 1-core load reaches cpuinfo_max on all 3 clusters, drops at idle
+    state: working
   deep-sleep:
     aura: 70d844e3e3c0
     date: '2026-12-03'
