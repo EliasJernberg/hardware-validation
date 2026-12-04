@@ -349,11 +349,11 @@ features:
       no mode set, no DCP crash'
     state: working
   wifi:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    kernel: cff875630c61+4056+4057
-    note: 5 GHz 80 MHz 866.7 Mbit/s link; TCP 4 streams out 203-218, in 106-188 Mbit/s
-      with the peer on the same AP
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401877789
+    kernel: 35ddf947b124
+    note: wld0 reconnects across 4 committed deep (6.09-6.16 s) + s2idle (1.02 s)
+      + 120 s hold, 0 brcm fw-death/DART signatures
     state: working
