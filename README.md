@@ -253,7 +253,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/linux/issues/4101) |
 | ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/linux/issues/4094) |
 | Hardware scaler / colour converter (M2M) | [⚠️](https://github.com/aurora-silicon/linux/issues/4102) |
-| USB-C data, USB4/Thunderbolt | ⬜ |
+| USB-C data, USB4/Thunderbolt | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | HDMI-CEC (/dev/cec0) | ➖ |
 | SDXC card reader (PCIe GL9755) | ⬜ |
 | Wired Ethernet (1GbE / 10GbE) | ➖ |
@@ -267,7 +267,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-13 of 36 applicable cells working (4 not applicable).
+14 of 36 applicable cells working (4 not applicable).
 
 ### Not working / partial
 
