@@ -1,31 +1,69 @@
-# Columns of the board: one per Mac model (board id = Apple J-code, lowercase).
-# group orders the README sections; tester is who usually runs rows on that board.
+# Columns of the board: one per Mac model (board id = Apple J-code, lowercase; K-codes = M5 OLED MacBook Pros).
+# Model list mirrors aurorasilicon.org/devices (J-tags); SoC from the kernel DT file names. group = series page.
+# tester is who usually runs rows on that board.
 boards:
-  - {id: j613, name: 'MacBook Air 13" M3', soc: T8122, group: M3, tester: satchlj}
-  - {id: j615, name: 'MacBook Air 15" M3', soc: T8122, group: M3, tester: RyanTheTide}
+  - {id: j316s, name: 'MacBook Pro 16" M1 Pro', soc: T6000, group: M1, tester: "RyanTheTide"}
+  - {id: j313, name: 'MacBook Air M1', soc: T8103, group: M1, tester: ""}
+  - {id: j293, name: 'MacBook Pro 13" M1', soc: T8103, group: M1, tester: ""}
+  - {id: j314s, name: 'MacBook Pro 14" M1 Pro', soc: T6000, group: M1, tester: ""}
+  - {id: j314c, name: 'MacBook Pro 14" M1 Max', soc: T6001, group: M1, tester: ""}
+  - {id: j316c, name: 'MacBook Pro 16" M1 Max', soc: T6001, group: M1, tester: ""}
+  - {id: j274, name: 'Mac mini M1', soc: T8103, group: M1, tester: ""}
+  - {id: j375c, name: 'Mac Studio M1 Max', soc: T6001, group: M1, tester: ""}
+  - {id: j375d, name: 'Mac Studio M1 Ultra', soc: T6002, group: M1, tester: ""}
+  - {id: j456, name: 'iMac 24", 4× USB-C M1', soc: T8103, group: M1, tester: ""}
+  - {id: j457, name: 'iMac 24", 2× USB-C M1', soc: T8103, group: M1, tester: ""}
+  - {id: j413, name: 'MacBook Air 13" M2', soc: T8112, group: M2, tester: "RyanTheTide, satchlj"}
+  - {id: j473, name: 'Mac mini M2', soc: T8112, group: M2, tester: "RyanTheTide"}
+  - {id: j415, name: 'MacBook Air 15" M2', soc: T8112, group: M2, tester: ""}
+  - {id: j493, name: 'MacBook Pro 13" M2', soc: T8112, group: M2, tester: ""}
+  - {id: j414s, name: 'MacBook Pro 14" M2 Pro', soc: T6020, group: M2, tester: ""}
+  - {id: j414c, name: 'MacBook Pro 14" M2 Max', soc: T6021, group: M2, tester: ""}
+  - {id: j416s, name: 'MacBook Pro 16" M2 Pro', soc: T6020, group: M2, tester: ""}
+  - {id: j416c, name: 'MacBook Pro 16" M2 Max', soc: T6021, group: M2, tester: ""}
+  - {id: j474s, name: 'Mac mini M2 Pro', soc: T6020, group: M2, tester: ""}
+  - {id: j475c, name: 'Mac Studio M2 Max', soc: T6021, group: M2, tester: ""}
+  - {id: j475d, name: 'Mac Studio M2 Ultra', soc: T6022, group: M2, tester: ""}
+  - {id: j180d, name: 'Mac Pro M2 Ultra', soc: T6022, group: M2, tester: ""}
+  - {id: j613, name: 'MacBook Air 13" M3', soc: T8122, group: M3, tester: "satchlj"}
+  - {id: j615, name: 'MacBook Air 15" M3', soc: T8122, group: M3, tester: "RyanTheTide"}
   - {id: j504, name: 'MacBook Pro 14" M3', soc: T8122, group: M3, tester: ""}
   - {id: j433, name: 'iMac 24" M3 (2 ports)', soc: T8122, group: M3, tester: ""}
   - {id: j434, name: 'iMac 24" M3 (4 ports)', soc: T8122, group: M3, tester: ""}
   - {id: j514s, name: 'MacBook Pro 14" M3 Pro', soc: T6030, group: M3, tester: ""}
-  - {id: j516s, name: 'MacBook Pro 16" M3 Pro', soc: T6030, group: M3, tester: DjDeveloperr}
+  - {id: j516s, name: 'MacBook Pro 16" M3 Pro', soc: T6030, group: M3, tester: "DjDeveloperr"}
   - {id: j514c, name: 'MacBook Pro 14" M3 Max (16-core)', soc: T6031, group: M3, tester: ""}
   - {id: j516c, name: 'MacBook Pro 16" M3 Max (16-core)', soc: T6031, group: M3, tester: "Naeem, Miguel (Acelogic)"}
   - {id: j514m, name: 'MacBook Pro 14" M3 Max (14-core)', soc: T6034, group: M3, tester: ""}
   - {id: j516m, name: 'MacBook Pro 16" M3 Max (14-core)', soc: T6034, group: M3, tester: ""}
-  - {id: j616s, name: 'MacBook Pro 16" M4 Pro', soc: T6040, group: M4, tester: RyanTheTide}
-  - {id: j713, name: 'MacBook Air 13" M4', soc: T8132, group: M4, tester: RyanTheTide}
+  - {id: j575d, name: 'Mac Studio M3 Ultra', soc: T6032, group: M3, tester: ""}
+  - {id: j616s, name: 'MacBook Pro 16" M4 Pro', soc: T6040, group: M4, tester: "RyanTheTide"}
+  - {id: j713, name: 'MacBook Air 13" M4', soc: T8132, group: M4, tester: "RyanTheTide"}
   - {id: j604, name: 'MacBook Pro 14" M4', soc: T8132, group: M4, tester: "IronsideXXVI, espentrydal"}
-  - {id: j715, name: 'MacBook Air 15" M4', soc: T8132, group: M4, tester: kazuhidet}
-  - {id: j773g, name: "Mac mini M4", soc: T8132, group: M4, tester: DjDeveloperr}
+  - {id: j715, name: 'MacBook Air 15" M4', soc: T8132, group: M4, tester: "kazuhidet"}
+  - {id: j773g, name: 'Mac mini M4', soc: T8132, group: M4, tester: "DjDeveloperr"}
   - {id: j623, name: 'iMac 24" M4 (2 ports)', soc: T8132, group: M4, tester: ""}
   - {id: j624, name: 'iMac 24" M4 (4 ports)', soc: T8132, group: M4, tester: ""}
   - {id: j614s, name: 'MacBook Pro 14" M4 Pro', soc: T6040, group: M4, tester: ""}
-  - {id: j773s, name: "Mac mini M4 Pro", soc: T6040, group: M4, tester: eXsoR65}
-  - {id: j614c, name: 'MacBook Pro 14" M4 Max', soc: T6041, group: M4, tester: joske}
-  - {id: j616c, name: 'MacBook Pro 16" M4 Max', soc: T6041, group: M4, tester: AxxzyWasTaken}
-  - {id: j575c, name: "Mac Studio M4 Max", soc: T6041, group: M4, tester: 7robertodantas}
-  - {id: k114s, name: 'MacBook Pro 14" M5 Pro (OLED)', soc: T6050, group: M5, tester: RyanTheTide}
-  - {id: j700, name: "MacBook Neo", soc: T8140, group: A18 Pro, tester: RyanTheTide}
-  - {id: j316s, name: 'MacBook Pro 16" M1 Pro', soc: T6000, group: M1, tester: RyanTheTide}
-  - {id: j413, name: 'MacBook Air 13" M2', soc: T8112, group: M2, tester: "RyanTheTide, satchlj"}
-  - {id: j473, name: "Mac mini M2", soc: T8112, group: M2, tester: RyanTheTide}
+  - {id: j773s, name: 'Mac mini M4 Pro', soc: T6040, group: M4, tester: "eXsoR65"}
+  - {id: j614c, name: 'MacBook Pro 14" M4 Max', soc: T6041, group: M4, tester: "joske"}
+  - {id: j616c, name: 'MacBook Pro 16" M4 Max', soc: T6041, group: M4, tester: "AxxzyWasTaken"}
+  - {id: j575c, name: 'Mac Studio M4 Max', soc: T6041, group: M4, tester: "7robertodantas"}
+  - {id: k114s, name: 'MacBook Pro 14" M5 Pro (OLED)', soc: T6050, group: M5, tester: "RyanTheTide"}
+  - {id: j813, name: 'MacBook Air 13" M5', soc: T8142, group: M5, tester: ""}
+  - {id: j815, name: 'MacBook Air 15" M5', soc: T8142, group: M5, tester: ""}
+  - {id: j704, name: 'MacBook Pro 14" M5', soc: T8142, group: M5, tester: ""}
+  - {id: j714s, name: 'MacBook Pro 14" M5 Pro', soc: T6050, group: M5, tester: ""}
+  - {id: j714c, name: 'MacBook Pro 14" M5 Max', soc: T6050, group: M5, tester: ""}
+  - {id: j716s, name: 'MacBook Pro 16" M5 Pro', soc: T6050, group: M5, tester: ""}
+  - {id: j716c, name: 'MacBook Pro 16" M5 Max', soc: T6050, group: M5, tester: ""}
+  - {id: j873s, name: 'Mac mini M5 Pro', soc: T6050, group: M5, tester: ""}
+  - {id: j775c, name: 'Mac Studio M5 Max', soc: T6050, group: M5, tester: ""}
+  - {id: j775d, name: 'Mac Studio M5 Ultra', soc: T6050, group: M5, tester: ""}
+  - {id: k114c, name: 'MacBook Pro 14" M5 Max (OLED)', soc: T6050, group: M5, tester: ""}
+  - {id: k116s, name: 'MacBook Pro 16" M5 Pro (OLED)', soc: T6050, group: M5, tester: ""}
+  - {id: k116c, name: 'MacBook Pro 16" M5 Max (OLED)', soc: T6050, group: M5, tester: ""}
+  - {id: j804, name: 'MacBook Pro 14" M6', soc: T8152, group: M6, tester: ""}
+  - {id: j873g, name: 'Mac mini M6', soc: T8152, group: M6, tester: ""}
+  - {id: j833ct, name: 'iMac 24" M6', soc: T8152, group: M6, tester: ""}
+  - {id: j700, name: 'MacBook Neo', soc: T8140, group: A18 Pro, tester: "RyanTheTide"}
