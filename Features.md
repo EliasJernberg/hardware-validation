@@ -12,7 +12,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Variable refresh rate (VRR / adaptive sync) | `vrr` | 0/11 | 0/12 | 2/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | HDR (internal XDR panel) | `hdr` | 0/11 | 0/12 | 1/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | External display (USB-C/TB/HDMI) | `ext-display` | 0/11 | 0/12 | 0/12 | 2/12 | 1/14 | 0/3 | 0/1 |
-| GPU full clocks + GL/Vulkan | `gpu` | 0/11 | 0/12 | 3/12 | 4/12 | 0/14 | 0/3 | 1/1 |
+| GPU full clocks + GL/Vulkan | `gpu` | 0/11 | 1/12 | 3/12 | 4/12 | 0/14 | 0/3 | 1/1 |
 | Speakers (speakerguardd v2) | `speakers` | 0/11 | 0/12 | 3/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | Headphone jack | `headphones` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | Microphones (HQ default, LP hidden) | `mics` | 0/11 | 0/12 | 3/12 | 2/12 | 0/14 | 0/3 | 1/1 |
