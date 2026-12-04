@@ -139,6 +139,14 @@ features:
     kernel: e7015fb2d11e
     note: no touchscreen
     state: na
+  video:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: AVD H.264/HEVC/VP9/AV1 640x360 decode bit-exact vs ffmpeg (md5)
+    state: working
   vrr:
     aura: 1.0.0b18
     by: RyanTheTide
