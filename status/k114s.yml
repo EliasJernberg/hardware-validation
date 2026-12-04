@@ -107,6 +107,14 @@ features:
     note: 'default DT: both T6050 scalers disabled. Fix https://github.com/aurora-silicon/linux/pull/4156
       verified on this Mac (aura-try trial): both bound at boot, 1218 jobs 0 errors'
     state: broken
+  smc:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log
+    kernel: f8a3f3d1d283
+    note: SMC power/temperature sensors, AC, lid/power input, PMU RTC present
+    state: working
   touchscreen:
     aura: 1.0.0b18
     by: RyanTheTide
