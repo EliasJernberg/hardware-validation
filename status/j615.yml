@@ -130,14 +130,12 @@ features:
       dBFS peak). Gap: default INPUT doesn''t switch to the headset mic (asahi-audio#53)'
     state: partial
   input:
-    aura: 1.0.0b18
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
-    kernel: d1ae4f29
-    note: keyboard, multitouch and Force Click devices bound, no MT start timeout;
-      no remote input events exercised
-    state: partial
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-touchid-forcetouch.log
+    kernel: 7.3.0-aurora-edge
+    note: keyboard + trackpad + Force Click exercised hands-on by Ryan
+    state: working
   jpeg:
     aura: 1.0.0b18
     by: RyanTheTide
