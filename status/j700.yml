@@ -1,5 +1,13 @@
 # Status for j700. Edit with tools/hv set; history: git log -p status/j700.yml
 features:
+  bluetooth:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: controller powered, scan sees nearby devices
+    state: working
   boot:
     aura: 1.0.0b18
     by: RyanTheTide

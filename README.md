@@ -238,7 +238,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Microphones (HQ default, LP hidden) | ⬜ |
 | Camera | [✅](https://github.com/aurora-silicon/linux/issues/4094) |
 | Wi-Fi | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
-| Bluetooth | ⬜ |
+| Bluetooth | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Keyboard, trackpad, Force Touch | ⬜ |
 | Touch ID / SEP | ⬜ |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ |
@@ -267,7 +267,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-7 of 36 applicable cells working (4 not applicable).
+8 of 36 applicable cells working (4 not applicable).
 
 ### Not working / partial
 
