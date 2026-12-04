@@ -96,11 +96,15 @@ features:
     note: 'crypto@28900c000 unbound: apple,t6030-aes missing in apple-aes'
     state: broken
   deep-sleep:
+    aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
-    date: '2026-12-03'
-    issue: https://github.com/aurora-silicon/linux/pull/3818
-    note: '#3818 v2 reset on first real cycle'
-    state: broken
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401877789
+    kernel: 35ddf947b124
+    note: 'default cmdline (s2idle [deep]): 5 committed deep sleeps (boot object resumes
+      0->5) + 120 s hold, Wi-Fi 6.09-6.16 s, USB/dock 17/17, eDP 3456x2234 + vkcube,
+      0 GPU faults, 0 brcm fw-death/DART sigs'
+    state: working
   display:
     aura: 1.0.0b17
     by: djdevsbot
