@@ -57,6 +57,16 @@ features:
     note: '27.2 stub: default chosen.asahi,t6031-{dcp,gpu}=1, own t6031-j516c.dtb,
       plasmalogin+kwin_wayland up, 0 failed units, 0 oops/DART faults'
     state: working
+  cam-privacy-led:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
+    issue: https://github.com/aurora-silicon/linux/issues/4111
+    kernel: eda745a42a74
+    note: '27.2 stub: no camera privacy indicator LED device in /sys/class/leds/ or
+      DT (#4111)'
+    state: broken
   camera:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
