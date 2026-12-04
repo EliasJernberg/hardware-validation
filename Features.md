@@ -8,9 +8,9 @@ Every feature the board tracks, and which series it applies to. A series only sh
 |---|---|---|---|---|---|---|---|---|
 | Boot to desktop (default cmdline, 27.2 stub) | `boot` | 0/11 | 1/12 | 4/12 | 4/12 | 1/14 | 0/3 | 1/1 |
 | Internal display + brightness | `display` | 0/11 | 0/12 | 4/12 | 3/12 | 1/14 | 0/3 | 1/1 |
-| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | `refresh` | 0/11 | 0/12 | 0/12 | 1/12 | 0/14 | 0/3 | 0/1 |
-| Variable refresh rate (VRR / adaptive sync) | `vrr` | 0/11 | 0/12 | 2/12 | 0/12 | 0/14 | 0/3 | 0/1 |
-| HDR (internal XDR panel) | `hdr` | 0/11 | 0/12 | 1/12 | 0/12 | 0/14 | 0/3 | 0/1 |
+| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) (only j316s, j314s, j314c, j316c, j414s, j414c, j416s, j416c, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j604, j614s, j614c, j616c, k114s, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c) | `refresh` | 0/4 | 0/4 | 0/7 | 1/5 | 0/9 |  |  |
+| Variable refresh rate (VRR / adaptive sync) (only j316s, j314s, j314c, j316c, j414s, j414c, j416s, j416c, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j604, j614s, j614c, j616c, k114s, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c) | `vrr` | 0/4 | 0/4 | 2/7 | 0/5 | 0/9 |  |  |
+| HDR (internal XDR panel) (only j316s, j314s, j314c, j316c, j414s, j414c, j416s, j416c, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j604, j614s, j614c, j616c, k114s, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c) | `hdr` | 0/4 | 0/4 | 1/7 | 0/5 | 0/9 |  |  |
 | External display (USB-C/TB/HDMI) | `ext-display` | 0/11 | 1/12 | 0/12 | 2/12 | 1/14 | 0/3 | 0/1 |
 | GPU full clocks + GL/Vulkan | `gpu` | 0/11 | 1/12 | 3/12 | 4/12 | 0/14 | 0/3 | 1/1 |
 | Speakers (speakerguardd v2) | `speakers` | 0/11 | 0/12 | 3/12 | 0/12 | 0/14 | 0/3 | 0/1 |

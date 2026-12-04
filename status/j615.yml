@@ -129,10 +129,6 @@ features:
     kernel: 933f8226
     note: no HDMI port
     state: na
-  hdr:
-    date: '2026-12-03'
-    note: MacBook Air panel is not an XDR/HDR display
-    state: na
   headphones:
     by: RyanTheTide
     date: '2026-12-03'
@@ -196,10 +192,6 @@ features:
       16.5->7.5 W, 1T -35 % work); no GPU leg (GPU stays S8, #4306); performance =
       balanced caps (no HPM on Airs, as macOS)'
     state: partial
-  refresh:
-    date: '2026-12-03'
-    note: 60 Hz panel, no ProMotion
-    state: na
   s2idle:
     aura: 1.0.0b18
     by: RyanTheTide
@@ -278,10 +270,6 @@ features:
       dB (VBR 4 Mbit/s defaults, parity with other Macs), all frames, byte-identical
       reruns; no MCTF node on T8122 27.2 (no layout, #4105)'
     state: partial
-  vrr:
-    date: '2026-12-03'
-    note: MacBook Air panel has no variable refresh
-    state: na
   wifi:
     aura: 1.0.0b18
     by: RyanTheTide

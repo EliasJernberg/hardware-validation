@@ -95,13 +95,6 @@ features:
     kernel: e7015fb2d11e
     note: no HDMI port
     state: na
-  hdr:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: e7015fb2d11e
-    note: no XDR/HDR panel on the MacBook Air
-    state: na
   input:
     aura: 1.0.0b19-g70d844e3
     by: RyanTheTide
@@ -141,13 +134,6 @@ features:
     date: '2026-12-04'
     kernel: e7015fb2d11e
     note: no NFC
-    state: na
-  refresh:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: e7015fb2d11e
-    note: 60 Hz panel, no ProMotion on the MacBook Air
     state: na
   s2idle:
     aura: 1.0.0b19-g70d844e3
@@ -209,13 +195,6 @@ features:
     note: H.264 55.3 dB; HEVC 43.2 dB but duplicate pts (2 extra frames on decode);
       MCTF not checked
     state: partial
-  vrr:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: e7015fb2d11e
-    note: no VRR panel on the MacBook Air
-    state: na
   wifi:
     aura: 1.0.0b19-g70d844e3
     by: RyanTheTide

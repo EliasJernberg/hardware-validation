@@ -137,10 +137,6 @@ features:
     date: '2026-12-03'
     note: MacBook Air has no built-in HDMI port
     state: na
-  hdr:
-    date: '2026-12-03'
-    note: MacBook Air panel is not an XDR/HDR display
-    state: na
   headphones:
     aura: 1.0.0b19-gdfe97a4b
     by: satchlj
@@ -211,10 +207,6 @@ features:
       HW decode Y 69.62 dB, ffmpeg decode Y 66.05 dB, scodec/scodec_stream off-0,
       0 faults'
     state: working
-  refresh:
-    date: '2026-12-03'
-    note: 60 Hz panel, no ProMotion
-    state: na
   s2idle:
     aura: 1.0.0b18-g16648d69
     by: satchlj
@@ -305,10 +297,6 @@ features:
       dB, HEVC 10-bit P010 ffmpeg decode PASS, venc_* off-0, 0 faults; no MCTF pre-filter
       on T8122 (#4105)'
     state: partial
-  vrr:
-    date: '2026-12-03'
-    note: MacBook Air panel has no variable refresh
-    state: na
   wifi:
     aura: 1.0.0b18-g16648d69
     by: satchlj

@@ -8,9 +8,6 @@
 |---|---|
 | Boot to desktop (default cmdline, 27.2 stub) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
-| Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ |
-| Variable refresh rate (VRR / adaptive sync) | ⬜ |
-| HDR (internal XDR panel) | ⬜ |
 | External display (USB-C/TB/HDMI) | ⬜ |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Speakers (speakerguardd v2) | ⬜ |
@@ -46,7 +43,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-16 of 36 applicable cells working (3 not applicable).
+16 of 33 applicable cells working (3 not applicable).
 
 ## Not working / partial
 
