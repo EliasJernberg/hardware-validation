@@ -92,6 +92,14 @@ features:
     date: '2026-12-04'
     note: 'MacBook Air: no HDMI port'
     state: na
+  input:
+    aura: 1.0.0b18-g16648d69
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: keyboard + trackpad input devices bound; typing/clicks/Force Touch not exercised
+    state: partial
   jpeg:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
