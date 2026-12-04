@@ -6,7 +6,8 @@
 
 | Feature | MacBook Neo<br>`j700` T8140 |
 |---|---|
-| Boot to desktop (default cmdline, 27.2 stub) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
+| Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
+| On the 27.2 stub (stub + system firmware upgraded) | [⚠️](https://github.com/aurora-silicon/aurora-installer/pull/238) |
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | External display (USB-C/TB/HDMI) | ⬜ |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
@@ -43,10 +44,11 @@
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-16 of 33 applicable cells working (3 not applicable).
+16 of 34 applicable cells working (3 not applicable).
 
 ## Not working / partial
 
+- ⚠️ **j700** On the 27.2 stub (stub + system firmware upgraded): stub + system fw 26.6.2; revive pending (DFU host role fix) (https://github.com/aurora-silicon/aurora-installer/pull/238)
 - ⚠️ **j700** CPU frequency scaling (all clusters reach max, idle down): 1-core load: E reaches 2424/2424 MHz; P reaches 3756 of 4044 MHz (93%); both drop at idle (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log)
 - ⚠️ **j700** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264 encode 55.6 dB; HEVC encode not scored here; MCTF node present, not checked (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log)
 - ⚠️ **j700** JPEG encode + decode (hardware): hardware JPEG encode works (640x360); both apple-jpeg nodes are encoders, no decode node (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log)

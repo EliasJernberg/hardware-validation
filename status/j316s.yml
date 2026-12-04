@@ -9,3 +9,10 @@ features:
     note: '#3534 305ef36c + J316s &sleep node, own DTB via aura-try, OS 13.5 / system
       fw 26.2: reset ~30 s after entry 2/2'
     state: broken
+  stub-272:
+    by: ORCH5
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log
+    issue: https://github.com/aurora-silicon/aurora-installer/pull/238
+    note: stub 13.5, system fw 26.2; last in the upgrade order
+    state: partial

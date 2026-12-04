@@ -178,6 +178,13 @@ features:
     kernel: e7015fb2d11e
     note: SMC power/temperature sensors, AC, lid/power input, PMU RTC present
     state: working
+  stub-272:
+    by: ORCH5
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log
+    issue: https://github.com/aurora-silicon/aurora-installer/pull/238
+    note: 'system fw 27.2 (revived 12-04), stub still 26.6.2: 27.2 stub next'
+    state: partial
   usb:
     aura: 1.0.0b18
     by: RyanTheTide

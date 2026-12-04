@@ -232,6 +232,12 @@ features:
     note: 'audible: 1 kHz + 200 Hz tones via sgv2.voicing at 50 %, +50..60 dB on all
       3 own mics (traces/audio/20261203-j615-speakers-audible); SGv2 0.70 ddbb58f6'
     state: working
+  stub-272:
+    by: ORCH5
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log
+    note: stub 27.2, system fw 27.2
+    state: working
   touchid:
     by: RyanTheTide
     date: '2026-12-04'

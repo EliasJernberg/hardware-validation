@@ -138,6 +138,12 @@ features:
     kernel: f8a3f3d1d283
     note: SMC power/temperature sensors, AC, lid/power input, PMU RTC present
     state: working
+  stub-272:
+    by: ORCH5
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log
+    note: stub 27.2, system fw 27.2
+    state: working
   touchscreen:
     by: RyanTheTide
     date: '2026-12-04'

@@ -6,7 +6,8 @@
 
 | Feature | Mac Studio M1 Max<br>`j375c` T6001 | Mac Studio M1 Ultra<br>`j375d` T6002 | Mac Studio M2 Max<br>`j475c` T6021 | Mac Studio M2 Ultra<br>`j475d` T6022 | Mac Studio M3 Ultra<br>`j575d` T6032 | Mac Studio M4 Max<br>`j575c` T6041 | Mac Studio M5 Max<br>`j775c` T6050 | Mac Studio M5 Ultra<br>`j775d` T6050 |
 |---|---|---|---|---|---|---|---|---|
-| Boot to desktop (default cmdline, 27.2 stub) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Boot to desktop (default cmdline) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| On the 27.2 stub (stub + system firmware upgraded) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Internal display + brightness | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | External display (USB-C/TB/HDMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | GPU full clocks + GL/Vulkan | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -43,5 +44,5 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-0 of 288 applicable cells working (0 not applicable).
+0 of 296 applicable cells working (0 not applicable).
 

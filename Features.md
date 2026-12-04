@@ -6,7 +6,8 @@ Every feature the board tracks, and which series it applies to. A series only sh
 
 | Feature | id | [M1](Series/M1.md) | [M2](Series/M2.md) | [M3](Series/M3.md) | [M4](Series/M4.md) | [M5](Series/M5.md) | [M6](Series/M6.md) | [A18 Pro](Series/A18-Pro.md) |
 |---|---|---|---|---|---|---|---|---|
-| Boot to desktop (default cmdline, 27.2 stub) | `boot` | 0/11 | 1/12 | 4/12 | 4/12 | 1/14 | 0/3 | 1/1 |
+| Boot to desktop (default cmdline) | `boot` | 0/11 | 1/12 | 4/12 | 4/12 | 1/14 | 0/3 | 1/1 |
+| On the 27.2 stub (stub + system firmware upgraded) | `stub-272` | 0/11 | 2/12 | 1/12 | 1/12 | 1/14 | 0/3 | 0/1 |
 | Internal display + brightness | `display` | 0/11 | 0/12 | 4/12 | 3/12 | 1/14 | 0/3 | 1/1 |
 | Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) (only j316s, j314s, j314c, j316c, j414s, j414c, j416s, j416c, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j604, j614s, j614c, j616c, k114s, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c) | `refresh` | 0/4 | 0/4 | 0/7 | 1/5 | 0/9 |  |  |
 | Variable refresh rate (VRR / adaptive sync) (only j316s, j314s, j314c, j316c, j414s, j414c, j416s, j416c, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j604, j614s, j614c, j616c, k114s, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c) | `vrr` | 0/4 | 0/4 | 2/7 | 0/5 | 0/9 |  |  |
