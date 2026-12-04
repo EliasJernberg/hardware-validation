@@ -1,5 +1,10 @@
 # Status for j413. Edit with tools/hv set; history: git log -p status/j413.yml
 features:
+  ane:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs an ANE inference row on 1675a623 (/dev/accel0 bound)
+    state: untested
   battery:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -9,13 +14,26 @@ features:
     note: capacity/status/cycles read, charge_control_end_threshold 80 set, read back,
       restored
     state: working
+  bench-cpu:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs a Geekbench 6 CPU run on 1675a623 (geekbench6 is not on the lab image)
+    state: untested
+  bench-gpu:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs Geekbench 6 Vulkan + OpenCL runs on 1675a623 (geekbench6 is not on
+      the lab image)
+    state: untested
   bluetooth:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
     kernel: e7015fb2d11e
-    note: controller powered, scan sees 48 devices; no pairing in this check
+    note: 'controller powered, scan sees 48 devices; no pairing in this check. 12-05
+      BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a pairing row
+      (12-05 scan sees devices on 1675a623)'
     state: partial
   boot:
     aura: 1.0.0b19
@@ -26,6 +44,12 @@ features:
     note: default 1675a623 boots to the GDM greeter (Wayland), 0 failed units, next_entry
       empty
     state: working
+  cam-privacy-led:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: no LED class device; needs eyes on the indicator during a capture (linux#4111
+      tracks the DT wiring)
+    state: untested
   camera:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -86,8 +110,21 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
     kernel: e7015fb2d11e
-    note: eDP-1 2560x1664 enabled; backlight set/readback/restore OK
+    note: 'eDP-1 2560x1664 enabled; backlight set/readback/restore OK. 12-05 BOARD-SYNC:
+      receipt predates nightly 1675a623; a re-test needs a backlight check from a
+      logged-in session (12-05 at the GDM greeter, sysfs brightness 262 reverted to
+      525 at once)'
     state: working
+  display-audio:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs an external monitor with speakers attached and a listen or capture
+    state: untested
+  ext-display:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: no external monitor attached at sweep time; needs a USB-C/TB monitor (hands)
+    state: untested
   ext-display-max:
     by: RyanTheTide
     date: '2026-12-05'
@@ -102,6 +139,11 @@ features:
     note: 'Borealis G14G B0 (Mesa 36623c0a4a): gpubench render.light Vulkan + GL ran,
       0 GPU faults'
     state: working
+  headphones:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: 'needs hands: headphones plugged in (jack detect, auto-switch, playback)'
+    state: untested
   headphones-hiz:
     by: RyanTheTide
     date: '2026-12-05'
@@ -114,15 +156,19 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
     kernel: e7015fb2d11e
-    note: keyboard + trackpad input devices bound; typing/clicks/Force Touch not exercised
+    note: 'keyboard + trackpad input devices bound; typing/clicks/Force Touch not
+      exercised. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs
+      hands on keyboard/trackpad'
     state: partial
   jpeg:
-    aura: 1.0.0b18-g16648d69
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: apple-jpeg encode 39.5 dB; both nodes encode-only, no hardware JPEG decode
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
+    issue: https://github.com/aurora-silicon/linux/issues/4101
+    kernel: 1675a62307d2
+    note: hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg
+      nodes are encoders, no hardware decode (linux#4101)
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
@@ -202,8 +248,16 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
     kernel: e7015fb2d11e
-    note: power-profiles D-Bus answers (balanced); per-profile budgets not verified
+    note: 'power-profiles D-Bus answers (balanced); per-profile budgets not verified.
+      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a per-profile
+      budget row'
     state: partial
+  prores:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: apple-prores encode + decode nodes bound; this Mac has no v4l2-ctl, so the
+      decode row was not run (needs v4l-utils or a dmabuf gst harness)
+    state: untested
   reboot:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -257,6 +311,12 @@ features:
     note: SMC hwmon sensors, AC state, lid/power input device and the PMU RTC (wakealarm)
       present
     state: working
+  speakers:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs a protected speaker row on 1675a623 (speakerguardd v2 ladder + own-mic
+      capture; SGV2 lanes); the 12-05 sweep was silent
+    state: untested
   stub-272:
     by: ORCH5
     date: '2026-12-04'
@@ -269,14 +329,21 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
     kernel: e7015fb2d11e
-    note: fprintd device present, SEP arms after the first password; enroll/verify
-      needs a finger
+    note: 'fprintd device present, SEP arms after the first password; enroll/verify
+      needs a finger. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test
+      needs a finger (hands)'
     state: partial
   touchid-lid-disable:
     by: RyanTheTide
     date: '2026-12-05'
     note: 'needs hands: close the lid (clamshell with an external display) and try
       Touch ID, then reopen'
+    state: untested
+  usb:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: no USB device was behind the USB-C ports at sweep time; needs a USB-C device/hub
+      attached (hands)
     state: untested
   usb-pd:
     aura: 1.0.0b19
@@ -307,8 +374,10 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
     kernel: e7015fb2d11e
-    note: H.264 enc 54.8 dB; HEVC enc 43.2 dB aligned but 62 frames for 60 inputs
-      (duplicate pts)
+    note: 'H.264 enc 54.8 dB; HEVC enc 43.2 dB aligned but 62 frames for 60 inputs
+      (duplicate pts). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test
+      needs an encode quality row (the 12-05 sweep encoded fine, rc 0, but its PSNR
+      harness was not trustworthy)'
     state: partial
   wifi:
     aura: 1.0.0b19
