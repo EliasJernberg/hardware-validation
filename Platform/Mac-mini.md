@@ -29,7 +29,7 @@
 | Deep sleep (SoC off) + wake | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4226) | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4007) | ⬜ | ⬜ | ⬜ |
 | Neural Engine | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Video decode (AVD: H.264/HEVC/VP9/AV1) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | JPEG encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | ProRes encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware scaler / colour converter (M2M) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -51,5 +51,6 @@
 ## Not working / partial
 
 - ❌ **j473** Deep sleep (SoC off) + wake: main d6e13dec + #3786 + #4207, own DTB via aura-try, 27.2: commit hangs -> 60 s watchdog reset 4/4; s2idle works (https://github.com/aurora-silicon/linux/issues/4226)
+- ⚠️ **j473** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264 enc 55.4 dB; HEVC enc 43.2 dB aligned but 62 frames for 60 inputs (duplicate pts) (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log)
 - ❌ **j773g** Deep sleep (SoC off) + wake: refused on main: no ANS PCIe windows (#4007), no display-power on dcpext0/1 (https://github.com/aurora-silicon/linux/pull/4007)
 
