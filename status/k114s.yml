@@ -139,13 +139,13 @@ features:
     note: SMC power/temperature sensors, AC, lid/power input, PMU RTC present
     state: working
   touchscreen:
-    aura: 1.0.0b18
     by: RyanTheTide
     date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log
-    kernel: f8a3f3d1d283
-    note: Apple MTP touch screen enumerates (INPUT_PROP_DIRECT); touches not exercised
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-touchscreen.log
+    kernel: 7.3.0-k114sstack9
+    note: taps incl. corners, drag, 2-finger pinch; full X/Y range, 2 MT slots (raw
+      evdev; GNOME touch gestures not separately scored)
+    state: working
   usb:
     aura: 1.0.0b18
     by: RyanTheTide

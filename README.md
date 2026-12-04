@@ -218,12 +218,12 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Camera privacy indicator LED | ⬜ |
 | Hardware AES crypto engine (apple-aes) | [❌](https://github.com/aurora-silicon/linux/pull/4107) |
 | NFC (Stockholm SPMI) | ➖ |
-| OLED touchscreen (Kiwi) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
+| OLED touchscreen (Kiwi) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-touchscreen.log) |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-14 of 38 applicable cells working (2 not applicable).
+15 of 38 applicable cells working (2 not applicable).
 
 ### Not working / partial
 
@@ -232,7 +232,6 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ❌ **k114s** Hardware scaler / colour converter (M2M): default DT: both T6050 scalers disabled. Fix https://github.com/aurora-silicon/linux/pull/4156 verified on this Mac (aura-try trial): both bound at boot, 1218 jobs 0 errors (https://github.com/aurora-silicon/linux/issues/4104)
 - ⚠️ **k114s** AOP sensors (ambient light / TrueTone, lid angle, accel/gyro): ALS lux and ALS temp live; device-motion quaternion empty, no accel/gyro/lid-angle devices (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log)
 - ❌ **k114s** Hardware AES crypto engine (apple-aes): no T6050 AES engine registered on this kernel (https://github.com/aurora-silicon/linux/pull/4107)
-- ⚠️ **k114s** OLED touchscreen (Kiwi): Apple MTP touch screen enumerates (INPUT_PROP_DIRECT); touches not exercised (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log)
 
 ## A18 Pro
 
