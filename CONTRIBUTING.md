@@ -18,7 +18,7 @@ States:
 - **untested** (⬜): the default. Set it back to untested when a change invalidates an old result.
 - **na** (➖): not applicable, because this Mac does not have the hardware (e.g. VRR/HDR on a MacBook Air, battery on an iMac). Needs `--note` saying why. Not a failure and not counted.
 
-Test the default install: default kernel cmdline, the 27.2 stub, and the kernel booted with its own DTBs.
+Test the default install: default kernel cmdline and the kernel booted with its own DTBs. Record the stub version in --note; the stub-272 row tracks which Macs run the 27.2 stub.
 Record the exact kernel commit and aura version. `--push` rebases and retries if someone else pushed first.
 History: `git log -p status/<board>.yml`.
 
