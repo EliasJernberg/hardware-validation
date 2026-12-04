@@ -26,6 +26,13 @@ features:
     note: 'encode on both engines 16/16; no decode node. T6050 decode samples correct
       but 1 byte/row written (row-width reg unknown), not in #4160'
     state: partial
+  nfc:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    kernel: f8a3f3d1d283
+    note: no NFC
+    state: na
   prores:
     aura: 1.0.0b18
     by: RyanTheTide
