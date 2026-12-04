@@ -138,6 +138,15 @@ features:
     note: keyboard, multitouch and Force Click devices bound, no MT start timeout;
       no remote input events exercised
     state: partial
+  jpeg:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log
+    kernel: 933f8226
+    note: hardware JPEG encode works (640x360); both apple-jpeg nodes are encoders,
+      no decode node
+    state: partial
   kbd-backlight:
     aura: 1.0.0b18
     by: RyanTheTide
