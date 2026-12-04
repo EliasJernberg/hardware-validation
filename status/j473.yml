@@ -21,6 +21,11 @@ features:
     kernel: e7015fb2d11e
     note: saved default fleet94 boots to GNOME, 0 failed units, Enforcing
     state: working
+  camera:
+    by: RyanTheTide
+    date: '2026-12-04'
+    note: 'Mac mini: no camera'
+    state: na
   cpu-info:
     aura: 1.0.0b18
     by: RyanTheTide
