@@ -13,7 +13,7 @@
 | HDMI port: native output (mode set, hot-plug) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | HDMI 8K 60 Hz / 4K 240 Hz / VRR (48 Gbps HDMI 2.1) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| GPU full clocks + GL/Vulkan | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3699#issuecomment-7369521316) | ⬜ | ⬜ | ⬜ |
+| GPU full clocks + GL/Vulkan | ⬜ | [✅](https://github.com/aurora-silicon/mesa/pull/1655) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3699#issuecomment-7369521316) | ⬜ | ⬜ | ⬜ |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ |
 | GPU Neural Accelerators (per-core matrix units, compute) | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
 | Speakers (speakerguardd v2) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -58,7 +58,7 @@
 | NFC (Stockholm SPMI) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [⚠️](https://browser.geekbench.com/v6/compute/7003049) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
 25 of 325 applicable cells working (3 not applicable).
 
@@ -71,5 +71,6 @@
 - ⚠️ **j473** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264 enc 55.4 dB; HEVC enc 43.2 dB aligned but 62 frames for 60 inputs (duplicate pts). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs an encode quality row (the 12-05 sweep encoded fine, rc 0, but its PSNR harness was not trustworthy) (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log)
 - ⚠️ **j473** JPEG encode + decode (hardware): hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg nodes are encoders, no hardware decode (linux#4101) (https://github.com/aurora-silicon/linux/issues/4101)
 - ❌ **j473** HDMI-CEC (/dev/cec0): no /dev/cec0 on the HDMI port (Acer connected) (https://github.com/aurora-silicon/linux/issues/4117)
+- ⚠️ **j473** Geekbench 6 GPU (Vulkan + OpenCL): GB 6.7.1 Vulkan ok on default Mesa d4ad4a4dce (7003049) + gpubench VK/GL + vkQuake 1.37 (135-140 fps raster / 102-110 fps ray_query) + mesa#1654/#1655 A/B (0 GPU faults); OpenCL untested (https://browser.geekbench.com/v6/compute/7003049)
 - ❌ **j773g** Deep sleep (SoC off) + wake: refused on main: no ANS PCIe windows (#4007), no display-power on dcpext0/1 (https://github.com/aurora-silicon/linux/pull/4007)
 

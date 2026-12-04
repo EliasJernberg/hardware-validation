@@ -63,7 +63,7 @@
 | NFC (Stockholm SPMI) | ⬜ | ➖ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ |
-| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [⚠️](https://browser.geekbench.com/v6/compute/7003059) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ |
 
 114 of 467 applicable cells working (4 not applicable).
 
@@ -76,6 +76,7 @@
 - ⚠️ **j413** Power profiles (low power / balanced / performance, macOS-like budgets): power-profiles D-Bus answers (balanced); per-profile budgets not verified. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a per-profile budget row (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log)
 - ⚠️ **j413** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264 enc 54.8 dB; HEVC enc 43.2 dB aligned but 62 frames for 60 inputs (duplicate pts). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs an encode quality row (the 12-05 sweep encoded fine, rc 0, but its PSNR harness was not trustworthy) (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log)
 - ⚠️ **j413** JPEG encode + decode (hardware): hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg nodes are encoders, no hardware decode (linux#4101) (https://github.com/aurora-silicon/linux/issues/4101)
+- ⚠️ **j413** Geekbench 6 GPU (Vulkan + OpenCL): GB 6.7.1 Vulkan ok on default Mesa 36623c0a4a (7003059) + gpubench VK baseline on default and aurora-wip 1367ce90 (0 GPU faults); OpenCL untested (https://browser.geekbench.com/v6/compute/7003059)
 - ⚠️ **j613** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): Borealis (Mesa efcf9044fb) G15G C0: VK_KHR_ray_query (534.7 fps / 355.3 Mray/s) + VK_KHR_ray_tracing_pipeline (517.3 fps / 336.2 Mray/s, matching CRC b500519b, 0 faults); VK_EXT_mesh_shader not yet exposed (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908)
 - ⚠️ **j613** Headphone jack: CS42L84 rev 36 + MacBook Air J613 Headphone Jack (/dev/input/event5) probe cleanly, SW_HEADPHONE_INSERT=False (nothing plugged); physical headset not yet tested (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390)
 - ⚠️ **j613** Wi-Fi 6 GHz band (Wi-Fi 6E / 7): BCM4388 wlan0 advertises 6 GHz Band 4 channels (5955-6395+ MHz, 30 dBm) in iw list; no 6 GHz AP associated yet (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908)

@@ -22,11 +22,15 @@ features:
     note: needs a Geekbench 6 CPU run on 1675a623 (geekbench6 is not on the lab image)
     state: untested
   bench-gpu:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs Geekbench 6 Vulkan + OpenCL runs on 1675a623 (geekbench6 is not on
-      the lab image)
-    state: untested
+    evidence: https://browser.geekbench.com/v6/compute/7003044
+    kernel: 1675a62307d2
+    note: GB 6.7.1 Vulkan ok on default Mesa be147e3625 (7003044), aurora-wip 1367ce90
+      (7003057), and mesa#1655 (7003094); full gpubench VK/GL + mesa#1654/#1655 A/B
+      done (0 GPU faults); OpenCL untested
+    state: partial
   bluetooth:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -126,9 +130,10 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/mesa/pull/1654
     kernel: 1675a62307d2
-    note: 'Borealis G13S C0 (Mesa be147e3625): gpubench render.light Vulkan + GL ran,
+    note: 'Borealis G13S C0 (fw 13.5): default Mesa be147e3625 + aurora-wip 1367ce90
+      + mesa#1654/#1655 gpubench VK/GL, GB6 Vulkan, stress, and CTS spot checks PASS,
       0 GPU faults (offscreen; headless Mac)'
     state: working
   hdmi-cec:

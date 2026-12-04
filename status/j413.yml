@@ -20,11 +20,14 @@ features:
     note: needs a Geekbench 6 CPU run on 1675a623 (geekbench6 is not on the lab image)
     state: untested
   bench-gpu:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs Geekbench 6 Vulkan + OpenCL runs on 1675a623 (geekbench6 is not on
-      the lab image)
-    state: untested
+    evidence: https://browser.geekbench.com/v6/compute/7003059
+    kernel: 1675a62307d2
+    note: GB 6.7.1 Vulkan ok on default Mesa 36623c0a4a (7003059) + gpubench VK baseline
+      on default and aurora-wip 1367ce90 (0 GPU faults); OpenCL untested
+    state: partial
   bluetooth:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
