@@ -136,7 +136,7 @@ def render_series(g):
     for f in fl:
         if not any(applies(f, b["id"]) for b in gb):
             continue
-        out.append(f"| {f['name']} | " + " | ".join(cell(st[b["id"]].get(f["id"])) if applies(f, b["id"]) else "" for b in gb) + " |")
+        out.append(f"| {f['name']} | " + " | ".join(cell(st[b["id"]].get(f["id"])) if applies(f, b["id"]) else STATES["na"] for b in gb) + " |")
     out += ["", f"{done} of {len(cells) - na} applicable cells working ({na} not applicable).", ""]
     broken = [(b, f, st[b["id"]][f["id"]]) for b, f in cells
               if (st[b["id"]].get(f["id"]) or {}).get("state") in ("broken", "partial")]
