@@ -79,6 +79,11 @@ features:
     note: Vulkan 1.4 Borealis on Apple M2 (G14G B0); vkcube 300 frames rc 0, no GPU
       faults
     state: working
+  input:
+    by: RyanTheTide
+    date: '2026-12-04'
+    note: 'Mac mini: no built-in keyboard or trackpad'
+    state: na
   jpeg:
     aura: 1.0.0b18
     by: RyanTheTide
