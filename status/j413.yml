@@ -74,6 +74,11 @@ features:
     kernel: e7015fb2d11e
     note: eDP-1 2560x1664 enabled; backlight set/readback/restore OK
     state: working
+  ethernet:
+    by: RyanTheTide
+    date: '2026-12-04'
+    note: 'MacBook Air: no Ethernet port'
+    state: na
   gpu:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
