@@ -18,6 +18,28 @@ features:
     note: '27.2 sys / 27.0 stub: AVD /dev/video13 VA-API v4l2_request AV1 VLD: 1080p8
       NV12, 1080p10 P010, and 4K8 NV12 all bit-exact vs sw ffmpeg, 0 AVD errors'
     state: working
+  bench-cpu:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://browser.geekbench.com/v6/cpu/19558526
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: Geekbench 6.7.1 AArch64 CPU, balanced profile, AC,
+      18 cores (2x6M+6P), 16/16 SC + 16/16 MC pass, 0 faults'
+    state: working
+  bench-gpu:
+    aura: 1.0.0b19-b226aae1
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://browser.geekbench.com/v6/compute/7003054
+    issue: https://github.com/aurora-silicon/mesa/issues/1653
+    kernel: 7c5a2a9dbc3b
+    note: '27.2 sys / 27.0 stub: Geekbench 6.7.1 Vulkan (Borealis 5a1358eec378, G17C
+      B1) 8/8 PASS (https://browser.geekbench.com/v6/compute/7003054, 0 faults); OpenCL
+      rusticl (https://browser.geekbench.com/v6/compute/7003061, 0 faults) fails validation
+      on 3/8 workloads (303/401/503) due to G17C scratch compute Ioto dispatch rejection
+      (mesa#1653)'
+    state: partial
   bluetooth:
     aura: 1.0.0b19-b226aae1
     by: satchlj
