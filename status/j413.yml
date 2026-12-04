@@ -24,6 +24,15 @@ features:
     kernel: e7015fb2d11e
     note: saved default fleet94 boots to GNOME, 0 failed units, Enforcing
     state: working
+  camera:
+    aura: 1.0.0b18-g16648d69
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: 'apple-isp: 1920-wide NV12 frames with a live image (dark room, luma 4-61,
+      stdev 7.9)'
+    state: working
   cpu-info:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide

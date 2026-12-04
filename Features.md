@@ -17,7 +17,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Speakers (speakerguardd v2) | `speakers` | 0/11 | 0/12 | 3/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | Headphone jack | `headphones` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | Microphones (HQ default, LP hidden) | `mics` | 0/11 | 0/12 | 3/12 | 2/12 | 0/14 | 0/3 | 1/1 |
-| Camera | `camera` | 0/11 | 0/12 | 4/12 | 2/12 | 1/14 | 0/3 | 1/1 |
+| Camera | `camera` | 0/11 | 1/12 | 4/12 | 2/12 | 1/14 | 0/3 | 1/1 |
 | Wi-Fi | `wifi` | 0/11 | 1/12 | 4/12 | 3/12 | 1/14 | 0/3 | 1/1 |
 | Bluetooth | `bluetooth` | 0/11 | 0/12 | 3/12 | 3/12 | 1/14 | 0/3 | 1/1 |
 | Keyboard, trackpad, Force Touch | `input` | 0/11 | 0/12 | 1/12 | 3/12 | 1/14 | 0/3 | 1/1 |
