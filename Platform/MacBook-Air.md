@@ -42,7 +42,7 @@
 | Arm SME matrix unit (M4 and later) | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
 | Sleep (s2idle) + wake | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | ⬜ |
-| Deep sleep (SoC off) + wake | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/3786#issuecomment-7393104818) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377621066) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | ⬜ |
+| Deep sleep (SoC off) + wake | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3786#issuecomment-7416235621) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377621066) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | ⬜ |
 | Reboot, power off, watchdog | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Boot NVRAM: set startup disk, reboot to macOS / recovery | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -64,7 +64,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ |
 
-82 of 458 applicable cells working (4 not applicable).
+83 of 458 applicable cells working (4 not applicable).
 
 ## Not working / partial
 
@@ -72,7 +72,6 @@
 - ⚠️ **j413** Keyboard, trackpad, Force Touch: keyboard + trackpad input devices bound; typing/clicks/Force Touch not exercised (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log)
 - ⚠️ **j413** Touch ID (built-in, or Magic Keyboard with Touch ID on desktops): fprintd device present, SEP arms after the first password; enroll/verify needs a finger (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log)
 - ⚠️ **j413** Power profiles (low power / balanced / performance, macOS-like budgets): power-profiles D-Bus answers (balanced); per-profile budgets not verified (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log)
-- ⚠️ **j413** Deep sleep (SoC off) + wake: #3786 + #4207 on main d6e13dec, own DTBs via aura-try, 27.2: deep 3/3 + s2idle PASS with TB eGPU drivers off; bound eGPU -> deep refused (PCIe-C -95), no s2idle fallback; not default on main until #3786 lands (https://github.com/aurora-silicon/linux/pull/3786#issuecomment-7393104818)
 - ⚠️ **j413** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264 enc 54.8 dB; HEVC enc 43.2 dB aligned but 62 frames for 60 inputs (duplicate pts) (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log)
 - ⚠️ **j413** JPEG encode + decode (hardware): apple-jpeg encode 39.5 dB; both nodes encode-only, no hardware JPEG decode (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log)
 - ⚠️ **j413** Hardware scaler / colour converter (M2M): apple-scaler converts but keeps 640x360 (no downscale yet: linux#4165) (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log)
