@@ -171,3 +171,11 @@ ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionD
 [   11.008931] apple_sep 406600000.sep: sensor: data-ready interrupt configured
 [   11.103260] apple_sep 406600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
 DONE
+
+## re-test 2026-12-05 on the fleet EDGE (linux 1675a62307d2, aura 1.0.0b19): video (ORCH5: linux#3896 merged)
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge stage2=1.0.0b19 gst=gstreamer1-plugins-bad-free-1.28.9-1.fc45.aarch64
+h264: dec=v4l2slh264dec rc=0 frames=60 hw_md5=afe1f8b90959
+hevc: dec=v4l2slh265dec rc=0 frames=60 hw_md5=c8edf2aa3279
+vp9: dec=v4l2slvp9dec rc=0 frames=60 hw_md5=fca3b51896a9
+av1: dec=v4l2slav1dec rc=0 frames=60 hw_md5=d018837932c7
+reference md5 (x86 ffmpeg 8.1.2 / avdec_vp9): h264 afe1f8b90959, hevc c8edf2aa3279, vp9 fca3b51896a9, av1 d018837932c7 -> all four hardware decodes bit-exact

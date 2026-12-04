@@ -144,3 +144,10 @@ scaler (apple-scaler /dev/video13, v4l2-ctl 640x360 -> 320x180 NV12): returned 6
 camera frame: 1920x1080 NV12, luma min 0 max 255 mean 75.6 stdev 40.9
 apple-aes: module loads, no T8132 AES node in the DT, nothing registered in /proc/crypto (linux#4106)
 geekbench 6.5.0 LinuxARMPreview: CPU run completed, upload refused (browser.geekbench.com answers HTTP 403 to our network; 'unknown error (internal code 35)'); GPU Vulkan 'not available' when run from a systemd unit
+
+## re-test 2026-12-05 on the fleet EDGE (linux 1675a62307d2, aura 1.0.0b19): scaler (ORCH5: linux#4102 closed)
+node=/dev/video13 kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+v4l2-ctl rc=0 	Width/Height : 320/180 	 Bytes per Line : 384 	 Size Image : 103680  bytes=103680
+gst v4l2convert rc=0 bytes=6220800 expect=5184000
+v4l2-ctl 640x360 -> 320x180 NV12: driver returns 320x180 with a 384-byte stride; cropped 320x180 vs ffmpeg lanczos PSNR 40.17 dB (hardware downscale works)
+gst v4l2convert: 60 frames, 103680 B each = the same 384-stride 320x180 buffers (filesink writes the padded stride)

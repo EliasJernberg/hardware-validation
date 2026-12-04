@@ -1,5 +1,70 @@
 # Status for j316s. Edit with tools/hv set; history: git log -p status/j316s.yml
 features:
+  ane:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: accel0 node bound; no inference run in this check
+    state: partial
+  battery:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: capacity/status/cycles read; charge limit 80 set and restored
+    state: working
+  bluetooth:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: controller powered, scan sees 49 devices; no pairing in this check
+    state: partial
+  boot:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: EDGE default (main 1675a623 + aura b19) boots, 0 failed units, Enforcing
+    state: working
+  camera:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: apple-isp delivers 1920x1080 NV12 frames; image dark (headless Mac, lid
+      closed)
+    state: partial
+  cpu-info:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: 'lscpu: 10 CPUs online, 3 clusters (2E + 2x4P), cpufreq policies present'
+    state: working
+  cpufreq:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
+    state: working
+  crypto-aes:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: ctr/cbc/ecb(aes) apple-sio drivers registered, kernel self-tests passed
+    state: working
   deep-sleep:
     aura: 1.0.0b18
     date: '2026-12-04'
@@ -9,6 +74,93 @@ features:
     note: '#3534 305ef36c + J316s &sleep node, own DTB via aura-try, OS 13.5 / system
       fw 26.2: reset ~30 s after entry 2/2'
     state: broken
+  gpu:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: Vulkan device enumerates (Borealis, G13S C0); no render test (headless,
+      no display)
+    state: partial
+  jpeg:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: apple-jpeg encode 39.5 dB; both nodes encode-only, no hardware JPEG decode
+    state: partial
+  kbd-backlight:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: brightness max/0 written and read back, restored (visual not checked)
+    state: working
+  mics:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: capture records room ambience at -49.8 dBFS, but no default source is set
+    state: partial
+  nfc:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: no NFC
+    state: na
+  power-profiles:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: power-profiles D-Bus answers (balanced); per-profile budgets not verified
+    state: partial
+  prores:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: apple-prores encode + decode nodes bound; no ProRes run in this check
+    state: partial
+  s2idle:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: 'rtcwake -m freeze 20 s via PMU RTC: success, Wi-Fi back, 0 failed units'
+    state: working
+  scaler:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: hardware downscale correct via V4L2 (40.2 dB vs lanczos); gst v4l2convert
+      passes the 384 stride through
+    state: partial
+  sensors-aop:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: 6 AOP IIO sensors read live (lid angle, ALS, ALS temp, accel, gyro, devmotion)
+    state: working
+  smc:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: macsmc hwmon sensors, AC state, lid/power input device, PMU RTC with wakealarm
+    state: working
   stub-272:
     by: ORCH5
     date: '2026-12-04'
@@ -16,3 +168,39 @@ features:
     issue: https://github.com/aurora-silicon/aurora-installer/pull/238
     note: stub 13.5, system fw 26.2; last in the upgrade order
     state: partial
+  touchid:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: fprintd device present, SEP arms after the first password; enroll/verify
+      needs a finger
+    state: partial
+  video:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    issue: https://github.com/aurora-silicon/linux/issues/4315
+    kernel: 1675a62307d2
+    note: 'H.264/HEVC/VP9 hw decode not bit-exact: 20-25 dB vs reference, 10-17% of
+      pixels differ per frame'
+    state: broken
+  video-enc:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: H.264 enc 40.9 dB; HEVC enc 38.5 dB aligned but 61 frames for 60 inputs
+      (duplicate pts)
+    state: partial
+  wifi:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: brcmfmac associated on 5 GHz (300/400 Mbit/s), ping OK
+    state: working
