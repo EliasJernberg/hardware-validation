@@ -224,13 +224,6 @@ features:
     kernel: d1ae4f29
     note: SEP bound, aurora-sep active, fprintd sees 1 device; no enroll/verify run
     state: partial
-  touchscreen:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: 933f8226
-    note: no touchscreen
-    state: na
   usb:
     aura: 1.0.0b19
     by: RyanTheTide

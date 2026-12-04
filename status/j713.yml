@@ -192,13 +192,6 @@ features:
     note: SMC power sensors, SoC die and battery temp, AC state, lid/power input,
       PMU RTC wakealarm; fanless
     state: working
-  touchscreen:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: e7015fb2d11e
-    note: no touchscreen
-    state: na
   video:
     aura: 1.0.0b18
     by: RyanTheTide

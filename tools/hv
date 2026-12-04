@@ -31,6 +31,11 @@ def features():
     return load("features.yml")["features"]
 
 
+def applies(f, board):
+    """A feature with a 'boards' list exists only on those Macs (e.g. the touchscreen)."""
+    return not f.get("boards") or board in f["boards"]
+
+
 def status_path(board):
     return os.path.join(ROOT, "status", f"{board}.yml")
 
@@ -69,6 +74,9 @@ def validate():
             where = f"status/{name}:{fid}"
             if fid not in fids:
                 errs.append(f"{where}: unknown feature")
+                continue
+            if not applies(next(f for f in features() if f["id"] == fid), b):
+                errs.append(f"{where}: feature does not exist on this board (see 'boards' in features.yml)")
             st = (e or {}).get("state")
             if st not in STATES:
                 errs.append(f"{where}: state must be one of {sorted(STATES)}")
@@ -109,11 +117,14 @@ def render():
         out.append("| Feature | " + " | ".join(f"{b['name']}<br>`{b['id']}` {b['soc']}" for b in gb) + " |")
         out.append("|---|" + "---|" * len(gb))
         for f in fl:
-            out.append(f"| {f['name']} | " + " | ".join(cell(st[b["id"]].get(f["id"])) for b in gb) + " |")
-        done = sum(1 for b in gb for f in fl if (st[b["id"]].get(f["id"]) or {}).get("state") == "working")
-        na = sum(1 for b in gb for f in fl if (st[b["id"]].get(f["id"]) or {}).get("state") == "na")
-        out += ["", f"{done} of {len(gb) * len(fl) - na} applicable cells working ({na} not applicable).", ""]
-        broken = [(b, f, st[b["id"]][f["id"]]) for b in gb for f in fl
+            if not any(applies(f, b["id"]) for b in gb):
+                continue
+            out.append(f"| {f['name']} | " + " | ".join(cell(st[b["id"]].get(f["id"])) if applies(f, b["id"]) else "" for b in gb) + " |")
+        cells = [(b, f) for b in gb for f in fl if applies(f, b["id"])]
+        done = sum(1 for b, f in cells if (st[b["id"]].get(f["id"]) or {}).get("state") == "working")
+        na = sum(1 for b, f in cells if (st[b["id"]].get(f["id"]) or {}).get("state") == "na")
+        out += ["", f"{done} of {len(cells) - na} applicable cells working ({na} not applicable).", ""]
+        broken = [(b, f, st[b["id"]][f["id"]]) for b, f in cells
                   if (st[b["id"]].get(f["id"]) or {}).get("state") in ("broken", "partial")]
         if broken:
             out += ["### Not working / partial", ""]
@@ -154,6 +165,8 @@ def main():
             st = read_status(b["id"])
             print(f"{b['id']} ({b['name']})")
             for f in features():
+                if not applies(f, b["id"]):
+                    continue
                 e = st.get(f["id"]) or {}
                 print(f"  {STATES[e.get('state', 'untested')]} {f['id']:12} {e.get('evidence') or e.get('issue') or ''}")
         return
@@ -161,6 +174,8 @@ def main():
         die(f"unknown board {a.board} (see boards.yml)")
     if a.feature not in {f["id"] for f in features()}:
         die(f"unknown feature {a.feature} (see features.yml)")
+    if not applies(next(f for f in features() if f["id"] == a.feature), a.board):
+        die(f"{a.feature} does not exist on {a.board} (see 'boards' in features.yml)")
     if a.state in ("working", "partial") and not a.evidence:
         die(f"{a.state} needs --evidence URL")
     if a.state == "broken" and not a.issue:

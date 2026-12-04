@@ -276,11 +276,6 @@ features:
     note: apple_sep xart_guard=1, 0 refused, enrolled identity restored, survives
       deep sleep (xART diff 0)
     state: working
-  touchscreen:
-    by: satchlj
-    date: '2026-12-03'
-    note: MacBook Air has no touchscreen
-    state: na
   usb:
     aura: 1.0.0b18-g16648d69
     by: satchlj

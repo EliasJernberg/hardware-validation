@@ -335,11 +335,6 @@ features:
     note: '27.2 stub: apple_sep reports no platform profile for this SoC (SEP stays
       disabled); fprintd fails to activate'
     state: broken
-  touchscreen:
-    by: acelogic
-    date: '2026-12-03'
-    note: MacBook Pro J516c has no touchscreen
-    state: na
   usb:
     aura: 70d844e3
     by: acelogic

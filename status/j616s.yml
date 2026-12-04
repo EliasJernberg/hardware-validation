@@ -178,13 +178,6 @@ features:
     kernel: e7015fb2d11e
     note: SMC power/temperature sensors, AC, lid/power input, PMU RTC present
     state: working
-  touchscreen:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: e7015fb2d11e
-    note: no touchscreen
-    state: na
   usb:
     aura: 1.0.0b18
     by: RyanTheTide
