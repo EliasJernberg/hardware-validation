@@ -38,7 +38,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4093) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4093) | ⬜ | ⬜ |
 | Hardware scaler / colour converter (M2M) | [✅](https://github.com/aurora-silicon/linux/pull/4183) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/2804) | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/2804) | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4079) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332) | ⬜ | ⬜ |
-| HDMI-CEC (/dev/cec0) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4117) | ⬜ | ⬜ | ⬜ | ⬜ |
+| HDMI-CEC (/dev/cec0) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4117) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4117) | ⬜ | ⬜ |
 | SDXC card reader (PCIe GL9755) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wired Ethernet (1GbE / 10GbE) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ | ➖ | ⬜ | ⬜ |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4109) | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -111,6 +111,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j516c** JPEG encode + decode (hardware): 27.2 stub: both apple-jpeg engines (/dev/video10 + /dev/video11, HWREV 0xf0008) encode 1280x720 q75 NV12+NV16 (Y 42.43 dB, 16/16 IRQs each, 0 errors); encode-only, no hardware decode path (#4101) (https://github.com/aurora-silicon/linux/issues/4101)
 - ❌ **j516c** ProRes encode + decode (hardware): 27.2 stub: video-codec@2c5000000 and @287000000 (apple,t6031-prores) present in DT, but apple-prores lacks T6031 match; both unbound (#4093) (https://github.com/aurora-silicon/linux/issues/4093)
 - ❌ **j516c** Hardware scaler / colour converter (M2M): 27.2 stub: scaler@407000000 and @3c7000000 (apple,t6031-scaler) present in DT, but apple-scaler lacks T6031 match on main; both unbound (#2804) (https://github.com/aurora-silicon/linux/pull/2804)
+- ❌ **j516c** HDMI-CEC (/dev/cec0): 27.2 stub: cec module loaded by appledrm, no /dev/cec0 (external display / HDMI path disabled on main; #4117) (https://github.com/aurora-silicon/linux/issues/4117)
 - ❌ **j516c** Geekbench 6 GPU (Vulkan + OpenCL): 27.2 stub: no GPU render node yet (blocked on T6031 G15C 27.2 runtime after #4051) (https://github.com/aurora-silicon/linux/pull/4051)
 
 ## M4

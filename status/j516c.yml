@@ -133,6 +133,16 @@ features:
       14 ADT perf states, pmgr-before==after, gfx off-0, +13 mW idle) and refuse start
       -524; no render node until G15C 27.2 runtime lands'
     state: broken
+  hdmi-cec:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
+    issue: https://github.com/aurora-silicon/linux/issues/4117
+    kernel: eda745a42a74
+    note: '27.2 stub: cec module loaded by appledrm, no /dev/cec0 (external display
+      / HDMI path disabled on main; #4117)'
+    state: broken
   hdr:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
