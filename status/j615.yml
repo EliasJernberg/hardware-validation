@@ -101,6 +101,13 @@ features:
     kernel: d1ae4f29
     note: main d1ae4f29 + own DTB trial checklist PASS
     state: working
+  hdmi-cec:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    kernel: 933f8226
+    note: no HDMI port
+    state: na
   hdr:
     date: '2026-12-03'
     note: MacBook Air panel is not an XDR/HDR display
