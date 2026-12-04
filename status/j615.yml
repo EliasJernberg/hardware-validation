@@ -6,7 +6,9 @@ features:
     date: '2026-12-03'
     evidence: https://github.com/aurora-silicon/linux/pull/3887#issuecomment-7367371615
     kernel: 779176a88ceb
-    note: '#3887 merged 12-03 (coherent H15 DMA); J615 ANE row PASS at 779176a8'
+    note: '#3887 merged 12-03 (coherent H15 DMA); J615 ANE row PASS at 779176a8. 12-05
+      BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs an ANE inference
+      row'
     state: working
   av1:
     aura: 1.0.0b19
@@ -32,7 +34,9 @@ features:
     date: '2026-12-03'
     evidence: https://browser.geekbench.com/v6/cpu/19550758
     kernel: d1ae4f29
-    note: GB 6.7.1; scores on the result page (receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366752294)
+    note: 'GB 6.7.1; scores on the result page (receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366752294).
+      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a Geekbench
+      6 run'
     state: working
   bench-gpu:
     aura: 1.0.0b19
@@ -41,8 +45,9 @@ features:
     evidence: https://browser.geekbench.com/v6/compute/7000677
     issue: https://github.com/aurora-silicon/mesa/issues/1571
     kernel: aurora-edge-933f8226
-    note: Vulkan GB6 ok; OpenCL (rusticl 26.3.0-34) clBuildProgram 'nir_shader not
-      fully linked'
+    note: 'Vulkan GB6 ok; OpenCL (rusticl 26.3.0-34) clBuildProgram ''nir_shader not
+      fully linked''. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test
+      needs Geekbench 6 Vulkan + OpenCL runs'
     state: partial
   bluetooth:
     aura: 1.0.0b19
@@ -67,7 +72,9 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-camera-led.log
     kernel: 7.3.0-mrp4289
-    note: LED on while the ISP streams, off after (Ryan hands-on)
+    note: 'LED on while the ISP streams, off after (Ryan hands-on). 12-05 BOARD-SYNC:
+      receipt predates nightly 1675a623; a re-test needs eyes on the LED during a
+      capture'
     state: working
   camera:
     aura: 1.0.0b19
@@ -120,7 +127,8 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377621066
     kernel: dbfe45ac89b6
     note: 'tips: default deep (#3760/#4076) 3/3 + s2idle on main dbfe45ac + aura main
-      with #659; aura #639 without #659 cold-boots on wake (aura#659 A/B)'
+      with #659; aura #639 without #659 cold-boots on wake (aura#659 A/B). 12-05 BOARD-SYNC:
+      receipt predates nightly 1675a623; a re-test needs a short deep sleep row'
     state: working
   display:
     aura: 1.0.0b19
@@ -146,7 +154,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-ext-display-hotplug.log
     issue: https://github.com/aurora-silicon/linux/issues/4301
     kernel: 7.3.0-aurora-edge
-    note: USB-C DP alt mode video 1920x1080, unplug/replug OK; no DP audio (linux#4301)
+    note: 'USB-C DP alt mode video 1920x1080, unplug/replug OK; no DP audio (linux#4301).
+      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a monitor
+      attached'
     state: partial
   ext-display-max:
     by: RyanTheTide
@@ -180,7 +190,9 @@ features:
     kernel: d1ae4f29
     note: 'live 12-03 with Ryan: detection + auto-switch to headphones and back, L/R
       sound heard, buttons vol+/vol-/play-pause OK, headset mic records voice (-7
-      dBFS peak). Gap: default INPUT doesn''t switch to the headset mic (asahi-audio#53)'
+      dBFS peak). Gap: default INPUT doesn''t switch to the headset mic (asahi-audio#53).
+      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs headphones
+      plugged in (hands)'
     state: partial
   headphones-hiz:
     by: RyanTheTide
@@ -194,16 +206,18 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-touchid-forcetouch.log
     issue: https://github.com/aurora-silicon/linux/issues/4021
     note: 'keyboard, trackpad, Force Click event OK (Ryan); Force Click does nothing
-      in GNOME (no Quick Look preview): lane FORCE-CLICK'
+      in GNOME (no Quick Look preview): lane FORCE-CLICK. 12-05 BOARD-SYNC: receipt
+      predates nightly 1675a623; a re-test needs hands on keyboard/trackpad'
     state: partial
   jpeg:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log
-    kernel: 933f8226
-    note: hardware JPEG encode works (640x360); both apple-jpeg nodes are encoders,
-      no decode node
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
+    issue: https://github.com/aurora-silicon/linux/issues/4101
+    kernel: 1675a62307d2
+    note: hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg
+      nodes are encoders, no hardware decode (linux#4101)
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
@@ -288,7 +302,8 @@ features:
     kernel: 933f8226
     note: 'power-saver CPU leg macOS-like (P ceiling 2424 MHz; 8T P 1092/E 2748; SoC
       16.5->7.5 W, 1T -35 % work); no GPU leg (GPU stays S8, #4306); performance =
-      balanced caps (no HPM on Airs, as macOS)'
+      balanced caps (no HPM on Airs, as macOS). 12-05 BOARD-SYNC: receipt predates
+      nightly 1675a623; a re-test needs a per-profile budget row'
     state: partial
   prores:
     aura: 1.0.0b19
@@ -316,7 +331,8 @@ features:
     date: '2026-12-03'
     evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
     kernel: d1ae4f29
-    note: main d1ae4f29 + own DTB trial checklist PASS
+    note: 'main d1ae4f29 + own DTB trial checklist PASS. 12-05 BOARD-SYNC: receipt
+      predates nightly 1675a623; a re-test needs a short s2idle row'
     state: working
   scaler:
     aura: 1.0.0b19
@@ -360,7 +376,9 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371470399
     kernel: 933f8226
     note: 'audible: 1 kHz + 200 Hz tones via sgv2.voicing at 50 %, +50..60 dB on all
-      3 own mics (traces/audio/20261203-j615-speakers-audible); SGv2 0.70 ddbb58f6'
+      3 own mics (traces/audio/20261203-j615-speakers-audible); SGv2 0.70 ddbb58f6.
+      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a protected
+      speaker row'
     state: working
   stub-272:
     by: ORCH5
@@ -373,8 +391,9 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-touchid-forcetouch.log
     kernel: 7.3.0-aurora-edge
-    note: enrol (GNOME Settings) + lock-screen unlock by finger (pam_fprintd); needs
-      one password after boot first (SEP rule)
+    note: 'enrol (GNOME Settings) + lock-screen unlock by finger (pam_fprintd); needs
+      one password after boot first (SEP rule). 12-05 BOARD-SYNC: receipt predates
+      nightly 1675a623; a re-test needs a finger (hands)'
     state: working
   touchid-lid-disable:
     by: RyanTheTide
@@ -389,8 +408,9 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622
     issue: https://github.com/aurora-silicon/linux/issues/4079
     kernel: aurora-edge-933f8226
-    note: USB4 tbnet 8.59/7.48 Gb/s to M1 Pro; dwc3 device mode never attaches with
-      data_role device (#4079); USB-C host w/ a device needs hands
+    note: 'USB4 tbnet 8.59/7.48 Gb/s to M1 Pro; dwc3 device mode never attaches with
+      data_role device (#4079); USB-C host w/ a device needs hands. 12-05 BOARD-SYNC:
+      receipt predates nightly 1675a623; a re-test needs USB-C device + host rows'
     state: partial
   usb-pd:
     aura: 1.0.0b19
@@ -427,7 +447,9 @@ features:
     kernel: 933f8226
     note: 'HEVC Main 1080p 37.25 dB / Main10 35.10 dB / 2160p 34.28 dB, H.264 34.26
       dB (VBR 4 Mbit/s defaults, parity with other Macs), all frames, byte-identical
-      reruns; no MCTF node on T8122 27.2 (no layout, #4105)'
+      reruns; no MCTF node on T8122 27.2 (no layout, #4105). 12-05 BOARD-SYNC: receipt
+      predates nightly 1675a623; a re-test needs an encode quality row (the 12-05
+      sweep encoded fine, rc 0, but its PSNR harness was not trustworthy)'
     state: partial
   wifi:
     aura: 1.0.0b19
