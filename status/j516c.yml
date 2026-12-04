@@ -98,13 +98,13 @@ features:
   crypto-aes:
     aura: 70d844e3
     by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
-    issue: https://github.com/aurora-silicon/linux/issues/4103
-    kernel: eda745a42a74
-    note: '27.2 stub: crypto@39100c000 (apple,t6031-aes) present in DT, but apple-aes
-      lacks T6031 match on main; unbound (#4103)'
-    state: broken
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7420153929
+    kernel: 80e3da029d4b
+    note: '27.2 stub: apple-aes (#4273 80e3da029d4b) binds 39100c000.crypto (rev 5,
+      42-bit DMA, SIO DART); 3/3 selftests + 6x 1 MiB dm-crypt vs aes-ce + reload
+      PASS, 0 errors/faults'
+    state: working
   deep-sleep:
     aura: 70d844e3
     by: acelogic
