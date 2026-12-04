@@ -235,7 +235,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Speakers (speakerguardd v2) | ⬜ |
 | Headphone jack | ⬜ |
-| Microphones (HQ default, LP hidden) | ⬜ |
+| Microphones (HQ default, LP hidden) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Camera | [✅](https://github.com/aurora-silicon/linux/issues/4094) |
 | Wi-Fi | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Bluetooth | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
@@ -267,7 +267,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-9 of 36 applicable cells working (4 not applicable).
+10 of 36 applicable cells working (4 not applicable).
 
 ### Not working / partial
 

@@ -74,6 +74,15 @@ features:
       node. Fix https://github.com/aurora-silicon/linux/pull/4160 verified on this
       Mac: HW decode max diff 1 vs ffmpeg on 20 files, gst v4l2jpegdec'
     state: partial
+  mics:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: sgv2.mic.j700 default source records room ambience at -45.9 dBFS (silent
+      check)
+    state: working
   nfc:
     aura: 1.0.0b18
     by: RyanTheTide
