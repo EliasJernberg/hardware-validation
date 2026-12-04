@@ -124,6 +124,11 @@ features:
     kernel: e7015fb2d11e
     note: macsmc hwmon rails/fan/temps, power/lid input device, PMU RTC with wakealarm
     state: working
+  touchid:
+    by: RyanTheTide
+    date: '2026-12-04'
+    note: 'Mac mini: no Touch ID sensor'
+    state: na
   usb:
     aura: 1.0.0b18
     by: RyanTheTide
