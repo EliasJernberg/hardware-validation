@@ -170,7 +170,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 
 | Feature | MacBook Pro 14" M5 Pro (OLED)<br>`k114s` T6050 |
 |---|---|
-| Boot to desktop (default cmdline, 27.2 stub) | ⬜ |
+| Boot to desktop (default cmdline, 27.2 stub) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
 | Internal display + brightness | ⬜ |
 | Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ |
 | Variable refresh rate (VRR / adaptive sync) | ⬜ |
@@ -211,7 +211,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-2 of 38 applicable cells working (2 not applicable).
+3 of 38 applicable cells working (2 not applicable).
 
 ### Not working / partial
 
