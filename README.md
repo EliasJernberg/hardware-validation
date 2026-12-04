@@ -194,7 +194,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Neural Engine | ⬜ |
 | Video decode (AVD: H.264/HEVC/VP9/AV1) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
-| JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/linux/issues/4101) |
+| JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
 | ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/linux/issues/4094) |
 | Hardware scaler / colour converter (M2M) | [❌](https://github.com/aurora-silicon/linux/issues/4104) |
 | USB-C data, USB4/Thunderbolt | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
@@ -216,7 +216,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 ### Not working / partial
 
 - ⚠️ **k114s** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264 encode 55.3 dB; HEVC encode not scored here; MCTF not checked (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log)
-- ⚠️ **k114s** JPEG encode + decode (hardware): encode on both engines 16/16; no decode node. T6050 decode samples correct but 1 byte/row written (row-width reg unknown), not in #4160 (https://github.com/aurora-silicon/linux/issues/4101)
+- ⚠️ **k114s** JPEG encode + decode (hardware): hardware JPEG encode works (640x360); both apple-jpeg nodes are encoders, no decode node (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log)
 - ❌ **k114s** Hardware scaler / colour converter (M2M): default DT: both T6050 scalers disabled. Fix https://github.com/aurora-silicon/linux/pull/4156 verified on this Mac (aura-try trial): both bound at boot, 1218 jobs 0 errors (https://github.com/aurora-silicon/linux/issues/4104)
 - ⚠️ **k114s** OLED touchscreen (Kiwi): Apple MTP touch screen enumerates (INPUT_PROP_DIRECT); touches not exercised (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log)
 

@@ -84,12 +84,11 @@ features:
   jpeg:
     aura: 1.0.0b18
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4094
-    issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: 7.3.0-k114sstack9
-    note: 'encode on both engines 16/16; no decode node. T6050 decode samples correct
-      but 1 byte/row written (row-width reg unknown), not in #4160'
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log
+    kernel: f8a3f3d1d283
+    note: hardware JPEG encode works (640x360); both apple-jpeg nodes are encoders,
+      no decode node
     state: partial
   nfc:
     aura: 1.0.0b18
