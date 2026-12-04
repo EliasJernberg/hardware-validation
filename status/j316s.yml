@@ -1,5 +1,13 @@
 # Status for j316s. Edit with tools/hv set; history: git log -p status/j316s.yml
 features:
+  ane:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: accel0 node bound; no inference run in this check
+    state: partial
   battery:
     aura: 1.0.0b19
     by: RyanTheTide
