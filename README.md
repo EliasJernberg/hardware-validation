@@ -232,7 +232,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Variable refresh rate (VRR / adaptive sync) | ⬜ |
 | HDR (internal XDR panel) | ⬜ |
 | External display (USB-C/TB/HDMI) | ⬜ |
-| GPU full clocks + GL/Vulkan | ⬜ |
+| GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Speakers (speakerguardd v2) | ⬜ |
 | Headphone jack | ⬜ |
 | Microphones (HQ default, LP hidden) | ⬜ |
@@ -267,7 +267,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-5 of 36 applicable cells working (4 not applicable).
+6 of 36 applicable cells working (4 not applicable).
 
 ### Not working / partial
 
