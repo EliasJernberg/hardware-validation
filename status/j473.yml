@@ -33,3 +33,11 @@ features:
     note: 'main d6e13dec + #3786 + #4207, own DTB via aura-try, 27.2: commit hangs
       -> 60 s watchdog reset 4/4; s2idle works'
     state: broken
+  smc:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: macsmc hwmon rails/fan/temps, power/lid input device, PMU RTC with wakealarm
+    state: working
