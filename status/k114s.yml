@@ -65,13 +65,6 @@ features:
     kernel: f8a3f3d1d283
     note: internal eDP 3024x1986 enabled
     state: working
-  ethernet:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: f8a3f3d1d283
-    note: no built-in Ethernet (a dock's USB adapter is not counted)
-    state: na
   ext-display:
     aura: 1.0.0b18
     by: RyanTheTide

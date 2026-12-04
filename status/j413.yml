@@ -74,11 +74,6 @@ features:
     kernel: e7015fb2d11e
     note: eDP-1 2560x1664 enabled; backlight set/readback/restore OK
     state: working
-  ethernet:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: 'MacBook Air: no Ethernet port'
-    state: na
   gpu:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
@@ -87,11 +82,6 @@ features:
     kernel: e7015fb2d11e
     note: Vulkan 1.4 Borealis on Apple M2 (G14G B0); glmark2-es2-wayland score 3733
     state: working
-  hdmi-cec:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: 'MacBook Air: no HDMI port'
-    state: na
   input:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
@@ -153,11 +143,6 @@ features:
     kernel: e7015fb2d11e
     note: 'apple-scaler converts but keeps 640x360 (no downscale yet: linux#4165)'
     state: partial
-  sdcard:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: 'MacBook Air: no SD card slot'
-    state: na
   sensors-aop:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide

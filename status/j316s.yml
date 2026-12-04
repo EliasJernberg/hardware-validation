@@ -74,11 +74,6 @@ features:
     note: '#3534 305ef36c + J316s &sleep node, own DTB via aura-try, OS 13.5 / system
       fw 26.2: reset ~30 s after entry 2/2'
     state: broken
-  ethernet:
-    by: RyanTheTide
-    date: '2026-12-05'
-    note: 'MacBook Pro: no Ethernet port'
-    state: na
   gpu:
     aura: 1.0.0b19
     by: RyanTheTide

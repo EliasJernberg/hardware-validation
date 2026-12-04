@@ -1,10 +1,5 @@
 # Status for j473. Edit with tools/hv set; history: git log -p status/j473.yml
 features:
-  battery:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: 'Mac mini: no battery'
-    state: na
   bluetooth:
     aura: 1.0.0b18
     by: RyanTheTide
@@ -21,16 +16,6 @@ features:
     kernel: e7015fb2d11e
     note: saved default fleet94 boots to GNOME, 0 failed units, Enforcing
     state: working
-  cam-privacy-led:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: 'Mac mini: no camera'
-    state: na
-  camera:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: 'Mac mini: no camera'
-    state: na
   cpu-info:
     aura: 1.0.0b18
     by: RyanTheTide
@@ -64,11 +49,6 @@ features:
     note: 'main d6e13dec + #3786 + #4207, own DTB via aura-try, 27.2: commit hangs
       -> 60 s watchdog reset 4/4; s2idle works'
     state: broken
-  display:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: 'Mac mini: no built-in display (external HDMI is ext-display)'
-    state: na
   ethernet:
     aura: 1.0.0b18
     by: RyanTheTide
@@ -107,16 +87,6 @@ features:
     kernel: e7015fb2d11e
     note: apple-jpeg encode 39.5 dB; both nodes encode-only, no hardware JPEG decode
     state: partial
-  kbd-backlight:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: 'Mac mini: no keyboard'
-    state: na
-  mics:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: 'Mac mini: no built-in microphone'
-    state: na
   nfc:
     by: RyanTheTide
     date: '2026-12-04'
@@ -146,16 +116,6 @@ features:
     kernel: e7015fb2d11e
     note: 'apple-scaler converts but keeps 640x360 (no downscale yet: linux#4165)'
     state: partial
-  sdcard:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: 'Mac mini M2: no SD card slot'
-    state: na
-  sensors-aop:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: 'Mac mini: no ambient light, lid or motion sensors'
-    state: na
   smc:
     aura: 1.0.0b18
     by: RyanTheTide
