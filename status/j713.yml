@@ -16,6 +16,15 @@ features:
     kernel: e7109a0e77bd
     note: 'M4 tip row: linux main e7109a0e + aura main 70d844e3 own DTB, 27.2'
     state: working
+  cpu-info:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: '10 CPUs online, 2 clusters: P 4464 MHz max (cpus 0,7,8,9), E 2892 MHz (cpus
+      1-6)'
+    state: working
   deep-sleep:
     aura: 1.0.0b19-g70d844e3
     by: RyanTheTide
