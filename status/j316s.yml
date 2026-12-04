@@ -147,6 +147,15 @@ features:
     note: fprintd device present, SEP arms after the first password; enroll/verify
       needs a finger
     state: partial
+  video-enc:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: H.264 enc 40.9 dB; HEVC enc 38.5 dB aligned but 61 frames for 60 inputs
+      (duplicate pts)
+    state: partial
   wifi:
     aura: 1.0.0b19
     by: RyanTheTide
