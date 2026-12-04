@@ -114,6 +114,14 @@ features:
     kernel: e7015fb2d11e
     note: 'rtcwake -m freeze 20 s via PMU RTC: success, Wi-Fi/eDP back, 0 failed units'
     state: working
+  scaler:
+    aura: 1.0.0b18-g16648d69
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: 'apple-scaler converts but keeps 640x360 (no downscale yet: linux#4165)'
+    state: partial
   sensors-aop:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
