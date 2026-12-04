@@ -16,6 +16,17 @@ features:
     kernel: 1675a62307d2
     note: capacity/status/cycles read; charge limit 80 set and restored
     state: working
+  bench-cpu:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs a Geekbench 6 CPU run on 1675a623 (geekbench6 is not on the lab image)
+    state: untested
+  bench-gpu:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs Geekbench 6 Vulkan + OpenCL runs on 1675a623 (geekbench6 is not on
+      the lab image)
+    state: untested
   bluetooth:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -32,6 +43,12 @@ features:
     kernel: 1675a62307d2
     note: EDGE default (main 1675a623 + aura b19) boots, 0 failed units, Enforcing
     state: working
+  cam-privacy-led:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: no LED class device; needs eyes on the indicator during a capture (linux#4111
+      tracks the DT wiring)
+    state: untested
   camera:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -81,8 +98,25 @@ features:
     issue: https://github.com/aurora-silicon/linux/issues/2198
     kernel: 7.3.0-aurora-m1m2t6n
     note: '#3534 dea5e8b9 + J316s node: reset ~30 s after entry, notes 0x7a (commit
-      step 9), no wake'
+      step 9), no wake. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test
+      needs a short deep sleep row'
     state: broken
+  display:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: this lab unit is headless (no working internal panel / keyboard access);
+      needs hands on a Mac with a working panel
+    state: untested
+  display-audio:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs an external monitor with speakers attached and a listen or capture
+    state: untested
+  ext-display:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: no external monitor attached at sweep time; needs a USB-C/TB monitor (hands)
+    state: untested
   ext-display-max:
     by: RyanTheTide
     date: '2026-12-05'
@@ -114,11 +148,27 @@ features:
     kernel: 1675a62307d2
     note: HDMI-A-1 registered, nothing attached; needs a monitor on the HDMI port
     state: untested
+  hdr:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs an HDR row (GNOME HDR on, PQ content, eyes on the panel)
+    state: untested
+  headphones:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: 'needs hands: headphones plugged in (jack detect, auto-switch, playback)'
+    state: untested
   headphones-hiz:
     by: RyanTheTide
     date: '2026-12-05'
     note: 'needs hands: a high-impedance headphone (>150 ohm) plugged in to check
       the 1.25/3 V RMS switch'
+    state: untested
+  input:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: this lab unit is headless (no working internal panel / keyboard access);
+      needs hands on a Mac with a working panel
     state: untested
   jpeg:
     aura: 1.0.0b19
@@ -226,6 +276,12 @@ features:
       next boot came up; Apple SoC watchdog present (runtime 1 min); power-off not
       exercised
     state: working
+  refresh:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs a modeset row across the ProMotion rates (display lanes; K114s fw27
+      modesets with minRR crash, see linux#3369 history)
+    state: untested
   s2idle:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -276,6 +332,12 @@ features:
     kernel: 1675a62307d2
     note: macsmc hwmon sensors, AC state, lid/power input device, PMU RTC with wakealarm
     state: working
+  speakers:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs a protected speaker row on 1675a623 (speakerguardd v2 ladder + own-mic
+      capture; SGV2 lanes); the 12-05 sweep was silent
+    state: untested
   stub-272:
     by: ORCH5
     date: '2026-12-04'
@@ -297,6 +359,12 @@ features:
     date: '2026-12-05'
     note: 'needs hands: close the lid (clamshell with an external display) and try
       Touch ID, then reopen'
+    state: untested
+  usb:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: no USB device was behind the USB-C ports at sweep time; needs a USB-C device/hub
+      attached (hands)
     state: untested
   usb-pd:
     aura: 1.0.0b19
@@ -331,6 +399,11 @@ features:
     note: H.264 enc 40.9 dB; HEVC enc 38.5 dB aligned but 61 frames for 60 inputs
       (duplicate pts)
     state: partial
+  vrr:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs a VRR modeset + frame pacing row (display lanes)
+    state: untested
   wifi:
     aura: 1.0.0b19
     by: RyanTheTide
