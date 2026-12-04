@@ -192,7 +192,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Sleep (s2idle) + wake | ⬜ |
 | Deep sleep (SoC off) + wake | ⬜ |
 | Neural Engine | ⬜ |
-| Video decode (AVD: H.264/HEVC/VP9/AV1) | [⚠️](https://github.com/aurora-silicon/linux/pull/3896) |
+| Video decode (AVD: H.264/HEVC/VP9/AV1) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log) |
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [⚠️](https://github.com/aurora-silicon/linux/issues/4105) |
 | JPEG encode + decode (hardware) | [⚠️](https://github.com/aurora-silicon/linux/issues/4101) |
 | ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/linux/issues/4094) |
@@ -211,11 +211,10 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-13 of 38 applicable cells working (2 not applicable).
+14 of 38 applicable cells working (2 not applicable).
 
 ### Not working / partial
 
-- ⚠️ **k114s** Video decode (AVD: H.264/HEVC/VP9/AV1): 17/19 clips bit-exact; AV1 8K x2 fail (#3896 merged, not in this kernel) (https://github.com/aurora-silicon/linux/pull/3896)
 - ⚠️ **k114s** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264/HEVC/Main10 1080p+2160p 6/6 decode clean; no MCTF layout for T6050 (#4105) (https://github.com/aurora-silicon/linux/issues/4105)
 - ⚠️ **k114s** JPEG encode + decode (hardware): encode on both engines 16/16; no decode node. T6050 decode samples correct but 1 byte/row written (row-width reg unknown), not in #4160 (https://github.com/aurora-silicon/linux/issues/4101)
 - ❌ **k114s** Hardware scaler / colour converter (M2M): default DT: both T6050 scalers disabled. Fix https://github.com/aurora-silicon/linux/pull/4156 verified on this Mac (aura-try trial): both bound at boot, 1218 jobs 0 errors (https://github.com/aurora-silicon/linux/issues/4104)
