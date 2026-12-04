@@ -34,6 +34,14 @@ features:
     note: '18 CPUs online, 3 clusters: 2x 4380 MHz (cpus 0-5, 6-11), 4608 MHz (cpus
       12-17)'
     state: working
+  cpufreq:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-checks.log
+    kernel: f8a3f3d1d283
+    note: 1-core load reaches cpuinfo_max on all 3 clusters, drops at idle
+    state: working
   display:
     aura: 1.0.0b18
     by: RyanTheTide
