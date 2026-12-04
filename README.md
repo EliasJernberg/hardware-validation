@@ -256,7 +256,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | USB-C data, USB4/Thunderbolt | ⬜ |
 | HDMI-CEC (/dev/cec0) | ⬜ |
 | SDXC card reader (PCIe GL9755) | ⬜ |
-| Wired Ethernet (1GbE / 10GbE) | ⬜ |
+| Wired Ethernet (1GbE / 10GbE) | ➖ |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ |
 | Keyboard backlight | ⬜ |
 | Camera privacy indicator LED | ⬜ |
@@ -267,7 +267,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-3 of 40 applicable cells working (0 not applicable).
+3 of 39 applicable cells working (1 not applicable).
 
 ### Not working / partial
 

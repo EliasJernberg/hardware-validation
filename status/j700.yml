@@ -9,6 +9,13 @@ features:
     note: 'xdg-desktop-portal Camera -> PipeWire -> pipewiresrc: 1920x1080 NV12 30.6
       fps'
     state: working
+  ethernet:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    kernel: e7015fb2d11e
+    note: no Ethernet port
+    state: na
   jpeg:
     aura: 1.0.0b18
     by: RyanTheTide
