@@ -1,12 +1,30 @@
 # Status for j473. Edit with tools/hv set; history: git log -p status/j473.yml
 features:
+  ane:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs an ANE inference row on 1675a623 (/dev/accel0 bound)
+    state: untested
+  bench-cpu:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs a Geekbench 6 CPU run on 1675a623 (geekbench6 is not on the lab image)
+    state: untested
+  bench-gpu:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs Geekbench 6 Vulkan + OpenCL runs on 1675a623 (geekbench6 is not on
+      the lab image)
+    state: untested
   bluetooth:
     aura: 1.0.0b18
     by: RyanTheTide
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
     kernel: e7015fb2d11e
-    note: controller powered, scan sees 42 devices; no pairing in this check
+    note: 'controller powered, scan sees 42 devices; no pairing in this check. 12-05
+      BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a pairing row
+      (12-05 scan sees devices on 1675a623)'
     state: partial
   boot:
     aura: 1.0.0b19
@@ -79,12 +97,12 @@ features:
     note: 'BCM57762 end0: link up 1000 Mb/s full duplex, carries the Mac''s traffic'
     state: working
   ext-display:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: HDMI-A-1 connected + enabled 1920x1080, Apple HDMI audio card present
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'HDMI-A-1: Acer QG270 S3 enabled at 1920x1080 (modes to 180 Hz listed)'
     state: working
   ext-display-max:
     by: RyanTheTide
@@ -118,6 +136,11 @@ features:
     note: 'HDMI-A-1: Acer QG270 S3 connected, enabled at 1920x1080 (modes to 180 Hz
       listed)'
     state: working
+  headphones:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: 'needs hands: headphones plugged in (jack detect, auto-switch, playback)'
+    state: untested
   headphones-hiz:
     by: RyanTheTide
     date: '2026-12-05'
@@ -130,12 +153,14 @@ features:
     note: 'Mac mini: no built-in keyboard or trackpad'
     state: na
   jpeg:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: apple-jpeg encode 39.5 dB; both nodes encode-only, no hardware JPEG decode
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    issue: https://github.com/aurora-silicon/linux/issues/4101
+    kernel: 1675a62307d2
+    note: hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg
+      nodes are encoders, no hardware decode (linux#4101)
     state: partial
   nfc:
     by: RyanTheTide
@@ -175,8 +200,16 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
     kernel: e7015fb2d11e
-    note: power-profiles D-Bus answers (balanced); per-profile budgets not verified
+    note: 'power-profiles D-Bus answers (balanced); per-profile budgets not verified.
+      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a per-profile
+      budget row'
     state: partial
+  prores:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: apple-prores encode + decode nodes bound; this Mac has no v4l2-ctl, so the
+      decode row was not run (needs v4l-utils or a dmabuf gst harness)
+    state: untested
   reboot:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -222,6 +255,12 @@ features:
     note: 'SMC hwmon sensors, power button input and the PMU RTC (wakealarm) present
       (desktop: no battery/lid)'
     state: working
+  speakers:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: needs a protected speaker row on 1675a623 (speakerguardd v2 ladder + own-mic
+      capture; SGV2 lanes); the 12-05 sweep was silent
+    state: untested
   stub-272:
     by: ORCH5
     date: '2026-12-04'
@@ -239,8 +278,9 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
     kernel: e7015fb2d11e
-    note: USB3 mass storage at 5 Gb/s on xhci; USB4/TB host link up (thunderbolt-net
-      40 Gb/s)
+    note: 'USB3 mass storage at 5 Gb/s on xhci; USB4/TB host link up (thunderbolt-net
+      40 Gb/s). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs
+      USB-C device + host rows'
     state: working
   usb-a:
     aura: 1.0.0b19
@@ -284,8 +324,10 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
     kernel: e7015fb2d11e
-    note: H.264 enc 55.4 dB; HEVC enc 43.2 dB aligned but 62 frames for 60 inputs
-      (duplicate pts)
+    note: 'H.264 enc 55.4 dB; HEVC enc 43.2 dB aligned but 62 frames for 60 inputs
+      (duplicate pts). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test
+      needs an encode quality row (the 12-05 sweep encoded fine, rc 0, but its PSNR
+      harness was not trustworthy)'
     state: partial
   wake-on-lan:
     aura: 1.0.0b19
@@ -302,7 +344,9 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
     kernel: e7015fb2d11e
-    note: brcmfmac scans 14 APs; not associated here (this Mac runs on Ethernet)
+    note: 'brcmfmac scans 14 APs; not associated here (this Mac runs on Ethernet).
+      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs association
+      (this Mac runs on Ethernet; 12-05 wld0 not associated)'
     state: partial
   wifi-6ghz:
     aura: 1.0.0b19
