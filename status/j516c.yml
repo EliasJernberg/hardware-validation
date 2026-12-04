@@ -144,6 +144,16 @@ features:
     note: '27.2 stub: native 386c00000.dcp eDP-1 3456x2234@120 Hz + apple-panel-bl
       140->200->140/500, PMP+AFK clean (#654+#4049)'
     state: working
+  display-audio:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: eda745a42a74
+    note: '27.2 stub: no dcpext/dpaudio nodes enabled on main (b3954aa35); aplay -l
+      exposes only internal AppleJ516'
+    state: broken
   ext-display:
     aura: 70d844e3
     by: acelogic
