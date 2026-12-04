@@ -10,6 +10,16 @@ features:
     note: '27.2 stub: #4022 added disabled apple,t6031-ane DT node + clean driver
       refusal on main; no /dev/accel* yet (#4330)'
     state: broken
+  av1:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
+    kernel: eda745a42a74
+    note: '27.2 stub: /dev/video12 (2cd080000.avd hw 40000) VA-API v4l2_request AV1
+      Profile 0 decode bit-exact MD5 vs SW at 360p (32 IRQs) and 1080p (22 IRQs),
+      0 faults'
+    state: working
   battery:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
