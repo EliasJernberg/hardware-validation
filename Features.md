@@ -40,7 +40,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | `sensors-aop` | 0/11 | 0/12 | 2/12 | 2/12 | 0/14 | 0/3 | 0/1 |
 | Keyboard backlight | `kbd-backlight` | 0/11 | 0/12 | 2/12 | 1/12 | 0/14 | 0/3 | 0/1 |
 | Camera privacy indicator LED | `cam-privacy-led` | 0/11 | 0/12 | 2/12 | 0/12 | 0/14 | 0/3 | 0/1 |
-| Hardware AES crypto engine (apple-aes) | `crypto-aes` | 0/11 | 0/12 | 1/12 | 1/12 | 0/14 | 0/3 | 1/1 |
+| Hardware AES crypto engine (apple-aes) | `crypto-aes` | 0/11 | 1/12 | 1/12 | 1/12 | 0/14 | 0/3 | 1/1 |
 | NFC (Stockholm SPMI) | `nfc` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |
 | OLED touchscreen (Kiwi) (only k114s, k114c, k116s, k116c) | `touchscreen` |  |  |  |  | 1/4 |  |  |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | `cpu-info` | 0/11 | 1/12 | 4/12 | 2/12 | 1/14 | 0/3 | 1/1 |
