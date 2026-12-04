@@ -146,6 +146,11 @@ features:
     date: '2026-12-04'
     note: 'Mac mini M2: no SD card slot'
     state: na
+  sensors-aop:
+    by: RyanTheTide
+    date: '2026-12-04'
+    note: 'Mac mini: no ambient light, lid or motion sensors'
+    state: na
   smc:
     aura: 1.0.0b18
     by: RyanTheTide
