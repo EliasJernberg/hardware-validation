@@ -17,7 +17,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | HDR (internal XDR panel) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4171) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | External display (USB-C/TB/HDMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/aura/pull/636) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4051) | ⬜ | ⬜ |
-| Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371470399) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/speakerguardd/pull/269) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
+| Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371470399) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401877789) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Headphone jack | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390) | [⚠️](https://github.com/aurora-silicon/asahi-audio/issues/53) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | ⬜ | ⬜ |
 | Microphones (HQ default, LP hidden) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/speakerguardd/pull/332#issuecomment-7369948475) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
 | Camera | [✅](https://github.com/aurora-silicon/linux/pull/4203) | [✅](https://github.com/aurora-silicon/linux/pull/4203#issuecomment-7383439562) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948) | ⬜ | ⬜ |
@@ -51,7 +51,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551704) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19551275) | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://browser.geekbench.com/v6/compute/7001188) | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4051) | ⬜ | ⬜ |
 
-70 of 418 applicable cells working (22 not applicable).
+71 of 418 applicable cells working (22 not applicable).
 
 ### Not working / partial
 
@@ -72,7 +72,6 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j516s** Panel refresh rates (ProMotion 120/60/... switching, no DCP crash): 120 Hz only with #4058 (draft); main lists 60/59.94/50/48/47.95 whose mode set is untested on T6030 and crashes the DCP on T6031; paced rates are #4059 (https://github.com/aurora-silicon/linux/pull/4058)
 - ⚠️ **j516s** HDR (internal XDR panel): row by the M3 lead: EDR switches cleanly, but PQ 100/203/1600 nits all draw 27 W (https://github.com/aurora-silicon/linux/issues/4171)
 - ❌ **j516s** External display (USB-C/TB/HDMI): eDP-1 is the only connector: both external DCPs left disabled, the loader did not hand them over; no monitor attached (https://github.com/aurora-silicon/aura/pull/636)
-- ⚠️ **j516s** Speakers (speakerguardd v2): silent switch test fails with EIO on this Mac since #3212: installed speakerguardd-v2 alpha.2-3 predates #269 (pairing not proven); no audible playback (https://github.com/aurora-silicon/speakerguardd/pull/269)
 - ⚠️ **j516s** Headphone jack: CS42L84 and jack detection state read (off, nothing plugged); no headset tested (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
 - ⚠️ **j516s** Microphones (HQ default, LP hidden): HPAI 48 kHz 3-ch live, -78 dBFS RMS in a quiet room, default effect_output.j516-mic, LPAI hidden; no tone or voice check (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
 - ⚠️ **j516s** Keyboard, trackpad, Force Touch: keyboard, 16-slot trackpad, Force Click, lid switch bound; no key or touch events exercised (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944)
