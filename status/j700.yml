@@ -25,6 +25,15 @@ features:
     note: 'xdg-desktop-portal Camera -> PipeWire -> pipewiresrc: 1920x1080 NV12 30.6
       fps'
     state: working
+  cpu-info:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: '6 CPUs online, 2 clusters: P 4044 MHz max (cpus 0,5), E 2424 MHz (cpus
+      1-4)'
+    state: working
   display:
     aura: 1.0.0b18
     by: RyanTheTide
