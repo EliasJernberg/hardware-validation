@@ -253,6 +253,16 @@ features:
     note: '27.2 stub: PCI 02:00.0 Genesys Logic GL9755 (17a0:9755) bound to sdhci-pci
       (ADMA 64-bit), mmc0 host up; no SD card inserted'
     state: partial
+  sensors-aop:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
+    issue: https://github.com/aurora-silicon/linux/issues/4109
+    kernel: eda745a42a74
+    note: '27.2 stub: AOP IIO live for ALS (lux + colortemp), ALS temp, lid angle
+      (las), and devmotion6; accelerometer and gyro nodes missing (#4109)'
+    state: partial
   smc:
     aura: 70d844e3
     by: acelogic
