@@ -260,14 +260,14 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Keyboard backlight | ⬜ |
 | Camera privacy indicator LED | ⬜ |
-| Hardware AES crypto engine (apple-aes) | ⬜ |
+| Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | NFC (Stockholm SPMI) | ➖ |
 | OLED touchscreen (Kiwi) | ➖ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-14 of 36 applicable cells working (4 not applicable).
+15 of 36 applicable cells working (4 not applicable).
 
 ### Not working / partial
 
