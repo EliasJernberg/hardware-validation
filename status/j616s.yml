@@ -194,16 +194,14 @@ features:
     note: USB hubs and HID devices enumerate behind a USB-C/TB dock
     state: working
   video:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4094
-    issue: https://github.com/aurora-silicon/linux/pull/3896
-    kernel: 7.3.0-aurora-fleet94
-    note: '17/19 clips bit-exact (H.264, HEVC 8/10/HDR10 to 8K, VP9 p0/p2, AV1 8/10-bit
-      multi-tile to 4K); AV1 8K x2 fail (FIFO overflow, #3896 merged, not in this
-      kernel)'
-    state: partial
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-checks.log
+    kernel: 1675a62307d2
+    note: 'EDGE re-test: H.264/HEVC/VP9/AV1 hardware decode bit-exact vs ffmpeg reference
+      (#3896 fix confirmed)'
+    state: working
   video-enc:
     aura: 1.0.0b18
     by: RyanTheTide
