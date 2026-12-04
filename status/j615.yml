@@ -217,13 +217,13 @@ features:
       3 own mics (traces/audio/20261203-j615-speakers-audible); SGv2 0.70 ddbb58f6'
     state: working
   touchid:
-    aura: 1.0.0b18
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
-    kernel: d1ae4f29
-    note: SEP bound, aurora-sep active, fprintd sees 1 device; no enroll/verify run
-    state: partial
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-touchid-forcetouch.log
+    kernel: 7.3.0-aurora-edge
+    note: enrol (GNOME Settings) + lock-screen unlock by finger (pam_fprintd); needs
+      one password after boot first (SEP rule)
+    state: working
   usb:
     aura: 1.0.0b19
     by: RyanTheTide
