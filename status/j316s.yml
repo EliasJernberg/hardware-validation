@@ -172,6 +172,16 @@ features:
     note: fprintd device present, SEP arms after the first password; enroll/verify
       needs a finger
     state: partial
+  video:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    issue: https://github.com/aurora-silicon/linux/issues/4315
+    kernel: 1675a62307d2
+    note: 'H.264/HEVC/VP9 hw decode not bit-exact: 20-25 dB vs reference, 10-17% of
+      pixels differ per frame'
+    state: broken
   video-enc:
     aura: 1.0.0b19
     by: RyanTheTide
