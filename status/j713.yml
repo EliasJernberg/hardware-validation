@@ -98,6 +98,13 @@ features:
     kernel: e7015fb2d11e
     note: no SD card reader
     state: na
+  touchscreen:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    kernel: e7015fb2d11e
+    note: no touchscreen
+    state: na
   vrr:
     aura: 1.0.0b18
     by: RyanTheTide
