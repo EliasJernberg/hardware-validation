@@ -246,6 +246,17 @@ features:
     note: '27.2 stub: no Stockholm NFC DT node, /dev/nfc* device, or driver bound
       (#4112)'
     state: broken
+  notch:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: eda745a42a74
+    note: '27.2 stub: 386c00000.dcp detects 74 px notch (shown), eDP-1 exposes full
+      3456x2234 (3456x2160 below-notch boot mode); desktop safe-area below camera
+      housing not visually verified remotely'
+    state: partial
   nvme:
     aura: 70d844e3
     by: acelogic
