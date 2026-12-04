@@ -171,23 +171,43 @@ def render_features():
     return "\n".join(out) + "\n"
 
 
+def bar(frac, width=10):
+    n = round(frac * width)
+    return "█" * n + "░" * (width - n)
+
+
 def render():
     os.makedirs(os.path.join(ROOT, "Series"), exist_ok=True)
     wanted = set()
+    sl = series_list()
     out = ["# Aurora hardware validation board", "",
            "Live status of every feature on every Mac, written by the team's agents and people as rows run.", "",
-           LEGEND, "",
-           "Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIBUTING.md). "
-           "Every change is a commit, so `git log -p status/<board>.yml` shows the history.", "",
-           "## Series", "", "| Series | Macs | Working |", "|---|---|---|"]
-    for g in series_list():
+           "## Quick links", "",
+           " · ".join(f"[{g}]({series_file(g)})" for g in sl) + " · [All features](Features.md) · [How to update](CONTRIBUTING.md)", "",
+           "## Series tracker", "",
+           "| Series | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
+           "|---|---|---|---|---|---|---|---|"]
+    tot = {"working": 0, "partial": 0, "broken": 0, "untested": 0, "na": 0}
+    for g in sl:
         gb, st, cells, done, na = series_counts(g)
+        c = {"working": 0, "partial": 0, "broken": 0, "untested": 0, "na": 0}
+        for b, f in cells:
+            c[(st[b["id"]].get(f["id"]) or {}).get("state", "untested")] += 1
+        for k in c:
+            tot[k] += c[k]
+        app = len(cells) - c["na"]
+        pct = c["working"] / app if app else 0
         fn = series_file(g)
         wanted.add(fn)
         with open(os.path.join(ROOT, fn), "w") as fh:
             fh.write(render_series(g) + "\n")
-        out.append(f"| [{g}]({fn}) | {len(gb)} | {done} of {len(cells) - na} |")
-    out += ["", "All tracked features and where they apply: [Features.md](Features.md).", ""]
+        out.append(f"| [{g}]({fn}) | {len(gb)} | `{bar(pct)}` {pct:.0%} | {c['working']} | {c['partial']} | {c['broken']} | {c['untested']} | {c['na']} |")
+    app = sum(tot.values()) - tot["na"]
+    pct = tot["working"] / app if app else 0
+    out.append(f"| **All** | {len(boards())} | `{bar(pct)}` {pct:.0%} | {tot['working']} | {tot['partial']} | {tot['broken']} | {tot['untested']} | {tot['na']} |")
+    out += ["", "Progress = working cells / applicable cells. " + LEGEND, "",
+            "Update with `tools/hv set <board> <feature> <state> --evidence URL` (see [CONTRIBUTING.md](CONTRIBUTING.md)). "
+            "Every change is a commit, so `git log -p status/<board>.yml` shows the history.", ""]
     for name in os.listdir(os.path.join(ROOT, "Series")):
         if name.endswith(".md") and "Series/" + name not in wanted:
             os.remove(os.path.join(ROOT, "Series", name))
