@@ -38,12 +38,12 @@
 | Keyboard backlight | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Camera privacy indicator LED | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware AES crypto engine (apple-aes) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| NFC (Stockholm SPMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| NFC (Stockholm SPMI) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-15 of 242 applicable cells working (10 not applicable).
+15 of 241 applicable cells working (11 not applicable).
 
 ## Not working / partial
 

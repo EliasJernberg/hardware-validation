@@ -117,6 +117,11 @@ features:
     date: '2026-12-04'
     note: 'Mac mini: no built-in microphone'
     state: na
+  nfc:
+    by: RyanTheTide
+    date: '2026-12-04'
+    note: no NFC
+    state: na
   power-profiles:
     aura: 1.0.0b18
     by: RyanTheTide
