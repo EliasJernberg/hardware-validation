@@ -42,7 +42,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | SDXC card reader (PCIe GL9755) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406) | ⬜ | ⬜ |
 | Wired Ethernet (1GbE / 10GbE) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ | ➖ | ⬜ | ⬜ |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4109) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4109) | ⬜ | ⬜ |
-| Keyboard backlight | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | ⬜ | ⬜ | ⬜ |
+| Keyboard backlight | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406) | ⬜ | ⬜ |
 | Camera privacy indicator LED | [✅](https://github.com/aurora-silicon/linux/pull/4201) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4111) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/linux/pull/4182) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4103) | ⬜ | ⬜ | ⬜ | ⬜ |
 | NFC (Stockholm SPMI) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4112) | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -114,6 +114,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ❌ **j516c** HDMI-CEC (/dev/cec0): 27.2 stub: cec module loaded by appledrm, no /dev/cec0 (external display / HDMI path disabled on main; #4117) (https://github.com/aurora-silicon/linux/issues/4117)
 - ⚠️ **j516c** SDXC card reader (PCIe GL9755): 27.2 stub: PCI 02:00.0 Genesys Logic GL9755 (17a0:9755) bound to sdhci-pci (ADMA 64-bit), mmc0 host up; no SD card inserted (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406)
 - ⚠️ **j516c** AOP sensors (ambient light / TrueTone, lid angle, accel/gyro): 27.2 stub: AOP IIO live for ALS (lux + colortemp), ALS temp, lid angle (las), and devmotion6; accelerometer and gyro nodes missing (#4109) (https://github.com/aurora-silicon/linux/issues/4109)
+- ⚠️ **j516c** Keyboard backlight: 27.2 stub: white:kbd_backlight (max 255) write/readback 0/64/255/128/0 exact, aurora-kbd-light 0.1.0-6 active on ALS+lid; physical LED not visually verified remotely (https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406)
 - ❌ **j516c** Geekbench 6 GPU (Vulkan + OpenCL): 27.2 stub: no GPU render node yet (blocked on T6031 G15C 27.2 runtime after #4051) (https://github.com/aurora-silicon/linux/pull/4051)
 
 ## M4

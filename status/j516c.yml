@@ -184,6 +184,16 @@ features:
       0xf0008) encode 1280x720 q75 NV12+NV16 (Y 42.43 dB, 16/16 IRQs each, 0 errors);
       encode-only, no hardware decode path (#4101)'
     state: partial
+  kbd-backlight:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
+    kernel: eda745a42a74
+    note: '27.2 stub: white:kbd_backlight (max 255) write/readback 0/64/255/128/0
+      exact, aurora-kbd-light 0.1.0-6 active on ALS+lid; physical LED not visually
+      verified remotely'
+    state: partial
   mics:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
