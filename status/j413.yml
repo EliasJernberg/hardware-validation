@@ -87,6 +87,11 @@ features:
     kernel: e7015fb2d11e
     note: Vulkan 1.4 Borealis on Apple M2 (G14G B0); glmark2-es2-wayland score 3733
     state: working
+  hdmi-cec:
+    by: RyanTheTide
+    date: '2026-12-04'
+    note: 'MacBook Air: no HDMI port'
+    state: na
   jpeg:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
