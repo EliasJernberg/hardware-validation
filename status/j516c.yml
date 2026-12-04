@@ -193,6 +193,17 @@ features:
       -m freeze -s 15 (17 s, success=2 fail=0); eDP-1/backlight/NVMe/TB/Wi-Fi/BT/USB-C
       hub restored cleanly, 0 faults'
     state: working
+  smc:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
+    kernel: eda745a42a74
+    note: '27.2 stub: macsmc_hwmon 29 temps + 4 power rails + 2 fan tachs (0 RPM idle,
+      spun up to 1353/1455 RPM in #4168 Boot 4 soak), macsmc_ac/battery, SMC power/lid
+      input event3, macsmc-rtc + apple-pmu-rtc (#4159 2/2 wakes); physical lid/power
+      button not exercised remotely'
+    state: partial
   speakers:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
