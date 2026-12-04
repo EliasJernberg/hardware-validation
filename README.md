@@ -227,7 +227,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Feature | MacBook Neo<br>`j700` T8140 |
 |---|---|
 | Boot to desktop (default cmdline, 27.2 stub) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
-| Internal display + brightness | ⬜ |
+| Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Panel refresh rates (ProMotion 120/60/... switching, no DCP crash) | ⬜ |
 | Variable refresh rate (VRR / adaptive sync) | ⬜ |
 | HDR (internal XDR panel) | ⬜ |
@@ -267,7 +267,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-4 of 36 applicable cells working (4 not applicable).
+5 of 36 applicable cells working (4 not applicable).
 
 ### Not working / partial
 
