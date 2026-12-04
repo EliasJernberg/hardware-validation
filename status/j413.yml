@@ -106,6 +106,14 @@ features:
     kernel: e7015fb2d11e
     note: default source sgv2.mic.j413 records room ambience at -47 dBFS (silent check)
     state: working
+  power-profiles:
+    aura: 1.0.0b18-g16648d69
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: power-profiles D-Bus answers (balanced); per-profile budgets not verified
+    state: partial
   s2idle:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
