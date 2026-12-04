@@ -126,13 +126,11 @@ features:
   scaler:
     aura: 1.0.0b18
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
     issue: https://github.com/aurora-silicon/linux/issues/4102
-    kernel: 7.3.0-aurora-fleet94
-    note: 'default kernel: same-size CSC correct, resize returns the source size.
-      Fix https://github.com/aurora-silicon/linux/pull/4165 verified on this Mac:
-      11/11 scaled at requested size, 1080p->720p Y 49.8 dB vs lanczos'
+    kernel: e7015fb2d11e
+    note: converts but ignores the CAPTURE size; scaling is linux#4165
     state: partial
   smc:
     aura: 1.0.0b18

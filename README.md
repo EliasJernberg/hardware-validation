@@ -274,7 +274,7 @@ Update with `tools/hv set <board> <feature> <state> --evidence URL` (see CONTRIB
 - ⚠️ **j700** CPU frequency scaling (all clusters reach max, idle down): 1-core load: E reaches 2424/2424 MHz; P reaches 3756 of 4044 MHz (93%); both drop at idle (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log)
 - ⚠️ **j700** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264 encode 55.6 dB; HEVC encode not scored here; MCTF node present, not checked (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log)
 - ⚠️ **j700** JPEG encode + decode (hardware): hardware JPEG encode works (640x360); both apple-jpeg nodes are encoders, no decode node (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log)
-- ⚠️ **j700** Hardware scaler / colour converter (M2M): default kernel: same-size CSC correct, resize returns the source size. Fix https://github.com/aurora-silicon/linux/pull/4165 verified on this Mac: 11/11 scaled at requested size, 1080p->720p Y 49.8 dB vs lanczos (https://github.com/aurora-silicon/linux/issues/4102)
+- ⚠️ **j700** Hardware scaler / colour converter (M2M): converts but ignores the CAPTURE size; scaling is linux#4165 (https://github.com/aurora-silicon/linux/issues/4102)
 
 ## M1
 
