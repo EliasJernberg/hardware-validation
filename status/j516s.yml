@@ -10,14 +10,15 @@ features:
     note: no ANE node on main T6030 DT, no /dev/accel (#4330)
     state: broken
   battery:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    kernel: cff875630c61+4056+4057
-    note: full, AC online, charge limit 80/75 written, read back and restored; charging
-      below 100 % not observed
-    state: partial
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
+    kernel: e715eccf8cdd
+    note: charge limit 75/80 written, read back and restored; force-discharge 180
+      s under load (-54.9 W / -4.49 A, Discharging 82.43->78.25 Wh); restored auto
+      Charging (+41.3 W / +3.205 A, 80.04->80.23 Wh)
+    state: working
   bench-cpu:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
@@ -44,23 +45,23 @@ features:
       across s2idle in linux PR 3763 comment 7364700958
     state: working
   boot:
-    aura: 1.0.0b19-36-g9fecef9d
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
     date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401877789
-    kernel: 35ddf947b124
-    note: 27.2 stub, default cmdline (s2idle [deep]), main t6030-j516s.dtb, 0 bad
-      klog
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
+    kernel: e715eccf8cdd
+    note: 27.2 stub, default cmdline (s2idle [deep]), pure main t6030-j516s.dtb +
+      aura 2cf23900914a, MTP RTKit adopted, 0 bad klog
     state: working
   cam-privacy-led:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: cff875630c61+4056+4057
-    note: no camera indicator LED device
-    state: broken
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
+    kernel: e715eccf8cdd
+    note: 'apple,camera-indicator-surface=3 (#4336/#4111): DCP CRTC-0 blend CRC toggles
+      cleanly on 3/3 pre-sleep + 1/1 post-2-deep-sleep 1080p ISP streams (v4l2_rc=0)'
+    state: working
   camera:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
@@ -97,14 +98,14 @@ features:
       all selftest: passed in /proc/crypto'
     state: working
   deep-sleep:
-    aura: 1.0.0b19-36-g9fecef9d
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
     date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401877789
-    kernel: 35ddf947b124
-    note: 'default cmdline (s2idle [deep]): 5 committed deep sleeps (boot object resumes
-      0->5) + 120 s hold, Wi-Fi 6.09-6.16 s, USB/dock 17/17, eDP 3456x2234 + vkcube,
-      0 GPU faults, 0 brcm fw-death/DART sigs'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
+    kernel: e715eccf8cdd
+    note: 'default cmdline (s2idle [deep]): bare deep sleep + post-media/NFC/dbgview
+      deep sleep (boot object resumes 0->3), Wi-Fi wld0 reconnects, AVE/scaler/ProRes/cam-LED/NFC/AOP/DWI/SEP
+      all pass post-wake'
     state: working
   display:
     aura: 1.0.0b19-36-g9fecef9d
@@ -145,14 +146,15 @@ features:
     note: no /dev/cec0 (external display path is off)
     state: broken
   hdr:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/pull/4058#issuecomment-7371559147
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
     issue: https://github.com/aurora-silicon/linux/issues/4171
-    kernel: cff875630c61+4058
-    note: 'row by the M3 lead: EDR switches cleanly, but PQ 100/203/1600 nits all
-      draw 27 W'
+    kernel: e715eccf8cdd
+    note: 'T6030 fw 27 panel PQ quirk suppressed (#4334): HDR_OUTPUT_METADATA/Colorspace
+      not advertised, panel stays at 5.6 W instead of 27 W PQ spike; full PQ HDR tracked
+      in #4171'
     state: partial
   headphones:
     aura: 1.0.0b17-g683a128b
@@ -192,23 +194,24 @@ features:
       at
     state: partial
   mics:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    kernel: cff875630c61+4056+4057
-    note: HPAI 48 kHz 3-ch live, -78 dBFS RMS in a quiet room, default effect_output.j516-mic,
-      LPAI hidden; no tone or voice check
-    state: partial
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
+    kernel: e715eccf8cdd
+    note: 'HPAI 48 kHz 3-ch (sgv2.mic.j516) 1 kHz speaker-to-mic tone test: +18.2
+      dB 1 kHz jump (-75.4 -> -57.2 dBFS), +28.5 dB SNR'
+    state: working
   nfc:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    issue: https://github.com/aurora-silicon/linux/issues/4112
-    kernel: cff875630c61+4056+4057
-    note: no NFC device or driver bound
-    state: broken
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
+    kernel: e715eccf8cdd
+    note: 'apple-stockholm 3-09 (spmi@3748d4000, #4340): nci=1.0, nfcee expected=1
+      reported=1 ok=0 parked=yes and se_probe ok=0 parked=yes pre- and post-2 deep
+      sleeps'
+    state: working
   power-profiles:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
@@ -219,14 +222,15 @@ features:
       offered, no performance profile
     state: partial
   prores:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    issue: https://github.com/aurora-silicon/linux/issues/4093
-    kernel: cff875630c61+4056+4057
-    note: no ProRes node or T6030 match, no device
-    state: broken
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
+    kernel: e715eccf8cdd
+    note: 'apple-prores 30d000000.video-codec (/dev/video12 enc + /dev/video13 dec,
+      #4332/#4211): encode (icpf) + HW decode (Y_PSNR=99.00 dB) PASS pre- and post-2
+      deep sleeps, runtime_status=suspended'
+    state: working
   refresh:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
@@ -247,15 +251,14 @@ features:
       1017 ms, USB/dock 17/17, eDP 3456x2234 + vkcube rc=0, 0 errors
     state: working
   scaler:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    issue: https://github.com/aurora-silicon/linux/pull/2804
-    kernel: cff875630c61+4056+4057
-    note: 'scaler@391000000 unbound: apple,t6030-scaler missing in the driver (#2804
-      adds it)'
-    state: broken
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
+    kernel: e715eccf8cdd
+    note: 'apple-scaler 391000000.scaler (/dev/video16, #4333): 640x480 + 1920x1080
+      NV12M->ARGB32 PASS pre- and post-2 deep sleeps, runtime_status=suspended'
+    state: working
   sdcard:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
@@ -265,23 +268,22 @@ features:
     note: GL9755 bound, mmc0 up; no card inserted
     state: partial
   sensors-aop:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    issue: https://github.com/aurora-silicon/linux/issues/4109
-    kernel: cff875630c61+4056+4057
-    note: ALS, ALS temperature, lid angle, devmotion6 present; accelerometer and gyro
-      nodes missing (#4109)
-    state: partial
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
+    kernel: e715eccf8cdd
+    note: '6/6 AOP IIO sensors live pre- and post-2 deep sleeps (#4331/#4109): ALS,
+      ALS temp, lid angle, accel (label=accel-base, |g|=9.79 m/s^2), gyro, devmotion6'
+    state: working
   smc:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    kernel: cff875630c61+4056+4057
-    note: 22 sensors, AC, fan tach (0 rpm, stayed off to 74.7 C), RTC read; fan spin,
-      lid and power button events need hands
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
+    kernel: e715eccf8cdd
+    note: 22 sensors, AC, RTC read, both fans spun naturally under load (0 -> 4365/4671
+      rpm); physical lid and power button events need hands
     state: partial
   speakers:
     aura: 1.0.0b19-36-g9fecef9d
@@ -303,14 +305,14 @@ features:
       clean
     state: working
   touchid:
-    aura: 1.0.0b19-36-g9fecef9d
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
     date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7415530080
-    kernel: 16a732e9c8e0
-    note: apple_sep T6030 (12/12 endpoints, touchid=ready, sensor=online, aurora-sep-ready
-      rc=0) survives committed deep sleep (sleeps 0->1, stac_onlines 1->2, 0 refusals/failures);
-      partial because no fingerprint enrolled (restore=empty)
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
+    kernel: e715eccf8cdd
+    note: 'apple_sep T6030 (12/12 endpoints, touchid=ready, sensor=online, #4341)
+      survives 2 deep sleeps (sleeps=2, stac_onlines=3, aurora-sep-ready rc=0); partial
+      because no fingerprint enrolled'
     state: partial
   usb:
     aura: 1.0.0b19-36-g9fecef9d
@@ -331,14 +333,15 @@ features:
       AV1 8/10-bit 1080p, HEVC 4K; 8K and HDR10 not run'
     state: working
   video-enc:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    issue: https://github.com/aurora-silicon/linux/issues/4089
-    kernel: cff875630c61+4056+4057
-    note: video-encoder@2cd100000 is disabled in the DT, no encoder device
-    state: broken
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
+    kernel: e715eccf8cdd
+    note: 'apple-ave 2cd100000.video-encoder (#4337/#4350): 1080p H.264/HEVC x2 deterministic
+      + 4K H.264/HEVC (0 decode errors, PSNR 25.8-29.2 dB), byte-identical across
+      2 deep sleeps, runtime_status=suspended'
+    state: working
   vrr:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
