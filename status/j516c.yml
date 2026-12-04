@@ -193,6 +193,16 @@ features:
       (P-clusters 4056 -> 2424 MHz idle cap; 16-thread load 84.38 -> 25.15 W -> 85.06
       W); only balanced + power-saver offered, no performance profile'
     state: partial
+  prores:
+    aura: 70d844e3
+    by: acelogic
+    date: '2026-12-03'
+    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
+    issue: https://github.com/aurora-silicon/linux/issues/4093
+    kernel: eda745a42a74
+    note: '27.2 stub: video-codec@2c5000000 and @287000000 (apple,t6031-prores) present
+      in DT, but apple-prores lacks T6031 match; both unbound (#4093)'
+    state: broken
   refresh:
     aura: 70d844e3
     by: acelogic
