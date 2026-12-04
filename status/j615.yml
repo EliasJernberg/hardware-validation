@@ -185,6 +185,17 @@ features:
     kernel: 933f8226
     note: no NFC
     state: na
+  power-profiles:
+    aura: 1.0.0b18
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-power-profiles.log
+    issue: https://github.com/aurora-silicon/linux/issues/4306
+    kernel: 933f8226
+    note: 'power-saver CPU leg macOS-like (P ceiling 2424 MHz; 8T P 1092/E 2748; SoC
+      16.5->7.5 W, 1T -35 % work); no GPU leg (GPU stays S8, #4306); performance =
+      balanced caps (no HPM on Airs, as macOS)'
+    state: partial
   refresh:
     date: '2026-12-03'
     note: 60 Hz panel, no ProMotion
