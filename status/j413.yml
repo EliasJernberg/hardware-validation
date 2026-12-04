@@ -49,6 +49,14 @@ features:
     kernel: e7015fb2d11e
     note: eDP-1 2560x1664 enabled; backlight set/readback/restore OK
     state: working
+  kbd-backlight:
+    aura: 1.0.0b18-g16648d69
+    by: RyanTheTide
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
+    kernel: e7015fb2d11e
+    note: brightness max/0 written and read back, restored (visual not checked)
+    state: working
   smc:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
