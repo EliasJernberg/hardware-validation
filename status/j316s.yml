@@ -57,6 +57,15 @@ features:
     kernel: 1675a62307d2
     note: every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
     state: working
+  cpuidle:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'apple_idle: deep idle state entered on every core, see cpuidle residency
+      over 3 s idle'
+    state: working
   crypto-aes:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -74,15 +83,43 @@ features:
     note: '#3534 dea5e8b9 + J316s node: reset ~30 s after entry, notes 0x7a (commit
       step 9), no wake'
     state: broken
+  ext-display-max:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: 'needs hands: Apple''s maximum number of external monitors attached at once'
+    state: untested
   gpu:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
     kernel: 1675a62307d2
-    note: Vulkan device enumerates (Borealis, G13S C0); no render test (headless,
-      no display)
-    state: partial
+    note: 'Borealis G13S C0 (Mesa be147e3625): gpubench render.light Vulkan + GL ran,
+      0 GPU faults (offscreen; headless Mac)'
+    state: working
+  hdmi-cec:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    issue: https://github.com/aurora-silicon/linux/issues/4117
+    kernel: 1675a62307d2
+    note: no /dev/cec0 (HDMI connector registered, nothing attached)
+    state: broken
+  hdmi-out:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: HDMI-A-1 registered, nothing attached; needs a monitor on the HDMI port
+    state: untested
+  headphones-hiz:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: 'needs hands: a high-impedance headphone (>150 ohm) plugged in to check
+      the 1.25/3 V RMS switch'
+    state: untested
   jpeg:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -99,6 +136,20 @@ features:
     kernel: 1675a62307d2
     note: brightness max/0 written and read back, restored (visual not checked)
     state: working
+  magsafe:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'charging on MagSafe: TPS 8-003a (MagSafe) PD sink online, AC online, battery
+      Full; LED colour not checked'
+    state: working
+  mic-lid-disconnect:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: 'needs hands: close and reopen the lid during a mic capture'
+    state: untested
   mics:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -112,6 +163,42 @@ features:
     date: '2026-12-05'
     note: no NFC
     state: na
+  notch:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: this lab unit is headless (no working internal panel); apple,notch-height
+      0x10 in the DT, eDP lists no modes
+    state: untested
+  nvme:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'APPLE SSD AP1024R: 256 MiB fsync write 3231 MB/s, cold read 1509 MB/s,
+      sha256 MATCH, fstrim OK, 0 new NVMe errors'
+    state: working
+  nvram:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: asahi-nvram reads 39 variables from the nvram mtd; set startup disk + reboot
+      to macOS/recovery not run (needs a reboot window, hands on Macs without a tether)
+    state: untested
+  perf-pmu:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: 'apple_firestorm_pmu + apple_icestorm_pmu: cycles + instructions count on
+      the first core of every cluster'
+    state: working
   power-profiles:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -124,10 +211,21 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
     kernel: 1675a62307d2
-    note: apple-prores encode + decode nodes bound; no ProRes run in this check
+    note: HW decode of a prores_ks 4:2:2 frame = 64.0 dB vs ffmpeg decode; HW encode
+      not run yet (harness needs dmabuf input)
     state: partial
+  reboot:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: clean reboot on nightly 1675a623 in the journal (boot -2 ended in a reboot),
+      next boot came up; Apple SoC watchdog present (runtime 1 min); power-off not
+      exercised
+    state: working
   s2idle:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -145,6 +243,14 @@ features:
     note: hardware downscale correct via V4L2 (40.2 dB vs lanczos); gst v4l2convert
       passes the 384 stride through
     state: partial
+  sdcard:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: GL9755 SD host bound (mmc0); needs a card inserted
+    state: untested
   sensors-aop:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -152,6 +258,15 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
     kernel: 1675a62307d2
     note: 6 AOP IIO sensors read live (lid angle, ALS, ALS temp, accel, gyro, devmotion)
+    state: working
+  sep:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: apple_sep bound, hwrng=apple-sep (64 B reads, 257/256 byte values in 4 KiB),
+      trusted key (source applesep) sealed a 226 B blob in a session keyring
     state: working
   smc:
     aura: 1.0.0b19
@@ -177,6 +292,26 @@ features:
     note: fprintd device present, SEP arms after the first password; enroll/verify
       needs a finger
     state: partial
+  touchid-lid-disable:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: 'needs hands: close the lid (clamshell with an external display) and try
+      Touch ID, then reopen'
+    state: untested
+  usb-pd:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    kernel: 1675a62307d2
+    note: MagSafe sinks over PD; USB-C ports bound (Left Front has a partner, no PD
+      contract); source role not exercised
+    state: working
+  usb4-pcie:
+    by: RyanTheTide
+    date: '2026-12-05'
+    note: no USB4/TB PCIe device attached; needs a TB dock/NVMe enclosure (hands)
+    state: untested
   video:
     aura: 1.0.0b19
     by: RyanTheTide
