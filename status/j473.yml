@@ -1,5 +1,10 @@
 # Status for j473. Edit with tools/hv set; history: git log -p status/j473.yml
 features:
+  battery:
+    by: RyanTheTide
+    date: '2026-12-04'
+    note: 'Mac mini: no battery'
+    state: na
   bluetooth:
     aura: 1.0.0b18
     by: RyanTheTide
