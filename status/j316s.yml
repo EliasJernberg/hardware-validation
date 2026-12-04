@@ -40,6 +40,14 @@ features:
     kernel: 1675a62307d2
     note: every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
     state: working
+  crypto-aes:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    kernel: 1675a62307d2
+    note: ctr/cbc/ecb(aes) apple-sio drivers registered, kernel self-tests passed
+    state: working
   deep-sleep:
     aura: 1.0.0b18
     date: '2026-12-04'
