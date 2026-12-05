@@ -15,9 +15,10 @@ features:
     by: RyanTheTide
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/cpu/19558809
-    kernel: 1675a62307d2
-    note: Geekbench 6.7.1 AArch64, AC, idle desktop, balanced; scores on the result
-      page; log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Geekbench 6.7.1 AArch64, AC, idle desktop, Balanced. Native same-machine
+      macOS GB6 comparison pending; planned HV data is a separate guest observation.
+      Linux scheduler wakeup proxy median/p95 71.77/92.08 us.
     state: working
   bench-gpu:
     aura: 1.0.0b19
