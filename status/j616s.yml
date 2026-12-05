@@ -343,11 +343,14 @@ features:
     state: working
   power-profiles:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
-    kernel: 4315aae31d3e
-    note: Guarded public Edge on stub 26.6.2, signed aurora-power-budget 0.1.13-10.
-      All three desktop profiles drove apple-clpc. Restored Performance.
+    by: MAC-J616S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-854a-platform.log
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: Published signed Edge boot 0639189d, installed aurora-power-budget 0.1.13-10
+      and tuned-ppd. All three desktop modes reached expected Apple CLPC settings.
+      P ceilings 2868 MHz in Power Saver and 4512 MHz in the other two modes, E ceiling
+      2592 MHz. Original Performance restored at both layers.
     state: working
   prores:
     aura: 1.0.0b19
