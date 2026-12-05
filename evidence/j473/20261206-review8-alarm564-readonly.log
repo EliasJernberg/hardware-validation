@@ -1,0 +1,3 @@
+J473 T8112/M2, saved Fedora kernel 7.3.0-f5f6446c0265, SELinux enforcing, zero failed units. ALARM #564 exact 1e7d8624253e96b6fd2c6208b4f4a6d9f1665eaf.
+Author verified four exact source files by SHA256, ran 33/33 Arch bootchain fixtures and got rc=0 from the live ARM64 read-only wait probe. Zero ESP, Stage 1 or NVRAM writes, no reboot, staging cleaned. Does not exercise a native ALARM package installation, Stage 2 write or commit.
+https://github.com/aurora-silicon/alarm-aurora/pull/564#issuecomment-7442347439

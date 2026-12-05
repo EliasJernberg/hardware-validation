@@ -1,0 +1,4 @@
+Contributor reports a fresh Debian forky/sid installation on J514s, T6030/Mac15,6, at aurora-installer #362 policy target cb2262bad9c5c65982ef159162e4cedab086d636 using 27.2 (26B123), Aura 1.0.0b19-gb226aae1 and kernel 1675a62307d2.
+Internal display and backlight, GPU KMS device, Wi-Fi association, Bluetooth power, input, NVMe and camera/video/SEP driver binding are reported with zero failed units, kernel oops, DART faults or panics. Speaker playback, Touch ID enrollment, camera streaming, and short/deep suspend were outside the published test scope.
+https://github.com/aurora-silicon/aurora-installer/pull/362
+https://github.com/aurora-silicon/aurora-installer/pull/362#issuecomment-7442406285
