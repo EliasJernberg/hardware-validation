@@ -1,0 +1,25 @@
+j700 MacBook Neo 7.3.0-f5f6446c0265-47515862135.1-aurora-edge 2026-12-05T22:14:56Z
+card1-DP-1 connected
+card1-eDP-1 connected
+crtc[47]: crtc-0
+	enable=1
+	mode: "2408x1506": 60 240000 2408 2416 2468 2476 1506 1566 1574 1616 0x48 0x5
+crtc[63]: crtc-1
+	enable=1
+	mode: "2560x1440": 144 583600 2560 2608 2640 2720 1440 1444 1449 1490 0x48 0x5
+connector[49]: eDP-1
+	max_requested_bpc=0
+	colorspace=Default
+connector[64]: DP-1
+	max_requested_bpc=12
+	colorspace=BT2020_RGB
+crtc[47]: crtc-0
+	enable=1
+	mode: "2408x1506": 60 240000 2408 2416 2468 2476 1506 1566 1574 1616 0x48 0x5
+crtc[63]: crtc-1
+--- audio sinks (user session)
+ ├─ Sinks:
+ │      36. MacBook Neo J700 speaker protection hold (no device) [vol: 0.00 MUTED]
+ │      87. Built-in Audio Headphones           [vol: 0.00 MUTED]
+ │  *  153. Built-in Audio HDMI / DisplayPort Output [Apple USB-C DisplayPort] (Stereo) [vol: 1.00]
+ │  
