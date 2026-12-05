@@ -7,3 +7,7 @@ Three paired Inkling-2-Mini-native runs with 512 prefill tokens, 64 decode token
 ## Replacement head e9f1223b
 
 The author ran the revised guard on J616s at exact `e9f1223b404864485ab203a999da0b8caa319300`. All 16 selected tests passed, including the finite-operand Q8_0 and NVFP4 replay tests. All eight grouped shaders passed SPIR-V validation. The same 64-token greedy result matched the baseline byte for byte. The three paired 512-prefill and 64-decode trials measured 384.9 tokens/s prefill (383.8–385.5) versus 302.35 tokens/s (301.7–302.7) for dense base `874af14d`; decode was 33.2 tokens/s on both. The report leaves the kernel build ID unspecified. These results cover the subgroup mapping used by that J616s driver. [Exact-head author report](https://github.com/aurora-silicon/aurora-lily/pull/87#issuecomment-7444382905).
+
+## Replacement head d78f3abd
+
+The author reran the suite at exact `d78f3abdbabe31f8cf2561b0792682b619ea821f` on J616s. All 16 selected tests and eight grouped shader validations passed, including the finite Q8_0 and NVFP4 cases. Greedy chat remained byte-identical. Three paired 512-prefill and 64-decode trials reported 387.8 tokens/s prefill (387.1–388.2) versus 302.4 (301.9–303.4) on dense base `874af14d`. Both measured 33.25 decode tokens/s. The kernel build ID remains unspecified. [Exact-head author report](https://github.com/aurora-silicon/aurora-lily/pull/87#issuecomment-7444653337).
