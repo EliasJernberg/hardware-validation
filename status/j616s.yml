@@ -315,12 +315,12 @@ features:
     state: working
   nvme:
     aura: 1.0.0b19
-    by: MAC-J616S
+    by: RyanTheTide
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7.log
-    kernel: 060733e7bbc7
-    note: Root NVMe FUA and flush interval both zero on the signed Namespace artifact.
-      Two PMU RTC wakes and verified signed return.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-e8fed796.log
+    kernel: e8fed796ab67
+    note: Released Edge boot 9cd45c69. Verified stock NVMe FUA=0 and flush_interval=0
+      before the two resumed s2idle cycles. Saved return has five zero Btrfs counters.
     state: working
   nvram:
     aura: 1.0.0b19
