@@ -1,0 +1,3 @@
+# Mesa #1775 Gallium query preservation on J516s
+
+J516s (M3 Pro, G15S B1) tested exact Mesa head `fae976f764a2e9027703457a4fb1447116795722` as a native Arch AArch64 overlay on stock kernel `7.3.0-f3822` without reboot. Stock Mesa `d4ad4a4dce` and the candidate both passed 35/35 ordinary OpenGL query CTS cases. The candidate passed all 13 query buffer and lifetime checks, including the case where the stock renderer crashed. Native query unit tests passed 15/15. GPU fault and recovery deltas were zero and the stock renderer was restored. [Native receipt](https://github.com/aurora-silicon/mesa/pull/1775#issuecomment-7447381545).
