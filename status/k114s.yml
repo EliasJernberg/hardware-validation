@@ -125,15 +125,15 @@ features:
     state: working
   crypto-aes:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-aes-control.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-7068-early-reset.log
     issue: https://github.com/aurora-silicon/linux/issues/4107
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub 27.2. Saved T6050 AES DT node disabled; /proc/crypto registers AES-CE/library
-      drivers and no Apple SIO driver. Generic and exact userspace AF_ALG binds returned
-      ENOENT. Candidate #4440 qualification will name the Apple driver via dm-crypt.'
-    state: broken
+    kernel: 7068a364af2b5df4ab5ca9ba77bb83d384ee043a
+    note: 'Guarded 7.3.0+ candidate including #4440 bound the T6050 Apple SIO AES
+      driver and reported rev 5 ready with ECB/CBC/CTR. Candidate reset before SSH,
+      so dm-crypt correctness and counters remain untested. The saved 1675a623 DT
+      still disables this node.'
+    state: partial
   deep-sleep:
     aura: 1.0.0b19
     date: '2026-12-05'
