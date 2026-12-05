@@ -310,12 +310,13 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/usb-topology.txt
-    issue: https://github.com/aurora-silicon/linux/issues/4499
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/usb-with-phone.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'no USB bus at all: lsusb empty, no /sys/bus/usb/devices, no usb_host or
-      UDC; dwc3_apple bound to 3 controllers but usb-role-switch has no role'
-    state: broken
+    note: an iPhone on a USB-C port brings the xHCI host up (Bus 001 480M root hub,
+      phone at 05ac:12a8 High Speed; Bus 002 10000M root hub). Without any attached
+      device the board shows no USB bus because the host registers only once a partner
+      with a data role attaches
+    state: working
   video:
     aura: 1.0.0b19
     by: wyr1028
