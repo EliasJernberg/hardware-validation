@@ -404,12 +404,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-tb-dpin-dpaudio.log
-    issue: https://github.com/aurora-silicon/linux/issues/4303
-    kernel: ee2e071d70a8
-    note: 'Works with PR linux#4319 (EG02 TB5 dock DP passthrough: MSI 2560x1440@280+vrr,
-      27.2 stub); the default nightly 1675a623 still tears the tunnel down until it
-      merges'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4319-exact-head-rows.log
+    issue: https://github.com/aurora-silicon/linux/pull/4319
+    kernel: 4a7f43f2c807
+    note: 'Works at PR linux#4319 exact head 4a7f43f2 (EG02 TB5 dock DP passthrough:
+      no tunnel teardown, MSI 2560x1440@280+vrr, 27.2 stub, kept after an s2idle attempt).
+      With the tunnel up s2idle is refused cleanly (NHI suspend -EBUSY). The default
+      nightly 1675a623 still tears both DP tunnels down until it merges'
     state: partial
   touchid-internal:
     by: RyanTheTide
