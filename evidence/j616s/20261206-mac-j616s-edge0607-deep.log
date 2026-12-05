@@ -1,0 +1,21 @@
+J616s M4 Pro T6040, 2026-12-06 05:10 AEDT
+Published signed Edge 7.3.0-060733e7bbc7-47534384754.1-aurora-edge, source 060733e7bbc7e5b03dc65d88ca9916bb9ee244bc
+Aura 1.0.0b19, U-Boot 2026.07-g5c0d5fe1a222, OS firmware 26.6.2, boot 7265b543-47a9-4cfe-b540-0a32b71ec2e4
+Both exact J616s DTB variants, saved default command line. Merged #2215 S2R support, #2989 NVMe fix, and #4521 SIO runtime-resume fix.
+
+PMU rtc1 alarm 14 seconds, default mem_sleep s2idle [deep]. SIO 429e00000 power/runtime_status was suspended before the attempt and 20 seconds after unwind.
+58.110227 PM suspend entry (deep)
+58.140142 USB4 peer 0-1 disconnect
+59.241683 Apple sleep refused pre-commit: registered SIO 429e00000 was reported as running and unquiesced
+59.249294 PM suspend exit, earlier than the RTC alarm
+59.700031 to 59.701158 right DWC3 392280000.usb soft reset, startup and host recovery failed with -110 during unwind
+64.994025 USB4 peer 0-1 re-enumerated (6.884 seconds after entry)
+
+One attempt, zero completed deep resumes. Success delta 0, failure delta 1, failed_prepare 0, last_failed_errno=-16. Test stopped after the first refusal. The corrected harness returned 6 to preserve the kernel failure verdict.
+
+Signed saved kernel f5f6446c0265/Aura b19 returned at boot d240cb27-188c-4ed7-8c91-478809f19de1. Saved GRUB, Stage 2 hashes, no pending next entry and trial cleanup verified. GDM and SpeakerGuard v2 active, USB4 peer present, Enforcing, zero failed units and zero Btrfs error counters. Keyboard 0 and Mutter mode 3. Lease released.
+
+The saved Nightly .2 control showed the same ordering before #4521.
+https://github.com/aurora-silicon/hardware-validation/commit/8217332d91e20f344cbd8a226bc7d8e077547973
+https://github.com/aurora-silicon/linux/issues/4155
+https://github.com/aurora-silicon/linux/issues/4581
