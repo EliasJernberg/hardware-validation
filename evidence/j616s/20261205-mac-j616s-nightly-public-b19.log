@@ -1,0 +1,8 @@
+2026-12-05 23:02–23:09 AEDT, MacBook Pro 16-inch M4 Pro J616s, stub 26.6.2.
+Published 2026-12-06 Nightly one-shot on the default kernel command line.
+Kernel 7.3.0-43600d85f386-47498894242.1-aurora-edge and exact release DTBs for plain and tethered J616s. Aura public 1.0.0b19 binary SHA-256 8d5513b856257928d3618c52f0a7a7fe5c6c77c3422d26df06ca32d3b4411dc4 and U-Boot 5c0d5fe1.
+The composed Stage 2 digest was dfd37d6ca32d5c57009108d203e1a5cc26b6c24d72208fa5a076858ff56667ab. The running kernel and current one-shot image were independently read back after boot.
+Settled: Enforcing, zero failed units, 1 connected display, 3/3 DCP bound, zero DCP handoff errors, GDM active, Wi-Fi associated and gateway ping passed, ANE enumerated as accel0, and speakerguardd-v2 active.
+Three GPU smoke sweeps passed on the G16S renderer. glmark2 scores were 23163, 23014 and 23003. The settled rows were collected on the same boot. Suspend was outside this boot smoke.
+After orderly restore, signed 1675a62307d2 and Aura 1.0.0b19 were verified. Both saved Stage 2 digests passed. GRUB boot_success=1, next entry empty, Enforcing, zero failed units, root rw, USB4 peer present, and GDM and speakerguardd-v2 active. Temporary EFI image, BLS, kernel, initramfs, configuration, System.map, and module files were cleared. The lease was released.
+Release: https://github.com/aurora-silicon/linux/releases/tag/aurora-nightly-20261206
