@@ -5,3 +5,4 @@ VK_FORMAT_S8_UINT with no depth attachment. Four cases repeated three times: cle
 All 12 runs passed with all 4096 pixels exact. Ten short-lived clients passed. Zero new GPU faults and system failures. The private overlay was cleaned up.
 https://github.com/aurora-silicon/mesa/pull/1736#issuecomment-7441884644
 https://github.com/aurora-silicon/cloud-build/actions/runs/47545634900
+Loader provenance confirmed in the preserved run script. It generated a sole ICD manifest with the absolute path to the extracted overlay library and gave that manifest to every probe via VK_DRIVER_FILES. The three transcripts log the matching overlay SHA256 and GNU build ID. The packaged ICD manifest was bypassed.

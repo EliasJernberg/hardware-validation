@@ -1,0 +1,3 @@
+J473 M2 G14G on Fedora 45, kernel 7.3.0-f5f6446c0265, SELinux enforcing, zero failed units.
+Mesa #1736 ce539e13a404df78cd737bf4671b828dfb9ce86f, cloud overlay 47545109923. Vulkan and GLES both identified loaded Mesa git-ce539e13a4. Exact RGBA8 FBO readback, zero GPU or DART faults, overlay removed with no reboot. G14 regression coverage; no focused stencil-only case in this J473 row.
+https://github.com/aurora-silicon/mesa/pull/1736#issuecomment-7441871345

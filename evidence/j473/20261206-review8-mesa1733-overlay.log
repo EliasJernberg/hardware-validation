@@ -1,0 +1,2 @@
+j473 exact Mesa #1733 7ab2b26deb3257f3d02cc63436369e6eacc99b5e overlay from cloud run 47543806365. Vulkan and Gallium both identify git-7ab2b26deb. Headless RGBA8 FBO readback passes, zero GPU or DART faults, SELinux enforcing, zero failed units. Overlay cleaned without reboot. General regression smoke, focused descriptor results recorded separately.
+https://github.com/aurora-silicon/mesa/pull/1733#issuecomment-7441819529

@@ -1,0 +1,5 @@
+J473 G14G M2 HDMI on Fedora 45, kernel 7.3.0-f5f6446c. SELinux enforcing.
+Mesa #1732 candidate da72bfe6313fbce3cf35708ff78cdd131d186f1b, direct parent 627d1aad2601, cloud overlays 47545232905 and 47545261310.
+Candidate and parent driverInfo separately confirmed by vulkaninfo as git-da72bfe631 and git-627d1aad26.
+Each arm passed all three 3000-frame forced-headless Wayland vkcube runs and one 600-frame regular Wayland run. Zero GPU faults or kernel errors. No packages installed or reboot.
+https://github.com/aurora-silicon/mesa/pull/1732#issuecomment-7442031644

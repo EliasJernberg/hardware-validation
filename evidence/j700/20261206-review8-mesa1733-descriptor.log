@@ -1,0 +1,4 @@
+j700 G17P B1 AGX3, 128-byte descriptor, kernel 7.3.0-f5f6446c0265, SELinux enforcing, zero failed units.
+Mesa #1733 at 7ab2b26deb3257f3d02cc63436369e6eacc99b5e, overlay build 47544468031. The preserved run script gave vkGetDescriptorEXT probe a sole ICD manifest pointing to the extracted binary. Three standard null-handle or view cases, two defensive missing input-pointer cases and the valid control passed 6/6. The stock comparison exited with SIGSEGV. Candidate closed cleanly with 10/10 short-lived clients and zero GPU faults.
+Overlay SHA256 aea43f6f46a265de899317063af07ebb133a8f0c3a3b645410dfab971f07fe5c. GNU build ID 3861c33098fd37126d1a9f1ffcd059d911723a3d.
+https://github.com/aurora-silicon/mesa/pull/1733#issuecomment-7441813390

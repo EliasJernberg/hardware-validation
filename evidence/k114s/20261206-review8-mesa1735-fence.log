@@ -1,0 +1,3 @@
+k114s G17S B1, kernel 7.3.0-f5f6446c0265, SELinux enforcing, zero failed units. Exact Gallium Mesa #1735 399a2efdf1b8c7fa2685767bee4c86e83131a6f1, overlay run 47545612661, Mesa renderer reported git-399a2efdf1.
+64/64 EGL native fence submissions and exact RGBA8 readbacks after flush and finish, no GL errors, 10/10 clients and no new GPU faults. No reboot; staging cleaned. G18G async execution remains outside this row.
+https://github.com/aurora-silicon/mesa/pull/1735#issuecomment-7442045085

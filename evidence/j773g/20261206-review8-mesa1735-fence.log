@@ -1,0 +1,3 @@
+J773g G16G B0, kernel 7.3.0-j773g-w4248. Mesa #1735 exact 399a2efdf1b8c7fa2685767bee4c86e83131a6f1 versus parent b1b49693676ffe1a3980636c1497388a1a188796.
+Both matched AArch64 builds identified through GLVND and loaded libraries. Each arm passed 2/2 flush/finish CTS, 32/32 native fence exports each after flush and finish, 64/64 readback, and zero GPU fault/recovery delta. Restored stock manifest and library fingerprints. G18G async execution remains outside this row.
+https://github.com/aurora-silicon/mesa/pull/1735#issuecomment-7441963194
