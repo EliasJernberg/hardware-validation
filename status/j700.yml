@@ -182,10 +182,15 @@ features:
       nodes are encoders, no hardware decode (linux#4101)
     state: partial
   mic-lid-disconnect:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: close and reopen the lid during a mic capture'
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-mic-lid.log
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/352
+    kernel: f5f6446c0265
+    note: hardware cut works (jack follows lid, closed capture = silence); mic still
+      listed in settings while closed (speakerguardd#352)
+    state: partial
   mics:
     aura: 1.0.0b19
     by: RyanTheTide
