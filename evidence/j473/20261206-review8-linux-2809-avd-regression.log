@@ -1,0 +1,6 @@
+J473 M2, Apple Video Decoder. Native GStreamer v4l2codecs regression reported for Linux #2809.
+PR revision 76fb3f068c69edb5c9c13912f04086f20753dcf4; combined seven-PR trial source dae8afb83f9da217c564d6625135b5997f443e01.
+Frame hashes matched FFmpeg software decode for 60/60 frames per case across six VP9, HEVC and H.264 8-bit/10-bit cases, and for 300/300 frames per codec in the 1080p regression. Zero AVD/DART faults and zero failed units. The saved boot returned.
+The stored-format helper is byte-identical in the earlier PR source, combined trial tree and reviewed 4042607424382659f3e809da83a248045984d7b3. The full driver file differs. The dedicated raw-V4L2 control-before-OUTPUT format-switch row has yet to be captured on the current head.
+https://github.com/aurora-silicon/linux/pull/2809#issuecomment-7438678102
+https://github.com/aurora-silicon/cloud-build/actions/runs/47511562865
