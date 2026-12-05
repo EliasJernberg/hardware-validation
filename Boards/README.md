@@ -30,7 +30,7 @@ Every Mac model (J/K code), its chip and GPU, and how far its validation is. Gen
 | [`j475d`](j475d.md) | Mac Studio M2 Ultra | [M2 Ultra](../Chips.md#m2-ultra) | [G14X](../GPUs.md#g14x) AGX2, 60/76 cores |  | [0/47 working](../Series/M2.md) |
 | [`j180d`](j180d.md) | Mac Pro M2 Ultra | [M2 Ultra](../Chips.md#m2-ultra) | [G14X](../GPUs.md#g14x) AGX2, 60/76 cores |  | [0/48 working](../Series/M2.md) |
 | [`j613`](j613.md) | MacBook Air 13" M3 | [M3](../Chips.md#m3) | [G15G](../GPUs.md#g15g) AGX3B, 8/10 cores | 13.6" 2560x1664 60 Hz | [34/52 working](../Series/M3.md) |
-| [`j615`](j615.md) | MacBook Air 15" M3 | [M3](../Chips.md#m3) | [G15G](../GPUs.md#g15g) AGX3B, 8/10 cores | 15.3" 2880x1864 60 Hz | [36/52 working](../Series/M3.md) |
+| [`j615`](j615.md) | MacBook Air 15" M3 | [M3](../Chips.md#m3) | [G15G](../GPUs.md#g15g) AGX3B, 8/10 cores | 15.3" 2880x1864 60 Hz | [37/53 working](../Series/M3.md) |
 | [`j504`](j504.md) | MacBook Pro 14" M3 | [M3](../Chips.md#m3) | [G15G](../GPUs.md#g15g) AGX3B, 8/10 cores | 14.2" 3024x1964 120 Hz | [0/60 working](../Series/M3.md) |
 | [`j433`](j433.md) | iMac 24" M3 (2 ports) | [M3](../Chips.md#m3) | [G15G](../GPUs.md#g15g) AGX3B, 8/10 cores | 23.5" 4480x2520 60 Hz | [0/49 working](../Series/M3.md) |
 | [`j434`](j434.md) | iMac 24" M3 (4 ports) | [M3](../Chips.md#m3) | [G15G](../GPUs.md#g15g) AGX3B, 8/10 cores | 23.5" 4480x2520 60 Hz | [0/49 working](../Series/M3.md) |
@@ -53,7 +53,7 @@ Every Mac model (J/K code), its chip and GPU, and how far its validation is. Gen
 | [`j614c`](j614c.md) | MacBook Pro 14" M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores | 14.2" 3024x1964 120 Hz | [0/64 working](../Series/M4.md) |
 | [`j616c`](j616c.md) | MacBook Pro 16" M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores | 16.2" 3456x2234 120 Hz | [10/64 working](../Series/M4.md) |
 | [`j575c`](j575c.md) | Mac Studio M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores |  | [0/51 working](../Series/M4.md) |
-| [`k114s`](k114s.md) | MacBook Pro 14" M5 Pro (OLED) | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores | 14.2" 3024x1986 120 Hz | [35/68 working](../Series/M5.md) |
+| [`k114s`](k114s.md) | MacBook Pro 14" M5 Pro (OLED) | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores | 14.2" 3024x1986 120 Hz | [35/69 working](../Series/M5.md) |
 | [`j813`](j813.md) | MacBook Air 13" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 13.6" 2560x1664 60 Hz | [1/59 working](../Series/M5.md) |
 | [`j815`](j815.md) | MacBook Air 15" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 15.3" 2880x1864 60 Hz | [0/59 working](../Series/M5.md) |
 | [`j704`](j704.md) | MacBook Pro 14" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 14.2" 3024x1964 120 Hz | [0/65 working](../Series/M5.md) |
