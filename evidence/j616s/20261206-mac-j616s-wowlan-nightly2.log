@@ -1,0 +1,21 @@
+J616s M4 Pro 16-inch, Wake on WLAN
+Public Nightly 20261206.2: Linux f5f6446c02653b0458d25d8f89b6d3977944c492
+Kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+Public Aura 1.0.0b19; U-Boot 5c0d5fe1; matched J616s plain and tether DTBs.
+The guarded one-shot kept the normalized saved kernel arguments. WoWLAN magic
+and the Wi-Fi device's wake capability were enabled by the installed policy.
+The test sent one ordinary unicast magic packet per armed Wi-Fi case.
+All three arms completed on the same boot with the same associated access point.
+The PMU RTC was the fallback in all three arms. No wired dock joined this row.
+
+control: PMU=rtc1 packet=none wake=27.19s irq=59 handler=509014000.spmi:pmic@e:rtc same-boot same-association
+magic-1: PMU=rtc1 packet=12.00s wake=12.70s irq=193 handler=brcmf_pcie_intr same-boot same-association
+magic-2: PMU=rtc1 packet=12.00s wake=12.74s irq=193 handler=brcmf_pcie_intr same-boot same-association
+WOWLAN_PASS boot=6289d81e-e8c2-4330-ab5d-85d85f9c502a control=RTC magic=2/2 same-association
+
+Signed saved return:
+saved=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19 boot_id=32476361-47ce-498c-ad2e-dba644fa29f2
+Saved GRUB default and successful boot confirmed. The next entry was empty,
+both original Stage 2 hashes matched, trial files were removed, SELinux was
+Enforcing, zero units failed, USB4 and SpeakerGuard v2 were present, and the
+lane released the device in night mode.
