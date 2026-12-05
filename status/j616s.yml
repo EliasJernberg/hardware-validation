@@ -297,15 +297,16 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-readonly.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-rows.log
+    issue: https://github.com/aurora-silicon/aurora-platform/pull/38
     kernel: 1675a62307d2
-    note: 'kernel side present (apple-clpc low-power/balanced/performance). As installed,
-      tuned-ppd shows Performance (aurora-performance) while apple-clpc stays balanced:
-      aurora-power-budget 0.1.13-5 on this Mac stands aside and does not hand the
-      profile to the kernel (hand-over came in aurora-platform 2f993bf1; repo has
-      -10, 239 upgrades pending here). Needs the update, then a per-profile row (power
-      lanes)'
-    state: untested
+    note: 'kernel apple-clpc offers low-power/balanced/performance, but on this install
+      it stays ''balanced'' in every profile: aurora-power-budget 0.1.13-5 stands
+      aside without handing it the profile (hand-over = aurora-platform#38, merged
+      11-22; -10 pending here). Power Saver = tuned powersave only (P ceiling 4104
+      MHz, 1T P system power ~20 -> 17 W); Performance = Balanced. Re-test after the
+      package update'
+    state: partial
   prores:
     aura: 1.0.0b18
     by: RyanTheTide
@@ -399,11 +400,17 @@ features:
       64 B; hwcaps sme sme2 ...'
     state: working
   speakers:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs a protected speaker row on 1675a623 (speakerguardd v2 ladder + own-mic
-      capture; SGV2 lanes); the 12-05 sweep was silent
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-rows.log
+    kernel: 1675a62307d2
+    note: 'audible row through speakerguardd v2 0.69 only: pink noise + 200 Hz-4 kHz
+      sweep into sgv2.voicing.j616 at 50 %: protection granted 30 ms after the stream
+      started, 6 amps (2 tweeters + 4 woofers), sense resistance moving on the woofers,
+      0 frames over capacity, engine health 0x0, no gain reduction, no trips. No mic
+      capture'
+    state: working
   stub-272:
     by: ORCH5
     date: '2026-12-04'
@@ -437,11 +444,15 @@ features:
     note: 'needs hands: a finger to enroll + verify (fprintd)'
     state: untested
   touchid-lid-disable:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: 'needs hands: close the lid (clamshell with an external display) and try
-      Touch ID, then reopen'
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-rows.log
+    kernel: 1675a62307d2
+    note: 'emulated lid (uinput SW_LID, logind lid handling inhibited): lid closed
+      -> fprintd lists no reader within 1 s (libfprint aurora12 lid patch); lid opened
+      -> reader back within 1 s. A physical lid close with a finger still needs hands'
+    state: working
   usb:
     aura: 1.0.0b18
     by: RyanTheTide
