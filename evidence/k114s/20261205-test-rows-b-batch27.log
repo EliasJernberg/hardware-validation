@@ -1,0 +1,52 @@
+=== BATCH27 TARGETED (k114s) ===
+UNAME=7.3.0-trb-b27
+MODEL=Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026)
+BOOT_ID=eaf6065e-4005-4c84-9f49-0025b5eb3ac7
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4566 G17 prune covered timestamp waits + lockless completion status ---
+GPUBENCH_MISSING
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4569 PCI/sysfs block userspace rescan on reset-sensitive host bridges ---
+RESCAN_GUARD /sys/bus/pci/devices/0000:01:00.0/rescan drv=apple_centauri_t6050 errno=95 (ENOTSUP)
+RESCAN_GUARD /sys/class/pci_bus/0000:01/rescan drv=apple_centauri_t6050 errno=95 (ENOTSUP)
+[   57.059336] apple_centauri_t6050 0000:01:00.0: userspace rescan is disabled by the host bridge
+[   57.059376] pci_bus 0000:01: userspace rescan is disabled by the host bridge
+--- #4567/#4568/#4570 DCP + DPTX + #4571 ATCPHY sleep PD ---
+[    7.631916] apple-dcp 302e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11504: virtual IOMFBStatus UnifiedPipeline::mode_set_gated(uint32_t, uint32_t): 2560x1440@280 Hz DSC=NO VRR=NO link: 1
+[    7.633001] apple-dcp 302e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13782: set_run_mode_safe: no need to defer: 0 -> 1
+[    7.633766] apple-dcp 302e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13782: set_run_mode_safe: no need to defer: 1 -> 2
+[    7.640525] apple-dcp 302e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13802: set_run_mode_safe: deferring: 2 -> 4
+[    7.640615] apple-dcp 302e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13709: virtual IOMFBStatus IOMFB::UPPipeDCP_H17GSCD::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode ch
+[    7.642402] apple-dcp 302e00000.dcp: RTKit: syslog message: common_afk.cpp:1178: IOMFB: DPTX Generic SDP base index missing
+[    7.642405] apple-dcp 302e00000.dcp: RTKit: syslog message: UPPipe.cpp:7593: DynamicSDP IOMFB: get_dptx_sdp_base_wrapper: Enabling Dynamic SDP allocation.
+[    7.644734] apple-dcp 302e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[    7.647766] apple-dcp 302e00000.dcp: set_digital_out_mode finished:8266
+[    7.966613] apple-dcp 302e00000.dcp: mode 2560x1440@280: 1130980 kHz against one engine's 1640000000 Hz: one engine
+[    7.982397] apple-dcp 302e00000.dcp: set_digital_out_mode(color:108 timing:94) "2560x1440": 280 1130980 2560 2608 2640 2720 1440 1443 1448 1485 0x48 0x0
+[    7.982401] apple-dcp 302e00000.dcp: set_digital_out_mode() color mode depth:10 format:2 colorimetry:1 eotf:0 range:1 vrr:1
+[    7.982654] apple-dcp 302e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 108, timingID: 94
+[    7.983067] apple-dcp 302e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 94 colorID: 108. 2560x1440 link: 1
+[    7.983165] apple-dcp 302e00000.dcp: set_digital_out_mode finished:8499
+[   18.093093] apple-dcp 48ae00000.dcp: set_digital_out_mode(color:1 timing:2) "3024x1986": 120 1047153 3024 3048 3056 3064 1986 2754 2812 2848 0x48 0x5
+[   18.093097] apple-dcp 48ae00000.dcp: set_digital_out_mode() color mode depth:9 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[   18.093164] apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[   18.093253] apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3024x1986 link: 1
+[   18.093262] apple-dcp 48ae00000.dcp: set_digital_out_mode finished:8500
+  card1-DP-2: status=connected enabled=enabled top=1920x1080
+  card1-DP-6: status=connected enabled=enabled top=2560x1440
+  card1-eDP-1: status=connected enabled=enabled top=3024x1986
+  card2-HDMI-A-2: status=connected enabled=enabled top=1920x1080
+--- #4567/#4571 s2idle (skipped on k114s) ---
+S2IDLE=SKIPPED_k114s
+--- kernel err summary ---
+[    4.767070] k114s kernel: apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    5.880784] k114s kernel: apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+[    6.568019] k114s kernel: apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    7.829541] k114s kernel: apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+[    8.619695] k114s kernel: dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+[   11.400872] k114s kernel: pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+[   11.401912] k114s kernel: snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+[   11.417011] k114s kernel: nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+[   16.640012] k114s kernel:  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile
+=== BATCH27 TARGETED DONE (k114s) ===

@@ -1,0 +1,39 @@
+=== BATCH27 TARGETED (j616s) ===
+UNAME=7.3.0-trb-b27
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+BOOT_ID=e58214b6-bf6d-438b-a02d-36468b6e135a
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4566 G17 prune covered timestamp waits + lockless completion status ---
+GPUBENCH_MISSING
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4569 PCI/sysfs block userspace rescan on reset-sensitive host bridges ---
+SKIP_DEV /sys/bus/pci/devices/0000:01:00.0 drv=brcmfmac
+--- #4567/#4568/#4570 DCP + DPTX + #4571 ATCPHY sleep PD ---
+[   10.654280] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12774: virtual IOMFBStatus IOMFB::UPPipeDCP_H16GSC::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode cha
+[   10.654295] apple-dcp 402e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:148: power_down_M3: request mode change: Auto
+[   10.657573] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12839: set_run_mode_safe: no need to defer: 1 -> 0
+[   10.734414] apple-dcp 402e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1242: shutdown_link_gated
+[   10.734432] apple-dcp 402e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1246: shutdown_link_gated: link status: 1
+[   10.752198] apple-dcp 402e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1286: shutdown_link_gated: ioav i/f is now closed!
+[   10.753040] apple-dcp 402e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:10761: set_mode: timingID: 2 colorID: 1
+[   10.753068] apple-dcp 402e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1242: shutdown_link_gated
+[   10.753095] apple-dcp 402e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1246: shutdown_link_gated: link status: 0
+[   10.753125] apple-dcp 402e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1286: shutdown_link_gated: ioav i/f is now closed!
+[   10.753134] apple-dcp 402e00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:869: plug gated: modeset received.
+[   10.755879] apple-dcp 402e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:10310: IOMFBStatus UnifiedPipeline::mode_set_gated(uint32_t, uint32_t): 3456x2234@120 Hz DSC=NO VRR=YES link: 1
+[   10.756311] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12839: set_run_mode_safe: no need to defer: 0 -> 1
+[   10.768407] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12839: set_run_mode_safe: no need to defer: 1 -> 2
+[   10.787860] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12859: set_run_mode_safe: deferring: 2 -> 4
+[   10.787868] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12774: virtual IOMFBStatus IOMFB::UPPipeDCP_H16GSC::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode cha
+[   10.787960] apple-dcp 402e00000.dcp: RTKit: syslog message: common_afk.cpp:824: IOMFB: DPTX Generic SDP base index missing
+[   10.787963] apple-dcp 402e00000.dcp: RTKit: syslog message: UPPipe.cpp:6580: DynamicSDP IOMFB: get_dptx_sdp_base_wrapper: Enabling Dynamic SDP allocation.
+[   10.801291] apple-dcp 402e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[   11.006670] apple-dcp 402e00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2787: brightness_changed: brightness value: 2818048
+  card2-eDP-1: status=connected enabled=enabled top=3456x2234
+--- #4567/#4571 s2idle (skipped on k114s) ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+  POST_WAKE card2-eDP-1: status=connected enabled=disabled
+--- kernel err summary ---
+-- No entries --
+=== BATCH27 TARGETED DONE (j616s) ===

@@ -1,0 +1,42 @@
+=== BATCH27 TARGETED (j700) ===
+UNAME=7.3.0-trb-b27
+MODEL=Apple MacBook Neo
+BOOT_ID=388dbb2e-c84c-4184-82c6-abd6846b978c
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4566 G17 prune covered timestamp waits + lockless completion status ---
+GPUBENCH_MISSING
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4569 PCI/sysfs block userspace rescan on reset-sensitive host bridges ---
+RESCAN_GUARD /sys/bus/pci/devices/0000:01:00.0/rescan drv=mt7932-fullmac errno=95 (ENOTSUP)
+RESCAN_GUARD /sys/class/pci_bus/0000:01/rescan drv=mt7932-fullmac errno=95 (ENOTSUP)
+[   67.234884] mt7932-fullmac 0000:01:00.0: userspace rescan is disabled by the host bridge
+[   67.234925] pci_bus 0000:01: userspace rescan is disabled by the host bridge
+--- #4567/#4568/#4570 DCP + DPTX + #4571 ATCPHY sleep PD ---
+[    1.546013] apple-dcp 416e00000.dcp: AFK[ep:2c]: new service AppleDCPDPTXRemotePort on channel 1
+[    1.546739] apple-dcp 416e00000.dcp: RTKit: syslog message: ap_link.c:297: shared memory dva: 0x10fffe00000 0x1000021000
+[    1.547604] apple-dcp 416e00000.dcp: RTKit: syslog message: ap_link.c:274: ap_link: IOMFB: DCP heap size: 0x1000000 [iBoot:0x1000000] [LinkService:0x0]
+[    1.562815] apple-dcp 412e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[    1.566803] apple-dcp 412e00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:1
+[    1.567469] apple-dcp 416e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:9103: HPD not present, skipping mode export
+[    1.569651] apple-dcp 412e00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:1
+[    1.570834] apple-dcp 416e00000.dcp: RTKit: syslog message: UPPipeDCP_H17P.cpp:2076: set_run_mode_safe: no need to defer: 2 -> 1
+[    1.571003] apple-dcp 416e00000.dcp: RTKit: syslog message: UPPipeDCP_H17P.cpp:2076: set_run_mode_safe: no need to defer: 1 -> 0
+[    1.571444] apple-dcp 416e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1242: shutdown_link_gated
+[    1.597248] apple-dcp 412e00000.dcp: using firmware-derived EDID metadata for connection 0
+[    1.653237] apple-dcp 412e00000.dcp: set_digital_out_mode(color:1 timing:2) "2408x1506": 60 240000 2408 2416 2468 2476 1506 1566 1574 1616 0x48 0x5
+[    1.653245] apple-dcp 412e00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[    1.653250] apple-dcp 412e00000.dcp: inheriting the bootloader's display mode (1 fixed timing(s))
+[    1.653253] apple-dcp 412e00000.dcp: set_digital_out_mode finished:8500
+[   60.265489] apple-dcp 412e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:148: power_down_M3: request mode change: Auto
+[   60.279728] apple-dcp 412e00000.dcp: RTKit: syslog message: UPPipeDCP_H17P.cpp:2076: set_run_mode_safe: no need to defer: 1 -> 0
+[   60.331070] apple-dcp 412e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1242: shutdown_link_gated
+[   60.331091] apple-dcp 412e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1246: shutdown_link_gated: link status: 1
+[   60.371900] apple-dcp 412e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1286: shutdown_link_gated: ioav i/f is now closed!
+  card1-eDP-1: status=connected enabled=disabled top=2408x1506
+--- #4567/#4571 s2idle (skipped on k114s) ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc0)
+  POST_WAKE card1-eDP-1: status=connected enabled=disabled
+--- kernel err summary ---
+-- No entries --
+=== BATCH27 TARGETED DONE (j700) ===
