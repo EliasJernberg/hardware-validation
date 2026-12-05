@@ -133,12 +133,11 @@ features:
     state: partial
   display:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: eDP-1 connected and enabled at its native mode; apple-panel-bl write 300/600
-      taken and restored
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
+    kernel: 4315aae31d3e
+    note: Guarded public Edge on stub 26.6.2. Internal eDP at 3456x2234, 3/3 DCP bound,
+      zero handoff errors, panel recovered after s2idle.
     state: working
   display-audio:
     by: RyanTheTide
