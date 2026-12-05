@@ -42,9 +42,11 @@ features:
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/compute/7003575
     kernel: 1675a62307d2
-    note: Signed Fedora 45 Testing Mesa 26.3.0-39, stub 27.2. Geekbench 6.7.1 Vulkan
+    note: 'Signed Fedora 45 Testing Mesa 26.3.0-39, stub 27.2. Geekbench 6.7.1 Vulkan
       83131 and OpenCL 23756, both 8/8 on Apple M4 at default memlock and ICD. OpenCL
       https://browser.geekbench.com/v6/compute/7003578 . Log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-signed-mesa-geekbench.log
+      Mesa #1685 exact 0e00f2559e2c1: occlusion d16 0.37–0.99 us and stress 16/16,
+      no kernel errors. https://github.com/aurora-silicon/mesa/pull/1685'
     state: working
   bluetooth:
     aura: 1.0.0b19
