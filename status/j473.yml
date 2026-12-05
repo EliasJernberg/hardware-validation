@@ -204,9 +204,10 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-boot-nvram.log
     kernel: 1675a62307d2
-    note: Stub 27.2. One-shot read-back Macintosh HD, macOS 27.2 guest reached SSH;
-      saved Aurora Fedora Remix preserved and effective next reverted to Aurora. VDM-assisted
-      Linux return after a separate Metal workload reset.
+    note: Stub 27.2. One-shot read-back Macintosh HD and macOS 27.2 guest reached
+      SSH. After a guest reset and VDM restart, saved Aurora and effective next both
+      read Aurora Fedora Remix. MAC-J473 independently verified the saved boot, empty
+      GRUB one-shot, Enforcing and zero failed units.
     state: working
   perf-pmu:
     aura: 1.0.0b19
