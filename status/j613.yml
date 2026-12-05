@@ -211,10 +211,15 @@ features:
       via 99-asahi.conf
     state: working
   nfc:
-    by: satchlj
-    date: '2026-12-03'
-    note: MacBook Air has no Stockholm NFC
-    state: na
+    aura: 1.0.0b19
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/linux/pull/4486#issuecomment-7437656217
+    issue: https://github.com/aurora-silicon/linux/issues/4112
+    note: 'One-shot trial used the exact #4486 DTB from 518549ffc316. Stockholm 4-09
+      identified as NCI 1.0 and parked off on boot and on reload before and after
+      two s2idle cycles and one deep sleep. Zero RF interfaces were reported and no
+      RF transaction was demonstrated.'
+    state: partial
   notch:
     aura: 1.0.0b19-g647f1d5a
     by: satchlj
