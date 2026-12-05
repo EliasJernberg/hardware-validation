@@ -1,0 +1,137 @@
+=== J700 #4508 TARGETED VERIFICATION ===
+host=neo kernel=7.3.0-trb-b9 boot_id=281383e6-fd25-45ae-8645-4283679a061f
+trial=m1n1/trbtry.bin
+model=Apple MacBook Neo
+selinux=Enforcing failed_units=1
+--- V4L2 video nodes (sysfs devpath order) ---
+  /dev/video14 | name='apple-ave' | devpath=/sys/devices/platform/soc/285100000.video-codec/video4linux/video14
+  /dev/video16 | name='apple-ave-mctf' | devpath=/sys/devices/platform/soc/285100000.video-codec/video4linux/video16
+  /dev/video13 | name='apple-jpeg' | devpath=/sys/devices/platform/soc/28d000000.jpeg/video4linux/video13
+  /dev/video15 | name='apple-jpeg-dec' | devpath=/sys/devices/platform/soc/28d000000.jpeg/video4linux/video15
+  /dev/video17 | name='apple-jpeg' | devpath=/sys/devices/platform/soc/28d060000.jpeg/video4linux/video17
+  /dev/video18 | name='apple-jpeg-dec' | devpath=/sys/devices/platform/soc/28d060000.jpeg/video4linux/video18
+  /dev/video10 | name='apple-scaler' | devpath=/sys/devices/platform/soc/291000000.scaler/video4linux/video10
+  /dev/video11 | name='apple-prores' | devpath=/sys/devices/platform/soc/295000000.video-codec/video4linux/video11
+  /dev/video12 | name='apple-prores-decode' | devpath=/sys/devices/platform/soc/295000000.video-codec/video4linux/video12
+  /dev/video0 | name='apple-isp' | devpath=/sys/devices/platform/soc/320000000.isp/video4linux/video0
+  /dev/video19 | name='avd' | devpath=/sys/devices/platform/soc/381080000.avd/video4linux/video19
+MCTF_DEV= SCALER_DEV=/dev/video10
+--- #4508 check 1: MCTF V4L2 ENUM_FMT & S_FMT(NV12) rejection ---
+MCTF_AL8V_ONLY_CHECK=SKIP_NO_MCTF_DEV
+--- #4508 check 2: GStreamer generic v4l2convert -> apple-scaler ---
+Factory Details:
+  Long-name                V4L2 Video Converter
+  Description              Transform streams via V4L2 API
+  Description              elements for Video 4 Linux
+Pad Templates:
+      video/x-raw(memory:DMABuf)
+      video/x-raw(memory:DMABuf, format:Interlaced)
+      video/x-raw
+      video/x-raw(format:Interlaced)
+      video/x-raw(memory:DMABuf)
+      video/x-raw(memory:DMABuf, format:Interlaced)
+      video/x-raw
+      video/x-raw(format:Interlaced)
+  device              : Device location
+  device-fd           : File descriptor of the device
+  device-name         : Name of the device
+  extra-controls      : Extra v4l2 controls (CIDs) for the device
+gst-launch rc=0
+Setting pipeline to PAUSED ...
+0:00:00.028012172 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 v4l2_calls.c:593:gst_v4l2_open:<v4l2convert0:sink>[00m Opened device 'Apple scaler/CSC' (/dev/video10) successfully
+0:00:00.028023547 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 v4l2_calls.c:689:gst_v4l2_dup:<v4l2convert0:src>[00m Cloned device 'Apple scaler/CSC' (/dev/video10) successfully
+0:00:00.028034714 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1369:gst_v4l2_object_fill_format_list:<v4l2convert0:sink>[00m got 6 format(s):
+0:00:00.028041482 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1373:gst_v4l2_object_fill_format_list:<v4l2convert0:sink>[00m   NV12
+0:00:00.028045190 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1373:gst_v4l2_object_fill_format_list:<v4l2convert0:sink>[00m   NM12
+0:00:00.028049149 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1373:gst_v4l2_object_fill_format_list:<v4l2convert0:sink>[00m   BX24
+0:00:00.028052482 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1373:gst_v4l2_object_fill_format_list:<v4l2convert0:sink>[00m   BA24
+0:00:00.028056024 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1373:gst_v4l2_object_fill_format_list:<v4l2convert0:sink>[00m   AL8V
+0:00:00.028061065 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1373:gst_v4l2_object_fill_format_list:<v4l2convert0:sink>[00m   P010
+0:00:00.028265437 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:5522:gst_v4l2_object_probe_caps:<v4l2convert0:sink>[00m probed caps: video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string){ P010, NV12 }, width=(int)[ 16, 16384, 2 ], height=(int)[ 16, 16384, 2 ], colorimetry=(string){ bt709, 2:3:16:4, 2:3:5:5, 2:3:5:2, 2:3:5:3, 2:3:5:8, 2:3:5:7, 2:3:5:0 }; video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string){ BX24, BA24 }, width=(int)[ 16, 16384 ], height=(int)[ 16, 16384 ], colorimetry=(string){ 1:1:5:1, 1:1:16:4, 1:1:5:5, 1:1:5:2, 1:1:5:3, 1:1:5:8, 1:1:5:7, 1:1:5:0 }; video/x-raw, format=(string){ P010_10LE, NV12 }, width=(int)[ 16, 16384, 2 ], height=(int)[ 16, 16384, 2 ], colorimetry=(string){ bt709, 2:3:16:4, 2:3:5:5, 2:3:5:2, 2:3:5:3, 2:3:5:8, 2:3:5:7, 2:3:5:0 }; video/x-raw, format=(string){ xRGB, ARGB }, width=(int)[ 16, 16384 ], height=(int)[ 16, 16384 ], colorimetry=(string){ 1:1:5:1, 1:1:16:4, 1:1:5:5, 1:1:5:2, 1:1:5:3, 1:1:5:8, 1:1:5:7, 1:1:5:0 }; video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string){ P010, NV12 }, width=(int)[ 16, 16384, 2 ], height=(int)[ 16, 16384, 2 ]; video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string){ BX24, BA24 }, width=(int)[ 16, 16384 ], height=(int)[ 16, 16384 ]; video/x-raw, format=(string){ P010_10LE, NV12 }, width=(int)[ 16, 16384, 2 ], height=(int)[ 16, 16384, 2 ]; video/x-raw, format=(string){ xRGB, ARGB }, width=(int)[ 16, 16384 ], height=(int)[ 16, 16384 ]
+0:00:00.028313514 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1369:gst_v4l2_object_fill_format_list:<v4l2convert0:src>[00m got 6 format(s):
+0:00:00.028318722 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1373:gst_v4l2_object_fill_format_list:<v4l2convert0:src>[00m   NV12
+0:00:00.028322347 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1373:gst_v4l2_object_fill_format_list:<v4l2convert0:src>[00m   NM12
+0:00:00.028325639 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1373:gst_v4l2_object_fill_format_list:<v4l2convert0:src>[00m   BX24
+0:00:00.028328972 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1373:gst_v4l2_object_fill_format_list:<v4l2convert0:src>[00m   BA24
+0:00:00.028333556 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1373:gst_v4l2_object_fill_format_list:<v4l2convert0:src>[00m   AL8V
+0:00:00.028337139 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:1373:gst_v4l2_object_fill_format_list:<v4l2convert0:src>[00m   P010
+0:00:00.028344781 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:5380:gst_v4l2_object_probe_caps:<v4l2convert0:src>[00m Driver does not support VIDIOC_CROPCAP (Inappropriate ioctl for device), assuming pixel aspect ratio 1/1
+0:00:00.028488851 [36m      3107[00m       3107 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:5522:gst_v4l2_object_probe_caps:<v4l2convert0:src>[00m probed caps: video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string){ P010, NV12 }, width=(int)[ 16, 16384, 2 ], height=(int)[ 16, 16384, 2 ], pixel-aspect-ratio=(fraction)1/1, colorimetry=(string){ bt709 }, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string){ BX24, BA24 }, width=(int)[ 16, 16384 ], height=(int)[ 16, 16384 ], pixel-aspect-ratio=(fraction)1/1, colorimetry=(string){ 1:1:5:1 }, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string){ P010_10LE, NV12 }, width=(int)[ 16, 16384, 2 ], height=(int)[ 16, 16384, 2 ], pixel-aspect-ratio=(fraction)1/1, colorimetry=(string){ bt709 }, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string){ xRGB, ARGB }, width=(int)[ 16, 16384 ], height=(int)[ 16, 16384 ], pixel-aspect-ratio=(fraction)1/1, colorimetry=(string){ 1:1:5:1 }, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string){ P010, NV12 }, width=(int)[ 16, 16384, 2 ], height=(int)[ 16, 16384, 2 ], pixel-aspect-ratio=(fraction)1/1, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string){ BX24, BA24 }, width=(int)[ 16, 16384 ], height=(int)[ 16, 16384 ], pixel-aspect-ratio=(fraction)1/1, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string){ P010_10LE, NV12 }, width=(int)[ 16, 16384, 2 ], height=(int)[ 16, 16384, 2 ], pixel-aspect-ratio=(fraction)1/1, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string){ xRGB, ARGB }, width=(int)[ 16, 16384 ], height=(int)[ 16, 16384 ], pixel-aspect-ratio=(fraction)1/1, framerate=(fraction)[ 0/1, 2147483647/1 ]
+0:00:00.028884453 [36m      3107[00m       3110 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:3475:gst_v4l2_object_setup_pool:<v4l2convert0:sink>[00m accessing buffers via mode 2
+0:00:00.028938863 [36m      3107[00m       3110 [36mINFO   [00m [00m                v4l2 gstv4l2object.c:3475:gst_v4l2_object_setup_pool:<v4l2convert0:src>[00m accessing buffers via mode 4
+Setting pipeline to PLAYING ...
+Execution ended after 0:00:00.007138257
+Setting pipeline to NULL ...
+GST_V4L2CONVERT_SCALER_CHECK=CHECK_OUTPUT
+--- #4508 check 3: AL8V apple-scaler -> apple-ave-mctf -> apple-scaler regression ---
+device /dev/video16: driver apple-ave card Apple AVE MCTF
+scaler /dev/video10: driver apple-scaler card Apple scaler/CSC
+control "MCTF Level" id 0x981b40 range -1..31 default -1
+MCTF Level -1
+AL8V 1920x1080 pitch 61440, sizeimage OUTPUT 3297280 CAPTURE 3297280 (NV12 stride 1920)
+3 OUTPUT and 3 CAPTURE buffers
+frame   0: seq   0 bytes 3297280 latency  16.28 ms  diff sd in   -   out   -    square in 235 out 235
+frame   1: seq   1 bytes 3297280 latency  14.99 ms  diff sd in 11.32 out  8.84  square in 235 out 235
+frame   2: seq   2 bytes 3297280 latency  22.75 ms  diff sd in 11.31 out  5.31  square in 235 out 235
+frame   3: seq   3 bytes 3297280 latency  19.78 ms  diff sd in 11.29 out  5.01  square in 235 out 235
+frame   4: seq   4 bytes 3297280 latency  18.66 ms  diff sd in 11.30 out  4.79  square in 235 out 235
+frame   5: seq   5 bytes 3297280 latency  18.18 ms  diff sd in 11.32 out  5.08  square in 235 out 235
+frame   6: seq   6 bytes 3297280 latency  17.49 ms  diff sd in 11.37 out  5.19  square in 235 out 235
+frame   7: seq   7 bytes 3297280 latency  16.57 ms  diff sd in 11.33 out  4.89  square in 235 out 235
+frame   8: seq   8 bytes 3297280 latency  15.65 ms  diff sd in 11.27 out  5.04  square in 235 out 235
+frame   9: seq   9 bytes 3297280 latency  15.24 ms  diff sd in 11.26 out  5.38  square in 235 out 235
+frame  10: seq  10 bytes 3297280 latency  14.80 ms  diff sd in 11.34 out  5.31  square in 235 out 235
+frame  11: seq  11 bytes 3297280 latency  14.58 ms  diff sd in 11.33 out  5.11  square in 235 out 235
+frame  12: seq  12 bytes 3297280 latency  14.04 ms  diff sd in 11.26 out  5.11  square in 235 out 235
+frame  13: seq  13 bytes 3297280 latency  13.66 ms  diff sd in 11.26 out  5.34  square in 235 out 235
+frame  14: seq  14 bytes 3297280 latency  13.52 ms  diff sd in 11.30 out  5.14  square in 235 out 235
+frame  15: seq  15 bytes 3297280 latency  13.00 ms  diff sd in 11.27 out  4.95  square in 235 out 235
+frame  16: seq  16 bytes 3297280 latency  12.91 ms  diff sd in 11.28 out  4.89  square in 235 out 235
+frame  17: seq  17 bytes 3297280 latency  12.74 ms  diff sd in 11.30 out  4.78  square in 235 out 235
+frame  18: seq  18 bytes 3297280 latency  12.60 ms  diff sd in 11.32 out  4.85  square in 235 out 235
+frame  19: seq  19 bytes 3297280 latency  12.62 ms  diff sd in 11.32 out  4.88  square in 235 out 235
+frame  20: seq  20 bytes 3297280 latency  12.75 ms  diff sd in 11.34 out  5.09  square in 235 out 235
+frame  21: seq  21 bytes 3297280 latency  12.83 ms  diff sd in 11.30 out  5.24  square in 235 out 235
+frame  22: seq  22 bytes 3297280 latency  12.69 ms  diff sd in 11.33 out  5.10  square in 235 out 235
+frame  23: seq  23 bytes 3297280 latency  12.59 ms  diff sd in 11.35 out  4.86  square in 235 out 235
+frame  24: seq  24 bytes 3297280 latency  12.74 ms  diff sd in 11.32 out  4.80  square in 235 out 235
+frame  25: seq  25 bytes 3297280 latency  12.79 ms  diff sd in 11.31 out  4.89  square in 235 out 235
+frame  26: seq  26 bytes 3297280 latency  12.72 ms  diff sd in 11.30 out  4.97  square in 235 out 235
+frame  27: seq  27 bytes 3297280 latency  12.65 ms  diff sd in 11.33 out  4.78  square in 235 out 235
+frame  28: seq  28 bytes 3297280 latency  12.63 ms  diff sd in 11.31 out  4.79  square in 235 out 235
+frame  29: seq  29 bytes 3297280 latency  11.05 ms  diff sd in 11.33 out  5.40  square in 235 out 235
+---
+30 frames in 0.48 s (62.1 fps); latency median 13.52 ms, p90 18.66 ms, max 22.75 ms
+static-region frame-to-frame luma diff sd (frames 6..): input 11.31 output 5.03 (output/input 0.44)
+timestamps copied: yes; blank outputs: 0; outputs identical to input in the region: 1
+MCTF_STREAM_RC=0
+--- #4508 check 4: camera-denoise service & dmesg/journal health ---
+Unit camera-denoise.service could not be found.
+[    0.226955] platform 320000000.isp: Adding to iommu group 25
+[    1.348740] apple-display-crossbar 40b04c000.display-crossbar: Switched dpphy to disconnected state
+[    1.348745] apple-display-crossbar 40b04c000.display-crossbar: Switched dpin0 to disconnected state
+[    1.348749] apple-display-crossbar 40b04c000.display-crossbar: Switched dpin1 to disconnected state
+[    1.384629] apple-drm display-subsystem: bound 412e00000.dcp (ops dcp_comp_ops [appledrm])
+[    1.384785] apple-drm display-subsystem: bound 416e00000.dcp (ops dcp_comp_ops [appledrm])
+[    1.385057] input: Apple USB-C DisplayPort HDMI/DP as /devices/platform/audio-controller-1/sound/card8/input0
+[    1.385171] apple-drm display-subsystem: bound audio-controller-1 (ops dcpaud_comp_ops [appledrm])
+[    1.392134] apple-dcp 416e00000.dcp: AFK[ep:23]: new service dispext-service on channel 1
+[    1.402085] apple-dcp 412e00000.dcp: RTKit: syslog message: eDCP_H17P_int.cpp:11497: ERB: display lead time is 26000 in nclks tsq in nclks = 384027 vbi_advance_nclks = 495
+[    1.413409] apple-dcp 416e00000.dcp: RTKit: syslog message: UPPipeDCP_H17P.cpp:2445: IOMFB setup_video_limits called on secondary display with no timing set
+[    1.416333] apple-dcp 416e00000.dcp: RTKit: syslog message: UPPipeDCP_H17P.cpp:2445: IOMFB setup_video_limits called on secondary display with no timing set
+[    1.425604] apple-dcp 416e00000.dcp: DCP is_main_display: 0
+[    1.427656] apple-dcp 412e00000.dcp: DCP is_main_display: 1
+[    1.450145] apple-drm display-subsystem: [drm] Registered 2 planes with drm panic
+[    1.455999] [drm] Initialized apple 1.0.0 for display-subsystem on minor 1
+[    1.457649] apple-drm display-subsystem: [drm] fb0: appledrmfb frame buffer device
+[    1.520673] apple-dcp 412e00000.dcp: inheriting the bootloader's display mode (1 fixed timing(s))
+[    2.906995] systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    3.604160] apple-scaler 291000000.scaler: MSR hardware-version 22, id 0xf0009, stale status 0x0
+[    3.700609] apple-ave 285100000.video-codec: MCTF filter at video16
+[   67.854437] apple-ave 285100000.video-codec: DART0 before start: lock 0x0, 16 streams, 2 live, 0 unsafe: 0:9/10021315 12:9/10021315
+[   67.854449] apple-ave 285100000.video-codec: DART1 before start: lock 0x2, 16 streams, 2 live, 0 unsafe: 0:9/10021315 12:9/10021315
+[   67.857178] apple-ave 285100000.video-codec: DART0 after start: lock 0x0, 16 streams, 2 live, 0 unsafe: 0:9/10021315 12:9/10021315
+[   67.857186] apple-ave 285100000.video-codec: DART1 after start: lock 0x2, 16 streams, 2 live, 0 unsafe: 0:9/10021315 12:9/10021315
+--- kerr & fault count ---
+KERR_LINES=1 OOPS_WARN_LINES=0 AVC_LINES=0
+=== END J700 #4508 TARGETED ===
