@@ -293,10 +293,17 @@ features:
       cluster'
     state: working
   power-profiles:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: 'needs a per-profile budget row (power lanes): CPU/GPU caps and SoC power
-      per profile'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-readonly.log
+    kernel: 1675a62307d2
+    note: 'kernel side present (apple-clpc low-power/balanced/performance). As installed,
+      tuned-ppd shows Performance (aurora-performance) while apple-clpc stays balanced:
+      aurora-power-budget 0.1.13-5 on this Mac stands aside and does not hand the
+      profile to the kernel (hand-over came in aurora-platform 2f993bf1; repo has
+      -10, 239 upgrades pending here). Needs the update, then a per-profile row (power
+      lanes)'
     state: untested
   prores:
     aura: 1.0.0b18
@@ -403,6 +410,18 @@ features:
     issue: https://github.com/aurora-silicon/aurora-installer/pull/238
     note: 'system fw 27.2 (revived 12-04), stub still 26.6.2: 27.2 stub next'
     state: partial
+  tb-display-tunnel:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-readonly.log
+    kernel: 1675a62307d2
+    note: 'no TB/USB4 display path attached: the only USB4 peer is the J473 (XDomain).
+      Last pass on this Mac: 12-03, TB5 dock DP passthrough to a monitor (dpin0 tunnel,
+      replug 9.4 s) on main 89ec99a + linux#3265, 181 commits older than 1675a623;
+      that dock is on the J615 now. Needs the dock + a DP monitor moved back here
+      (hands)'
+    state: untested
   tb5:
     aura: 1.0.0b19
     by: RyanTheTide

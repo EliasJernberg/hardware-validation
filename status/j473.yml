@@ -20,9 +20,11 @@ features:
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/compute/7003049
     kernel: 1675a62307d2
-    note: GB 6.7.1 Vulkan ok on default Mesa d4ad4a4dce (7003049) + gpubench VK/GL
+    note: 'GB 6.7.1 Vulkan ok on default Mesa d4ad4a4dce (7003049) + gpubench VK/GL
       + vkQuake 1.37 (135-140 fps raster / 102-110 fps ray_query) + mesa#1654/#1655
-      A/B (0 GPU faults); OpenCL untested
+      A/B (0 GPU faults). OpenCL 12-05: GB6 ''OpenCL is not available'': rusticl (mesa-aurora
+      26.3.0-30 on this Mac) lists no asahi device even with RUSTICL_ENABLE=asahi
+      (llvmpipe works); the repo has -38 pending here, re-test after the update (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log)'
     state: partial
   bluetooth:
     aura: 1.0.0b18
@@ -278,6 +280,15 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log
     note: stub 27.2, system fw 27.2
     state: working
+  tb-display-tunnel:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log
+    kernel: 1675a62307d2
+    note: 'no TB/USB4 display path attached: the only USB4 peer is the J616s (XDomain);
+      the Acer is on HDMI. Needs a TB dock with DP out or a TB monitor (hands)'
+    state: untested
   touchid:
     by: RyanTheTide
     date: '2026-12-04'

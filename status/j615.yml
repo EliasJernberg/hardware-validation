@@ -291,14 +291,17 @@ features:
   power-profiles:
     aura: 1.0.0b18
     by: RyanTheTide
-    date: '2026-12-04'
+    date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-power-profiles.log
     issue: https://github.com/aurora-silicon/linux/issues/4306
     kernel: 933f8226
-    note: 'power-saver CPU leg macOS-like (P ceiling 2424 MHz; 8T P 1092/E 2748; SoC
-      16.5->7.5 W, 1T -35 % work); no GPU leg (GPU stays S8, #4306); performance =
-      balanced caps (no HPM on Airs, as macOS). 12-05 BOARD-SYNC: receipt predates
-      nightly 1675a623; a re-test needs a per-profile budget row'
+    note: '12-04 receipt: power-saver CPU leg macOS-like (P ceiling 2424 MHz; SoC
+      16.5->7.5 W); no GPU leg (#4306); performance = balanced caps (no HPM on Airs).
+      12-05 on 1675a623 (read-only, https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-readonly.log):
+      the booted DT has no CLPC node, so no apple-clpc platform profile (linux#4374
+      adds the T8122 node + GPU cap, open); the CPU leg comes from aurora-power-budget
+      (tuned-ppd; ceiling 2424 MHz, 2503 mW budget). Re-test needs the J615 lock (GPU-PERF
+      lane on it)'
     state: partial
   prores:
     aura: 1.0.0b19
@@ -406,13 +409,14 @@ features:
   usb:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-03'
+    date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622
-    issue: https://github.com/aurora-silicon/linux/issues/4079
+    issue: https://github.com/aurora-silicon/linux/pull/4311
     kernel: aurora-edge-933f8226
-    note: 'USB4 tbnet 8.59/7.48 Gb/s to M1 Pro; dwc3 device mode never attaches with
-      data_role device (#4079); USB-C host w/ a device needs hands. 12-05 BOARD-SYNC:
-      receipt predates nightly 1675a623; a re-test needs USB-C device + host rows'
+    note: 'USB4 tbnet 8.59/7.48 Gb/s to M1 Pro; dwc3 device mode never attached with
+      data_role device (#4079): fixed by linux#4311 (merged 12-04 as 04236413), which
+      is NOT in nightly 1675a623 (19 commits behind it); re-test device mode on the
+      next nightly. USB-C host with a device needs hands. Receipt predates 1675a623'
     state: partial
   usb-pd:
     aura: 1.0.0b19

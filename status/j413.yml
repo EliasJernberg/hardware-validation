@@ -241,14 +241,16 @@ features:
       the first core of every cluster'
     state: working
   power-profiles:
-    aura: 1.0.0b18-g16648d69
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'power-profiles D-Bus answers (balanced); per-profile budgets not verified.
-      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a per-profile
-      budget row'
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync-readonly.log
+    kernel: 1675a62307d2
+    note: 'Aurora ppd 0.30-4.aurora1 drives apple-clpc: Power Saver / Balanced / Performance
+      offered (platform_profile driver, low-power ceiling from the DT). Per-profile
+      budgets not measured on 1675a623 (Mac locked by another lane). Boot shows an
+      ordering cycle that drops aurora-power-budget.service (fixed by aurora-platform#39,
+      in the pending -10 package; 96 upgrades pending here)'
     state: partial
   prores:
     by: RyanTheTide
@@ -321,6 +323,15 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log
     note: stub 27.2, system fw 27.2
     state: working
+  tb-display-tunnel:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync-readonly.log
+    kernel: 1675a62307d2
+    note: no USB4/TB device attached (no thunderbolt devices; dpin crossbars idle).
+      Needs a TB dock with DP out or a TB monitor on a USB-C port (hands)
+    state: untested
   touchid:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
