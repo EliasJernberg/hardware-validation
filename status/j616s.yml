@@ -324,10 +324,9 @@ features:
     evidence: https://github.com/aurora-silicon/linux/pull/4430#issuecomment-7432928594
     issue: https://github.com/aurora-silicon/linux/pull/4430
     kernel: 1675a62307d2
-    note: Stock RAW 20/20 repeat verified alongside existing encode/decode. Saved
-      stock leaks empty LAST metadata, omits EOS on both encoder drain paths and keeps
-      decoder sequence across restart (7 failures). Candidate f8c6930a corrected all
-      seven; recheck on a signed release containing the fix.
+    note: 'Signed saved RAW passed 20/20 repeated frames. Signed saved stateful drain/EOS
+      and restart show seven failures. PR #4430 needs a layout-matched candidate rerun
+      before qualifying the fix.'
     state: partial
   reboot:
     aura: 1.0.0b19
