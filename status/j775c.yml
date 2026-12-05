@@ -182,7 +182,12 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
     kernel: 7c5a2a9dbc3b
-    note: '27.2 sys / 27.0 stub: APPLE SSD AP2048Z 1.8T, TRIM enabled, survives s2idle'
+    note: '27.2 sys / 27.0 stub: APPLE SSD AP2048Z 1.8T, TRIM enabled, survives s2idle.
+      Exact Linux #2989 bbbfc796 on J775c passed a 15-second RTC s2idle cycle
+      and verified 256-block fdatasync and O_DSYNC readback before and after
+      wake. FUA remained off on all three write-back namespaces, flush_interval
+      was 0, and the saved boot was restored.
+      https://github.com/aurora-silicon/linux/pull/2989#pullrequestreview-6202628287'
     state: working
   nvram:
     aura: 1.0.0b19-b226aae1
