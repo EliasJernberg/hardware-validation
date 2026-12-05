@@ -1,0 +1,125 @@
+# J316s (MacBook Pro 16" M1 Pro, T6000 / G13S C0, headless) — signed aurora-edge 7.3.0-e8fed796ab67 verification
+# Date: 2026-12-06 06:06-06:13 AEDT (2026-12-05T19:06-19:13Z)
+# Method: guarded one-shot m1n1/edgetry.bin (stage2=1.0.0b19) with matching e8fed796 t6000-j316s.dtb (sha256: fe1f95bb31db8f6a), default cmdline, saved default unchanged
+# Restored: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, Enforcing, failed=0, /boot 616M free, next_entry empty
+
+=== TRIAL BOOT SUMMARY ===
+kernel=7.3.0-e8fed796ab67-47541471300.1-aurora-edge
+stage2=1.0.0b19
+trial=m1n1/edgetry.bin
+selinux=Enforcing
+failed_units=0
+kerr_count=0
+oops=0
+dart_faults=0
+boot_time=59s
+
+=== SUBSYSTEM PROBE (b18row + extra checks, sanitized) ===
+FEAT stage2=1.0.0b19
+FEAT trial=m1n1/edgetry.bin
+FEAT mesa=package mesa-vulkan-drivers is not installed
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+FEAT connectors_connected=0
+FEAT drm_drivers=apple-drm,aurora,
+FEAT dcp_bound=3/3
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard="Apple SPI Keyboard";
+FEAT input_trackpad="Apple SPI Trackpad";"Apple SPI Trackpad Force Click";
+FEAT libinput_internal=Apple SMC power/lid events;Apple SPI Keyboard;Apple SPI Trackpad;Apple SPI Trackpad Force Click;
+FEAT wifi_state=connected
+FEAT wifi_driver=brcmfmac
+FEAT wifi_ping=ok
+FEAT bt=1
+FEAT typec_ports=4
+FEAT typec_partners=3
+FEAT usb_hosts=4
+FEAT usb_devices_nonroot=0
+FEAT tb_domains=1
+FEAT gpu_render_driver=aurora,
+FEAT vulkan_device=Apple M1 Pro (G13S C0)
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=10
+FEAT sound_cards=4
+FEAT sgv2=speakerguardd-v2-seat.path,speakerguardd-v2.service,
+FEAT speakersafetyd=inactive
+FEAT hwmon=14
+FEAT cpus_online=0-9
+FEAT kerr_count=0
+FEAT oops=0
+FEAT dart_faults=0
+
+=== GPU SMOKE (3x Borealis gpubench-vk render.light verify) ===
+  {"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{"kind":"tri"},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":73.4214,"p5":64.2871,"p95":74.6839,"n":5,"samples":[74.94,73.6594,73.4214,69.483,62.9882]},"latency_us":{"unit":"us","better":"lower","median":269.71,"p5":220.668,"p95":332.252,"n":17702},"submit_cpu_us":{"unit":"us","better":"lower","median":33.042,"p5":23.25,"p95":47.875,"n":17702},"record_cpu_us":{"unit":"us","better":"lower","median":6.084,"p5":5.333,"p95":9.581,"n":17702},"gpu_us":{"unit":"us","better":"lower","median":17.666,"p5":16.333,"p95":25.208,"n":11758},"gpu_gap_us":{"unit":"us","better":"lower","median":61.417,"p5":8.083,"p95":73.083,"n":11758},"us_per_submit_timed":{"unit":"us","better":"lower","median":63.8244,"p5":63.3589,"p95":64.1933,"n":3,"samples":[63.8244,64.2343,63.3072]}},"counts":{"submits":17702},"check":{"crc":"28ed7b6d","expected":"28ed7b6d","valid":true},"status":"ok","primary":"us_per_submit"}
+GPU-SMOKE PASS gpubench-vk render.light verify rc=0 gpu=
+  {"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{"kind":"tri"},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":75.2106,"p5":74.0699,"p95":75.3421,"n":5,"samples":[75.3239,74.0083,74.3163,75.2106,75.3466]},"latency_us":{"unit":"us","better":"lower","median":277.335,"p5":257.8811,"p95":343.3769,"n":16703},"submit_cpu_us":{"unit":"us","better":"lower","median":34.459,"p5":23.584,"p95":49.917,"n":16703},"record_cpu_us":{"unit":"us","better":"lower","median":6.209,"p5":5.375,"p95":9.292,"n":16703},"gpu_us":{"unit":"us","better":"lower","median":18.041,"p5":16.709,"p95":25.25,"n":11817},"gpu_gap_us":{"unit":"us","better":"lower","median":61.417,"p5":8.375,"p95":71.333,"n":11817},"us_per_submit_timed":{"unit":"us","better":"lower","median":63.597,"p5":63.1062,"p95":63.743,"n":3,"samples":[63.0517,63.597,63.7592]}},"counts":{"submits":16703},"check":{"crc":"cc211b6e","expected":"cc211b6e","valid":true},"status":"ok","primary":"us_per_submit"}
+GPU-SMOKE PASS gpubench-vk render.light verify rc=0 gpu=
+  {"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{"kind":"tri"},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":63.5809,"p5":62.738,"p95":72.8856,"n":5,"samples":[74.4934,66.454,63.5809,63.5647,62.5313]},"latency_us":{"unit":"us","better":"lower","median":240.085,"p5":217.668,"p95":311.293,"n":18981},"submit_cpu_us":{"unit":"us","better":"lower","median":32.458,"p5":22.875,"p95":47.75,"n":18981},"record_cpu_us":{"unit":"us","better":"lower","median":6,"p5":5.292,"p95":9.208,"n":18981},"gpu_us":{"unit":"us","better":"lower","median":18,"p5":16.541,"p95":25.292,"n":11684},"gpu_gap_us":{"unit":"us","better":"lower","median":62.25,"p5":8.25,"p95":73.75,"n":11684},"us_per_submit_timed":{"unit":"us","better":"lower","median":63.7267,"p5":63.5809,"p95":65.1501,"n":3,"samples":[63.7267,63.5647,65.3083]}},"counts":{"submits":18981},"check":{"crc":"84ebdd72","expected":"84ebdd72","valid":true},"status":"ok","primary":"us_per_submit"}
+GPU-SMOKE PASS gpubench-vk render.light verify rc=0 gpu=
+
+=== S2IDLE (PMU RTC 20s wake) ===
+start 06:11:10 rtc=rtc1 (apple-pmu-rtc) mem_sleep=[s2idle] boot_id=46464593
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 19:11:30 2026
+rtcwake_rc=0 wall=20s success_delta=1 fail_delta=0 last_hw_sleep=
+after: cpus=0-9 connected=0 wifi=wifi:connected
+  k: Dec 06 06:11:10 RyanMBP-Fedora kernel: PM: suspend entry (s2idle)
+  k: Dec 06 06:11:30 RyanMBP-Fedora kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+  k: Dec 06 06:11:30 RyanMBP-Fedora kernel: apple-pmp-report 28e3c0000.pmp_report: memory floor release (suspend) after 612 ms held, valid floor 0 published
+  k: Dec 06 06:11:30 RyanMBP-Fedora kernel: PM: suspend devices took 0.222 seconds
+  k: Dec 06 06:11:30 RyanMBP-Fedora kernel: PM: resume devices took 0.120 seconds
+  k: Dec 06 06:11:30 RyanMBP-Fedora kernel: PM: suspend exit
+SLEEP PASS
+DONE
+
+=== EXTRA RUNTIME CHECKS ===
+UNAME=7.3.0-e8fed796ab67-47541471300.1-aurora-edge
+SELINUX=Enforcing
+FAILED=0
+STAGE2=1.0.0b19
+TRIAL=m1n1/edgetry.bin
+HWRNG=32 bytes
+V4L2_NODES:
+avd (platform:287080000.avd):
+	/dev/video12
+	/dev/media0
+
+Apple ProRes encoder (platform:311000000.video-codec):
+	/dev/video10
+	/dev/video11
+
+FaceTime HD Camera (platform:384000000.isp):
+	/dev/video0
+	/dev/media1
+
+Apple JPEG encoder (platform:409000000.jpeg):
+	/dev/video13
+	/dev/video14
+
+Apple JPEG encoder (platform:409008000.jpeg):
+	/dev/video15
+	/dev/video16
+
+Apple scaler/CSC (platform:40b000000.scaler):
+	/dev/video18
+
+Apple AVE video encoder (platform:40d100000.video-codec):
+	/dev/video17
+ANE_ACCEL=/dev/accel/accel0
+SPEAKERGUARDD=active
+WIFI=
+BT=Controller [mac-redacted] (public)
+	Manufacturer: 0x000f (15)
+	Version: 0x0c (12)
+	Name: [redacted]
+VULKAN=	deviceName         = Apple M1 Pro (G13S C0) 	driverName         = Borealis 	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis 	deviceName         = llvmpipe (LLVM 23.1.6, 128 bits) 	driverName         = llvmpipe 	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3) (LLVM 23.1.6) 
+CPU_MAX=2064000 3228000 3228000 
