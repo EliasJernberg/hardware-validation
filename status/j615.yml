@@ -285,11 +285,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-nvram.log
+    issue: https://github.com/aurora-silicon/linux/issues/4438
     kernel: 1675a62307d2
-    note: asahi-nvram reads 37 variables from the nvram mtd; set startup disk + reboot
-      to macOS/recovery not run (needs a reboot window, hands on Macs without a tether)
-    state: untested
+    note: asahi-nvram reads 37 vars; test var write/readback/delete and bless --next
+      work only with the DT read-only dropped (linux#4438); native macOS did not come
+      up on this lab Mac (2/2, back on Linux by itself)
+    state: partial
   perf-pmu:
     aura: 1.0.0b19
     by: RyanTheTide
