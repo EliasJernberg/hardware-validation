@@ -67,10 +67,14 @@ features:
       candidate suspend failure under Linux #4447.'
     state: working
   cam-privacy-led:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: no LED class device; needs eyes on the indicator during a capture (linux#4111
-      tracks the DT wiring)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-camera-indicator.log
+    issue: https://github.com/aurora-silicon/linux/issues/4111
+    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+    note: 'Saved camera streamed 30/30 frames. Live device tree lacks the ISP indicator
+      phandle and DCP indicator surface. Linux #4448 supplies both in the candidate.
+      Indicator illumination at start and stop still needs visual confirmation.'
     state: untested
   camera:
     aura: 1.0.0b19
