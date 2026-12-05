@@ -177,14 +177,14 @@ features:
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-compute.log
     issue: https://github.com/aurora-silicon/mesa/issues/1652
-    kernel: 1675a62307d2
-    note: default Mesa 36623c0a exposes no ray query / acceleration structure / mesh
-      on G17S (M5 RT merged later in aurora-wip); gpubench rt.rays skips
-    state: broken
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Stub 27.2. Mesh draw CTS 1/1 on default Mesa 36623c0a4a; ray query and
+      RT pipeline unavailable, ray workload skipped. Retest on distro pin containing
+      Mesa #1575 and #1604.'
+    state: partial
   hdmi-cec:
     aura: 1.0.0b19
     by: RyanTheTide
