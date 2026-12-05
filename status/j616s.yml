@@ -283,6 +283,16 @@ features:
     kernel: 1675a62307d2
     note: default source sgv2.mic.j616 records room ambience (-24.5 dBFS over 3 s)
     state: working
+  nfc:
+    aura: 1.0.0b19
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-stockholm-4486.log
+    issue: https://github.com/aurora-silicon/linux/issues/4112
+    kernel: 0745b02ad22c
+    note: 'Matched boot containing merged #4486: apple-stockholm bound at SPMI 7-09
+      and identified NCI 1.0, vendor 0x04 and firmware 41010160. Controller parked
+      off with 0 RF interfaces. RF operation remains unverified.'
+    state: partial
   notch:
     aura: 1.0.0b19
     by: RyanTheTide
