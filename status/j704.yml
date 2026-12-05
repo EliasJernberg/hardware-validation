@@ -310,12 +310,13 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/usb-with-phone.txt
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/phone-data-path.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: an iPhone on a USB-C port brings the xHCI host up (Bus 001 480M root hub,
-      phone at 05ac:12a8 High Speed; Bus 002 10000M root hub). Without any attached
-      device the board shows no USB bus because the host registers only once a partner
-      with a data role attaches
+    note: 'iPhone on a USB-C port: xHCI registers (480M root hub plus 10000M root
+      hub), the phone enumerates at 05ac:12a8, idevicepair validate succeeds and ideviceinfo
+      reads it; ipheth creates enu1c4i2 with the hotspot off. Without an attached
+      data-role partner no host is registered, which is why a charger-only cable shows
+      no bus'
     state: working
   video:
     aura: 1.0.0b19
