@@ -1,0 +1,6 @@
+J615 T8122/H15, 27.2 (26B123), historical Linux #3887 trials. Exact trial 8e51d5949e0a14ac019016ffc003f2d3ad95f15c with its J615 DTB and Aura b18 registered the accelerator, completed 128/128 exact add/multiply at 0 ULP, runtime PM park/wake and two PMU rtc1 s2idle cycles with successful execution after both. Zero DART faults, AVCs and failed units. Saved boot restored.
+Follow-up exact #3887 779176a88ceb reproduced execution, runtime PM and the zero DART-fault result. The author reported one unrelated older speaker-switch test failure on this follow-up.
+Linux #4577 efdc2e4419b0c1154655cf341d7981a7bb0df1fe leaves the J615/J613 DTBs byte-identical against its own parent. These older executions serve as same-SoC controls. The newly enabled J433/J434/J504 boards have no native coverage in these receipts.
+https://github.com/aurora-silicon/linux/pull/3887#issuecomment-7341798119
+https://github.com/aurora-silicon/linux/pull/3887#issuecomment-7367371615
+https://github.com/aurora-silicon/linux/pull/4577#pullrequestreview-6204957519
