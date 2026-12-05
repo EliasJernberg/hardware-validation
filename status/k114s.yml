@@ -455,12 +455,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-speakers-lid.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-sgv2-admission.log
     issue: https://github.com/aurora-silicon/speakerguardd/issues/188
-    kernel: 1675a62307d2
-    note: 'AppleK114 + 6 amps (ISENSE/VSENSE/Fault/Gain) bound; speakerguardd-v2 0.69
-      fail-closed refusal by design (AID49 unqualified: no protected playback row
-      on record), speakers held muted at kernel floor'
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Stub 27.2. AppleK114 audio card is present. SpeakerGuard v2 is enabled
+      but inactive because the AID49 admission condition refuses unqualified playback.
+      Speakers remain muted at the kernel floor. Exact #343 passed on a virtual null
+      sink with physical speakers silent.'
     state: partial
   stub-272:
     by: ORCH5
