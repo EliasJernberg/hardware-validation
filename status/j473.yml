@@ -65,10 +65,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: every cluster reaches >= 95 % of cpuinfo_max under 1-core load and drops
-      at idle (P 3204, E 2424 MHz)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/eaa6727bee4c2706036dd549f46f40457cb7559f/evidence/j473/20261205-m2-cpu-perf-linux-150717.txt
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Stock Balanced, all eight workers: ACC DVFS status E/P 2424/3204 MHz; settled
+      idle 600/660 MHz, 14 samples per phase. Historical native macOS J473 P-clock
+      3204–3242 MHz; different OS build and separate load.'
     state: working
   cpuidle:
     aura: 1.0.0b19
