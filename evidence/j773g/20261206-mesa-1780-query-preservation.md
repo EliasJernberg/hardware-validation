@@ -1,0 +1,3 @@
+# Mesa #1780 Vulkan query preservation on J773g
+
+J773g (M4, G16G B0) tested exact Mesa head `e30e80254bb6ca971eb0ffcf4c62de4c362d1113` against merge base `65c9c7a781c79d387559fc2e044d68054294dfe2` on stock kernel `7.3.0-j773g-w4248` without reboot. Both arms passed timestamp and mixed ready/unwritten query readback and query-copy probes on two runs. Focused Vulkan CTS had 12 passes, eight unsupported cases and zero failures on both arms. Timestamped compute produced valid CRC `8cec83c8` with zero GPU faults. The host query stamps suite covers the waited victim status path. [Paired native receipt](https://github.com/aurora-silicon/mesa/pull/1780#issuecomment-7447828452).
