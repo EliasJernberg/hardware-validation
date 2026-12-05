@@ -434,11 +434,15 @@ features:
       sensor + both enrolled fingers cleanly'
     state: working
   usb:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: no USB device was behind the USB-C ports at sweep time; needs a USB-C device/hub
-      attached (hands)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-usb4-edge.log
+    kernel: 1675a62307d2
+    note: 'Default EDGE 1675a62307d2: 4 xHCI root hubs active (2x 480M + 2x 10000M);
+      USB4 host router (gen 4) + live 20 Gb/s (10.0 Gb/s x2) USB4 link to m3-mba (TB
+      0-1); thunderbolt0 UP LOWER_UP, IPv6 ping6 to peer 5/5 0% loss avg 0.335 ms,
+      0 RX/TX errors.'
+    state: working
   usb-pd:
     aura: 1.0.0b19
     by: RyanTheTide

@@ -1,0 +1,58 @@
+=== 0. TAKE LOCK & CAPTURE SAVED STATE (2026-12-05T22:49:23+11:00) ===
+took m1pro
+took j316s
+SAVED_KREL=7.3.0-1675a62307d2-47318133913.1-aurora-edge BOOTBIN_SHA=e8c40edf428a2af74e158cd961721ec2e35de34e474875fb10507a928d7c6123 CUSTOMCFG_SHA=74583e6eb335f24491f6d21b5e30bc42b21f498df6aabf1606f7fc36d7ee6424
+=== PART 1: DEFAULT EDGE USB4 / USB-C DATA CHECK (USERSPACE, NO REBOOT) ===
+M1709_TAR=NONE
+--- DEFAULT EDGE USB & THUNDERBOLT/USB4 INVENTORY (7.3.0-1675a62307d2-47318133913.1-aurora-edge) ---
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+TB_DEV 0-0 gen=4 vendor='Apple Inc.' device='iOS' rx=x tx=x
+TB_DEV 0-1 gen= vendor='Linux' device='m3-mba' rx=10.0 Gb/sx2 tx=10.0 Gb/sx2
+TB_DEV 0-1.0 gen= vendor='' device='' rx=x tx=x
+TB_DEV domain0 gen= vendor='' device='' rx=x tx=x
+thunderbolt0     UP             02:0c:6d:49:50:6a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+6: thunderbolt0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx020c6d49506a
+    inet6 fe80::2a9:6fc7:45f4:12e9/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+fe80::ea0c:51c1:9cd9:cb2d lladdr 02:cb:67:4c:7b:65 STALE 
+PING ff02::1%thunderbolt0 (ff02::1%thunderbolt0) 56 data bytes
+64 bytes from fe80::2a9:6fc7:45f4:12e9%thunderbolt0: icmp_seq=1 ttl=64 time=0.142 ms
+64 bytes from fe80::2a9:6fc7:45f4:12e9%thunderbolt0: icmp_seq=2 ttl=64 time=0.145 ms
+64 bytes from fe80::2a9:6fc7:45f4:12e9%thunderbolt0: icmp_seq=3 ttl=64 time=0.074 ms
+
+--- ff02::1%thunderbolt0 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2047ms
+rtt min/avg/max/mdev = 0.074/0.120/0.145/0.032 ms
+fe80::ea0c:51c1:9cd9:cb2d lladdr 02:cb:67:4c:7b:65 STALE 
+USB4_PEER_LL=fe80::ea0c:51c1:9cd9:cb2d
+PING fe80::ea0c:51c1:9cd9:cb2d%thunderbolt0 (fe80::ea0c:51c1:9cd9:cb2d%thunderbolt0) 56 data bytes
+64 bytes from fe80::ea0c:51c1:9cd9:cb2d%thunderbolt0: icmp_seq=1 ttl=64 time=0.354 ms
+64 bytes from fe80::ea0c:51c1:9cd9:cb2d%thunderbolt0: icmp_seq=2 ttl=64 time=0.345 ms
+64 bytes from fe80::ea0c:51c1:9cd9:cb2d%thunderbolt0: icmp_seq=3 ttl=64 time=0.339 ms
+64 bytes from fe80::ea0c:51c1:9cd9:cb2d%thunderbolt0: icmp_seq=4 ttl=64 time=0.267 ms
+64 bytes from fe80::ea0c:51c1:9cd9:cb2d%thunderbolt0: icmp_seq=5 ttl=64 time=0.370 ms
+
+--- fe80::ea0c:51c1:9cd9:cb2d%thunderbolt0 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4087ms
+rtt min/avg/max/mdev = 0.267/0.335/0.370/0.035 ms
+6: thunderbolt0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+    link/ether 02:0c:6d:49:50:6a brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast           
+          4845      43      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+          8037      46      0      16       0       0 
+    altname enx020c6d49506a
+=== PART 2: AURA #653 (551fdd3b5436) STAGE 2 ONE-SHOT REGRESSION ===
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError: unexpected fdt offset 1017017
+released j316s
+released m1pro
