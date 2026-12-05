@@ -1,0 +1,5 @@
+# Aurora Lily #87 grouped MoE retest on J616s
+
+The author reports 16/16 selected Vulkan tests on J616s (M4 Pro, T6040, Borealis) at `778e24e99e90d620d189ac4af9ffff5936ef7cbf`. The set includes all eight grouped quant types, 32- and 64-row expert tiles, partial output columns and the updated finite Q8_0 replay case. The report does not specify a kernel build ID. [Exact-head author report](https://github.com/aurora-silicon/aurora-lily/pull/87#issuecomment-7443964554).
+
+Three paired Inkling-2-Mini-native runs with 512 prefill tokens, 64 decode tokens and no draft tokens reported median prefill of 400.6 tokens/s at this head and 302.2 tokens/s on the dense parent `874af14d`. The author reports byte-identical 64-token greedy output. The separate finite NVFP4 accumulator case identified during review has no native result. [Benchmark results](https://github.com/aurora-silicon/aurora-lily/pull/87), [retest summary](https://github.com/aurora-silicon/aurora-lily/pull/87#issuecomment-7443964554).
