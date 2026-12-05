@@ -578,12 +578,12 @@ features:
     state: working
   wifi:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-e8fed796.log
-    kernel: e8fed796ab67
-    note: Released Edge boot 9cd45c69. Stock wld0 associated and routed 2/2 gateway
-      pings.
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7444541215
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: Stock wld0 associated and reached its IPv4 gateway 2/2 with zero packet
+      loss on signed Edge boot 415f1e2d.
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
