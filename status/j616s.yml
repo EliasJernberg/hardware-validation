@@ -380,14 +380,12 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7440798749
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7.log
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: fbafeabe9f58
-    note: 'Full B19 journal for boot 1d1d7795: RTC1 1/2, four right DWC3 core-init
-      -110 errors and cable revalidation failure before first suspend, next reset
-      +0.450 s after first wake, then genpd_prepare abort. B20 477cea845a53 passed
-      2/2 with no matching USB errors through +6.391 s in the retained post-wake journal.
-      B19 remains the positive reproduction.'
+    kernel: 060733e7bbc7
+    note: Signed 060733e7 boot c0bdab2a passed both named PMU RTC wakes with USB4
+      peer and a quiet 20-second right-port and SIO window. The earlier B19 right
+      DWC3 reproduction remains open.
     state: partial
   scaler:
     aura: 1.0.0b19
