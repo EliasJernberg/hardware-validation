@@ -351,6 +351,17 @@ features:
     note: apple_sep xart_guard=1, 0 refused, enrolled identity restored, survives
       deep sleep (xART diff 0)
     state: working
+  touchid-lid-disable:
+    aura: 1.0.0b19-g647f1d5a
+    by: satchlj
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j613/20261205-touchid-lid-disable.log
+    kernel: 5bce6852512b
+    note: 'libfprint-aurora 1.94.100-11 / fprintd-aurora 1.94.5-6: inhibited uinput
+      SW_LID=1 hides Apple SEP fingerprint sensor (LidClosed=true, fprintd-list: No
+      devices available); SW_LID=0 restores sensor and enrolled right-index-finger
+      cleanly'
+    state: working
   usb:
     aura: 1.0.0b18-g16648d69
     by: satchlj
