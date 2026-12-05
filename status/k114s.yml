@@ -203,12 +203,11 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-test-rows-b-mesa.log
     kernel: 1675a62307d2
-    note: 'Saved Borealis G17S B1: Vulkan benchmark sweep 120–144/144 valid and ray
-      fixture 24/24 bit-exact, zero GPU faults. Saved #4462 residency selftest 9 pass,
-      0 fail, 3 skip with opt-in reclaim/cache drop. Separate batch5 c1c4d8a2646e
-      with Aura b19 tested merged #3644 and #4464: CRC matched, 10/10 short-lived
-      clients, 3/3 post-SIGKILL render verifications, zero GPU/DART faults. https://github.com/aurora-silicon/linux/pull/3644#issuecomment-7436842703
-      https://github.com/aurora-silicon/linux/pull/4464#issuecomment-7436842473'
+    note: 'Saved Borealis G17S B1: Vulkan 120–144/144 valid and ray fixture 24/24
+      bit-exact, zero GPU faults. Saved #4462: 9 pass, 0 fail, 3 skip with opt-in
+      reclaim/cache drop. Separate Aura b19 batch5 covered merged #3644/#4464. Batch10
+      7d38c457b9b2 with #4512 1e88c7bfab43 passed compute CRC, 20/20 Vulkan client
+      churn and 3/3 post-kill checks with zero GPU/DART faults. https://github.com/aurora-silicon/linux/pull/4512#issuecomment-7438231989'
     state: working
   gpu-neural:
     aura: 1.0.0b19
