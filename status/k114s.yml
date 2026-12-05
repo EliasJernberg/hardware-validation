@@ -464,15 +464,15 @@ features:
   sensors-aop:
     aura: 1.0.0b19
     by: MAC-K114S
-    date: '2026-12-05'
+    date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/linux/pull/4441#issuecomment-7437615590
     issue: https://github.com/aurora-silicon/linux/issues/4110
     kernel: c14a147e039b7e1df42d49ea62664a2070b205c7
-    note: 'Exact #4441 guarded one-shot: one accelerometer and one gyroscope, both
-      100 Hz, all three calibration properties each, 18/18 raw axis reads. Static
-      acceleration 9.775–9.786 m/s². Saved control showed neither motion device. Prior
-      saved ALS and color temperature worked; lid angle and devmotion6 remain open,
-      and controlled tilt/rotation remains pending.'
+    note: 'Merged #4441 as 80e614ffc62e. Exact guarded one-shot: accelerometer and
+      gyroscope at 100 Hz, all three calibration properties each, 18/18 raw axis reads,
+      static acceleration 9.775–9.786 m/s². Saved control showed neither motion device,
+      while saved ALS and color temperature worked. Lid angle, devmotion6 and controlled
+      tilt/rotation remain open.'
     state: partial
   sep:
     aura: 1.0.0b19
