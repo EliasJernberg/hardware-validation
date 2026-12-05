@@ -176,14 +176,17 @@ features:
     state: working
   jpeg:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: 1675a62307d2
-    note: hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg
-      nodes are encoders, no hardware decode (linux#4101)
-    state: partial
+    by: NEO-GREEN
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-jpeg-decode-stock.log
+    issue: https://github.com/aurora-silicon/linux/issues/4465
+    kernel: f5f6446c0265
+    note: 'Hardware JPEG decode on the stock EDGE (linux#4160): both T8140 engines
+      decode 21/21 baseline JPEGs (4:2:0/4:2:2/4:4:4/grey, odd sizes, 4K, restart
+      markers) at max error 1 vs ffmpeg; HW encode->HW decode round trip OK; GStreamer
+      v4l2jpegdec (rank 257) OK; malformed/progressive/4:1:1 refused cleanly. Known
+      gap: vertical chroma factor 2 (ffmpeg''s 2x2/1x2 4:2:2) refused (#4465).'
+    state: working
   mic-lid-disconnect:
     aura: 1.0.0b19
     by: RyanTheTide
