@@ -125,10 +125,14 @@ features:
     note: needs an external monitor with speakers attached and a listen or capture
     state: untested
   ext-display:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: no external monitor attached at sweep time; needs a USB-C/TB monitor (hands)
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-ext-display.log
+    kernel: f5f6446c0265
+    note: 'MSI over USB-C DP: 2560x1440 @ 144 Hz, HDR (BT2020, 12 bpc); Neo drives
+      one external display (Ryan confirmed on the panel)'
+    state: working
   gpu:
     aura: 1.0.0b19
     by: RyanTheTide
