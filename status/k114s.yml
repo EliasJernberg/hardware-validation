@@ -617,14 +617,15 @@ features:
     state: working
   video-enc:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-stock-ave.log
     issue: https://github.com/aurora-silicon/linux/issues/4105
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: 'Stub 27.2. Stock AVE 6/6: H.264 Baseline and High, HEVC Main and Main 10,
       with 4K H.264/HEVC Main. Each software-decoded 12/12 frames with no errors,
-      Y-PSNR 35.84–42.14 dB. No T6050 MCTF device.'
+      Y-PSNR 35.84–42.14 dB. No T6050 MCTF device.. Batch9 0745b02ad22c carries #4508
+      4409cbe5. AVE probed H.264/HEVC without errors and the saved boot was restored.
+      No native MCTF format negotiation or GStreamer routing was exercised. https://github.com/aurora-silicon/linux/pull/4508#issuecomment-7438027694'
     state: partial
   vrr:
     aura: 1.0.0b19
