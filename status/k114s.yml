@@ -70,11 +70,11 @@ features:
     state: untested
   camera:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: apple-isp NV12 capture (v4l2 + gst), rc 0
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
+    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
+    note: Stub 27.2. Guarded public Edge, Apple ISP completed a 30-frame NV12 1920x1080
+      stream to GStreamer fakesink.
     state: working
   center-stage:
     aura: 1.0.0b19
