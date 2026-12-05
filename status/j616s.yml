@@ -147,13 +147,13 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge0607-deep.log
+    evidence: https://github.com/aurora-silicon/linux/issues/4581#issuecomment-7444678287
     issue: https://github.com/aurora-silicon/linux/issues/4581
-    kernel: 060733e7bbc7
-    note: 'S2R support merged in #2215. Public Edge with #2989/#4521, rtc1 deep 0/1
-      on 7265b543: pre-commit SIO readiness refusal despite runtime suspended (-16),
-      followed by right DWC3 -110 on unwind. USB4 re-enumerated at +6.884 s. Saved
-      return verified.'
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: 'Published signed Edge boot 56dd9d85 selected deep mode and PMU RTC1 with
+      runtime-suspended SIO. First entry refused before commit (0 successful, 1 failure,
+      errno -16). Right DWC3 recovery returned -110 during unwind, USB4 recovered
+      and was present at 20 s. Isolated #4583 native row pending.'
     state: partial
   display:
     aura: 1.0.0b19
