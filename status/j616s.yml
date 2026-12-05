@@ -538,13 +538,11 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4598#issuecomment-7444395293
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-854a-media.log
     kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
-    note: 'Signed Edge e28c0258 stock GStreamer 1.28.9 H.264, HEVC and VP9 each decoded
-      60/60 byte-identical frames using the original I420-only pipeline, with zero
-      scoped AVD/IOMMU errors. Closed #4598 traced size-constrained tests to coded
-      640x368 versus visible 640x360 caps. Adding videoscale passed all four codecs
-      on saved Nightly .2.'
+    note: 'On boot 104acc2b the maintained I420-only stock GStreamer hardware runner
+      decoded H.264, HEVC and VP9 at 60/60 byte-identical frames each. Zero scoped
+      AVD/IOMMU errors. The earlier pinned-size diagnosis is closed in #4598.'
     state: working
   video-enc:
     aura: 1.0.0b19
