@@ -375,13 +375,12 @@ features:
     state: partial
   s2idle:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-s2idle.log
-    kernel: 1675a62307d2
-    note: 'rtcwake -d rtc0 -m freeze -s 10 (macsmc-rtc IRQ 104 2->3): suspend_stats
-      success=1 fail=0, dcp_poweroff/poweron ok (suspend 0.124 s, resume 0.456 s),
-      same boot_id, eDP-1+DP-2+Wi-Fi+dock Ethernet back, 0 Oops/WARN'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
+    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
+    note: Stub 27.2. Guarded public Edge, apple-pmu-rtc by name with a 14 s alarm.
+      Same boot after 16 s, success +1 and failure +0. eDP and DP-2 recovered. Wi-Fi
+      gateway responded on retry.
     state: working
   scaler:
     aura: 1.0.0b19
