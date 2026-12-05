@@ -1,0 +1,67 @@
+=== TARGETED (k114s, k-batch23, 7.3.0-trb-b23, 56f34c4c8016) ===
+=== BATCH23 TARGETED (k114s) ===
+UNAME=7.3.0-trb-b23
+MODEL=Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026)
+BOOT_ID=90526c4b-1c12-4e33-908d-f2f23bcaa39c
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4558 GPU / G17 / G18 feature & compute+render bench ---
+[    2.766617] aurora 2300000000.gpu: Probing...
+[    2.766633] aurora 2300000000.gpu: GPU ID registers: 0xb031100 0xb0a00 0x11020a 0x40404 0x1320311 0x400c1809
+[    2.766649] aurora 2300000000.gpu: Core masks: [
+[    2.766667] aurora 2300000000.gpu: GPU ID registers: 0xb031100 0xb0a00 0x11020a 0x40404 0x1320311 0x400c1809
+[    2.766682] aurora 2300000000.gpu: Core masks: [
+[    2.767686] aurora 2300000000.gpu: GPU firmware build: 26B8125 for T6050 G17S, primary then secondary
+[    2.767688] aurora 2300000000.gpu: GPU firmware: 27.2 (26B8125), G17S
+[    2.767741] aurora 2300000000.gpu: GPU idle power-off delay: 2 ms
+[    2.767832] aurora 2300000000.gpu: MMU: Initializing...
+[    2.767847] aurora 2300000000.gpu: MMU: Initializing kernel page table
+[    2.767848] aurora 2300000000.gpu: MMU: Creating kernel page tables
+[    2.767857] aurora 2300000000.gpu: MMU: Kernel page tables created
+[    2.767859] aurora 2300000000.gpu: MMU: Initializing TTBs
+[    2.767860] aurora 2300000000.gpu: MMU: initialized
+[    2.768676] aurora 2300000000.gpu: RTKit: Initializing (protocol version 12)
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":2688.172,"p5":2631.5789,"p95":2688.172,"n":5,"samples":[2688.172,2688.172,2688.172,2631.5789,2631.5789]},"latency_us":{"unit":"us","better":"lower","median":2629.131,"p5":2615.882,"p95":2726.2346,"n":469},"submit_cpu_us":{"unit":"us","better":"lower","median":8.625,"p5":5.292,"p95":34.16,"n":469},"record_cpu_us":{"unit":"us","better":"lower","median":4.042,"p5":2.917,"p95":11.4416,"n":469},"gpu_us":{"unit":"us","better":"lower","median":2541.504,"p5":2533.9072,"p95":2549.152,"n":285},"gpu_gap_us":{"unit":"us","better":"lower","median":87.968,"p5":83.392,"p95":114.0608,"n":285},"us_per_submit_timed":{"unit":"us","better":"lower","median":2631.5789,"p5":2631.5789,"p95":2631.5789,"n":3,"samples":[2631.5789,2631.5789,2631.5789]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":771.3792,"p5":771.3792,"p95":787.968,"n":5,"samples":[771.3792,771.3792,771.3792,787.968,787.968]}},"counts":{"submits":469},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":2551.0204,"p5":2551.0204,"p95":2572.0598,"n":5,"samples":[2551.0204,2551.0204,2551.0204,2577.3196,2551.0204]},"latency_us":{"unit":"us","better":"lower","median":10211.769,"p5":10176.6442,"p95":10241.9292,"n":489},"submit_cpu_us":{"unit":"us","better":"lower","median":5.602,"p5":5.083,"p95":21.8012,"n":489},"record_cpu_us":{"unit":"us","better":"lower","median":3.417,"p5":2.834,"p95":6.3828,"n":489},"gpu_us":{"unit":"us","better":"lower","median":2540.992,"p5":2530.7136,"p95":2556.5248,"n":293},"gpu_gap_us":{"unit":"us","better":"lower","median":18.048,"p5":14.688,"p95":19.9488,"n":293},"us_per_submit_timed":{"unit":"us","better":"lower","median":2551.0204,"p5":2551.0204,"p95":2574.6897,"n":3,"samples":[2577.3196,2551.0204,2551.0204]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":812.8512,"p5":806.2157,"p95":812.8512,"n":5,"samples":[812.8512,812.8512,812.8512,804.5568,812.8512]}},"counts":{"submits":489},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":20.3087,"p5":18.3671,"p95":20.5488,"n":5,"samples":[18.112,19.3874,20.5677,20.4733,20.3087]},"latency_us":{"unit":"us","better":"lower","median":76.368,"p5":47.4107,"p95":118.903,"n":63374},"submit_cpu_us":{"unit":"us","better":"lower","median":1.363,"p5":0.792,"p95":3.917,"n":63374},"record_cpu_us":{"unit":"us","better":"lower","median":1.041,"p5":0.75,"p95":1.958,"n":63374},"gpu_us":{"unit":"us","better":"lower","median":9.44,"p5":4.416,"p95":12.224,"n":34756},"gpu_gap_us":{"unit":"us","better":"lower","median":10.24,"p5":10.016,"p95":27.464,"n":34756},"us_per_submit_timed":{"unit":"us","better":"lower","median":21.4169,"p5":21.3922,"p95":21.8872,"n":3,"samples":[21.3895,21.9394,21.4169]}},"counts":{"submits":63374},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":8928.5714,"p5":8928.5714,"p95":9193.1217,"n":5,"samples":[8928.5714,8928.5714,8928.5714,8928.5714,9259.2593]},"latency_us":{"unit":"us","better":"lower","median":35664.151,"p5":35628.9541,"p95":37199.7329,"n":139},"submit_cpu_us":{"unit":"us","better":"lower","median":8.875,"p5":5.5,"p95":33.1011,"n":139},"record_cpu_us":{"unit":"us","better":"lower","median":3.583,"p5":3.1637,"p95":14.1159,"n":139},"gpu_us":{"unit":"us","better":"lower","median":9290.752,"p5":8906.72,"p95":9294.656,"n":81},"gpu_gap_us":{"unit":"us","better":"lower","median":12.192,"p5":10.88,"p95":13.76,"n":81},"us_per_submit_timed":{"unit":"us","better":"lower","median":9259.2593,"p5":9259.2593,"p95":9259.2593,"n":3,"samples":[9259.2593,9259.2593,9259.2593]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":3.7159,"p5":3.6097,"p95":3.7159,"n":5,"samples":[3.7159,3.7159,3.7159,3.7159,3.5832]}},"counts":{"submits":139},"status":"ok","primary":"us_per_submit"}
+COMPUTE_CLIENT_CHURN=10/10
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4561 ANE & #4559 AVE probe ---
+[    7.504652] apple-ave 2283100000.video-encoder: firmware build 26B8125 (TEXT 0x158000 CRC 1e27a926, DATA 0x134000)
+[    7.558937] platform 508000000.neural-processor: H17 ANE: firmware 27.2 26B123/26B8125, TEXT code sha256 8d552dcd27c4f539e89a285c5af893849ab8ae2e3efffed0aba8944e44e431a8 (code pin)
+[    7.563458] platform 508000000.neural-processor: H17 ANE: loader hand-off verified; starting the engine
+[    7.563986] ane_t6021 508000000.neural-processor: H17 ANE: bound; ANE_SYS held until the bring-up owns it
+[    7.564266] ane_t6021 508000000.neural-processor: ANE probe: raw-boot evidence and cold child power verified; no writes
+[    7.566769] ane_t6021 508000000.neural-processor: [drm] H17 accel node ready (ABI 3, programs switch within one firmware boot)
+[    7.566782] ane_t6021 508000000.neural-processor: H17 ANE: accel node ready; firmware starts on the first request
+[    7.566834] ane_t6021 508000000.neural-processor: H17 ANE: DARTs off before ANE_SYS: streams were 0xffff 0xffff 0xffff, PMGR 0x3ff
+  video14: apple-ave
+  video16: avd
+--- Display + s2idle (skipped on k114s) ---
+  card1-DP-2: status=connected enabled=enabled top=1920x1080
+  card1-DP-6: status=connected enabled=enabled top=2560x1440
+  card1-eDP-1: status=connected enabled=enabled top=3024x1986
+  card2-HDMI-A-2: status=connected enabled=disabled top=1920x1080
+S2IDLE=SKIPPED_k114s
+--- kernel err summary ---
+[    4.043775] apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    5.176672] apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+[    5.919337] apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    7.037228] apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+[    7.862669] dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+[   10.802843] pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+[   10.810045] snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.822308] nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+[   11.876124]  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile
+=== BATCH23 TARGETED DONE (k114s) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+Dec 06 03:47:30 k114s kernel: apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+Dec 06 03:47:31 k114s kernel: apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+Dec 06 03:47:32 k114s kernel: apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+Dec 06 03:47:33 k114s kernel: apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+Dec 06 03:47:34 k114s kernel: dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+Dec 06 03:47:37 k114s kernel: pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 06 03:47:37 k114s kernel: snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+Dec 06 03:47:37 k114s kernel: nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 06 03:47:38 k114s kernel:  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile
