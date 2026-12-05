@@ -376,13 +376,14 @@ features:
     state: working
   s2idle:
     aura: 1.0.0b19
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-8f4ed479.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-b9462df5.log
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: 8f4ed4792bda
-    note: Exact Edge 8f4ed479 two PMU RTC cycles passed. B17 native also passed a
-      20s post-wake observation with the USB4 peer present. The prior signed B16 right
-      DWC3 reset 8.86s after wake remains open.
+    kernel: b9462df52582
+    note: Signed Namespace main artifact boot 9808dd07, two named-PMU wakes and 20-second
+      delayed read, USB4 peer present. Zero SIO, DWC3 or cable errors in this setup.
+      Intermittent right DWC3 after wake remains open from signed B16.
     state: partial
   scaler:
     aura: 1.0.0b19
