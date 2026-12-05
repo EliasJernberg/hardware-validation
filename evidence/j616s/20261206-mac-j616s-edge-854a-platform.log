@@ -1,0 +1,10 @@
+2026-12-06 AEDT, MacBook Pro 16-inch M4 Pro (J616s).
+Signed published Edge 854a9a065827d9ed5f2c6d4321747be2fe0778ab, kernel 7.3.0-854a9a065827-47551906926.1-aurora-edge.
+Trial boot 0639189d-8015-462b-bab5-7d12eda0cd29, Aura 1.0.0b19. Both board DTBs and all nine published assets verified. The normalized command line matched the saved install.
+
+While awake, Apple SIO AES-CBC-128 and CPU AES both decrypted the same 64 KiB input byte-for-byte after independent dm-crypt writes. The two ciphertext hashes matched. The loop devices, mappings, scratch data and test-loaded module were cleaned up.
+The installed aurora-power-budget 0.1.13-10 and tuned-ppd 2.28.0-1 drove Apple CLPC through balanced, low-power and performance. Power Saver limited both P clusters to 2868 MHz. Balanced and Performance restored both to 4512 MHz. The E cluster remained at 2592 MHz. The original desktop and CLPC Performance settings were restored and verified.
+The published Edge read back stock NVMe FUA=0 and flush_interval=0. The temporary-file I/O check below was performed on the saved install.
+
+Signed saved Nightly .2 kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, Aura 1.0.0b19, boot 92a773d3-47f8-401a-b70a-83221984ae47. The original GRUB default and both Stage 2 hashes matched. Next entry was empty and trial files removed. GDM, SpeakerGuard v2 and USB4 were present, SELinux Enforcing, zero failed units. Keyboard 0 and Mutter mode 3.
+On that saved boot, wrote a temporary 8 MiB file with direct I/O and fsync on the NVMe-backed Btrfs filesystem. Direct readback returned the same SHA-256. All five device counters were zero before and after, the fixture was removed and the saved boot ID matched before and after.
