@@ -41,9 +41,9 @@
 | Boot NVRAM: set startup disk, reboot to macOS / recovery | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Neural Engine | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-ane-hdmi-audio.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-media-parity.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | AV1 hardware decode (M3 / A18 Pro and later) | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-media-parity.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | JPEG encode + decode (hardware) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4101) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | ProRes encode + decode (hardware) | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-prores.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -61,14 +61,13 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558809) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [⚠️](https://browser.geekbench.com/v6/compute/7003049) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-30 of 332 applicable cells working (3 not applicable).
+31 of 332 applicable cells working (3 not applicable).
 
 ## Not working / partial
 
 - ⚠️ **j473** Wi-Fi: brcmfmac scans 14 APs; not associated here (this Mac runs on Ethernet). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs association (this Mac runs on Ethernet; 12-05 wld0 not associated) (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log)
 - ⚠️ **j473** Bluetooth: controller powered, scan sees 42 devices; no pairing in this check. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a pairing row (12-05 scan sees devices on 1675a623) (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log)
 - ❌ **j473** Deep sleep (SoC off) + wake: main 1675a623 + LAB notes: commit completes (note 0x7c), never wakes, WD2 60 s reset; stays s2idle by default (https://github.com/aurora-silicon/linux/issues/4226)
-- ⚠️ **j473** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: H.264 enc 55.4 dB; HEVC enc 43.2 dB aligned but 62 frames for 60 inputs (duplicate pts). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs an encode quality row (the 12-05 sweep encoded fine, rc 0, but its PSNR harness was not trustworthy) (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log)
 - ⚠️ **j473** JPEG encode + decode (hardware): hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg nodes are encoders, no hardware decode (linux#4101) (https://github.com/aurora-silicon/linux/issues/4101)
 - ❌ **j473** HDMI-CEC (/dev/cec0): no /dev/cec0 on the HDMI port (Acer connected) (https://github.com/aurora-silicon/linux/issues/4117)
 - ⚠️ **j473** Geekbench 6 GPU (Vulkan + OpenCL): GB 6.7.1 Vulkan ok on default Mesa d4ad4a4dce (7003049) + gpubench VK/GL + vkQuake 1.37 (135-140 fps raster / 102-110 fps ray_query) + mesa#1654/#1655 A/B (0 GPU faults). OpenCL 12-05: GB6 'OpenCL is not available': rusticl (mesa-aurora 26.3.0-30 on this Mac) lists no asahi device even with RUSTICL_ENABLE=asahi (llvmpipe works); the repo has -38 pending here, re-test after the update (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log) (https://browser.geekbench.com/v6/compute/7003049)
