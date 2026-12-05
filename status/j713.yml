@@ -266,9 +266,10 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-mac-j713-default.log
     kernel: 1675a62307d2
-    note: Stub 27.2. Live nvram MTD flags 0xc00 include write admission; earlier read
-      returned 34 variables. One-shot macOS round trip and saved-default verification
-      still required.
+    note: Stub 27.2. Live MTD flags 0xc00. A copy-only dry run selected Macintosh
+      HD for next boot and preserved Aurora Fedora Remix as the persistent selector
+      (162 bytes changed, zero 0-to-1 bytes). The only macOS selector is enrolled
+      for hypervisor boot. Stock macOS boot and return remain untested.
     state: untested
   perf-pmu:
     aura: 1.0.0b19
