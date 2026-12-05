@@ -291,14 +291,13 @@ features:
     state: partial
   sensors-aop:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log
-    issue: https://github.com/aurora-silicon/linux/issues/4110
-    kernel: 1675a62307d2
-    note: aop-sensors-als in_illuminance_input live (47.7 lux); no accel/gyro/lid-angle
-      devices exposed
-    state: partial
+    by: NEO-GREEN
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-sensors-aop.md
+    kernel: f5f6446c0265
+    note: ALS works (aop-sensors-als, 619 lux live); the J700 AOP has no accel/gyro/lid-angle
+      service (ADT lists only als; firmware announces only als + audio), lid via SMC
+    state: working
   sep:
     aura: 1.0.0b19
     by: RyanTheTide
