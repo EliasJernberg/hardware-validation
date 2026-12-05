@@ -1,0 +1,3 @@
+# Mesa #1776 sparse descriptor and bindless UBO preservation on J773g
+
+J773g (M4, G16G B0) compared exact Mesa head `5af3fca8a27b5a9e42af5a6ec6db020af31f7684` with merge base `65c9c7a781c79d387559fc2e044d68054294dfe2` on stock kernel `7.3.0-j773g-w4248` without reboot. Both arms passed two runs of the three-set sparse descriptor compute workload with zero mismatches in 64 lanes (CRC `d61a9c9e`). Both passed 16/16 descriptor-indexing CTS cases and produced valid bindless UBO render CRC `57e7bedd`, with no GPU faults. The native workload covers descriptor preservation. Host tests cover invalid layout preflight. [Native receipt](https://github.com/aurora-silicon/mesa/pull/1776#issuecomment-7447788812).
