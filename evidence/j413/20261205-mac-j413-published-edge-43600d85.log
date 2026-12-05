@@ -45,3 +45,9 @@ Saved and running 7.3.0-1675a62307d2-47318133913.1-aurora-edge, Aura 1.0.0b19, s
 Owned trial kernel, entry, ESP candidate and camera scratch absent.
 
 The stock pair remains affected after deep sleep, Linux #4370. Public Aura is separately gated by #588 and fleet validation.
+
+Dated Linux Edge also published: https://github.com/aurora-silicon/linux/releases/tag/aurora-edge-20261205-1000
+
+Annotated tag 588fa194d884ebbbe7d4a2f8f5aed2961965c481 resolves to 43600d85f38649ddb648d8b4163da0f4d629f173.
+
+All nine dated asset names and SHA256 values match the attested rolling Linux Edge release. The dated release text records the tested Aura version and digest prefix. Its downloadable assets are the Linux kernel set.
