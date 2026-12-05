@@ -77,3 +77,18 @@ saved_kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot=5cfe53aa-1190-4dc
 [/dev/nvme0n1p6].corruption_errs  0
 [/dev/nvme0n1p6].generation_errs  0
 Both original Stage 2 hashes, saved GRUB entry, empty next entry, absence of trial files, USB4 peer and night mode passed. Lease released.
+
+Published Edge asset identity (2026-12-06T04:02:07+11:00)
+The public aurora-edge tag and release notes identify source 060733e7bbc7e5b03dc65d88ca9916bb9ee244bc.
+Every public asset matched the hardware-tested Namespace artifact 15942118328 in SHA-256 and byte length. The two booted DTBs and signed kernel/modules came from this exact artifact. All 12 smoke shards and the aggregate check passed.
+0b09d47c1bce42c85e80942be5fb07d849bc490dc4860a06cdc83b021ba6c0b3  Image-7.3.0-060733e7bbc7-47534384754.1-aurora-edge.gz
+88ec378d6db9bdbe911f821835fcd61e8bd3fc1bd202e9a475701aa9b5f74c7d  SHA256SUMS
+4b9d049b83d9e8a18309dffad57013eed785341e16c814ab8a426558f48f4450  System.map-7.3.0-060733e7bbc7-47534384754.1-aurora-edge
+a0f67aa00c43edf1fc158f5e66d39291b85e0448f1d9f6c9f4e4eeedfff0ba57  config-7.3.0-060733e7bbc7-47534384754.1-aurora-edge
+fc234266ac5bb0cef210c251f3d08a473afd745a7336fc384c3609dbb334e5f8  dtbs-7.3.0-060733e7bbc7-47534384754.1-aurora-edge.tar.zst
+8964aac544872943ff62a2d8edb2cc994609557b33ea438918969259fa088604  kernel.release
+d0541d426a4b2702718f75a29b1f102d58e3db0fda95e2b4f235fbb569b65c4e  module-signing-cert-7.3.0-060733e7bbc7-47534384754.1-aurora-edge.der
+1a897e40d25420ef1e12b38b9264c9269e15415a7357b0329575a39df313f168  modules-7.3.0-060733e7bbc7-47534384754.1-aurora-edge.tar.zst
+c28fd5353c599b8af7cb6ef6042aaba953401c6f7dc28f0d499066e89c0d455c  source.commit
+https://github.com/aurora-silicon/linux/releases/tag/aurora-edge
+https://github.com/aurora-silicon/linux/actions/runs/47534384754
