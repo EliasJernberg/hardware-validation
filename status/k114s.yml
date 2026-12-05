@@ -149,11 +149,11 @@ features:
     state: untested
   ext-display:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'DP-2 (USB-C): Acer QG270 S3 enabled at 1920x1080 (modes to 180 Hz)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
+    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
+    note: Stub 27.2. Guarded public Edge, Acer DP-2 enabled at 1920x1080 before and
+      after PMU RTC s2idle.
     state: working
   ext-display-max:
     by: RyanTheTide
