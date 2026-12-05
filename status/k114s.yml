@@ -290,13 +290,13 @@ features:
     state: untested
   mics:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: HPAI "Microphone Array" 3-channel raw capture, all channels live (-52 to
-      -56 dBFS ambient); no desktop session at the time, so the sgv2 default source
-      was not checked
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-microphone.log
+    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+    note: Saved desktop default source is the internal HPAI multichannel input on
+      ALSA card 0. Captured 40960 PipeWire frames and 96000 raw ALSA frames at 48
+      kHz, 3 channels, native FLOAT_LE. All channels showed nonzero ambient signal.
+      No samples retained. Lid disconnect is separate.
     state: working
   mte:
     aura: 1.0.0b19
