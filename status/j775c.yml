@@ -39,7 +39,11 @@ features:
       0 rejected compute metadata, 0 GPU/MMU faults; candidate Linux #4450 a073c636, exact tree
       e8769658, ran four-boot J775c BAAB, Vulkan smoke 8/8 before and after
       s2idle and delayed depth-2 wakes 10/10. Host review reported a separate
-      stamp-to-submission interleaving. See https://github.com/aurora-silicon/linux/pull/4450'
+      stamp-to-submission interleaving. See https://github.com/aurora-silicon/linux/pull/4450;
+      candidate Linux #4464 cf5d5aaf, exact tree 18008c2d, author reports four-boot
+      J775c BAAB, Vulkan API smoke 8/8 before and after s2idle, synchronization smoke
+      12/12, RTC wake and post-wake render at depths 8 and 32. See
+      https://github.com/aurora-silicon/linux/pull/4464'
     state: working
   bluetooth:
     aura: 1.0.0b19-b226aae1
