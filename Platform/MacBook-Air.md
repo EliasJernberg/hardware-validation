@@ -66,7 +66,7 @@
 | NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4112) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4112) | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/f672b07ccfc1edd6aef4a3df178725460595196f/evidence/j413/20261205-m2-cpu-perf-cpu-x.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558960) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19559389) | [✅](https://browser.geekbench.com/v6/cpu/19558853) | ⬜ | ⬜ | ⬜ |
-| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003583) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-feed-mesa39.log) | [✅](https://browser.geekbench.com/v6/compute/7003575) | ⬜ | ⬜ | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003583) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [✅](https://browser.geekbench.com/v6/compute/7003804) | [✅](https://browser.geekbench.com/v6/compute/7003575) | ⬜ | ⬜ | ⬜ |
 
 140 of 498 applicable cells working (0 not applicable).
 
