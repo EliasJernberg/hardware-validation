@@ -1,0 +1,59 @@
+=== BATCH26 TARGETED (k114s) ===
+UNAME=7.3.0-trb-b26
+MODEL=Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026)
+BOOT_ID=9848868e-4c26-40f1-b101-89413a7b777a
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4564 G17 borrow parsed commands + concurrent GPU stress ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":95.8957,"p5":88.2975,"p95":134.3314,"n":5,"samples":[127.2912,136.0915,95.8957,89.1266,88.0902]},"latency_us":{"unit":"us","better":"lower","median":86.202,"p5":79.118,"p95":147.5045,"n":12051},"submit_cpu_us":{"unit":"us","better":"lower","median":5.459,"p5":5.167,"p95":25.393,"n":12051},"record_cpu_us":{"unit":"us","better":"lower","median":3.542,"p5":2.959,"p95":12.334,"n":12051},"gpu_us":{"unit":"us","better":"lower","median":7.168,"p5":6.208,"p95":7.52,"n":6727},"gpu_gap_us":{"unit":"us","better":"lower","median":85.088,"p5":76.48,"p95":161.936,"n":6727},"us_per_submit_timed":{"unit":"us","better":"lower","median":120.7729,"p5":94.7371,"p95":128.3564,"n":3,"samples":[91.8442,120.7729,129.199]}},"counts":{"submits":12051},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":19.7426,"p5":19.4562,"p95":20.123,"n":5,"samples":[20.1321,20.0868,19.7426,19.4659,19.4537]},"latency_us":{"unit":"us","better":"lower","median":73.076,"p5":50.951,"p95":117.387,"n":63221},"submit_cpu_us":{"unit":"us","better":"lower","median":1.5,"p5":1,"p95":14.351,"n":63221},"record_cpu_us":{"unit":"us","better":"lower","median":1.084,"p5":0.875,"p95":2.208,"n":63221},"gpu_us":{"unit":"us","better":"lower","median":9.44,"p5":4.448,"p95":12.192,"n":34188},"gpu_gap_us":{"unit":"us","better":"lower","median":10.24,"p5":10.016,"p95":28.48,"n":34188},"us_per_submit_timed":{"unit":"us","better":"lower","median":21.6001,"p5":21.3367,"p95":22.8383,"n":3,"samples":[21.3074,21.6001,22.9758]}},"counts":{"submits":63221},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":9259.2593,"p5":8928.5714,"p95":9259.2593,"n":5,"samples":[8928.5714,9259.2593,9259.2593,8928.5714,9259.2593]},"latency_us":{"unit":"us","better":"lower","median":36500.69,"p5":36405.114,"p95":38020.3616,"n":137},"submit_cpu_us":{"unit":"us","better":"lower","median":5.875,"p5":5.1998,"p95":27.5844,"n":137},"record_cpu_us":{"unit":"us","better":"lower","median":3.625,"p5":3.1668,"p95":11.3552,"n":137},"gpu_us":{"unit":"us","better":"lower","median":9491.904,"p5":9200.5056,"p95":9673.1712,"n":79},"gpu_gap_us":{"unit":"us","better":"lower","median":12,"p5":10.8128,"p95":14.944,"n":79},"us_per_submit_timed":{"unit":"us","better":"lower","median":9615.3846,"p5":9294.8718,"p95":9615.3846,"n":3,"samples":[9615.3846,9259.2593,9615.3846]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":3.5832,"p5":3.5832,"p95":3.7159,"n":5,"samples":[3.7159,3.5832,3.5832,3.7159,3.5832]}},"counts":{"submits":137},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":2631.5789,"p5":2604.1667,"p95":2631.5789,"n":5,"samples":[2631.5789,2604.1667,2631.5789,2604.1667,2631.5789]},"latency_us":{"unit":"us","better":"lower","median":10481.464,"p5":10272.8016,"p95":10614.7674,"n":477},"submit_cpu_us":{"unit":"us","better":"lower","median":29.225,"p5":6.5756,"p95":58.0514,"n":477},"record_cpu_us":{"unit":"us","better":"lower","median":10.166,"p5":3.1668,"p95":13.7422,"n":477},"gpu_us":{"unit":"us","better":"lower","median":2580.368,"p5":2542.104,"p95":2793.52,"n":286},"gpu_gap_us":{"unit":"us","better":"lower","median":17.68,"p5":14.528,"p95":19.8,"n":286},"us_per_submit_timed":{"unit":"us","better":"lower","median":2631.5789,"p5":2606.9079,"p95":2631.5789,"n":3,"samples":[2631.5789,2631.5789,2604.1667]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":787.968,"p5":787.968,"p95":796.2624,"n":5,"samples":[787.968,796.2624,787.968,796.2624,787.968]}},"counts":{"submits":477},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_RC=r1:0,r2:0,c1:0
+CONCURRENT_CRC=VALID
+GPU_CLIENT_CHURN=12/12
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4565 Centauri Wi-Fi live check (k114s primary) ---
+[    7.370762] apple_centauri_t6050 0000:01:00.0: enabling device (0000 -> 0002)
+[   10.602547] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channel list: 709 bytes, capabilities: 570 bytes
+[   10.602723] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (38 entries)
+[   10.602832] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (38 entries)
+[   10.616297] apple_centauri_t6050 0000:01:00.0 wlp1s0f0: renamed from wlan0
+[   10.769556] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+[   14.165571] apple_centauri_t6050 0000:01:00.0: host power state awake: rc=0 status=0
+[   14.167562] apple_centauri_t6050 0000:01:00.0: TX packet lifetime defaults: rc=0
+[   14.169564] apple_centauri_t6050 0000:01:00.0: TX control profile defaults: rc=0
+[   14.907621] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+  WIFI_IF=wlp1s0f0 operstate=up
+  CENTAURI_SCAN_1_BSS=17
+  CENTAURI_SCAN_2_BSS=23
+--- #710 AVD PIODMA & SRAM probe ---
+  video14: apple-ave
+  video15: avd
+[    0.133508] platform 2309080000.avd: Adding to iommu group 6
+[    1.811611] platform 2b2e00000.dcp:piodma: Adding to iommu group 27
+[    1.817981] platform 48ae00000.dcp:piodma: Adding to iommu group 28
+[    1.821319] platform 392e00000.dcp:piodma: Adding to iommu group 29
+[    1.827689] platform 302e00000.dcp:piodma: Adding to iommu group 30
+[    1.833960] platform 306e00000.dcp:piodma: Adding to iommu group 31
+[    5.742540] apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:15952: IOMFB: Ext XPan M3 SFM lines 1106, piodma_duration_lines 199, TSQ 896
+[    7.386923] avd 2309080000.avd: booting hw version: 40020
+[    7.387348] avd 2309080000.avd: using open-queue transport (15 frames in flight)
+[    9.137579] apple-dcp 302e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:15952: IOMFB: Ext XPan M3 SFM lines 1485, piodma_duration_lines 416, TSQ 1058
+--- Display + s2idle (skipped on k114s) ---
+  card1-DP-2: status=connected enabled=enabled top=1920x1080
+  card1-DP-6: status=connected enabled=enabled top=2560x1440
+  card1-eDP-1: status=connected enabled=enabled top=3024x1986
+  card2-HDMI-A-2: status=connected enabled=enabled top=1920x1080
+S2IDLE=SKIPPED_k114s
+--- kernel err summary ---
+[    4.590354] apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    5.738295] apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+[    7.885636] dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+[    8.054641] apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    9.134439] apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+[   10.621844] pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+[   10.629498] snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.647855] nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+[   15.885545]  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile
+=== BATCH26 TARGETED DONE (k114s) ===
