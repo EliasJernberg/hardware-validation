@@ -92,11 +92,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/eaa6727bee4c2706036dd549f46f40457cb7559f/evidence/j413/20261205-m2-cpu-perf-memory-150931.txt
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/879c637165afe0272de9de3e650eb5b2d66788ce/evidence/j413/20261205-m2-cpu-perf-boost-15s-151529.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stock Balanced, AC: ACC status E/P 2424/3204 MHz loaded and 600/660 MHz
-      settled idle. Four P workers measured 3140–3142 MHz per-core median (dependent
-      adds); 16 KiB pages; live CLPC Low Power property 1960 MHz.'
+    note: 'Stock Balanced E/P 2424/3204 MHz loaded and 600/660 MHz idle. Runtime-boost
+      ABBA: pinned P1 dependent-add median 3140 vs 3429 MHz (ACC state 3504 MHz);
+      four-P clock ~3140 MHz both arms. Restored boost=0 and max bounds; same-machine
+      macOS CPU score pending.'
     state: working
   cpuidle:
     aura: 1.0.0b19
