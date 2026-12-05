@@ -76,11 +76,14 @@ features:
     note: apple-isp NV12 capture (v4l2 + gst), rc 0
     state: working
   center-stage:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: 'needs hands/eyes: full-resolution modes listed by apple-isp; auto-framing
-      and Desk View need a person in frame'
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-camera-sleep.log
+    issue: https://github.com/aurora-silicon/linux/issues/4398
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. Captured 30 frames at 1920x1080, the only advertised size and
+      returned size for a 4032x3024 request. Auto-framing and Desk View remain unverified.
+    state: partial
   cpu-info:
     aura: 1.0.0b19
     by: RyanTheTide
