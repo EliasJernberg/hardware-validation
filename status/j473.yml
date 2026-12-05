@@ -218,11 +218,16 @@ features:
       update applied, then a per-profile row'
     state: untested
   prores:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: apple-prores encode + decode nodes bound; this Mac has no v4l2-ctl, so the
-      decode row was not run (needs v4l-utils or a dmabuf gst harness)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-prores.log
+    kernel: 1675a62307d2
+    note: V4L2 hardware decode of all 6 profiles (422 Proxy..4444 XQ, 1080p + 4K)
+      = 63.3-63.5 dB vs ffmpeg (10-bit max diff 2-4); hardware encode of every profile
+      decodes cleanly in ffmpeg (33.8-40.3 dB vs source, 4K p3 OK); ffmpeg prores_v4l2m2m
+      bit-exact with V4L2; GStreamer v4l2proresdec/enc PASS
+    state: working
   reboot:
     aura: 1.0.0b19
     by: RyanTheTide
