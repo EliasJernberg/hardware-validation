@@ -6,10 +6,14 @@ features:
     note: needs an ANE inference row on 1675a623 (/dev/accel0 bound)
     state: untested
   bench-cpu:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs a Geekbench 6 CPU run on 1675a623 (geekbench6 is not on the lab image)
-    state: untested
+    evidence: https://browser.geekbench.com/v6/cpu/19558809
+    kernel: 1675a62307d2
+    note: Geekbench 6.7.1 AArch64, AC, idle desktop, balanced; scores on the result
+      page; log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log
+    state: working
   bench-gpu:
     aura: 1.0.0b19
     by: RyanTheTide
