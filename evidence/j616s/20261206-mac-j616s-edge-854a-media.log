@@ -1,0 +1,13 @@
+2026-12-06 AEDT, MacBook Pro 16-inch M4 Pro (J616s).
+Published Edge 854a9a065827d9ed5f2c6d4321747be2fe0778ab, kernel 7.3.0-854a9a065827-47551906926.1-aurora-edge.
+Trial boot 104acc2b-f4e6-4c1d-a7c7-56be343f17de, Aura 1.0.0b19, default kernel command line and both matching J616s DTBs. All nine public assets matched by SHA-256 and size. SpeakerGuard v2 was active and the trials were silent.
+
+H16G ANE matched all 16 CPU-reference top-1 classifications. Host execute latency was p50 0.281 ms and p90 0.283 ms. Zero scoped ANE/DART/AVC events, SELinux Enforcing, zero failed units.
+Stock scaler ran two repeated 1920×1080 to 1280×720 NV12 jobs. Both returned 2,764,800 bytes with identical hashes. Output PSNR was 45.712649 dB against Lanczos and 8.194100 dB against a crop. No new scaler log entries.
+Stock ProRes passed three checks. Both encoder stop patterns returned empty LAST and EOS. Decoder sequences were 0 and 1 on the first pass and restarted at 0 on pass two.
+Both hardware JPEG engines passed all six decoder pixel comparisons with a maximum per-plane difference of one level.
+The maintained GStreamer stateless decoder runner returned 60/60 byte-identical frames per codec for H.264, HEVC, VP9 and AV1. Zero scoped AVD/IOMMU errors. The temporary decoder fixture was verified absent.
+The Stockholm controller bound on SPMI 7-09 as NCI 1.0 and was parked off. This was a controller identification and power-state check.
+The physical inventory found disconnected HDMI and DP connectors, no SD card and MagSafe offline.
+
+Verified signed saved Nightly .2 f5f6446c0265 with Aura 1.0.0b19 returned on boot 4d1d0829-e2b4-4ab6-87c0-7836f9ff2431. Both original Stage 2 hashes and saved GRUB matched, with empty next entry and removed trial staging. GDM, SpeakerGuard v2 and USB4 were present. SELinux was Enforcing, zero failed units and all five Btrfs counters were zero. Keyboard backlight 0 and Mutter mode 3 were verified.
