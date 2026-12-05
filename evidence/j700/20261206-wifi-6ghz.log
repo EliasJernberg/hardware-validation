@@ -1,0 +1,27 @@
+j700 MacBook Neo, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (aurora-edge-20261205-1300)
+AP: buildbox MT7925 USB (mt7925u), hostapd, AU regdomain, 6 GHz op_class 131 ch 5 (5975 MHz), 802.11ax 20 MHz, WPA3-SAE (H2E), PMF required
+
+== Neo side
+if=neo-wifi0 home=neo-wifi 2026-12-05T22:07:53Z 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/3)
+--- link
+Connected to xx:xx:xx:xx:xx:xx (on neo-wifi0)
+	SSID: Aurora6G-Test
+	freq: 5975.0
+	RX: 1236 bytes (8 packets)
+	TX: 11914 bytes (46 packets)
+	signal: -46 dBm
+	rx bitrate: 229.4 MBit/s HE-MCS 9 HE-NSS 2 HE-GI 0 HE-DCM 0
+--- addr
+    inet 192.168.66.82/24 brd 192.168.66.255 scope global dynamic noprefixroute neo-wifi0
+--- ping
+--- 192.168.66.1 ping statistics ---
+20 packets transmitted, 20 received, 0% packet loss, time 5756ms
+rtt min/avg/max/mdev = 0.536/0.837/1.192/0.152 ms
+--- restore
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
+Connection 'Aurora6G-Test' (2004b4af-a934-471b-b2c1-a002bdd37138) successfully deleted.
+done 2026-12-05T22:09:29Z
+
+== AP side (station dump during the test)
+signal -62 dBm; tx bitrate 229.4 MBit/s HE-MCS 9 HE-NSS 2; rx bitrate 103.2 MBit/s HE-MCS 4 HE-NSS 2
