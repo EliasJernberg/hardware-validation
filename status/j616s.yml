@@ -62,13 +62,12 @@ features:
     note: controller powered, 8 s scan sees 25 devices; pairing not exercised
     state: working
   boot:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-rolling-edge-b1eb586.log
-    kernel: b1eb586defb1
-    note: Published rolling Edge passed guarded boot, DCP 3/3, Wi-Fi and three GPU
-      sweeps. Verified signed saved return and trial cleanup. Two SIO runtime-resume
-      timeouts are scoped in evidence.
+    aura: dev-470e4c9eee8e
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-corrective-edge-f5f6446c.log
+    kernel: f5f6446c0265
+    note: Corrective Edge artifact boot, DCP 3/3, Wi-Fi, GPU 3/3 and signed saved
+      return passed. SIO timeouts and right USB caveats are tracked in the receipt.
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
@@ -294,12 +293,13 @@ features:
       notch rows
     state: working
   nvme:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-nvme-saved-policy.log
-    kernel: 1675a62307d2
-    note: 'Previous fsync/readback and trim passed. Current signed saved control reports
-      FUA enabled and flush_interval=1000 before #2989. Corrective cut readback pending.'
+    aura: dev-470e4c9eee8e
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-corrective-edge-f5f6446c.log
+    kernel: f5f6446c0265
+    note: 'Corrective #2989 exact J616s boot exposed root NVMe FUA=0 and flush_interval=0.
+      Signed saved comparison was FUA=1 and interval=1000. Policy readback and orderly
+      saved return verified.'
     state: working
   nvram:
     aura: 1.0.0b19
@@ -360,13 +360,12 @@ features:
       needs a modeset row across the rates'
     state: working
   s2idle:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4490#issuecomment-7437947741
-    kernel: 1675a62307d2
-    note: 'TEST-ROWS-B verified two RTC s2idle wakes with merged #4490 DTB from ee14210628da
-      on signed 1675a623. AOP and eDP healthy after wake, zero faults, saved return
-      verified. Earlier dated Edge 43600d85 RTC wake also passed.'
+    aura: dev-470e4c9eee8e
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-corrective-edge-f5f6446c.log
+    kernel: f5f6446c0265
+    note: Corrective Edge woke on rtc1 in 23 s on the same boot, success +1/fail +0.
+      eDP and Wi-Fi recovered. Known right USB4 link loss on wake remains tracked.
     state: working
   scaler:
     aura: 1.0.0b19
