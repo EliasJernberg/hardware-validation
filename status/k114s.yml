@@ -507,14 +507,15 @@ features:
     state: working
   tb-display-tunnel:
     aura: 1.0.0b19
+    by: MAC-K114S
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-msi-tunnel-hdr.log
     issue: https://github.com/aurora-silicon/linux/issues/4471
-    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
-    note: Saved default. Apple DCP Thunderbolt DP tunnel drives MSI MPG 325CQRXF at
-      2560x1440 280 Hz with DSC. Monitor shows HDR and 10-bit, but highlights clip
-      and saturated colors shift. Apple DCP selects BT.2020 RGB full-range PQ, depth
-      10. Native DP comparison pending.
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Saved EG02-tunneled MSI at 2560x1440 280 Hz used DSC and 10-bit BT.2020
+      full-range PQ. Highlights clipped and saturated colors shifted. Separate batch8
+      21529f5aec8d with Aura b19 recorded a 280 Hz modeset on the same DCP with DSC
+      disabled. Paired HDR colorimetry and native DP Alt Mode remain open. https://github.com/aurora-silicon/linux/issues/4471#issuecomment-7437676249
     state: partial
   tb5:
     aura: 1.0.0b19
