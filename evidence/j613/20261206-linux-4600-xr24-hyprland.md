@@ -1,0 +1,3 @@
+# Linux #4600 firmware 27 XR24 and Hyprland on J613
+
+At exact `5165a61fb2b8e049c700fd3c2966d5447ec92d09`, J613 (T8122, firmware 27.2) advertised XR24, XR30 and XB24 on both primary planes. The live internal scanout was 2560×1664 at 60 Hz. All four overlays omitted those formats. Hyprland/Aquamarine reached its session target with zero XR24 or backend errors and stayed live across one RTC1 deep-sleep return. Borealis Vulkan initialized before and after sleep. The report records zero failed units or new display, DRM or GPU errors and no display plane-format overrides on the standing command line. [Exact native report](https://github.com/aurora-silicon/linux/pull/4600#issuecomment-7444875827).

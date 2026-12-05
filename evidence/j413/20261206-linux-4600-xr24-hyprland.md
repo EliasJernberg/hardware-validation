@@ -1,0 +1,3 @@
+# Linux #4600 firmware 27 XR24 and Hyprland on J413
+
+At exact `5165a61fb2b8e049c700fd3c2966d5447ec92d09`, J413 (T8112, firmware 27.2.1) advertised XR24, XR30 and XB24 on both primary planes. Hyprland/Aquamarine reached its session target with zero reported XR24 errors and stayed live across one RTC1 deep-sleep return. Borealis Vulkan initialized before and after sleep. The report records the default command line, zero failed units and zero new display, DRM or GPU errors. Its separate pre-#4589 ANE wake timeout is outside the display result. [Exact native report](https://github.com/aurora-silicon/linux/pull/4600#issuecomment-7444754240).
