@@ -72,9 +72,9 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-boot-recheck.log
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Default Fedora 45 nightly boot and same saved kernel after a plain reboot,
-      matching default cmdline. Stub and system firmware 27.2. GRUB boot_success=1,
-      no next entry, SELinux Enforcing, 0 failed units.
+    note: Saved Fedora 45 Dec 5 nightly and stock cmdline verified. Published EDGE
+      4315aae3 also booted with matching DTBs and Aura b19, then saved boot_success=1,
+      no next entry, Enforcing and 0 failed. EDGE receipt https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-public-edge.log.
     state: working
   cam-privacy-led:
     by: RyanTheTide
