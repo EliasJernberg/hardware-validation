@@ -5,7 +5,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/ane.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: accel0 present and ane_t6021 bound (apple,t8142-ane); no inference was run
     state: partial
   av1:
@@ -13,7 +13,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/decode-vp9-av1.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: AV1 decoded through /dev/video15 (avd); VP9 also decodes through avd
     state: working
   battery:
@@ -21,7 +21,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/09-smc-power/upower.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: charging, 61 cycles, 96.3% health; charge_control_end_threshold exists (100)
     state: working
   bluetooth:
@@ -29,7 +29,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/bt.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: hci_bcm4377 powered with 5 paired devices; no live connection during the
       test
     state: partial
@@ -39,7 +39,7 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/02-boot/cmdline.txt
     issue: https://github.com/aurora-silicon/alarm-aurora/issues/551
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: 'installer default protocol:linux entry brings up 1 CPU and a black greeter;
       this machine boots a hand-built UKI via protocol: efi'
     state: broken
@@ -48,7 +48,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/06-camera/frame-stats.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: 1280x720 MJPEG frame captured, YAVG 40.8 / YMAX 255 (not a black frame)
     state: working
   center-stage:
@@ -56,7 +56,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/06-camera/formats.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: ISP exposes 1280x720 and 1440x1080 capture; full-resolution and Center Stage
       framing not tested
     state: partial
@@ -65,7 +65,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/cpu-x.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: '10 cores: 4 performance (max 4608 MHz) + 6 efficiency (max 3048 MHz)'
     state: working
   cpufreq:
@@ -73,7 +73,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/cpufreq-load.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: under load policy0 reaches 4608000 and policy1 reaches 3048000, both drop
       to 300000/1992000 when idle
     state: working
@@ -82,7 +82,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/cpuidle.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: only two WFI states at 1 us latency on every sampled core; no deeper cluster
       idle is exposed
     state: partial
@@ -92,7 +92,7 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/13-crypto/aes-driver.txt
     issue: https://github.com/aurora-silicon/linux/issues/4107
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: no apple-aes entry in /proc/crypto; block crypto runs on xts-aes-ce (aes-xts-256
       2950/2995 MiB/s)
     state: broken
@@ -101,14 +101,14 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/backlight.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     state: working
   gpu:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/04-gpu/vulkan-summary.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: Vulkan 1.4.363 Borealis, GL 4.6 core/compat, GLES 3.2; vkmark 16640
     state: working
   gpu-rt-mesh:
@@ -116,25 +116,24 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/04-gpu/vulkan-ray-mesh.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: VK_KHR_ray_query rev1, VK_KHR_acceleration_structure rev13, VK_EXT_mesh_shader
-      rev1 advertised; no payload run
-    state: working
+      rev1 advertised; no payload run; extensions advertised only, no payload run
+    state: partial
   hdmi-cec:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/usb-cec-typec.txt
-    issue: https://github.com/aurora-silicon/linux/issues/4117
-    kernel: 7.3.0-1-53-ARCH
-    note: no /dev/cec* on this board
-    state: broken
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: no /dev/cec* on this board; no /dev/cec* on this board (observation only);
+      no J704 tracker yet, so left untested
+    state: untested
   hdr:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/hdr-vrr.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: hdr.enable is accepted and DCP loads the LTM IMem/DMem (ltm_en 1); no visual
       check against reference content yet
     state: partial
@@ -143,7 +142,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/08-input/input-devices.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: MTP 4/4 bound and usable, but libinput logs 'Touch jump detected and discarded'
       on this unit
     state: partial
@@ -152,7 +151,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/encode-extra.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: apple-jpeg nodes expose NV12/NV16/NV24/GREY; mjpeg_vaapi returns ENOSYS,
       so no encode path was proven
     state: partial
@@ -161,7 +160,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/08-input/kbd-backlight-test.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: brightness 0/128/255 written to /sys/class/leds/kbd_backlight (max 255)
     state: working
   mics:
@@ -169,7 +168,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/05-audio/mic-record.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: 3 s capture from the HPAI microphone array; ambient level only (max -45.5
       dB), not speech
     state: working
@@ -178,23 +177,24 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/mte-support.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: kernel reports detected Memory Tagging Extension and Store Only MTE Tag
-      Check and reserves mte-tag-storage; no userspace MTE program run
-    state: working
+      Check and reserves mte-tag-storage; no userspace MTE program run; kernel detection
+      and tag storage only, no MTE program run
+    state: partial
   notch:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/diag-notch.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     state: working
   nvme:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/11-storage/fio-summary.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: seq write 15.6 GiB/s, seq read 10.4 GiB/s, rand write 3.4 GiB/s; fstrim
       fails because dm-crypt was created without allow_discards (discard_max_bytes
       0)
@@ -204,7 +204,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/perf-all-cores.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: cycles/instructions read on all ten cores
     state: working
   power-profiles:
@@ -212,7 +212,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/09-smc-power/powerprofiles.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     state: working
   prores:
     aura: 1.0.0b19
@@ -220,7 +220,7 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/encode.txt
     issue: https://github.com/aurora-silicon/linux/issues/4094
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: apple-prores and apple-prores-decode nodes exist, but prores_v4l2m2m fails
       with EINVAL for both nv12 and yuv422p10le
     state: partial
@@ -229,14 +229,14 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/refresh-switch.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     state: working
   scaler:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/decode-vp9-av1.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: v4l2request picks /dev/video16 (Apple scaler/CSC) as the format converter
       during AV1 decode
     state: working
@@ -246,7 +246,7 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/09-smc-power/diag-sensors.txt
     issue: https://github.com/aurora-silicon/linux/issues/4110
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: ALS 869 lux, colour temperature 4017 K and lid angle 117 deg work; no accel/gyro
       nodes in the live device tree
     state: partial
@@ -255,8 +255,8 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/sep-nodes.txt
-    issue: https://github.com/aurora-silicon/linux/issues/3698
-    kernel: 7.3.0-1-53-ARCH
+    issue: https://github.com/aurora-silicon/linux/issues/4496
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: aurora-diag reports 'no SEP node in the device tree' on apple,j704
     state: broken
   smc:
@@ -264,7 +264,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/09-smc-power/diag-sensors.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: 68 temperature channels, 1 fan (0 rpm idle), power/lid events and macsmc-rtc
       bound
     state: working
@@ -273,16 +273,16 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/10-cpu/sme-mte.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: sme sme2 sme2p1 and the SME matrix extensions are in /proc/cpuinfo; no SME
-      workload run
-    state: working
+      workload run; CPU flags only, no SME workload run
+    state: partial
   speakers:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/05-audio/speakers-working.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: speakers play after aurora-speaker-upgrade switched the Mac to v2 (speakerguardd-v2
       running, amps 1, default sink sgv2.voicing.j704)
     state: working
@@ -291,15 +291,15 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/01-machine/machine.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     state: working
   touchid-internal:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/setup-log.txt
-    issue: https://github.com/aurora-silicon/linux/issues/3698
-    kernel: 7.3.0-1-53-ARCH
+    issue: https://github.com/aurora-silicon/linux/issues/4496
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: no SEP node in the M5 device tree and no /dev/sep*; aurora-touchid-setup
       exits 2 on every boot
     state: broken
@@ -309,7 +309,7 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/usb-topology.txt
     issue: https://github.com/aurora-silicon/linux/issues/4499
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: 'no USB bus at all: lsusb empty, no /sys/bus/usb/devices, no usb_host or
       UDC; dwc3_apple bound to 3 controllers but usb-role-switch has no role'
     state: broken
@@ -318,7 +318,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/decode-vp9-av1.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: H.264 and VP9 decode through /dev/video15 (avd)
     state: working
   video-enc:
@@ -326,7 +326,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/encode.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: h264_v4l2m2m and hevc_v4l2m2m both produced playable 720p60 files (ffprobe
       reads 60 frames back)
     state: working
@@ -335,7 +335,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/hdr-vrr.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: panel reported VRR capable; kscreen-doctor on KWin 6.8.2 has no vrrPolicy
       and DCP mode_set logs VRR=NO, so it cannot be enabled from the desktop
     state: partial
@@ -344,7 +344,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/iw-link.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: BCM4388/6, firmware 23.10.1042.0.41.51.242, associated on 5 GHz
     state: working
   wifi-6ghz:
@@ -352,7 +352,7 @@ features:
     by: wyr1028
     date: '2026-12-05'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/bands-detail.txt
-    kernel: 7.3.0-1-53-ARCH
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: phy exposes Band 4 with 6105/6115 MHz; no 6 GHz AP available, association
       not tested
     state: partial
