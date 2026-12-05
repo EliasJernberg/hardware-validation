@@ -253,13 +253,12 @@ features:
     state: working
   nfc:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-bt-nfc-opencl.log
+    evidence: https://github.com/aurora-silicon/linux/pull/4486#issuecomment-7437229814
     kernel: 1675a62307d2
-    note: 'apple-stockholm 5-0c (apple,t6000-stockholm-spmi) bound cleanly: NCI 1.0
-      controller, manufacturer 0x04, firmware b90102b2, 5 RF interfaces, parked off
-      (stub 13.5)'
+    note: 'Exact #4486 module 518549ffc316 tested on the saved kernel. Stockholm 5-0c
+      identified as NCI 1.0 with five RF interfaces, parked off, then unloaded cleanly.
+      Stock module restored with no SPMI/NFC/kernel errors.'
     state: working
   notch:
     aura: 1.0.0b19
