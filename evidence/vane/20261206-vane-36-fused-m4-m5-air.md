@@ -1,0 +1,3 @@
+# Vane #36 strict fusion on M4 and M5 Air
+
+The author reports strict fusion at exact Vane `14ec393e072721c39f8773c83f625eb595612dd1` on an M4 Air with H16 (`7.3.0-air-m4-dc7718206cdb`) and an M5 Air with H17 (`7.3.0-air-m5-eb6d9ec180e8`). Dense convolution with ReLU, dense convolution with GELU, and batched transposed matrix multiplication with scale 0.5 each passed three runs on each Air. Output matched the HWX simulator and the other Air byte for byte. Kernel logs were clean. Individual board IDs and full kernel commit IDs remain unspecified. [Author hardware report](https://github.com/aurora-silicon/vane/pull/36).
