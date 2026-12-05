@@ -1,0 +1,17 @@
+=== J700 speakerguardd#348 (7453ba27dd) SILENT NATIVE VERIFICATION ===
+host=neo kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_id=eb7c9f3e-7763-43b1-b678-385ac24e2c3f model=Apple MacBook Neo selinux=Enforcing failed=0
+a9b11b32b85c0267a0a9fbad52b431072b588044b95601f970737766594a9a4a  target/debug/aurora-speaker-tuning
+a7d6497c37e6a186d2a40e9ae7b23e965371c87e86fec04f8c357278c57f1114  target/debug/test-mechanisms
+
+running 7 tests
+test atsp_reports_unsupported_sample_rate ... ok
+test cli_mechanisms_and_compile_refusal_report_all_missing_mechanisms ... ok
+test lsm2_guarded_reports_non_passive_admittance_lr2 ... ok
+test atsp_reports_bypass_and_clean_tuning_is_empty ... ok
+test spp3_reports_all_unsupported_mechanisms_together ... ok
+test lsm2_reports_acceleration_compensation_with_other_mechanisms ... ok
+test cli_lsm2_mitigation_disabled_reports_mechanism_and_refuses_compile ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+TEST_MECHANISMS_RC=0
