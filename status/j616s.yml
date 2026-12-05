@@ -64,13 +64,12 @@ features:
     state: working
   boot:
     aura: 1.0.0b19
-    by: MAC-J616S
+    by: RyanTheTide
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7.log
-    kernel: 060733e7bbc7
-    note: Guarded native boot c0bdab2a of the exact signed Namespace artifact before
-      publication, matched DTBs and saved command line. GDM up, Enforcing and zero
-      failed units. Signed saved return verified.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-e8fed796.log
+    kernel: e8fed796ab67
+    note: Released Edge boot 9cd45c69, matched J616s DTB pair and default command
+      line. GDM and SGv2 active. Signed saved return verified.
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
