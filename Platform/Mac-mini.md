@@ -16,7 +16,7 @@
 | GPU full clocks + GL/Vulkan | ⬜ | [✅](https://github.com/aurora-silicon/mesa/pull/1655) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3699#issuecomment-7369521316) | ⬜ | ⬜ | ⬜ |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ |
 | GPU Neural Accelerators (per-core matrix units, compute) | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
-| Speakers (speakerguardd v2) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Speakers (speakerguardd v2) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-speakers-sgv2.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Headphone jack | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | High-impedance headphones (auto 1.25 / 3 V RMS output) | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wi-Fi | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -61,7 +61,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558809) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [⚠️](https://browser.geekbench.com/v6/compute/7003049) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-27 of 332 applicable cells working (3 not applicable).
+28 of 332 applicable cells working (3 not applicable).
 
 ## Not working / partial
 

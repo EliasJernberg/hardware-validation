@@ -244,13 +244,15 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync-readonly.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync-rows.log
+    issue: https://github.com/aurora-silicon/linux/issues/4383
     kernel: 1675a62307d2
-    note: 'Aurora ppd 0.30-4.aurora1 drives apple-clpc: Power Saver / Balanced / Performance
-      offered (platform_profile driver, low-power ceiling from the DT). Per-profile
-      budgets not measured on 1675a623 (Mac locked by another lane). Boot shows an
-      ordering cycle that drops aurora-power-budget.service (fixed by aurora-platform#39,
-      in the pending -10 package; 96 upgrades pending here)'
+    note: 'Aurora ppd .aurora1 drives apple-clpc. Power Saver = kernel low-power:
+      P 3204->1968 MHz, E 2424->2004 MHz, 1T P system power 8.1->4.3 W; Performance
+      = Balanced caps (no High Power mode on Airs, as macOS). No GPU leg: GPU-only
+      load keeps its power (5.1 W vs 3.7-4.3 W) and score (linux#4383). Boot ordering
+      cycle drops aurora-power-budget.service (fixed by aurora-platform#39, package
+      pending here)'
     state: partial
   prores:
     by: RyanTheTide
@@ -312,10 +314,15 @@ features:
       present
     state: working
   speakers:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs a protected speaker row on 1675a623 (speakerguardd v2 ladder + own-mic
-      capture; SGV2 lanes); the 12-05 sweep was silent
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync-readonly.log
+    kernel: 1675a62307d2
+    note: '12-05 audible SGv2 row not run: the Mac sits at the GDM greeter with no
+      desktop user, so speakerguardd v2 (follows seat0''s user) has no session or
+      protected sink. Needs the desktop user logged in, then the same row as the J473
+      one (evidence/fleet/20261205-board-sync-scripts/spkrow.sh)'
     state: untested
   stub-272:
     by: ORCH5
@@ -343,11 +350,17 @@ features:
       needs a finger (hands)'
     state: partial
   touchid-lid-disable:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: 'needs hands: close the lid (clamshell with an external display) and try
-      Touch ID, then reopen'
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync-rows.log
+    kernel: 1675a62307d2
+    note: 'emulated lid (uinput SW_LID, logind lid handling inhibited): lid closed
+      -> fprintd lists no reader within 1 s (libfprint aurora13 lid patch); lid opened
+      -> reader back within 1 s. The real lid switch is the SMC ''power/lid events''
+      SW_LID device (same path libfprint reads). A physical lid close with a finger
+      on the sensor still needs hands'
+    state: working
   usb:
     by: RyanTheTide
     date: '2026-12-05'

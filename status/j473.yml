@@ -269,11 +269,17 @@ features:
       (desktop: no battery/lid)'
     state: working
   speakers:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs a protected speaker row on 1675a623 (speakerguardd v2 ladder + own-mic
-      capture; SGV2 lanes); the 12-05 sweep was silent
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-speakers-sgv2.log
+    kernel: 1675a62307d2
+    note: 'audible row through speakerguardd v2 0.69 only: 5 s pink noise + 200 Hz-4
+      kHz sweep into sgv2.voicing.j473 at 50 %, 2 runs: protection granted (1.1 s
+      after the stream on the first play after an s2idle, re-qualified; 12 ms on the
+      second), 0 frames over capacity, engine health 0x0, no gain reduction, no trips;
+      modelled coil temp 46.2-48.0 C. No acoustic capture (the mini has no mic)'
+    state: working
   stub-272:
     by: ORCH5
     date: '2026-12-04'
