@@ -333,16 +333,14 @@ features:
       in DT, but apple-prores lacks T6031 match; both unbound (#4093)'
     state: broken
   refresh:
-    aura: 70d844e3
+    aura: 193dcca3
     by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/pull/4059#issuecomment-7370530005
-    issue: https://github.com/aurora-silicon/linux/pull/4059
-    kernel: d0a919f1f087
-    note: '27.2 stub: verified PASS on PR #4059 (3456x2234 @ 120/60/59.94/50/48/47.95
-      Hz seamless allow_modeset=0, 0 DCP errors); main locked to 120 Hz until #4059
-      merges'
-    state: partial
+    date: '2026-12-04'
+    evidence: https://github.com/aurora-silicon/linux/pull/4379
+    kernel: 7b10eb104ce6
+    note: '27.2 stub: eDP-1 3456x2234 switches cleanly across 120/60/59.94/50/48/47.95
+      Hz + DPMS off/on alongside DP-1 4K60, 0 DCP errors (linux#4379)'
+    state: working
   s2idle:
     aura: 70d844e3
     by: acelogic
