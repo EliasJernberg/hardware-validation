@@ -33,7 +33,9 @@ features:
       single/multi scores on this J413: Linux stock 2493/10096, Linux runtime boost
       2682/10074, native macOS 2717/10211. Boosted Linux was 1.29% and 1.34% below
       native. One run per arm. Exact #4421 GB6 2746/10034, +1.07% single-core and
-      −1.73% multi-core vs same J413 native. https://browser.geekbench.com/v6/cpu/19559741'
+      −1.73% multi-core vs same J413 native. https://browser.geekbench.com/v6/cpu/19559741
+      Same-machine Perl wakeup latency p95 105.67 µs stock Linux vs 36.00 µs native
+      macOS at login window. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-m2-cpu-perf-native-wakeup-184102.txt'
     state: working
   bench-gpu:
     aura: 1.0.0b19
