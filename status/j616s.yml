@@ -13,11 +13,10 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-854a-media.log
-    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
-    note: 'On boot 104acc2b the maintained I420-only stock GStreamer hardware runner
-      decoded AV1 at 60/60 byte-identical frames. Zero scoped AVD/IOMMU errors. The
-      earlier pinned-size diagnosis is closed in #4598.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-811de2e9.log
+    kernel: 7.3.0-811de2e944fa-47559819002.1-aurora-edge
+    note: Published 811de2e944fa boot 4c2cc3a0 stock stateless AV1 decoded 60/60 byte-identical
+      frames. Zero scoped AVD/IOMMU errors.
     state: working
   battery:
     aura: 1.0.0b19
