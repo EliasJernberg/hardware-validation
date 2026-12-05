@@ -183,11 +183,11 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-test-rows-b-mesa.log
     kernel: 1675a62307d2
-    note: 'Borealis G17S B1: gpubench-vk (120-144/144 valid) + aurora-wip gpubench-rt-vk (24/24 bit-exact)
-      PASS with 0 GPU faults across merged #1659-#1673; #1666 compute.small_dispatches -20.71% d1 /
-      -17.78% d4. Separate #4462 userspace GEM residency selftest 3fbe65de5a72 on saved kernel 1675a62307d2:
-      baseline 7 pass, 2 fail, 3 skip; candidate 9 pass, zero fail, 3 skip with opt-in reclaim and cache
-      drop. https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119'
+    note: 'Borealis G17S B1: gpubench-vk (120-144/144 valid) + aurora-wip gpubench-rt-vk
+      (24/24 bit-exact) PASS with 0 GPU faults across merged #1659-#1673; #1666 compute.small_dispatches
+      -20.71% d1 / -17.78% d4. Separate #4462 userspace GEM residency selftest 3fbe65de5a72
+      on saved kernel 1675a62307d2: baseline 7 pass, 2 fail, 3 skip; candidate 9 pass,
+      zero fail, 3 skip with opt-in reclaim and cache drop. https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119'
     state: working
   gpu-neural:
     aura: 1.0.0b19
@@ -483,11 +483,14 @@ features:
   tb-display-tunnel:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-ports.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. No Thunderbolt router; current Acer path is DP alt mode. Requires
-      a known tunneled DP fixture.
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-msi-tunnel-hdr.log
+    issue: https://github.com/aurora-silicon/linux/issues/4471
+    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+    note: Saved default. Apple DCP Thunderbolt DP tunnel drives MSI MPG 325CQRXF at
+      2560x1440 280 Hz with DSC. Monitor shows HDR and 10-bit, but highlights clip
+      and saturated colors shift. Apple DCP selects BT.2020 RGB full-range PQ, depth
+      10. Native DP comparison pending.
+    state: partial
   tb5:
     aura: 1.0.0b19
     date: '2026-12-05'
