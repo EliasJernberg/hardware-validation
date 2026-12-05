@@ -441,12 +441,15 @@ features:
       tps6598x psy online, AC online, battery Full); source role not exercised
     state: working
   usb4-pcie:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-usb4-pcie-tunnel.log
-    kernel: 7.3.0-1675a62307d2
-    note: TB5 eGPU dock + GTX 1080 enumerate over USB4 2x20G, nouveau binds (GPU-driver
-      oops = linux#4326, fixed on main)
+    evidence: https://github.com/aurora-silicon/linux/pull/4291#issuecomment-7431472556
+    kernel: c95c5914f207
+    note: 'TB5 eGPU dock + GTX 1080 over USB4 2x20G: nouveau probes cleanly with 0
+      faults (main includes #3519+#4015); 10-min sustained Zink/NVK graphics + Vulkan
+      compute soak PASS with #4291 (1746.6 MHz @ 1050 mV burst -> 1594.7 MHz @ 950
+      mV sustained, peak 66 C, 0 faults, clean unbind rollback); stub 27.2'
     state: working
   video:
     aura: 1.0.0b19
