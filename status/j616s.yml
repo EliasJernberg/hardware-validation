@@ -144,13 +144,13 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-saved-nightly2-deep.log
-    issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: f5f6446c0265
-    note: 'J616s S2R support merged in #2215. Saved Nightly .2 includes #2989. PMU
-      RTC deep 0/1 on ad21941f: SIO 429e00000 refused before commit (-16), then right
-      DWC3 reset -110 during unwind. USB4 peer returned by +7.332 s after entry, saved
-      state verified.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge0607-deep.log
+    issue: https://github.com/aurora-silicon/linux/issues/4581
+    kernel: 060733e7bbc7
+    note: 'S2R support merged in #2215. Public Edge with #2989/#4521, rtc1 deep 0/1
+      on 7265b543: pre-commit SIO readiness refusal despite runtime suspended (-16),
+      followed by right DWC3 -110 on unwind. USB4 re-enumerated at +6.884 s. Saved
+      return verified.'
     state: partial
   display:
     aura: 1.0.0b19
