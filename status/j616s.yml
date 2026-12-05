@@ -186,12 +186,12 @@ features:
     state: untested
   gpu:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-e8fed796.log
-    kernel: e8fed796ab67
-    note: Released Edge boot 9cd45c69. Three stock Vulkan render.light depth-4 sweeps
-      passed.
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7444541215
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: All three Vulkan render.light sweeps passed on signed Edge boot 415f1e2d.
+      Median submission latency 37.515–37.862 microseconds.
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
