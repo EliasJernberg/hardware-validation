@@ -381,14 +381,14 @@ features:
     state: working
   wifi:
     aura: 1.0.0b19
+    by: MAC-J473
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/hardware-validation/issues/2
-    kernel: 1675a62307d2
-    note: Stub 27.2. Channel 1 at 20 MHz and 0/3 interface-bound ping replies in BOARD-SYNC.
-      No saved profiles at the follow-up on the same default. Association plus traffic
-      with known AP pending.
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f0582530f62170490974d510930638ae223d6040/evidence/j473/20261205-stock-wifi-usb.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. Normal WPA2 association at 5745 MHz, one DHCP IPv4 address and
+      3/3 Wi-Fi-bound gateway pings, 7.134 ms mean. Ethernet stayed connected. Transient
+      profile removed. Bluetooth and 6 GHz tracked separately.
+    state: working
   wifi-6ghz:
     aura: 1.0.0b19
     by: RyanTheTide
