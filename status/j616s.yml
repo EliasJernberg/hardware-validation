@@ -352,12 +352,13 @@ features:
     state: working
   prores:
     aura: 1.0.0b19
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-prores-signed-4430.log
-    kernel: f11d6f985ecd
-    note: 'Signed batch13 including merged #4430 passed both encoder LAST/EOS paths
-      and decoder STREAMOFF/STREAMON sequence reset with zero failures. Prior saved
-      ProRes RAW 20/20 passed. Signed saved boot restored.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7-prores-ane-scaler-nfc.log
+    kernel: 060733e7bbc7
+    note: Released Edge boot 5d862349, stock signed ProRes. Both queued and delayed
+      CAPTURE STOP produced LAST and EOS. Decoder STREAMOFF/STREAMON restarted at
+      sequence zero. Zero fixture failures.
     state: working
   reboot:
     aura: 1.0.0b19
