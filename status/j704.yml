@@ -40,11 +40,13 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/02-boot/cmdline.txt
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/13-crypto/crypto-aes-and-boot.txt
     issue: https://github.com/aurora-silicon/alarm-aurora/issues/551
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'installer default protocol:linux entry brings up 1 CPU and a black greeter;
-      this machine boots a hand-built UKI via protocol: efi'
+    note: 'the installer''s protocol: linux entry logs ''ctxr-execmem: kernel image
+      [...] does not fit window'' and ''unusable window: keeping the secondary CPUs
+      offline'' (ESP captures j704boot.log / j704kern.log), while this boot through
+      protocol: efi logs execmem-confine enforcing and brings up CPUs 0-9'
     state: broken
   camera:
     aura: 1.0.0b19
@@ -93,11 +95,13 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/13-crypto/aes-driver.txt
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/13-crypto/crypto-aes-and-boot.txt
     issue: https://github.com/aurora-silicon/linux/issues/4107
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: no apple-aes entry in /proc/crypto; block crypto runs on xts-aes-ce (aes-xts-256
-      2950/2995 MiB/s)
+    note: the release DTB declares crypto@3a500c000 (compatible apple,t8142-aes, apple,aes)
+      with status = disabled, and the device tree this boot runs has no AES node at
+      all; apple-aes.ko loads but binds nothing, /proc/crypto has no apple-aes and
+      block crypto runs on xts-aes-ce (aes-xts-256 4695/4684 MiB/s)
     state: broken
   display:
     aura: 1.0.0b19
