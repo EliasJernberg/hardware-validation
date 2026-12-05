@@ -64,12 +64,12 @@ features:
   boot:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
-    kernel: 43600d85f386
-    note: Guarded 43600d85 Edge boot and saved return verified before the borrowed
-      trial. All nine public 2026-12-06 Nightly Linux assets match the tested payload.
-      Rolling b1eb586 release manifest attested. Full Nightly stack, rolling b1eb586
-      boot and post-incident saved return remain unverified.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-saved-handback.log
+    kernel: 1675a62307d2
+    note: Independently verified recovered signed saved boot. Both saved Stage 2 hashes
+      checked. Empty next, boot_success=1, Enforcing, zero failed units, root rw,
+      and USB4 present. Borrowed trial files absent. Released Edge and Nightly evidence
+      retains earlier scope.
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
