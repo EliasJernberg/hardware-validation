@@ -58,12 +58,11 @@ features:
   boot:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-saved-handback.log
-    kernel: 1675a62307d2
-    note: Saved 26.6.2 boot verified after both DRAFT-LINUX and the staffed 27.2 picker
-      attempt. Kernel and Stage 2 matched their saved identities. boot_success=1,
-      no pending selector or trial files, Enforcing, root rw, zero failed units and
-      USB4 restored.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
+    kernel: 43600d85f386
+    note: Guarded public Edge boot verified with the release DTBs and signed b19.
+      Saved 1675a623/b19 and original Stage 2 restored. Boot success, empty one-shot,
+      Enforcing, zero failed units and USB4 verified.
     state: working
   cam-privacy-led:
     by: RyanTheTide
