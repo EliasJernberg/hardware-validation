@@ -315,17 +315,18 @@ def main():
             e[o] = getattr(a, o)
     st[a.feature] = e
     write_status(a.board, st)
-    render()
+    # The generated pages (README.md, Features.md, Series/, Platform/) are rendered by CI after each push
+    # (.github/workflows/board.yml), so concurrent writers only ever touch their own status file.
     if a.push:
-        git("add", "status", "README.md", "Features.md", "Series", "Platform")
+        git("add", "status")
         git("commit", "-q", "-m", f"{a.board}: {a.feature} {a.state}")
-        for _ in range(3):
+        for _ in range(8):
             try:
                 git("push", "-q"); break
             except subprocess.CalledProcessError:
                 git("pull", "--rebase", "-q")
         else:
-            die("push failed after 3 tries")
+            die("push failed after 8 tries")
     print(f"{a.board} {a.feature} -> {STATES[a.state]} {a.state}")
 
 
