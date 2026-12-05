@@ -3,3 +3,7 @@ At 5.969 s of that hardware boot: apple-stockholm 7-09: NCI 1.0 controller, manu
 The guarded boot returned normally to the signed 1675a62307d2/Aura b19 saved selector. Hardware identity was recovered from the matched boot journal while on saved Linux. The retained DTB/trial and journal established the exact enabled path without an extra reboot.
 Tracking: https://github.com/aurora-silicon/linux/issues/4112
 Matching firmware scope: https://github.com/aurora-silicon/linux/pull/4486
+
+Maintainer diagnosis and board verdict, 2026-12-06
+J616s model96 firmware 41010160 intentionally reports zero RF interfaces. The Stockholm driver completes the supported SPMI follower probe, reads the NCI identity, then parks the controller off. The exact batch9 result above fulfills the board's Stockholm SPMI controller row. The shared issue continues to track enablement for other models.
+https://github.com/aurora-silicon/linux/issues/4112#issuecomment-7440064915
