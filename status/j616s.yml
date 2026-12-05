@@ -250,12 +250,13 @@ features:
     state: working
   jpeg:
     aura: 1.0.0b19
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-8f4ed479.log
-    kernel: 8f4ed4792bda
-    note: Exact published Edge both JPEG hardware engines passed all six decoded 4:2:0
-      and 4:2:2 pixel comparisons within a single level. Earlier hardware encode remains
-      verified.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-b9462df5.log
+    kernel: b9462df52582
+    note: Signed Namespace main artifact boot 9808dd07. Both native JPEG engines decoded
+      three valid fixtures each. All 6 pixel comparisons were within one level and
+      there were zero new JPEG or DART errors.
     state: working
   kbd-backlight:
     aura: 1.0.0b19
