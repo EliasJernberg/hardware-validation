@@ -1,0 +1,8 @@
+j700 MacBook Neo, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (aurora-edge-20261205-1300), 2026-12-05T22:01:47Z
+NFC (Stockholm):
+apple_stockholm        65536  0
+kunit                 114688  12 i2c_pasemi_core,phy_apple_atc,apple_stockholm,spi_apple,appledrm,apple_avd,of_kunit_helpers,apple_sep,drm_kunit_helpers,phy_apple_t6040_usb2,apple_ave,apple_isp
+[    4.764153] apple-stockholm 3-09: NCI 1.0 controller, manufacturer 0x04, firmware 37010160, 0 RF interfaces; parked off
+NVRAM write/read/delete:
+system:aurora-bench-test2=ok
+VariableNotFound
