@@ -391,11 +391,16 @@ features:
       on the sensor still needs hands'
     state: working
   usb:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: no USB device was behind the USB-C ports at sweep time; needs a USB-C device/hub
-      attached (hands)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-usb2-ncm.log
+    issue: https://github.com/aurora-silicon/linux/issues/4416
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. J413 USB2 device role NCM enumerates through J713 at 480 Mb/s,
+      but isolated IPv4 returned 0/10 responses. Stock USB host and USB4 fixture work
+      is pending. Roles and saved boots verified after fixture cleanup.
+    state: partial
   usb-pd:
     aura: 1.0.0b19
     by: RyanTheTide
