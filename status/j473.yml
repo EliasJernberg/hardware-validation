@@ -183,13 +183,15 @@ features:
     state: na
   jpeg:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-J473
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/linux/pull/4409#issuecomment-7432731351
     issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: 1675a62307d2
-    note: hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg
-      nodes are encoders, no hardware decode (linux#4101)
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Stub 27.2. Stock signed driver exposes encoders only. Separate #4409 module
+      at 4302e8a8 decoded the 21-file matrix on both J473 engines with max plane error
+      1. One additional baseline 4:2:2 sampling layout was rejected. Candidate is
+      still draft and depends on #4160.'
     state: partial
   nfc:
     by: RyanTheTide
