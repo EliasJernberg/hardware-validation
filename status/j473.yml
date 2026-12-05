@@ -35,13 +35,14 @@ features:
     state: working
   bluetooth:
     aura: 1.0.0b19
+    by: MAC-J473
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/hardware-validation/issues/2
-    kernel: 1675a62307d2
-    note: Stub 27.2. 19 devices seen in 8 seconds on this default. Two HID devices
-      paired and both disconnected at follow-up. Reconnect and verify an input event.
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/3087886020f30a1ce9043186666c9c591dffdb4f/evidence/j473/20261205-stock-bluetooth-hogp.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. Standard BlueZ BLE HOGP discovery, pairing in 6.46 s, services
+      resolved and 5/5 expected evdev reports from a J713 keyboard fixture. Test bond
+      removed and original pairings preserved.
+    state: working
   boot:
     aura: 1.0.0b19
     by: RyanTheTide
