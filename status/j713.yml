@@ -136,11 +136,6 @@ features:
     date: '2026-12-05'
     note: no external monitor attached at sweep time; needs a USB-C/TB monitor (hands)
     state: untested
-  ext-display-max:
-    by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: Apple''s maximum number of external monitors attached at once'
-    state: untested
   gpu:
     aura: 1.0.0b19
     by: RyanTheTide
