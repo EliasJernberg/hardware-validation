@@ -144,14 +144,14 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-811de2e9-deep.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-078b889f-deep.log
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: 811de2e944fa74a365c9b5f4a7660db72e30e2fd
-    note: 'Published Edge 811de2e9 boot 11bb1c73 stopped before firmware commit on
-      the first PMU RTC1 deep attempt with SIO runtime-suspended, zero successful
-      entries and errno -16. Right DWC3 returned -110 and USB4 re-enumerated after
-      5.766 s. The isolated signed #4583 candidate completed one deep wake and post-wake
-      SIO AES DMA, with right DWC3 blocking the repeated cycle.'
+    kernel: 078b889fe0b2060d21d1af95bccd7807032b7329
+    note: Published Edge 078b889f boot d39b2d8f completed the first PMU RTC1 deep
+      wake with SIO runtime-suspended. Firmware resume counter advanced 0 to 1. The
+      second attempt stopped at right DWC3 genpd_prepare -110. USB4 returned after
+      both attempts, and the right root-hub count stayed zero. Same-boot SIO AES DMA
+      passed.
     state: partial
   display:
     aura: 1.0.0b19
