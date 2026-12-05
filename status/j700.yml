@@ -1,10 +1,14 @@
 # Status for j700. Edit with tools/hv set; history: git log -p status/j700.yml
 features:
   ane:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs an ANE inference row on 1675a623 (/dev/accel0 bound)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log
+    kernel: 1675a62307d2
+    note: 'H17 ANE (/dev/accel/accel0): add64 10/10 runs 4096/4096 exact (max 0 ulp),
+      p50 112.1 us / mean 154.3 us, clean idle power-down'
+    state: working
   av1:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -24,16 +28,22 @@ features:
       restored
     state: working
   bench-cpu:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs a Geekbench 6 CPU run on 1675a623 (geekbench6 is not on the lab image)
-    state: untested
+    evidence: https://browser.geekbench.com/v6/cpu/19558775
+    kernel: 1675a62307d2
+    note: Geekbench 6.7.1 CPU PASS on AC (100%, idle); see result URL
+    state: working
   bench-gpu:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs Geekbench 6 Vulkan + OpenCL runs on 1675a623 (geekbench6 is not on
-      the lab image)
-    state: untested
+    evidence: https://browser.geekbench.com/v6/compute/7003192
+    kernel: 1675a62307d2
+    note: GB 6.7.1 Vulkan PASS on Borealis G17P B1 (Mesa d4ad4a4dce, Metal ref 31172
+      / 6988004); no OpenCL ICD installed on default image
+    state: partial
   bluetooth:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -158,8 +168,9 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
     kernel: e7015fb2d11e
-    note: 'MTP keyboard + multi-touch trackpad, SMC lid/power. 12-05 BOARD-SYNC: receipt
-      predates nightly 1675a623; a re-test needs hands on keyboard/trackpad'
+    note: 'MTP keyboard + multi-touch trackpad (no Force Touch on MacBook Neo hardware),
+      SMC lid/power. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test
+      needs hands on keyboard/trackpad'
     state: working
   jpeg:
     aura: 1.0.0b19
@@ -219,21 +230,27 @@ features:
       cluster'
     state: working
   power-profiles:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: 'needs a per-profile budget row (power lanes): CPU/GPU caps and SoC power
-      per profile'
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log
+    issue: https://github.com/aurora-silicon/fedora-aurora/issues/631
+    kernel: 1675a62307d2
+    note: apple-clpc platform-profile caps P-cluster 4.04 -> 3.14 GHz when written
+      directly to /sys/class/platform-profile/platform-profile-0/profile, but tuned-ppd
+      D-Bus switches leave platform-profile at balanced while aurora-power-budget
+      steps aside (no /sys/firmware/acpi/platform_profile); CLPC also reports power
+      -1 mW
+    state: partial
   prores:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4094
-    kernel: 7.3.0-aurora-fleet94
-    note: 'encode p0-p5 7/7 decodable, decode 1080/2160/4320 8/8 at 70.9-80.9 dB vs
-      ffmpeg. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs
-      an encode row (12-05: HW decode re-verified 64.0 dB vs ffmpeg on 1675a623, see
-      the board-sync log)'
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log
+    kernel: 1675a62307d2
+    note: apple-prores V4L2 decode 7/7 (1080p p0-p5 + 4K p3, 63.3-63.5 dB vs SW ffmpeg,
+      136-500 fps) and encode 7/7 (p0-p5 + 4K p3, 0 SW decode errors, 33.8-40.3 dB,
+      372-1593 fps)
     state: working
   reboot:
     aura: 1.0.0b19
@@ -264,14 +281,13 @@ features:
       works); generic v4l2convert grabs apple-ave-mctf (linux#4318)'
     state: partial
   sensors-aop:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'ALS lux live; no accel/gyro/lid-angle devices exposed. 12-05 BOARD-SYNC:
-      receipt predates nightly 1675a623; a re-test needs nothing new: 12-05 sweep
-      shows the same live/missing sensors'
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log
+    kernel: 1675a62307d2
+    note: aop-sensors-als in_illuminance_input live (47.7 lux); no accel/gyro/lid-angle
+      devices exposed
     state: partial
   sep:
     aura: 1.0.0b19
@@ -307,7 +323,8 @@ features:
   touchid:
     by: RyanTheTide
     date: '2026-12-05'
-    note: 'needs hands: a finger to enroll + verify (fprintd)'
+    note: 'needs hands: a finger to enroll + verify (fprintd; 512 GB lab unit AP0512Z
+      has Touch ID)'
     state: untested
   touchid-lid-disable:
     by: RyanTheTide
@@ -316,13 +333,13 @@ features:
       Touch ID, then reopen'
     state: untested
   usb:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'a USB hub enumerates on the USB-C port; typec roles reported. 12-05 BOARD-SYNC:
-      receipt predates nightly 1675a623; a re-test needs USB-C device + host rows'
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log
+    kernel: 1675a62307d2
+    note: xhci-hcd 480M/10G root hubs active, VIA Labs 2109:2122 USB2 hub enumerates;
+      Type-C port0/port1 report usb_power_delivery with partner=yes
     state: working
   usb-pd:
     aura: 1.0.0b19
@@ -343,16 +360,15 @@ features:
       YUVs, 60 frames each
     state: working
   video-enc:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'H.264 encode 55.6 dB; HEVC encode not scored here; MCTF node present, not
-      checked. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs
-      an encode quality row (the 12-05 sweep encoded fine, rc 0, but its PSNR harness
-      was not trustworthy)'
-    state: partial
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log
+    kernel: 1675a62307d2
+    note: AVE 1080p60 H.264 (60/60 frames, 0 errors, 35.63 dB) and HEVC Main (60/60
+      frames, 0 errors, 38.53 dB verified on buildbox ffmpeg) + apple-ave-mctf 30/30
+      frames rc 0
+    state: working
   wifi:
     aura: 1.0.0b19
     by: RyanTheTide
