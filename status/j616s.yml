@@ -382,13 +382,14 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7440462632
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7440798749
     issue: https://github.com/aurora-silicon/linux/issues/4155
     kernel: fbafeabe9f58
-    note: 'Signed TEST-ROWS-B B19 boot 1d1d7795 with merged #4534 and byte-identical
-      ATC source. RTC1 1/2, right DWC3 392280000.usb core init and host recovery -110,
-      cable revalidation failed and next genpd_prepare aborted. This borrower run
-      used the plain J616s DTB in both variants. Signed saved restore verified.'
+    note: 'Full B19 journal for boot 1d1d7795: RTC1 1/2, four right DWC3 core-init
+      -110 errors and cable revalidation failure before first suspend, next reset
+      +0.450 s after first wake, then genpd_prepare abort. B20 477cea845a53 passed
+      2/2 with no matching USB errors through +6.391 s in the retained post-wake journal.
+      B19 remains the positive reproduction.'
     state: partial
   scaler:
     aura: 1.0.0b19
