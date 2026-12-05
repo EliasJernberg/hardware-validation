@@ -142,12 +142,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: card "Apple USB-C DisplayPort audio" now registers on 1675a623, but no DP
-      monitor was connected (the MSI was on its other input); needs a DP sink to test
-      (linux#4301 tracks the earlier missing device)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-tb-dpin-dpaudio.log
+    issue: https://github.com/aurora-silicon/linux/issues/4301
+    kernel: ee2e071d70a8
+    note: 'DP audio over the TB dock tunnel measured (MSI jack: L 1 kHz / R 1.5 kHz
+      at -50.6 dBFS, floor -101.6; sink named for the monitor); DP alt mode through
+      the Plugable dock still to run (hands)'
+    state: partial
   ext-display:
     by: RyanTheTide
     date: '2026-12-04'
@@ -290,19 +291,14 @@ features:
       on P and E cores
     state: broken
   power-profiles:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-power-profiles.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-power-saver-gpu.log
     issue: https://github.com/aurora-silicon/linux/issues/4306
-    kernel: 933f8226
-    note: '12-04 receipt: power-saver CPU leg macOS-like (P ceiling 2424 MHz; SoC
-      16.5->7.5 W); no GPU leg (#4306); performance = balanced caps (no HPM on Airs).
-      12-05 on 1675a623 (read-only, https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-readonly.log):
-      the booted DT has no CLPC node, so no apple-clpc platform profile (linux#4374
-      adds the T8122 node + GPU cap, open); the CPU leg comes from aurora-power-budget
-      (tuned-ppd; ceiling 2424 MHz, 2503 mW budget). Re-test needs the J615 lock (GPU-PERF
-      lane on it)'
+    kernel: ee2e071d70a8
+    note: 'GPU leg works with PR linux#4384: GPU-only S8 9.8 W -> S4-S5 5.1 W, CPU+GPU
+      8.1 W, cap from the ADT 5 W LPM target; default nightly lacks it until merge'
     state: partial
   prores:
     aura: 1.0.0b19
@@ -386,12 +382,16 @@ features:
     note: stub 27.2, system fw 27.2
     state: working
   tb-display-tunnel:
-    by: ORCH5
+    aura: 1.0.0b19
+    by: RyanTheTide
     date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-tb-dpin-dpaudio.log
     issue: https://github.com/aurora-silicon/linux/issues/4303
-    note: DP tunnel built then torn down (DP-IN disabled for T8122 by a SoC list);
-      fix linux#4319
-    state: broken
+    kernel: ee2e071d70a8
+    note: 'Works with PR linux#4319 (EG02 TB5 dock DP passthrough: MSI 2560x1440@280+vrr,
+      27.2 stub); the default nightly 1675a623 still tears the tunnel down until it
+      merges'
+    state: partial
   touchid:
     by: RyanTheTide
     date: '2026-12-04'
