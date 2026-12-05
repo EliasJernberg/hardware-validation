@@ -308,14 +308,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4374-exact-head-rows.log
-    issue: https://github.com/aurora-silicon/linux/pull/4374
-    kernel: adfd6e216e18
-    note: 'linux#4374 EXACT head adfd6e21 on J615: Power Saver -> platform profile
-      low-power, CPU ceilings 2172/2004 MHz, CLPC GPU cap engages under glmark2 (5000
-      -> 1250 mW, S8 -> S1), terrain 924 -> 439 FPS, system power under GPU load ~16.2
-      -> 6.8 W; back to Balanced: cap 0, S8, 925 FPS. Partial only until #4374 merges
-      and ships (needs aurora-power-budget >= 0.1.13-10)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-power-saver-gpu.log
+    issue: https://github.com/aurora-silicon/linux/issues/4387
+    kernel: ee2e071d70a8
+    note: 'GPU leg merged: linux#4374 (main d3ab98964fba); proven on J615 with the
+      same design (GPU-only S8 9.8 W -> S4-S5 5.1 W, CPU+GPU 8.1 W; needs aurora-power-budget
+      >= 0.1.13-10). Default nightly 1675a623 predates it; remaining gap: thermal
+      trip under sustained balanced CPU+GPU (#4387)'
     state: partial
   prores:
     aura: 1.0.0b19
