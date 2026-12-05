@@ -1,0 +1,68 @@
+BOARD=j713 kernel=7.3.0-trb-b15 boot_id=344f829e-6189-4ee7-9cc2-11dc70fe0715 stage2=1.0.0b19 trial=aura/trbtry.bin selinux=Enforcing failed=0
+=== #4518: apple-piodma & PCIe L1SS ===
+[    1.872359] pcie-apple 1cb0000000.pcie: host bridge /soc/pcie@1cb0000000 ranges:
+[    1.872373] pcie-apple 1cb0000000.pcie:      MEM 0x0bc0000000..0x0bdfffffff -> 0x0bc0000000
+[    1.872378] pcie-apple 1cb0000000.pcie:      MEM 0x0b80000000..0x0bbfffffff -> 0x0080000000
+[    1.872510] pcie-apple 1cb0000000.pcie: Using 0 auxiliary PERST#
+[    2.084148] pcie-apple 1cb0000000.pcie: Link up on /soc/pcie@1cb0000000/pci@0,0
+[    2.084183] pcie-apple 1cb0000000.pcie: /soc/pcie@1cb0000000/pci@0,0 link up after 3ms
+[    2.084190] pcie-apple 1cb0000000.pcie: ECAM at [mem 0x1cb0000000-0x1cbfffffff] for [bus 00-01]
+[    2.084456] pcie-apple 1cb0000000.pcie: PCI host bridge to bus 0000:00
+[    2.093103] pcie-apple 1cb0000000.pcie: native radio sleep recovery registered
+[    2.103950] platform 30ae00000.dcp:piodma: Adding to iommu group 24
+[    2.108193] platform 286e00000.dcp:piodma: Adding to iommu group 25
+[    2.111143] platform 48ae00000.dcp:piodma: Adding to iommu group 26
+=== #4444: External DCP / Backlight sysfs ===
+  apple-panel-bl: brightness=178/500
+  card1-eDP-1: status=connected enabled=enabled top=2560x1664
+=== #4435: cs42l84 jack/codec probe (SILENT, no audio playback) ===
+[    4.469008] cs42l84 0-004b: Cirrus Logic CS42L84, Revision: 36
+[   12.147945] snd-soc-macaudio sound: Speaker protection interface: Speaker Protection (lease); Speaker Volume Unlock refused
+[   12.202017] snd-soc-macaudio sound: Speaker protection granted
+[   15.691228] snd-soc-macaudio sound: Speaker protection withdrawn: released by the owner
+=== #4396: NVMe health before s2idle ===
+nvme0n1 APPLE SSD AP0256Z 233.8G
+nvme0n2 APPLE SSD AP0256Z     3M
+nvme0n3 APPLE SSD AP0256Z   128M
+[    2.441359] EXT4-fs (nvme0n1p5): Supports (experimental) DIO atomic writes awu_min: 4096, awu_max: 4096
+[    2.447793] EXT4-fs (nvme0n1p5): mounted filesystem 98bd15b9-81f0-4021-9236-271da04ef92c r/w with ordered data mode. Quota mode: none.
+[    2.461765] EXT4-fs (nvme0n1p5): unmounting filesystem 98bd15b9-81f0-4021-9236-271da04ef92c.
+[    2.596423] BTRFS: device label AURORA_ROOT devid 1 transid 43299 /dev/nvme0n1p6 (259:6) scanned by mount (714)
+[    2.597002] BTRFS info (device nvme0n1p6): first mount of filesystem 8e752aa9-0c72-48b4-bbb6-19b39a3d9750
+[    2.597006] BTRFS info (device nvme0n1p6): using crc32c checksum algorithm
+[    2.599344] BTRFS info (device nvme0n1p6): enabling ssd optimizations
+[    2.599346] BTRFS info (device nvme0n1p6): turning on async discard
+[    2.599347] BTRFS info (device nvme0n1p6): enabling free space tree
+[    3.452999] BTRFS info (device nvme0n1p6 state M): use zstd compression, level 1
+[    4.489911] EXT4-fs (nvme0n1p5): Supports (experimental) DIO atomic writes awu_min: 4096, awu_max: 4096
+[    4.507596] EXT4-fs (nvme0n1p5): mounted filesystem 98bd15b9-81f0-4021-9236-271da04ef92c r/w with ordered data mode. Quota mode: none.
+=== GPU quick sanity ===
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":505.0505,"p5":505.0505,"p95":506.0729,"n":5,"samples":[505.0505,506.0729,505.0505,505.0505,506.0729]},"latency_us":{"unit":"us","better":"lower","median":2019.057,"p5":1925.4788,"p95":2117.27,"n":2473},"submit_cpu_us":{"unit":"us","better":"lower","median":8.143,"p5":7.435,"p95":9.393,"n":2473},"record_cpu_us":{"unit":"us","better":"lower","median":1.291,"p5":1.209,"p95":1.333,"n":2473},"gpu_us":{"unit":"us","better":"lower","median":502.5,"p5":495.708,"p95":509.9959,"n":1483},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.25,"p95":6.917,"n":1483},"us_per_submit_timed":{"unit":"us","better":"lower","median":506.0729,"p5":505.1527,"p95":506.0729,"n":3,"samples":[505.0505,506.0729,506.0729]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4105.728,"p5":4097.4336,"p95":4105.728,"n":5,"samples":[4105.728,4097.4336,4105.728,4105.728,4097.4336]}},"counts":{"submits":2473},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== #4396: s2idle + post-wake NVMe I/O verify (J713 / J616s; skipped on K114s) ===
+APPLE_PMU_RTC=rtc1
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 14:10:59 2026
+NVME_POST_WAKE_IO_CYCLE_1=PASS
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 14:11:13 2026
+NVME_POST_WAKE_IO_CYCLE_2=PASS
+S2IDLE_SUCCESS: 0 -> 2 fail=0
+[    2.084190] pcie-apple 1cb0000000.pcie: ECAM at [mem 0x1cb0000000-0x1cbfffffff] for [bus 00-01]
+[    2.084456] pcie-apple 1cb0000000.pcie: PCI host bridge to bus 0000:00
+[    2.093103] pcie-apple 1cb0000000.pcie: native radio sleep recovery registered
+[    2.441359] EXT4-fs (nvme0n1p5): Supports (experimental) DIO atomic writes awu_min: 4096, awu_max: 4096
+[    2.447793] EXT4-fs (nvme0n1p5): mounted filesystem 98bd15b9-81f0-4021-9236-271da04ef92c r/w with ordered data mode. Quota mode: none.
+[    2.461765] EXT4-fs (nvme0n1p5): unmounting filesystem 98bd15b9-81f0-4021-9236-271da04ef92c.
+[    2.596423] BTRFS: device label AURORA_ROOT devid 1 transid 43299 /dev/nvme0n1p6 (259:6) scanned by mount (714)
+[    2.597002] BTRFS info (device nvme0n1p6): first mount of filesystem 8e752aa9-0c72-48b4-bbb6-19b39a3d9750
+[    2.597006] BTRFS info (device nvme0n1p6): using crc32c checksum algorithm
+[    2.599344] BTRFS info (device nvme0n1p6): enabling ssd optimizations
+[    2.599346] BTRFS info (device nvme0n1p6): turning on async discard
+[    2.599347] BTRFS info (device nvme0n1p6): enabling free space tree
+[    3.452999] BTRFS info (device nvme0n1p6 state M): use zstd compression, level 1
+[    4.489911] EXT4-fs (nvme0n1p5): Supports (experimental) DIO atomic writes awu_min: 4096, awu_max: 4096
+[    4.507596] EXT4-fs (nvme0n1p5): mounted filesystem 98bd15b9-81f0-4021-9236-271da04ef92c r/w with ordered data mode. Quota mode: none.
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":519.7505,"p5":518.6722,"p95":519.7505,"n":5,"samples":[518.6722,518.6722,519.7505,519.7505,519.7505]},"latency_us":{"unit":"us","better":"lower","median":2077.652,"p5":1976.1809,"p95":2175.489,"n":2407},"submit_cpu_us":{"unit":"us","better":"lower","median":7.542,"p5":6.917,"p95":8.75,"n":2407},"record_cpu_us":{"unit":"us","better":"lower","median":1.25,"p5":1.208,"p95":1.292,"n":2407},"gpu_us":{"unit":"us","better":"lower","median":516,"p5":511.458,"p95":520.7919,"n":1444},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.25,"p95":6.917,"n":1444},"us_per_submit_timed":{"unit":"us","better":"lower","median":519.7505,"p5":518.78,"p95":519.7505,"n":3,"samples":[518.6722,519.7505,519.7505]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":3989.6064,"p5":3989.6064,"p95":3997.9008,"n":5,"samples":[3997.9008,3997.9008,3989.6064,3989.6064,3989.6064]}},"counts":{"submits":2407},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== dmesg oops/BUG/WARNING/SError/fault count ===
+0
+BATCH15_TARGETED_DONE_j713

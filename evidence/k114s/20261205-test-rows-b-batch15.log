@@ -1,0 +1,48 @@
+BOARD=k114s kernel=7.3.0-trb-b15 boot_id=8b17c2ee-4222-4fa5-a6a5-69be77bac2bd stage2=1.0.0b19 trial=m1n1/trbtry.bin selinux=Enforcing failed=0
+=== #4518: apple-piodma & PCIe L1SS ===
+[    7.907544] pcie-apple 1cb0000000.pcie: Link down on /pcie@1cb0000000/pci@0,0
+[    8.027474] pcie-apple 1cb0000000.pcie: port 0: link retrained after a root-port reset
+[    8.040358] pcie-apple 1cb0000000.pcie: port 0: RID 0101 -> SID 2, slot 2
+[    8.041052] pcie-apple 1cb0000000.pcie: port 0: RID 0102 -> SID 3, slot 3
+[    8.363319] apple-dcp 302e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:15952: IOMFB: Ext XPan M3 SFM lines 1485, piodma_duration_lines 416, TSQ 1058
+[    9.520517] pcie-apple 1c70000000.pcie: host bridge /pcie-tunnel-2/pcie@1c70000000 ranges:
+[    9.520521] pcie-apple 1c70000000.pcie:      MEM 0x1000000000..0x11ffffffff -> 0x1000000000
+[    9.520524] pcie-apple 1c70000000.pcie:      MEM 0x1200100000..0x123fffffff -> 0x0000100000
+[    9.520525] pcie-apple 1c70000000.pcie:      MEM 0x1240000000..0x127fffffff -> 0x0040000000
+[    9.520610] pcie-apple 1c70000000.pcie: PCIe-C ordered after NHI and before DART resume (cycled power)
+[    9.520631] pcie-apple 1c70000000.pcie: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 already clocked, status 0x3
+[    9.522041] pcie-apple 1c70000000.pcie: Link up on /pcie-tunnel-2/pcie@1c70000000/pci@0,0
+[    9.522049] pcie-apple 1c70000000.pcie: /pcie-tunnel-2/pcie@1c70000000/pci@0,0 link up after 0ms
+[   10.532463] pcie-apple 1c70000000.pcie: ECAM at [mem 0x1c70000000-0x1c7fffffff] for [bus 00-7f]
+[   10.985504] pcie-apple 1c70000000.pcie: PCI host bridge to bus 0003:00
+=== #4444: External DCP / Backlight sysfs ===
+  apple-panel-bl: brightness=1000/1000
+  card1-DP-2: status=connected enabled=enabled top=1920x1080
+  card1-DP-6: status=connected enabled=enabled top=2560x1440
+  card1-eDP-1: status=connected enabled=enabled top=3024x1986
+  card2-HDMI-A-2: status=connected enabled=enabled top=1920x1080
+=== #4435: cs42l84 jack/codec probe (SILENT, no audio playback) ===
+[    7.963332] cs42l84 1-004b: Cirrus Logic CS42L84, Revision: 36
+=== #4396: NVMe health before s2idle ===
+nvme0n1 APPLE SSD AP1024Z 931.8G
+nvme0n2 APPLE SSD AP1024Z     3M
+nvme0n3 APPLE SSD AP1024Z   128M
+[    5.181084] EXT4-fs (nvme0n1p5): Supports (experimental) DIO atomic writes awu_min: 4096, awu_max: 4096
+[    5.188376] EXT4-fs (nvme0n1p5): mounted filesystem a6fe329d-92c1-4016-9343-67cb07a33fcb r/w with ordered data mode. Quota mode: none.
+[    5.198175] EXT4-fs (nvme0n1p5): unmounting filesystem a6fe329d-92c1-4016-9343-67cb07a33fcb.
+[    6.191685] BTRFS: device label AURORA_ROOT devid 1 transid 16960 /dev/nvme0n1p6 (259:6) scanned by mount (979)
+[    6.192000] BTRFS info (device nvme0n1p6): first mount of filesystem 92f8d532-95f0-463f-a714-afa920fae150
+[    6.192005] BTRFS info (device nvme0n1p6): using crc32c checksum algorithm
+[    6.194516] BTRFS info (device nvme0n1p6): enabling ssd optimizations
+[    6.194519] BTRFS info (device nvme0n1p6): turning on async discard
+[    6.194520] BTRFS info (device nvme0n1p6): enabling free space tree
+[    7.416806] BTRFS info (device nvme0n1p6 state M): use zstd compression, level 1
+[    8.409743] EXT4-fs (nvme0n1p5): Supports (experimental) DIO atomic writes awu_min: 4096, awu_max: 4096
+[    8.417470] EXT4-fs (nvme0n1p5): mounted filesystem a6fe329d-92c1-4016-9343-67cb07a33fcb r/w with ordered data mode. Quota mode: none.
+=== GPU quick sanity ===
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":2631.5789,"p5":2604.1667,"p95":2631.5789,"n":5,"samples":[2631.5789,2604.1667,2631.5789,2604.1667,2631.5789]},"latency_us":{"unit":"us","better":"lower","median":10492.234,"p5":10284.4116,"p95":10621.42,"n":477},"submit_cpu_us":{"unit":"us","better":"lower","median":8.708,"p5":5.125,"p95":38.6504,"n":477},"record_cpu_us":{"unit":"us","better":"lower","median":3.666,"p5":2.875,"p95":12.7762,"n":477},"gpu_us":{"unit":"us","better":"lower","median":2581.632,"p5":2543.552,"p95":2787.488,"n":285},"gpu_gap_us":{"unit":"us","better":"lower","median":16.832,"p5":14.6304,"p95":20,"n":285},"us_per_submit_timed":{"unit":"us","better":"lower","median":2631.5789,"p5":2631.5789,"p95":2631.5789,"n":3,"samples":[2631.5789,2631.5789,2631.5789]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":787.968,"p5":787.968,"p95":796.2624,"n":5,"samples":[787.968,796.2624,787.968,796.2624,787.968]}},"counts":{"submits":477},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== #4396: s2idle + post-wake NVMe I/O verify (J713 / J616s; skipped on K114s) ===
+S2IDLE=SKIPPED_k114s
+=== dmesg oops/BUG/WARNING/SError/fault count ===
+0
+BATCH15_TARGETED_DONE_k114s
