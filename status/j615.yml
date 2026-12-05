@@ -42,18 +42,14 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://browser.geekbench.com/v6/compute/7003685
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-feed-mesa39.log
     issue: https://github.com/aurora-silicon/mesa/issues/1571
     kernel: 1675a62307d2
-    note: '12-05 GB6 6.7.1 on edge 1675a623: Vulkan system Mesa 26.3.0-32 https://browser.geekbench.com/v6/compute/7003685,
-      Vulkan aurora-wip 83b9f91d https://browser.geekbench.com/v6/compute/7003691,
-      OpenCL https://browser.geekbench.com/v6/compute/7003696 (Fedora mesa-aurora-libOpenCL
-      26.3.0-39 Testing, process-local, all 8 workloads). Partial: the J615 default
-      install (Mesa -32) ships no OpenCL ICD/loader; working once -39 + ocl-icd land
-      on the default. Detail traces/gpu/20261205-m3-beat-gpumap Mesa #1685 exact 0e00f2559e2c1
-      ABBA: occlusion d1 90.04 to 2.64 us overhead; 16/16 stress, no kernel errors.
-      https://github.com/aurora-silicon/mesa/pull/1685'
-    state: partial
+    note: 'default install signed mesa-aurora 26.3.0-39 + libOpenCL (Rusticl, libclc
+      embedded): GB6 OpenCL 8/8 https://browser.geekbench.com/v6/compute/7003804,
+      Vulkan https://browser.geekbench.com/v6/compute/7003807, 0 scratch refusals,
+      0 GPU faults; Rusticl 2-kernel smoke PASS'
+    state: working
   bluetooth:
     aura: 1.0.0b19
     by: RyanTheTide
