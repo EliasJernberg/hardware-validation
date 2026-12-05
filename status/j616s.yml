@@ -198,10 +198,14 @@ features:
       HDMI port
     state: untested
   hdr:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: needs an HDR row (GNOME HDR on, PQ content, eyes on the panel)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-display-camera.log
+    kernel: 1675a62307d2
+    note: Internal XDR on stub 26.6.2. GNOME BT.2100 enabled DCP EDR. At the saved
+      backlight (184), the two 1000-nit PQ input patches each raised the ALS by about
+      48 lux above black. The two SDR white controls raised it by about 7 lux.
+    state: working
   headphones:
     by: RyanTheTide
     date: '2026-12-05'
