@@ -366,11 +366,16 @@ features:
       Touch ID, then reopen'
     state: untested
   usb:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: no USB device was behind the USB-C ports at sweep time; needs a USB-C device/hub
-      attached (hands)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-usb-hostrole.log
+    kernel: 1675a62307d2
+    note: 'host role works: on a partner replug tipd 1-0c goes host/source, xhci root
+      hubs register (480M + 10G) and a USB2 device enumerates at 480M; the J713 cannot
+      request host itself on Mac-to-Mac tethers (DR_SWAP -ETIMEDOUT, PR_SWAP -EBUSY);
+      USB2 gadget works (linux#4311 row); SuperSpeed device and USB4 not tested'
+    state: partial
   usb-pd:
     aura: 1.0.0b19
     by: RyanTheTide
