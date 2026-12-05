@@ -61,11 +61,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/eaa6727bee4c2706036dd549f46f40457cb7559f/evidence/j473/20261205-m2-cpu-perf-linux-150717.txt
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/a11d79272fe30a047da1be8f3596e43377798915/evidence/j473/20261205-m2-cpu-perf-boost-160920.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stock Balanced, all eight workers: ACC DVFS status E/P 2424/3204 MHz; settled
-      idle 600/660 MHz, 14 samples per phase. Historical native macOS J473 P-clock
-      3204–3242 MHz; different OS build and separate load.'
+    note: Stock Balanced E/P ACC 2424/3204 MHz loaded and 600/660 MHz idle. Runtime
+      boost ABBA pinned P1 3137 vs 3425 MHz (ACC 3504 MHz), four-P ACC 3204 MHz in
+      both modes. Restored boost=0 and original bounds. Historical same J473 native
+      macOS 26.6.2 P1 dependent-add 3489 MHz; separate load and OS build.
     state: working
   cpuidle:
     aura: 1.0.0b19
