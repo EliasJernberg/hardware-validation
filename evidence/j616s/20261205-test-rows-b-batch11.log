@@ -1,0 +1,88 @@
+=== BATCH11 TARGETED VERIFICATION (#4517 #4495 #4422) ===
+host=mbp kernel=7.3.0-trb-b11 boot_id=552309a6-f2f1-4a04-af72-960654ab9c40
+trial=m1n1/trbtry.bin
+model=Apple MacBook Pro (16-inch, M4 Pro)
+selinux=Enforcing failed_units=0
+--- #4517 Centauri N1 Wi-Fi ---
+WIFI_IF=wld0
+driver: brcmfmac
+version: unknown
+firmware-version: 01-974167da
+expansion-rom-version: 
+bus-info: 0000:01:00.0
+wld0             UP             fa:55:f9:e2:cc:57 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Connected to d2:21:f9:43:59:ed (on wld0)
+	SSID: WiFiOnNeoGoBrr
+	freq: 5745.0
+	RX: 597444 bytes (2958 packets)
+	TX: 68242 bytes (298 packets)
+	signal: -60 dBm
+	rx bitrate: 270.0 MBit/s
+	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2
+	bss flags: 
+	dtim period: 3
+	beacon int: 100
+Interface wld0
+	ifindex 2
+	wdev 0x1
+	addr fa:55:f9:e2:cc:57
+	ssid WiFiOnNeoGoBrr
+	type managed
+	wiphy 0
+	channel 149 (5745 MHz), width: 40 MHz, center1: 5755 MHz
+	txpower 31.00 dBm
+WIFI_SCAN_BSS_COUNT=18
+[    7.516260] brcmfmac 0000:01:00.0 wld0: renamed from wlan0
+--- #4495 DCP HDMI / Display connectors ---
+  card2-DP-1: status=disconnected enabled=disabled top_mode=
+  card2-DP-2: status=disconnected enabled=disabled top_mode=
+  card2-DP-3: status=disconnected enabled=disabled top_mode=
+  card2-eDP-1: status=connected enabled=disabled top_mode=3456x2234
+  card2-HDMI-A-1: status=disconnected enabled=disabled top_mode=
+  card2-USB-1: status=disconnected enabled=disabled top_mode=
+[   49.041885] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12839: set_run_mode_safe: no need to defer: 1 -> 0
+[   49.042712] apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4940: Quiescing callback
+[   49.094239] apple-dcp 402e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3644: Wait for one frame after alpm disable
+[   49.121941] apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DLTM_v1.cpp:1139: IOMFBStatus IOMFB::UPBlock_PCC2DLTM_v1::set_mcpu_power(AppleRegisterStream *, bool, bool) Disabling M3 Hal
+[   49.121998] apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DLTM_v1.cpp:1139: IOMFBStatus IOMFB::UPBlock_PCC2DLTM_v1::set_mcpu_power(AppleRegisterStream *, bool, bool) Disabling M3 Hal
+[   49.122035] apple-dcp 402e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1242: shutdown_link_gated
+[   49.122040] apple-dcp 402e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1246: shutdown_link_gated: link status: 1
+[   49.138736] apple-dcp 402e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1273: DynamicSDP void VideoInterfaceIOAV::shutdown_link_gated(): completeLink() !
+[   49.138816] apple-dcp 402e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1286: shutdown_link_gated: ioav i/f is now closed!
+[   49.138838] apple-dcp 402e00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:534: IOMFB: VideoInterfaceIOAV::did_power_off: m_power_ctrl->setPower( 0 )
+[   49.139186] apple-dcp 402e00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:165: IOMFB: IOAVVideoInterface terminated
+[   49.139192] apple-dcp 402e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1294: IOMFB: VideoInterfaceIOAV::unplug
+[   49.139363] apple-dcp 402e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1332: unplug_gated: display HPD removed
+[   49.141549] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21920: Lower vid clock to 24Mhz
+[   49.142009] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21929: set_disp_perf_state: Call config_disp_perf_state :: Disp_Index = 0: perf_state = 1, Flags = 0
+[   49.142050] apple-dcp 402e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2193: set_device_enabled_gated: current state: 1, requested state: 0
+[   49.142396] apple-dcp 402e00000.dcp: dcp_poweroff() done
+[   49.143067] apple-dcp 402e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7867: Forcing link status to true for synched-pipe config
+[   49.143073] apple-dcp 402e00000.dcp: RTKit: syslog message: FramebufferDCP.cpp:4075: virtual void IOMobileFramebuffer::hotPlug_notify(uint64_t)
+[   49.143159] apple-dcp 402e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:9855: fIsSecondExternalActiveDCP value at unplug is 0
+--- #4422 pmp-report / PMP firmware & power domains ---
+[    0.054690] apple-t6041-display: routes enabled, waiting for the PMP
+[    0.155078] platform 500700000.pmp: Adding to iommu group 1
+[    1.290202] apple_pmp 500700000.pmp: RTKit: Initializing (protocol version 12)
+[    1.291556] apple_pmp 500700000.pmp: PMP firmware and endpoint ready
+[    2.458027] apple_pmp 500700000.pmp: RTKit: syslog message: io.cpp:54: PMP started
+[    2.533399] apple-pmp-report 5003c0000.pmp-report: PMP running (status 0x1), requests 0x63c00
+301 /sys/kernel/debug/pm_genpd/pm_genpd_summary
+--- #4519 G17 Pair::front_untouched + GPU regression ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":115.9555,"p5":115.7086,"p95":116.6918,"n":5,"samples":[115.7943,116.3873,115.6872,116.7679,115.9555]},"latency_us":{"unit":"us","better":"lower","median":111.237,"p5":102.761,"p95":120.403,"n":10765},"submit_cpu_us":{"unit":"us","better":"lower","median":27.349,"p5":22.851,"p95":33.893,"n":10765},"record_cpu_us":{"unit":"us","better":"lower","median":4.333,"p5":4.125,"p95":5.917,"n":10765},"gpu_us":{"unit":"us","better":"lower","median":8.292,"p5":7.875,"p95":8.7438,"n":6424},"gpu_gap_us":{"unit":"us","better":"lower","median":107.584,"p5":100.583,"p95":118.2848,"n":6424},"us_per_submit_timed":{"unit":"us","better":"lower","median":116.8224,"p5":116.5773,"p95":116.8716,"n":3,"samples":[116.8224,116.877,116.5501]}},"counts":{"submits":10765},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":32.375,"p5":32.3315,"p95":32.9311,"n":5,"samples":[32.329,32.9381,32.9034,32.375,32.3415]},"latency_us":{"unit":"us","better":"lower","median":122.82,"p5":108.569,"p95":155.463,"n":38373},"submit_cpu_us":{"unit":"us","better":"lower","median":22.309,"p5":15.06,"p95":31.142,"n":38373},"record_cpu_us":{"unit":"us","better":"lower","median":3,"p5":2.5,"p95":6.292,"n":38373},"gpu_us":{"unit":"us","better":"lower","median":7.208,"p5":6.75,"p95":7.5,"n":22695},"gpu_gap_us":{"unit":"us","better":"lower","median":26.166,"p5":-0.5,"p95":41.833,"n":22695},"us_per_submit_timed":{"unit":"us","better":"lower","median":33.0251,"p5":33.0172,"p95":33.092,"n":3,"samples":[33.0164,33.0994,33.0251]}},"counts":{"submits":38373},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":279.6421,"p5":279.3296,"p95":279.9552,"n":5,"samples":[279.6421,279.3296,279.9552,279.3296,279.9552]},"latency_us":{"unit":"us","better":"lower","median":273.448,"p5":264.1565,"p95":284.2504,"n":4470},"submit_cpu_us":{"unit":"us","better":"lower","median":26.183,"p5":23.309,"p95":35.1944,"n":4470},"record_cpu_us":{"unit":"us","better":"lower","median":5.226,"p5":5.083,"p95":5.875,"n":4470},"gpu_us":{"unit":"us","better":"lower","median":148.083,"p5":146.542,"p95":149.3043,"n":2675},"gpu_gap_us":{"unit":"us","better":"lower","median":130.792,"p5":123.0417,"p95":143.8456,"n":2675},"us_per_submit_timed":{"unit":"us","better":"lower","median":280.2691,"p5":280.2691,"p95":280.5522,"n":3,"samples":[280.2691,280.2691,280.5836]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":118.6431,"p5":118.5104,"p95":118.7758,"n":5,"samples":[118.6431,118.7758,118.5104,118.7758,118.5104]}},"counts":{"submits":4470},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":127.486,"p5":127.434,"p95":127.551,"n":5,"samples":[127.486,127.551,127.551,127.421,127.486]},"latency_us":{"unit":"us","better":"lower","median":499.339,"p5":473.9083,"p95":535.938,"n":9804},"submit_cpu_us":{"unit":"us","better":"lower","median":52.702,"p5":26.4194,"p95":58.869,"n":9804},"record_cpu_us":{"unit":"us","better":"lower","median":9.267,"p5":5.042,"p95":9.625,"n":9804},"gpu_us":{"unit":"us","better":"lower","median":126.917,"p5":126.25,"p95":130.417,"n":5873},"gpu_gap_us":{"unit":"us","better":"lower","median":-217.208,"p5":-244.833,"p95":-208,"n":5873},"us_per_submit_timed":{"unit":"us","better":"lower","median":127.486,"p5":127.486,"p95":128.0741,"n":3,"samples":[128.1394,127.486,127.486]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":260.2451,"p5":260.1124,"p95":260.3513,"n":5,"samples":[260.2451,260.1124,260.1124,260.3778,260.2451]}},"counts":{"submits":9804},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":154.0357,"p5":153.8651,"p95":154.2639,"n":5,"samples":[154.0357,153.9409,154.321,154.0357,153.8462]},"latency_us":{"unit":"us","better":"lower","median":611.141,"p5":581.1107,"p95":639.6163,"n":8115},"submit_cpu_us":{"unit":"us","better":"lower","median":23.184,"p5":13.583,"p95":30.06,"n":8115},"record_cpu_us":{"unit":"us","better":"lower","median":4.709,"p5":3.042,"p95":5.933,"n":8115},"gpu_us":{"unit":"us","better":"lower","median":154.208,"p5":151,"p95":156.25,"n":4867},"gpu_gap_us":{"unit":"us","better":"lower","median":0.417,"p5":0.375,"p95":0.417,"n":4867},"us_per_submit_timed":{"unit":"us","better":"lower","median":154.1307,"p5":154.0452,"p95":154.1307,"n":3,"samples":[154.1307,154.0357,154.1307]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":13461.8112,"p5":13441.9046,"p95":13476.7411,"n":5,"samples":[13461.8112,13470.1056,13436.928,13461.8112,13478.4]}},"counts":{"submits":8115},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+G17_CLIENT_CHURN=10/10
+POST_SIGKILL_GPU_VERIFY=PASS
+--- s2idle (J713/J616s only, skipped on K114s) ---
+RTC=rtc1
+rtcwake: wakeup from "freeze" using /dev/rtc1 at Sat Dec  5 13:15:46 2026
+S2IDLE_CYCLE_1=PASS
+rtcwake: wakeup from "freeze" using /dev/rtc1 at Sat Dec  5 13:15:54 2026
+S2IDLE_CYCLE_2=PASS
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":158.831,"p5":158.831,"p95":158.9118,"n":5,"samples":[158.831,158.831,158.932,158.831,158.831]},"latency_us":{"unit":"us","better":"lower","median":631.944,"p5":601.2124,"p95":655.5156,"n":7869},"submit_cpu_us":{"unit":"us","better":"lower","median":25.314,"p5":13.8524,"p95":30.8986,"n":7869},"record_cpu_us":{"unit":"us","better":"lower","median":4.352,"p5":3,"p95":6.001,"n":7869},"gpu_us":{"unit":"us","better":"lower","median":159.292,"p5":156.042,"p95":161.375,"n":4707},"gpu_gap_us":{"unit":"us","better":"lower","median":0.417,"p5":0.375,"p95":0.459,"n":4707},"us_per_submit_timed":{"unit":"us","better":"lower","median":159.3372,"p5":159.3372,"p95":159.3372,"n":3,"samples":[159.3372,159.3372,159.3372]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":13055.3856,"p5":13048.7501,"p95":13055.3856,"n":5,"samples":[13055.3856,13055.3856,13047.0912,13055.3856,13055.3856]}},"counts":{"submits":7869},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+--- kerr & fault count ---
+KERR_LINES=4 OOPS_WARN_LINES=0 AVC_LINES=0
+=== END BATCH11 TARGETED ===
