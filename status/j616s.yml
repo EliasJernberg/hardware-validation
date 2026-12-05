@@ -184,8 +184,12 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
     kernel: 1675a62307d2
-    note: ray query, acceleration structure, RT pipeline, mesh + task shaders exposed;
-      gpubench rt.rays 1159 Mrays/s, 0 GPU faults (mesh not exercised)
+    note: 'ray query, acceleration structure, RT pipeline, mesh + task shaders exposed;
+      gpubench rt.rays 1159 Mrays/s, 0 GPU faults (mesh not exercised). Borealis Mesa
+      aurora-wip PRs #1660-#1697: rt.rays coherent 1170.2 Mrays/s / incoherent 863.5
+      Mrays/s, rt.scene medium 295.9 fps / 1378.4 Mrays/s (CRC 7242d0b0), rt.asupdate
+      207 refit 449.7 us (CRC ee765372), exact-head #1692/#1695/#1696/#1697 ABBA +
+      rq.stress 100M+ rays PASS, 0 GPU faults. https://github.com/aurora-silicon/mesa/pull/1695'
     state: working
   hdmi-cec:
     aura: 1.0.0b19
