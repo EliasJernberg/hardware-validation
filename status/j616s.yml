@@ -176,11 +176,11 @@ features:
     state: untested
   gpu:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
-    kernel: 43600d85f386
-    note: Published Edge Apple M4 Pro G16S render smoke passed with glmark2 22930
-      versus saved 23076.
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-8f4ed479.log
+    kernel: 8f4ed4792bda
+    note: Exact published Edge Vulkan render.light at depth 4 passed three sweeps
+      with 38409, 38217 and 37946 submissions.
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
