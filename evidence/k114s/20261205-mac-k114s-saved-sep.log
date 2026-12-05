@@ -1,0 +1,16 @@
+K114S saved SEP device and handback read-only verification.
+/boot/efi/m1n1/boot.bin: OK
+/boot/efi/m1n1/boot-ctxr.bin: OK
+sep-bio=present
+sep-bio-rearm=present
+sep-key=present
+sep-pnon=present
+hwrng_available=apple-sep none
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19 boot_success=1 next_entry=empty SELinux=Enforcing gdm=active failed_units=0
+2026-12-05T23:12:46+11:00
+
+Prior saved control read the SEP RNG and sealed a 226-byte trusted key blob in a session keyring.
+Separate guarded batch5 c1c4d8a2646e with Aura b19 and exact #3674 70d4871b96fd retried on a sensor nonce timeout and restored both enrolled identities. Four SEP misc nodes and unlock preflight passed. #3674 merged as ca4b992ef2c5.
+End-to-end finger enrollment and verification remain in the staffed Touch ID row.
+https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
+https://github.com/aurora-silicon/linux/pull/3674#issuecomment-7436784744
