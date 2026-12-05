@@ -45,7 +45,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Power profiles (low power / balanced / performance, macOS-like budgets) | `power-profiles` | 1/11 | 0/12 | 1/12 | 0/12 | 2/14 | 0/3 | 0/1 |
 | CPU frequency scaling (all clusters reach max, idle down) | `cpufreq` | 1/11 | 2/12 | 4/12 | 2/12 | 2/14 | 0/3 | 1/1 |
 | CPU idle states (deep idle, residency) | `cpuidle` | 1/11 | 2/12 | 4/12 | 2/12 | 2/14 | 0/3 | 1/1 |
-| CPU performance counters (perf on every core type) | `perf-pmu` | 1/11 | 2/12 | 1/12 | 1/12 | 2/14 | 0/3 | 1/1 |
+| CPU performance counters (perf on every core type) | `perf-pmu` | 1/11 | 2/12 | 2/12 | 1/12 | 2/14 | 0/3 | 1/1 |
 | Arm SME matrix unit (M4 and later) (only j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `sme` |  |  |  | 2/12 | 2/14 | 0/3 |  |
 | Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) (only k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `mte` |  |  |  |  | 2/14 | 0/3 |  |
 | Sleep (s2idle) + wake | `s2idle` | 1/11 | 2/12 | 4/12 | 4/12 | 1/14 | 0/3 | 1/1 |
