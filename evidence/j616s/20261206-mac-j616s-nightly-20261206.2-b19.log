@@ -1,0 +1,13 @@
+2026-12-06 00:28–00:38 AEDT, J616s MacBook Pro 16-inch M4 Pro T6040, stub 26.6.2.
+Public corrected Nightly 2026-12-06.2 resolves to Linux f5f6446c02653b0458d25d8f89b6d3977944c492. The public manifest matched workflow 47515862135 and all nine public file digest entries agreed. Tested 7.3.0-f5f6446c0265-47515862135.1-aurora-edge with the matched release DTBs 1fbf7345183fa25d (plain) and 83ded9a56e414fc5 (tether), public Aura 1.0.0b19 b226aae125ac, U-Boot 5c0d5fe1a222, and composed Stage 2 SHA-256 b45993078f8c34f06876be06a8b3e3e23835398e925c9342c5f6f11c785ecad0. The saved and trial command lines matched after normalizing BOOT_IMAGE.
+
+Guarded boot authenticated over SSH in 41 seconds. Enforcing, zero failed units, all three DCPs bound with zero handoff errors, internal eDP connected, GDM active, ANE exposed as accel0, Wi-Fi gateway reachable and SpeakerGuard v2 active and silent. GPU smoke 3/3, glmark2 22766, 22839 and 22591.
+One named PMU RTC s2idle wake succeeded after 21 seconds in the same boot, success +1 and failure +0. Internal display, all three DCPs and Wi-Fi gateway returned. The right DWC3 and cable-revalidation timings did not recur in this sample. Two early SIO RTKit endpoint timeouts and two accompanying firmware runtime-resume errors (-62) recurred, tracked separately under #4514 and fixed on main by #4521, which is later than this kernel.
+NVMe root namespace nvme0n1 reported FUA=0 and flush_interval=0 both before and after wake. This was the read-only corrective policy test. No abrupt reset was exercised.
+Both JPEG engines exposed native JPEG OUTPUT and decoded three valid inputs each: 640x480 4:2:0, 641x481 4:2:0 and 642x482 4:2:2. All six comparisons met max absolute error 1 in every plane and no new JPEG or DART errors appeared.
+
+Orderly return in 40 seconds to the signed saved 1675a62307d2/Aura 1.0.0b19. Verified both original Stage 2 hashes, boot_success=1 and empty next entry, Enforcing, zero failed units, read-write root, USB4 peer, active GDM and SpeakerGuard v2. Trial EFI files, candidate BLS, image, modules and JPEG scratch files cleared. Night mode restored and lease released.
+This is a public CI kernel and release boot-chain validation on the existing Fedora install. Distribution Testing package adoption has its own qualification path.
+Nightly: https://github.com/aurora-silicon/linux/releases/tag/aurora-nightly-20261206.2
+Aura: https://github.com/aurora-silicon/aura/releases/tag/aurora-nightly-20261206.2
+U-Boot: https://github.com/aurora-silicon/u-boot/releases/tag/aurora-nightly-20261206.2
