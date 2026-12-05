@@ -133,14 +133,13 @@ features:
     state: working
   crypto-aes:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-nightly2-sio-dma.log
-    kernel: f5f6446c0265
-    note: 'Saved Nightly .2, boot d240cb27: explicit Apple SIO AES-CBC-128 on dm-crypt
-      matched CPU ciphertext for 64 KiB and passed both decrypt round trips. Test
-      mapping, loop and module cleanup verified. Prior 8 MiB CBC and CTR 128/256-bit
-      results remain in 20261205-board-sync.log.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-854a-platform.log
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: Published signed Edge boot 0639189d. Apple SIO AES-CBC-128 and CPU AES both
+      passed 64 KiB dm-crypt round trips and produced byte-identical ciphertext. Temporary
+      mappings, loops and test-loaded module cleaned up.
     state: working
   deep-sleep:
     aura: 1.0.0b19
