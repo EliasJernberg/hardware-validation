@@ -1,0 +1,5 @@
+Date: 2026-12-05 (23:22-23:25 AEDT)
+Machine: MacBook Pro 16" M4 Pro (J616s, T6040, Aura 1.0.0b19, sysfw 27.2.1, Fedora 45)
+PR: aurora-silicon/linux#4490 (ee14210628da83d6d029cdbda66656e6cf818d7d, pure-DTB t604x AOP mailbox apple,hold-rx-in-sleep)
+Method: Guarded DTB-only one-shot (t6040-j616s.dtb sha256:b4e88762fbd41829, saved 7.3.0-1675a62307d2-47318133913.1-aurora-edge, boot_id=66281af8, SELinux=Enforcing, failed=0, silent)
+Result: PASS (merged) — apple_aop 510c10000.aop ===( AOP IS READY )===, 2/2 consecutive rtc1 s2idle cycles (S2IDLE_SUCCESS 0->2 fail=0), POST-WAKE eDP-1 3456x2234 connected+enabled, OOPS_FAULT_COUNT=0; restored boot_id=0f1c3bcd boot_success=1 SELinux=Enforcing failed=0.
