@@ -40,11 +40,13 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/02-boot/cmdline.txt
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/13-crypto/crypto-aes-and-boot.txt
     issue: https://github.com/aurora-silicon/alarm-aurora/issues/551
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'installer default protocol:linux entry brings up 1 CPU and a black greeter;
-      this machine boots a hand-built UKI via protocol: efi'
+    note: 'the installer''s protocol: linux entry logs ''ctxr-execmem: kernel image
+      [...] does not fit window'' and ''unusable window: keeping the secondary CPUs
+      offline'' (ESP captures j704boot.log / j704kern.log), while this boot through
+      protocol: efi logs execmem-confine enforcing and brings up CPUs 0-9'
     state: broken
   camera:
     aura: 1.0.0b19
@@ -93,11 +95,13 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/13-crypto/aes-driver.txt
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/13-crypto/crypto-aes-and-boot.txt
     issue: https://github.com/aurora-silicon/linux/issues/4107
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: no apple-aes entry in /proc/crypto; block crypto runs on xts-aes-ce (aes-xts-256
-      2950/2995 MiB/s)
+    note: the release DTB declares crypto@3a500c000 (compatible apple,t8142-aes, apple,aes)
+      with status = disabled, and the device tree this boot runs has no AES node at
+      all; apple-aes.ko loads but binds nothing, /proc/crypto has no apple-aes and
+      block crypto runs on xts-aes-ce (aes-xts-256 4695/4684 MiB/s)
     state: broken
   display:
     aura: 1.0.0b19
@@ -257,11 +261,14 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/sep-nodes.txt
-    issue: https://github.com/aurora-silicon/linux/issues/4496
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/touchid-works.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: aurora-diag reports 'no SEP node in the device tree' on apple,j704
-    state: broken
+    note: 'with a boot whose device tree carries soc/sep@30a600000, apple_sep binds
+      (profile T8142/J813, J815), the identity keybag is provisioned, 12 endpoints
+      including sbio/sks/xars attach, the keystore opens and xART writes are enabled.
+      The release DTB t8142-j704.dtb contains no apple,sep, so this needs the SEP
+      enablement in PR #3791'
+    state: working
   smc:
     aura: 1.0.0b19
     by: wyr1028
@@ -300,12 +307,13 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/setup-log.txt
-    issue: https://github.com/aurora-silicon/linux/issues/4496
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/touchid-sudo-lockscreen.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: no SEP node in the M5 device tree and no /dev/sep*; aurora-touchid-setup
-      exits 2 on every boot
-    state: broken
+    note: 'right-index-finger enrolled; the owner unlocked sudo and the lock screen
+      with it. pam_fprintd is in /etc/pam.d/{sudo,polkit-1,login,su}; there is no
+      /etc/pam.d/kde, so the lock screen resolves through one of those. Requires the
+      SEP node in the device tree (the release DTB has none, PR #3791)'
+    state: working
   usb:
     aura: 1.0.0b19
     by: wyr1028
