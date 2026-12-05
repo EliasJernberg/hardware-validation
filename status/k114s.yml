@@ -88,11 +88,13 @@ features:
   center-stage:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-center-stage-controls.log
     issue: https://github.com/aurora-silicon/linux/issues/4398
-    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
-    note: Stub 27.2. Guarded public Edge, 4032x3024 NV12 request returned 1920x1080.
-      Thirty frames captured. Auto-framing and Desk View remain unverified.
+    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+    note: Saved NV12 streamed 8/8 on each of five modes (40/40), including square
+      1080x1080 and 4:3 1280x960. 1440p, 4K and 4032x3024 TRY_FMT returned 1920x1080,
+      and six crop and compose selection targets returned ENOTTY. Auto-framing and
+      Desk View remain unverified. Original camera format restored.
     state: partial
   cpu-info:
     aura: 1.0.0b19
