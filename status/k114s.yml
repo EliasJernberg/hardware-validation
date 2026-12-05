@@ -56,13 +56,15 @@ features:
     note: controller powered, 8 s scan sees 26 devices; pairing not exercised
     state: working
   boot:
-    aura: 1.0.0b19
+    aura: 1.0.0b19-g231d59c1
+    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
-    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
-    note: Stub 27.2. Guarded public Edge with byte-matched K114S device tree and default
-      command line. SSH returned in 42 s. Enforcing, zero failed units and clean one-shot
-      return to 1675a62307d2.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-d0684a06-candidate.log
+    kernel: d0684a0604a0fc9a3cea3e0ee367b476d4196b11
+    note: 'Stub 27.2. Guarded prepublication Edge with matching DTB and default command
+      line reached SSH in 49 seconds, Enforcing and zero failed units. Saved Linux
+      1675a623 and Aura b19 recovered, and test boot files were removed. Separate
+      candidate suspend failure under Linux #4447.'
     state: working
   cam-privacy-led:
     by: RyanTheTide
