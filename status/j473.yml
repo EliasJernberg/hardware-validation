@@ -409,10 +409,11 @@ features:
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-J473
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f22bb87b6aff89166d1db36fcf41c4762d9994da/evidence/j473/20261205-stock-fixtures.log
     kernel: 1675a62307d2
-    note: 59 6 GHz channels listed under the world regdomain (00); not associated
-      (this Mac runs on Ethernet); needs a 6 GHz AP
+    note: Stub 27.2. Advertised channel inventory has 59 6 GHz channels. No 6 GHz
+      BSS in the cached scan, and the approved AP was visible on 2437 and 5745 MHz.
+      Awaiting a 6 GHz fixture.
     state: untested
