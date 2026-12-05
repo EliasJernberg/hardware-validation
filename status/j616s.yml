@@ -548,13 +548,14 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4105#issuecomment-7441043951
+    evidence: https://github.com/aurora-silicon/linux/issues/4105#issuecomment-7441218313
     issue: https://github.com/aurora-silicon/linux/issues/4105
     kernel: fd316cba7878
-    note: 'Signed B21 boot 9231cd81 bound the AVE driver with merged #4526. Both packaged
-      J616s DTBs list stream IDs 0 and 12 on both encoder DARTs. Published Edge b9462df5
-      still has the six-case encode PASS. Live stream-12 attachment readback and MCTF
-      output remain due on the released successor.'
+    note: 'Signed matched B21 boot 5bbd2c9a with merged #4526. The live AVE device
+      tree lists SID 0 and SID 12 on both DARTs. Six native stock H.264/HEVC cases
+      decoded 12/12 frames each and every encoded stream matched the released b9462df5
+      control byte for byte. Zero scoped AVE/IOMMU errors. The trial exposes no MCTF
+      node; native MCTF output remains open.'
     state: partial
   vrr:
     aura: 1.0.0b19
