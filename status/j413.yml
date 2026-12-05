@@ -365,12 +365,12 @@ features:
   touchid:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
-    date: '2026-12-04'
+    date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
+    issue: https://github.com/aurora-silicon/hardware-validation/issues/3
     kernel: e7015fb2d11e
-    note: 'fprintd device present, SEP arms after the first password; enroll/verify
-      needs a finger. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test
-      needs a finger (hands)'
+    note: fprintd device present and SEP arms after first password on the recorded
+      build. Finger enrollment and verification on the Dec 5 nightly are pending.
     state: partial
   touchid-lid-disable:
     aura: 1.0.0b19
