@@ -92,10 +92,15 @@ features:
       no next entry, Enforcing and 0 failed. EDGE receipt https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-public-edge.log.
     state: working
   cam-privacy-led:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: no LED class device; needs eyes on the indicator during a capture (linux#4111
-      tracks the DT wiring)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-camera-indicator-dt.log
+    issue: https://github.com/aurora-silicon/linux/issues/4111
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Stub 27.2. Both saved DTBs lack the software camera-indicator properties.
+      The current four-surface DCP route already uses the top surface. Linux #4111
+      tracks T8112 support. Visual off/on/off acceptance remains pending.'
     state: untested
   camera:
     aura: 1.0.0b19
