@@ -21,6 +21,7 @@ features:
       vs archived same-mini native macOS 26.6.2 63.878/57.411 GB/s in its primary
       run. The native host had higher load and both sides used 16 KiB pages. Linux
       socket wakeup median/p95 72.79/90.13 µs. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-m2-cpu-perf-memory-163655.txt
+      Geekbench 6.7.1 stock Linux single/multi scores are 2518/10112.
     state: working
   bench-gpu:
     aura: 1.0.0b19
