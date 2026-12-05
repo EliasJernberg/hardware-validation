@@ -3,10 +3,11 @@ features:
   ane:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
-    kernel: 4315aae31d3e
-    note: Guarded public Edge on stub 26.6.2. H16G MobileNetV1 passed 16/16 top-1
-      comparisons, host execute p50 0.252 ms.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-h16-output-contract.log
+    kernel: 1675a62307d2
+    note: 'Saved signed H16G baseline and guarded #4027 candidate each classified
+      16/16 inputs, matched full copy digests and mmap output, and began with a zeroed
+      458752-byte surface. Previous published Edge 4315aae3 replay also passed.'
     state: working
   av1:
     aura: 1.0.0b19
