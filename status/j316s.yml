@@ -258,13 +258,14 @@ features:
     state: working
   nvram:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-nvram.log
     kernel: 1675a62307d2
-    note: asahi-nvram reads 39 variables from the nvram mtd; set startup disk + reboot
-      to macOS/recovery not run (needs a reboot window, hands on Macs without a tether)
-    state: untested
+    note: asahi-nvram reads 39 variables; aurora-bless --next Macintosh HD booted
+      native macOS 26.2 (25C56, MacBookPro18,1) unattended and rebooted cleanly back
+      to saved EDGE 1675a62307d2 (persistent+next both Aurora, next_entry empty, Enforcing,
+      0 failed units)
+    state: working
   perf-pmu:
     aura: 1.0.0b19
     by: RyanTheTide
