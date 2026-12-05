@@ -517,12 +517,12 @@ features:
   vrr:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4405#issuecomment-7432952468
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-vrr-fixed-control.log
     issue: https://github.com/aurora-silicon/linux/issues/4405
     kernel: 1675a62307d2
-    note: 'Saved: 20/20 live toggles and flip after 61.004 s idle, 22 DCP swap completions
-      and 11/10 requests for 24/120 Hz. Independent 90 Hz fixed/adaptive pacing matched;
-      adaptive cadence remains partial.'
+    note: Native 60 control tracked its grid to 0.030 ms. Armed 120 showed 48 matched
+      swaps each across eight OFF and ON blocks at 90/72 Hz, median 12.474–12.519
+      ms, with valid floor/readbacks and zero unexpected modesets.
     state: partial
   wifi:
     aura: 1.0.0b19
