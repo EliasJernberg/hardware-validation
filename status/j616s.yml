@@ -135,11 +135,11 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-854a-platform.log
-    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
-    note: Published signed Edge boot 0639189d. Apple SIO AES-CBC-128 and CPU AES both
-      passed 64 KiB dm-crypt round trips and produced byte-identical ciphertext. Temporary
-      mappings, loops and test-loaded module cleaned up.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-4583-native.log
+    kernel: 3941e198b1ec390cf2ca0de56d818cf5db56f5dd
+    note: 'Signed #4583 candidate 7.3.0+ boot 3c02eec3. After a real PMU RTC1 deep
+      wake, hardware SIO AES-CBC-128 and CPU AES produced byte-identical 64 KiB ciphertext
+      and both decrypted correctly. Published Edge awake control 0639189d also passed.'
     state: working
   deep-sleep:
     aura: 1.0.0b19
