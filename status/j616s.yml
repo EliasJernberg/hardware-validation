@@ -259,12 +259,12 @@ features:
     state: working
   jpeg:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-e8fed796.log
-    kernel: e8fed796ab67
-    note: Released Edge boot 9cd45c69. Both hardware JPEG engines passed all six pixel
-      comparisons within one level, with zero scoped JPEG/DART errors.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-854a-media.log
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: On boot 104acc2b, both hardware JPEG decoder engines passed all six pixel
+      comparisons within one level, with zero new scoped JPEG or DART errors.
     state: working
   kbd-backlight:
     aura: 1.0.0b19
