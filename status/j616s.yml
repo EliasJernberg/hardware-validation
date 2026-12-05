@@ -549,13 +549,12 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4105#issuecomment-7443748663
+    evidence: https://github.com/aurora-silicon/linux/pull/4415#issuecomment-7444150308
     issue: https://github.com/aurora-silicon/linux/issues/4105
     kernel: e8fed796ab67
-    note: Stub 26.6.2. Released Edge and matched DTBs expose live SIDs 0 and 12 on
-      both AVE DARTs. All six stock H.264/HEVC cases decoded 12/12 frames each and
-      match the prior Edge bitstreams. Zero scoped AVE/IOMMU errors. MCTF node and
-      native frame output are still due.
+    note: 'Released pre-#4415 Edge e8fed796 leaked ts=14.127456 and field=0 on empty
+      H.264 and HEVC LAST buffers with zero scoped AVE/IOMMU errors. Six stock encode
+      cases pass on the same release (Linux #4105). Native MCTF output remains due.'
     state: partial
   vrr:
     aura: 1.0.0b19
