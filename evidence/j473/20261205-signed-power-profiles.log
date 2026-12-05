@@ -15,3 +15,13 @@ All three switches returned zero. Original Balanced restored.
 Live DT exposes apple,low-power-frequency-max-mhz; no apple,low-power-gpu-cap property was found.
 The CPU and userspace control path passed. T8112 GPU power limiting is tracked in linux#4383.
 DNF reported the previous downloaded offline transaction invalidated; no offline activation marker was present before the upgrade.
+
+GPU-only check: same Vulkan gpubench render.heavy 2160p fill under Balanced,
+Power Saver, and Balanced again. Each arm used a 500 ms warm-up and a 7 s
+timed run. Medians of the final six SMC GPU PP1b samples were respectively
+8.654 W, 8.650 W, and 8.699 W. Power Saver selected low-power in apple-clpc
+but did not lower GPU rail power in this check. Balanced was restored.
+
+Before and after the combined userspace retest: the running and saved kernel,
+native startup selectors, Aura and stub matched, the GRUB one-shot was empty,
+SELinux was Enforcing and there were zero failed systemd units. boot_success=1.
