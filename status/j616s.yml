@@ -520,14 +520,14 @@ features:
       its PSNR harness was not trustworthy)'
     state: partial
   vrr:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-refresh.log
-    kernel: e7015fb2d11e
-    note: '+vrr modes (60/120) accepted and shown as current; adaptive frame pacing
-      not measured. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test
-      needs a VRR pacing row'
+    aura: 1.0.0b19
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-display-camera.log
+    issue: https://github.com/aurora-silicon/linux/issues/4405
+    kernel: 1675a62307d2
+    note: Stub 26.6.2. DRM accepted the toggle. At 90 Hz, 34 DCP swap intervals per
+      arm gave 12.470/12.472 ms medians and the same 2.805 ms mean distance from a
+      fixed 120 Hz grid. No demonstrated separation.
     state: partial
   wifi:
     aura: 1.0.0b19
