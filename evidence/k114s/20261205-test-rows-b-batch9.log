@@ -1,0 +1,92 @@
+BOARD=k114s kernel=7.3.0-trb-b9 boot_id=64b21283-f148-4407-bb1d-a74e2f6c1521 stage2=1.0.0b19 trial=m1n1/trbtry.bin selinux=Enforcing failed=0
+=== #4502: Apple SEP xart_guard / Touch ID restore ===
+/sys/class/misc/sep-bio
+/sys/class/misc/sep-bio-rearm
+/sys/class/misc/sep-key
+/sys/class/misc/sep-pnon
+[   12.880731] apple_sep 502600000.sep: sensor: nonce read failed: ETIMEDOUT
+[   12.880855] apple_sep 502600000.sep: sensor: nonce read failed 1304 ms after power-on; sensor now state 0 ack 0x60 identifier true holding 0 bytes
+[   12.880882] apple_sep 502600000.sep: sensor: the enclave did not register the sensor
+[   12.880889] apple_sep 502600000.sep: sensor: attach-time bring-up attempt 1 of 5 failed; starting again in 500 ms
+[   13.422687] apple_sep 502600000.sep: sbio: registering sensor at bring-up stage 0, clearing the enclave's partial registration first
+[   13.422810] apple_sep 502600000.sep: sbio: identity count 2 before CLEAR_STATE for sensor re-registration
+[   13.422884] apple_sep 502600000.sep: sbio: identity count 2 after CLEAR_STATE for sensor re-registration
+[   13.456688] apple_sep 502600000.sep: sbio: identity count 2 after sensor serial registration
+[   13.566977] apple_sep 502600000.sep: sbio: identity count 2 after device-view synchronisation
+[   13.566980] apple_sep 502600000.sep: sbio: device-view identity count Some(2), restore-ready before proof false
+[   13.567077] apple_sep 502600000.sep: Touch ID: restored 2 enrolled identity/identities; enrolment survived reboot
+[   13.567084] apple_sep 502600000.sep: sbio: restore-ready after device-view proof true
+[   13.567165] apple_sep 502600000.sep: sbio: protected unlock for user 1000: set=enabled, effective=enabled, admits an unlock match true
+[   13.567456] apple_sep 502600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 1
+[   13.567459] apple_sep 502600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[   13.567459] apple_sep 502600000.sep: Touch ID: unlock preflight gate passed for user 1000
+[   13.567591] apple_sep 502600000.sep: sensor: data-ready interrupt configured
+[   13.580941] apple_sep 502600000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+[   13.580994] apple_sep 502600000.sep: scrd: cold-match credential established true (3 live)
+[   13.638380] apple_sep 502600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+=== #4508: Apple AVE MCTF V4L2 formats ===
+apple-isp (no bus info):
+	/dev/media0
+
+Apple JPEG encoder (platform:2281000000.jpeg):
+	/dev/video12
+
+Apple JPEG encoder (platform:2281060000.jpeg):
+	/dev/video13
+
+Apple AVE video encoder (platform:2283100000.video-encod):
+	/dev/video14
+
+Apple scaler/CSC (platform:2285000000.scaler):
+	/dev/video16
+
+avd (platform:2309080000.avd):
+	/dev/video15
+	/dev/media1
+
+Apple scaler/CSC (platform:23a1000000.scaler):
+	/dev/video17
+
+Apple ProRes encoder (platform:48d000000.prores):
+	/dev/video10
+	/dev/video11
+
+MacBook Pro Camera (platform:580000000.isp):
+	/dev/video0
+--- /dev/video14 ---
+	Driver name      : apple-ave
+	Card type        : Apple AVE video encoder
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture Multiplanar
+
+	[0]: 'H264' (H.264, compressed)
+		Size: Stepwise 320x240 - 4096x2304 with step 2/2
+	[1]: 'HEVC' (HEVC, compressed)
+		Size: Stepwise 320x240 - 4096x2304 with step 2/2
+[    7.898443] apple-ave 2283100000.video-encoder: firmware build 26B8125 (TEXT 0x158000 CRC 1e27a926, DATA 0x134000)
+=== #4507: drm/apple fw27 XRGB/XBGR plane connectors & GPU ===
+  card1-DP-2: status=connected enabled=enabled mode=1920x1080
+  card1-DP-6: status=connected enabled=enabled mode=2560x1440
+  card1-eDP-1: status=connected enabled=enabled mode=3024x1986
+  card2-HDMI-A-2: status=connected enabled=disabled mode=1920x1080
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":88.4017,"p5":87.8801,"p95":106.0612,"n":5,"samples":[109.6491,87.7809,88.4017,91.7095,88.2768]},"latency_us":{"unit":"us","better":"lower","median":82.511,"p5":78.969,"p95":132.3203,"n":13514},"submit_cpu_us":{"unit":"us","better":"lower","median":5.375,"p5":5.208,"p95":15.8514,"n":13514},"record_cpu_us":{"unit":"us","better":"lower","median":3.291,"p5":3,"p95":4.708,"n":13514},"gpu_us":{"unit":"us","better":"lower","median":7.296,"p5":6.816,"p95":7.52,"n":8474},"gpu_gap_us":{"unit":"us","better":"lower","median":78.368,"p5":76.48,"p95":90.6352,"n":8474},"us_per_submit_timed":{"unit":"us","better":"lower","median":88.5897,"p5":87.6681,"p95":89.3023,"n":3,"samples":[89.3815,87.5657,88.5897]}},"counts":{"submits":13514},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":18.7913,"p5":18.1437,"p95":19.3385,"n":5,"samples":[18.7913,19.4401,18.9322,18.2389,18.1199]},"latency_us":{"unit":"us","better":"lower","median":66.261,"p5":52.059,"p95":109.445,"n":66873},"submit_cpu_us":{"unit":"us","better":"lower","median":1.459,"p5":1.041,"p95":3.791,"n":66873},"record_cpu_us":{"unit":"us","better":"lower","median":1.167,"p5":0.959,"p95":1.708,"n":66873},"gpu_us":{"unit":"us","better":"lower","median":9.44,"p5":4.448,"p95":12.224,"n":34091},"gpu_gap_us":{"unit":"us","better":"lower","median":10.272,"p5":10.048,"p95":29.056,"n":34091},"us_per_submit_timed":{"unit":"us","better":"lower","median":21.98,"p5":21.4765,"p95":22.5674,"n":3,"samples":[21.4206,21.98,22.6326]}},"counts":{"submits":66873},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":2551.0204,"p5":2551.0204,"p95":2572.0598,"n":5,"samples":[2551.0204,2551.0204,2577.3196,2551.0204,2551.0204]},"latency_us":{"unit":"us","better":"lower","median":10232.037,"p5":10205.2182,"p95":10254.005,"n":489},"submit_cpu_us":{"unit":"us","better":"lower","median":5.458,"p5":5.125,"p95":14.0862,"n":489},"record_cpu_us":{"unit":"us","better":"lower","median":3.167,"p5":2.833,"p95":3.875,"n":489},"gpu_us":{"unit":"us","better":"lower","median":2544.32,"p5":2532.2688,"p95":2565.9136,"n":293},"gpu_gap_us":{"unit":"us","better":"lower","median":16.8,"p5":14.6752,"p95":19.8848,"n":293},"us_per_submit_timed":{"unit":"us","better":"lower","median":2551.0204,"p5":2551.0204,"p95":2574.6897,"n":3,"samples":[2551.0204,2577.3196,2551.0204]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":812.8512,"p5":806.2157,"p95":812.8512,"n":5,"samples":[812.8512,812.8512,804.5568,812.8512,812.8512]}},"counts":{"submits":489},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== #4506: HID magicmouse / input non-regression ===
+apple
+hid-apple-mtp-haptic
+magicmouse
+[    1.960168] dockchannel-hid 294b30000.input: Direct firmware load for apple/tpkiwifw-k114s.bin failed with error -2
+[    1.979397] dockchannel-hid 294b30000.input: Direct firmware load for apple/tpkiwifw-k114s.bin failed with error -2
+[    1.993180] dockchannel-hid 294b30000.input: Direct firmware load for apple/tpkiwifw-k114s.bin failed with error -2
+[    2.061653] dockchannel-hid 294b30000.input: Direct firmware load for apple/tpkiwifw-k114s.bin failed with error -2
+[    2.324122] dockchannel-hid 294b30000.input: Interface multi-touch is now ready
+[    2.408156] dockchannel-hid 294b30000.input: Direct firmware load for apple/tpkiwifw-k114s.bin failed with error -2
+[    2.494630] dockchannel-hid 294b30000.input: Direct firmware load for apple/tpkiwifw-k114s.bin failed with error -2
+[    7.827470] magicmouse 0019:05AC:0361.0002: host-driven click feedback active
+[    8.274059] dockchannel-hid 294b30000.input: Interface kiwi is now ready
+[    8.274248] dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+=== #4455: dwc3-apple device role + 2x rtc1 s2idle (J713 / J616s) ===
+=== dmesg oops/BUG/WARNING/SError/fault count ===
+0
+BATCH9_TARGETED_DONE_k114s

@@ -1,0 +1,94 @@
+BOARD=j616s kernel=7.3.0-trb-b9 boot_id=4105a95e-60f4-4b94-a98d-419f67126e24 stage2=1.0.0b19 trial=m1n1/trbtry.bin selinux=Enforcing failed=0
+=== #4502: Apple SEP xart_guard / Touch ID restore ===
+/sys/class/misc/sep-bio
+/sys/class/misc/sep-bio-rearm
+/sys/class/misc/sep-key
+/sys/class/misc/sep-pnon
+[   10.896687] apple_sep 406600000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+[   10.896694] apple_sep 406600000.sep: sbio: lock state of user 1000 is 0x0208 (lockout clear: unlock-token)
+[   10.897392] apple_sep 406600000.sep: scrd: cold-match credential established true (2 live)
+[   10.897471] apple_sep 406600000.sep: sbio: identity count 1 after Catacomb restore with sensor registered
+[   10.897476] apple_sep 406600000.sep: sbio: cold restore candidate ready; waiting for device-view proof
+[   10.915835] apple_sep 406600000.sep: sbio: registering sensor at bring-up stage 0
+[   10.916343] apple_sep 406600000.sep: sbio: the enclave's biometric device list changed
+[   10.946730] apple_sep 406600000.sep: sbio: identity count 1 after sensor serial registration
+[   11.059302] apple_sep 406600000.sep: sbio: identity count 1 after device-view synchronisation
+[   11.059309] apple_sep 406600000.sep: sbio: device-view identity count Some(1), restore-ready before proof false
+[   11.059413] apple_sep 406600000.sep: Touch ID: restored 1 enrolled identity/identities; enrolment survived reboot
+[   11.059415] apple_sep 406600000.sep: sbio: restore-ready after device-view proof true
+[   11.059505] apple_sep 406600000.sep: sbio: protected unlock for user 1000: set=enabled, effective=enabled, admits an unlock match true
+[   11.063897] apple_sep 406600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 1
+[   11.063905] apple_sep 406600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[   11.063907] apple_sep 406600000.sep: Touch ID: unlock preflight gate passed for user 1000
+[   11.064094] apple_sep 406600000.sep: sensor: data-ready interrupt configured
+[   11.077617] apple_sep 406600000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+[   11.077681] apple_sep 406600000.sep: scrd: cold-match credential established true (3 live)
+[   11.144496] apple_sep 406600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+=== #4508: Apple AVE MCTF V4L2 formats ===
+apple-isp (no bus info):
+	/dev/media1
+
+avd (platform:281080000.avd):
+	/dev/video15
+	/dev/media0
+
+Apple AVE video encoder (platform:283100000.video-codec):
+	/dev/video12
+
+Apple ProRes encoder (platform:301000000.video-codec):
+	/dev/video17
+	/dev/video18
+
+Apple JPEG encoder (platform:487000000.jpeg):
+	/dev/video10
+	/dev/video11
+
+Apple JPEG encoder (platform:487060000.jpeg):
+	/dev/video13
+	/dev/video14
+
+Apple scaler/CSC (platform:521000000.scaler):
+	/dev/video16
+
+MacBook Pro Camera (platform:580000000.isp):
+	/dev/video0
+--- /dev/video12 ---
+	Driver name      : apple-ave
+	Card type        : Apple AVE video encoder
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture Multiplanar
+
+	[0]: 'H264' (H.264, compressed)
+		Size: Stepwise 320x240 - 4096x2304 with step 2/2
+	[1]: 'HEVC' (HEVC, compressed)
+		Size: Stepwise 320x240 - 4096x2304 with step 2/2
+[    5.783931] apple-ave 283100000.video-codec: firmware build 25G83 (TEXT 0x14c000 CRC 68d5f9f6, DATA 0x12c000)
+=== #4507: drm/apple fw27 XRGB/XBGR plane connectors & GPU ===
+  card2-eDP-1: status=connected enabled=enabled mode=3456x2234
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":118.0359,"p5":117.4487,"p95":118.7762,"n":5,"samples":[118.5958,118.8213,118.0359,117.9802,117.3158]},"latency_us":{"unit":"us","better":"lower","median":111.195,"p5":106.052,"p95":121.07,"n":10580},"submit_cpu_us":{"unit":"us","better":"lower","median":25.684,"p5":23.31,"p95":32.0171,"n":10580},"record_cpu_us":{"unit":"us","better":"lower","median":5.208,"p5":5.083,"p95":5.351,"n":10580},"gpu_us":{"unit":"us","better":"lower","median":8.291,"p5":7.792,"p95":8.667,"n":6341},"gpu_gap_us":{"unit":"us","better":"lower","median":108.541,"p5":103.459,"p95":117.625,"n":6341},"us_per_submit_timed":{"unit":"us","better":"lower","median":118.2592,"p5":118.1586,"p95":118.4105,"n":3,"samples":[118.4273,118.2592,118.1474]}},"counts":{"submits":10580},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":32.438,"p5":32.3725,"p95":32.5708,"n":5,"samples":[32.438,32.5945,32.3708,32.3792,32.476]},"latency_us":{"unit":"us","better":"lower","median":124.195,"p5":101.9844,"p95":161.712,"n":38519},"submit_cpu_us":{"unit":"us","better":"lower","median":19.81,"p5":14.102,"p95":30.35,"n":38519},"record_cpu_us":{"unit":"us","better":"lower","median":2.958,"p5":2.625,"p95":6.583,"n":38519},"gpu_us":{"unit":"us","better":"lower","median":7.208,"p5":6.583,"p95":7.459,"n":22874},"gpu_gap_us":{"unit":"us","better":"lower","median":26.25,"p5":-0.666,"p95":46.208,"n":22874},"us_per_submit_timed":{"unit":"us","better":"lower","median":32.8558,"p5":32.6207,"p95":32.9103,"n":3,"samples":[32.8558,32.9164,32.5945]}},"counts":{"submits":38519},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":184.3658,"p5":184.2571,"p95":184.3658,"n":5,"samples":[184.3658,184.3658,184.3658,184.3658,184.2299]},"latency_us":{"unit":"us","better":"lower","median":731.086,"p5":702.651,"p95":768.312,"n":6781},"submit_cpu_us":{"unit":"us","better":"lower","median":23.434,"p5":13.725,"p95":33.351,"n":6781},"record_cpu_us":{"unit":"us","better":"lower","median":4.459,"p5":2.976,"p95":6.041,"n":6781},"gpu_us":{"unit":"us","better":"lower","median":184.75,"p5":181.792,"p95":186.666,"n":4061},"gpu_gap_us":{"unit":"us","better":"lower","median":0.417,"p5":0.375,"p95":0.417,"n":4061},"us_per_submit_timed":{"unit":"us","better":"lower","median":184.6381,"p5":184.6381,"p95":184.7609,"n":3,"samples":[184.7746,184.6381,184.6381]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":11247.2064,"p5":11247.2064,"p95":11253.8419,"n":5,"samples":[11247.2064,11247.2064,11247.2064,11247.2064,11255.5008]}},"counts":{"submits":6781},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== #4506: HID magicmouse / input non-regression ===
+apple
+hid-apple-mtp-haptic
+magicmouse
+[    1.901903] dockchannel-hid 514b28000.input: AFE power sequence via SMC gp1c
+[    1.902469] dockchannel-hid 514b28000.input: Interface stm is now ready
+[    1.913358] dockchannel-hid 514b28000.input: Interface keyboard is now ready
+[    1.956004] dockchannel-hid 514b28000.input: Interface actuator is now ready
+[    1.956382] dockchannel-hid 514b28000.input: Interface tp-accel is now ready
+[    1.956706] dockchannel-hid 514b28000.input: Interface mtp is now ready
+[    2.054191] magicmouse 0019:05AC:035A.0002: initialised MTP haptics
+[    2.054387] magicmouse 0019:05AC:035A.0002: input,hidraw1: HOST HID v5.10 Mouse [Apple MTP multi-touch] on 514b28000.input-1 (multi-touch)
+[    2.316870] dockchannel-hid 514b28000.input: Interface multi-touch is now ready
+[    5.663032] magicmouse 0019:05AC:035A.0002: host-driven click feedback active
+=== #4455: dwc3-apple device role + 2x rtc1 s2idle (J713 / J616s) ===
+[    5.189012] dwc3-apple 382280000.usb: No USB3 device PHY: gadget at high speed
+APPLE_PMU_RTC=rtc1
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 12:29:42 2026
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 12:29:57 2026
+S2IDLE_SUCCESS: 0 -> 2 fail=0
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":116.8224,"p5":116.3007,"p95":117.1071,"n":5,"samples":[116.2791,117.1509,116.3873,116.8224,116.9317]},"latency_us":{"unit":"us","better":"lower","median":109.695,"p5":105.344,"p95":118.8845,"n":10710},"submit_cpu_us":{"unit":"us","better":"lower","median":25.558,"p5":22.875,"p95":31.102,"n":10710},"record_cpu_us":{"unit":"us","better":"lower","median":5.226,"p5":5.083,"p95":5.393,"n":10710},"gpu_us":{"unit":"us","better":"lower","median":8.25,"p5":7.833,"p95":8.667,"n":6383},"gpu_gap_us":{"unit":"us","better":"lower","median":107.5,"p5":102.375,"p95":115.5,"n":6383},"us_per_submit_timed":{"unit":"us","better":"lower","median":117.7579,"p5":116.916,"p95":117.9079,"n":3,"samples":[116.8224,117.9245,117.7579]}},"counts":{"submits":10710},"status":"ok","primary":"us_per_submit"}
+=== dmesg oops/BUG/WARNING/SError/fault count ===
+0
+BATCH9_TARGETED_DONE_j616s
