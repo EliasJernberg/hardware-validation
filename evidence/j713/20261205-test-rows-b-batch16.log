@@ -1,0 +1,57 @@
+BOARD=j713 kernel=7.3.0-trb-b16 boot_id=608bf2f1-f3ae-4c26-b380-5128aedd5c59 stage2=1.0.0b19 trial=aura/trbtry.bin selinux=Enforcing failed=0
+=== #4525: Centauri N1 Wi-Fi / scan / link health ===
+WIFI_IF=wld0
+driver: brcmfmac
+version: unknown
+firmware-version: 01-ba1b359c
+expansion-rom-version: 
+bus-info: 0000:01:00.0
+wld0             UP             06:3a:e9:c8:48:ca <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Connected to d2:21:f9:43:59:ed (on wld0)
+	SSID: WiFiOnNeoGoBrr
+	freq: 5745.0
+	RX: 578683 bytes (3118 packets)
+	TX: 49796 bytes (245 packets)
+	signal: -55 dBm
+	rx bitrate: 270.0 MBit/s
+	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2
+	bss flags: 
+	dtim period: 3
+	beacon int: 100
+WIFI_SCAN_PASS1_BSS=13 WIFI_SCAN_PASS2_BSS=20
+=== #4520: T8132 per-DCP handoff & apple-dart display layout ===
+  card1-eDP-1: status=connected enabled=enabled top=2560x1664
+[    2.054877] apple-dcp 30ae00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:2
+[    2.056832] apple-dcp 30ae00000.dcp: DCP booted
+[    2.057569] apple-dcp 30ae00000.dcp: notify clients: form 0, 9 states
+[    2.057888] apple-dcp 30ae00000.dcp: RTKit: syslog message: FramebufferDCP.cpp:4778: clamshell value is 1
+[    2.057991] apple-dcp 30ae00000.dcp: DCP is_main_display: 1
+[    2.057998] apple-dcp 30ae00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:2
+[    2.062123] apple-dcp 30ae00000.dcp: RTKit: syslog message: TwoDTempGrid_v2.cpp:158: Bailing cfg 0xffffffff49161cb0 temp2d 0xffffffff48fc3b68
+[    2.062127] apple-dcp 30ae00000.dcp: RTKit: syslog message: TwoDTempGrid_v2.cpp:162: unsupported version temp2d->get_grid_version() 0
+[    2.062129] apple-dcp 30ae00000.dcp: RTKit: syslog message: TwoDTempGrid_v2.cpp:267: CommonTwoDTempGrid_v2: program_grid_points Bail recompute_grid_config failed
+[    2.087216] apple-dcp 30ae00000.dcp: using firmware-derived EDID metadata for connection 0
+[    2.149136] apple-dcp 30ae00000.dcp: dcp_poweron() starting
+[    2.149249] apple-dcp 30ae00000.dcp: dcp_set_power_state_req returned, 10000 ms remaining
+[    2.149254] apple-dcp 30ae00000.dcp: set_digital_out_mode(color:1 timing:2) "2560x1600": 60 277042 2560 2568 2600 2640 1600 1633 1705 1749 0x48 0x5
+[    2.149258] apple-dcp 30ae00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[    2.149262] apple-dcp 30ae00000.dcp: inheriting the bootloader's display mode (1 fixed timing(s))
+[    2.149264] apple-dcp 30ae00000.dcp: set_digital_out_mode finished:8500
+[    4.193128] apple-dcp 30ae00000.dcp: no loader brightness reported; backlight starts at 250 nits without a panel change
+[    5.969569] apple-dcp 30ae00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2807: brightness_changed: brightness value: 11665408
+[    5.969758] apple-dcp 30ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7097: send_brightness: dbv: 18151, unit: 0, value: 11665408
+[    9.469042] apple-dcp 30ae00000.dcp: v27 idle cache active (mem=49151616 host=1)
+=== GPU quick sanity ===
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":504.0323,"p5":504.0323,"p95":505.6648,"n":5,"samples":[504.0323,504.0323,504.0323,506.0729,504.0323]},"latency_us":{"unit":"us","better":"lower","median":2013.5675,"p5":1919.8146,"p95":2113.5429,"n":2478},"submit_cpu_us":{"unit":"us","better":"lower","median":8.4585,"p5":7.667,"p95":9.767,"n":2478},"record_cpu_us":{"unit":"us","better":"lower","median":1.25,"p5":1.208,"p95":1.292,"n":2478},"gpu_us":{"unit":"us","better":"lower","median":500.8125,"p5":494.25,"p95":507.916,"n":1488},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.292,"p95":6.917,"n":1488},"us_per_submit_timed":{"unit":"us","better":"lower","median":504.0323,"p5":504.0323,"p95":504.0323,"n":3,"samples":[504.0323,504.0323,504.0323]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4114.0224,"p5":4100.7514,"p95":4114.0224,"n":5,"samples":[4114.0224,4114.0224,4114.0224,4097.4336,4114.0224]}},"counts":{"submits":2478},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== s2idle (J713 / J616s only; skipped on K114s) ===
+APPLE_PMU_RTC=rtc1
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 14:24:50 2026
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 14:25:04 2026
+S2IDLE_SUCCESS: 0 -> 2 fail=0
+  POST_WAKE card1-eDP-1: status=connected enabled=enabled
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":507.0994,"p5":507.0994,"p95":507.9239,"n":5,"samples":[507.0994,507.0994,507.0994,507.0994,508.1301]},"latency_us":{"unit":"us","better":"lower","median":2026.9725,"p5":1936.4109,"p95":2122.0671,"n":2464},"submit_cpu_us":{"unit":"us","better":"lower","median":8.291,"p5":7.542,"p95":9.6816,"n":2464},"record_cpu_us":{"unit":"us","better":"lower","median":1.291,"p5":1.25,"p95":1.334,"n":2464},"gpu_us":{"unit":"us","better":"lower","median":504.333,"p5":498.416,"p95":510.6334,"n":1477},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.2828,"p95":6.917,"n":1477},"us_per_submit_timed":{"unit":"us","better":"lower","median":508.1301,"p5":507.2025,"p95":508.1301,"n":3,"samples":[508.1301,507.0994,508.1301]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4089.1392,"p5":4082.5037,"p95":4089.1392,"n":5,"samples":[4089.1392,4089.1392,4089.1392,4089.1392,4080.8448]}},"counts":{"submits":2464},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== dmesg oops/BUG/WARNING/SError/fault count ===
+0
+BATCH16_TARGETED_DONE_j713

@@ -1,0 +1,58 @@
+BOARD=k114s kernel=7.3.0-trb-b16 boot_id=7d959beb-30f1-41cf-a9c6-cb0964513348 stage2=1.0.0b19 trial=m1n1/trbtry.bin selinux=Enforcing failed=0
+=== #4525: Centauri N1 Wi-Fi / scan / link health ===
+WIFI_IF=wlp1s0f0
+driver: apple_centauri_t6050
+version: 7.3.0-trb-b16
+firmware-version: N/A
+expansion-rom-version: 
+bus-info: 0000:01:00.0
+wlp1s0f0         UP             86:ad:1b:61:26:b2 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Connected to d2:21:f9:43:59:ed (on wlp1s0f0)
+	SSID: WiFiOnNeoGoBrr
+	freq: 5745.0
+	RX: 420937 bytes (3110 packets)
+	TX: 41591 bytes (428 packets)
+	signal: -45 dBm
+WIFI_SCAN_PASS1_BSS=20 WIFI_SCAN_PASS2_BSS=23
+[    7.364706] apple_centauri_t6050 0000:01:00.0: enabling device (0000 -> 0002)
+[   10.599649] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channel list: 709 bytes, capabilities: 570 bytes
+[   10.600162] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (38 entries)
+[   10.600421] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (38 entries)
+[   10.607865] apple_centauri_t6050 0000:01:00.0 wlp1s0f0: renamed from wlan0
+[   10.648305] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+[   14.161510] apple_centauri_t6050 0000:01:00.0: host power state awake: rc=0 status=0
+[   14.163545] apple_centauri_t6050 0000:01:00.0: TX packet lifetime defaults: rc=0
+[   14.165653] apple_centauri_t6050 0000:01:00.0: TX control profile defaults: rc=0
+[   14.904648] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+=== #4520: T8132 per-DCP handoff & apple-dart display layout ===
+  card1-DP-2: status=connected enabled=enabled top=1920x1080
+  card1-DP-6: status=connected enabled=enabled top=2560x1440
+  card1-eDP-1: status=connected enabled=enabled top=3024x1986
+  card2-HDMI-A-2: status=connected enabled=enabled top=1920x1080
+[    7.514552] apple-dcp 302e00000.dcp: RTKit: syslog message: UPTSQ_Hal_v1.cpp:347: IOMFB: timebase_offset = 4
+[    7.517069] apple-dcp 302e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[    7.519896] apple-dcp 302e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: // off -> on: isPlug:1 un/plug.aborted: 00 un/plug.notified:01 unplug.was_called:0
+[    7.520982] apple-dcp 302e00000.dcp: set_digital_out_mode finished:8268
+[    7.523593] apple-dcp 302e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:746: IOMFB: update_legacy_skew for depth 10 narrow: Yes
+[    7.523597] apple-dcp 302e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:591: IOMFB: dither, enabled: Yes legacy: Yes
+[    7.523598] apple-dcp 302e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:746: IOMFB: update_legacy_skew for depth 10 narrow: Yes
+[    7.664524] pci 0000:01:00.1: Adding to iommu group 35
+[    7.665072] pci 0000:01:00.2: Adding to iommu group 36
+[    7.845351] apple-dcp 48ae00000.dcp: RTKit: syslog message: ipeDCP_H17GSCD.cpp:2985: brightness_changed: brightness value: 65536000
+[    9.113036] platform 502600000.sep: Adding to iommu group 37
+[    9.115003] apple-dart 384000000.iommu: params ae313020 34110083 2a2a0204 00100100, version 0204, 256 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 6 tunables, 2 bypass streams, CTC flush off
+[   10.606128] pci 0003:00:00.0: Adding to iommu group 38
+[   10.615320] pci 0003:01:00.0: Adding to iommu group 38
+[   10.616915] pci 0003:02:00.0: Adding to iommu group 38
+[   10.617901] pci 0003:02:01.0: Adding to iommu group 38
+[   10.618818] pci 0003:02:02.0: Adding to iommu group 38
+[   10.619478] pci 0003:02:03.0: Adding to iommu group 38
+[   10.621411] pci 0003:03:00.0: Adding to iommu group 38
+[   10.621911] pci 0003:03:00.1: Adding to iommu group 38
+=== GPU quick sanity ===
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":2604.1667,"p5":2604.1667,"p95":2631.5789,"n":5,"samples":[2604.1667,2631.5789,2604.1667,2631.5789,2604.1667]},"latency_us":{"unit":"us","better":"lower","median":10480.1765,"p5":10277.4604,"p95":10615.8792,"n":478},"submit_cpu_us":{"unit":"us","better":"lower","median":5.792,"p5":5.25,"p95":15.1339,"n":478},"record_cpu_us":{"unit":"us","better":"lower","median":3.583,"p5":2.916,"p95":4.8775,"n":478},"gpu_us":{"unit":"us","better":"lower","median":2578.896,"p5":2543.232,"p95":2791.456,"n":286},"gpu_gap_us":{"unit":"us","better":"lower","median":17.472,"p5":14.632,"p95":19.928,"n":286},"us_per_submit_timed":{"unit":"us","better":"lower","median":2631.5789,"p5":2606.9079,"p95":2631.5789,"n":3,"samples":[2631.5789,2631.5789,2604.1667]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":796.2624,"p5":787.968,"p95":796.2624,"n":5,"samples":[796.2624,787.968,796.2624,787.968,796.2624]}},"counts":{"submits":478},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== s2idle (J713 / J616s only; skipped on K114s) ===
+S2IDLE=SKIPPED_k114s
+=== dmesg oops/BUG/WARNING/SError/fault count ===
+0
+BATCH16_TARGETED_DONE_k114s
