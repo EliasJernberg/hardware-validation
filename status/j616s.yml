@@ -546,14 +546,17 @@ features:
     state: working
   video-enc:
     aura: 1.0.0b19
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4105#issuecomment-7439263073
+    evidence: https://github.com/aurora-silicon/linux/issues/4105#issuecomment-7440927827
     issue: https://github.com/aurora-silicon/linux/issues/4105
-    kernel: 4339d2235b22
-    note: 'Signed batch14 bound AVE with the J616s DT changes now merged in #4526
-      for SIDs 0 and 12 on each DART. Earlier saved 1675a623/b19 H.264/HEVC encode
-      passed six profiles/resolutions, each decoded 12/12 frames (Y PSNR 35.95–42.14
-      dB). Any T6040 MCTF frame output and command layout remain unverified.'
+    kernel: b9462df52582
+    note: 'Exact published signed Edge boot db221477. Stock AVE V4L2 passed six 1080p
+      and 2160p H.264/HEVC cases, including HEVC Main 10, with 12/12 decoded frames
+      per case, luma PSNR 35.950–42.136 dB and zero scoped AVE/IOMMU errors. Both
+      published J616s DTBs describe stream 0 only and the trial exposed zero MCTF
+      nodes. Successor 060733e7bbc7 contains merged #4526. Saved boot and cleanup
+      verified.'
     state: partial
   vrr:
     aura: 1.0.0b19
