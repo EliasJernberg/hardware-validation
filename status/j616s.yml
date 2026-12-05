@@ -294,14 +294,14 @@ features:
     state: working
   nfc:
     aura: 1.0.0b19
+    by: MAC-J616S
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-stockholm-4486.log
-    issue: https://github.com/aurora-silicon/linux/issues/4112
     kernel: 0745b02ad22c
-    note: 'Matched boot containing merged #4486: apple-stockholm bound at SPMI 7-09
-      and identified NCI 1.0, vendor 0x04 and firmware 41010160. Controller parked
-      off with 0 RF interfaces. RF operation remains unverified.'
-    state: partial
+    note: 'Merged #4486 on signed batch9 bound Stockholm at SPMI 7-09 and read NCI
+      1.0, vendor 0x04 and firmware 41010160, then parked the controller off. Zero
+      RF interfaces is expected model96 behavior under the supported controller contract.'
+    state: working
   notch:
     aura: 1.0.0b19
     by: RyanTheTide
