@@ -72,13 +72,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-camera-resume.log
     issue: https://github.com/aurora-silicon/linux/issues/4370
-    kernel: 1675a62307d2
-    note: 'every camera open fails: ISP firmware boot stage 1 never sees the magic
-      (-19), 0 bytes; probe at boot was fine, failed 7.5 h later after 3 deep + 2
-      s2idle cycles'
-    state: broken
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub and system firmware 27.2. 20 NV12 frames reached EOS on a fresh boot.
+      After one 17-second deep suspend using the PMU RTC, ISP fails to start (-19)
+      after a stream-0 DART translation fault.
+    state: partial
   cpu-info:
     aura: 1.0.0b19
     by: RyanTheTide
