@@ -456,11 +456,12 @@ features:
     note: stub 27.2, system fw 27.2
     state: working
   tb-display-tunnel:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: attached Acer monitor is on USB-C DP alt-mode dock (no Thunderbolt/USB4
-      tunnel router in /sys/bus/thunderbolt); needs a TB dock/eGPU passthrough monitor
-      (hands)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-ports.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. No Thunderbolt router; current Acer path is DP alt mode. Requires
+      a known tunneled DP fixture.
     state: untested
   tb5:
     by: RyanTheTide
