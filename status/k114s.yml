@@ -368,12 +368,15 @@ features:
     state: working
   refresh:
     aura: 1.0.0b19
+    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-display.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-4059-exact.log
     issue: https://github.com/aurora-silicon/linux/issues/3107
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub 27.2. Native eDP 3024x1986 at 120 Hz active; no fixed lower timing
-      advertised. Fixed-rate follow-up Linux #4059 awaits its own hardware row.'
+    kernel: b94d89221e03718b08ebe71f4a1212466d8fdf38
+    note: 'Stub 27.2. Exact #4059 one-shot passed all six fixed choices, 720 flips
+      each; measured 120.002/60.000/59.941/50.005/48.000/47.946 Hz. Six live Mutter
+      switches, DP-2 held, zero logged firmware modesets. Saved 1675a623 offers only
+      120 Hz fixed and awaits release with #4059.'
     state: partial
   s2idle:
     aura: 1.0.0b19
