@@ -394,12 +394,13 @@ features:
     state: partial
   scaler:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-e8fed796-media.log
-    kernel: e8fed796ab67
-    note: Released Edge boot 732fce82. Two NV12 1920x1080 to 1280x720 frames matched
-      Lanczos at 45.713 dB, zero new driver journal entries.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-854a-media.log
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: On boot 104acc2b two NV12 1920x1080 to 1280x720 jobs returned identical
+      2764800-byte outputs at 45.713 dB against Lanczos, with zero new scaler log
+      entries.
     state: working
   sdcard:
     aura: 1.0.0b19
