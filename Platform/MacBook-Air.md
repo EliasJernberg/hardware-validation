@@ -15,7 +15,7 @@
 | GPU full clocks + GL/Vulkan | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-gpu-perf-m3m4.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-gpu-perf-m3m4.log) | ⬜ | ⬜ | ⬜ |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | ➖ | ➖ | ➖ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [❌](https://github.com/aurora-silicon/mesa/issues/1652) | [❌](https://github.com/aurora-silicon/mesa/issues/1652) | ⬜ | ⬜ | ⬜ |
 | GPU Neural Accelerators (per-core matrix units, compute) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
-| Speakers (speakerguardd v2) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371470399) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-speakers-lid.log) | ⬜ | ⬜ | ⬜ |
+| Speakers (speakerguardd v2) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371470399) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-speakers-lid.log) | ⬜ | ⬜ | ⬜ |
 | Headphone jack | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7379843390) | [⚠️](https://github.com/aurora-silicon/asahi-audio/issues/53) | ⬜ | ⬜ | ⬜ | ⬜ |
 | High-impedance headphones (auto 1.25 / 3 V RMS output) | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Microphones (HQ default, LP hidden) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ |
@@ -65,7 +65,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558960) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | [✅](https://browser.geekbench.com/v6/cpu/19558853) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [⚠️](https://browser.geekbench.com/v6/compute/7003059) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | [⚠️](https://browser.geekbench.com/v6/compute/7003228) | ⬜ | ⬜ | ⬜ |
 
-125 of 467 applicable cells working (4 not applicable).
+126 of 467 applicable cells working (4 not applicable).
 
 ## Not working / partial
 
