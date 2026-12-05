@@ -35,7 +35,7 @@ features:
       native. One run per arm. Exact #4421 GB6 2746/10034, +1.07% single-core and
       −1.73% multi-core vs same J413 native. https://browser.geekbench.com/v6/cpu/19559741
       Same-machine Perl wakeup latency p95 105.67 µs stock Linux vs 36.00 µs native
-      macOS at login window. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-m2-cpu-perf-native-wakeup-184102.txt'
+      macOS at login window. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-m2-cpu-perf-native-wakeup-184102.txt; Linux #4423 3afc9930 was byte-matched in J413 trial 042eb5f0. CPU-floor wake bursts improved from 6/8 to 8/8 at full rate, s2idle passed, and saved Edge was restored. USB host count changed with port roles and awaits recheck. https://github.com/aurora-silicon/linux/pull/4423#issuecomment-7434653957'
     state: working
   bench-gpu:
     aura: 1.0.0b19
