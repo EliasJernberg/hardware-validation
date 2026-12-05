@@ -414,12 +414,13 @@ features:
     state: working
   smc:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4527#issuecomment-7439268288
     kernel: 1675a62307d2
-    note: SMC hwmon sensors, AC state, lid/power input device and the PMU RTC (wakealarm)
-      present
+    note: 'Saved signed stock SMC readback: two fans with targets returned to automatic,
+      283 thermal inputs, AC online and battery 100%. Exact #4527 unsigned ABI-matched
+      candidate restored SMC fan control at lease expiry. Saved reboot restored the
+      signed stock module. Earlier lid/power input and PMU RTC receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log'
     state: working
   sme:
     aura: 1.0.0b19
