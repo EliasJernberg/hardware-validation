@@ -345,13 +345,14 @@ features:
       a working panel
     state: untested
   s2idle:
-    aura: 1.0.0b19-37-g2fc0ac91
-    by: TEST-ROWS-A
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/aura/pull/671#issuecomment-7429070225
-    kernel: 1675a62307d2
-    note: 're-test 12-05 on aura#671 trial Stage 2: rtcwake rtc1 20 s s2idle PASS,
-      A/B = saved b19'
+    aura: dev-470e4c9e
+    by: MAC-J316S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4534#issuecomment-7439654518
+    kernel: 22d4e5ef24e454b12be3cb9df81087978079b373
+    note: Guarded J316s T6000 trial with matched Stage 2 DTB and default cmdline passed
+      both 10 s rtc1 freeze cycles. All four ATC PHYs stayed bound. Zero ATC/PD/DART
+      fault errors, Enforcing with no failed units, then restored saved EDGE 1675a62307d2.
     state: working
   scaler:
     aura: 1.0.0b19
