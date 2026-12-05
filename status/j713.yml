@@ -285,14 +285,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync-2.log
-    issue: https://github.com/aurora-silicon/fedora-aurora/issues/631
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-distro-qa2-power-profiles.log
     kernel: 1675a62307d2
-    note: apple-clpc platform-profile caps P/E clusters 4.46/2.89 -> 2.09/2.17 GHz
-      when written directly to /sys/class/platform-profile/platform-profile-0/profile,
-      but tuned-ppd D-Bus switches leave platform-profile at balanced on aurora-power-budget-0.1.13-6.fc45
-      (fedora-aurora#631); CLPC reports power -1 mW
-    state: partial
+    note: 'Stub 27.2. Signed Fedora 45 aurora-power-budget 0.1.13-10: tuned-ppd D-Bus
+      selects CLPC low-power (P/E 2088/2172 MHz), performance and balanced (4464/2892
+      MHz each). Original balanced restored, Enforcing, zero failed units.'
+    state: working
   prores:
     aura: 1.0.0b19
     by: RyanTheTide
