@@ -213,11 +213,11 @@ features:
   hdr:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-hdr-desktop.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-hdr-signed-mesa.log
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. GNOME BT.2100 enabled OLED EDR; repeated fullscreen PQ 594/700
-      in both orders measured 132.23–132.26 / 135.35–135.48 lux against 129.99–130.01
-      black. Restored SDR and greeter.
+    note: Stub 27.2. Reverified after signed Mesa -39. GNOME BT.2100 EDR and two PQ
+      orders measured 131.29–131.30 lx at code 594, 134.70–134.89 lx at code 700,
+      128.93–129.02 lx black. Restored SDR and greeter.
     state: working
   headphones:
     by: RyanTheTide
