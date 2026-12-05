@@ -386,7 +386,7 @@ features:
     note: os_fw=27.2, sys_fw=27.2, apple-sleep T6030 27.2 deep sleep resumes 0->1
       clean
     state: working
-  touchid:
+  touchid-internal:
     aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
     date: '2026-12-04'

@@ -400,7 +400,7 @@ features:
       27.2 stub); the default nightly 1675a623 still tears the tunnel down until it
       merges'
     state: partial
-  touchid:
+  touchid-internal:
     by: RyanTheTide
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-touchid-forcetouch.log

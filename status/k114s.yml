@@ -477,7 +477,7 @@ features:
     note: Stub 27.2. N1 Thread PCI function enumerates without a bound driver; no
       IEEE 802.15.4 interface or PHY.
     state: broken
-  touchid:
+  touchid-internal:
     by: RyanTheTide
     date: '2026-12-05'
     note: 'needs hands: a finger to enroll + verify (fprintd)'

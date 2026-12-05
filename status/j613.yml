@@ -343,7 +343,7 @@ features:
     kernel: 5bce6852512b
     note: OS + System FW 27.2 (mBoot-20457.41.3) confirmed via DT and Stage 1 mtd0
     state: working
-  touchid:
+  touchid-internal:
     aura: 1.0.0b18-g16648d69
     by: satchlj
     date: '2026-12-02'

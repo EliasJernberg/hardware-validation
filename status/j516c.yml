@@ -420,7 +420,7 @@ features:
     kernel: eda745a42a74
     note: stub 27.2, system fw 27.2 (mBoot-20457.41.3); live /chosen asahi,{os,system}-fw-version
     state: working
-  touchid:
+  touchid-internal:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
     date: '2026-12-03'

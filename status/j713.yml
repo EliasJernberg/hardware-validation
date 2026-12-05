@@ -386,7 +386,7 @@ features:
     note: no Thunderbolt/USB4 dock or tunnelled display attached at sweep time; needs
       a TB dock/eGPU passthrough monitor (hands)
     state: untested
-  touchid:
+  touchid-internal:
     by: RyanTheTide
     date: '2026-12-05'
     note: 'needs hands: a finger to enroll + verify (fprintd)'

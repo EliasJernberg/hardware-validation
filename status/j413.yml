@@ -375,7 +375,7 @@ features:
     note: no USB4/TB device attached (no thunderbolt devices; dpin crossbars idle).
       Needs a TB dock with DP out or a TB monitor on a USB-C port (hands)
     state: untested
-  touchid:
+  touchid-internal:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
     date: '2026-12-05'

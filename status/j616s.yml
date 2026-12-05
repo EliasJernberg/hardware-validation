@@ -462,7 +462,7 @@ features:
     kernel: 1675a62307d2
     note: needs a TB5 (80 Gb/s) peer; today's USB4 link is 2x20 Gb/s to the J473
     state: untested
-  touchid:
+  touchid-internal:
     by: RyanTheTide
     date: '2026-12-05'
     note: 'needs hands: a finger to enroll + verify (fprintd)'
