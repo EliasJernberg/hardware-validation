@@ -382,14 +382,14 @@ features:
     state: working
   s2idle:
     aura: 1.0.0b19
-    by: MAC-J616S
+    by: RyanTheTide
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-e8fed796.log
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: 060733e7bbc7
-    note: Signed 060733e7 boot c0bdab2a passed both named PMU RTC wakes with USB4
-      peer and a quiet 20-second right-port and SIO window. The earlier B19 right
-      DWC3 reproduction remains open.
+    kernel: e8fed796ab67
+    note: Released Edge boot 9cd45c69. Two Apple PMU rtc1 s2idle attempts completed
+      and the USB4 peer was present at all four samples. Zero new scoped right DWC3/SIO
+      errors. The earlier intermittent right-port failure is still open.
     state: partial
   scaler:
     aura: 1.0.0b19
