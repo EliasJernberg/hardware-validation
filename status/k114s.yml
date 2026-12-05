@@ -596,10 +596,10 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-4059-exact.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-eht-control.log
     issue: https://github.com/aurora-silicon/linux/issues/4371
-    kernel: b94d89221e03718b08ebe71f4a1212466d8fdf38
-    note: 'Stub 27.2. Exact #4059 one-shot includes EHT parser #4282. Stock Apple
-      N1 associated and pinged its gateway, while iw phy showed zero EHT, 320 MHz
-      or MLO capability lines. Firmware support remains open in #4371.'
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Stub 27.2. Saved Apple N1 associated and passed repeat gateway probe, with
+      no EHT, 320 MHz or MLO advertised. Saved kernel predates EHT parser #4282. The
+      earlier exact #4059 trial included the parser and also advertised none (evidence/k114s/20261205-mac-k114s-4059-exact.log).'
     state: broken
