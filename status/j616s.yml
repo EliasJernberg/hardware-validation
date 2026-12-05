@@ -124,13 +124,13 @@ features:
     state: working
   deep-sleep:
     aura: 70d844e3e3c0
-    date: '2026-12-03'
+    date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917
+    issue: https://github.com/aurora-silicon/linux/issues/4155
     kernel: e7109a0e77bd
-    note: 'first deep cycle per boot works (0.41 s); then dwc3-apple 392280000.usb
-      fails to restart (-110) and later sleeps abort at prepare; same on fleet94.
-      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a short
-      deep sleep row'
+    note: December 3 receipt. One deep cycle worked; USB-C Right controller 392280000.usb
+      returned -110 and later attempts aborted at prepare. Saved-nightly PMU RTC replay
+      is queued with tether standby.
     state: partial
   display:
     aura: 1.0.0b19
