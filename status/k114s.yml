@@ -561,11 +561,12 @@ features:
     state: partial
   wifi:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: Apple N1 wlp1s0f0 associated at 5745 MHz, ping to the buildbox 0 % loss
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
+    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
+    note: Stub 27.2. Guarded public Edge, Apple N1 associated and the settled gateway
+      probe passed. Stayed associated after s2idle. Gateway ping 0/3 on first probe
+      after wake and 3/3 on retry.
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
