@@ -125,12 +125,14 @@ features:
   deep-sleep:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7432490144
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7434012071
     issue: https://github.com/aurora-silicon/linux/issues/4155
     kernel: 1675a62307d2
-    note: Stub 26.6.2, Apple PMU RTC 14 s x3. One wake succeeded, then 392280000.usb
-      soft reset timed out (-110), the USB4 peer disappeared and the next two cycles
-      failed at prepare. A plain saved reboot restored the peer.
+    note: 'Stub 26.6.2. Saved PMU RTC deep 1/3, then right DWC3 392280000.usb reset
+      -110 and two prepare failures. Saved reboot restored USB4. The d0684a0604a0
+      b19-g231d59c1 cadence candidate also logged three right DWC3 resets and cable
+      revalidation failure after a same-boot s2idle wake. The cold USB2-first change
+      in #3653 is still pending.'
     state: partial
   display:
     aura: 1.0.0b19
