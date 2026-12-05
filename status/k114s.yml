@@ -666,17 +666,18 @@ features:
       armed wireless wake from s2idle remain unverified.
     state: partial
   wifi:
-    aura: dev-470e4c9eee8e
+    aura: 1.0.0b19
     by: MAC-K114S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4487#issuecomment-7438431264
+    evidence: https://github.com/aurora-silicon/linux/pull/4525#issuecomment-7439614978
     issue: https://github.com/aurora-silicon/linux/issues/4487
-    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
-    note: 'Released corrective Edge: N1 3/3 at 5745 MHz before valid 23 s s2idle,
-      0/3 after resume with BSSID change to 2437 MHz while associated. Earlier release
-      failed at 5745 MHz. Batch11 awake-only association and 19 BSS scan at exact
-      #4517 head, merged as bbe144097770. K114S resume with the roam change remains
-      unverified. https://github.com/aurora-silicon/linux/pull/4517#issuecomment-7438634825'
+    kernel: cd055ff9b0e5ee4deaf9e8f02fec97da499e5723
+    note: 'Batch16 matched both #4525 source blobs at 14976a57cc08. N1 associated,
+      reported 117 firmware channels and completed two awake scans (20/23 BSS). K114S
+      sleep/wake was skipped. Corrective Edge f5f6446c0265/dev-470e4c9eee8e reached
+      3/3 before s2idle at 5745 MHz and 0/3 after resume with a BSSID change to 2437
+      MHz while associated, tracked in #4487. Earlier batch11 #4517 awake control
+      found 19 BSS.'
     state: partial
   wifi-6ghz:
     aura: 1.0.0b19
