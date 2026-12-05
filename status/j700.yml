@@ -307,10 +307,9 @@ features:
     kernel: 1675a62307d2
     note: 'SGv2 audible speaker row queued (12-05); blocked by neo-dev wedged since
       11:50 (gpubench-stress-vk mem.limit) and j713 1-0c VDM reboot EIO while device/sink
-      (needs power-cycle). Separate speakerguardd #345 exact 6be2c630 silent
-      ARM64 CLI test passed all five synthetic fixtures, including the no-output
-      refusal. No audio playback or reboot.
-      https://github.com/aurora-silicon/speakerguardd/pull/345#issuecomment-7436812369'
+      (needs power-cycle). Separate speakerguardd #345 exact 6be2c630 silent ARM64
+      CLI test passed all five synthetic fixtures, including the no-output refusal.
+      No audio playback or reboot. https://github.com/aurora-silicon/speakerguardd/pull/345#issuecomment-7436812369'
     state: untested
   stub-272:
     by: ORCH5
@@ -365,13 +364,15 @@ features:
     state: working
   video-enc:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log
-    kernel: 1675a62307d2
-    note: AVE 1080p60 H.264 (60/60 frames, 0 errors, 35.63 dB) and HEVC Main (60/60
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-test-rows-b-linux4508.log
+    kernel: 0745b02ad22c
+    note: 'AVE 1080p60 H.264 (60/60 frames, 0 errors, 35.63 dB) and HEVC Main (60/60
       frames, 0 errors, 38.53 dB verified on buildbox ffmpeg) + apple-ave-mctf 30/30
-      frames rc 0
+      frames rc 0 (saved results at 1675a62307d2). Batch9 carries exact #4508 4409cbe5.
+      Generic GStreamer v4l2convert selected Apple scaler. The AL8V scaler/MCTF/scaler
+      DMA-buffer path processed 30/30 frames with zero blank outputs, timestamp copy
+      and no unsafe DART entries; saved boot restored. https://github.com/aurora-silicon/linux/pull/4508#issuecomment-7438166866'
     state: working
   wifi:
     aura: 1.0.0b19
