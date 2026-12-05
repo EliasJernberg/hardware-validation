@@ -311,6 +311,14 @@ features:
     note: 'no TB/USB4 display path attached: the only USB4 peer is the J616s (XDomain);
       the Acer is on HDMI. Needs a TB dock with DP out or a TB monitor (hands)'
     state: untested
+  touchid-external:
+    by: MAC-J473
+    date: '2026-12-05'
+    issue: https://github.com/aurora-silicon/linux/issues/4426
+    note: Magic Keyboard fingerprint verification requires the trusted-accessory pairing/session
+      driver plus a connected keyboard and an enrolled finger. The merged Touch ID
+      key power mapping does not qualify this cell.
+    state: untested
   usb:
     aura: 1.0.0b19
     by: MAC-J473
