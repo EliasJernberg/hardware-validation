@@ -494,7 +494,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
     kernel: 1675a62307d2
     note: 'USB-C dock: USB 2/3 hubs, billboard, HID receivers and the DisplayLink
-      audio function enumerate'
+      audio function enumerate. 12-05 Fedora 44 exact package 73a53a40fe10 on kernel
+      1675a62307d2: bolt dependency, GNOME/minimal check_usb4, service/udev and boltctl
+      passed. Receipt https://github.com/aurora-silicon/fedora-aurora/pull/476#issuecomment-7431459694'
     state: working
   usb-pd:
     aura: 1.0.0b19

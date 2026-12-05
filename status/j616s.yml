@@ -474,7 +474,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-checks.log
     kernel: e7015fb2d11e
     note: 'USB hubs and HID devices enumerate behind a USB-C/TB dock. 12-05 BOARD-SYNC:
-      receipt predates nightly 1675a623; a re-test needs USB-C device + host rows'
+      receipt predates nightly 1675a623; a re-test needs USB-C device + host rows.
+      12-05 Fedora 45 exact package 73a53a40fe10 on kernel 1675a62307d2: bolt dependency,
+      user-security USB4 domain with IOMMU DMA protection, active service and enrolled
+      peripheral passed. Receipt https://github.com/aurora-silicon/fedora-aurora/pull/476#issuecomment-7431459694'
     state: working
   usb-pd:
     aura: 1.0.0b19
