@@ -16,15 +16,15 @@
 | Speakers (speakerguardd v2) | ⬜ |
 | Headphone jack | ⬜ |
 | Microphones (HQ default, LP hidden) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
-| Mic hardware disconnect on lid close (capture recovers on open) | ⬜ |
+| Mic hardware disconnect on lid close (capture recovers on open) | [⚠️](https://github.com/aurora-silicon/speakerguardd/issues/352) |
 | Camera | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | Wi-Fi | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017) |
 | Wi-Fi 6 GHz band (Wi-Fi 6E / 7) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-wifi-6ghz.log) |
 | Bluetooth | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017) |
 | Keyboard, trackpad, Force Touch | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
-| Touch ID, built-in sensor (enrol + unlock + sudo) | ⬜ |
+| Touch ID, built-in sensor (enrol + unlock + sudo) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-touchid.log) |
 | Touch ID on an external Magic Keyboard with Touch ID | ⬜ |
-| Touch ID disabled while the lid is closed (clamshell; re-enabled on open) | ⬜ |
+| Touch ID disabled while the lid is closed (clamshell; re-enabled on open) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-touchid.log) |
 | Secure Enclave: mailbox, secure storage, TRNG | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | SMC battery + charging (incl. charge limit) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
@@ -55,11 +55,12 @@
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19558775) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [⚠️](https://browser.geekbench.com/v6/compute/7003192) |
 
-33 of 48 applicable cells working (0 not applicable).
+35 of 48 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
 - ⚠️ **j700** On the 27.2 stub (stub + system firmware upgraded): stub + system fw 26.6.2; revive pending (DFU host role fix) (https://github.com/aurora-silicon/aurora-installer/pull/238)
+- ⚠️ **j700** Mic hardware disconnect on lid close (capture recovers on open): hardware cut works (jack follows lid, closed capture = silence); mic still listed in settings while closed (speakerguardd#352) (https://github.com/aurora-silicon/speakerguardd/issues/352)
 - ⚠️ **j700** Power profiles (low power / balanced / performance, macOS-like budgets): apple-clpc platform-profile caps P-cluster 4.04 -> 3.14 GHz when written directly to /sys/class/platform-profile/platform-profile-0/profile, but tuned-ppd D-Bus switches leave platform-profile at balanced while aurora-power-budget steps aside (no /sys/firmware/acpi/platform_profile); CLPC also reports power -1 mW (https://github.com/aurora-silicon/fedora-aurora/issues/631)
 - ⚠️ **j700** JPEG encode + decode (hardware): hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg nodes are encoders, no hardware decode (linux#4101) (https://github.com/aurora-silicon/linux/issues/4101)
 - ⚠️ **j700** Hardware scaler / colour converter (M2M): EDGE re-test: hardware downscale correct (40.2 dB vs lanczos, v4l2video14convert works); generic v4l2convert grabs apple-ave-mctf (linux#4318) (https://github.com/aurora-silicon/linux/issues/4318)
