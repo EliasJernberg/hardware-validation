@@ -29,7 +29,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Camera (only j316s, j313, j293, j314s, j314c, j316c, j456, j457, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct, j700) | `camera` | 0/8 | 0/7 | 4/11 | 2/9 | 2/11 | 0/2 | 1/1 |  |
 | 12MP Center Stage camera: full-resolution modes, auto-framing crop, Desk View (only j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct) | `center-stage` |  |  |  | 0/9 | 0/11 | 0/2 |  |  |
 | Wi-Fi | `wifi` | 1/11 | 2/12 | 4/12 | 3/12 | 2/14 | 0/3 | 1/1 |  |
-| Wi-Fi 6 GHz band (Wi-Fi 6E / 7) (only j473, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `wifi-6ghz` |  | 0/9 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |  |
+| Wi-Fi 6 GHz band (Wi-Fi 6E / 7) (only j473, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `wifi-6ghz` |  | 0/9 | 0/12 | 0/12 | 0/14 | 0/3 | 1/1 |  |
 | Wi-Fi 7 (320 MHz, MLO) on Apple N1 (only k114s, j813, j815, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `wifi7` |  |  |  |  | 0/13 | 0/3 |  |  |
 | Bluetooth | `bluetooth` | 1/11 | 2/12 | 3/12 | 3/12 | 2/14 | 0/3 | 1/1 |  |
 | Thread radio (802.15.4) on Apple N1 (only k114s, j813, j815, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `thread` |  |  |  |  | 0/13 | 0/3 |  |  |
@@ -52,7 +52,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Sleep (s2idle) + wake | `s2idle` | 1/11 | 2/12 | 4/12 | 3/12 | 1/14 | 0/3 | 1/1 |  |
 | Deep sleep (SoC off) + wake | `deep-sleep` | 0/11 | 1/12 | 3/12 | 2/12 | 0/14 | 0/3 | 0/1 |  |
 | Reboot, power off, watchdog | `reboot` | 1/11 | 2/12 | 1/12 | 2/12 | 2/14 | 0/3 | 1/1 |  |
-| Boot NVRAM: set startup disk, reboot to macOS / recovery | `nvram` | 1/11 | 2/12 | 0/12 | 0/12 | 2/14 | 0/3 | 0/1 |  |
+| Boot NVRAM: set startup disk, reboot to macOS / recovery | `nvram` | 1/11 | 2/12 | 0/12 | 0/12 | 2/14 | 0/3 | 1/1 |  |
 | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | `nvme` | 1/11 | 2/12 | 3/12 | 2/12 | 2/14 | 0/3 | 1/1 |  |
 | Neural Engine | `ane` | 1/11 | 2/12 | 2/12 | 2/12 | 2/14 | 0/3 | 1/1 |  |
 | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | `video` | 1/11 | 2/12 | 3/12 | 2/12 | 3/14 | 0/3 | 1/1 |  |
@@ -77,7 +77,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Keyboard backlight (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804) | `kbd-backlight` | 1/6 | 1/7 | 2/9 | 2/7 | 2/11 | 0/1 |  |  |
 | Camera privacy indicator LED (only j316s, j313, j293, j314s, j314c, j316c, j456, j457, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct, j700) | `cam-privacy-led` | 0/8 | 0/7 | 3/11 | 0/9 | 0/11 | 0/2 | 0/1 |  |
 | Hardware AES crypto engine (apple-aes) | `crypto-aes` | 1/11 | 2/12 | 4/12 | 1/12 | 0/14 | 0/3 | 1/1 |  |
-| NFC (Stockholm, Apple Pay controller on SPMI) | `nfc` | 1/11 | 0/12 | 1/12 | 1/12 | 0/14 | 0/3 | 0/1 |  |
+| NFC (Stockholm, Apple Pay controller on SPMI) | `nfc` | 1/11 | 0/12 | 1/12 | 1/12 | 0/14 | 0/3 | 1/1 |  |
 | OLED touchscreen (Kiwi) (only k114s, k114c, k116s, k116c) | `touchscreen` |  |  |  |  | 1/4 |  |  |  |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | `cpu-info` | 1/11 | 2/12 | 4/12 | 2/12 | 3/14 | 0/3 | 1/1 |  |
 | Geekbench 6 CPU (single / multi) | `bench-cpu` | 1/11 | 2/12 | 4/12 | 2/12 | 2/14 | 0/3 | 1/1 |  |
