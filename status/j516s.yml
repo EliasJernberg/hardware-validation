@@ -418,9 +418,13 @@ features:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
     kernel: linux:main e715eccf8cdd
-    note: 40 Gbps USB4 tunnel + PCIe dock/NVMe enclosure (nvme1n1) 588 MB/s direct
+    note: '40 Gbps USB4 tunnel + PCIe dock/NVMe enclosure (nvme1n1) 588 MB/s direct
       read with 0 DART/PCIe errors; cleanly quiesced and re-enumerated across deep
-      sleep
+      sleep. Separate candidate trial on Linux #4367 at
+      17ad8bc2a17cc5abb765b72eef81d05aa77fa9f3 with Aura 1.0.0b19-40-g2cf23900:
+      USB4 dock and NVMe worked after one s2idle and two deep wakes. Idle ATC and
+      display crossbars stayed suspended, ATC KUnit passed 38/38, and stock
+      7.3.0-f3822 was restored. https://github.com/aurora-silicon/linux/pull/4367#pullrequestreview-6201335523'
     state: working
   video:
     aura: 1.0.0b17-g683a128b
