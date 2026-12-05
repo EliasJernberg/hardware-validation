@@ -38,9 +38,15 @@ features:
       16/16 verified gpubench CRCs, zero GPU faults or AVCs. Triangle depth 4 on CPU
       4 submit CPU 20.1 / 24.7 µs, GPU gap 219.2 / 234.2 µs. Matched perf shows 44.24%
       in SUBMIT and 7.27% in VM status checks. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7432849964
-      Fragment overlap and submit candidate runs await the J473 owner''s verified
-      saved-boot handback. J473 native Metal comparison awaits the attended native
-      slot.'
+      Fragment driver 3de706a2bb5f, same signed Image and default command line: 1080p
+      geometry 1.64× faster, inter-render gap 307.6/308.0 to 47.8/40.2 µs. 720p fill
+      1.57× with 227 µs of overlap. https://github.com/aurora-silicon/linux/pull/4399#issuecomment-7435541917
+      Submit driver 1dfc2777a114 enabled the verified VM-status mirror. Triangle submit
+      CPU median 22.396 to 21.584 µs (−3.6%), GET_PARAMS 14,736 over 11,841 submits
+      to four over 13,428, all four at setup. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7435582267
+      Each candidate passed 16/16 CRCs and 69/24 selected CTS with zero failures,
+      zero GPU faults or AVCs and a verified saved boot return. J473 native Metal
+      comparison awaits the attended native slot.'
     state: working
   bluetooth:
     aura: 1.0.0b19
