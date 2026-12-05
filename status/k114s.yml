@@ -359,11 +359,14 @@ features:
       exercised
     state: working
   refresh:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: needs a modeset row across the ProMotion rates (display lanes; K114s fw27
-      modesets with minRR crash, see linux#3369 history)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-display.log
+    issue: https://github.com/aurora-silicon/linux/issues/3107
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Stub 27.2. Native eDP 3024x1986 at 120 Hz active; no fixed lower timing
+      advertised. Fixed-rate follow-up Linux #4059 awaits its own hardware row.'
+    state: partial
   s2idle:
     aura: 1.0.0b19
     by: RyanTheTide
