@@ -1,0 +1,5 @@
+2026-12-06 00:09 AEDT readback of the preserved kernel journal from the 2026-12-05 23:27–23:31 J616s batch9 guarded boot. MacBook Pro 16-inch M4 Pro T6040, stub 26.6.2. Exact booted kernel 7.3.0-trb-b9 source 0745b02ad22ca4fa65459bf6d0194c110c62e70a, Aura 1.0.0b19. Source ancestry contains merged Linux #4486 e2ce2614938d962a085ef2b13b45eca5d8607268. The matched J616s DTB gives SPMI nfc@9 and compatible apple,stockholm-nci.
+At 5.969 s of that hardware boot: apple-stockholm 7-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off. No further Stockholm probe error appeared in the retained boot journal. Driver bind and device identification worked. RF remained unverified because the controller reported zero interfaces.
+The guarded boot returned normally to the signed 1675a62307d2/Aura b19 saved selector. Hardware identity was recovered from the matched boot journal while on saved Linux. The retained DTB/trial and journal established the exact enabled path without an extra reboot.
+Tracking: https://github.com/aurora-silicon/linux/issues/4112
+Matching firmware scope: https://github.com/aurora-silicon/linux/pull/4486
