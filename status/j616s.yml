@@ -66,9 +66,9 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
     kernel: 43600d85f386
-    note: Guarded public Edge boot verified with the release DTBs and signed b19.
-      Saved 1675a623/b19 and original Stage 2 restored. Boot success, empty one-shot,
-      Enforcing, zero failed units and USB4 verified.
+    note: Guarded Edge boot and signed saved return verified before the later borrowed
+      trial. All nine public 2026-12-06 Nightly Linux assets match the tested Edge
+      payload. Full Nightly stack and post-incident saved return remain unverified.
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
