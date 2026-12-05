@@ -431,11 +431,14 @@ features:
       capture'
     state: working
   stub-272:
-    by: ORCH5
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log
-    issue: https://github.com/aurora-silicon/aurora-installer/pull/238
-    note: 'system fw 27.2 (revived 12-04), stub still 26.6.2: 27.2 stub next'
+    aura: 1.0.0b19
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-readonly.log
+    issue: https://github.com/aurora-silicon/linux/issues/4155
+    kernel: 1675a62307d2
+    note: The saved Linux boot reports stub 26.6.2. System firmware is 27.2 per the
+      fleet firmware inventory. The separately prepared 27.2 stub awaits staffed enrolment
+      and a validated one-shot.
     state: partial
   tb-display-tunnel:
     aura: 1.0.0b19
