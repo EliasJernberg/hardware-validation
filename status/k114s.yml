@@ -408,11 +408,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync-2.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-aop-control.log
     issue: https://github.com/aurora-silicon/linux/issues/4110
-    kernel: 1675a62307d2
-    note: ALS lux (185.2) and ALS temp (21.7 C) live; devmotion6 quaternion empty,
-      no accel/gyro/lid-angle devices (linux#4110)
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Stub 27.2. ALS lux, color temperature and ALS temperature return values.
+      Devmotion6 quaternion returns ENODATA. Separate accel, gyro and lid-angle IIO
+      are absent on saved Edge. Linux #4441 carries the accel/gyro candidate.'
     state: partial
   sep:
     aura: 1.0.0b19
