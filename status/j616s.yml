@@ -314,18 +314,14 @@ features:
     state: working
   power-profiles:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-rows.log
-    issue: https://github.com/aurora-silicon/aurora-platform/pull/38
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-power-profiles.log
     kernel: 1675a62307d2
-    note: 'kernel apple-clpc offers low-power/balanced/performance, but on this install
-      it stays ''balanced'' in every profile: aurora-power-budget 0.1.13-5 stands
-      aside without handing it the profile (hand-over = aurora-platform#38, merged
-      11-22; -10 pending here). Power Saver = tuned powersave only (P ceiling 4104
-      MHz, 1T P system power ~20 -> 17 W); Performance = Balanced. Re-test after the
-      package update'
-    state: partial
+    note: Stub 26.6.2. Signed Fedora 45 aurora-power-budget 0.1.13-10 handoff drives
+      balanced, low-power and performance. Power Saver caps both P clusters at 2868
+      MHz versus 4512 MHz in Balanced and Performance. Restored Performance. Only
+      the power-budget RPM changed.
+    state: working
   prores:
     aura: 1.0.0b18
     by: RyanTheTide
