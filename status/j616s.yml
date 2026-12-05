@@ -64,12 +64,11 @@ features:
   boot:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-saved-handback.log
-    kernel: 1675a62307d2
-    note: Independently verified recovered signed saved boot. Both saved Stage 2 hashes
-      checked. Empty next, boot_success=1, Enforcing, zero failed units, root rw,
-      and USB4 present. Borrowed trial files absent. Released Edge and Nightly evidence
-      retains earlier scope.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-nightly-public-b19.log
+    kernel: 43600d85f386
+    note: Published 2026-12-06 Nightly boot passed with public Aura b19 and matching
+      DTBs. DCP 3/3, Wi-Fi and three GPU sweeps passed. Verified saved 1675a623 return
+      and scoped trial cleanup.
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
