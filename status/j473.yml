@@ -87,13 +87,15 @@ features:
       ciphertext bit-exact vs aes-ce, decrypt round trip OK'
     state: working
   deep-sleep:
+    aura: 1.0.0b19
     by: M1M2-DEEP
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/linux/issues/4226#issuecomment-7415997385
     issue: https://github.com/aurora-silicon/linux/issues/4226
-    kernel: 7.3.0-aurora-m1m2j4n
-    note: 'main 1675a623 + LAB notes: commit completes (note 0x7c), never wakes, WD2
-      60 s reset; stays s2idle by default'
+    kernel: 866a4a28
+    note: Stub 27.2. Prior diagnostic one-shot at 866a4a28 (1675a623 plus PMU trace
+      notes, deep enabled in its own DTB) reaches the end of the commit, never wakes,
+      and resets on WD2. Saved nightly continues to use s2idle.
     state: broken
   display-audio:
     aura: 1.0.0b19
