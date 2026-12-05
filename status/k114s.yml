@@ -610,8 +610,9 @@ features:
     issue: https://github.com/aurora-silicon/linux/issues/4487
     kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
     note: Trial N1 stayed associated at 5745 MHz. Gateway replies 3/3 before PMU RTC
-      s2idle, 0/3 on immediate wake. Saved post-resume was 3/3, and a later timed
-      awake control was 18/18. Delayed candidate retries are pending.
+      s2idle, 0/3 in the first post-resume snapshot approximately 23–31 seconds after
+      wake. Saved post-resume was 3/3 and saved timed awake control was 18/18. Candidate
+      recovery timing remains open.
     state: partial
   wifi-6ghz:
     aura: 1.0.0b19
