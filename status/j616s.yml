@@ -228,13 +228,12 @@ features:
     state: working
   jpeg:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
     issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: 1675a62307d2
-    note: hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg
-      nodes are encoders, no hardware decode (linux#4101)
+    kernel: 4315aae31d3e
+    note: Guarded public Edge on stub 26.6.2. Hardware encoded 16 valid MJPEG frames
+      at 640x360. No v4l2jpegdec hardware path exposed.
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
