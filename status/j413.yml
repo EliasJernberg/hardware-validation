@@ -87,14 +87,18 @@ features:
       on hardware. The stock module was restored. https://github.com/aurora-silicon/linux/pull/4414#issuecomment-7432906718'
     state: working
   boot:
-    aura: 1.0.0b19
+    aura: dev-90b2157ae49d
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-boot-recheck.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Saved Fedora 45 Dec 5 nightly and stock cmdline verified. Published EDGE
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-published-edge-43600d85.log
+    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
+    note: 'Saved Fedora 45 Dec 5 nightly and stock cmdline verified. Published EDGE
       4315aae3 also booted with matching DTBs and Aura b19, then saved boot_success=1,
       no next entry, Enforcing and 0 failed. EDGE receipt https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-public-edge.log.
+      Prior evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-boot-recheck.log.
+      Released Linux Edge 43600d85f386 booted twice with development Aura dev-90b2157ae49d,
+      stub 27.2 and verified default cmdline. Non-promoting camera replay restored
+      production 1675a623/b19 with boot_success=1 and no next entry.'
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
