@@ -292,11 +292,14 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-nvme-2989-durability.log
+    issue: https://github.com/aurora-silicon/linux/issues/4469
     kernel: 1675a62307d2
-    note: 'APPLE SSD AP0256Z: 256 MiB fsync write 2490 MB/s, cold read 1181 MB/s,
-      sha256 MATCH, fstrim OK, 0 new NVMe errors'
-    state: working
+    note: 'Saved kernel passes ordinary NVMe I/O and TRIM (prior 256 MiB fsync write
+      2490 MB/s, cold read 1181 MB/s, matching SHA256), but abrupt-reset durability
+      fails. Exact #2989 bbbfc796 candidate retained acknowledged writes through two
+      resets, 0/1650 fdatasync and 0/1624 O_DSYNC. Saved boot restored after qualification.'
+    state: partial
   nvram:
     aura: 1.0.0b19
     by: RyanTheTide
