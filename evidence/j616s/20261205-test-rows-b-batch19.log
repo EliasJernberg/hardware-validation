@@ -1,0 +1,136 @@
+=== TARGETED (j616s, k-batch19, 7.3.0-trb-b19, fbafeabe9f58) ===
+=== BATCH19 TARGETED (j616s) ===
+UNAME=7.3.0-trb-b19
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+BOOT_ID=1d1d7795-968b-497b-9ebe-1466b01ff07e
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4544 macsmc-rtc live readback ---
+  rtc0: name=macsmc-rtc macsmc-rtc date=2026-12-05 time=15:26:40
+  rtc1: name=apple-pmu-rtc 509014000.spmi:pmic@e:rtc date=2026-12-05 time=15:26:40
+[    0.259573] macsmc-rtc macsmc-rtc: registered as rtc0
+[    0.259892] macsmc-rtc macsmc-rtc: setting system clock to 2026-12-05T15:25:40 UTC (1796484340)
+--- #4545 & #4449 apple-isp & camera indicator ---
+[    0.250737] platform 580000000.isp: Adding to iommu group 10
+[    4.284319] apple-isp 580000000.isp: ch 0: sensor 0x958, 13 configs, platform 0x5, setfile apple/isp_2224_01XX.dat
+[    4.285997] apple-isp 580000000.isp: ch 0: per-module LSC 19x17 (8-bit)
+crw-rw----+ 1 root video 503, 0 Dec  6 02:25 /dev/media0
+crw-rw----+ 1 root video 503, 1 Dec  6 02:25 /dev/media1
+crw-rw----+ 1 root video  81, 9 Dec  6 02:25 /dev/video0
+crw-rw----+ 1 root video  81, 0 Dec  6 02:25 /dev/video10
+crw-rw----+ 1 root video  81, 1 Dec  6 02:25 /dev/video11
+crw-rw----+ 1 root video  81, 2 Dec  6 02:25 /dev/video12
+crw-rw----+ 1 root video  81, 3 Dec  6 02:25 /dev/video13
+crw-rw----+ 1 root video  81, 4 Dec  6 02:25 /dev/video14
+crw-rw----+ 1 root video  81, 5 Dec  6 02:25 /dev/video15
+crw-rw----+ 1 root video  81, 6 Dec  6 02:25 /dev/video16
+crw-rw----+ 1 root video  81, 7 Dec  6 02:25 /dev/video17
+crw-rw----+ 1 root video  81, 8 Dec  6 02:25 /dev/video18
+
+/dev/media:
+total 0
+drwxr-xr-x.  3 root root   60 Dec  6 02:25 .
+drwxr-xr-x. 20 root root 5040 Dec  6 02:25 ..
+drwxr-xr-x.  2 root root   80 Dec  6 02:25 by-path
+  LED: apple::kbd_backlight max=255
+  LED: input5::capslock max=1
+  LED: input5::compose max=1
+  LED: input5::kana max=1
+  LED: input5::numlock max=1
+  LED: input5::scrolllock max=1
+--- #4543 tas2770 / hwmon / audio (silent, read-only) ---
+[    6.469572] snd-soc-macaudio sound: Speaker protection interface: Speaker Protection (lease); Speaker Volume Unlock refused
+[    6.516962] snd-soc-macaudio sound: Speaker protection granted
+[    6.516968] snd-soc-macaudio sound: No crossover declared: tweeter high-pass stays at the safe corner
+[   10.525913] snd-soc-macaudio sound: Speaker protection withdrawn: released by the owner
+  hwmon hwmon1: macsmc_battery
+  hwmon hwmon10: tas2764
+  hwmon hwmon11: tas2764
+  hwmon hwmon12: tas2764
+  hwmon hwmon13: tas2764
+  hwmon hwmon14: tas2764
+  hwmon hwmon2: macsmc_ac
+  hwmon hwmon5: macsmc_hwmon
+  hwmon hwmon9: tas2764
+--- #4540 tipd / ane / macsmc & #4541 pmgr-pwrstate ---
+[    0.141289] apple-pmgr-pwrstate 288e80000.power-management:power-controller@100: always-on domain afr is off at boot, turning it on
+[    0.141404] apple-pmgr-pwrstate 288e80000.power-management:power-controller@110: always-on domain gfx is off at boot, turning it on
+[    0.264842] platform 484000000.ane: Adding to iommu group 18
+[    3.741235] ane_t6021 484000000.ane: H16 preload identity H16 26.6.2 25G83 accepted
+[    3.764078] ane_t6021 484000000.ane: H16 perf floor attached, held per request (100 ms idle)
+[    3.764266] ane_t6021 484000000.ane: H16 power ACTUAL 0 3ff
+[    3.764268] ane_t6021 484000000.ane: H16 power ACTUAL 1 1f0003ff
+[    3.764270] ane_t6021 484000000.ane: H16 power ACTUAL 2 3ff
+[    3.764271] ane_t6021 484000000.ane: H16 power ACTUAL 3 3ff
+[    3.764273] ane_t6021 484000000.ane: H16 power ACTUAL 4 3ff
+[    3.764274] ane_t6021 484000000.ane: H16 power ACTUAL 0 3ff
+[    3.764276] ane_t6021 484000000.ane: H16 power ACTUAL 1 1f0003ff
+[    3.764277] ane_t6021 484000000.ane: H16 power ACTUAL 2 3ff
+[    3.764279] ane_t6021 484000000.ane: H16 power ACTUAL 3 3ff
+[    3.764280] ane_t6021 484000000.ane: H16 power ACTUAL 4 3ff
+[    3.764282] ane_t6021 484000000.ane: H16 CPU control/RVBAR 0 10000000001
+[    3.764283] ane_t6021 484000000.ane: H16 DART PARAMS3 0 2a2a0202
+[    3.764283] ane_t6021 484000000.ane: H16 DART PARAMS3 1 2a2a0202
+[    3.764284] ane_t6021 484000000.ane: H16 DART PARAMS3 2 2a2a0202
+[    3.764285] ane_t6021 484000000.ane: H16 DART preflight protect 0 2
+/sys/class/typec/port0
+/sys/class/typec/port1
+/sys/class/typec/port1-partner
+/sys/class/typec/port2
+/sys/class/typec/port2-partner
+/sys/class/typec/port3
+--- #4524 dockchannel-hid / MTP ---
+[    1.877935] dockchannel-hid 514b28000.input: AFE power sequence via SMC gp1c
+[    1.878928] dockchannel-hid 514b28000.input: Interface stm is now ready
+[    1.890180] dockchannel-hid 514b28000.input: Interface keyboard is now ready
+[    1.932939] dockchannel-hid 514b28000.input: Interface actuator is now ready
+[    1.933235] dockchannel-hid 514b28000.input: Interface tp-accel is now ready
+[    1.933531] dockchannel-hid 514b28000.input: Interface mtp is now ready
+[    2.038805] hid-apple-mtp-haptic 0019:05AC:035A.0004: hidraw3: HOST HID v5.10 Device [Apple MTP actuator] on 514b28000.input-4 (actuator)
+[    2.339746] dockchannel-hid 514b28000.input: Interface multi-touch is now ready
+--- #4410 drm/apple display ---
+  card2-DP-1: status=disconnected enabled=disabled
+  card2-DP-2: status=disconnected enabled=disabled
+  card2-DP-3: status=disconnected enabled=disabled
+  card2-eDP-1: status=connected enabled=disabled
+  card2-HDMI-A-1: status=disconnected enabled=disabled
+  card2-USB-1: status=disconnected enabled=disabled
+--- #4539 GPU / G17 compute+render bench ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":170.2997,"p5":170.2997,"p95":170.3926,"n":5,"samples":[170.2997,170.4158,170.2997,170.2997,170.2997]},"latency_us":{"unit":"us","better":"lower","median":676.717,"p5":645.8388,"p95":706.9472,"n":7339},"submit_cpu_us":{"unit":"us","better":"lower","median":23.518,"p5":13.517,"p95":31.0221,"n":7339},"record_cpu_us":{"unit":"us","better":"lower","median":4.583,"p5":2.958,"p95":5.602,"n":7339},"gpu_us":{"unit":"us","better":"lower","median":170.708,"p5":167.542,"p95":172.167,"n":4399},"gpu_gap_us":{"unit":"us","better":"lower","median":0.417,"p5":0.375,"p95":0.458,"n":4399},"us_per_submit_timed":{"unit":"us","better":"lower","median":170.5321,"p5":170.4274,"p95":170.5321,"n":3,"samples":[170.5321,170.4158,170.5321]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":12176.1792,"p5":12169.5437,"p95":12176.1792,"n":5,"samples":[12176.1792,12167.8848,12176.1792,12176.1792,12176.1792]}},"counts":{"submits":7339},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":32.2206,"p5":31.9114,"p95":32.2856,"n":5,"samples":[32.2622,32.2206,32.2914,31.9734,31.8959]},"latency_us":{"unit":"us","better":"lower","median":123.152,"p5":101.678,"p95":153.9332,"n":38907},"submit_cpu_us":{"unit":"us","better":"lower","median":19.475,"p5":13.7493,"p95":29.435,"n":38907},"record_cpu_us":{"unit":"us","better":"lower","median":2.934,"p5":2.625,"p95":6.542,"n":38907},"gpu_us":{"unit":"us","better":"lower","median":7.208,"p5":6.5,"p95":7.5,"n":22929},"gpu_gap_us":{"unit":"us","better":"lower","median":26.083,"p5":-0.75,"p95":45.916,"n":22929},"us_per_submit_timed":{"unit":"us","better":"lower","median":32.7011,"p5":32.6973,"p95":32.7281,"n":3,"samples":[32.7311,32.6968,32.7011]}},"counts":{"submits":38907},"status":"ok","primary":"us_per_submit"}
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- s2idle (2 cycles via rtc1) ---
+S2IDLE_SUCCESS: 0 -> 1 fail=1 (rtc=rtc1)
+--- kernel err/warn summary ---
+[   17.940391] dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[   19.070250] dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[   20.192638] dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[   21.348967] dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[   21.348985] sn201202x 2-0c: cable revalidation failed after 3 attempts
+[   66.674662] dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[   66.674678] dwc3-apple 392280000.usb: Failed to start after sleep, err=-110
+[   66.674680] dwc3-apple 392280000.usb: USB host recovery failed: -110
+[   67.452659] dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[   67.452665] dwc3-apple 392280000.usb: Failed to start after sleep, err=-110
+[   67.452690] dwc3-apple 392280000.usb: PM: device_prepare(): genpd_prepare returns -110
+[   67.452709] PM: Some devices failed to suspend, or early wake event detected
+[   67.922662] dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[   67.922677] dwc3-apple 392280000.usb: Failed to start after sleep, err=-110
+[   67.922679] dwc3-apple 392280000.usb: USB host recovery failed: -110
+=== BATCH19 TARGETED DONE (j616s) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+Dec 06 02:25:58 mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+Dec 06 02:25:59 mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+Dec 06 02:26:00 mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+Dec 06 02:26:02 mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+Dec 06 02:26:02 mbp kernel: sn201202x 2-0c: cable revalidation failed after 3 attempts
+Dec 06 02:26:52 mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+Dec 06 02:26:52 mbp kernel: dwc3-apple 392280000.usb: Failed to start after sleep, err=-110
+Dec 06 02:26:52 mbp kernel: dwc3-apple 392280000.usb: USB host recovery failed: -110
+Dec 06 02:26:52 mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+Dec 06 02:26:52 mbp kernel: dwc3-apple 392280000.usb: Failed to start after sleep, err=-110
+Dec 06 02:26:52 mbp kernel: dwc3-apple 392280000.usb: PM: device_prepare(): genpd_prepare returns -110
+Dec 06 02:26:52 mbp kernel: PM: Some devices failed to suspend, or early wake event detected
+Dec 06 02:26:53 mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+Dec 06 02:26:53 mbp kernel: dwc3-apple 392280000.usb: Failed to start after sleep, err=-110
+Dec 06 02:26:53 mbp kernel: dwc3-apple 392280000.usb: USB host recovery failed: -110

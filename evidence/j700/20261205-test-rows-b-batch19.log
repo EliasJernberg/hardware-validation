@@ -1,0 +1,80 @@
+=== TARGETED (j700, k-batch19, 7.3.0-trb-b19, fbafeabe9f58) ===
+=== BATCH19 TARGETED (j700) ===
+UNAME=7.3.0-trb-b19
+MODEL=Apple MacBook Neo
+BOOT_ID=964b9e81-9124-48de-8105-0451f35f055f
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4544 macsmc-rtc live readback ---
+  rtc0: name=apple-pmu-rtc 308714000.spmi:pmic@e:rtc date=2026-12-05 time=15:25:32
+  rtc1: name=macsmc-rtc macsmc-rtc date=2026-12-05 time=15:25:32
+[    0.166894] macsmc-rtc macsmc-rtc: registered as rtc1
+--- #4545 & #4449 apple-isp & camera indicator ---
+[    0.165571] platform 320000000.isp: Adding to iommu group 25
+crw-rw----+ 1 root video 503,  0 Dec  6 02:24 /dev/media0
+crw-rw----+ 1 root video 503,  1 Dec  6 02:24 /dev/media1
+crw-rw----+ 1 root video  81,  9 Dec  6 02:24 /dev/video0
+crw-rw----+ 1 root video  81,  0 Dec  6 02:24 /dev/video10
+crw-rw----+ 1 root video  81,  1 Dec  6 02:24 /dev/video11
+crw-rw----+ 1 root video  81,  2 Dec  6 02:24 /dev/video12
+crw-rw----+ 1 root video  81,  3 Dec  6 02:24 /dev/video13
+crw-rw----+ 1 root video  81,  4 Dec  6 02:24 /dev/video14
+crw-rw----+ 1 root video  81,  5 Dec  6 02:24 /dev/video15
+crw-rw----+ 1 root video  81,  6 Dec  6 02:24 /dev/video16
+crw-rw----+ 1 root video  81,  7 Dec  6 02:24 /dev/video17
+crw-rw----+ 1 root video  81,  8 Dec  6 02:24 /dev/video18
+crw-rw----+ 1 root video  81, 10 Dec  6 02:24 /dev/video19
+
+/dev/media:
+total 0
+drwxr-xr-x.  3 root root   60 Dec  6 02:24 .
+drwxr-xr-x. 21 root root 4900 Dec  6 02:24 ..
+drwxr-xr-x.  2 root root   80 Dec  6 02:24 by-path
+  LED: input7::capslock max=1
+  LED: input7::compose max=1
+  LED: input7::kana max=1
+  LED: input7::numlock max=1
+  LED: input7::scrolllock max=1
+--- #4543 tas2770 / hwmon / audio (silent, read-only) ---
+[    6.659536] snd-soc-macaudio sound: Speaker protection interface: Speaker Protection (lease); Speaker Volume Unlock refused
+  hwmon hwmon1: macsmc_battery
+  hwmon hwmon2: macsmc_ac
+  hwmon hwmon5: macsmc_hwmon
+--- #4540 tipd / ane / macsmc & #4541 pmgr-pwrstate ---
+[    0.088191] apple-pmgr-pwrstate 308280000.power-management:power-controller@4020: always-on domain audio_a is off at boot, turning it on
+[    0.088252] apple-pmgr-pwrstate 308280000.power-management:power-controller@40a8: always-on domain audio_fr is off at boot, turning it on
+[    0.088275] apple-pmgr-pwrstate 308280000.power-management:power-controller@40d0: always-on domain audio_p is off at boot, turning it on
+[    0.088294] apple-pmgr-pwrstate 308280000.power-management:power-controller@40d8: always-on domain audio_leap_a is off at boot, turning it on
+[    0.088371] apple-pmgr-pwrstate 308280000.power-management:power-controller@4130: always-on domain audio_leap_c is off at boot, turning it on
+[    0.088477] apple-pmgr-pwrstate 308280000.power-management:power-controller@80: always-on domain nub_ocla is off at boot, turning it on
+[    0.089064] apple-pmgr-pwrstate 308280000.power-management:power-controller@8028: always-on domain smc_i2cm0 is off at boot, turning it on
+[    0.098002] platform 400000000.ane: Adding to iommu group 15
+[    0.152229] apple-pmgr-pwrstate 300700000.power-management:power-controller@1f0: always-on domain gfx is off at boot, turning it on
+[    4.118760] platform 400000000.ane: H17 ANE: loader hand-off verified; starting the engine
+[    4.119154] ane_t6021 400000000.ane: H17 ANE: bound; ANE_SYS held until the bring-up owns it
+[    4.119437] ane_t6021 400000000.ane: ANE probe: raw-boot evidence and cold child power verified; no writes
+[    4.128809] ane_t6021 400000000.ane: [drm] H17 accel node ready (ABI 3, programs switch within one firmware boot)
+[    4.128830] ane_t6021 400000000.ane: H17 ANE: accel node ready; firmware starts on the first request
+[    4.128852] ane_t6021 400000000.ane: H17 ANE: DARTs off before ANE_SYS: streams were 0x1 0x1 0x1, PMGR 0x23ff
+[   17.812649] apple-pmgr-pwrstate 308280000.power-management:power-controller@4138: sync_state() pending due to 313200000.dma-controller
+/sys/class/typec/port0
+/sys/class/typec/port0-partner
+/sys/class/typec/port1
+/sys/class/typec/port1-partner
+--- #4524 dockchannel-hid / MTP ---
+[    0.094506] 30812c000.serial: ttyDC0 MMIO32:0x000000030812c000 (irq = 47, base_baud = 0) is a Apple DockChannel UART
+[    1.941497] dockchannel-hid 314b30000.input: Interface keyboard is now ready
+[    3.563329] dockchannel-hid 314b30000.input: Interface multi-touch is now ready
+--- #4410 drm/apple display ---
+  card1-DP-1: status=disconnected enabled=disabled
+  card1-eDP-1: status=connected enabled=disabled
+--- #4539 GPU / G17 compute+render bench ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":728.863,"p5":728.863,"p95":728.863,"n":5,"samples":[728.863,728.863,728.863,728.863,728.863]},"latency_us":{"unit":"us","better":"lower","median":2910.177,"p5":2877.5282,"p95":2941.3319,"n":1715},"submit_cpu_us":{"unit":"us","better":"lower","median":23.458,"p5":16.3254,"p95":30.809,"n":1715},"record_cpu_us":{"unit":"us","better":"lower","median":5.56,"p5":3.333,"p95":6.6492,"n":1715},"gpu_us":{"unit":"us","better":"lower","median":733.375,"p5":719.125,"p95":740.0788,"n":1022},"gpu_gap_us":{"unit":"us","better":"lower","median":1.917,"p5":1.875,"p95":1.959,"n":1022},"us_per_submit_timed":{"unit":"us","better":"lower","median":733.1378,"p5":733.1378,"p95":735.0785,"n":3,"samples":[735.2941,733.1378,733.1378]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":2844.9792,"p5":2844.9792,"p95":2844.9792,"n":5,"samples":[2844.9792,2844.9792,2844.9792,2844.9792,2844.9792]}},"counts":{"submits":1715},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":33.7838,"p5":33.7446,"p95":33.792,"n":5,"samples":[33.7838,33.7883,33.7701,33.7382,33.7929]},"latency_us":{"unit":"us","better":"lower","median":129.672,"p5":117.1544,"p95":145.712,"n":37010},"submit_cpu_us":{"unit":"us","better":"lower","median":16.101,"p5":13.183,"p95":20.684,"n":37010},"record_cpu_us":{"unit":"us","better":"lower","median":4.167,"p5":3.685,"p95":6.792,"n":37010},"gpu_us":{"unit":"us","better":"lower","median":2.417,"p5":2.375,"p95":17.917,"n":15359},"gpu_gap_us":{"unit":"us","better":"lower","median":16.541,"p5":1.459,"p95":110.584,"n":15359},"us_per_submit_timed":{"unit":"us","better":"lower","median":48.79,"p5":48.7814,"p95":48.9103,"n":3,"samples":[48.7805,48.9237,48.79]}},"counts":{"submits":37010},"status":"ok","primary":"us_per_submit"}
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- s2idle (2 cycles via rtc1) ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc0)
+--- kernel err/warn summary ---
+=== BATCH19 TARGETED DONE (j700) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+-- No entries --
