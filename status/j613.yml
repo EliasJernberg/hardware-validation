@@ -251,14 +251,15 @@ features:
       on all 8 cores (4E+4P) pre and post deep sleep'
     state: working
   power-profiles:
-    aura: 1.0.0b19-gdfe97a4b
     by: satchlj
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276
-    kernel: 6985e45a
-    note: power-profiles-daemon switches balanced <-> power-saver (P-cluster 4056
-      -> 2424 MHz and back); only balanced + power-saver offered, no performance profile
-    state: partial
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/linux/pull/4374#issuecomment-7431766505
+    kernel: adfd6e216e181c66040f8481a5b4cc551ff63005
+    note: Standalone T8122 apple-clpc at exact PR head with aurora-power-budget 0.1.13-10
+      and all three profiles exposed. Under GPU load, low-power held S6 with S8 demand
+      and balanced restored S8. Two clean deep wakes preserved the selected profile
+      and four Vulkan workload legs passed. Aura version omitted from the receipt.
+    state: working
   prores:
     aura: 1.0.0b19-gdfe97a4b
     by: satchlj

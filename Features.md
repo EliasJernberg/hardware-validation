@@ -42,7 +42,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | SMC battery + charging (incl. charge limit) (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700) | `battery` | 1/6 | 1/7 | 4/9 | 2/7 | 1/11 | 0/1 | 1/1 |
 | MagSafe 3 charging + charge LED (amber/green) (only j316s, j314s, j314c, j316c, j413, j415, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804) | `magsafe` | 1/4 | 1/6 | 0/9 | 1/7 | 0/11 | 0/1 |  |
 | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | `usb-pd` | 1/11 | 2/12 | 1/12 | 2/12 | 1/14 | 0/3 | 1/1 |
-| Power profiles (low power / balanced / performance, macOS-like budgets) | `power-profiles` | 1/11 | 0/12 | 1/12 | 0/12 | 2/14 | 0/3 | 0/1 |
+| Power profiles (low power / balanced / performance, macOS-like budgets) | `power-profiles` | 1/11 | 0/12 | 2/12 | 0/12 | 2/14 | 0/3 | 0/1 |
 | CPU frequency scaling (all clusters reach max, idle down) | `cpufreq` | 1/11 | 2/12 | 4/12 | 2/12 | 2/14 | 0/3 | 1/1 |
 | CPU idle states (deep idle, residency) | `cpuidle` | 1/11 | 2/12 | 4/12 | 2/12 | 2/14 | 0/3 | 1/1 |
 | CPU performance counters (perf on every core type) | `perf-pmu` | 1/11 | 2/12 | 2/12 | 1/12 | 2/14 | 0/3 | 1/1 |
