@@ -2,12 +2,14 @@
 features:
   ane:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-K114S
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync-2.log
-    kernel: 1675a62307d2
-    note: 'H17 ANE (/dev/accel/accel0): add64 10/10 runs 4096/4096 exact (max 0 ulp),
-      p50 156.5 us / mean 163.1 us, clean idle power-down'
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Saved H17 add64 passed 10/10 with 4096/4096 elements exact, p50 156.5 us,
+      clean idle power-down. Independent guarded #4482 e1157f187857 DTB on the same
+      kernel reconfirmed both die-0 ANE firmware regions enabled and /dev/accel/accel0
+      binding. Exact DTB receipt is on PR #4482.'
     state: working
   av1:
     aura: 1.0.0b19
