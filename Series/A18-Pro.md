@@ -45,7 +45,7 @@
 | ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log) |
 | Hardware scaler / colour converter (M2M) | [⚠️](https://github.com/aurora-silicon/linux/issues/4318) |
 | USB-C data, USB4/Thunderbolt | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log) |
-| AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log) |
+| AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | [⚠️](https://github.com/aurora-silicon/linux/issues/4110) |
 | Camera privacy indicator LED | ⬜ |
 | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | NFC (Stockholm SPMI) | ➖ |
@@ -61,6 +61,6 @@
 - ⚠️ **j700** Power profiles (low power / balanced / performance, macOS-like budgets): apple-clpc platform-profile caps P-cluster 4.04 -> 3.14 GHz when written directly to /sys/class/platform-profile/platform-profile-0/profile, but tuned-ppd D-Bus switches leave platform-profile at balanced while aurora-power-budget steps aside (no /sys/firmware/acpi/platform_profile); CLPC also reports power -1 mW (https://github.com/aurora-silicon/fedora-aurora/issues/631)
 - ⚠️ **j700** JPEG encode + decode (hardware): hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg nodes are encoders, no hardware decode (linux#4101) (https://github.com/aurora-silicon/linux/issues/4101)
 - ⚠️ **j700** Hardware scaler / colour converter (M2M): EDGE re-test: hardware downscale correct (40.2 dB vs lanczos, v4l2video14convert works); generic v4l2convert grabs apple-ave-mctf (linux#4318) (https://github.com/aurora-silicon/linux/issues/4318)
-- ⚠️ **j700** AOP sensors (ambient light / TrueTone, lid angle, accel/gyro): aop-sensors-als in_illuminance_input live (47.7 lux); no accel/gyro/lid-angle devices exposed (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log)
+- ⚠️ **j700** AOP sensors (ambient light / TrueTone, lid angle, accel/gyro): aop-sensors-als in_illuminance_input live (47.7 lux); no accel/gyro/lid-angle devices exposed (https://github.com/aurora-silicon/linux/issues/4110)
 - ⚠️ **j700** Geekbench 6 GPU (Vulkan + OpenCL): GB 6.7.1 Vulkan PASS on Borealis G17P B1 (Mesa d4ad4a4dce, Metal ref 31172 / 6988004); no OpenCL ICD installed on default image (https://browser.geekbench.com/v6/compute/7003192)
 

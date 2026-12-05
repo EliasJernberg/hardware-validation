@@ -280,6 +280,7 @@ features:
     by: RyanTheTide
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log
+    issue: https://github.com/aurora-silicon/linux/issues/4110
     kernel: 1675a62307d2
     note: aop-sensors-als in_illuminance_input live (47.7 lux); no accel/gyro/lid-angle
       devices exposed

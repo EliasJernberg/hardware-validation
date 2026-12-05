@@ -361,11 +361,15 @@ features:
       modesets with minRR crash, see linux#3369 history)
     state: untested
   s2idle:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs a short s2idle row with J616s VDM tether standby (nightly 1675a623
-      wires macsmc-rtc IRQ 104, J616s was held during sweep)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-s2idle.log
+    kernel: 1675a62307d2
+    note: 'rtcwake -d rtc0 -m freeze -s 10 (macsmc-rtc IRQ 104 2->3): suspend_stats
+      success=1 fail=0, dcp_poweroff/poweron ok (suspend 0.124 s, resume 0.456 s),
+      same boot_id, eDP-1+DP-2+Wi-Fi+dock Ethernet back, 0 Oops/WARN'
+    state: working
   scaler:
     aura: 1.0.0b19
     by: RyanTheTide
