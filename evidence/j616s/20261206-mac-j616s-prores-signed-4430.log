@@ -1,0 +1,15 @@
+2026-12-06 J616s MacBook Pro 16-inch M4 Pro T6040, stub 26.6.2.
+First J616s signed-kernel native test of merged Linux #4430, merge 4a8c14944b54cc7fed9d17f50adbf7481f6d61a7. The tested build was 7.3.0-trb-b13 at f11d6f985ecd8dd4e1a0b68bae2fe3738b1c1351. Git ancestry includes the merge, and its ProRes runtime/test subtree matches the reviewed f8c6930a7b79 byte for byte. The build manifest verified. Both exact matched kernel DTBs were composed with public Aura 1.0.0b19 and U-Boot 5c0d5fe1. Stage 2 one-shot SHA-256 efd3827e2ce998a5f4e96e74dc385ad8c8dd78af368df0ce14ea6dda2065a40e. Saved and trial cmdlines matched after normalizing BOOT_IMAGE.
+
+Verified running trial and signed, untainted apple_prores module. Existing userspace fixture test_prores_drain.aarch64 had SHA-256 323289d074180b1fbb8c06f2189be3f62bd77d85c35177cc8fbd9377e60737af.
+Encoder queued CAPTURE stop: empty LAST, timestamp 0, field 1, timecode frames 0, EOS seq 0.
+Encoder delayed CAPTURE stop: empty LAST, timestamp 0, field 1, timecode frames 0, EOS seq 1.
+Decoder STREAMOFF/STREAMON: first pass frames seq 0 and 1, restarted first frame seq 0.
+SUMMARY: PASS (0 failures). The saved 1675a623 ABI baseline had seven failures in those same checks. The prior saved ProRes RAW row passed 20/20 decode frame operations.
+
+Fix: https://github.com/aurora-silicon/linux/pull/4430
+Earlier A/B context: https://github.com/aurora-silicon/linux/pull/4430#issuecomment-7433342277
+Existing media qualification issue: https://github.com/aurora-silicon/linux/issues/4094
+
+The trial was Enforcing with zero failed units and no ProRes or DART errors in the scoped journal. Internal DCP 3/3, Wi-Fi and all three GPU smoke sweeps passed. Awake-only codec test. The distinct known SIO and right USB errors were visible on this batch and remain tracked separately.
+Normal saved return in 41 s, signed 1675a62307d2/Aura 1.0.0b19. Verified both original Stage 2 hashes, boot_success=1 and empty next entry, Enforcing, zero failed units, read-write root, USB4 peer and active GDM/SpeakerGuard v2. The signed trial kernel and fixture files were removed, night mode was restored, and the lease was released.
