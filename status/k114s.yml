@@ -232,12 +232,14 @@ features:
   hdr:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-hdr-signed-mesa.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Reverified after signed Mesa -39. GNOME BT.2100 EDR and two PQ
-      orders measured 131.29–131.30 lx at code 594, 134.70–134.89 lx at code 700,
-      128.93–129.02 lx black. Restored SDR and greeter.
-    state: working
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-msi-tunnel-hdr.log
+    issue: https://github.com/aurora-silicon/linux/issues/4471
+    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+    note: Saved default internal OLED HDR renders correctly in the same desktop. The
+      external MSI over the Thunderbolt DP tunnel clips highlights and shifts saturated
+      colors in HDR at 2560x1440 280 Hz. Driver selects 10-bit full-range BT.2020
+      RGB PQ. Same-monitor native DP and macOS comparisons remain due.
+    state: partial
   headphones:
     by: RyanTheTide
     date: '2026-12-05'
