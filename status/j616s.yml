@@ -71,10 +71,14 @@ features:
       Enforcing, zero failed units and USB4 verified.
     state: working
   cam-privacy-led:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: no LED class device; needs eyes on the indicator during a capture (linux#4111
-      tracks the DT wiring)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-camera-indicator-4449.log
+    issue: https://github.com/aurora-silicon/linux/issues/4111
+    kernel: 43600d85f386
+    note: 'Physical LED needs a witness. The separate #4449 software indicator bound
+      to DCP surface 3 but timed out on two successful captures, including active
+      rendering. Exact DTB head 9538204b on matched kernel.'
     state: untested
   camera:
     aura: 1.0.0b19
