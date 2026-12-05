@@ -1,0 +1,416 @@
+=== j616s fedora-aurora#646 (1f21b1a57ddbebfa8cebf60f2c947867c4dbd6ae) ===
+host=mbp kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_id=3f2d51cc-de56-4b3a-aa13-f36c4ded3c33 selinux=Enforcing failed=0
+8b582942fd35ad1355ff8607030405660dce34637af64b4faa9637eef690f35a  bootchain.py
+a1978e96b25318be65504a42843ff2423020a14113bbae45ce1d94e5745188e5  test_bootchain.py
+test_add_follows_updatedefault (test_bootchain.BootchainTests.test_add_follows_updatedefault) ... ok
+test_add_under_custom_cfg_default_keeps_pinned_kernel (test_bootchain.BootchainTests.test_add_under_custom_cfg_default_keeps_pinned_kernel) ... update-aura: composing Stage 2 from the default kernel 7.3.0-aurora-fleet37, not the newer non-default 7.3.0-aurora-tb3c
+ok
+test_add_without_updatedefault_keeps_default_kernel (test_bootchain.BootchainTests.test_add_without_updatedefault_keeps_default_kernel) ... update-aura: composing Stage 2 from the default kernel 7.1, not the newer non-default 7.3
+ok
+test_bls_entry_whose_kernel_is_elsewhere_still_refuses (test_bootchain.BootchainTests.test_bls_entry_whose_kernel_is_elsewhere_still_refuses) ... update-aura: composing Stage 2 from the default kernel 7.3, not the newer non-default 7.1
+ok
+test_bls_entry_whose_kernel_is_gone_is_ignored (test_bootchain.BootchainTests.test_bls_entry_whose_kernel_is_gone_is_ignored) ... update-aura: ignoring boot entry abc-7.1.6-400.asahi.fc44.aarch64+16k.conf: its kernel /vmlinuz-7.1.6-400.asahi.fc44.aarch64+16k does not exist
+ok
+test_bls_entry_without_a_kernel_line_still_refuses (test_bootchain.BootchainTests.test_bls_entry_without_a_kernel_line_still_refuses) ... ok
+test_custom_cfg_default_wins_over_stale_saved_entry (test_bootchain.BootchainTests.test_custom_cfg_default_wins_over_stale_saved_entry) ... update-aura: composing Stage 2 from the default kernel 7.3.0-aurora-fleet42, not the newer non-default 7.3.0-aurora-sepkey3
+ok
+test_custom_dtbs_do_not_bypass_retained_kernel_check (test_bootchain.BootchainTests.test_custom_dtbs_do_not_bypass_retained_kernel_check) ... ok
+test_custom_dtbs_keep_their_own_generation_check (test_bootchain.BootchainTests.test_custom_dtbs_keep_their_own_generation_check) ... ok
+test_custom_older_tree_uses_its_declared_generation (test_bootchain.BootchainTests.test_custom_older_tree_uses_its_declared_generation) ... ok
+test_different_same_generation_dtbs_accepts_fallback_and_keeps_backup (test_bootchain.BootchainTests.test_different_same_generation_dtbs_accepts_fallback_and_keeps_backup) ... ok
+test_empty_custom_dtb_setting_refuses (test_bootchain.BootchainTests.test_empty_custom_dtb_setting_refuses) ... ok
+test_empty_dtb_directory_refuses (test_bootchain.BootchainTests.test_empty_dtb_directory_refuses) ... ok
+test_existing_versioned_dtbs_are_not_overwritten (test_bootchain.BootchainTests.test_existing_versioned_dtbs_are_not_overwritten) ... ok
+test_explicit_globs_keep_legacy_configuration (test_bootchain.BootchainTests.test_explicit_globs_keep_legacy_configuration) ... ok
+test_failed_firmware_dtb_update_keeps_previous_link (test_bootchain.BootchainTests.test_failed_firmware_dtb_update_keeps_previous_link) ... ok
+test_failed_fsync_preserves_live_stage2_backup_and_link (test_bootchain.BootchainTests.test_failed_fsync_preserves_live_stage2_backup_and_link) ... ok
+test_failure_after_live_rename_has_complete_image_and_old_link (test_bootchain.BootchainTests.test_failure_after_live_rename_has_complete_image_and_old_link) ... ok
+test_failure_before_live_rename_keeps_live_stage2_and_link (test_bootchain.BootchainTests.test_failure_before_live_rename_keeps_live_stage2_and_link) ... ok
+test_fallback_removal_allows_new_tree (test_bootchain.BootchainTests.test_fallback_removal_allows_new_tree) ... ok
+test_firmware_dtb_policy_removes_link_only_after_success (test_bootchain.BootchainTests.test_firmware_dtb_policy_removes_link_only_after_success) ... ok
+test_generation_bump_refuses_even_identical_bytes_and_lists_all_older_kernels (test_bootchain.BootchainTests.test_generation_bump_refuses_even_identical_bytes_and_lists_all_older_kernels) ... ok
+test_generation_numbers_compare_numerically (test_bootchain.BootchainTests.test_generation_numbers_compare_numerically) ... ok
+test_higher_retained_generation_allows_lower_selected_generation (test_bootchain.BootchainTests.test_higher_retained_generation_allows_lower_selected_generation) ... ok
+test_image_build_accepts_different_same_generation_sets (test_bootchain.BootchainTests.test_image_build_accepts_different_same_generation_sets) ... ok
+test_invalid_custom_dtbs_refuse (test_bootchain.BootchainTests.test_invalid_custom_dtbs_refuse) ... ok
+test_invalid_dtb_refuses (test_bootchain.BootchainTests.test_invalid_dtb_refuses) ... ok
+test_invalid_markers_refuse_before_writes (test_bootchain.BootchainTests.test_invalid_markers_refuse_before_writes) ... ok
+test_kernel_version_cannot_escape_paths (test_bootchain.BootchainTests.test_kernel_version_cannot_escape_paths) ... ok
+test_missing_current_board_refuses (test_bootchain.BootchainTests.test_missing_current_board_refuses) ... ok
+test_missing_dtb_refuses_without_partial_file_or_dangling_link (test_bootchain.BootchainTests.test_missing_dtb_refuses_without_partial_file_or_dangling_link) ... ok
+test_missing_fallback_dtbs_also_refuses (test_bootchain.BootchainTests.test_missing_fallback_dtbs_also_refuses) ... ok
+test_missing_marker_is_generation_one (test_bootchain.BootchainTests.test_missing_marker_is_generation_one) ... ok
+test_missing_marker_still_refuses_a_later_generation (test_bootchain.BootchainTests.test_missing_marker_still_refuses_a_later_generation) ... ok
+test_missing_markers_allow_one_generation_even_with_different_bytes (test_bootchain.BootchainTests.test_missing_markers_allow_one_generation_even_with_different_bytes) ... ok
+test_missing_uboot_refuses_before_any_writes (test_bootchain.BootchainTests.test_missing_uboot_refuses_before_any_writes) ... ok
+test_multiple_variants_for_one_board_are_preserved_and_checked (test_bootchain.BootchainTests.test_multiple_variants_for_one_board_are_preserved_and_checked) ... ok
+test_numeric_grub_default_counts_from_newest (test_bootchain.BootchainTests.test_numeric_grub_default_counts_from_newest) ... update-aura: composing Stage 2 from the default kernel 7.1, not the newer non-default 7.3
+ok
+test_process_death_before_live_rename_keeps_bootable_file (test_bootchain.BootchainTests.test_process_death_before_live_rename_keeps_bootable_file) ... ok
+test_real_boot_dtb_directory_is_preserved (test_bootchain.BootchainTests.test_real_boot_dtb_directory_is_preserved) ... ok
+test_refresh_uses_saved_entry_default_not_newer_test_kernel (test_bootchain.BootchainTests.test_refresh_uses_saved_entry_default_not_newer_test_kernel) ... update-aura: composing Stage 2 from the default kernel 7.3.0-aurora-fleet37, not the newer non-default 7.3.0-aurora-tb3c
+ok
+test_remove_cleanup_cannot_be_used_during_add (test_bootchain.BootchainTests.test_remove_cleanup_cannot_be_used_during_add) ... ok
+test_remove_cleanup_drops_only_link_to_erased_version (test_bootchain.BootchainTests.test_remove_cleanup_drops_only_link_to_erased_version) ... ok
+test_remove_cleanup_preserves_other_kernel_link (test_bootchain.BootchainTests.test_remove_cleanup_preserves_other_kernel_link) ... ok
+test_remove_last_kernel_preserves_stage2 (test_bootchain.BootchainTests.test_remove_last_kernel_preserves_stage2) ... ok
+test_rescue_copy_uses_original_tree_but_unknown_rescue_refuses (test_bootchain.BootchainTests.test_rescue_copy_uses_original_tree_but_unknown_rescue_refuses) ... ok
+test_rescue_without_marker_is_generation_one (test_bootchain.BootchainTests.test_rescue_without_marker_is_generation_one) ... ok
+test_rescue_without_marker_refuses_a_later_generation (test_bootchain.BootchainTests.test_rescue_without_marker_refuses_a_later_generation) ... ok
+test_retained_invalid_marker_is_not_ignored (test_bootchain.BootchainTests.test_retained_invalid_marker_is_not_ignored) ... ok
+test_retained_one_cell_and_new_five_cell_refuses_each_machine (test_bootchain.BootchainTests.test_retained_one_cell_and_new_five_cell_refuses_each_machine) ... ok
+test_same_generation_allows_unrelated_board_changes (test_bootchain.BootchainTests.test_same_generation_allows_unrelated_board_changes) ... ok
+test_selected_marker_without_final_newline_is_valid (test_bootchain.BootchainTests.test_selected_marker_without_final_newline_is_valid) ... ok
+test_stage2_symlink_is_preserved (test_bootchain.BootchainTests.test_stage2_symlink_is_preserved) ... ok
+test_unknown_default_falls_back_to_newest (test_bootchain.BootchainTests.test_unknown_default_falls_back_to_newest) ... update-aura: GRUB default 'abc-6.9-removed' (saved_entry) is not an installed kernel; GRUB boots its first entry, kernel 7.3
+ok
+test_nodes_skip_nop_and_properties (test_bootchain.DtbNodesTests.test_nodes_skip_nop_and_properties) ... ok
+test_unknown_token_refused (test_bootchain.DtbNodesTests.test_unknown_token_refused) ... ok
+test_entry_ids_compare_name_then_version_then_release (test_bootchain.GrubOrderTests.test_entry_ids_compare_name_then_version_then_release) ... ok
+test_grub_lists_releases_above_the_local_kernels_sort_v_put_first (test_bootchain.GrubOrderTests.test_grub_lists_releases_above_the_local_kernels_sort_v_put_first) ... ok
+test_process_start_reads_a_live_process (test_bootchain.GrubOrderTests.test_process_start_reads_a_live_process) ... ok
+test_version_comparison_is_rpms (test_bootchain.GrubOrderTests.test_version_comparison_is_rpms) ... ok
+test_a_record_left_by_a_downgrade_is_cleared_without_a_refresh (test_bootchain.KernelTransactionTests.test_a_record_left_by_a_downgrade_is_cleared_without_a_refresh) ... ok
+test_a_record_left_by_a_downgrade_never_defers_a_later_kernel_install (test_bootchain.KernelTransactionTests.test_a_record_left_by_a_downgrade_never_defers_a_later_kernel_install) ... update-aura: GRUB default '0123456789abcdef0123456789abcdef-7.3.0-41.fc44.aurora.aarch64' (saved_entry) is not an installed kernel; GRUB boots its first entry, kernel 7.3.0-40.fc44.aurora.aarch64
+ok
+test_a_record_of_a_finished_transaction_is_ignored (test_bootchain.KernelTransactionTests.test_a_record_of_a_finished_transaction_is_ignored) ... ok
+test_a_trial_that_fell_back_is_still_never_rearmed (test_bootchain.KernelTransactionTests.test_a_trial_that_fell_back_is_still_never_rearmed) ... update-aura: GRUB default '0123456789abcdef0123456789abcdef-7.3.0-40.fc44.aurora.aarch64' (saved_entry) is not an installed kernel; GRUB boots its first entry, kernel 7.3.0-39.fc44.aurora.aarch64
+update-aura: GRUB default '0123456789abcdef0123456789abcdef-7.3.0-40.fc44.aurora.aarch64' (saved_entry) is not an installed kernel; GRUB boots its first entry, kernel 7.3.0-39.fc44.aurora.aarch64
+ok
+test_a_withdrawn_candidate_may_be_armed_again (test_bootchain.KernelTransactionTests.test_a_withdrawn_candidate_may_be_armed_again) ... update-aura: GRUB default '0123456789abcdef0123456789abcdef-7.3.0-40.fc44.aurora.aarch64' (saved_entry) is not an installed kernel; GRUB boots its first entry, kernel 7.3.0-39.fc44.aurora.aarch64
+update-aura: GRUB default '0123456789abcdef0123456789abcdef-7.3.0-40.fc44.aurora.aarch64' (saved_entry) is not an installed kernel; GRUB boots its first entry, kernel 7.3.0-39.fc44.aurora.aarch64
+ok
+test_an_armed_trial_this_updater_did_not_arm_is_left_alone (test_bootchain.KernelTransactionTests.test_an_armed_trial_this_updater_did_not_arm_is_left_alone) ... update-aura: leaving the armed trial at m1n1/boot.bin.next: this updater did not arm it
+ok
+test_fresh_install_arms_the_new_kernel (test_bootchain.KernelTransactionTests.test_fresh_install_arms_the_new_kernel) ... ok
+test_numeric_and_title_defaults_follow_grubs_menu (test_bootchain.KernelTransactionTests.test_numeric_and_title_defaults_follow_grubs_menu) ... ok
+test_reinstall_of_the_default_kernel_arms_nothing (test_bootchain.KernelTransactionTests.test_reinstall_of_the_default_kernel_arms_nothing) ... ok
+test_reinstall_without_a_transaction_record_withdraws_the_wrong_trial (test_bootchain.KernelTransactionTests.test_reinstall_without_a_transaction_record_withdraws_the_wrong_trial) ... update-aura: GRUB default '0123456789abcdef0123456789abcdef-7.3.0-40.fc44.aurora.aarch64' (saved_entry) is not an installed kernel; GRUB boots its first entry, kernel 7.3.0-39.fc44.aurora.aarch64
+ok
+test_removing_a_non_default_kernel_in_a_transaction_changes_nothing (test_bootchain.KernelTransactionTests.test_removing_a_non_default_kernel_in_a_transaction_changes_nothing) ... ok
+test_removing_a_non_default_kernel_outside_a_transaction_changes_nothing (test_bootchain.KernelTransactionTests.test_removing_a_non_default_kernel_outside_a_transaction_changes_nothing) ... ok
+test_removing_the_default_in_a_transaction_arms_grubs_next_kernel_after_it (test_bootchain.KernelTransactionTests.test_removing_the_default_in_a_transaction_arms_grubs_next_kernel_after_it) ... update-aura: GRUB default '0123456789abcdef0123456789abcdef-7.3.0-40.fc44.aurora.aarch64' (saved_entry) is not an installed kernel; GRUB boots its first entry, kernel 7.3.0-39.fc44.aurora.aarch64
+ok
+test_removing_the_default_outside_a_transaction_arms_grubs_next_kernel (test_bootchain.KernelTransactionTests.test_removing_the_default_outside_a_transaction_arms_grubs_next_kernel) ... update-aura: GRUB default '0123456789abcdef0123456789abcdef-7.3.0-40.fc44.aurora.aarch64' (saved_entry) is not an installed kernel; GRUB boots its first entry, kernel 7.3.0-39.fc44.aurora.aarch64
+ok
+test_the_added_kernels_entry_counts_before_kernel_install_writes_it (test_bootchain.KernelTransactionTests.test_the_added_kernels_entry_counts_before_kernel_install_writes_it) ... ok
+test_upgrade_that_prunes_an_old_kernel_arms_the_new_one_once (test_bootchain.KernelTransactionTests.test_upgrade_that_prunes_an_old_kernel_arms_the_new_one_once) ... ok
+test_upgrade_that_prunes_the_default_in_a_transaction (test_bootchain.KernelTransactionTests.test_upgrade_that_prunes_the_default_in_a_transaction) ... update-aura: composing Stage 2 from the default kernel 7.3.0-39.fc44.aurora.aarch64, not the newer non-default 7.3.0-40.fc44.aurora.aarch64
+update-aura: composing Stage 2 from the default kernel 7.3.0-39.fc44.aurora.aarch64, not the newer non-default 7.3.0-40.fc44.aurora.aarch64
+update-aura: GRUB default '0123456789abcdef0123456789abcdef-7.3.0-39.fc44.aurora.aarch64' (saved_entry) is not an installed kernel; GRUB boots its first entry, kernel 7.3.0-41.fc44.aurora.aarch64
+ok
+test_upgrade_that_prunes_the_default_outside_a_transaction_replaces_the_removals_trial (test_bootchain.KernelTransactionTests.test_upgrade_that_prunes_the_default_outside_a_transaction_replaces_the_removals_trial) ... update-aura: composing Stage 2 from the default kernel 7.3.0-39.fc44.aurora.aarch64, not the newer non-default 7.3.0-40.fc44.aurora.aarch64
+update-aura: composing Stage 2 from the default kernel 7.3.0-39.fc44.aurora.aarch64, not the newer non-default 7.3.0-40.fc44.aurora.aarch64
+update-aura: GRUB default '0123456789abcdef0123456789abcdef-7.3.0-39.fc44.aurora.aarch64' (saved_entry) is not an installed kernel; GRUB boots its first entry, kernel 7.3.0-40.fc44.aurora.aarch64
+update-aura: GRUB default '0123456789abcdef0123456789abcdef-7.3.0-39.fc44.aurora.aarch64' (saved_entry) is not an installed kernel; GRUB boots its first entry, kernel 7.3.0-41.fc44.aurora.aarch64
+ok
+test_without_a_transaction_process_nothing_is_recorded (test_bootchain.KernelTransactionTests.test_without_a_transaction_process_nothing_is_recorded) ... update-aura: no package transaction process; kernel removals update Stage 2 at once
+update-aura: no package transaction process; kernel removals update Stage 2 at once
+update-aura: no package transaction process; kernel removals update Stage 2 at once
+update-aura: no package transaction process; kernel removals update Stage 2 at once
+ok
+test_a_failed_signer_keeps_the_live_stage2 (test_bootchain.SigningTests.test_a_failed_signer_keeps_the_live_stage2) ... ok
+test_a_signer_that_changes_the_image_is_refused (test_bootchain.SigningTests.test_a_signer_that_changes_the_image_is_refused) ... ok
+test_signer_path_comes_from_the_environment (test_bootchain.SigningTests.test_signer_path_comes_from_the_environment) ... ok
+test_the_signer_output_is_written (test_bootchain.SigningTests.test_the_signer_output_is_written) ... ok
+test_without_aurora_secboot_the_stage2_is_unsigned (test_bootchain.SigningTests.test_without_aurora_secboot_the_stage2_is_unsigned) ... ok
+test_a_downgrade_is_not_written_by_direct_replacement_either (test_bootchain.Stage1PathTests.test_a_downgrade_is_not_written_by_direct_replacement_either) ... ok
+test_a_forced_downgrade_is_armed_but_still_only_where_stage1_loads (test_bootchain.Stage1PathTests.test_a_forced_downgrade_is_armed_but_still_only_where_stage1_loads) ... ok
+test_a_foreign_marker_is_never_touched (test_bootchain.Stage1PathTests.test_a_foreign_marker_is_never_touched) ... ok
+test_a_malformed_trailer_is_hashed_whole (test_bootchain.Stage1PathTests.test_a_malformed_trailer_is_hashed_whole) ... ok
+test_a_missing_target_is_not_created (test_bootchain.Stage1PathTests.test_a_missing_target_is_not_created) ... ok
+test_a_point_release_is_newer_than_its_beta (test_bootchain.Stage1PathTests.test_a_point_release_is_newer_than_its_beta) ... ok
+test_a_raw_record_line_from_an_older_stage2_is_read (test_bootchain.Stage1PathTests.test_a_raw_record_line_from_an_older_stage2_is_read) ... ok
+test_a_raw_record_of_another_file_arms_nothing (test_bootchain.Stage1PathTests.test_a_raw_record_of_another_file_arms_nothing) ... ok
+test_a_running_trial_is_still_refused_first (test_bootchain.Stage1PathTests.test_a_running_trial_is_still_refused_first) ... ok
+test_a_signed_target_is_compared_without_its_trailer (test_bootchain.Stage1PathTests.test_a_signed_target_is_compared_without_its_trailer) ... ok
+test_a_stage1_that_records_but_left_no_record_changes_nothing (test_bootchain.Stage1PathTests.test_a_stage1_that_records_but_left_no_record_changes_nothing) ... ok
+test_a_trial_armed_for_a_file_stage1_does_not_load_is_withdrawn (test_bootchain.Stage1PathTests.test_a_trial_armed_for_a_file_stage1_does_not_load_is_withdrawn) ... ok
+test_an_armed_downgrade_is_withdrawn (test_bootchain.Stage1PathTests.test_an_armed_downgrade_is_withdrawn) ... ok
+test_an_armed_downgrade_is_withdrawn_and_replaced_by_an_upgrade (test_bootchain.Stage1PathTests.test_an_armed_downgrade_is_withdrawn_and_replaced_by_an_upgrade) ... ok
+test_an_image_on_no_file_of_this_esp_arms_nothing (test_bootchain.Stage1PathTests.test_an_image_on_no_file_of_this_esp_arms_nothing) ... ok
+test_an_older_candidate_is_not_armed (test_bootchain.Stage1PathTests.test_an_older_candidate_is_not_armed) ... ok
+test_an_older_stage1_running_another_stage2_changes_nothing (test_bootchain.Stage1PathTests.test_an_older_stage1_running_another_stage2_changes_nothing) ... ok
+test_an_older_stage1_running_the_target_arms_the_trial (test_bootchain.Stage1PathTests.test_an_older_stage1_running_the_target_arms_the_trial) ... ok
+test_an_older_stage1_without_a_target_changes_nothing (test_bootchain.Stage1PathTests.test_an_older_stage1_without_a_target_changes_nothing) ... ok
+test_an_older_stage1_without_versions_keeps_the_installer_layout (test_bootchain.Stage1PathTests.test_an_older_stage1_without_versions_keeps_the_installer_layout) ... ok
+test_an_unusable_or_ambiguous_record_changes_nothing (test_bootchain.Stage1PathTests.test_an_unusable_or_ambiguous_record_changes_nothing) ... ok
+test_another_tools_trial_boot_arms_nothing (test_bootchain.Stage1PathTests.test_another_tools_trial_boot_arms_nothing) ... ok
+test_aura_release_order (test_bootchain.Stage1PathTests.test_aura_release_order) ... ok
+test_aura_tag_comes_from_the_version_marker (test_bootchain.Stage1PathTests.test_aura_tag_comes_from_the_version_marker) ... ok
+test_commit_then_a_new_kernel_on_the_same_trial_boot_arms_it (test_bootchain.Stage1PathTests.test_commit_then_a_new_kernel_on_the_same_trial_boot_arms_it) ... ok
+test_hold_allows_same_dt_abi_for_recorded_live_image (test_bootchain.Stage1PathTests.test_hold_allows_same_dt_abi_for_recorded_live_image) ... ok
+test_hold_refuses_when_new_kernel_requires_higher_dt_abi_than_recorded_live_image (test_bootchain.Stage1PathTests.test_hold_refuses_when_new_kernel_requires_higher_dt_abi_than_recorded_live_image) ... ok
+test_order_unknown_or_newer_is_not_a_downgrade (test_bootchain.Stage1PathTests.test_order_unknown_or_newer_is_not_a_downgrade) ... ok
+test_same_release_newer_commit_count_is_armed (test_bootchain.Stage1PathTests.test_same_release_newer_commit_count_is_armed) ... ok
+test_same_release_older_commit_count_is_a_downgrade (test_bootchain.Stage1PathTests.test_same_release_older_commit_count_is_a_downgrade) ... ok
+test_same_release_uncounted_archive_build_is_not_refused_as_older (test_bootchain.Stage1PathTests.test_same_release_uncounted_archive_build_is_not_refused_as_older) ... ok
+test_stage1_loading_another_file_arms_nothing (test_bootchain.Stage1PathTests.test_stage1_loading_another_file_arms_nothing) ... ok
+test_stage1_loading_the_ctxr_slot_arms_its_trial (test_bootchain.Stage1PathTests.test_stage1_loading_the_ctxr_slot_arms_its_trial) ... ok
+test_stage1_loading_the_target_arms_the_trial (test_bootchain.Stage1PathTests.test_stage1_loading_the_target_arms_the_trial) ... ok
+test_unloaded_slot_with_matching_bytes_still_checks_stage1_and_dt_abi (test_bootchain.Stage1PathTests.test_unloaded_slot_with_matching_bytes_still_checks_stage1_and_dt_abi) ... ok
+test_board_tree_display_aliases_pass (test_bootchain.TrialTests.test_board_tree_display_aliases_pass) ... ok
+test_commit_flush_failure_restores_live_and_keeps_candidate (test_bootchain.TrialTests.test_commit_flush_failure_restores_live_and_keeps_candidate) ... ok
+test_commit_on_trial_boot (test_bootchain.TrialTests.test_commit_on_trial_boot) ... ok
+test_committed_trial_boot_accepts_package_updates (test_bootchain.TrialTests.test_committed_trial_boot_accepts_package_updates) ... ok
+test_committed_trial_guard_does_not_reboot (test_bootchain.TrialTests.test_committed_trial_guard_does_not_reboot) ... ok
+test_corrupt_candidate_cannot_commit (test_bootchain.TrialTests.test_corrupt_candidate_cannot_commit) ... ok
+test_ctxr_commit_replaces_only_the_ctxr_slot (test_bootchain.TrialTests.test_ctxr_commit_replaces_only_the_ctxr_slot) ... ok
+test_ctxr_trial_keeps_both_live_slots (test_bootchain.TrialTests.test_ctxr_trial_keeps_both_live_slots) ... ok
+test_deferred_dt_device_refuses_but_non_dt_device_allows (test_bootchain.TrialTests.test_deferred_dt_device_refuses_but_non_dt_device_allows) ... ok
+test_display_alias_node_under_other_soc (test_bootchain.TrialTests.test_display_alias_node_under_other_soc) ... ok
+test_display_alias_node_under_unit_less_soc (test_bootchain.TrialTests.test_display_alias_node_under_unit_less_soc) ... ok
+test_display_alias_required_in_board_tree (test_bootchain.TrialTests.test_display_alias_required_in_board_tree) ... ok
+test_failed_marker_flush_never_changes_live_or_rearms (test_bootchain.TrialTests.test_failed_marker_flush_never_changes_live_or_rearms) ... ok
+test_fallback_keeps_live_and_never_rearms_this_kernel (test_bootchain.TrialTests.test_fallback_keeps_live_and_never_rearms_this_kernel) ... ok
+test_fallen_back_candidate_is_never_rearmed_but_a_new_one_is (test_bootchain.TrialTests.test_fallen_back_candidate_is_never_rearmed_but_a_new_one_is) ... ok
+test_foreign_marker_preserved (test_bootchain.TrialTests.test_foreign_marker_preserved) ... ok
+test_foreign_trial_boot_is_skipped_by_commit (test_bootchain.TrialTests.test_foreign_trial_boot_is_skipped_by_commit) ... ok
+test_handwritten_marker_for_next_without_receipt_does_not_fail_commit_or_guard (test_bootchain.TrialTests.test_handwritten_marker_for_next_without_receipt_does_not_fail_commit_or_guard) ... ok
+test_handwritten_marker_with_trailing_lines_does_not_fail_commit_or_guard (test_bootchain.TrialTests.test_handwritten_marker_with_trailing_lines_does_not_fail_commit_or_guard) ... ok
+test_handwritten_trial_reusing_previously_committed_image_does_not_fail_or_reboot (test_bootchain.TrialTests.test_handwritten_trial_reusing_previously_committed_image_does_not_fail_or_reboot) ... ok
+test_kernel_added_after_arming_cannot_bypass_generation_guard (test_bootchain.TrialTests.test_kernel_added_after_arming_cannot_bypass_generation_guard) ... ok
+test_kernel_keyed_attempt_commits_and_is_rekeyed (test_bootchain.TrialTests.test_kernel_keyed_attempt_commits_and_is_rekeyed) ... ok
+test_kernel_keyed_attempt_still_blocks_its_fallen_back_candidate (test_bootchain.TrialTests.test_kernel_keyed_attempt_still_blocks_its_fallen_back_candidate) ... ok
+test_managed_trial_missing_receipt_refuses_commit_and_keeps_guard_fallback (test_bootchain.TrialTests.test_managed_trial_missing_receipt_refuses_commit_and_keeps_guard_fallback) ... Stage 2 verified at /tmp/tmp_77insse/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpswzcveqa/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-aurora-fleet37
+Stage 2 verified at /tmp/tmp44w6ti_e/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.1
+Stage 2 verified at /tmp/tmpnwddqzr7/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpgj7p3qt2/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-aurora-fleet42
+Stage 2 verified at /tmp/tmp5xbhxns3/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmprbc938g2/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmprbc938g2/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpk4kn6zr8/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmp5acdqgdg/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpta36fb2x/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpiw8whd4c/esp/m1n1/boot.bin; firmware DT policy retained
+Stage 2 verified at /tmp/tmpezs4wpn8/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpr6r_5q06/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmphdt08x4b/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpf_2vb5n_/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmp1lpcuu1c/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmp1lpcuu1c/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmp4qb7da7s/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.1
+Stage 2 verified at /tmp/tmp61af9iao/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpal5v0cyd/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-aurora-fleet37
+Stage 2 refresh deferred; continuing removal of the erased kernel boot files
+Stage 2 refresh deferred; continuing removal of the erased kernel boot files
+Stage 2 verified at /tmp/tmp2tftuth9/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpt6pc6t5i/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpr99gy6la/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpv36owj6f/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpzqtn9dxq/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpwi8dwr0_/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpsxdps6pq/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 trial armed for kernel 7.3.0-41.fc44.aurora.aarch64 at m1n1/boot.bin.next, sha256 002646ff20f60d6efaf66bca228775555dfa1596eb15657e92ae2bf3a38352f8; live image kept
+Stage 2 verified at /tmp/tmpsxdps6pq/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-41.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpjzi02c8g/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmp9y98btl5/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 trial armed for kernel 7.3.0-39.fc44.aurora.aarch64 at m1n1/boot.bin.next, sha256 a67ee53064b2d8f4a5870c2f0cf4c9858b803879fcf4dd856963d4926c40ae2a; live image kept
+Stage 2 verified at /tmp/tmp9y98btl5/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-39.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpng3zsynw/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 trial armed for kernel 7.3.0-39.fc44.aurora.aarch64 at m1n1/boot.bin.next, sha256 a67ee53064b2d8f4a5870c2f0cf4c9858b803879fcf4dd856963d4926c40ae2a; live image kept
+Stage 2 verified at /tmp/tmpng3zsynw/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-39.fc44.aurora.aarch64
+Stage 2 trial for kernel 7.3.0-39.fc44.aurora.aarch64 withdrawn before it was booted: the Stage 2 for kernel 7.3.0-40.fc44.aurora.aarch64 is already live; live image kept
+Stage 2 verified at /tmp/tmpng3zsynw/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 trial armed for kernel 7.3.0-39.fc44.aurora.aarch64 at m1n1/boot.bin.next, sha256 a67ee53064b2d8f4a5870c2f0cf4c9858b803879fcf4dd856963d4926c40ae2a; live image kept
+Stage 2 verified at /tmp/tmpng3zsynw/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-39.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpty6ldvr2/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpty6ldvr2/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmp85u9p4u9/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 trial armed for kernel 7.3.0-41.fc44.aurora.aarch64 at m1n1/boot.bin.next, sha256 002646ff20f60d6efaf66bca228775555dfa1596eb15657e92ae2bf3a38352f8; live image kept
+Stage 2 verified at /tmp/tmp85u9p4u9/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-41.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpwzdooy7s/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpgete8rb4/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpgete8rb4/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpgete8rb4/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmp2toywc_8/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 trial armed for kernel 7.3.0-39.fc44.aurora.aarch64 at m1n1/boot.bin.next, sha256 a67ee53064b2d8f4a5870c2f0cf4c9858b803879fcf4dd856963d4926c40ae2a; live image kept
+Stage 2 verified at /tmp/tmp2toywc_8/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-39.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmp25jo8iat/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+update-aura: kernel 7.3.0-39.fc44.aurora.aarch64 removed inside a package transaction; Stage 2 follows the kernels it adds and what GRUB boots after it
+Stage 2 verified at /tmp/tmp25jo8iat/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmp7kjkbcd6/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmp7kjkbcd6/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpzl6y4tzx/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+update-aura: kernel 7.3.0-40.fc44.aurora.aarch64 removed inside a package transaction; Stage 2 follows the kernels it adds and what GRUB boots after it
+Stage 2 trial armed for kernel 7.3.0-39.fc44.aurora.aarch64 at m1n1/boot.bin.next, sha256 a67ee53064b2d8f4a5870c2f0cf4c9858b803879fcf4dd856963d4926c40ae2a; live image kept
+Stage 2 verified at /tmp/tmpzl6y4tzx/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-39.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpu1viwif2/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 trial armed for kernel 7.3.0-39.fc44.aurora.aarch64 at m1n1/boot.bin.next, sha256 a67ee53064b2d8f4a5870c2f0cf4c9858b803879fcf4dd856963d4926c40ae2a; live image kept
+Stage 2 verified at /tmp/tmpu1viwif2/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-39.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpw7jp9akz/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmppngblf_p/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+update-aura: kernel 7.3.0-39.fc44.aurora.aarch64 removed inside a package transaction; Stage 2 follows the kernels it adds and what GRUB boots after it
+Stage 2 trial armed for kernel 7.3.0-41.fc44.aurora.aarch64 at m1n1/boot.bin.next, sha256 002646ff20f60d6efaf66bca228775555dfa1596eb15657e92ae2bf3a38352f8; live image kept
+Stage 2 verified at /tmp/tmppngblf_p/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-41.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpd_8gjo0p/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-39.fc44.aurora.aarch64
+update-aura: kernel 7.3.0-39.fc44.aurora.aarch64 removed inside a package transaction; Stage 2 follows the kernels it adds and what GRUB boots after it
+Stage 2 trial armed for kernel 7.3.0-41.fc44.aurora.aarch64 at m1n1/boot.bin.next, sha256 002646ff20f60d6efaf66bca228775555dfa1596eb15657e92ae2bf3a38352f8; live image kept
+Stage 2 verified at /tmp/tmpd_8gjo0p/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-41.fc44.aurora.aarch64
+Stage 2 trial for kernel 7.3.0-41.fc44.aurora.aarch64 already armed at m1n1/boot.bin.next, sha256 002646ff20f60d6efaf66bca228775555dfa1596eb15657e92ae2bf3a38352f8
+Stage 2 verified at /tmp/tmpd_8gjo0p/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-41.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmpvbqz90vx/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-39.fc44.aurora.aarch64
+Stage 2 trial armed for kernel 7.3.0-40.fc44.aurora.aarch64 at m1n1/boot.bin.next, sha256 f30a00cab97e78e8d3701c905ab6dc40741db306e74c49ee16dff02b6ec98483; live image kept
+Stage 2 verified at /tmp/tmpvbqz90vx/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 trial for kernel 7.3.0-40.fc44.aurora.aarch64 withdrawn before it was booted: GRUB boots kernel 7.3.0-41.fc44.aurora.aarch64; live image kept
+Stage 2 trial armed for kernel 7.3.0-41.fc44.aurora.aarch64 at m1n1/boot.bin.next, sha256 002646ff20f60d6efaf66bca228775555dfa1596eb15657e92ae2bf3a38352f8; live image kept
+Stage 2 verified at /tmp/tmpvbqz90vx/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-41.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmp7_scspq8/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3.0-40.fc44.aurora.aarch64
+Stage 2 verified at /tmp/tmprek6l_qm/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-secboot: Stage 2 signed
+Stage 2 verified at /tmp/tmp4je788_u/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpz3hr3fta/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 22be233236ebb8530dffe3c23ca631d32ad996810a4c558111c83d84949feee8; backup boot.bin.prev
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 22be233236ebb8530dffe3c23ca631d32ad996810a4c558111c83d84949feee8; backup boot.bin.prev
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 22be233236ebb8530dffe3c23ca631d32ad996810a4c558111c83d84949feee8; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 3006831fdcad6e6b3d404a520f6985d89bfcb77de2ff66570303d87597ff809e; live image kept
+Stage 2 verified at /tmp/tmpwpa1ymav/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmp81awy1c9/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpl_htriqz/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+Stage 2 verified at /tmp/tmpl_htriqz/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpo_6h0vla/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 72b583a20bee3d2eed8a52376487efeb9f48c9b21929a89a31eb1d64b7d2935b; live image kept
+Stage 2 verified at /tmp/tmpo_6h0vla/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial for kernel 7.3 already armed at m1n1/boot.bin.next, sha256 72b583a20bee3d2eed8a52376487efeb9f48c9b21929a89a31eb1d64b7d2935b
+Stage 2 verified at /tmp/tmpo_6h0vla/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmp3q0nyn3f/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpnf1iqylx/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot-ctxr.bin.next, sha256 2b43c6f0178706299fe8d5161ce06bc9d4476c444664f43d9e51f1f1453d5a07; live image kept
+Stage 2 verified at /tmp/tmpimb09rla/esp/m1n1/boot-ctxr.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot-ctxr.bin.next, sha256 2b43c6f0178706299fe8d5161ce06bc9d4476c444664f43d9e51f1f1453d5a07; backup boot-ctxr.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot-ctxr.bin.next, sha256 2b43c6f0178706299fe8d5161ce06bc9d4476c444664f43d9e51f1f1453d5a07; live image kept
+Stage 2 verified at /tmp/tmpk1ifvtu0/esp/m1n1/boot-ctxr.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpqkmwsvgn/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 cf69a2f7c4ca241f881132fa6d26576591367d2d8d91a77d481394338b0cce89; live image kept
+Stage 2 verified at /tmp/tmpnwzunhwm/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial already attempted for candidate 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f (kernel 7.3); not rearming
+Stage 2 verified at /tmp/tmpwt8qit8k/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpm3fzrgfa/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial already attempted for candidate 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f (kernel 7.3); not rearming
+Stage 2 verified at /tmp/tmpm3fzrgfa/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmp7npt9o7h/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: trial m1n1/boot.bin.next fell back; live Stage 2 kept, candidate left for inspection
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 72b583a20bee3d2eed8a52376487efeb9f48c9b21929a89a31eb1d64b7d2935b; live image kept
+Stage 2 verified at /tmp/tmp7npt9o7h/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpyw5cv72a/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmp7ip86w_t/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmp20oogblx/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpccrzvvg5/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial already attempted for candidate 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f (kernel 7.3); not rearming
+Stage 2 verified at /tmp/tmpccrzvvg5/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 72b583a20bee3d2eed8a52376487efeb9f48c9b21929a89a31eb1d64b7d2935b; live image kept
+Stage 2 verified at /tmp/tmpccrzvvg5/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmp9m3k26w4/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-guard: trial m1n1/boot.bin.next was not committed; rebooting to the configured Stage 2
+ok
+test_marker_is_renamed_only_after_fsynced_candidate_and_receipt (test_bootchain.TrialTests.test_marker_is_renamed_only_after_fsynced_candidate_and_receipt) ... ok
+test_missing_debugfs_or_unbound_dcp_refuses_commit (test_bootchain.TrialTests.test_missing_debugfs_or_unbound_dcp_refuses_commit) ... ok
+test_new_kernel_preserves_previous_trial_evidence (test_bootchain.TrialTests.test_new_kernel_preserves_previous_trial_evidence) ... ok
+test_no_candidate_overwrite_during_trial (test_bootchain.TrialTests.test_no_candidate_overwrite_during_trial) ... ok
+test_non_nvme_root_refuses_commit (test_bootchain.TrialTests.test_non_nvme_root_refuses_commit) ... ok
+test_old_stage1_direct_replace_and_backup (test_bootchain.TrialTests.test_old_stage1_direct_replace_and_backup) ... ok
+test_rearmed_committed_image_missing_receipt_keeps_guard_fallback (test_bootchain.TrialTests.test_rearmed_committed_image_missing_receipt_keeps_guard_fallback) ... Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpp9ujyh6m/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpaf89mhwu/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpyoufqf8_/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.4 at m1n1/boot.bin.next, sha256 fc53de7a140313d89806b51fab955fc0f3bf02b00aea50072d7834a45f03047c; live image kept
+Stage 2 verified at /tmp/tmpyoufqf8_/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.4
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpd4sc37j7/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmplpi50_yx/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 verified at /tmp/tmpts2ia80l/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpjko63iu1/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpjko63iu1/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-guard: trial m1n1/boot.bin.next was not committed; rebooting to the configured Stage 2
+ok
+test_reverted_committed_candidate_may_trial_again (test_bootchain.TrialTests.test_reverted_committed_candidate_may_trial_again) ... ok
+test_same_kernel_boot_input_updates_trial_after_commit (test_bootchain.TrialTests.test_same_kernel_boot_input_updates_trial_after_commit) ... ok
+test_trial_armed_without_commit (test_bootchain.TrialTests.test_trial_armed_without_commit) ... ok
+test_trial_candidate_is_the_signed_stage2 (test_bootchain.TrialTests.test_trial_candidate_is_the_signed_stage2) ... ok
+test_trial_generation_refusal_precedes_all_esp_writes (test_bootchain.TrialTests.test_trial_generation_refusal_precedes_all_esp_writes) ... ok
+test_trial_without_its_marker_can_no_longer_commit_and_is_kept (test_bootchain.TrialTests.test_trial_without_its_marker_can_no_longer_commit_and_is_kept) ... ok
+test_uncommitted_trial_guard_reboots_to_fallback (test_bootchain.TrialTests.test_uncommitted_trial_guard_reboots_to_fallback) ... Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmp7a2hwag3/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 72b583a20bee3d2eed8a52376487efeb9f48c9b21929a89a31eb1d64b7d2935b; live image kept
+Stage 2 verified at /tmp/tmp7a2hwag3/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 72b583a20bee3d2eed8a52376487efeb9f48c9b21929a89a31eb1d64b7d2935b; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmp7a2hwag3/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmp85dkgqad/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 72b583a20bee3d2eed8a52376487efeb9f48c9b21929a89a31eb1d64b7d2935b; live image kept
+Stage 2 verified at /tmp/tmp85dkgqad/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 72b583a20bee3d2eed8a52376487efeb9f48c9b21929a89a31eb1d64b7d2935b; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 f4aa48621c7b2d31f2fc6865f288040db4cd04beb937df0458fee2acc957695e; live image kept
+Stage 2 verified at /tmp/tmp85dkgqad/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 f4aa48621c7b2d31f2fc6865f288040db4cd04beb937df0458fee2acc957695e; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 5bbd980d20c13f3022c5a2c5eb856d4cf6b279333f3f73b8f243b72877309ad8; live image kept
+Stage 2 verified at /tmp/tmp85dkgqad/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 5bbd980d20c13f3022c5a2c5eb856d4cf6b279333f3f73b8f243b72877309ad8; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmp_jkd0nnm/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 534a0831edca68fe014421148a248ec2fa253fa5e0c5939e181257a2c565c2fa; live image kept
+Stage 2 verified at /tmp/tmpf3j7xob1/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpwesq_ahk/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.4 at m1n1/boot.bin.next, sha256 fc53de7a140313d89806b51fab955fc0f3bf02b00aea50072d7834a45f03047c; live image kept
+Stage 2 verified at /tmp/tmpwesq_ahk/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.4
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmposwzto8w/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-guard: trial m1n1/boot.bin.next was not committed; rebooting to the configured Stage 2
+ok
+test_unrecognized_marker_does_not_fail_noop_apply (test_bootchain.TrialTests.test_unrecognized_marker_does_not_fail_noop_apply) ... ok
+test_version_detection (test_bootchain.TrialTests.test_version_detection) ... ok
+test_wait_probe_keeps_waiting_through_quiet_while_a_device_is_deferred (test_bootchain.TrialTests.test_wait_probe_keeps_waiting_through_quiet_while_a_device_is_deferred) ... ok
+test_wait_probe_keeps_waiting_while_a_retry_outlasts_the_quiet_interval (test_bootchain.TrialTests.test_wait_probe_keeps_waiting_while_a_retry_outlasts_the_quiet_interval) ... ok
+test_wait_probe_looks_again_after_a_dropped_uevent (test_bootchain.TrialTests.test_wait_probe_looks_again_after_a_dropped_uevent) ... ok
+test_wait_probe_returns_at_once_off_a_trial_boot (test_bootchain.TrialTests.test_wait_probe_returns_at_once_off_a_trial_boot) ... ok
+test_wait_probe_waits_for_a_device_the_kernel_is_probing_again (test_bootchain.TrialTests.test_wait_probe_waits_for_a_device_the_kernel_is_probing_again) ... ok
+test_wait_probe_waits_for_a_transiently_deferred_dt_device (test_bootchain.TrialTests.test_wait_probe_waits_for_a_transiently_deferred_dt_device) ... ok
+
+----------------------------------------------------------------------
+Ran 165 tests in 2.514s
+
+Stage 2 verified at /tmp/tmpuryalbdo/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpjow5l6dv/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpmvx6xq9w/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpoggmcmls/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpofw7fpkq/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3 at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpoucphzbs/esp/m1n1/boot.bin; /boot/dtb -> dtb-7.3
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+OK
+--- read-only live probe ---
