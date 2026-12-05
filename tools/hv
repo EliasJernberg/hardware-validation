@@ -31,6 +31,15 @@ def features():
     return load("features.yml")["features"]
 
 
+EGG = "❓"
+EGG_NOTE = "how did you even get here?"
+
+
+def egg(b):
+    """Easter-egg columns (the A12Z Developer Transition Kit): shown, never tested, never counted."""
+    return bool(b.get("easter_egg"))
+
+
 def applies(f, board):
     """A feature with a 'boards' list exists only on those Macs (e.g. the touchscreen)."""
     return not f.get("boards") or board in f["boards"]
@@ -141,7 +150,7 @@ def series_file(g):
 def series_counts(g, by="group"):
     gb = [b for b in boards() if (b["group"] if by == "group" else platform_of(b)) == g]
     st = {b["id"]: read_status(b["id"]) for b in gb}
-    cells = [(b, f) for b in gb for f in features() if applies(f, b["id"])]
+    cells = [(b, f) for b in gb if not egg(b) for f in features() if applies(f, b["id"])]
     done = sum(1 for b, f in cells if (st[b["id"]].get(f["id"]) or {}).get("state") == "working")
     na = sum(1 for b, f in cells if (st[b["id"]].get(f["id"]) or {}).get("state") == "na")
     return gb, st, cells, done, na
@@ -157,8 +166,11 @@ def render_series(g, by="group"):
     for f in fl:
         if not any(applies(f, b["id"]) for b in gb):
             continue
-        out.append(f"| {f['name']} | " + " | ".join(cell(st[b["id"]].get(f["id"])) if applies(f, b["id"]) else STATES["na"] for b in gb) + " |")
+        out.append(f"| {f['name']} | " + " | ".join(EGG if egg(b) else cell(st[b["id"]].get(f["id"])) if applies(f, b["id"]) else STATES["na"] for b in gb) + " |")
     out += ["", f"{done} of {len(cells) - na} applicable cells working ({na} not applicable).", ""]
+    for b in gb:
+        if egg(b):
+            out += [f"{EGG} **{b['name']}** (`{b['id']}`): {EGG_NOTE}", ""]
     broken = [(b, f, st[b["id"]][f["id"]]) for b, f in cells
               if (st[b["id"]].get(f["id"]) or {}).get("state") in ("broken", "partial")]
     if broken:
@@ -181,7 +193,7 @@ def render_features():
     for f in fl:
         row = []
         for g in sl:
-            gb = [b for b in bl if b["group"] == g and applies(f, b["id"])]
+            gb = [b for b in bl if b["group"] == g and applies(f, b["id"]) and not egg(b)]
             if not gb:
                 row.append("")
                 continue
@@ -296,6 +308,8 @@ def main():
         return
     if a.board not in {b["id"] for b in boards()}:
         die(f"unknown board {a.board} (see boards.yml)")
+    if egg(next(b for b in boards() if b["id"] == a.board)):
+        die(f"{a.board}: {EGG_NOTE}")
     if a.feature not in {f["id"] for f in features()}:
         die(f"unknown feature {a.feature} (see features.yml)")
     if not applies(next(f for f in features() if f["id"] == a.feature), a.board):

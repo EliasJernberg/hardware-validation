@@ -67,3 +67,4 @@ boards:
   - {id: j873g, name: 'Mac mini M6', soc: T8152, group: M6, tester: ""}
   - {id: j833ct, name: 'iMac 24" M6', soc: T8152, group: M6, tester: ""}
   - {id: j700, name: 'MacBook Neo', soc: T8140, group: A18 Pro, tester: "RyanTheTide"}
+  - {id: j273a, name: 'Developer Transition Kit (A12Z, 2020)', soc: T8027, group: DTK, tester: "", easter_egg: true}
