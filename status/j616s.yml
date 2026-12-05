@@ -83,11 +83,12 @@ features:
   center-stage:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-camera-querycap.log
     issue: https://github.com/aurora-silicon/linux/issues/4398
-    kernel: 4315aae31d3e
-    note: Guarded public Edge on stub 26.6.2. 1080p capture passed but a 4032x3024
-      request still clamps to 1920x1080. The shipped effects path remains unqualified.
+    kernel: 1675a62307d2
+    note: Saved 26.6.2. Ordinary camera capture passed 30/30. QUERYCAP reports FaceTime
+      HD Camera. No Center Stage DT property or effects controls. Actual framing and
+      Desk View remain unverified.
     state: partial
   cpu-info:
     aura: 1.0.0b19
