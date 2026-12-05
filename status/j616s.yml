@@ -78,11 +78,15 @@ features:
     note: apple-isp NV12 capture (20 frames gst, 30 frames v4l2), rc 0
     state: working
   center-stage:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: 'needs hands/eyes: full-resolution modes listed by apple-isp; auto-framing
-      and Desk View need a person in frame'
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-display-camera.log
+    issue: https://github.com/aurora-silicon/linux/issues/4398
+    kernel: 1675a62307d2
+    note: Stub 26.6.2. Apple ISP delivered 30 NV12 frames at 1920x1080 and clamped
+      4032x3024 to 1920x1080. The shipped 0.1.0-9 denoise package exposed no effects
+      backend or framing/Desk View control.
+    state: partial
   cpu-info:
     aura: 1.0.0b19
     by: RyanTheTide
