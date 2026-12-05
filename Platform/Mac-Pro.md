@@ -9,7 +9,7 @@
 | Boot to desktop (default cmdline) | ⬜ |
 | On the 27.2 stub (stub + system firmware upgraded) | ⬜ |
 | External display (USB-C/TB/HDMI) | ⬜ |
-| External displays at Apple's maximum count for the chip (2 / 3 / 4 / 5 / 8 at once) | ⬜ |
+| Multiple external displays at Apple's maximum count (2 / 3 / 4 / 5 / 8 at once) | ⬜ |
 | HDMI port: native output (mode set, hot-plug) | ⬜ |
 | HDMI 8K 60 Hz / 4K 240 Hz / VRR (48 Gbps HDMI 2.1) | ⬜ |
 | Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ |
