@@ -56,15 +56,15 @@ features:
     note: controller powered, 8 s scan sees 26 devices; pairing not exercised
     state: working
   boot:
-    aura: 1.0.0b19-g231d59c1
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-d0684a06-candidate.log
-    kernel: d0684a0604a0fc9a3cea3e0ee367b476d4196b11
-    note: 'Stub 27.2. Guarded prepublication Edge with matching DTB and default command
-      line reached SSH in 49 seconds, Enforcing and zero failed units. Saved Linux
-      1675a623 and Aura b19 recovered, and test boot files were removed. Separate
-      candidate suspend failure under Linux #4447.'
+    evidence: https://github.com/aurora-silicon/linux/pull/2422#issuecomment-7435124729
+    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+    note: 'Stub 27.2. Guarded DTB-only one-shot with exact #2422 d259e636248e and
+      K114S DTB 3f5d2c6a60c8 booted with eDP and DP-2, media blocks present, Enforcing,
+      zero failed units and no kernel faults. Saved selector, matching Stage 2 files
+      and empty next_entry independently verified after restore. Previous d0684a06
+      artifact also booted in 49s; its suspend reset remains tracked as #4447.'
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
