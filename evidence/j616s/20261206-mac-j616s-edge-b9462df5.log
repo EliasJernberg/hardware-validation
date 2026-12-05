@@ -57,3 +57,16 @@ active
 saved=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19 boot_id=96417ff4-911a-47ac-a4a7-958d54d1e208
 mbp kbd=0  sessions: user=psm3
 Trial marker and assets removed, saved GRUB entry and both Stage 2 hashes verified. USB4 peer present. Lease released.
+
+Published rolling Edge verification, 2026-12-06 02:43 AEDT
+The rolling tag resolves to b9462df52582829b3775ccdcee54e04606497d09. All nine public asset sizes and SHA-256 digests match the exact signed candidate used by the native test.
+fb8ae7db0c5456b64a6545f282cc3b1e7d4096af53547aa42c7efcc57a4929b5  Image-7.3.0-b9462df52582-47527077356.1-aurora-edge.gz
+429cc57220e38d3fb4a30bb83ae0957dfcdf91b5ed67c1e22d243e4bc9fa5267  SHA256SUMS
+afc89affe71e903516d299069f11e4cfcd7510a2e34f1311d8dc9fe219a8317a  System.map-7.3.0-b9462df52582-47527077356.1-aurora-edge
+a0f67aa00c43edf1fc158f5e66d39291b85e0448f1d9f6c9f4e4eeedfff0ba57  config-7.3.0-b9462df52582-47527077356.1-aurora-edge
+92a73a76226c5fa502ec38047aa2391b984154ccc6489c6c15616a8171db0cc0  dtbs-7.3.0-b9462df52582-47527077356.1-aurora-edge.tar.zst
+b6059ef95b19ec83cbc3ec72da6f0da1fdfe84bcb73e3caecee418accce52355  kernel.release
+12f90d8cffd335af5b98450ba19fd861805fe19e5b2b443590ecf8fca17a8205  module-signing-cert-7.3.0-b9462df52582-47527077356.1-aurora-edge.der
+6ff65fa64436acd7dbfe9e64a59e67066e074b95184c387fa7ad65859515d912  modules-7.3.0-b9462df52582-47527077356.1-aurora-edge.tar.zst
+397f923a39b7941a37e584dd929d6ddf4ec0e385b731cde87c70c1f9535a755b  source.commit
+https://github.com/aurora-silicon/linux/releases/tag/aurora-edge
