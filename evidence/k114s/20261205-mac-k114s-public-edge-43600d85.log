@@ -58,7 +58,7 @@ FEAT dart_faults=0
 
 Three original outputs stayed enabled. The fourth output is on GTX 1080 card2 HDMI-A-2. Native card1 HDMI-A-1 was disconnected. Nouveau exposed an additional render node. The row did not exercise a Vulkan workload.
 
-[base PMU RTC sleep and immediate network readback]
+[base PMU RTC sleep and first post-resume network readback]
 rtcwake_rc=0 wall=23s success_delta=1 fail_delta=0 last_hw_sleep=
 SLEEP PASS
 FEAT conn.DP-2=connected/enabled/1920x1080
@@ -70,7 +70,7 @@ FEAT wifi_ping=ok
 FEAT oops=0
 FEAT dart_faults=0
 
-[trial PMU RTC sleep and immediate network readback]
+[trial PMU RTC sleep and first post-resume network readback]
 rtcwake_rc=0 wall=23s success_delta=1 fail_delta=0 last_hw_sleep=
 SLEEP PASS
 FEAT conn.DP-2=connected/enabled/1920x1080
@@ -84,7 +84,7 @@ FEAT oops=0
 FEAT dart_faults=0
 
 Fleet acceptance: FAIL connectors_connected:3->4 gpu_render_driver:aurora,->aurora,nouveau, post-s2idle-wifi
-The new Nouveau output and render node caused two equality checks to fail. The candidate also failed the immediate post-resume Wi-Fi probe. No delayed candidate retry ran.
+The new Nouveau output and render node caused two equality checks to fail. The candidate's first post-resume Wi-Fi probe failed. RTC return was approximately 21:07:35 AEDT and the post-resume snapshot ran 21:07:58–21:08:06. The probe was approximately 23–31 seconds after wake. No delayed candidate retry ran.
 Wi-Fi tracking: https://github.com/aurora-silicon/linux/issues/4487
 
 [Independent saved return]
