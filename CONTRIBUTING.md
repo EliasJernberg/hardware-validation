@@ -38,3 +38,27 @@ Ryan 2026-12-03: everyone runs a quick CPU-Z-style check and Geekbench 6 CPU + G
 - **bench-gpu**: `geekbench6 --gpu Vulkan` and `geekbench6 --gpu OpenCL` (if OpenCL is installed: rusticl on our Mesa).
   Evidence = both result URLs (one in --evidence, the other in --note with the scores).
 - Record the kernel commit and aura version, and the macOS score for the same Mac if you have it (as the comparison target).
+
+## Information base (chips, GPUs, boards)
+
+This repo is also the team's single source of hardware facts. `tools/hv render` turns it into [Chips.md](Chips.md),
+[GPUs.md](GPUs.md) and [Boards/](Boards/README.md) (one page per Mac: chip, GPU, display, ports and its validation
+rows), plus `data/hardware.json` for other tools (the website syncs its device facts from it). CI renders them; never
+edit generated pages by hand.
+
+- `chips.yml`: every Apple silicon chip (id = slug such as `m4-pro`). `soc` is the kernel DT SoC id; ids used elsewhere
+  go in `aliases` / `adt_arm_io` with a note. `gpu.gen` links to `gpus.yml` (`alt_gen` for a second Mesa identity).
+- `gpus.yml`: every GPU generation by its Mesa chip name (`src/asahi/lib/agx_chip.h`): ISA, Mesa path, features as
+  Mesa exposes them, driver status, benchmark links.
+- `boards.yml`: `id`, `name`, `soc`, `group`, `tester` (required), `chip` (links to chips.yml), then optional facts:
+  product, apple_model, year, display, ports, touch_id, battery_wh, speakers, mics, camera, wireless, ...
+- Chip lists per GPU and board lists per chip are derived from those links; don't write them twice.
+
+Every fact needs a source: the entry's `src:` map names one per field (`cpu`, `gpu.cores`, ...; a key covers its
+children, `default` covers the rest; join several with ` + `). Sources: `apple-spec:<url>`, `dt:<file>` (kernel DT),
+`kernel:<path>`, `adt:<ver>/<file>` (aurora-silicon/adt-collection), `mesa:<path>`, `site:devices.json`,
+`measured:<public url>`, `asahi-docs:<url>`, `board:<path in this repo>`. Unknown means leave the field out. When
+sources disagree, prefer ours (DT, ADT, measurements) and keep the other in `note`.
+
+This repo is public: facts and our own measurements only. Never Apple binary reverse engineering, firmware internals,
+tuning values (voltages, power tables, calibration) or copied Apple text. `hv check` validates sources and links.

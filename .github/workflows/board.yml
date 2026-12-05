@@ -33,8 +33,8 @@ jobs:
           for i in 1 2 3 4 5 6 7 8; do
             git pull -q --rebase origin main
             python3 tools/hv render
-            git add -N Series Platform 2>/dev/null || true
-            git add README.md Features.md Series Platform
+            git add -N Series Platform Boards data 2>/dev/null || true
+            git add -A README.md Features.md Chips.md GPUs.md Series Platform Boards data
             git diff --cached --quiet && exit 0
             git commit -q -m "board: render generated pages"
             git push -q origin HEAD:main && exit 0

@@ -4,8 +4,8 @@
   hv set <board> <feature> <working|partial|broken|untested> --evidence URL [--issue URL]
          [--kernel SHA] [--aura VER] [--note TEXT] [--by NAME] [--push]
   hv show [board]
-  hv render            # rewrite README.md, Features.md and Series/*.md from status/*.yml
-  hv check             # validate every status file (CI runs this)
+  hv render            # rewrite README.md, Features.md, Series/, Platform/, Chips.md, GPUs.md, Boards/
+  hv check             # validate status files, chips.yml, gpus.yml, boards.yml links + sources (CI runs this)
 
 Rules: 'working' and 'partial' need --evidence (a receipt: PR comment, issue, log).
 'broken' needs --issue (where the fix is tracked). History lives in git: every
@@ -13,6 +13,9 @@ change is one commit, so `git log -p status/<board>.yml` shows what changed when
 """
 import argparse, datetime, os, subprocess, sys
 import yaml
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import infobase  # noqa: E402  (chips.yml, gpus.yml, board facts: tools/infobase.py)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATES = {"working": "✅", "partial": "⚠️", "broken": "❌", "untested": "⬜", "na": "➖"}
@@ -95,7 +98,7 @@ def validate():
                 errs.append(f"{where}: broken needs issue")
             if st == "na" and not e.get("note"):
                 errs.append(f"{where}: na needs a note saying why the hardware lacks it")
-    return errs
+    return errs + infobase.validate()
 
 
 def cell(e):
@@ -218,6 +221,8 @@ def render():
            "## Quick links", "",
            "Series: " + " · ".join(f"[{g}]({series_file(g)})" for g in sl), "",
            "Platform: " + " · ".join(f"[{p}]({platform_file(p)})" for p in platform_list()), "",
+           "Hardware: [Chips](Chips.md) · [GPUs](GPUs.md) · [Boards](Boards/README.md) (every Mac: chip, GPU, display, ports, "
+           "validation)", "",
            "[All features](Features.md) · [How to update](CONTRIBUTING.md)", "",
            "## Series tracker", "",
            "| Series | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
@@ -268,6 +273,7 @@ def render():
             os.remove(os.path.join(ROOT, "Series", name))
     with open(os.path.join(ROOT, "Features.md"), "w") as fh:
         fh.write(render_features())
+    infobase.render(features(), read_status, STATES, cell)
     with open(os.path.join(ROOT, "README.md"), "w") as fh:
         fh.write("\n".join(out))
 
