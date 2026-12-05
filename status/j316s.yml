@@ -215,10 +215,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-speakers-lid.log
     kernel: 1675a62307d2
-    note: capture records room ambience at -49.8 dBFS, but no default source is set
-    state: partial
+    note: sgv2.mic.j316 set as default PipeWire source (@DEFAULT_AUDIO_SOURCE@); captures
+      quiet floor -51.2 dBFS and speaker sweep +13.9..+23.3 dB broadband (+28..+43
+      dB in-band, 0 clipping)
+    state: working
   nfc:
     by: RyanTheTide
     date: '2026-12-05'
@@ -347,11 +349,16 @@ features:
     note: macsmc hwmon sensors, AC state, lid/power input device, PMU RTC with wakealarm
     state: working
   speakers:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs a protected speaker row on 1675a623 (speakerguardd v2 ladder + own-mic
-      capture; SGV2 lanes); the 12-05 sweep was silent
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-speakers-lid.log
+    kernel: 1675a62307d2
+    note: speakerguardd-v2 0.69 (5144ca72) active on AppleJ316 (12 V/I sense switches,
+      crossover declared, 11890 mV FS); pink noise + 150-4000 Hz speech-band sweep
+      via sgv2.voicing.j316 at 50% vol -> protection granted, 0 trips; sgv2.mic.j316
+      +13.9 dB pink / +23.3 dB sweep (+10..+43 dB across 160-4500 Hz)
+    state: working
   stub-272:
     by: ORCH5
     date: '2026-12-04'
@@ -375,11 +382,15 @@ features:
       needs a finger
     state: partial
   touchid-lid-disable:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: 'needs hands: close the lid (clamshell with an external display) and try
-      Touch ID, then reopen'
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-speakers-lid.log
+    kernel: 1675a62307d2
+    note: 'libfprint 1.94.100-1.fc45.aurora11: inhibited uinput SW_LID=1 hides Apple
+      SEP fingerprint sensor (fprintd-list: No devices available); SW_LID=0 restores
+      sensor + both enrolled fingers cleanly'
+    state: working
   usb:
     by: RyanTheTide
     date: '2026-12-05'

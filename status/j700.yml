@@ -303,10 +303,13 @@ features:
       present
     state: working
   speakers:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs a protected speaker row on 1675a623 (speakerguardd v2 ladder + own-mic
-      capture; SGV2 lanes); the 12-05 sweep was silent
+    kernel: 1675a62307d2
+    note: SGv2 audible speaker row queued (12-05); blocked by neo-dev wedged since
+      11:50 (gpubench-stress-vk mem.limit) and j713 1-0c VDM reboot EIO while device/sink
+      (needs power-cycle)
     state: untested
   stub-272:
     by: ORCH5

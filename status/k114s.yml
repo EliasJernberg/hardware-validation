@@ -135,10 +135,10 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
     kernel: 1675a62307d2
-    note: HDMI and USB-C DP audio cards registered; audible output to the Acer not
-      checked (needs a listen or capture)
+    note: Apple USB-C DisplayPort [QG270 S3] PipeWire sink + ALSA card9 DMA verified
+      (pw-play rc=0, 48 kHz S24_LE RUNNING, hw_ptr 22272->60672 in 0.80 s); Acer monitor
+      has 3.5 mm jack only (no built-in speakers/line-in capture yet)
     state: untested
   ext-display:
     aura: 1.0.0b19
@@ -421,11 +421,16 @@ features:
       64 B; hwcaps sme sme2 sme2p1 ...'
     state: working
   speakers:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs a protected speaker row on 1675a623 (speakerguardd v2 ladder + own-mic
-      capture; SGV2 lanes); the 12-05 sweep was silent
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-speakers-lid.log
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/188
+    kernel: 1675a62307d2
+    note: 'AppleK114 + 6 amps (ISENSE/VSENSE/Fault/Gain) bound; speakerguardd-v2 0.69
+      fail-closed refusal by design (AID49 unqualified: no protected playback row
+      on record), speakers held muted at kernel floor'
+    state: partial
   stub-272:
     by: ORCH5
     date: '2026-12-04'
@@ -459,11 +464,15 @@ features:
     note: 'needs hands: a finger to enroll + verify (fprintd)'
     state: untested
   touchid-lid-disable:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: 'needs hands: close the lid (clamshell with an external display) and try
-      Touch ID, then reopen'
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-speakers-lid.log
+    kernel: 1675a62307d2
+    note: 'libfprint 1.94.100-1.fc44.aurora13: inhibited uinput SW_LID=1 hides Apple
+      SEP fingerprint sensor (fprintd-list: No devices available); SW_LID=0 restores
+      sensor + both enrolled fingers cleanly'
+    state: working
   touchscreen:
     by: RyanTheTide
     date: '2026-12-04'
