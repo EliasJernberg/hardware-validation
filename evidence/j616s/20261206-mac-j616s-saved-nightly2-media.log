@@ -1,0 +1,13 @@
+J616s M4 Pro T6040 | 2026-12-06 | released Nightly .2 on a plain saved boot
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge, source f5f6446c02653b0458d25d8f89b6d3977944c492
+Aura 1.0.0b19, U-Boot 2026.07-g5c0d5fe1a222, boot 55e4e383-9725-45a6-a349-3f1dd0af51b5.
+Mac owner used one silent userspace test window after the FLEET-CADENCE handback. The running kernel matched saved GRUB, boot_success=1, no active trial or staged trial artifacts, Enforcing, zero failed units and all five Btrfs error counters zero. GDM, SpeakerGuard v2 and the USB4 peer were present. Keyboard backlight 0, Mutter mode 3. Lease released.
+
+Stockholm: live apple-stockholm bound to SPMI 7-09. NCI 1.0, manufacturer 0x04, firmware 41010160, zero RF interfaces and parked off. This is expected for the model96 controller.
+https://github.com/aurora-silicon/linux/issues/4112#issuecomment-7440064915
+
+ANE: ordinary MobileNet H16G workload used /dev/accel/accel0 on stock Linux. Top-1 matched 16/16. Host EXECUTE p50/p90 0.286/0.291 ms over five runs. No matching ANE, DART or AVC errors in the scoped journal.
+
+Scaler: signed, untainted stock apple_scaler on /dev/video18 reduced two synthetic 1920x1080 NV12 frames to 1280x720 in 9 ms. Stride 1280, total 2,764,800 bytes, no new dmesg messages. Average PSNR 45.712649 dB against a Lanczos resize and 8.194100 dB against a top-left crop control. The kernel does not expose a module srcversion for this scaler build.
+
+Released kit: https://github.com/aurora-silicon/linux/releases/tag/aurora-nightly-20261206.2
