@@ -274,7 +274,11 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync-2.log
     kernel: 1675a62307d2
     note: 'APPLE SSD AP0256Z (idle re-measure): 256 MiB fsync write 1363 MB/s, cold
-      read 2036 MB/s, sha256 MATCH (previous 336 MB/s run overlapped DFU host use)'
+      read 2036 MB/s, sha256 MATCH (previous 336 MB/s run overlapped DFU host use).
+      Linux #2989 bbbfc796 one-shot on the default command line passed three
+      64 MiB direct writes with fsync and RTC s2idle resume. FUA remained off
+      on all three namespaces and the saved boot was restored.
+      https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7436809340'
     state: working
   nvram:
     aura: 1.0.0b19
