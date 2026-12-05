@@ -64,11 +64,11 @@ features:
   boot:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-nightly-20261206.2-b19.log
-    kernel: f5f6446c0265
-    note: Published corrected Nightly .2 booted with exact paired DTBs and public
-      Aura b19, DCP 3/3, GPU 3/3, Wi-Fi and verified signed saved return. SIO caveat
-      tracked in evidence.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-8f4ed479.log
+    kernel: 8f4ed4792bda
+    note: Exact published Edge matches all nine signed CI assets. Guarded boot reached
+      GDM on the saved command line, Enforcing and zero failed units. Signed saved
+      restore verified.
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
