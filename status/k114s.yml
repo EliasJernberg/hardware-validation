@@ -182,12 +182,12 @@ features:
   gpu-rt-mesh:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-compute.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-signed-mesa-cts.log
     issue: https://github.com/aurora-silicon/mesa/issues/1652
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub 27.2. Mesh draw CTS 1/1 on default Mesa 36623c0a4a; ray query and
-      RT pipeline unavailable, ray workload skipped. Retest on distro pin containing
-      Mesa #1575 and #1604.'
+    note: Stub 27.2. Signed Mesa -39 mesh draw CTS 1/1. Shader-based Vulkan ray query
+      5/5, median 163.0 Mray/s. Native hardware traversal and ray pipeline await the
+      distro pin.
     state: partial
   hdmi-cec:
     aura: 1.0.0b19
