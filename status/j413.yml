@@ -295,7 +295,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
     kernel: 1675a62307d2
     note: 'APPLE SSD AP0256Z: 256 MiB fsync write 3189 MB/s, cold read 1235 MB/s,
-      sha256 MATCH, fstrim OK, 0 new NVMe errors'
+      sha256 MATCH, fstrim OK, 0 new NVMe errors. Separate Linux #4418 candidate
+      c34c251cdb63004cad71fbdaccee7285ea4bc2c6: boot selected Kyber on all three
+      sibling namespaces, EBUSY fell from 400/600 to 0/600 for sibling writes,
+      same-queue serialization held, and ten udev replays passed. https://github.com/aurora-silicon/linux/pull/4418#issuecomment-7434382193'
     state: working
   nvram:
     aura: 1.0.0b19
