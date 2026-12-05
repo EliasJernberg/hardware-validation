@@ -217,16 +217,15 @@ features:
     state: working
   power-profiles:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log
+    issue: https://github.com/aurora-silicon/linux/issues/4383
     kernel: 1675a62307d2
-    note: 'kernel side present (apple-clpc platform profile: low-power/balanced/performance,
-      low-power ceiling 1960 MHz from the DT). This Mac runs Fedora''s stock power-profiles-daemon
-      0.30-4 (placeholder driver), so Power Saver capped nothing (measured); Aurora''s
-      ppd .aurora1 is staged in a pending offline update (216 upgrades). Needs the
-      update applied, then a per-profile row'
-    state: untested
+    note: 'Stub 27.2. Repeated on saved Fedora 45 default: stock ppd 0.30-4 accepts
+      Power Saver, but apple-clpc stays balanced with CPU maxima 2424000/3204000 kHz.
+      Performance is absent from D-Bus. Balanced restored. Retest with shipped Aurora
+      ppd; T8112 GPU leg tracked separately in linked issue.'
+    state: partial
   prores:
     aura: 1.0.0b19
     by: RyanTheTide
