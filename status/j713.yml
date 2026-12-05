@@ -294,11 +294,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/linux/issues/4096
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-mac-j713-default.log
+    issue: https://github.com/aurora-silicon/aurora-installer/issues/349
     kernel: 1675a62307d2
-    note: 'no ProRes node on J713 (T8132): the T8132 ProRes enable is tracked for
-      the M4 iMacs in linux#4096 and the J713 needs the same'
+    note: Stub 27.2. Live codec node enabled and stock module installed, but the existing
+      installation lacks apple/prores-t8132-init.bin. The kernel declines the engine.
     state: broken
   reboot:
     aura: 1.0.0b19
