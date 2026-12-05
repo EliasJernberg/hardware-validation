@@ -1,0 +1,59 @@
+=== J616s speakerguardd#350 (012e9b437ad368e7be6cc706b7d76bb9155f692b) SILENT LIVE PIPEWIRE ROW ===
+host=mbp kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_id=c21465d4-709f-4035-b0d0-9f19ec7852b0 model=Apple MacBook Pro (16-inch, M4 Pro) selinux=Enforcing failed=0
+pipewire_ver=pipewire Compiled with libpipewire 1.6.9 Linked with libpipewire 1.6.9 
+speakerguardd_rpm=speakerguardd-v2-selinux-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.noarch speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64 
+ORIG_V_SHA=d272f64b7bfae88005f16cffe0bd08e671b21c7cca19c78c88f91af7185eb67a
+ORIG_S_SHA=80b07c351ccbbdd42aa0b9f66cb45b444c9c9250ff11c7b417bac05d6e8d5e91
+--- BEFORE (stock runtime graph) ---
+DEFAULT_SINK_BEFORE=sgv2.voicing.j616
+Sink #51
+	Name: sgv2.voicing.j616
+	Description: MacBook Pro Speakers
+	Flags: DECIBEL_VOLUME LATENCY 
+		node.virtual = "true"
+Sink #55
+	Name: sgv2.spatial.j616
+	Description: MacBook Pro Speakers (Spatial Audio)
+	Flags: DECIBEL_VOLUME LATENCY 
+		node.virtual = "true"
+  pw id=36 node=sgv2.speaker.j616 class=Audio/Sink/Internal node.virtual=None
+  pw id=37 node=sgv2.sense.j616 class=Audio/Source/Internal node.virtual=None
+  pw id=38 node=sgv2.hold.j616 class=Audio/Sink/Internal node.virtual=None
+  pw id=39 node=sgv2.mic.raw.j616 class=Audio/Source/Internal node.virtual=None
+  pw id=50 node=sgv2.protect.j616.out class=Stream/Output/Audio node.virtual=True
+  pw id=51 node=sgv2.voicing.j616 class=Audio/Sink node.virtual=True
+  pw id=52 node=sgv2.voicing.j616.out class=Stream/Output/Audio node.virtual=True
+  pw id=53 node=sgv2.mic.j616.in class=Stream/Input/Audio node.virtual=True
+  pw id=54 node=sgv2.mic.j616 class=Audio/Source node.virtual=False
+  pw id=55 node=sgv2.spatial.j616 class=Audio/Sink node.virtual=True
+  pw id=56 node=sgv2.spatial.j616.out class=Stream/Output/Audio node.virtual=True
+PATCHED_RUNTIME_GRAPH_OK
+--- AFTER (with #350 node.virtual = false on voicing & spatial sinks) ---
+DEFAULT_SINK_AFTER=sgv2.voicing.j616
+Sink #51
+	Name: sgv2.voicing.j616
+	Description: MacBook Pro Speakers
+	Flags: HARDWARE DECIBEL_VOLUME LATENCY 
+		node.virtual = "false"
+Sink #55
+	Name: sgv2.spatial.j616
+	Description: MacBook Pro Speakers (Spatial Audio)
+	Flags: HARDWARE DECIBEL_VOLUME LATENCY 
+		node.virtual = "false"
+  pw id=36 node=sgv2.speaker.j616 class=Audio/Sink/Internal node.virtual=None
+  pw id=37 node=sgv2.sense.j616 class=Audio/Source/Internal node.virtual=None
+  pw id=38 node=sgv2.hold.j616 class=Audio/Sink/Internal node.virtual=None
+  pw id=39 node=sgv2.mic.raw.j616 class=Audio/Source/Internal node.virtual=None
+  pw id=50 node=sgv2.protect.j616.out class=Stream/Output/Audio node.virtual=True
+  pw id=51 node=sgv2.voicing.j616 class=Audio/Sink node.virtual=False
+  pw id=52 node=sgv2.voicing.j616.out class=Stream/Output/Audio node.virtual=True
+  pw id=53 node=sgv2.mic.j616.in class=Stream/Input/Audio node.virtual=True
+  pw id=54 node=sgv2.mic.j616 class=Audio/Source node.virtual=False
+  pw id=55 node=sgv2.spatial.j616 class=Audio/Sink node.virtual=False
+  pw id=56 node=sgv2.spatial.j616.out class=Stream/Output/Audio node.virtual=True
+SESSION_ACTIVE=active
+DAEMON_ACTIVE=active
+DMESG_FAULT_DELTA=0 (before=4 after=4)
+RESTORED_V_MATCH=YES
+RESTORED_S_MATCH=YES
+POST_RESTORE_SELINUX=Enforcing FAILED=0 PIPEWIRE=active
