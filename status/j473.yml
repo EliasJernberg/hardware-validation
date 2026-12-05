@@ -1,10 +1,15 @@
 # Status for j473. Edit with tools/hv set; history: git log -p status/j473.yml
 features:
   ane:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs an ANE inference row on 1675a623 (/dev/accel0 bound)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-ane-hdmi-audio.log
+    kernel: 1675a62307d2
+    note: 'in-kernel ane_t6021 (H14), no module swap: add / mul / relu and MobileNetV1
+      224 bit-exact vs reference, 200 runs each (MobileNet p50 0.41 ms host latency);
+      0 kernel warnings'
+    state: working
   bench-cpu:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -93,10 +98,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-ane-hdmi-audio.log
     kernel: 1675a62307d2
-    note: HDMI1 PipeWire sink present with the Acer connected; audible output not
-      checked (needs a listen or capture)
+    note: 'HDMI1 sink (Acer QG270): a 1 kHz tone plays (pw-play rc 0, dcp-dp-audio
+      DMA configured and running), but audible output is unverified: the buildbox
+      line-in is not wired to the Acer (1 kHz stays at -130 dBFS). Needs the Acer''s
+      audio out cabled to a capture input (hands), or a listen'
     state: untested
   ethernet:
     aura: 1.0.0b19
