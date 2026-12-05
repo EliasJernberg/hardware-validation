@@ -1,0 +1,37 @@
+=== DTB#4585 TARGETED (k114s NOKERN=1) ===
+HEAD=1e5b7126dc4f7670d0bded623edcd0a5c738d1b0
+UNAME=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+MODEL=Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026)
+BOOT_ID=70a84adf-06ea-49ff-aaa6-6bb8b1352d5d
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- DT aliases & RTC nodes ---
+ALIAS_RTC0=/soc@200000000/smc@28c600000/rtc
+ALIAS_RTC1=/soc@200000000/spmi@28a014000/pmic@e/rtc
+SMC_RTC_PROPS=compatible name nvmem-cell-names nvmem-cells 
+ABBEY_RTC_PROPS=compatible interrupt-parent interrupts name nvmem-cell-names nvmem-cells wakeup-source 
+--- /sys/class/rtc ---
+  rtc0: name=macsmc-rtc macsmc-rtc date=2026-12-05 time=19:09:50 epoch=1796497790 has_wakealarm=no
+  rtc1: name=apple-pmu-rtc 28a014000.spmi:pmic@e:rtc date=2026-12-05 time=19:09:50 epoch=1796497790 has_wakealarm=yes
+--- /proc/interrupts (rtc / spmi) ---
+  94:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0  apple_spmi                2 Edge      28a014000.spmi:pmic@e:rtc
+--- dmesg (rtc / spmi / abbey) ---
+[    0.174137] apple-pmu-rtc 28a014000.spmi:pmic@e:rtc: registered as rtc1
+[    0.244717] macsmc-rtc macsmc-rtc: registered as rtc0
+[    0.245065] macsmc-rtc macsmc-rtc: setting system clock to 2026-12-05T19:08:47 UTC (1796497727)
+--- active displays ---
+  card1-DP-2: status=connected enabled=enabled top=1920x1080
+  card1-DP-6: status=connected enabled=enabled top=2560x1440
+  card1-eDP-1: status=connected enabled=enabled top=3024x1986
+  card2-HDMI-A-2: status=connected enabled=enabled top=1920x1080
+--- kernel err summary ---
+[    3.664077] k114s kernel: apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    4.760319] k114s kernel: apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+[    6.986009] k114s kernel: apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    7.868962] k114s kernel: dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+[    8.004313] k114s kernel: apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+[   10.449997] k114s kernel: pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+[   10.451262] k114s kernel: snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.451724] k114s kernel: nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+[   15.624012] k114s kernel:  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile
+=== DTB#4585 DONE (k114s) ===
