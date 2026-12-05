@@ -60,13 +60,14 @@ features:
   boot:
     aura: 1.0.0b19
     by: MAC-K114S
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-nightly-20261206-public-b19.log
-    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
-    note: 12-06 Nightly guarded one-shot with public Aura b19 8d5513b85625 and matching
-      K114S DTB 8bfed4b22cd4. Internal eDP plus two DP and one EG02 HDMI output connected.
-      Btrfs root, GDM active, Enforcing, zero failed units. Saved kernel and both
-      Stage 2 copies verified after return.
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/releases/tag/aurora-nightly-20261206.2
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: Corrective Nightly .2 matches all nine Edge asset digests and the eight
+      checksums of the guarded K114S kit. Exact one-shot paired with release Aura
+      b19 and K114S DTB e73474a746225755 booted with normal cmdline, Enforcing, GDM
+      active, zero failed units. Native NVMe and camera tests passed. https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7438496542
+      https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7438496796
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
