@@ -24,14 +24,19 @@ features:
     state: working
   bench-gpu:
     aura: 1.0.0b19
+    by: RyanTheTide
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/compute/7003649
-    kernel: 1675a62307d2
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: 'Stub 27.2. Stock Fedora 45 with signed Mesa 1:26.3.0-39.fc45.aurora (d1c183b2c3),
       installed from Fedora Testing. Geekbench 6.7.1 Vulkan and Rusticl OpenCL both
       completed 8/8 on Apple M2 G14G B0. OpenCL https://browser.geekbench.com/v6/compute/7003640
       and both GPU smoke kernels passed, 2097152 values across 8 runs. Render overlap
-      remains a separate performance issue: https://github.com/aurora-silicon/linux/issues/4390.'
+      remains a separate performance issue: https://github.com/aurora-silicon/linux/issues/4390.
+      Guarded comparison control d0684a0604a0 with its own DTB and saved command line:
+      16/16 verified gpubench CRCs, zero GPU faults or AVCs. Triangle depth 4 on CPU
+      4 submit CPU 20.1 / 24.7 µs, GPU gap 219.2 / 234.2 µs. Matched perf shows 44.24%
+      in SUBMIT and 7.27% in VM status checks. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7432849964'
     state: working
   bluetooth:
     aura: 1.0.0b19
