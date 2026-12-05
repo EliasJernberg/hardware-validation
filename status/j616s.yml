@@ -522,12 +522,15 @@ features:
     state: untested
   video:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
+    by: MAC-J616S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/443#issuecomment-7440239269
     kernel: 1675a62307d2
-    note: H.264, HEVC and VP9 hardware decode (v4l2sl*) bit-exact vs ffmpeg reference
-      YUVs, 60 frames each
+    note: Saved signed J616s kernel, boot 550a79bf. Exact Firefox 161 .aurora5 decoded
+      1920x1080 H.264 High and HEVC Main through the installed VA-API V4L2 bridge
+      with a private full-codec FFmpeg 9.0.2 library. RDD seccomp mode 2 held /dev/media0
+      and AVD /dev/video13 for both clips. Zero AVCs, seccomp violations, and scoped
+      AVD/IOMMU errors. Installed Firefox and system libraries preserved.
     state: working
   video-enc:
     aura: 1.0.0b19
