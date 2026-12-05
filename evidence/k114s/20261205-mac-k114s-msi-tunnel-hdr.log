@@ -153,9 +153,18 @@ hdr_infoframe: 0
 hdr_sent_valid: 0
 
 Mutter color mode and current scanout
-DP-2: current=DP-2 color-mode=0
+DP-2: current=1920x1080@180.002 color-mode=0
 eDP-1: current=3024x1986@120.000+vrr color-mode=1
 DP-6: current=2560x1440@280.001+vrr color-mode=1
 Apple DRM debugfs showed gnome-shell XR30 scanout on CRTC 79 for MSI DP-6.
 
 Linux 7.3.0-1675a62307d2, Aura 1.0.0b19. Read-only capture, no modesetting, no cable changes. Connector state is driver readback; no on-wire analyzer was used. Native DP Alt Mode and same-monitor macOS controls still pending.
+
+Supplement: live Mutter per-output luminance overrides and DCP service admission
+=== GNOME output-luminance policy ===
+org.gnome.mutter output-luminance @a(ssssud) []
+apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+apple-dcp 302e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:16 eotf:0 range:0 vrr:1
+apple-dcp 302e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:9 eotf:2 range:0 vrr:1
+apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=5 name=dcpav-service-epic unit=0)
+apple-dcp 302e00000.dcp: set_digital_out_mode() color mode depth:10 format:0 colorimetry:9 eotf:2 range:0 vrr:1
