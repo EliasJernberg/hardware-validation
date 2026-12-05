@@ -141,13 +141,13 @@ features:
     state: working
   hdmi-cec:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/linux/issues/4117
+    evidence: https://support.apple.com/en-gb/108928
     kernel: 1675a62307d2
-    note: no /dev/cec0 on the HDMI port (Acer connected)
-    state: broken
+    note: Stub 27.2. Apple lists built-in HDMI CEC for M4/M4 Pro minis onward; J473
+      native HDMI has no CEC device on the saved default. USB-C adapter CEC is a separate
+      path.
+    state: na
   hdmi-out:
     aura: 1.0.0b19
     by: RyanTheTide

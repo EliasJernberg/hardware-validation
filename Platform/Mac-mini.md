@@ -52,7 +52,7 @@
 | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Thunderbolt 5 (80 Gb/s, 120 Gb/s Bandwidth Boost) | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ➖ |
 | USB-A ports | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ➖ | ➖ | ➖ | ➖ |
-| HDMI-CEC (/dev/cec0) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4117) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| HDMI-CEC (/dev/cec0) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wired Ethernet (1 / 2.5 / 10 GbE) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wake on LAN (wake from sleep by magic packet) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware AES crypto engine (apple-aes) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -61,7 +61,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558809) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4390) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-31 of 332 applicable cells working (3 not applicable).
+31 of 331 applicable cells working (4 not applicable).
 
 ## Not working / partial
 
@@ -69,7 +69,6 @@
 - ⚠️ **j473** Bluetooth: controller powered, scan sees 42 devices; no pairing in this check. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a pairing row (12-05 scan sees devices on 1675a623) (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log)
 - ❌ **j473** Deep sleep (SoC off) + wake: main 1675a623 + LAB notes: commit completes (note 0x7c), never wakes, WD2 60 s reset; stays s2idle by default (https://github.com/aurora-silicon/linux/issues/4226)
 - ⚠️ **j473** JPEG encode + decode (hardware): hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg nodes are encoders, no hardware decode (linux#4101) (https://github.com/aurora-silicon/linux/issues/4101)
-- ❌ **j473** HDMI-CEC (/dev/cec0): no /dev/cec0 on the HDMI port (Acer connected) (https://github.com/aurora-silicon/linux/issues/4117)
 - ⚠️ **j473** Geekbench 6 GPU (Vulkan + OpenCL): GB 6.7.1 Vulkan ok on default Mesa d4ad4a4dce (7003049) + gpubench VK/GL + vkQuake 1.37 (135-140 fps raster / 102-110 fps ray_query) + mesa#1654/#1655 A/B (0 GPU faults). OpenCL 12-05: GB6 'OpenCL is not available': rusticl (mesa-aurora 26.3.0-30 on this Mac) lists no asahi device even with RUSTICL_ENABLE=asahi (llvmpipe works); the repo has -38 pending here, re-test after the update (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log). Firmware 27.2 stock-kernel render baseline on Borealis f91845658e1a: 16/16 verified Vulkan rows, zero GPU faults. render.light (tri, depth 4, P-core): 22.6 / 25.2 µs submit CPU and 170.3 / 242.3 µs median GPU gap across the two runs. (https://github.com/aurora-silicon/linux/issues/4390)
 - ❌ **j773g** Deep sleep (SoC off) + wake: refused on main: no ANS PCIe windows (#4007), no display-power on dcpext0/1 (https://github.com/aurora-silicon/linux/pull/4007)
 
