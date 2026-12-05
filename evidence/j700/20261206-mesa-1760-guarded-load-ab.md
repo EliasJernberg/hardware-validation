@@ -1,0 +1,3 @@
+# Mesa #1760 native guarded-load A/B on J700
+
+The contributor compared exact Mesa head `fc79eeec559abe5eef11b98647d4c7f1670d1022` and parent `0a0e2e606feecd7281eb8a77c4dfe0b7257bacdf` on J700 (G17P B1), with stock Fedora 44 kernel `7.3.0-41.fc44.aurora.aarch64`. Both verified AArch64 overlays passed six focused Vulkan CTS cases, 64/64 Vulkan select-load compute rows with CRC `98eedc88`, and 128/128 Gallium GLES compute rows with CRC `8c98f577`. The receipt reports no GPU faults or new driver warnings and verified cleanup. This is preservation coverage. The host NIR tests cover dead and post-root definitions. [Paired native receipt](https://github.com/aurora-silicon/mesa/pull/1760#issuecomment-7445880251).

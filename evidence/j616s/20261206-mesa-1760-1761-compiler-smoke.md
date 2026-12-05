@@ -1,0 +1,3 @@
+# Mesa #1760 and #1761 native compiler smoke on J616s (M4 Pro, G16S B1)
+
+The contributor ran exact Fedora 45 aarch64 overlays on kernel `7.3.0-f5f6446c0265-47515862135.1-aurora-edge`. Mesa #1760 at `fc79eeec559abe5eef11b98647d4c7f1670d1022` passed 16/16 Gallium GLES compute results for a multi-load guarded select. Mesa #1761 at `5691da6d9ce62914897164fa98b7c4c9c96e5d30` passed 16/16 results for nested early exits with a vector-swizzled boolean disjunction. Both staged Borealis ICDs initialized. The receipt reports SELinux Enforcing and zero failed units after cleanup. [Guarded select receipt](https://github.com/aurora-silicon/mesa/pull/1760#issuecomment-7445938544) · [Early-exit receipt](https://github.com/aurora-silicon/mesa/pull/1761#issuecomment-7445956131).
