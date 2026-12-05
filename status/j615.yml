@@ -50,7 +50,9 @@ features:
       OpenCL https://browser.geekbench.com/v6/compute/7003696 (Fedora mesa-aurora-libOpenCL
       26.3.0-39 Testing, process-local, all 8 workloads). Partial: the J615 default
       install (Mesa -32) ships no OpenCL ICD/loader; working once -39 + ocl-icd land
-      on the default. Detail traces/gpu/20261205-m3-beat-gpumap'
+      on the default. Detail traces/gpu/20261205-m3-beat-gpumap Mesa #1685 exact 0e00f2559e2c1
+      ABBA: occlusion d1 90.04 to 2.64 us overhead; 16/16 stress, no kernel errors.
+      https://github.com/aurora-silicon/mesa/pull/1685'
     state: partial
   bluetooth:
     aura: 1.0.0b19
