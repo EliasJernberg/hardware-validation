@@ -30,21 +30,25 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://browser.geekbench.com/v6/compute/7003424
+    evidence: https://browser.geekbench.com/v6/compute/7003570
     kernel: 1675a62307d2
-    note: 'GB 6.7.1 Vulkan ok on default Mesa be147e3625 (7003044, Metal ref 70738),
-      aurora-wip 1367ce90 (7003057), mesa#1655 (7003094), and all-6 cumulative #1654/#1657/#1655/#1665/#1668/#1670
-      (7003424; gpubench compute.desc_search 2.01x, conv2d 1.21x, render.heavy[geom]
-      2.09x, mdi rec 2.90x); OpenCL unavailable in GB 6.7.1 on default image'
-    state: partial
+    note: 'GB 6.7.1 Vulkan (https://browser.geekbench.com/v6/compute/7003558 ; all-6
+      Mesa PRs https://browser.geekbench.com/v6/compute/7003424, Metal ref 70738)
+      + OpenCL PASS 8/8 workloads (rusticl 16 CU 1296 MHz, mesa-aurora-libOpenCL 1:26.3.0-39.fc45.aurora,
+      default env, 0 GPU faults: https://browser.geekbench.com/v6/compute/7003570
+      ; log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-bt-nfc-opencl.log;
+      stub 13.5)'
+    state: working
   bluetooth:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-bt-nfc-opencl.log
     kernel: 1675a62307d2
-    note: controller powered, scan sees 49 devices; no pairing in this check
-    state: partial
+    note: hci_bcm4377 (BCM4387) powered, BR/EDR scan + live SSP pairing, bonding,
+      connection, 19 SDP UUIDs + 22 A2DP endpoints resolved with peer host, clean
+      disconnect/remove (stub 13.5)
+    state: working
   boot:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -146,11 +150,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/linux/issues/4117
+    evidence: https://github.com/aurora-silicon/linux/issues/4117#issuecomment-7431752902
     kernel: 1675a62307d2
-    note: no /dev/cec0 (HDMI connector registered, nothing attached)
-    state: broken
+    note: Apple HT108928 lists built-in HDMI-CEC for M4/M4 Pro onward; J316s built-in
+      HDMI 2.0 (289c00000.dcp, stub 13.5) exposes no CEC endpoint (0x2b/dcpav-cec-interface-epic).
+      USB-C adapter CEC is a separate path.
+    state: na
   hdmi-out:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -224,10 +229,15 @@ features:
       dB in-band, 0 clipping)
     state: working
   nfc:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: no NFC
-    state: na
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-bt-nfc-opencl.log
+    kernel: 1675a62307d2
+    note: 'apple-stockholm 5-0c (apple,t6000-stockholm-spmi) bound cleanly: NCI 1.0
+      controller, manufacturer 0x04, firmware b90102b2, 5 RF interfaces, parked off
+      (stub 13.5)'
+    state: working
   notch:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -312,11 +322,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-media-parity.log
     kernel: 1675a62307d2
-    note: hardware downscale correct via V4L2 (40.2 dB vs lanczos); gst v4l2convert
-      passes the 384 stride through
-    state: partial
+    note: 'apple-scaler (/dev/video14, linux#4165) 7/7 V4L2 conversions and resizes
+      PASS with exact packed sizes (serror=0 dartfault=0): 4K->1080p 55.08 dB, 1080p->720p
+      NV12 51.29 dB, 1080p->720p BGRA 40.35 dB, NV12<->BGRA/BGRX 40.38-51.77 dB, P010->NV12
+      inf dB (stub 13.5)'
+    state: working
   sdcard:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -417,21 +429,25 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
-    issue: https://github.com/aurora-silicon/linux/issues/4315
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-media-parity.log
     kernel: 1675a62307d2
-    note: 'H.264/HEVC/VP9 hw decode not bit-exact: 20-25 dB vs reference, 10-17% of
-      pixels differ per frame'
-    state: broken
+    note: 'AVD decode bit-exact 10/10 clips (1820/1820 frames, serror=0 dartfault=0):
+      H.264 1080p/4K, HEVC Main/Main10 1080p/4K HDR10/8K, VP9 p0/p2 1080p/4K with
+      GStreamer 1.28.9 on saved EDGE 1675a62307d2 (stub 13.5); linux#4315 closed (was
+      GStreamer 1.28.8 videoconvert padding bug dc7d582188)'
+    state: working
   video-enc:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-media-parity.log
     kernel: 1675a62307d2
-    note: H.264 enc 40.9 dB; HEVC enc 38.5 dB aligned but 61 frames for 60 inputs
-      (duplicate pts)
-    state: partial
+    note: 'AVE 6070.11.1 encode via GStreamer v4l2h264enc/v4l2h265enc, buildbox ffmpeg
+      verified (0 decode errors, exact frame counts): H.264 Baseline 1080p 34.51 dB
+      (60/60) / High 34.88 dB (60/60) / 2160p 37.91 dB (10/10), HEVC Main 1080p 33.56
+      dB (60/60) / 2160p 37.69 dB (10/10); 10-bit P010 Main10 in open linux#3913,
+      no MCTF node on T6000 (stub 13.5)'
+    state: working
   vrr:
     by: RyanTheTide
     date: '2026-12-05'
