@@ -16,9 +16,11 @@ features:
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/cpu/19558809
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Geekbench 6.7.1 AArch64, AC, idle desktop, Balanced. Native same-machine
-      macOS GB6 comparison pending; planned HV data is a separate guest observation.
-      Linux scheduler wakeup proxy median/p95 71.77/92.08 us.
+    note: Geekbench 6.7.1 AArch64 on stock Balanced Linux completed. Native same-unit
+      GB6 awaits an owner-attended native boot. STREAM stock 1/8T 71.358/60.828 GB/s
+      vs archived same-mini native macOS 26.6.2 63.878/57.411 GB/s in its primary
+      run. The native host had higher load and both sides used 16 KiB pages. Linux
+      socket wakeup median/p95 72.79/90.13 µs. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-m2-cpu-perf-memory-163655.txt
     state: working
   bench-gpu:
     aura: 1.0.0b19
@@ -53,9 +55,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: all CPUs online, every cpufreq cluster listed with its max clock (see cpu-info)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-m2-cpu-perf-memory-163655.txt
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: CPU-X 5.4.1 identified Apple M2 Blizzard and 600 MHz at idle. CPU-X reports
+      one core/eight threads. Kernel masks CPU0–3 and CPU4–7 establish four E plus
+      four P, with 2424/3204 MHz ACC loaded and 3504 MHz single-P turbo available.
     state: working
   cpufreq:
     aura: 1.0.0b19
