@@ -70,14 +70,15 @@ features:
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
+    by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-4448-camera-indicator.log
+    evidence: https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7438053164
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
-    note: 'Exact #4448 DTB 361baa413749 guarded trial. Live ISP phandle matched internal
-      DCP surface 3. FaceTime HD captured 30/30 NV12 1080p frames and the ISP logged
-      the DCP software-indicator path. Panel illumination and extinction still need
-      visual confirmation. Saved selector and Stage 2 digests verified after restore.'
+    kernel: 0745b02ad22ca4fa65459bf6d0194c110c62e70a
+    note: 'Guarded batch9 with merged #4448 and matching DTB: ISP pointed at internal
+      DCP surface 3. During 90/90 NV12 frames, the 48x48 AR24 indicator plane remained
+      active for 5.42 s and cleared at stream close. The published 43600d85 Nightly
+      predates the wiring. Physical illumination and extinction remain unverified.'
     state: partial
   camera:
     aura: 1.0.0b19
