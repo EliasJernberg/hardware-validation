@@ -117,11 +117,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-aes-control.log
     issue: https://github.com/aurora-silicon/linux/issues/4107
-    kernel: 1675a62307d2
-    note: 'no apple skcipher registered on 1675a623: the T6050 AES node is status=disabled
-      in the DT'
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Stub 27.2. Saved T6050 AES DT node disabled; /proc/crypto registers AES-CE/library
+      drivers and no Apple SIO driver. Generic and exact userspace AF_ALG binds returned
+      ENOENT. Candidate #4440 qualification will name the Apple driver via dm-crypt.'
     state: broken
   deep-sleep:
     aura: 1.0.0b19
