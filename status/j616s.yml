@@ -32,8 +32,8 @@ features:
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/cpu/19559083
     kernel: 1675a62307d2
-    note: Geekbench 6.7.1 AArch64, AC, idle, Performance profile (as found); scores
-      on the result page; log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-geekbench.log
+    note: Geekbench 6.7.1 Linux AArch64, AC, idle, Performance profile as found. 4001
+      single-core / 21804 multi-core. Log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-geekbench.log
     state: working
   bench-gpu:
     aura: 1.0.0b19
