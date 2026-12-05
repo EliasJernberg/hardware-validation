@@ -1,0 +1,54 @@
+=== TARGETED (j700, k-batch20, 7.3.0-trb-b20, 477cea845a53) ===
+=== BATCH20 TARGETED (j700) ===
+UNAME=7.3.0-trb-b20
+MODEL=Apple MacBook Neo
+BOOT_ID=766f2b01-713a-4b40-99d6-8044a99ef797
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4546 ISP / perf / RTC / DCP / ANE ---
+  rtc0: apple-pmu-rtc 308714000.spmi:pmic@e:rtc 2026-12-05 15:45:58
+  rtc1: macsmc-rtc macsmc-rtc 2026-12-05 15:45:58
+[    0.213362] macsmc-rtc macsmc-rtc: registered as rtc1
+[    4.673292] platform 400000000.ane: H17 ANE: loader hand-off verified; starting the engine
+[    4.673649] ane_t6021 400000000.ane: H17 ANE: bound; ANE_SYS held until the bring-up owns it
+[    4.673793] ane_t6021 400000000.ane: ANE probe: raw-boot evidence and cold child power verified; no writes
+[    4.674526] ane_t6021 400000000.ane: [drm] H17 accel node ready (ABI 3, programs switch within one firmware boot)
+[    4.674539] ane_t6021 400000000.ane: H17 ANE: accel node ready; firmware starts on the first request
+[    4.674568] ane_t6021 400000000.ane: H17 ANE: DARTs off before ANE_SYS: streams were 0x1 0x1 0x1, PMGR 0x21ff
+  card1-eDP-1: status=connected enabled=disabled top=2408x1506
+--- #4319 Thunderbolt / USB4 / Type-C ---
+total 0
+drwxr-xr-x. 2 root root 0 Dec  6 02:44 .
+drwxr-xr-x. 4 root root 0 Dec  6 02:44 ..
+/sys/class/typec/port0
+/sys/class/typec/port0-partner
+/sys/class/typec/port1
+/sys/class/typec/port1-partner
+[    1.472151] apple-dcp 416e00000.dcp: DCP index:1 dptx target phy: 0 dptx die: 0
+[    1.473306] apple-dcp 416e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    1.477051] apple-dcp 412e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    1.488681] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6166: IOMFB: Could not find Backlight service
+[    1.488765] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6177: IOMFB: Could not find nvram service
+[    1.488771] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2785: virtual bool UnifiedPipeline::start_ios_gated(): Created AP Services
+[    1.488776] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2816: start_ios_gated: trigger pending HPD notification
+[    1.493188] apple-dcp 416e00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 1
+[    1.493995] apple-dcp 416e00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 3
+[    1.494409] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2824: virtual bool UnifiedPipeline::start_ios_gated(): Flushed RTPs
+[    1.495012] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2193: set_device_enabled_gated: current state: 1, requested state: 1
+[    1.497867] apple-dcp 416e00000.dcp: DPTX1 caps: width=6144 total=600000000 active=1274019840
+[    1.497869] apple-dcp 416e00000.dcp: AFK[ep:2c]: new service AppleDCPDPTXRemotePort on channel 1
+[    1.500273] apple-dcp 416e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6133: IOMFB: Could not find Product service
+[    1.501738] apple-dcp 416e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6166: IOMFB: Could not find Backlight service
+--- #4504 GPU compute+render bench + preemption non-regression ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":737.4631,"p5":735.7279,"p95":739.645,"n":5,"samples":[735.2941,739.645,737.4631,739.645,737.4631]},"latency_us":{"unit":"us","better":"lower","median":2945.977,"p5":2896.2263,"p95":2993.0642,"n":1694},"submit_cpu_us":{"unit":"us","better":"lower","median":26.7675,"p5":9.958,"p95":31.351,"n":1694},"record_cpu_us":{"unit":"us","better":"lower","median":5.666,"p5":1.916,"p95":6.026,"n":1694},"gpu_us":{"unit":"us","better":"lower","median":748.625,"p5":728.7122,"p95":756.917,"n":1003},"gpu_gap_us":{"unit":"us","better":"lower","median":1.917,"p5":1.833,"p95":2,"n":1003},"us_per_submit_timed":{"unit":"us","better":"lower","median":748.503,"p5":746.4921,"p95":748.503,"n":3,"samples":[746.2687,748.503,748.503]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":2811.8016,"p5":2803.5072,"p95":2818.4371,"n":5,"samples":[2820.096,2803.5072,2811.8016,2803.5072,2811.8016]}},"counts":{"submits":1694},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":33.6746,"p5":33.6392,"p95":33.7,"n":5,"samples":[33.661,33.6338,33.7064,33.6746,33.6746]},"latency_us":{"unit":"us","better":"lower","median":129.652,"p5":113.821,"p95":149.528,"n":37125},"submit_cpu_us":{"unit":"us","better":"lower","median":13.542,"p5":10.809,"p95":23.375,"n":37125},"record_cpu_us":{"unit":"us","better":"lower","median":3.542,"p5":2.875,"p95":7.309,"n":37125},"gpu_us":{"unit":"us","better":"lower","median":2.417,"p5":2.375,"p95":90.9416,"n":15709},"gpu_gap_us":{"unit":"us","better":"lower","median":16.375,"p5":1.666,"p95":113.042,"n":15709},"us_per_submit_timed":{"unit":"us","better":"lower","median":47.7464,"p5":47.7054,"p95":47.7792,"n":3,"samples":[47.7464,47.7829,47.7008]}},"counts":{"submits":37125},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_RC=c1:0,r1:0
+CONCURRENT_CRC=VALID
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4411/#4167 s2idle + post-wake display/GPU (skipped on k114s) ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc0)
+  POST_WAKE card1-eDP-1: status=connected enabled=disabled
+--- kernel err summary ---
+=== BATCH20 TARGETED DONE (j700) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+-- No entries --

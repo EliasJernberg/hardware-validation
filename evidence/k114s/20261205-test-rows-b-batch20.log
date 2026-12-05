@@ -1,0 +1,81 @@
+=== TARGETED (k114s, k-batch20, 7.3.0-trb-b20, 477cea845a53) ===
+=== BATCH20 TARGETED (k114s) ===
+UNAME=7.3.0-trb-b20
+MODEL=Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026)
+BOOT_ID=3b4d1c97-b885-4597-9c30-253ff2f2f444
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4546 ISP / perf / RTC / DCP / ANE ---
+  rtc0: macsmc-rtc macsmc-rtc 2026-12-05 15:44:20
+  rtc1: apple-pmu-rtc 28a014000.spmi:pmic@e:rtc 2026-12-05 15:44:20
+[    0.252016] macsmc-rtc macsmc-rtc: registered as rtc0
+[    0.252360] macsmc-rtc macsmc-rtc: setting system clock to 2026-12-05T15:43:23 UTC (1796485403)
+[    7.323423] platform 508000000.neural-processor: H17 ANE: firmware 27.2 26B123/26B8125, TEXT code sha256 8d552dcd27c4f539e89a285c5af893849ab8ae2e3efffed0aba8944e44e431a8 (code pin)
+[    7.323498] platform 508000000.neural-processor: H17 ANE: loader hand-off verified; starting the engine
+[    7.324965] ane_t6021 508000000.neural-processor: H17 ANE: bound; ANE_SYS held until the bring-up owns it
+[    7.326589] ane_t6021 508000000.neural-processor: ANE probe: raw-boot evidence and cold child power verified; no writes
+[    7.328530] ane_t6021 508000000.neural-processor: [drm] H17 accel node ready (ABI 3, programs switch within one firmware boot)
+[    7.328542] ane_t6021 508000000.neural-processor: H17 ANE: accel node ready; firmware starts on the first request
+[    7.328590] ane_t6021 508000000.neural-processor: H17 ANE: DARTs off before ANE_SYS: streams were 0xffff 0xffff 0xffff, PMGR 0x3ff
+  card1-DP-2: status=connected enabled=enabled top=1920x1080
+  card1-DP-6: status=connected enabled=enabled top=2560x1440
+  card1-eDP-1: status=connected enabled=enabled top=3024x1986
+  card2-HDMI-A-2: status=connected enabled=enabled top=1920x1080
+--- #4319 Thunderbolt / USB4 / Type-C ---
+total 0
+drwxr-xr-x. 2 root root 0 Dec  6 02:43 .
+drwxr-xr-x. 4 root root 0 Dec  6 02:43 ..
+lrwxrwxrwx. 1 root root 0 Dec  6 02:43 0-0 -> ../../../devices/platform/soc@200000000/381ac0000.acio/381f00000.nhi/domain0/0-0
+lrwxrwxrwx. 1 root root 0 Dec  6 02:43 0-1 -> ../../../devices/platform/soc@200000000/381ac0000.acio/381f00000.nhi/domain0/0-0/0-1
+lrwxrwxrwx. 1 root root 0 Dec  6 02:43 domain0 -> ../../../devices/platform/soc@200000000/381ac0000.acio/381f00000.nhi/domain0
+/sys/class/typec/port0
+/sys/class/typec/port1
+/sys/class/typec/port1-partner
+/sys/class/typec/port2
+/sys/class/typec/port2-partner
+/sys/class/typec/port3
+/sys/class/typec/port3-partner
+[    1.927311] apple-dcp 2b2e00000.dcp: DCP index:1 dptx target phy: 3 dptx die: 0
+[    1.928608] apple-dcp 2b2e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    1.995156] apple-dcp 48ae00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    1.997902] apple-dcp 392e00000.dcp: DCP index:2 dptx target phy: 0 dptx die: 0
+[    1.999180] apple-dcp 392e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    2.044080] apple-dcp 302e00000.dcp: DCP index:3 dptx target phy: 0 dptx die: 0
+[    2.045281] apple-dcp 302e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    2.063087] apple-dcp 306e00000.dcp: DCP index:4 dptx target phy: 0 dptx die: 0
+[    2.064115] apple-dcp 306e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    2.074177] apple-dcp 48ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6922: IOMFB: Could not find Backlight service
+[    2.074228] apple-dcp 48ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6933: IOMFB: Could not find nvram service
+[    2.074232] apple-dcp 48ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3243: virtual bool UnifiedPipeline::start_ios_gated(): Created AP Services
+[    2.074265] apple-dcp 48ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3274: start_ios_gated: trigger pending HPD notification
+[    2.080597] apple-dcp 48ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3282: virtual bool UnifiedPipeline::start_ios_gated(): Flushed RTPs
+[    2.081062] apple-dcp 48ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2545: set_device_enabled_gated: current state: 1, requested state: 1
+--- #4504 GPU compute+render bench + preemption non-regression ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":2604.1667,"p5":2604.1667,"p95":2631.5789,"n":5,"samples":[2631.5789,2604.1667,2631.5789,2604.1667,2604.1667]},"latency_us":{"unit":"us","better":"lower","median":10478.846,"p5":10275.7491,"p95":10610.4339,"n":478},"submit_cpu_us":{"unit":"us","better":"lower","median":6.75,"p5":5.417,"p95":32.8785,"n":478},"record_cpu_us":{"unit":"us","better":"lower","median":3.666,"p5":2.916,"p95":11.3918,"n":478},"gpu_us":{"unit":"us","better":"lower","median":2582.56,"p5":2541.376,"p95":2788.848,"n":286},"gpu_gap_us":{"unit":"us","better":"lower","median":17.456,"p5":14.656,"p95":20,"n":286},"us_per_submit_timed":{"unit":"us","better":"lower","median":2631.5789,"p5":2606.9079,"p95":2631.5789,"n":3,"samples":[2631.5789,2631.5789,2604.1667]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":796.2624,"p5":787.968,"p95":796.2624,"n":5,"samples":[787.968,796.2624,787.968,796.2624,796.2624]}},"counts":{"submits":478},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":18.7378,"p5":18.3362,"p95":20.5008,"n":5,"samples":[18.3056,18.4584,18.7378,20.2331,20.5677]},"latency_us":{"unit":"us","better":"lower","median":76.41,"p5":47.643,"p95":110.07,"n":65054},"submit_cpu_us":{"unit":"us","better":"lower","median":1.833,"p5":0.833,"p95":4.643,"n":65054},"record_cpu_us":{"unit":"us","better":"lower","median":1.125,"p5":0.792,"p95":2.042,"n":65054},"gpu_us":{"unit":"us","better":"lower","median":9.44,"p5":4.448,"p95":12.256,"n":34471},"gpu_gap_us":{"unit":"us","better":"lower","median":10.24,"p5":10.048,"p95":27.584,"n":34471},"us_per_submit_timed":{"unit":"us","better":"lower","median":21.724,"p5":21.6969,"p95":21.842,"n":3,"samples":[21.724,21.8551,21.6939]}},"counts":{"submits":65054},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_RC=c1:0,r1:0
+CONCURRENT_CRC=VALID
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4411/#4167 s2idle + post-wake display/GPU (skipped on k114s) ---
+S2IDLE=SKIPPED_k114s
+--- kernel err summary ---
+[    3.924712] apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    5.099446] apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+[    5.221594] apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    7.458463] apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+[    7.642213] dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+[   10.552737] pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+[   10.563125] snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.579823] nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+[   15.936376]  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile
+=== BATCH20 TARGETED DONE (k114s) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+Dec 06 02:43:27 k114s kernel: apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+Dec 06 02:43:28 k114s kernel: apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+Dec 06 02:43:28 k114s kernel: apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+Dec 06 02:43:30 k114s kernel: apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+Dec 06 02:43:30 k114s kernel: dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+Dec 06 02:43:33 k114s kernel: pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 06 02:43:33 k114s kernel: snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+Dec 06 02:43:33 k114s kernel: nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 06 02:43:39 k114s kernel:  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile

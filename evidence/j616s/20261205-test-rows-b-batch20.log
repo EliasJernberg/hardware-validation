@@ -1,0 +1,73 @@
+=== TARGETED (j616s, k-batch20, 7.3.0-trb-b20, 477cea845a53) ===
+=== BATCH20 TARGETED (j616s) ===
+UNAME=7.3.0-trb-b20
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+BOOT_ID=cf157f73-a649-40bd-8628-23b49c57d3a9
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4546 ISP / perf / RTC / DCP / ANE ---
+  rtc0: macsmc-rtc macsmc-rtc 2026-12-05 15:44:20
+  rtc1: apple-pmu-rtc 509014000.spmi:pmic@e:rtc 2026-12-05 15:44:20
+[    0.260710] macsmc-rtc macsmc-rtc: registered as rtc0
+[    0.261026] macsmc-rtc macsmc-rtc: setting system clock to 2026-12-05T15:43:22 UTC (1796485402)
+[    2.564811] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12600: IOMFB: panel charge parity violation [0xc1308]
+[    3.797219] ane_t6021 484000000.ane: H16 preload identity H16 26.6.2 25G83 accepted
+[    3.804889] ane_t6021 484000000.ane: H16 perf floor attached, held per request (100 ms idle)
+[    3.815573] ane_t6021 484000000.ane: H16 power ACTUAL 0 3ff
+[    3.815576] ane_t6021 484000000.ane: H16 power ACTUAL 1 1f0003ff
+[    3.815578] ane_t6021 484000000.ane: H16 power ACTUAL 2 3ff
+[    3.815580] ane_t6021 484000000.ane: H16 power ACTUAL 3 3ff
+[    3.815581] ane_t6021 484000000.ane: H16 power ACTUAL 4 3ff
+[    3.815583] ane_t6021 484000000.ane: H16 power ACTUAL 0 3ff
+[    3.815584] ane_t6021 484000000.ane: H16 power ACTUAL 1 1f0003ff
+[    3.815586] ane_t6021 484000000.ane: H16 power ACTUAL 2 3ff
+[    3.815587] ane_t6021 484000000.ane: H16 power ACTUAL 3 3ff
+[    3.815589] ane_t6021 484000000.ane: H16 power ACTUAL 4 3ff
+[    3.815590] ane_t6021 484000000.ane: H16 CPU control/RVBAR 0 10000000001
+[    3.815591] ane_t6021 484000000.ane: H16 DART PARAMS3 0 2a2a0202
+[    3.815592] ane_t6021 484000000.ane: H16 DART PARAMS3 1 2a2a0202
+[    3.815592] ane_t6021 484000000.ane: H16 DART PARAMS3 2 2a2a0202
+[    3.815593] ane_t6021 484000000.ane: H16 DART preflight protect 0 2
+  card2-eDP-1: status=connected enabled=enabled top=3456x2234
+--- #4319 Thunderbolt / USB4 / Type-C ---
+total 0
+drwxr-xr-x. 2 root root 0 Dec  6 02:43 .
+drwxr-xr-x. 4 root root 0 Dec  6 02:43 ..
+lrwxrwxrwx. 1 root root 0 Dec  6 02:43 0-0 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0/0-0
+lrwxrwxrwx. 1 root root 0 Dec  6 02:43 0-1 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0/0-0/0-1
+lrwxrwxrwx. 1 root root 0 Dec  6 02:43 0-1.0 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0/0-0/0-1/0-1.0
+lrwxrwxrwx. 1 root root 0 Dec  6 02:43 domain0 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0
+/sys/class/typec/port0
+/sys/class/typec/port1
+/sys/class/typec/port1-partner
+/sys/class/typec/port2
+/sys/class/typec/port2-partner
+/sys/class/typec/port3
+[    2.488515] apple-dcp 3a2e00000.dcp: DCP index:0 dptx target phy: 3 dptx die: 0
+[    2.511343] apple-dcp 402e00000.dcp: AFK[ep:24]: new compact service disp0:dcpdp-controller-epic:0 on interface 7 (deferred)
+[    2.512604] apple-dcp 3a2e00000.dcp: AFK[ep:24]: new compact service dispext0:dcpdp-controller-epic: on interface 3
+[    2.513433] apple-dcp 602e00000.dcp: AFK[ep:24]: new compact service dispext1:dcpdp-controller-epic: on interface 3
+[    2.513623] apple-dcp 3a2e00000.dcp: AFK[ep:24]: new compact service dispext0:dcpdp-controller-epic: on interface 7 (deferred)
+[    2.514471] apple-dcp 602e00000.dcp: AFK[ep:24]: new compact service dispext1:dcpdp-controller-epic: on interface 7 (deferred)
+[    2.515348] apple-dcp 402e00000.dcp: AFK[ep:29]: new compact service disp0:dcpdp-device-epic:0 on interface 3
+[    2.517102] apple-dcp 402e00000.dcp: AFK[ep:2a]: new compact service disp0:dcpdp-service-epic:0 on interface 3
+[    2.520356] apple-dcp 3a2e00000.dcp: AFK[ep:2d]: new compact service dispext0:dcpdptx-hdcp-interface on interface 1
+[    2.520360] apple-dcp 3a2e00000.dcp: AFK[ep:2d]: new compact service dispext0:dcpdptx-hdcp-interface on interface 3
+[    2.522660] apple-dcp 602e00000.dcp: AFK[ep:2d]: new compact service dispext1:dcpdptx-hdcp-interface on interface 1
+[    2.522664] apple-dcp 602e00000.dcp: AFK[ep:2d]: new compact service dispext1:dcpdptx-hdcp-interface on interface 3
+[    2.522665] apple-dcp 402e00000.dcp: endpoints started 0x00003f30, skipped 0x000000c0
+[    2.522665] apple-dcp 402e00000.dcp: AFK[ep:2d]: new compact service disp0:dcpdptx-hdcp-interface:0 on interface 1
+[    2.525099] apple-dcp 402e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6166: IOMFB: Could not find Backlight service
+--- #4504 GPU compute+render bench + preemption non-regression ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":188.1114,"p5":187.9982,"p95":188.2247,"n":5,"samples":[187.9699,188.1114,188.1114,188.1114,188.253]},"latency_us":{"unit":"us","better":"lower","median":747.312,"p5":719.9602,"p95":778.0754,"n":6645},"submit_cpu_us":{"unit":"us","better":"lower","median":23.809,"p5":14.084,"p95":31.8,"n":6645},"record_cpu_us":{"unit":"us","better":"lower","median":4.601,"p5":2.958,"p95":5.767,"n":6645},"gpu_us":{"unit":"us","better":"lower","median":172.042,"p5":168.459,"p95":189.792,"n":4272},"gpu_gap_us":{"unit":"us","better":"lower","median":0.416,"p5":0.375,"p95":0.5,"n":4272},"us_per_submit_timed":{"unit":"us","better":"lower","median":171.5854,"p5":171.2681,"p95":183.2102,"n":3,"samples":[184.5018,171.5854,171.2329]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":11023.2576,"p5":11016.6221,"p95":11029.8931,"n":5,"samples":[11031.552,11023.2576,11023.2576,11023.2576,11014.9632]}},"counts":{"submits":6645},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":32.6115,"p5":32.503,"p95":32.7637,"n":5,"samples":[32.6115,32.774,32.4929,32.7225,32.5436]},"latency_us":{"unit":"us","better":"lower","median":123.362,"p5":108.7053,"p95":152.9506,"n":38310},"submit_cpu_us":{"unit":"us","better":"lower","median":23.851,"p5":14.75,"p95":31.726,"n":38310},"record_cpu_us":{"unit":"us","better":"lower","median":3,"p5":2.542,"p95":7.166,"n":38310},"gpu_us":{"unit":"us","better":"lower","median":7.208,"p5":6.667,"p95":7.5,"n":22703},"gpu_gap_us":{"unit":"us","better":"lower","median":26.167,"p5":-0.583,"p95":42,"n":22703},"us_per_submit_timed":{"unit":"us","better":"lower","median":32.9685,"p5":32.9333,"p95":33.1853,"n":3,"samples":[32.9685,33.2094,32.9294]}},"counts":{"submits":38310},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_RC=c1:0,r1:0
+CONCURRENT_CRC=VALID
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4411/#4167 s2idle + post-wake display/GPU (skipped on k114s) ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+  POST_WAKE card2-eDP-1: status=connected enabled=disabled
+--- kernel err summary ---
+=== BATCH20 TARGETED DONE (j616s) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+-- No entries --
