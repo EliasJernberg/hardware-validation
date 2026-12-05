@@ -1,0 +1,62 @@
+=== TARGETED (j616s, k-batch22, 7.3.0-trb-b22, 3aa8cabfcd17) ===
+=== BATCH22 TARGETED (j616s) ===
+UNAME=7.3.0-trb-b22
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+BOOT_ID=1017ef71-345e-4f25-82a3-097f1210997b
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4491 & #4484 DCP / DP / eDP / AV ---
+  card2-eDP-1: status=connected enabled=disabled dpms=Off top=3456x2234
+[    2.037675] apple-dcp 3a2e00000.dcp: fwnode_typec_mux_get() returned: 0
+[    2.038004] apple-dcp 402e00000.dcp: coprocessor handoff: CPU_CONTROL 0x10 CPU_STATUS 0xec
+[    2.038006] apple-dcp 402e00000.dcp: Detected display with notch of 74 pixel (shown)
+[    2.038170] apple-dcp 402e00000.dcp: panel ADT: parsed, panel node absent, dimensions 345x223 mm
+[    2.038171] apple-dcp 402e00000.dcp: panel EDR headroom up to 16.000
+[    2.038568] apple-dcp 3a2e00000.dcp: coprocessor handoff: CPU_CONTROL 0x10 CPU_STATUS 0x6c
+[    2.038569] apple-dcp 3a2e00000.dcp: DCP index:0 dptx target phy: 3 dptx die: 0
+[    2.041390] apple-dcp 602e00000.dcp: coprocessor handoff: CPU_CONTROL 0x10 CPU_STATUS 0x6c
+[    2.048048] apple-dcp 402e00000.dcp: RTKit: Initializing (protocol version 12)
+[    2.048143] apple-dcp 402e00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff80008c0f8000
+[    2.048150] apple-dcp 3a2e00000.dcp: RTKit: Initializing (protocol version 12)
+[    2.048151] apple-dcp 602e00000.dcp: RTKit: Initializing (protocol version 12)
+[    2.048273] apple-dcp 3a2e00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff8000812c0000
+[    2.048295] apple-dcp 602e00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff80008c128000
+[    2.048951] apple-dcp 402e00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff80008c130000
+[    2.049047] apple-dcp 402e00000.dcp: RTKit: syslog message: _logging_common.cpp:425: [AFK]binary_log_infrastructure_late_init coalescer initialized
+[    2.049301] apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4238: IOMFB LACS_ERROR: DCP took too long to respond to LAS stats
+[    2.049384] apple-dcp 602e00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff80008c138000
+[    2.049391] apple-dcp 3a2e00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff80008c15c000
+[    2.049503] apple-dcp 602e00000.dcp: RTKit: syslog message: _logging_common.cpp:425: [AFK]binary_log_infrastructure_late_init coalescer initialized
+--- #3152 AVD 10-bit P210 / video codec probe ---
+  video10: apple-ave
+  video12: apple-jpeg-dec
+  video14: apple-jpeg-dec
+  video15: avd
+  video17: apple-prores-decode
+[    0.251824] platform 281080000.avd: Adding to iommu group 8
+[    3.616911] avd 281080000.avd: Apple transport awaits Borage register/reply facts; using open firmware
+[    3.620156] avd 281080000.avd: booting hw version: 40010
+[    3.620546] avd 281080000.avd: using open-queue transport (15 frames in flight)
+--- #4373 NVMe + USB-C non-regression ---
+NAME    MODEL               SIZE
+zram0                         8G
+nvme0n1 APPLE SSD AP0512Z 465.9G
+nvme0n2 APPLE SSD AP0512Z     3M
+nvme0n3 APPLE SSD AP0512Z   128M
+/sys/class/typec/port0
+/sys/class/typec/port1
+/sys/class/typec/port1-partner
+/sys/class/typec/port2
+/sys/class/typec/port2-partner
+/sys/class/typec/port3
+--- GPU compute+render bench ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":171.1157,"p5":170.9051,"p95":171.3033,"n":5,"samples":[171.3502,170.8817,171.1157,170.9986,171.1157]},"latency_us":{"unit":"us","better":"lower","median":679.8835,"p5":647.491,"p95":710.7058,"n":7306},"submit_cpu_us":{"unit":"us","better":"lower","median":22.0165,"p5":13.167,"p95":31.2148,"n":7306},"record_cpu_us":{"unit":"us","better":"lower","median":4.475,"p5":3.083,"p95":5.917,"n":7306},"gpu_us":{"unit":"us","better":"lower","median":171.291,"p5":168.208,"p95":173.292,"n":4380},"gpu_gap_us":{"unit":"us","better":"lower","median":0.417,"p5":0.375,"p95":0.417,"n":4380},"us_per_submit_timed":{"unit":"us","better":"lower","median":171.2329,"p5":171.2329,"p95":171.2329,"n":3,"samples":[171.2329,171.2329,171.2329]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":12118.1184,"p5":12104.8474,"p95":12133.0483,"n":5,"samples":[12101.5296,12134.7072,12118.1184,12126.4128,12118.1184]}},"counts":{"submits":7306},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":32.8429,"p5":32.6542,"p95":33.3525,"n":5,"samples":[32.7225,33.4582,32.8429,32.9294,32.6371]},"latency_us":{"unit":"us","better":"lower","median":123.611,"p5":107.319,"p95":175.2712,"n":37976},"submit_cpu_us":{"unit":"us","better":"lower","median":19.726,"p5":14.458,"p95":31.808,"n":37976},"record_cpu_us":{"unit":"us","better":"lower","median":3,"p5":2.625,"p95":6.7737,"n":37976},"gpu_us":{"unit":"us","better":"lower","median":7.166,"p5":6.584,"p95":7.417,"n":22954},"gpu_gap_us":{"unit":"us","better":"lower","median":26.791,"p5":-0.583,"p95":43.208,"n":22954},"us_per_submit_timed":{"unit":"us","better":"lower","median":32.6413,"p5":32.561,"p95":32.8111,"n":3,"samples":[32.6413,32.8299,32.5521]}},"counts":{"submits":37976},"status":"ok","primary":"us_per_submit"}
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4491 s2idle + post-wake eDP/DP verify (skipped on k114s) ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+  POST_WAKE card2-eDP-1: status=connected enabled=disabled dpms=Off
+--- kernel err summary ---
+=== BATCH22 TARGETED DONE (j616s) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+-- No entries --
