@@ -165,8 +165,11 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-signed-mesa-vulkan.log
     kernel: 1675a62307d2
-    note: Stub 27.2; signed Mesa -39. GPUBench ae90a40 standard Vulkan 111/111, native
-      Apple G16G B0, no GPU fault lines. Earlier evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-gpu-perf-m3m4.log
+    note: 'Stub 27.2; signed Mesa -39. GPUBench ae90a40 standard Vulkan 111/111, native Apple G16G B0,
+      no GPU fault lines. Earlier evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-gpu-perf-m3m4.log.
+      Separate #4462 userspace GEM residency selftest 3fbe65de5a72 on saved kernel 1675a62307d2: baseline
+      and candidate each 2 pass, zero fail, 10 skip. Saved kernel lacks the GEM residency capability.
+      https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19

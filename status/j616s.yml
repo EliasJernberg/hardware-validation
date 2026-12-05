@@ -171,9 +171,11 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
     kernel: 4315aae31d3e
-    note: Guarded public Edge on stub 26.6.2. Hardware glmark2 score 22997 on G16S
-      B1 versus 23042 on the saved nightly with the same Mesa -39 userland. Zero kernel
-      error-priority entries in the trial.
+    note: 'Guarded public Edge on stub 26.6.2. Hardware glmark2 score 22997 on G16S B1 versus 23042
+      on the saved nightly with the same Mesa -39 userland. Zero kernel error-priority entries in the
+      trial. Separate #4462 userspace GEM residency selftest 3fbe65de5a72 on saved kernel 1675a62307d2:
+      baseline 7 pass, 2 fail, 3 skip; candidate 9 pass, zero fail, 3 skip with opt-in reclaim and cache
+      drop. https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19

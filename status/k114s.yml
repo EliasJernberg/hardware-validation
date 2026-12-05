@@ -183,9 +183,11 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-test-rows-b-mesa.log
     kernel: 1675a62307d2
-    note: 'Borealis G17S B1: gpubench-vk (120-144/144 valid) + aurora-wip gpubench-rt-vk
-      (24/24 bit-exact) PASS with 0 GPU faults across merged #1659-#1673; #1666 compute.small_dispatches
-      -20.71% d1 / -17.78% d4'
+    note: 'Borealis G17S B1: gpubench-vk (120-144/144 valid) + aurora-wip gpubench-rt-vk (24/24 bit-exact)
+      PASS with 0 GPU faults across merged #1659-#1673; #1666 compute.small_dispatches -20.71% d1 /
+      -17.78% d4. Separate #4462 userspace GEM residency selftest 3fbe65de5a72 on saved kernel 1675a62307d2:
+      baseline 7 pass, 2 fail, 3 skip; candidate 9 pass, zero fail, 3 skip with opt-in reclaim and cache
+      drop. https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119'
     state: working
   gpu-neural:
     aura: 1.0.0b19
