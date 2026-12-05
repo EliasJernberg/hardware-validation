@@ -188,16 +188,15 @@ features:
       NotSupported, mesa#1652 open for mesh)'
     state: partial
   headphones:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/asahi-audio/issues/53
-    issue: https://github.com/aurora-silicon/asahi-audio/issues/53
-    kernel: d1ae4f29
-    note: 'live 12-03 with Ryan: detection + auto-switch to headphones and back, L/R
-      sound heard, buttons vol+/vol-/play-pause OK, headset mic records voice (-7
-      dBFS peak). Gap: default INPUT doesn''t switch to the headset mic (asahi-audio#53).
-      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs headphones
-      plugged in (hands)'
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-headset-default-source.log
+    issue: https://github.com/aurora-silicon/asahi-audio/pull/57
+    kernel: 1675a62307d2
+    note: 'Sink switch works; #53 report predates aurora-audio 4.1-23 (jack switch).
+      Now a stored ''off'' card profile blocks HiFi on plug: fix asahi-audio#57 (sandbox-proven
+      on WP 0.5.19). Unplug play/pause: linux#4435. Needs a person plug row.'
     state: partial
   headphones-hiz:
     by: RyanTheTide
