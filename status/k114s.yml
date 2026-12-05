@@ -430,16 +430,16 @@ features:
       120 Hz fixed and awaits release with #4059.'
     state: partial
   s2idle:
-    aura: dev-90b2157ae49d
+    aura: dev-470e4c9eee8e
     by: MAC-K114S
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-43600d85-s2idle-repeat.log
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/issues/4447#issuecomment-7438431580
     issue: https://github.com/aurora-silicon/linux/issues/4447
-    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
-    note: Initial PMU RTC wake passed in 23 seconds. Exact Edge/Aura repeat with byte-identical
-      Stage 2 returned autonomously to saved with a new boot ID, with no post-wake
-      sample or recorded panic. Saved restoration and cleanup verified. Reset phase
-      remains open.
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: 'Corrective one-shot PMU RTC passed in 23 s, success +1 and fail +0, same
+      boot ID. Earlier Edge 43600d85 implementation passed once and reset on repeat
+      with the same image. Saved baseline skipped sleep on the corrective cut. Intermittent-reset
+      resolution remains open, and post-wake gateway failed under #4487.'
     state: partial
   scaler:
     aura: 1.0.0b19
