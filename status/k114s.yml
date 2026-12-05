@@ -604,14 +604,16 @@ features:
       remains tracked under #3107.'
     state: partial
   wifi:
-    aura: 1.0.0b19
-    by: RyanTheTide
+    aura: dev-90b2157ae49d
+    by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-eht-control.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Saved Apple N1 remained associated at 5745 MHz. Bound gateway
-      probe 0/3 initially, then 3/3 on retry. GDM and boot_success verified.
-    state: working
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge-43600d85.log
+    issue: https://github.com/aurora-silicon/linux/issues/4487
+    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
+    note: N1 associated at 5745 MHz. Trial gateway traffic was 3/3 before PMU RTC
+      s2idle and 0/3 immediately after while association remained connected. Saved
+      post-resume was 3/3. A delayed retry remains open.
+    state: partial
   wifi-6ghz:
     aura: 1.0.0b19
     date: '2026-12-05'
