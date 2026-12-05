@@ -540,10 +540,15 @@ features:
       node on T6050 (linux#4105)
     state: partial
   vrr:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: needs a VRR modeset + frame pacing row (display lanes)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-vrr.log
+    issue: https://github.com/aurora-silicon/linux/issues/3107
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. Stock DRM adaptive flip delivery at 24/48/100 Hz with zero flip
+      errors; 109/114 gaps at 48 Hz were 20.83 ms. Physical OLED scan rate and floor
+      remain open.
+    state: partial
   wifi:
     aura: 1.0.0b19
     by: RyanTheTide
