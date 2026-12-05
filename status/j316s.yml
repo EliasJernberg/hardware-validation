@@ -2,13 +2,9 @@
 features:
   ane:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync-2.log
-    kernel: 1675a62307d2
-    note: 'H13 ANE (/dev/accel/accel0): bosize limits OK; MobileNet classify single
-      20/20 (p50 3.68 ms) and 2-client concurrent pair 2x10/10 bit-identical (digest
-      d204a71ab8e044be), 0 faults'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
+    kernel: e8fed796ab67
     state: working
   battery:
     aura: 1.0.0b19
@@ -48,24 +44,15 @@ features:
     state: working
   bluetooth:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-bt-nfc-opencl.log
-    kernel: 1675a62307d2
-    note: 'hci_bcm4377 (BCM4387) powered, BR/EDR scan + live SSP pairing, bonding,
-      connection, 19 SDP UUIDs + 22 A2DP endpoints resolved with peer host, clean
-      disconnect/remove (stub 13.5) Separate exact Linux #4414 module 2a109b4b61cfc2ff2a7921d299cd0726b6b4fa04
-      completed 2/2 RTC s2idle wakes with live discovery and no timeouts, rebinds,
-      SErrors or DART faults. The exact Host fixture failed independently of hardware.
-      https://github.com/aurora-silicon/linux/pull/4414#issuecomment-7433008676'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
+    kernel: e8fed796ab67
     state: working
   boot:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
-    kernel: 1675a62307d2
-    note: EDGE default (main 1675a623 + aura b19) boots, 0 failed units, Enforcing
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
+    kernel: e8fed796ab67
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -84,22 +71,15 @@ features:
     state: partial
   cpu-info:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
-    kernel: 1675a62307d2
-    note: 'lscpu: 10 CPUs online, 3 clusters (2E + 2x4P), cpufreq policies present'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
+    kernel: e8fed796ab67
     state: working
   cpufreq:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
-    kernel: 1675a62307d2
-    note: 'every cluster reaches >=95% of cpuinfo_max under 1-core load and drops
-      after Exact #4421 T600x regression preserved boost=1 and limits 2064/3228/3228
-      MHz. ACC reached 2064/3036/3036 under all-CPU load and 600 MHz at idle on every
-      cluster. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-m2-cpu-perf-4421-174328.txt'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
+    kernel: e8fed796ab67
     state: working
   cpuidle:
     aura: 1.0.0b19
@@ -153,24 +133,9 @@ features:
     state: untested
   gpu:
     aura: 1.0.0b19
-    by: TEST-ROWS-A
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4503#issuecomment-7438776683
-    kernel: 1675a62307d2
-    note: 'Borealis G13X (fw 13.5): default Mesa be147e3625 + aurora-wip e6a50dbbb870
-      + mesa#1654/#1657 (merged) + #1655/#1665/#1668/#1670 gpubench VK/GL, border/minLod
-      cache, GB6 Vulkan, stress, and CTS spot checks PASS, 0 GPU faults (offscreen;
-      headless Mac). Mesa #1655 403e249f feature diff on 5998f9a1 matches trial commit
-      4d34a96a. The reported peer run has 221 compute CTS passes, zero failures, four
-      unsupported and zero GPU faults. See https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7434413084.
-      Mesa #1699 dc0de563abcc on F45 with saved kernel 1675a62307d2: Vulkan render
-      and compute smoke and GL/EGL FBO pixels passed, zero GPU/DART faults. M5 HMUL
-      A/B remains open. See https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078
-      Separate Linux #4509 guarded A/B used 569f378650f0 carrying the pool change
-      from ec9db2acf76e. Compute submit CPU fell 15–20% with zero GPU faults across
-      three boots; saved EDGE restored. https://github.com/aurora-silicon/linux/pull/4509#issuecomment-7437493022
-      12-06: linux#4503 86ffe1e0 one-shot: raw GEM close/re-create at a 5% limit 0/6
-      refusals (same as EDGE), GLES31 compute.basic 41/41, 0 GPU faults.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
+    kernel: e8fed796ab67
     state: working
   hdmi-cec:
     aura: 1.0.0b19
@@ -344,14 +309,10 @@ features:
       a working panel
     state: untested
   s2idle:
-    aura: dev-470e4c9e
-    by: MAC-J316S
+    aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4534#issuecomment-7439654518
-    kernel: 22d4e5ef24e454b12be3cb9df81087978079b373
-    note: Guarded J316s T6000 trial with matched Stage 2 DTB and default cmdline passed
-      both 10 s rtc1 freeze cycles. All four ATC PHYs stayed bound. Zero ATC/PD/DART
-      fault errors, Enforcing with no failed units, then restored saved EDGE 1675a62307d2.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
+    kernel: e8fed796ab67
     state: working
   scaler:
     aura: 1.0.0b19
@@ -382,24 +343,15 @@ features:
     state: working
   sep:
     aura: 1.0.0b19
-    by: TEST-ROWS-A
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4547#issuecomment-7441613564
-    kernel: f5f6446c0265
-    note: 'apple_sep bound, hwrng=apple-sep (64 B reads, 257/256 byte values in 4
-      KiB), trusted key (source applesep) sealed a 226 B blob in a session keyring
-      12-06: main f5f6446c (#3537 merged) one-shot: xart enabled/open/ready, 0 refusals,
-      APFS-resolved .gl extent, SEAL_UNSEAL_OK, 0 AVC. 12-06: linux#4547 tools (ANS-anchored
-      iBootSystemContainer lookup) resolve /dev/nvme0n1p1 under nvme-apple = by-partlabel;
-      --status/--check rc 0.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
+    kernel: e8fed796ab67
     state: working
   smc:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
-    kernel: 1675a62307d2
-    note: macsmc hwmon sensors, AC state, lid/power input device, PMU RTC with wakealarm
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
+    kernel: e8fed796ab67
     state: working
   speakers:
     aura: 1.0.0b19
@@ -449,13 +401,9 @@ features:
     state: working
   usb:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-usb4-edge.log
-    kernel: 1675a62307d2
-    note: 'Default EDGE 1675a62307d2: 4 xHCI root hubs active (2x 480M + 2x 10000M);
-      USB4 host router (gen 4) + live 20 Gb/s (10.0 Gb/s x2) USB4 link to m3-mba (TB
-      0-1); thunderbolt0 UP LOWER_UP, IPv6 ping6 to peer 5/5 0% loss avg 0.335 ms,
-      0 RX/TX errors.'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
+    kernel: e8fed796ab67
     state: working
   usb-pd:
     aura: 1.0.0b19
@@ -515,9 +463,7 @@ features:
     state: working
   wifi:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
-    kernel: 1675a62307d2
-    note: brcmfmac associated on 5 GHz (300/400 Mbit/s), ping OK
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
+    kernel: e8fed796ab67
     state: working
