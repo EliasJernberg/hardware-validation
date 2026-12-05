@@ -1,0 +1,82 @@
+BOARD=j616s kernel=7.3.0-trb-b12 boot_id=53a16d4d-da34-4cd9-b168-6870e524a942 stage2=1.0.0b19 trial=m1n1/trbtry.bin selinux=Enforcing failed=0
+=== #4521: Apple SIO / runtime-PM / sleep ===
+total 0
+drwxr-xr-x.   2 root root     0 Dec  6 00:19 .
+drwxr-xr-x. 522 root root     0 Dec  6 00:18 ..
+lrwxrwxrwx.   1 root root     0 Dec  6 00:19 429e00000.dma-controller -> ../../../../devices/platform/429e00000.dma-controller
+--w-------.   1 root root 16384 Dec  6 00:19 bind
+lrwxrwxrwx.   1 root root     0 Dec  6 00:19 module -> ../../../../module/apple_sio
+--w-------.   1 root root 16384 Dec  6 00:19 uevent
+--w-------.   1 root root 16384 Dec  6 00:19 unbind
+[    3.118858] apple-dart 381a80000.iommu: params ae312040 30110083 2a2a0202 00100020, version 0202, 32 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 22 tunables, 0 bypass streams, CTC flush off
+[    3.150984] phy-apple-t6040-usb2 392a90000.phy: RTKit: Initializing (protocol version 12)
+[    3.279644] xhci-hcd xhci-hcd.8.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+[    3.431613] systemd[1]: Created slice user.slice - User and Session Slice.
+[    3.459304] BTRFS info (device nvme0n1p6 state M): use zstd compression, level 1
+[    3.460693] fuse: init (API version 7.46)
+[    3.823670] cs42l84 1-004b: Cirrus Logic CS42L84, Revision: 36
+[    3.845595] KTAP version 1
+[    3.846611] KTAP version 1
+[    3.848293] avd 281080000.avd: booting hw version: 40010
+[    3.879864] KTAP version 1
+[    4.062671] apple-scaler 521000000.scaler: MSR hardware-version 21, id 0x40e0037, stale status 0x0
+[    4.088513] KTAP version 1
+[    4.315779] KTAP version 1
+[    5.507704] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4388/6 wl0: Jul  2 2026 00:44:50 version 23.10.1039.0.41.51.239 FWID 01-974167da
+[    5.623457] apple_sep: unknown parameter 'provision_keybag' ignored
+[    5.633639] apple_sep: xART guard level 1: 9 session records exist, 0 created by Linux; the other 9 are protected
+[    5.633741] apple_sep 406600000.sep: xART: APFS-resolved .gl extent (base 0x4d4000); 170 slots, 11 live records, max revision 3385, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+[    5.634239] KTAP version 1
+[   11.766027] apple-dcp 402e00000.dcp: RTKit: syslog message: CAHandler.cpp:257: IOMFB load_ca_data: Unrecognized data version 0 (expected 1 or 2)
+=== #4516: DCP / Type-C / HPD display connectors ===
+  card2-DP-1: status=disconnected enabled=disabled top=
+  card2-DP-2: status=disconnected enabled=disabled top=
+  card2-DP-3: status=disconnected enabled=disabled top=
+  card2-eDP-1: status=connected enabled=enabled top=3456x2234
+  card2-HDMI-A-1: status=disconnected enabled=disabled top=
+  card2-USB-1: status=disconnected enabled=disabled top=
+port0
+port1
+port1-partner
+port2
+port2-partner
+port3
+[   11.830788] apple-dcp 402e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6718: enable_backlight_gated: enable: 1, skip backlight dark_boot: 1, is_dark_boot: 0, aot 0, ESD state: 0
+[   11.830855] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12600: IOMFB: panel charge parity violation [0xc1308]
+[   11.830890] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21103: handle_stage1_enable blm_en 1 ltm_en 0
+[   11.832622] apple-dcp 402e00000.dcp: RTKit: syslog message: lock_Dither_v3.cpp:1131: IOMFB: dither, enabled: Yes legacy: No
+[   11.832788] apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DLTM_v1.cpp:1106: IOMFBStatus IOMFB::UPBlock_PCC2DLTM_v1::set_mcpu_power(AppleRegisterStream *, bool, bool) Loading M3 Hal
+[   11.832791] apple-dcp 402e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:257: IOMFB: load LTM M3 IMem : size 0x973c
+[   11.833049] apple-dcp 402e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:257: IOMFB: load LTM M3 DMem : size 0xe038
+[   11.846638] apple-dcp 402e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6681: IOMFB enable_backlight_gated: enable: 1
+[   11.846702] apple-dcp 402e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6718: enable_backlight_gated: enable: 1, skip backlight dark_boot: 1, is_dark_boot: 0, aot 0, ESD state: 0
+[   11.846790] apple-dcp 402e00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2787: brightness_changed: brightness value: 2031616
+[   11.846827] apple-dcp 402e00000.dcp: RTKit: syslog message: UPPipe.cpp:3011: IOMFB: Received brightness update when backlight is disabled
+[   11.848284] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21103: handle_stage1_enable blm_en 1 ltm_en 1
+[   11.848368] apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBrc_v1.cpp:1035: calculate_total_psf_size() 3358720
+[   11.855046] apple-dcp 402e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6681: IOMFB enable_backlight_gated: enable: 1
+[   11.855091] apple-dcp 402e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6718: enable_backlight_gated: enable: 1, skip backlight dark_boot: 1, is_dark_boot: 0, aot 0, ESD state: 0
+[   11.855129] apple-dcp 402e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6781: IOMFB enable_backlight_gated: enabling backlight
+[   11.855344] apple-dcp 402e00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2787: brightness_changed: brightness value: 2097152
+[   11.983952] apple-dcp 402e00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2787: brightness_changed: brightness value: 2228224
+[   12.004410] apple-dcp 402e00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2787: brightness_changed: brightness value: 2359296
+[   12.035532] apple-dcp 402e00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2787: brightness_changed: brightness value: 2424832
+[   12.039305] apple-dcp 402e00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2787: brightness_changed: brightness value: 2555904
+[   12.046931] apple-dcp 402e00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2787: brightness_changed: brightness value: 2686976
+[   12.055252] apple-dcp 402e00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2787: brightness_changed: brightness value: 2818048
+[   12.063573] apple-dcp 402e00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2787: brightness_changed: brightness value: 2949120
+[   12.071957] apple-dcp 402e00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2787: brightness_changed: brightness value: 3080192
+=== GPU / G17 sanity (also covers #4519/#4522 if included) ===
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":115.4201,"p5":115.3243,"p95":115.5482,"n":5,"samples":[115.5802,115.3669,115.4201,115.4201,115.3137]},"latency_us":{"unit":"us","better":"lower","median":110.427,"p5":105.5606,"p95":115.2702,"n":10830},"submit_cpu_us":{"unit":"us","better":"lower","median":29.309,"p5":28.1954,"p95":31.726,"n":10830},"record_cpu_us":{"unit":"us","better":"lower","median":4.166,"p5":4.083,"p95":4.292,"n":10830},"gpu_us":{"unit":"us","better":"lower","median":8.291,"p5":7.833,"p95":8.708,"n":6488},"gpu_gap_us":{"unit":"us","better":"lower","median":106.584,"p5":102.875,"p95":111.375,"n":6488},"us_per_submit_timed":{"unit":"us","better":"lower","median":115.5802,"p5":115.5321,"p95":115.6765,"n":3,"samples":[115.5268,115.6872,115.5802]}},"counts":{"submits":10830},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":32.5988,"p5":32.4625,"p95":32.8225,"n":5,"samples":[32.5436,32.62,32.4423,32.8731,32.5988]},"latency_us":{"unit":"us","better":"lower","median":123.403,"p5":106.196,"p95":162.081,"n":38326},"submit_cpu_us":{"unit":"us","better":"lower","median":22.31,"p5":15.892,"p95":32.267,"n":38326},"record_cpu_us":{"unit":"us","better":"lower","median":3,"p5":2.583,"p95":6.333,"n":38326},"gpu_us":{"unit":"us","better":"lower","median":7.166,"p5":6.583,"p95":7.5,"n":23014},"gpu_gap_us":{"unit":"us","better":"lower","median":26.291,"p5":-0.625,"p95":42.25,"n":23014},"us_per_submit_timed":{"unit":"us","better":"lower","median":32.6456,"p5":32.4891,"p95":32.6494,"n":3,"samples":[32.6499,32.6456,32.4717]}},"counts":{"submits":38326},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":188.1114,"p5":187.9699,"p95":188.1114,"n":5,"samples":[187.9699,188.1114,188.1114,188.1114,187.9699]},"latency_us":{"unit":"us","better":"lower","median":747.21,"p5":717.4057,"p95":779.9828,"n":6647},"submit_cpu_us":{"unit":"us","better":"lower","median":26.142,"p5":15.558,"p95":32.8507,"n":6647},"record_cpu_us":{"unit":"us","better":"lower","median":4.291,"p5":3.042,"p95":5.458,"n":6647},"gpu_us":{"unit":"us","better":"lower","median":188.667,"p5":186,"p95":190.708,"n":3973},"gpu_gap_us":{"unit":"us","better":"lower","median":0.417,"p5":0.375,"p95":0.458,"n":3973},"us_per_submit_timed":{"unit":"us","better":"lower","median":188.8218,"p5":188.6935,"p95":188.8218,"n":3,"samples":[188.8218,188.8218,188.6792]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":11023.2576,"p5":11023.2576,"p95":11031.552,"n":5,"samples":[11031.552,11023.2576,11023.2576,11023.2576,11031.552]}},"counts":{"submits":6647},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+GPU_CLIENT_CHURN=10/10
+=== s2idle (J616s / J713 only; skipped on K114s) ===
+APPLE_PMU_RTC=rtc1
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 13:20:40 2026
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 13:20:54 2026
+S2IDLE_SUCCESS: 0 -> 2 fail=0
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":31.9448,"p5":31.7317,"p95":32.2588,"n":5,"samples":[32.3332,31.8837,31.9448,31.6937,31.9611]},"latency_us":{"unit":"us","better":"lower","median":122.407,"p5":101.2284,"p95":151.382,"n":39109},"submit_cpu_us":{"unit":"us","better":"lower","median":19.6,"p5":14.75,"p95":28.852,"n":39109},"record_cpu_us":{"unit":"us","better":"lower","median":3.017,"p5":2.792,"p95":6.184,"n":39109},"gpu_us":{"unit":"us","better":"lower","median":7.208,"p5":6.5,"p95":7.5,"n":23455},"gpu_gap_us":{"unit":"us","better":"lower","median":25.917,"p5":-0.75,"p95":42.375,"n":23455},"us_per_submit_timed":{"unit":"us","better":"lower","median":31.9326,"p5":31.8996,"p95":32.0839,"n":3,"samples":[31.8959,32.1007,31.9326]}},"counts":{"submits":39109},"status":"ok","primary":"us_per_submit"}
+=== dmesg oops/BUG/WARNING/SError/fault count ===
+0
+BATCH12_TARGETED_DONE_j616s
