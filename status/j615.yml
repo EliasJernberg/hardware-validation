@@ -294,13 +294,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-power-saver-gpu.log
     issue: https://github.com/aurora-silicon/linux/issues/4306
-    kernel: 1675a62307d2
-    note: 'on 1675a623 (no CLPC node in this DT): Power Saver CPU leg from aurora-power-budget,
-      P 4056 -> 2424 MHz, 1T P system power 13.6 -> 8.6 W; Performance = Balanced
-      caps (no High Power mode on Airs, as macOS). No GPU leg (linux#4306; the T8122
-      CLPC node + GPU cap, linux#4374/#4384, are not in this nightly)'
+    kernel: ee2e071d70a8
+    note: 'GPU leg proven on J615 with the T8122 CLPC design (closed duplicate linux#4384;
+      same design merges as linux#4374): GPU-only S8 9.8 W -> S4-S5 5.1 W, CPU+GPU
+      8.1 W; needs aurora-power-budget >= 0.1.13-10; default nightly lacks it until
+      #4374 lands'
     state: partial
   prores:
     aura: 1.0.0b19
