@@ -248,11 +248,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: asahi-nvram reads 30 variables from the nvram mtd; set startup disk + reboot
-      to macOS/recovery not run (needs a reboot window, hands on Macs without a tether)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-nvram.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. The one-shot NVRAM selection booted native macOS 27.2.1. Saved
+      Linux booted again, the persistent and effective next targets both read Aurora,
+      and the GRUB next entry was empty. boot_success=1, Enforcing, 0 failed units.
+    state: working
   perf-pmu:
     aura: 1.0.0b19
     by: RyanTheTide
