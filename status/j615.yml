@@ -62,11 +62,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-post-rebuild-sweep.log
     kernel: 1675a62307d2
-    note: 'default 1675a623 boots to the GNOME Wayland session (1 failed unit: geoclue);
-      this boot also carries the TBT5 eGPU nouveau oops (linux#4326, fix not in this
-      nightly)'
+    note: rebuilt root (J615-REBUILD 12-05 20:43 after the nvme-apple FLUSH data-loss
+      incident, NVME-DATALOSS) boots the default 1675a623 to the GNOME Wayland session,
+      0 failed units, Enforcing; hardware H.264 decode output md5 identical to the
+      pre-incident sweep
     state: working
   cam-privacy-led:
     by: RyanTheTide
