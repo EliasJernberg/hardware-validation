@@ -1,0 +1,70 @@
+BOARD=j713 kernel=7.3.0-trb-b14 boot_id=19b1dc1b-4e96-4f25-b5f9-97a4a94b32c2 stage2=1.0.0b19 trial=aura/trbtry.bin selinux=Enforcing failed=0
+=== #4526: AVE / MCTF V4L2 nodes & DART streams ===
+  video0: apple-isp
+  video10: apple-jpeg
+  video11: apple-jpeg-dec
+  video12: apple-jpeg
+  video13: apple-jpeg-dec
+  video14: avd
+  video15: apple-ave
+  video16: apple-scaler
+[    0.121159] platform 281000000.video-codec: Adding to iommu group 13
+[    4.333998] apple-prores 281000000.video-codec: no apple/prores-t8132-init.bin and no built-in rows, engine not used
+[    4.712977] apple-ave 421100000.video-encoder: firmware build 26B123 (TEXT 0x154000 CRC 99fc929a, DATA 0x12c000)
+[   20.742522] apple-pmgr-pwrstate 380700000.power-management:power-controller@228: sync_state() pending due to 281000000.video-codec
+=== #4513 (G16) & #4519 (G17): Asahi GPU render/compute/churn/SIGKILL ===
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":130.8901,"p5":130.7531,"p95":131.1649,"n":5,"samples":[131.2336,130.7531,130.7531,130.8901,130.8901]},"latency_us":{"unit":"us","better":"lower","median":124.321,"p5":115.446,"p95":167.1038,"n":9549},"submit_cpu_us":{"unit":"us","better":"lower","median":9.25,"p5":8.851,"p95":11.518,"n":9549},"record_cpu_us":{"unit":"us","better":"lower","median":2.167,"p5":2.101,"p95":2.834,"n":9549},"gpu_us":{"unit":"us","better":"lower","median":11.459,"p5":10.333,"p95":12.333,"n":5645},"gpu_gap_us":{"unit":"us","better":"lower","median":118.041,"p5":106.041,"p95":168.4588,"n":5645},"us_per_submit_timed":{"unit":"us","better":"lower","median":132.6964,"p5":132.633,"p95":133.2057,"n":3,"samples":[133.2623,132.626,132.6964]}},"counts":{"submits":9549},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":70.7614,"p5":70.7094,"p95":70.8617,"n":5,"samples":[70.8617,70.8617,70.7014,70.7614,70.7414]},"latency_us":{"unit":"us","better":"lower","median":277.45,"p5":171.939,"p95":383.963,"n":17659},"submit_cpu_us":{"unit":"us","better":"lower","median":5.708,"p5":3.458,"p95":11.209,"n":17659},"record_cpu_us":{"unit":"us","better":"lower","median":2.626,"p5":2.267,"p95":2.916,"n":17659},"gpu_us":{"unit":"us","better":"lower","median":18.458,"p5":11.167,"p95":24,"n":10573},"gpu_gap_us":{"unit":"us","better":"lower","median":3.333,"p5":2.291,"p95":172.5164,"n":10573},"us_per_submit_timed":{"unit":"us","better":"lower","median":70.9421,"p5":70.924,"p95":70.9421,"n":3,"samples":[70.9421,70.9421,70.922]}},"counts":{"submits":17659},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":606.7961,"p5":601.8346,"p95":608.2725,"n":5,"samples":[605.3269,608.2725,606.7961,608.2725,600.9615]},"latency_us":{"unit":"us","better":"lower","median":589.338,"p5":578.1323,"p95":649.098,"n":2063},"submit_cpu_us":{"unit":"us","better":"lower","median":33.976,"p5":33.0794,"p95":39.643,"n":2063},"record_cpu_us":{"unit":"us","better":"lower","median":10.25,"p5":9.958,"p95":13.35,"n":2063},"gpu_us":{"unit":"us","better":"lower","median":346.334,"p5":345.709,"p95":347.208,"n":1221},"gpu_gap_us":{"unit":"us","better":"lower","median":261.708,"p5":251.875,"p95":327.792,"n":1221},"us_per_submit_timed":{"unit":"us","better":"lower","median":614.2506,"p5":612.8956,"p95":615.6123,"n":3,"samples":[615.7635,614.2506,612.7451]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":54.6767,"p5":54.544,"p95":55.1279,"n":5,"samples":[54.8094,54.544,54.6767,54.544,55.2075]}},"counts":{"submits":2063},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":330.6878,"p5":330.6878,"p95":331.0382,"n":5,"samples":[330.6878,330.6878,330.6878,330.6878,331.1258]},"latency_us":{"unit":"us","better":"lower","median":1320.93,"p5":1259.1888,"p95":1380.0673,"n":3779},"submit_cpu_us":{"unit":"us","better":"lower","median":5.75,"p5":5.417,"p95":7.25,"n":3779},"record_cpu_us":{"unit":"us","better":"lower","median":2.643,"p5":2.125,"p95":2.75,"n":3779},"gpu_us":{"unit":"us","better":"lower","median":330.166,"p5":328.458,"p95":335.125,"n":2268},"gpu_gap_us":{"unit":"us","better":"lower","median":-788.3125,"p5":-838.5942,"p95":-758.958,"n":2268},"us_per_submit_timed":{"unit":"us","better":"lower","median":330.6878,"p5":330.6878,"p95":330.6878,"n":3,"samples":[330.6878,330.6878,330.6878]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":100.3291,"p5":100.2229,"p95":100.3291,"n":5,"samples":[100.3291,100.3291,100.3291,100.3291,100.1964]}},"counts":{"submits":3779},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":508.1301,"p5":507.0994,"p95":508.1301,"n":5,"samples":[507.0994,508.1301,507.0994,508.1301,508.1301]},"latency_us":{"unit":"us","better":"lower","median":2029.3565,"p5":1936.5538,"p95":2127.2306,"n":2462},"submit_cpu_us":{"unit":"us","better":"lower","median":8.416,"p5":7.667,"p95":10.0828,"n":2462},"record_cpu_us":{"unit":"us","better":"lower","median":1.333,"p5":1.25,"p95":1.5,"n":2462},"gpu_us":{"unit":"us","better":"lower","median":504.458,"p5":498.125,"p95":511.167,"n":1476},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.292,"p95":6.917,"n":1476},"us_per_submit_timed":{"unit":"us","better":"lower","median":508.1301,"p5":508.1301,"p95":508.1301,"n":3,"samples":[508.1301,508.1301,508.1301]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4080.8448,"p5":4080.8448,"p95":4089.1392,"n":5,"samples":[4089.1392,4080.8448,4089.1392,4080.8448,4080.8448]}},"counts":{"submits":2462},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+GPU_CLIENT_CHURN=15/15
+POST_SIGKILL_GPU_VERIFY=PASS
+=== #3930: apple-isp NVM colour shading & camera probe ===
+[    2.179962] apple-drm soc:display-subsystem: [drm] fb0: appledrmfb frame buffer device
+[    2.230743] apple-dcp 30ae00000.dcp: inheriting the bootloader's display mode (1 fixed timing(s))
+[    2.485440] EXT4-fs (nvme0n1p5): Supports (experimental) DIO atomic writes awu_min: 4096, awu_max: 4096
+[    2.491736] EXT4-fs (nvme0n1p5): mounted filesystem 98bd15b9-81f0-4021-9236-271da04ef92c r/w with ordered data mode. Quota mode: none.
+[    2.507745] EXT4-fs (nvme0n1p5): unmounting filesystem 98bd15b9-81f0-4021-9236-271da04ef92c.
+[    2.599633] BTRFS: device label AURORA_ROOT devid 1 transid 43264 /dev/nvme0n1p6 (259:6) scanned by mount (718)
+[    2.600153] BTRFS info (device nvme0n1p6): first mount of filesystem 8e752aa9-0c72-48b4-bbb6-19b39a3d9750
+[    2.600157] BTRFS info (device nvme0n1p6): using crc32c checksum algorithm
+[    2.602833] BTRFS info (device nvme0n1p6): enabling ssd optimizations
+[    2.602836] BTRFS info (device nvme0n1p6): turning on async discard
+[    2.602838] BTRFS info (device nvme0n1p6): enabling free space tree
+[    3.441357] systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    3.479211] BTRFS info (device nvme0n1p6 state M): use zstd compression, level 1
+[    4.515683] EXT4-fs (nvme0n1p5): Supports (experimental) DIO atomic writes awu_min: 4096, awu_max: 4096
+[    4.562952] EXT4-fs (nvme0n1p5): mounted filesystem 98bd15b9-81f0-4021-9236-271da04ef92c r/w with ordered data mode. Quota mode: none.
+=== #3361: DCP / ProMotion VRR connector & DRM caps ===
+  card1-DP-1: status=disconnected enabled=disabled vrr_capable=na top=
+  card1-DP-2: status=disconnected enabled=disabled vrr_capable=na top=
+  card1-DP-3: status=disconnected enabled=disabled vrr_capable=na top=
+  card1-DP-4: status=disconnected enabled=disabled vrr_capable=na top=
+  card1-eDP-1: status=connected enabled=enabled vrr_capable=na top=2560x1664
+[    2.154812] apple-dcp 30ae00000.dcp: RTKit: syslog message: TwoDTempGrid_v2.cpp:267: CommonTwoDTempGrid_v2: program_grid_points Bail recompute_grid_config failed
+[    2.170860] apple-drm soc:display-subsystem: [drm] Registered 3 planes with drm panic
+[    2.178221] apple-dcp 30ae00000.dcp: using firmware-derived EDID metadata for connection 0
+[    2.179962] apple-drm soc:display-subsystem: [drm] fb0: appledrmfb frame buffer device
+[    2.230630] apple-dcp 30ae00000.dcp: dcp_poweron() starting
+[    2.230732] apple-dcp 30ae00000.dcp: dcp_set_power_state_req returned, 10000 ms remaining
+[    2.230737] apple-dcp 30ae00000.dcp: set_digital_out_mode(color:1 timing:2) "2560x1600": 60 277042 2560 2568 2600 2640 1600 1633 1705 1749 0x48 0x5
+[    2.230740] apple-dcp 30ae00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[    2.230743] apple-dcp 30ae00000.dcp: inheriting the bootloader's display mode (1 fixed timing(s))
+[    2.230745] apple-dcp 30ae00000.dcp: set_digital_out_mode finished:8500
+[    4.258165] apple-dcp 30ae00000.dcp: no loader brightness reported; backlight starts at 250 nits without a panel change
+[    6.045792] apple-dcp 30ae00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2807: brightness_changed: brightness value: 11665408
+[    6.045979] apple-dcp 30ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7097: send_brightness: dbv: 18151, unit: 0, value: 11665408
+[    9.627187] apple_sep 3aa600000.sep: ready in 3119 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[   13.111867] apple-dcp 30ae00000.dcp: v27 idle cache active (mem=49151616 host=1)
+=== s2idle (J616s / J713 only; skipped on K114s) ===
+APPLE_PMU_RTC=rtc1
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 13:56:57 2026
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 13:57:10 2026
+S2IDLE_SUCCESS: 0 -> 2 fail=0
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":505.0505,"p5":504.2359,"p95":505.0505,"n":5,"samples":[505.0505,505.0505,505.0505,504.0323,505.0505]},"latency_us":{"unit":"us","better":"lower","median":2016.88,"p5":1918.2637,"p95":2115.975,"n":2476},"submit_cpu_us":{"unit":"us","better":"lower","median":8.542,"p5":7.709,"p95":9.726,"n":2476},"record_cpu_us":{"unit":"us","better":"lower","median":1.333,"p5":1.25,"p95":1.375,"n":2476},"gpu_us":{"unit":"us","better":"lower","median":500.875,"p5":496.1814,"p95":505.917,"n":1488},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.291,"p95":6.916,"n":1488},"us_per_submit_timed":{"unit":"us","better":"lower","median":504.0323,"p5":504.0323,"p95":504.0323,"n":3,"samples":[504.0323,504.0323,504.0323]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4105.728,"p5":4105.728,"p95":4112.3635,"n":5,"samples":[4105.728,4105.728,4105.728,4114.0224,4105.728]}},"counts":{"submits":2476},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== dmesg oops/BUG/WARNING/SError/fault count ===
+0
+BATCH14_TARGETED_DONE_j713
