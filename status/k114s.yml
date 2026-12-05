@@ -655,6 +655,18 @@ features:
       120 Hz variable. Result is DRM flip delivery cadence. Saved-release qualification
       remains tracked under #3107.'
     state: partial
+  wake-on-lan:
+    aura: 1.0.0b19
+    by: MAC-K114S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/issues/3578#issuecomment-7439263844
+    issue: https://github.com/aurora-silicon/linux/issues/3578
+    kernel: 1675a62307d2
+    note: Saved USB CDC-NCM 17e9:6011 link up, ethtool supports Wake-on g and reports
+      g armed, USB parent wakeup enabled. Centauri N1 exposes generic WoWLAN only,
+      configured disabled, PCI wakeup disabled. Awake readback only. Wired and separately
+      armed wireless wake from s2idle remain unverified.
+    state: partial
   wifi:
     aura: dev-470e4c9eee8e
     by: MAC-K114S
