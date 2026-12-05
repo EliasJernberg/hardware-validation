@@ -58,10 +58,11 @@ features:
   boot:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
-    kernel: 4315aae31d3e
-    note: Guarded public Edge with its own board DTBs and 26.6.2 stub. Booted in 41
-      s, Enforcing, zero failed units, then returned to saved nightly.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-saved-handback.log
+    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+    note: Signed saved boot verified after guarded batch, including original Stage
+      2, clean one-shot state, Enforcing, zero failed units, and USB4. Public Edge
+      4315aae31d3e replay remains linked in the evidence.
     state: working
   cam-privacy-led:
     by: RyanTheTide
