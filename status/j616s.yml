@@ -430,12 +430,13 @@ features:
   stub-272:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-readonly.log
-    issue: https://github.com/aurora-silicon/linux/issues/4155
+    evidence: https://github.com/aurora-silicon/apfs/issues/1#issuecomment-7435162184
+    issue: https://github.com/aurora-silicon/apfs/issues/1
     kernel: 1675a62307d2
-    note: The saved Linux boot reports stub 26.6.2. System firmware is 27.2 per the
-      fleet firmware inventory. The separately prepared 27.2 stub awaits staffed enrolment
-      and a validated one-shot.
+    note: Staffed December 5 Startup Options attempt ended in an APFS panic before
+      Finish Installation. Read-only comparison found an unencrypted Data volume on
+      the Linux-created 27.2 stub. Saved 26.6.2 Aurora boot returned. UPGRADE-FLOW
+      owns the stub-format correction and successful 27.2 boot is outstanding.
     state: partial
   tb-display-tunnel:
     aura: 1.0.0b19
