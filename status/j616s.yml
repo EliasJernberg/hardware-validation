@@ -72,10 +72,11 @@ features:
   camera:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
-    kernel: 4315aae31d3e
-    note: Guarded public Edge on stub 26.6.2. Apple ISP captured 30 NV12 frames at
-      1920x1080 to fakesink.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-camera-stock-noise-control.log
+    kernel: 1675a62307d2
+    note: Stock apple-isp delivered 450/450 NV12 1920x1080 frames across three starts
+      at 29.991–30.038 fps, no ISP/DART failures. Aggregate luma baseline recorded
+      for incoming MLVNR qualification.
     state: working
   center-stage:
     aura: 1.0.0b19
