@@ -40,11 +40,19 @@ features:
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/compute/7003644
     kernel: 1675a62307d2
-    note: Signed Fedora 45 Testing Mesa 26.3.0-39. Dec 5 Geekbench 6.7.1 Vulkan 193829
+    note: 'Signed Fedora 45 Testing Mesa 26.3.0-39. Dec 5 Geekbench 6.7.1 Vulkan 193829
       and OpenCL 49367, both 8/8 at default memlock and ICD. Nov 23 native macOS 27.0
       Metal scored 117265 on this unit. Vulkan reached 1.653x aggregate and led in
       7/8 workloads. Metal https://browser.geekbench.com/v6/compute/6987964 . OpenCL
-      https://browser.geekbench.com/v6/compute/7003648 . Log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-signed-mesa-geekbench.log
+      https://browser.geekbench.com/v6/compute/6987964 / https://browser.geekbench.com/v6/compute/7003648
+      . Log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-signed-mesa-geekbench.log
+      . Borealis Mesa aurora-wip (18 M3/M4 perf PRs #1660-#1697): cumulative 90b28eb6
+      gpubench-vk 29/29 pass (render.mdi 11.60x, compute.cull_mdi 10.35x, render.postfx
+      5.96x, compute.stereo 5.80x, render.msaa_merge 4.24x, render.bindless_ubo 4.04x
+      vs morning baseline) + gpubench-rt-vk (rt.rays coherent 1170.2 Mrays/s, incoherent
+      863.5 Mrays/s, rt.scene medium 295.9 fps / 1378.4 Mrays/s CRC 7242d0b0, rt.asupdate
+      207 refit 449.7 us CRC ee765372); exact-head #1692/#1695/#1696/#1697 ABBA +
+      rq.stress (100M+ rays each) PASS, 0 GPU faults. https://github.com/aurora-silicon/mesa/pull/1695'
     state: working
   bluetooth:
     aura: 1.0.0b19
