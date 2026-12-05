@@ -90,10 +90,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: every cluster reaches >= 95 % of cpuinfo_max under 1-core load and drops
-      at idle (P 3204, E 2424 MHz)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/eaa6727bee4c2706036dd549f46f40457cb7559f/evidence/j413/20261205-m2-cpu-perf-memory-150931.txt
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Stock Balanced, AC: ACC status E/P 2424/3204 MHz loaded and 600/660 MHz
+      settled idle. Four P workers measured 3140–3142 MHz per-core median (dependent
+      adds); 16 KiB pages; live CLPC Low Power property 1960 MHz.'
     state: working
   cpuidle:
     aura: 1.0.0b19
