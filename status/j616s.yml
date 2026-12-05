@@ -56,12 +56,11 @@ features:
     state: working
   boot:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: default 1675a623 boots to the GNOME Wayland session, 0 failed units, next_entry
-      empty, Enforcing
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
+    kernel: 4315aae31d3e
+    note: Guarded public Edge with its own board DTBs and 26.6.2 stub. Booted in 41
+      s, Enforcing, zero failed units, then returned to saved nightly.
     state: working
   cam-privacy-led:
     by: RyanTheTide
