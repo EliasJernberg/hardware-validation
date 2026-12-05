@@ -525,14 +525,14 @@ features:
   tb-display-tunnel:
     aura: 1.0.0b19
     by: MAC-K114S
-    date: '2026-12-05'
+    date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-msi-tunnel-hdr.log
     issue: https://github.com/aurora-silicon/linux/issues/4471
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: Saved EG02-tunneled MSI at 2560x1440 280 Hz used DSC and 10-bit BT.2020
-      full-range PQ. Highlights clipped and saturated colors shifted. Separate batch8
-      21529f5aec8d with Aura b19 recorded a 280 Hz modeset on the same DCP with DSC
-      disabled. Paired HDR colorimetry and native DP Alt Mode remain open. https://github.com/aurora-silicon/linux/issues/4471#issuecomment-7437676249
+      PQ with clipping and color shifts. Separate batch8 21529f5aec8d/Aura b19 held
+      280 Hz with DSC disabled. Saved 00:25 check reproduced DP2X admission -ENODEV
+      on DP-6. Native DP Alt Mode and paired candidate HDR remain open. https://github.com/aurora-silicon/linux/pull/4475#issuecomment-7438736478
     state: partial
   tb5:
     aura: 1.0.0b19
