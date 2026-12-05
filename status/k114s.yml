@@ -164,12 +164,14 @@ features:
       tone. Need a known loopback cable and HDMI/multichannel sink.
     state: untested
   ext-display:
-    aura: 1.0.0b19
+    aura: dev-90b2157ae49d
+    by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
-    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
-    note: Stub 27.2. Guarded public Edge, Acer DP-2 enabled at 1920x1080 before and
-      after PMU RTC s2idle.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge-43600d85.log
+    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
+    note: Apple DCP DP-2 1920x1080 and tunneled DP-6 2560x1440 enabled before and
+      after PMU RTC s2idle. Nouveau added a third external output on the EG02. Native
+      HDMI remains untested.
     state: working
   ext-display-max:
     by: RyanTheTide
