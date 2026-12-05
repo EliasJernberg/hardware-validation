@@ -132,12 +132,11 @@ features:
     state: broken
   display:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: eDP-1 connected and enabled at its native mode; apple-panel-bl write 500/1000
-      taken and restored
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
+    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
+    note: Stub 27.2. Guarded public Edge, eDP-1 enabled at 3024x1986, all five DCPs
+      bound, no handoff errors. eDP and DP-2 recovered after PMU RTC s2idle.
     state: working
   display-audio:
     aura: 1.0.0b19
