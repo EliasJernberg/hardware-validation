@@ -314,12 +314,14 @@ features:
     state: working
   nvme:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-e8fed796.log
-    kernel: e8fed796ab67
-    note: Released Edge boot 9cd45c69. Verified stock NVMe FUA=0 and flush_interval=0
-      before the two resumed s2idle cycles. Saved return has five zero Btrfs counters.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-854a-platform.log
+    kernel: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+    note: Signed saved Nightly .2 boot 92a773d3. 8 MiB direct write plus fsync to
+      a temporary NVMe-backed Btrfs file and bit-exact direct readback. Five device
+      error counters stayed zero and fixture removal verified. Published Edge 854a9a065827
+      also read back FUA=0 and flush_interval=0.
     state: working
   nvram:
     aura: 1.0.0b19
