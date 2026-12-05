@@ -1,0 +1,11 @@
+Mac mini M2 (J473, T8112) — Linux #4505 device-tree predicate and boot-condition check
+Date: 2026-12-05
+Source: https://github.com/aurora-silicon/linux/pull/4505#issuecomment-7437572785
+PR head: 9d4b4013e7f83eae17668e8f822759edb59efeff
+Installed kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge, Fedora 45 ARM64
+Exact script SHA-256, touchid-setup-needed: ec08abaa232c7f5235773ffac5e465c9a07ab507d929a7a81e462cb75be3871b
+Exact script SHA-256, aurora-touchid-setup: ebc0ba6dc5869c07562136065c029e0381b9443c74051eb071c64e1dff1a99cc
+
+PASS: shell boot condition returned 0 for live /sys/firmware/devicetree/base and for live /proc/device-tree through its symlink. The synthetic no-SEP input returned 1.
+PASS: Python sep_present() returned true on the live tree and false on the synthetic no-SEP tree.
+Scope: read-only execution against the running saved kernel, zero reboots, Enforcing and zero failed units. The no-SEP check used a fixture; this row does not establish a native SEP-absent J704 boot or Touch ID enrollment.
