@@ -147,15 +147,15 @@ features:
     state: broken
   display:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-K114S
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/linux/issues/4453
     issue: https://github.com/aurora-silicon/linux/issues/4453
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Internal eDP and DP-2 active. On eDP, 32/32 atomic commits passed.
-      Opaque AR24 passed; advertised XR24/XB24 incorrectly let the X byte control
-      blending (0, 255, mixed produced distinct CRCs). GDM and saved kernel restored,
-      0 kernel errors, AVCs or failed units during the qualified row.
+    note: 'Stub 27.2. Prior eDP test passed 32/32 commits. AR24 controls passed, and
+      the X byte changed XR24/XB24 blend CRCs. Live saved recheck detected XR24/XB24/XR30
+      in primary IN_FORMATS and active XR30 scanout with GDM healthy. Exact #4507
+      trial pending. https://github.com/aurora-silicon/linux/pull/4507#issuecomment-7437500057'
     state: partial
   display-audio:
     aura: 1.0.0b19
