@@ -1,0 +1,61 @@
+=== BATCH32 TARGETED (j700) ===
+UNAME=7.3.0-trb-b32
+MODEL=Apple MacBook Neo
+BOOT_ID=e0ef41ba-bc2e-46ce-a073-198bd093de14
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4592 apple_sep Touch ID & xART ---
+[    7.420427] apple_sep 282600000.sep: sbio: lock state of user 1000 is 0x0208 (lockout clear: unlock-token)
+[    7.420504] apple_sep 282600000.sep: scrd: cold-match credential established true (2 live)
+[    7.420571] apple_sep 282600000.sep: sbio: identity count 2 after Catacomb restore with sensor registered
+[    7.420576] apple_sep 282600000.sep: sbio: cold restore candidate ready; waiting for device-view proof
+[    7.439386] apple_sep 282600000.sep: sbio: registering sensor at bring-up stage 0
+[    7.439771] apple_sep 282600000.sep: sbio: the enclave's biometric device list changed
+[    7.466053] apple_sep 282600000.sep: sbio: identity count 2 after sensor serial registration
+[    7.578979] apple_sep 282600000.sep: sbio: identity count 2 after device-view synchronisation
+[    7.578988] apple_sep 282600000.sep: sbio: device-view identity count Some(2), restore-ready before proof false
+[    7.579117] apple_sep 282600000.sep: Touch ID: restored 2 enrolled identity/identities; enrolment survived reboot
+[    7.579119] apple_sep 282600000.sep: sbio: restore-ready after device-view proof true
+[    7.579227] apple_sep 282600000.sep: sbio: protected unlock for user 1000: set=enabled, effective=enabled, admits an unlock match true
+[    7.579844] apple_sep 282600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 1
+[    7.579849] apple_sep 282600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[    7.579850] apple_sep 282600000.sep: Touch ID: unlock preflight gate passed for user 1000
+[    7.580052] apple-mesa spi1.0: sep sensor: data-ready IRQ 176 configured for interrupt capture
+[    7.580056] apple_sep 282600000.sep: sensor: data-ready interrupt configured
+[    7.593854] apple_sep 282600000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+[    7.593926] apple_sep 282600000.sep: scrd: cold-match credential established true (3 live)
+[    7.729040] apple_sep 282600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+--- #4595 drm/asahi G16 GPU stress (j616s + j713 primary, j700 non-regression) ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":143.4309,"p5":143.4309,"p95":143.6452,"n":5,"samples":[143.4309,143.5132,143.4309,143.6782,143.4309]},"latency_us":{"unit":"us","better":"lower","median":138.528,"p5":134.0695,"p95":153.5245,"n":8711},"submit_cpu_us":{"unit":"us","better":"lower","median":15.018,"p5":14.625,"p95":15.6665,"n":8711},"record_cpu_us":{"unit":"us","better":"lower","median":3.6,"p5":3.541,"p95":3.708,"n":8711},"gpu_us":{"unit":"us","better":"lower","median":2.417,"p5":2.375,"p95":37.833,"n":4353},"gpu_gap_us":{"unit":"us","better":"lower","median":168.625,"p5":128.525,"p95":187.0164,"n":4353},"us_per_submit_timed":{"unit":"us","better":"lower","median":171.1157,"p5":170.8001,"p95":174.6746,"n":3,"samples":[175.07,171.1157,170.765]}},"counts":{"submits":8711},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":40.4924,"p5":40.4649,"p95":40.7074,"n":5,"samples":[40.591,40.7365,40.4596,40.4924,40.4858]},"latency_us":{"unit":"us","better":"lower","median":157.296,"p5":147.8781,"p95":167.6298,"n":30824},"submit_cpu_us":{"unit":"us","better":"lower","median":14.25,"p5":12.875,"p95":18.8476,"n":30824},"record_cpu_us":{"unit":"us","better":"lower","median":4,"p5":3.584,"p95":6.792,"n":30824},"gpu_us":{"unit":"us","better":"lower","median":2.417,"p5":2.375,"p95":149.9078,"n":12545},"gpu_gap_us":{"unit":"us","better":"lower","median":10.291,"p5":1.667,"p95":169.8338,"n":12545},"us_per_submit_timed":{"unit":"us","better":"lower","median":59.7657,"p5":59.663,"p95":59.9205,"n":3,"samples":[59.9377,59.6516,59.7657]}},"counts":{"submits":30824},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":530.7856,"p5":530.7856,"p95":531.689,"n":5,"samples":[530.7856,530.7856,531.9149,530.7856,530.7856]},"latency_us":{"unit":"us","better":"lower","median":2114.673,"p5":2095.6636,"p95":2131.7654,"n":2354},"submit_cpu_us":{"unit":"us","better":"lower","median":25.3085,"p5":24.059,"p95":41.951,"n":2354},"record_cpu_us":{"unit":"us","better":"lower","median":8.5915,"p5":6.435,"p95":11.333,"n":2354},"gpu_us":{"unit":"us","better":"lower","median":561.3545,"p5":559.916,"p95":562.8442,"n":1336},"gpu_gap_us":{"unit":"us","better":"lower","median":-1522.521,"p5":-1574.8545,"p95":-1476.667,"n":1336},"us_per_submit_timed":{"unit":"us","better":"lower","median":561.7978,"p5":560.6641,"p95":561.7978,"n":3,"samples":[560.5381,561.7978,561.7978]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":62.5066,"p5":62.4004,"p95":62.5066,"n":5,"samples":[62.5066,62.5066,62.3739,62.5066,62.5066]}},"counts":{"submits":2354},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":718.3908,"p5":718.3908,"p95":720.047,"n":5,"samples":[718.3908,718.3908,720.4611,718.3908,718.3908]},"latency_us":{"unit":"us","better":"lower","median":2871.059,"p5":2855.3307,"p95":2889.3713,"n":1739},"submit_cpu_us":{"unit":"us","better":"lower","median":27.018,"p5":17.042,"p95":29.189,"n":1739},"record_cpu_us":{"unit":"us","better":"lower","median":5.292,"p5":3.291,"p95":5.875,"n":1739},"gpu_us":{"unit":"us","better":"lower","median":722.125,"p5":714.8996,"p95":737.9754,"n":1033},"gpu_gap_us":{"unit":"us","better":"lower","median":1.917,"p5":1.875,"p95":2,"n":1033},"us_per_submit_timed":{"unit":"us","better":"lower","median":726.7442,"p5":724.8483,"p95":726.7442,"n":3,"samples":[724.6377,726.7442,726.7442]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":2886.4512,"p5":2879.8157,"p95":2886.4512,"n":5,"samples":[2886.4512,2886.4512,2878.1568,2886.4512,2886.4512]}},"counts":{"submits":1739},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_RC=r1:0,r2:0,c1:0
+CONCURRENT_CRC=VALID
+GPU_CLIENT_CHURN=12/12
+DMESG_FAULT_DELTA=0
+--- #4594 drm/apple backlight & S2R restore + 2x s2idle ---
+total 0
+drwxr-xr-x.  2 root root 0 Dec  6 06:58 .
+drwxr-xr-x. 79 root root 0 Dec  6 06:58 ..
+lrwxrwxrwx.  1 root root 0 Dec  6 06:58 apple-panel-bl -> ../../devices/platform/soc/412e00000.dcp/backlight/apple-panel-bl
+  BL apple-panel-bl: brightness=1 max=525
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc0)
+[    5.106114] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6294: send_brightness: dbv: 1398, unit: 0, value: 5898240
+[    5.122639] apple-dcp 412e00000.dcp: RTKit: syslog message: peDCP_H17P_int.cpp:1199: brightness_changed: brightness value: 5570560
+[    5.122806] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6294: send_brightness: dbv: 1378, unit: 0, value: 5570560
+[    5.139879] apple-dcp 412e00000.dcp: RTKit: syslog message: peDCP_H17P_int.cpp:1199: brightness_changed: brightness value: 5242880
+[    5.139935] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6294: send_brightness: dbv: 1358, unit: 0, value: 5242880
+[    5.156559] apple-dcp 412e00000.dcp: RTKit: syslog message: peDCP_H17P_int.cpp:1199: brightness_changed: brightness value: 4915200
+[    5.156743] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6294: send_brightness: dbv: 1335, unit: 0, value: 4915200
+[    5.173644] apple-dcp 412e00000.dcp: RTKit: syslog message: peDCP_H17P_int.cpp:1199: brightness_changed: brightness value: 4587520
+[    5.173842] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6294: send_brightness: dbv: 1312, unit: 0, value: 4587520
+[    5.191647] apple-dcp 412e00000.dcp: RTKit: syslog message: peDCP_H17P_int.cpp:1199: brightness_changed: brightness value: 4194304
+[    5.191832] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6294: send_brightness: dbv: 1280, unit: 0, value: 4194304
+[    5.210483] apple-dcp 412e00000.dcp: RTKit: syslog message: peDCP_H17P_int.cpp:1199: brightness_changed: brightness value: 3866624
+[    5.228736] apple-dcp 412e00000.dcp: RTKit: syslog message: peDCP_H17P_int.cpp:1199: brightness_changed: brightness value: 3538944
+[   59.757227] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6681: IOMFB enable_backlight_gated: enable: 0
+[   59.757284] apple-dcp 412e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6718: enable_backlight_gated: enable: 0, skip backlight dark_boot: 1, is_dark_boot: 0, aot 0, ESD state: 0
+--- kernel err summary ---
+-- No entries --
+=== BATCH32 TARGETED DONE (j700) ===
