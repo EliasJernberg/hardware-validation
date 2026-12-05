@@ -342,11 +342,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log
     kernel: 1675a62307d2
-    note: 'ethtool: Supports Wake-on g, Wake-on g armed; magic-packet wake from sleep
-      not run'
-    state: untested
+    note: magic packet from another host wakes s2idle ~1 s after it is sent (tg3 end0
+      Wake-on g; wake IRQ = PCIe PME of the NIC's root port; 120 s RTC fallback never
+      fired)
+    state: working
   wifi:
     aura: 1.0.0b18
     by: RyanTheTide
