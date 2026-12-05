@@ -36,7 +36,10 @@ features:
       Guarded comparison control d0684a0604a0 with its own DTB and saved command line:
       16/16 verified gpubench CRCs, zero GPU faults or AVCs. Triangle depth 4 on CPU
       4 submit CPU 20.1 / 24.7 µs, GPU gap 219.2 / 234.2 µs. Matched perf shows 44.24%
-      in SUBMIT and 7.27% in VM status checks. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7432849964'
+      in SUBMIT and 7.27% in VM status checks. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7432849964
+      Signed d0684a06 paired Linux control delivered 16/16 gpubench render CRCs with
+      triangle submit 20.125/24.666 µs. J473 native Metal comparison awaits the attended
+      native slot. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7432849964'
     state: working
   bluetooth:
     aura: 1.0.0b19
@@ -151,7 +154,10 @@ features:
     kernel: 1675a62307d2
     note: 'Borealis G14G B0 (fw 27.2): default Mesa d4ad4a4dce + aurora-wip + mesa#1654/#1657
       (merged) + #1655/#1665 gpubench VK/GL, vkQuake 1.37, GB6 Vulkan, stress, and
-      736/736 indirect + compute CTS PASS, 0 GPU faults'
+      736/736 indirect + compute CTS PASS, 0 GPU faults The signed d0684a06 control
+      passed 16/16 gpubench CRCs and 69 selected Vulkan CTS cases (24 unsupported);
+      zero GPU faults or SELinux denials. The native same-mini Metal reference is
+      pending. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7432849964'
     state: working
   hdmi-cec:
     aura: 1.0.0b19
