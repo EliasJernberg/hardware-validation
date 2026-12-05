@@ -322,12 +322,13 @@ features:
     aura: 1.0.0b19
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/linux/pull/4430#issuecomment-7432928594
+    issue: https://github.com/aurora-silicon/linux/pull/4430
     kernel: 1675a62307d2
-    note: Signed saved decoder passed 20 synthetic RAW frames with repeatable RGP6
-      bytes (evidence/j616s/20261205-mac-j616s-stock-prores-raw.log). Separate A/B
-      with exact f8c6930a7b79 module reduced empty LAST, EOS and decoder sequence
-      test failures from 7 to 0. No SError, DART fault or kernel warning.
-    state: working
+    note: Stock RAW 20/20 repeat verified alongside existing encode/decode. Saved
+      stock leaks empty LAST metadata, omits EOS on both encoder drain paths and keeps
+      decoder sequence across restart (7 failures). Candidate f8c6930a corrected all
+      seven; recheck on a signed release containing the fix.
+    state: partial
   reboot:
     aura: 1.0.0b19
     by: RyanTheTide
