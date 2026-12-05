@@ -1,0 +1,21 @@
+# TEST-ROWS-B linux-batch34 Manifest
+# Generated: 2026-12-06T07:17:43+11:00
+# Worktree:  /Volumes/AuroraS500/work/linux/TEST-ROWS-B/linux-batch34
+# Base:      aurora/main 9ee491af9d2782a319d0a4e55d2dda6cf9db8486
+# Final HEAD: cd7bb688275fe8e9e0e21a264449041629c5524c
+# Included:  2 PRs (4604 2236)
+# Skipped:   0 PRs
+
+MAIN_SHA=9ee491af9d2782a319d0a4e55d2dda6cf9db8486
+FINAL_HEAD=cd7bb688275fe8e9e0e21a264449041629c5524c
+
+## Included PRs (merge order)
+1. PR #4604 | state OPEN | head ec697fee21c2c48318574ebbc7a11514f64f26f3 | mb eb6a409156a6 | merge 97e204818c72 | blobs 5/6 | drm/asahi: g17: wake queue creators on QoS/render-ID release and avoid self-wake
+2. PR #2236 | state OPEN | head e89ad368f4cf534e24477a25433169c2543d5606 | mb 0abc2f385e54 | merge cd7bb688275f | blobs 0/1 | arm64: dts: apple: t8132-j773g: the headphone jack
+
+## Scan Notes
+- PR #4578 (1cf9a4666093): already MERGED into aurora/main (skipped)
+- PR #4603 (ff1e9e3dfcab): active CHANGES_REQUESTED by RyanTheTide (skipped)
+- PR #4604 (ec697fee21c2): brand-new, MERGEABLE, satchlj+App DOUBLE-APPROVED@HEAD (included above)
+- PR #4192 (2de1fa8d684e): freshly rebased & MERGEABLE, awaiting approval (skipped for now)
+- PR #3721 (98cef721f703): still CONFLICTING on GitHub (not rebased)

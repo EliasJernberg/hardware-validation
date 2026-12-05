@@ -1,0 +1,30 @@
+=== BATCH34 TARGETED (j713) ===
+UNAME=7.3.0-trb-b34
+MODEL=Apple MacBook Air (13-inch, M4, 2025)
+BOOT_ID=3e7700ab-e191-4471-a216-f69303338d1a
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4604 drm/asahi g17 queue-creator wake + QoS/render-ID churn ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":128.866,"p5":128.0875,"p95":128.9857,"n":5,"samples":[128.999,128.9324,128.667,128.866,127.9427]},"latency_us":{"unit":"us","better":"lower","median":121.363,"p5":114.988,"p95":164.4072,"n":9714},"submit_cpu_us":{"unit":"us","better":"lower","median":8.709,"p5":8.334,"p95":14.9424,"n":9714},"record_cpu_us":{"unit":"us","better":"lower","median":2.084,"p5":2.041,"p95":4.417,"n":9714},"gpu_us":{"unit":"us","better":"lower","median":11.292,"p5":10.166,"p95":12.084,"n":5848},"gpu_gap_us":{"unit":"us","better":"lower","median":111.417,"p5":105.3333,"p95":167.625,"n":5848},"us_per_submit_timed":{"unit":"us","better":"lower","median":128.5347,"p5":127.6494,"p95":128.6538,"n":3,"samples":[128.5347,128.667,127.551]}},"counts":{"submits":9714},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":70.4821,"p5":70.4344,"p95":70.5338,"n":5,"samples":[70.4821,70.502,70.4225,70.5418,70.4821]},"latency_us":{"unit":"us","better":"lower","median":277.325,"p5":169.2889,"p95":382.546,"n":17734},"submit_cpu_us":{"unit":"us","better":"lower","median":5.209,"p5":3.208,"p95":10.518,"n":17734},"record_cpu_us":{"unit":"us","better":"lower","median":2.583,"p5":2.208,"p95":2.792,"n":17734},"gpu_us":{"unit":"us","better":"lower","median":18.25,"p5":10.833,"p95":23.667,"n":10633},"gpu_gap_us":{"unit":"us","better":"lower","median":3,"p5":2.167,"p95":172.3084,"n":10633},"us_per_submit_timed":{"unit":"us","better":"lower","median":70.5219,"p5":70.4861,"p95":70.5936,"n":3,"samples":[70.5219,70.6015,70.4821]}},"counts":{"submits":17734},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":330.6878,"p5":330.6878,"p95":330.6878,"n":5,"samples":[330.6878,330.6878,330.6878,330.6878,330.6878]},"latency_us":{"unit":"us","better":"lower","median":1320.646,"p5":1259.3057,"p95":1379.7332,"n":3780},"submit_cpu_us":{"unit":"us","better":"lower","median":5.25,"p5":5.041,"p95":6.102,"n":3780},"record_cpu_us":{"unit":"us","better":"lower","median":2.583,"p5":2.541,"p95":2.667,"n":3780},"gpu_us":{"unit":"us","better":"lower","median":330.4375,"p5":328.4583,"p95":334.958,"n":2268},"gpu_gap_us":{"unit":"us","better":"lower","median":-780.354,"p5":-834.8732,"p95":-758,"n":2268},"us_per_submit_timed":{"unit":"us","better":"lower","median":330.6878,"p5":330.6878,"p95":330.6878,"n":3,"samples":[330.6878,330.6878,330.6878]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":100.3291,"p5":100.3291,"p95":100.3291,"n":5,"samples":[100.3291,100.3291,100.3291,100.3291,100.3291]}},"counts":{"submits":3780},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":506.0729,"p5":505.0505,"p95":506.0729,"n":5,"samples":[506.0729,505.0505,506.0729,506.0729,505.0505]},"latency_us":{"unit":"us","better":"lower","median":2020.002,"p5":1922.624,"p95":2122.4754,"n":2472},"submit_cpu_us":{"unit":"us","better":"lower","median":8.584,"p5":7.833,"p95":10,"n":2472},"record_cpu_us":{"unit":"us","better":"lower","median":1.333,"p5":1.25,"p95":1.375,"n":2472},"gpu_us":{"unit":"us","better":"lower","median":502.5,"p5":495.834,"p95":510.292,"n":1481},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.25,"p95":6.917,"n":1481},"us_per_submit_timed":{"unit":"us","better":"lower","median":506.0729,"p5":506.0729,"p95":506.9967,"n":3,"samples":[507.0994,506.0729,506.0729]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4097.4336,"p5":4097.4336,"p95":4105.728,"n":5,"samples":[4097.4336,4105.728,4097.4336,4097.4336,4105.728]}},"counts":{"submits":2472},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_6WAY_FAIL=0 CRC_OK=3/3
+GPU_QUEUE_CHURN=25/25
+DMESG_FAULT_DELTA=0
+--- #2236 t8132 audio/DT sanity + 2x RTC s2idle ---
+**** List of PLAYBACK Hardware Devices ****
+card 1: AppleJack [MacBook Air J713 Jack], device 0: Primary (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 2: AppleJ713 [MacBook Air J713], device 1: Secondary (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 8: USBC [Apple USB-C DisplayPort], device 0: Apple USB-C DisplayPort [Apple USB-C DisplayPort]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+--- kernel err summary ---
+[    2.184856] aurora kernel: apple-dcp 30ae00000.dcp: AFK[ep:20]: failed to extract init props: -2
+[    2.207520] aurora kernel: apple-dcp 30ae00000.dcp: unsupported DFB layout 2560x1664 format=0x62336138 compression=3 (-22)
+=== BATCH34 TARGETED DONE (j713) ===
