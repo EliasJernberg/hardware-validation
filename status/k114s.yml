@@ -539,8 +539,9 @@ features:
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: Saved EG02-tunneled MSI at 2560x1440 280 Hz used DSC and 10-bit BT.2020
       PQ with clipping and color shifts. Separate batch8 21529f5aec8d/Aura b19 held
-      280 Hz with DSC disabled. Saved 00:25 check reproduced DP2X admission -ENODEV
-      on DP-6. Native DP Alt Mode and paired candidate HDR remain open. https://github.com/aurora-silicon/linux/pull/4475#issuecomment-7438736478
+      280 Hz with DSC disabled. Saved awake SDR DP-6 link was Good, with active CRTC
+      and DP2X admission -ENODEV. Native DP Alt Mode and paired candidate HDR remain
+      open. https://github.com/aurora-silicon/linux/pull/4475#issuecomment-7438939158
     state: partial
   tb5:
     aura: 1.0.0b19
