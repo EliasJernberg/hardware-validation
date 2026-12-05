@@ -1,0 +1,6 @@
+J616s M4 Pro, G16S B1. Author-reported Aurora Lily #82 exact-head model benchmark.
+Source 8b8208f88679228c014f7f990f40cf4286bb322a, parent control 4712257f03bbc211bb1b9f4752dbe38ee5664ac1. Linux 7.3.0-1-41-ARCH and Borealis 26.3.0-devel 932669a560f.
+Qwen4-35B-A3B-UD-IQ4_NL, 512-token prefill and 64-token decode. Three interleaved runs per arm and each of two settings. Reported greedy decode digest 70c258ccd8e3fb55 matched across all 12 runs. No new kernel errors or failed units reported.
+With drafts disabled, median prefill moved from 391.3 to 454.1 tokens/s and decode from 51.9 to 56.8. With two drafts, the medians moved from 389.3 to 452.1 and 68.2 to 78.9 respectively.
+Scope is the author-reported G16S run for this model. It does not establish the optional-Float16 compatibility or broader numerical range of the decode shader.
+https://github.com/aurora-silicon/aurora-lily/pull/82
