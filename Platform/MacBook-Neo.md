@@ -53,14 +53,13 @@
 | NFC (Stockholm, Apple Pay controller on SPMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-nfc-nvram.log) |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19558775) |
-| Geekbench 6 GPU (Vulkan + OpenCL) | [⚠️](https://browser.geekbench.com/v6/compute/7003192) |
+| Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7005476) |
 
-40 of 48 applicable cells working (0 not applicable).
+41 of 48 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
 - ⚠️ **j700** On the 27.2 stub (stub + system firmware upgraded): stub + system fw 26.6.2; revive pending (DFU host role fix) (https://github.com/aurora-silicon/aurora-installer/pull/238)
 - ⚠️ **j700** Mic hardware disconnect on lid close (capture recovers on open): hardware cut works (jack follows lid, closed capture = silence); mic still listed in settings while closed (speakerguardd#352) (https://github.com/aurora-silicon/speakerguardd/issues/352)
 - ⚠️ **j700** Hardware scaler / colour converter (M2M): EDGE re-test: hardware downscale correct (40.2 dB vs lanczos, v4l2video14convert works); generic v4l2convert grabs apple-ave-mctf (linux#4318) (https://github.com/aurora-silicon/linux/issues/4318)
-- ⚠️ **j700** Geekbench 6 GPU (Vulkan + OpenCL): GB 6.7.1 Vulkan PASS on Borealis G17P B1 (Mesa d4ad4a4dce, Metal ref 31172 / 6988004); no OpenCL ICD installed on default image (https://browser.geekbench.com/v6/compute/7003192)
 
