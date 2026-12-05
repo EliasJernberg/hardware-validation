@@ -310,13 +310,12 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/phone-data-path.txt
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/typec-three-ports.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'iPhone on a USB-C port: xHCI registers (480M root hub plus 10000M root
-      hub), the phone enumerates at 05ac:12a8, idevicepair validate succeeds and ideviceinfo
-      reads it; ipheth creates enu1c4i2 with the hotspot off. Without an attached
-      data-role partner no host is registered, which is why a charger-only cable shows
-      no bus'
+    note: 'all three Type-C ports work with an iPhone: Left-rear (ATC1, usb@40a280000),
+      Left-front (ATC0, usb@402280000) and Right (ATC3, usb@41a280000) each register
+      their host and enumerate the phone, and the pairing survives moving the cable.
+      No host exists when nothing with a data role is attached'
     state: working
   video:
     aura: 1.0.0b19
