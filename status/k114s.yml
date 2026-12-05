@@ -386,14 +386,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4447
+    evidence: https://github.com/aurora-silicon/linux/issues/4447#issuecomment-7434240761
     issue: https://github.com/aurora-silicon/linux/issues/4447
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Same saved-default 20-second apple-pmu-rtc fixture passed in
-      22 seconds at 18:05, then rebooted at 18:25 during a second control run. d0684a06/Aura
-      231d59c1 also rebooted during the test. Default returned with Enforcing and
-      zero failed units. Reset cause unknown. Stage 2-only comparison stopped before
-      arming.
+    note: Stub 27.2. Saved 20-second PMU RTC suspend passed once and rebooted on repeat.
+      Awake rtc1 alarm advanced SPMI macsmc-rtc IRQ 104 by one, while the rtc1 userspace
+      wait timed out. Boot and suspend counters stayed unchanged in the awake test
+      and the alarm was cleared. Reset cause remains open.
     state: partial
   scaler:
     aura: 1.0.0b19
