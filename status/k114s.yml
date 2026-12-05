@@ -118,10 +118,14 @@ features:
       in the DT'
     state: broken
   deep-sleep:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: nightly 1675a623 offers mem_sleep=[s2idle] only (no deep state enabled yet)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-camera-sleep.log
+    issue: https://github.com/aurora-silicon/linux/issues/4397
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. Default mem_sleep=[s2idle]; selecting deep returns EINVAL. No
+      deep suspend can start.
+    state: broken
   display:
     aura: 1.0.0b19
     by: RyanTheTide
