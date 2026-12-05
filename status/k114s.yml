@@ -382,12 +382,15 @@ features:
     state: partial
   s2idle:
     aura: 1.0.0b19
+    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
-    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
-    note: Stub 27.2. Guarded public Edge, apple-pmu-rtc by name with a 14 s alarm.
-      Same boot after 16 s, success +1 and failure +0. eDP and DP-2 recovered. Wi-Fi
-      gateway responded on retry.
+    evidence: https://github.com/aurora-silicon/linux/issues/4447
+    issue: https://github.com/aurora-silicon/linux/issues/4447
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Stub 27.2. Saved default passed named apple-pmu-rtc with a 20-second alarm,
+      22 seconds elapsed, success +1 and failure +0, same boot, displays and Wi-Fi
+      recovered. Guarded d0684a06/Aura 231d59c1 rebooted during the candidate test
+      before the fixture completed. Candidate triage #4447.'
     state: working
   scaler:
     aura: 1.0.0b19
