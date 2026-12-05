@@ -121,14 +121,14 @@ features:
       ciphertext bit-exact vs aes-ce, decrypt round trip OK'
     state: working
   deep-sleep:
-    aura: 70d844e3e3c0
+    aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7432490144
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: e7109a0e77bd
-    note: December 3 receipt. One deep cycle worked; USB-C Right controller 392280000.usb
-      returned -110 and later attempts aborted at prepare. Saved-nightly PMU RTC replay
-      is queued with tether standby.
+    kernel: 1675a62307d2
+    note: Stub 26.6.2, Apple PMU RTC 14 s x3. One wake succeeded, then 392280000.usb
+      soft reset timed out (-110), the USB4 peer disappeared and the next two cycles
+      failed at prepare. A plain saved reboot restored the peer.
     state: partial
   display:
     aura: 1.0.0b19
