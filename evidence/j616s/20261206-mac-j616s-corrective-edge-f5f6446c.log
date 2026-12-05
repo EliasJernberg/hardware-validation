@@ -14,3 +14,6 @@ NVMe fix: https://github.com/aurora-silicon/linux/pull/2989
 JPEG decode merge: https://github.com/aurora-silicon/linux/pull/4160
 
 Orderly saved return at 00:06:27 AEDT in 41 seconds. Independent owner readback verified signed 1675a62307d2, Aura b19, both original Stage 2 hashes, boot_success=1 and empty next entry, Enforcing, zero failed units, read-write root, USB4 peer, and active GDM and SpeakerGuard v2. Corrective trial EFI, loader and kernel files and JPEG scratch files cleared. Night mode restored and the lease released.
+
+Rolling Edge publication verified at 00:18:34 AEDT. The public aurora-edge Git ref points directly to f5f6446c02653b0458d25d8f89b6d3977944c492. Public SHA256SUMS is byte-for-byte identical to the tested artifact manifest, SHA-256 057d10a172762650703fddb5fce43323ea9b0b44dea4834983721e549ac780fa. GitHub release digest metadata matched all nine assets, including the manifest. This verifies the public kernel/DTB bytes corresponding to the native hardware row above.
+Public rolling release: https://github.com/aurora-silicon/linux/releases/tag/aurora-edge
