@@ -1,0 +1,987 @@
+=== J616s apfs#71 (e367c1e1de37) NATIVE READ-ONLY VERIFICATION ===
+host=mbp kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_id=378d3486-cd48-4319-ae4d-e1702f5b4f5a model=Apple MacBook Pro (16-inch, M4 Pro) selinux=Enforcing failed=0
+e41ae1fe846298517cbadfd4c4cd70e5f21c42870cb1d18eb8abd0b298003eca  aurora-stub
+9e3d38d1a9414df0c59327280ce0d5d44dffb023dd83bbd05188b05cec7d77d2  test-aurora_stub
+OpenSSL 4.0.3 29 Sep 2026 (Library: OpenSSL 4.0.3 29 Sep 2026)
+
+running 81 tests
+test bootpolicy::tests::check_fields ... ok
+test bootpolicy::tests::create_paired_fields ... ok
+test bootpolicy::tests::committed_transaction_does_not_reset ... ok
+test bootpolicy::tests::created_policy_fields ... ok
+test bootpolicy::tests::credential_context ... ok
+test bootpolicy::tests::dropped_transaction_resets ... ok
+test bootpolicy::tests::digest_layout ... ok
+test bootpolicy::tests::explicit_reset_carries_the_handle ... ok
+test bootpolicy::tests::reads_are_bare_headers ... ok
+test bootpolicy::tests::refused_begin_opens_nothing ... ok
+test bootpolicy::tests::replies ... ok
+test bootpolicy::tests::owner_marker_is_the_last_field_of_a_create ... ok
+test bootpolicy::tests::transaction_frames ... ok
+test bootpolicy::tests::integers_are_minimal ... ok
+test create::tests::computes_max_file_systems_matching_newfs_apfs ... ok
+test bootpolicy::tests::resign_layout ... ok
+test bootpolicy::tests::pairing_layout ... ok
+test create::tests::cross_provisioning_never_borrows_host_chosen_firmware ... ok
+test create::tests::iaphysicalmedia_roundtrips ... ok
+test edit::tests::redacts_ecid_in_personalized_apticket_paths_only ... ok
+test firmware::ticket_board_chip_tests::accepts_uppercase_0x_and_rejects_missing_bord_or_chip ... ok
+test hash::tests::hex_round_trips ... ok
+test create::tests::parses_device_class_from_dt_compatible ... ok
+test hash::tests::sha384_matches_fips_vectors ... ok
+test image4::tests::digest_as_rewrites_only_the_type ... ok
+test image4::tests::parses_payload_manifest_and_bundle ... ok
+test image4::tests::refuses_truncated_or_mislabelled_input ... ok
+  Preboot transaction: populate Restore bundle
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/Restore
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/141-12144-174.dmg.aea  (43 bytes, mode 0644, sha256 5ff3b09360de1a4d30f43935fbb14e35a14b19ce182a2c4a138c910b6cb42375)
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/apticket.j413ap.im4m  (616 bytes, mode 0644, sha256 de3aa9289c4478e34b085201ec207d0a24abad9867dce08df41f4364f3a9a857)
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Bootability
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Bootability/Bootability.framework
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Bootability/Bootability.framework/Versions/A
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/BuildManifest.plist  (3364 bytes, mode 0644, sha256 d211fa88231c2aab817a9063aa460b641ed048eb764accb1bec34e88e46852e0)
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Firmware
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Firmware/141-12144-174.dmg.aea.integrity_catalog  (57 bytes, mode 0644, sha256 9807d8082133e45c306b1f6e568c17c1225dd391771d42488d25af9c802e5d41)
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Firmware/141-12144-174.dmg.aea.root_hash  (49 bytes, mode 0644, sha256 615cbc6e51c9f4257d227fe446a6e9af71aa5050dd8cc4a0ebbb625bb69b7a18)
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Firmware/141-12144-174.dmg.aea.trustcache  (50 bytes, mode 0644, sha256 5144ffed7ad933e880c53129d84f4846eab6ce5caf93ad87e12e0767904fd23f)
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Firmware/all_flash
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Firmware/dcp
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Firmware/dfu
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/usr
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/usr/standalone
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/Restore/usr/standalone/bootcaches.plist  (1505 bytes, mode 0644, sha256 c9febbda58dec3c6a0fefc383d971937e01feec5c90bf06f49237902de030cc9)
+  Preboot transaction: populate Restore bundle and personalized boot/<nsih>
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/apticket.j413ap.<redacted>.im4m  (446 bytes, mode 0644, sha256 4050085012c33481865a9c6a125bea6471b0d3095619359218281c6eb87a9db2)
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 276ae3ab68a5e8a209d8dc1548e422685d6f79afc76a96fe8691c2616e2b11e8)
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Bootability
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Bootability/Bootability.framework
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Bootability/Bootability.framework/Versions/A
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/BuildManifest.plist  (1966 bytes, mode 0644, sha256 0dd225c8ff7cb7e6f47d458118f8ab1aa7a6f6614baf233778a9ec3c123b217a)
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Firmware
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Firmware/all_flash
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Firmware/dcp
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Firmware/dfu
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/usr
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/usr/standalone
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore/usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/System
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/System/Library
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/System/Library/Caches
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/System/Library/Caches/apticket.der  (446 bytes, mode 0644, sha256 4050085012c33481865a9c6a125bea6471b0d3095619359218281c6eb87a9db2)
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr/standalone
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr/standalone/firmware
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr/standalone/firmware/FUD
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr/standalone/firmware/FUD/DCP.img4  (504 bytes, mode 0644, sha256 ef06dd2d175440cc289059356af2c76680679ba5edb12241c605cbfa72a1cd68)
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr/standalone/firmware/iBoot.img4  (506 bytes, mode 0644, sha256 8be03eb5977dbec1e8c41f110d9dd2c928b4bd369738c49029a9e2c4dc244028)
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/active  (96 bytes, mode 0644, sha256 b01933a70e7e9992ddadada37deffbbb1b0d129f7cdee07055def5459ca2b9be)
+  Preboot transaction: populate Restore bundle
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 276ae3ab68a5e8a209d8dc1548e422685d6f79afc76a96fe8691c2616e2b11e8)
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Bootability
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Bootability/Bootability.framework
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Bootability/Bootability.framework/Versions/A
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/BuildManifest.plist  (1966 bytes, mode 0644, sha256 0dd225c8ff7cb7e6f47d458118f8ab1aa7a6f6614baf233778a9ec3c123b217a)
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Firmware
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Firmware/all_flash
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Firmware/dcp
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Firmware/dfu
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/usr
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/usr/standalone
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore/usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/usr
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/usr/standalone
+    mkdir   /41C05D46-971A-432C-B45C-B99C5205258A/usr/standalone/firmware
+    write   /41C05D46-971A-432C-B45C-B99C5205258A/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+test image4::tests::stitch_img4_handles_large_payloads_and_tag_rewrite ... ok
+test journal::tests::round_trips_every_operation ... ok
+test m1n1::tests::builds_as_the_installer_does_and_pads ... ok
+test m1n1::tests::checks_the_enrollment_flags ... ok
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/usr
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/usr/standalone
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/usr/standalone/firmware
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+test m1n1::tests::keeps_a_built_object_only_with_this_installs_variables ... ok
+test owner::tests::the_password_is_read_to_the_first_newline ... ok
+test owner::tests::uuids_are_found_in_either_plist_form ... ok
+    committed as checkpoint 7 and read back
+test plist::tests::reads_apple_spellings ...   System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (1505 bytes, mode 0644, sha256 c9febbda58dec3c6a0fefc383d971937e01feec5c90bf06f49237902de030cc9)
+    symlink /Restore -> /Volumes/Preboot/41C05D46-971A-432C-B45C-B99C5205258A/Restore
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+ok
+test plist::tests::refuses_excessively_nested_plists_without_stack_overflow ... ok
+test plist::tests::refuses_malformed_input ... ok
+test plist::tests::writes_what_plistlib_writes ... ok
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem and personalized boot/<nsih>
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/usr
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/usr/standalone
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/usr/standalone/firmware
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/System
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/System/Library
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/System/Library/Caches
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/System/Library/Caches/apticket.der  (446 bytes, mode 0644, sha256 4050085012c33481865a9c6a125bea6471b0d3095619359218281c6eb87a9db2)
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr/standalone
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr/standalone/firmware
+    mkdir   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr/standalone/firmware/FUD
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr/standalone/firmware/FUD/DCP.img4  (504 bytes, mode 0644, sha256 ef06dd2d175440cc289059356af2c76680679ba5edb12241c605cbfa72a1cd68)
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr/standalone/firmware/iBoot.img4  (506 bytes, mode 0644, sha256 8be03eb5977dbec1e8c41f110d9dd2c928b4bd369738c49029a9e2c4dc244028)
+    symlink /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/AABB779D60ACF8915CC36A77D825C85FD5512FCABAA09BB966FE7A076BB907808D4D33EC05EEFE60CD2805AA9DED7C7B/usr/standalone/firmware/arm64eBaseSystem.dmg -> ../../../../../usr/standalone/firmware/arm64eBaseSystem.dmg
+    write   /FC453A00-C1CE-4E15-8785-77D5EB797A52/boot/active  (96 bytes, mode 0644, sha256 b01933a70e7e9992ddadada37deffbbb1b0d129f7cdee07055def5459ca2b9be)
+    committed as checkpoint 7 and read back
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    symlink /Restore -> /Volumes/Preboot/C070BF7B-4B65-48D6-A891-7B95779B9826/Restore
+    mkdir   /Finish Installation.app
+    mkdir   /Finish Installation.app/Contents
+    write   /Finish Installation.app/Contents/Info.plist  (8 bytes, mode 0644, sha256 0269140040ae6b701ef751edba031273064d21fb7610528f930f391b6b2a2164)
+    mkdir   /Finish Installation.app/Contents/MacOS
+    write   /Finish Installation.app/Contents/MacOS/run  (10 bytes, mode 0644, sha256 a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf)
+    mkdir   /Finish Installation.app/Contents/Resources
+    write   /Finish Installation.app/Contents/Resources/boot.bin  (16384 bytes, mode 0644, sha256 70babdab5fb9ea1f6f654816b514bb83367c0719a47fde4521ffa2f87e6478bc)
+    write   /Finish Installation.app/Contents/Resources/step2.sh  (178 bytes, mode 0755, sha256 a2bd70a76f745fa4d2cb98c06a47edb8ab6498d9517e79584dae1c0459e54543)
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+  Preboot transaction: populate Restore bundle
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore
+    write   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 276ae3ab68a5e8a209d8dc1548e422685d6f79afc76a96fe8691c2616e2b11e8)
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Bootability
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Bootability/Bootability.framework
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Bootability/Bootability.framework/Versions/A
+    write   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/BuildManifest.plist  (1966 bytes, mode 0644, sha256 0dd225c8ff7cb7e6f47d458118f8ab1aa7a6f6614baf233778a9ec3c123b217a)
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Firmware
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Firmware/all_flash
+    write   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Firmware/dcp
+    write   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Firmware/dfu
+    write   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/usr
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/usr/standalone
+    write   /CD687149-A539-4F1A-B395-DB0A1D569A40/Restore/usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    committed as checkpoint 8 and read back
+    committed as checkpoint 7 and read back
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    symlink /Restore -> /Volumes/Preboot/FC453A00-C1CE-4E15-8785-77D5EB797A52/Restore
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+    committed as checkpoint 8 and read back
+    committed as checkpoint 8 and read back
+test policy::tests::a_declined_commit_undoes_the_files ... ok
+  System transaction: disarm
+    rename  /.IAPhysicalMedia -> /IAPhysicalMedia-disabled.plist
+    rename  /System/Library/CoreServices/SystemVersion-disabled.plist -> /System/Library/CoreServices/SystemVersion.plist
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/usr
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/usr/standalone
+    mkdir   /CD687149-A539-4F1A-B395-DB0A1D569A40/usr/standalone/firmware
+    write   /CD687149-A539-4F1A-B395-DB0A1D569A40/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+test policy::tests::a_failed_check_after_the_commit_says_do_not_reboot ... ok
+test hash::tests::sha384_is_independent_of_how_input_is_split ... ok
+  Preboot transaction: populate Restore bundle
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore
+    write   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 276ae3ab68a5e8a209d8dc1548e422685d6f79afc76a96fe8691c2616e2b11e8)
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Bootability
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Bootability/Bootability.framework
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Bootability/Bootability.framework/Versions/A
+    write   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/BuildManifest.plist  (1966 bytes, mode 0644, sha256 0dd225c8ff7cb7e6f47d458118f8ab1aa7a6f6614baf233778a9ec3c123b217a)
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Firmware
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Firmware/all_flash
+    write   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Firmware/dcp
+    write   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Firmware/dfu
+    write   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/usr
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/usr/standalone
+    write   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore/usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+test policy::tests::a_group_that_already_has_policies_is_refused ... ok
+    committed as checkpoint 7 and read back
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    symlink /Restore -> /Volumes/Preboot/CD687149-A539-4F1A-B395-DB0A1D569A40/Restore
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+test policy::tests::a_wrong_password_begins_nothing ... ok
+  Preboot transaction: populate Restore bundle and personalized boot/<nsih>
+    mkdir   /<generated-vgid>
+    mkdir   /<generated-vgid>/Restore
+    write   /<generated-vgid>/Restore/apticket.j413ap.<redacted>.im4m  (482 bytes, mode 0644, sha256 c6ae567309a848cab108346c58e23ab763028d4a49de5497dd18f55ed10d46cd)
+    write   /<generated-vgid>/Restore/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 276ae3ab68a5e8a209d8dc1548e422685d6f79afc76a96fe8691c2616e2b11e8)
+    mkdir   /<generated-vgid>/Restore/Bootability
+    mkdir   /<generated-vgid>/Restore/Bootability/Bootability.framework
+    mkdir   /<generated-vgid>/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /<generated-vgid>/Restore/Bootability/Bootability.framework/Versions/A
+    write   /<generated-vgid>/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /<generated-vgid>/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /<generated-vgid>/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /<generated-vgid>/Restore/BuildManifest.plist  (1966 bytes, mode 0644, sha256 0dd225c8ff7cb7e6f47d458118f8ab1aa7a6f6614baf233778a9ec3c123b217a)
+    mkdir   /<generated-vgid>/Restore/Firmware
+    mkdir   /<generated-vgid>/Restore/Firmware/all_flash
+    write   /<generated-vgid>/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /<generated-vgid>/Restore/Firmware/dcp
+    write   /<generated-vgid>/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /<generated-vgid>/Restore/Firmware/dfu
+    write   /<generated-vgid>/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /<generated-vgid>/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /<generated-vgid>/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /<generated-vgid>/Restore/usr
+    mkdir   /<generated-vgid>/Restore/usr/standalone
+    write   /<generated-vgid>/Restore/usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    mkdir   /<generated-vgid>/boot
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/System
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/System/Library
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/System/Library/Caches
+    write   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/System/Library/Caches/apticket.der  (482 bytes, mode 0644, sha256 c6ae567309a848cab108346c58e23ab763028d4a49de5497dd18f55ed10d46cd)
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr/standalone
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr/standalone/firmware
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr/standalone/firmware/FUD
+    write   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr/standalone/firmware/FUD/DCP.img4  (540 bytes, mode 0644, sha256 e770f7895e01cfb63d72ef3abf87dc2dc3ec5fea537f5d889a15c9985bf087f0)
+    write   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr/standalone/firmware/iBoot.img4  (542 bytes, mode 0644, sha256 b9f29a8e4858934145f0133e51a06a9a3da3aa6c55c6763f1b48aec1c615d690)
+    write   /<generated-vgid>/boot/active  (96 bytes, mode 0644, sha256 c8e3c207f788e7892cddc1d45f46503d589130950f2501e3bc2e2f1f59ebde8b)
+  Recovery transaction: populate BaseSystem and personalized boot/<nsih>
+    mkdir   /<generated-vgid>
+    mkdir   /<generated-vgid>/usr
+    mkdir   /<generated-vgid>/usr/standalone
+    mkdir   /<generated-vgid>/usr/standalone/firmware
+    write   /<generated-vgid>/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+    mkdir   /<generated-vgid>/boot
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/System
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/System/Library
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/System/Library/Caches
+    write   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/System/Library/Caches/apticket.der  (482 bytes, mode 0644, sha256 c6ae567309a848cab108346c58e23ab763028d4a49de5497dd18f55ed10d46cd)
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr/standalone
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr/standalone/firmware
+    mkdir   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr/standalone/firmware/FUD
+    write   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr/standalone/firmware/FUD/DCP.img4  (540 bytes, mode 0644, sha256 e770f7895e01cfb63d72ef3abf87dc2dc3ec5fea537f5d889a15c9985bf087f0)
+    write   /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr/standalone/firmware/iBoot.img4  (542 bytes, mode 0644, sha256 b9f29a8e4858934145f0133e51a06a9a3da3aa6c55c6763f1b48aec1c615d690)
+    symlink /<generated-vgid>/boot/5890E410CC8B424F64A877ED0010B4126B02F0FCCF2FD371D567BF721A082EF59BCEF8F124D1B3E32081F7B82AFEEF02/usr/standalone/firmware/arm64eBaseSystem.dmg -> ../../../../../usr/standalone/firmware/arm64eBaseSystem.dmg
+    write   /<generated-vgid>/boot/active  (96 bytes, mode 0644, sha256 c8e3c207f788e7892cddc1d45f46503d589130950f2501e3bc2e2f1f59ebde8b)
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    symlink /Restore -> /Volumes/Preboot/<generated-vgid>/Restore
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/usr
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/usr/standalone
+    mkdir   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/usr/standalone/firmware
+    write   /12D48AD8-B636-4F15-A8B6-0463FC8086B5/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+  Preboot transaction: populate Restore bundle and personalized boot/<nsih>
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/apticket.j413ap.<redacted>.im4m  (482 bytes, mode 0644, sha256 db1143bbca53cbc6f25ae474bf38ff0bcbc5824830fab502d6b6475a949ec306)
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 276ae3ab68a5e8a209d8dc1548e422685d6f79afc76a96fe8691c2616e2b11e8)
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Bootability
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Bootability/Bootability.framework
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Bootability/Bootability.framework/Versions/A
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/BuildManifest.plist  (1966 bytes, mode 0644, sha256 0dd225c8ff7cb7e6f47d458118f8ab1aa7a6f6614baf233778a9ec3c123b217a)
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Firmware
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Firmware/all_flash
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Firmware/dcp
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Firmware/dfu
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/usr
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/usr/standalone
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore/usr/standalone/bootcaches.plist  (819 bytes, mode 0644, sha256 0d69c4ab02ca7e7bd015f065ff1e3f3094566483ec696fc08b02452ccff3014d)
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/System
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/System/Library
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/System/Library/Caches
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/System/Library/Caches/apticket.der  (482 bytes, mode 0644, sha256 db1143bbca53cbc6f25ae474bf38ff0bcbc5824830fab502d6b6475a949ec306)
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone/firmware
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone/firmware/FUD
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone/firmware/FUD/DCP.img4  (540 bytes, mode 0644, sha256 8c2e131c17c931c95bb7da2248ecc63bf19fb664ecc823d1c6e35d51982f5778)
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone/firmware/iBoot.img4  (542 bytes, mode 0644, sha256 633d09e47da34c7433c055cc9e2f56414af82ceac04afc9ba363aa4476e7601b)
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone/firmware/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/active  (96 bytes, mode 0644, sha256 8a89e88ea8cb6a8b8db1aeed8c4baff19a45de57ae20daa29a255b4ea2d74b40)
+    committed as checkpoint 8 and read back
+    committed as checkpoint 7 and read back
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    symlink /Restore -> /Volumes/Preboot/12D48AD8-B636-4F15-A8B6-0463FC8086B5/Restore
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+    committed as checkpoint 8 and read back
+  Preboot transaction: populate Restore bundle and personalized boot/<nsih>
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/apticket.j413ap.<redacted>.im4m  (482 bytes, mode 0644, sha256 266704c105db55fc5a594ff8bfec20286fb0f6d4ca092125788bf31a02d871fb)
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 276ae3ab68a5e8a209d8dc1548e422685d6f79afc76a96fe8691c2616e2b11e8)
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Bootability
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Bootability/Bootability.framework
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Bootability/Bootability.framework/Versions/A
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/BuildManifest.plist  (1966 bytes, mode 0644, sha256 0dd225c8ff7cb7e6f47d458118f8ab1aa7a6f6614baf233778a9ec3c123b217a)
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Firmware
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Firmware/all_flash
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Firmware/dcp
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Firmware/dfu
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/usr
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/usr/standalone
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore/usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/System
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/System/Library
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/System/Library/Caches
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/System/Library/Caches/apticket.der  (482 bytes, mode 0644, sha256 266704c105db55fc5a594ff8bfec20286fb0f6d4ca092125788bf31a02d871fb)
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr/standalone
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr/standalone/firmware
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr/standalone/firmware/FUD
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr/standalone/firmware/FUD/DCP.img4  (540 bytes, mode 0644, sha256 bb5eea7625d045befdbeed9c4de86a2f914f723ad40a8bc2034d37f2c086d373)
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr/standalone/firmware/iBoot.img4  (542 bytes, mode 0644, sha256 93a80bdf0674e3f863372f31ede36bb507c88b3a0c53b9dd6ab929d02584f29d)
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/active  (96 bytes, mode 0644, sha256 e53ec1bbe1957d40fc17f64b1f7ed6e879da426d5089f50abbb60138bd2ecc86)
+test policy::tests::a_refused_reset_is_a_failure ... ok
+test policy::tests::commit_moves_the_nonce_and_keeps_both_generations ... ok
+test policy::tests::messages_are_redacted ... ok
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem and personalized boot/<nsih>
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/usr
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/usr/standalone
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/usr/standalone/firmware
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/System
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/System/Library
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/System/Library/Caches
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/System/Library/Caches/apticket.der  (482 bytes, mode 0644, sha256 db1143bbca53cbc6f25ae474bf38ff0bcbc5824830fab502d6b6475a949ec306)
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone/firmware
+    mkdir   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone/firmware/FUD
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone/firmware/FUD/DCP.img4  (540 bytes, mode 0644, sha256 8c2e131c17c931c95bb7da2248ecc63bf19fb664ecc823d1c6e35d51982f5778)
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone/firmware/iBoot.img4  (542 bytes, mode 0644, sha256 633d09e47da34c7433c055cc9e2f56414af82ceac04afc9ba363aa4476e7601b)
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone/firmware/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    symlink /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/F71B3A691D67B77E6680E785FACE051B89029ED25246D7E91E3AB00EBFFBFC959CD0093225D73395BDFBFDE3669EA369/usr/standalone/firmware/arm64eBaseSystem.dmg -> ../../../../../usr/standalone/firmware/arm64eBaseSystem.dmg
+    write   /7765ADA1-61E8-4483-BED9-5C942C4D7910/boot/active  (96 bytes, mode 0644, sha256 8a89e88ea8cb6a8b8db1aeed8c4baff19a45de57ae20daa29a255b4ea2d74b40)
+  Preboot transaction: write the new Restore bundle
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 276ae3ab68a5e8a209d8dc1548e422685d6f79afc76a96fe8691c2616e2b11e8)
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Bootability
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Bootability/Bootability.framework
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Bootability/Bootability.framework/Versions
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Bootability/Bootability.framework/Versions/A
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Bootability/Bootability.framework/Versions/Current -> A
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/BuildManifest.plist  (1966 bytes, mode 0644, sha256 0dd225c8ff7cb7e6f47d458118f8ab1aa7a6f6614baf233778a9ec3c123b217a)
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Firmware
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Firmware/all_flash
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Firmware/dcp
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Firmware/dfu
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/usr
+    mkdir   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/usr/standalone
+    write   /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next/usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+  System transaction: write the new version metadata
+    write   /System/Library/CoreServices/SystemVersion.plist.next  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist.next  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    write   /usr/standalone/bootcaches.plist.next  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+  Preboot transaction: swap the Restore bundle
+    rename  /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore -> /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.prev-22G74
+    rename  /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore.next -> /C070BF7B-4B65-48D6-A891-7B95779B9826/Restore
+  System transaction: arm-finish
+    rename  /System/Library/CoreServices/PlatformSupport.plist -> /System/Library/CoreServices/PlatformSupport.plist.prev-22G74
+    rename  /System/Library/CoreServices/PlatformSupport.plist.next -> /System/Library/CoreServices/PlatformSupport.plist
+    rename  /usr/standalone/bootcaches.plist -> /usr/standalone/bootcaches.plist.prev-22G74
+    rename  /usr/standalone/bootcaches.plist.next -> /usr/standalone/bootcaches.plist
+    rename  /System/Library/CoreServices/SystemVersion.plist -> /System/Library/CoreServices/SystemVersion.plist.prev-22G74
+    rename  /System/Library/CoreServices/SystemVersion.plist.next -> /System/Library/CoreServices/SystemVersion-disabled.plist
+    rename  /IAPhysicalMedia-disabled.plist -> /.IAPhysicalMedia
+test policy::tests::plan_and_txn_change_nothing ... ok
+test sepdev::tests::a_missing_device_is_an_io_error ... ok
+test sepdev::tests::outcomes ... ok
+test sepdev::tests::owner_argument_layout ... ok
+test sepdev::tests::owner_proof_lengths_are_checked_before_the_kernel ... ok
+test sepdev::tests::the_device_is_sep_pnon ... ok
+test sepdev::tests::xfer_argument_layout ... ok
+test stub::tests::live_boot_disk_conflict_detects_direct_dm_and_btrfs_siblings ... ok
+test stub::tests::live_boot_disk_conflict_detects_efi_only_boot_disk ... ok
+test system::tests::reads_step2_assignments ... ok
+test create::tests::update_firmware_refuses_restore_bundle_path_change_before_staging ... ok
+test create::tests::create_supports_offline_apticket_and_no_personalize ... ok
+  Preboot transaction: populate Restore bundle and personalized boot/<nsih>
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/apticket.j413ap.<redacted>.im4m  (482 bytes, mode 0644, sha256 8a42a42d8fea51cdfbd03b315203604de30d1b0b9c2573d49100abfb93a305a1)
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 276ae3ab68a5e8a209d8dc1548e422685d6f79afc76a96fe8691c2616e2b11e8)
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Bootability
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Bootability/Bootability.framework
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Bootability/Bootability.framework/Versions/A
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/BuildManifest.plist  (1966 bytes, mode 0644, sha256 0dd225c8ff7cb7e6f47d458118f8ab1aa7a6f6614baf233778a9ec3c123b217a)
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Firmware
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Firmware/all_flash
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Firmware/dcp
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Firmware/dfu
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/usr
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/usr/standalone
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore/usr/standalone/bootcaches.plist  (705 bytes, mode 0644, sha256 be1198277023b0d39fa8ea9f50c263b7b1e3c4978760b8b82fdaec885033e90b)
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/System
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/System/Library
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/System/Library/Caches
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/System/Library/Caches/apticket.der  (482 bytes, mode 0644, sha256 8a42a42d8fea51cdfbd03b315203604de30d1b0b9c2573d49100abfb93a305a1)
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr/standalone
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr/standalone/firmware
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr/standalone/firmware/FUD
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr/standalone/firmware/FUD/DCP.img4  (540 bytes, mode 0644, sha256 9747e234c24eba25dffffb4cf5ad4318b53631673659717d52d4dd10476afc5c)
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr/standalone/firmware/iBoot.img4  (542 bytes, mode 0644, sha256 9e0a8807c6ce9cd75b3f2a2e4b492e2f9477218add7b9c01cd29864f99b5aa53)
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/active  (96 bytes, mode 0644, sha256 57dee02579513149c6c5902a11a2b51b288b5f52d0cee067aed3c573cc1a05b2)
+test tests::parses_create_flags ... ok
+test tests::rejects_create_only_flags_on_inspect ... ok
+test tss::tests::builds_tss_request_and_applies_restore_request_rules ... ok
+test tss::tests::default_tss_url_is_https_and_rejects_plain_http ... ok
+test tss::tests::parses_tss_success_and_error_responses ... ok
+test tss::tests::requires_uid_mode_adds_uid_mode_and_sika_fuse ... ok
+test zip::tests::crc32_matches_reference ... ok
+test zip::tests::detects_corruption ... ok
+test zip::tests::reads_members_symlinks_and_zip64 ... ok
+test zip::tests::short_archives_and_oversized_stored_members_return_err_without_panic ... ok
+test tss::tests::verifies_ticket_and_stitches_boot_dir_with_tag_rewrite ... ok
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem and personalized boot/<nsih>
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/usr
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/usr/standalone
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/usr/standalone/firmware
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/System
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/System/Library
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/System/Library/Caches
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/System/Library/Caches/apticket.der  (482 bytes, mode 0644, sha256 266704c105db55fc5a594ff8bfec20286fb0f6d4ca092125788bf31a02d871fb)
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr/standalone
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr/standalone/firmware
+    mkdir   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr/standalone/firmware/FUD
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr/standalone/firmware/FUD/DCP.img4  (540 bytes, mode 0644, sha256 bb5eea7625d045befdbeed9c4de86a2f914f723ad40a8bc2034d37f2c086d373)
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr/standalone/firmware/iBoot.img4  (542 bytes, mode 0644, sha256 93a80bdf0674e3f863372f31ede36bb507c88b3a0c53b9dd6ab929d02584f29d)
+    symlink /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/B556C44B7670F4852B44C6C7147F48E319EB73404A6F6FA1236C0AD36EFB2FF4B13FC7211FD8B49C3DF2B88BD6C0CAD4/usr/standalone/firmware/arm64eBaseSystem.dmg -> ../../../../../usr/standalone/firmware/arm64eBaseSystem.dmg
+    write   /AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/boot/active  (96 bytes, mode 0644, sha256 e53ec1bbe1957d40fc17f64b1f7ed6e879da426d5089f50abbb60138bd2ecc86)
+    committed as checkpoint 7 and read back
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (819 bytes, mode 0644, sha256 0d69c4ab02ca7e7bd015f065ff1e3f3094566483ec696fc08b02452ccff3014d)
+    symlink /Restore -> /Volumes/Preboot/7765ADA1-61E8-4483-BED9-5C942C4D7910/Restore
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+test policy::tests::write_lands_checks_and_removes_the_generation ... ok
+    committed as checkpoint 8 and read back
+    committed as checkpoint 7 and read back
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    symlink /Restore -> /Volumes/Preboot/AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE/Restore
+    mkdir   /Finish Installation.app
+    mkdir   /Finish Installation.app/Contents
+    write   /Finish Installation.app/Contents/Info.plist  (8 bytes, mode 0644, sha256 0269140040ae6b701ef751edba031273064d21fb7610528f930f391b6b2a2164)
+    symlink /Finish Installation.app/Contents/Link.plist -> Info.plist
+    mkdir   /Finish Installation.app/Contents/MacOS
+    write   /Finish Installation.app/Contents/MacOS/run  (10 bytes, mode 0755, sha256 a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf)
+    mkdir   /Finish Installation.app/Contents/Resources
+    write   /Finish Installation.app/Contents/Resources/boot.bin  (16384 bytes, mode 0644, sha256 70babdab5fb9ea1f6f654816b514bb83367c0719a47fde4521ffa2f87e6478bc)
+    write   /Finish Installation.app/Contents/Resources/step2.sh  (178 bytes, mode 0755, sha256 32f328a3557559459707339e3fb376b63f3c46b329f81044825700151a495555)
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+  Preboot transaction: populate Restore bundle and personalized boot/<nsih>
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/141-12144-174.dmg.aea  (43 bytes, mode 0644, sha256 5ff3b09360de1a4d30f43935fbb14e35a14b19ce182a2c4a138c910b6cb42375)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/apticket.j413ap.<redacted>.im4m  (728 bytes, mode 0644, sha256 0841e4d8fe6d6e3edd40d4ee998d5eb30a1d4264dacfd571374bf6696bc76771)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/apticket.j413ap.im4m  (616 bytes, mode 0644, sha256 de3aa9289c4478e34b085201ec207d0a24abad9867dce08df41f4364f3a9a857)
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Bootability
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Bootability/Bootability.framework
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Bootability/Bootability.framework/Versions/A
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/BuildManifest.plist  (3364 bytes, mode 0644, sha256 d211fa88231c2aab817a9063aa460b641ed048eb764accb1bec34e88e46852e0)
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Firmware
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Firmware/141-12144-174.dmg.aea.integrity_catalog  (57 bytes, mode 0644, sha256 9807d8082133e45c306b1f6e568c17c1225dd391771d42488d25af9c802e5d41)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Firmware/141-12144-174.dmg.aea.root_hash  (49 bytes, mode 0644, sha256 615cbc6e51c9f4257d227fe446a6e9af71aa5050dd8cc4a0ebbb625bb69b7a18)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Firmware/141-12144-174.dmg.aea.trustcache  (50 bytes, mode 0644, sha256 5144ffed7ad933e880c53129d84f4846eab6ce5caf93ad87e12e0767904fd23f)
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Firmware/all_flash
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Firmware/dcp
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Firmware/dfu
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/usr
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/usr/standalone
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/Restore/usr/standalone/bootcaches.plist  (1505 bytes, mode 0644, sha256 c9febbda58dec3c6a0fefc383d971937e01feec5c90bf06f49237902de030cc9)
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/System
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/System/Library
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/System/Library/Caches
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/System/Library/Caches/apticket.der  (728 bytes, mode 0644, sha256 0841e4d8fe6d6e3edd40d4ee998d5eb30a1d4264dacfd571374bf6696bc76771)
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/FUD
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/FUD/Ap,ExclaveOS.dmg  (43 bytes, mode 0644, sha256 5ff3b09360de1a4d30f43935fbb14e35a14b19ce182a2c4a138c910b6cb42375)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/FUD/Ap,ExclaveOSIntegrityCatalog.img4  (799 bytes, mode 0644, sha256 0549cdc7fde62a4553b3e4549f88a629bd14f52e6d203d075bbab1393578a2e3)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/FUD/Ap,ExclaveOSTrustCache.img4  (792 bytes, mode 0644, sha256 3c36fe5aa4a3349ceca3b30b964233b5f2c891e4a9795e6198f3bf9e31a36e8d)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/FUD/Ap,ExclaveOSVolume.img4  (791 bytes, mode 0644, sha256 5e03778b9bd180304c24f3762ef16e3e176c7b52b543b45fdaa0b86b9cd02bba)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/FUD/DCP.img4  (786 bytes, mode 0644, sha256 51cb6a18f7a67c89820be76d99cd59c99beb370d671527b6c9f223cceda0df3e)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/iBoot.img4  (788 bytes, mode 0644, sha256 791574395a7323cbc80f41dbafc6df7dfc5250bd27089e53d49640a4a5ee00c3)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/active  (96 bytes, mode 0644, sha256 6d0b042983461effdb50d15f1a8a7ae860795412865f1441b3785c504cedfe0a)
+    committed as checkpoint 8 and read back
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem and personalized boot/<nsih>
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/usr
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/usr/standalone
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/usr/standalone/firmware
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/System
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/System/Library
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/System/Library/Caches
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/System/Library/Caches/apticket.der  (728 bytes, mode 0644, sha256 0841e4d8fe6d6e3edd40d4ee998d5eb30a1d4264dacfd571374bf6696bc76771)
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware
+    mkdir   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/FUD
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/FUD/Ap,ExclaveOS.dmg  (43 bytes, mode 0644, sha256 5ff3b09360de1a4d30f43935fbb14e35a14b19ce182a2c4a138c910b6cb42375)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/FUD/Ap,ExclaveOSIntegrityCatalog.img4  (799 bytes, mode 0644, sha256 0549cdc7fde62a4553b3e4549f88a629bd14f52e6d203d075bbab1393578a2e3)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/FUD/Ap,ExclaveOSTrustCache.img4  (792 bytes, mode 0644, sha256 3c36fe5aa4a3349ceca3b30b964233b5f2c891e4a9795e6198f3bf9e31a36e8d)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/FUD/Ap,ExclaveOSVolume.img4  (791 bytes, mode 0644, sha256 5e03778b9bd180304c24f3762ef16e3e176c7b52b543b45fdaa0b86b9cd02bba)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/FUD/DCP.img4  (786 bytes, mode 0644, sha256 51cb6a18f7a67c89820be76d99cd59c99beb370d671527b6c9f223cceda0df3e)
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/iBoot.img4  (788 bytes, mode 0644, sha256 791574395a7323cbc80f41dbafc6df7dfc5250bd27089e53d49640a4a5ee00c3)
+    symlink /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/6D4381E3B321B75626D78862B4D90FEC8AA50BBB894218232221981744D7551B5C7083A1ADC21A7721CE343493B19BF0/usr/standalone/firmware/arm64eBaseSystem.dmg -> ../../../../../usr/standalone/firmware/arm64eBaseSystem.dmg
+    write   /437C80F3-043B-4D22-A754-C01031DEB7B2/boot/active  (96 bytes, mode 0644, sha256 6d0b042983461effdb50d15f1a8a7ae860795412865f1441b3785c504cedfe0a)
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem and personalized boot/<nsih>
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/usr
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/usr/standalone
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/usr/standalone/firmware
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/System
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/System/Library
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/System/Library/Caches
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/System/Library/Caches/apticket.der  (482 bytes, mode 0644, sha256 8a42a42d8fea51cdfbd03b315203604de30d1b0b9c2573d49100abfb93a305a1)
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr/standalone
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr/standalone/firmware
+    mkdir   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr/standalone/firmware/FUD
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr/standalone/firmware/FUD/DCP.img4  (540 bytes, mode 0644, sha256 9747e234c24eba25dffffb4cf5ad4318b53631673659717d52d4dd10476afc5c)
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr/standalone/firmware/iBoot.img4  (542 bytes, mode 0644, sha256 9e0a8807c6ce9cd75b3f2a2e4b492e2f9477218add7b9c01cd29864f99b5aa53)
+    symlink /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/16540B52F3279336D705AA5BF6725CE4B1CCFBCE439064BDCEA439580500FC663928770D660C8FEE743D3595F75378FF/usr/standalone/firmware/arm64eBaseSystem.dmg -> ../../../../../usr/standalone/firmware/arm64eBaseSystem.dmg
+    write   /BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/boot/active  (96 bytes, mode 0644, sha256 57dee02579513149c6c5902a11a2b51b288b5f52d0cee067aed3c573cc1a05b2)
+    committed as checkpoint 7 and read back
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (1505 bytes, mode 0644, sha256 c9febbda58dec3c6a0fefc383d971937e01feec5c90bf06f49237902de030cc9)
+    symlink /Restore -> /Volumes/Preboot/437C80F3-043B-4D22-A754-C01031DEB7B2/Restore
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+    committed as checkpoint 8 and read back
+  Preboot transaction: populate Restore bundle and personalized boot/<nsih>
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/apticket.j413ap.<redacted>.im4m  (482 bytes, mode 0644, sha256 b295508af1630cc59ec99bff3e0f26d60211fd76c0db345a00d2810dd7b1413f)
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 276ae3ab68a5e8a209d8dc1548e422685d6f79afc76a96fe8691c2616e2b11e8)
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Bootability
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Bootability/Bootability.framework
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Bootability/Bootability.framework/Versions/A
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/BuildManifest.plist  (1966 bytes, mode 0644, sha256 0dd225c8ff7cb7e6f47d458118f8ab1aa7a6f6614baf233778a9ec3c123b217a)
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Firmware
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Firmware/all_flash
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Firmware/dcp
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Firmware/dfu
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/usr
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/usr/standalone
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore/usr/standalone/bootcaches.plist  (1022 bytes, mode 0644, sha256 59731d7b722760a4395554dbc9a9d9c19cd44bf4a71facd32df7a460252e1ab3)
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/System
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/System/Library
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/System/Library/Caches
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/System/Library/Caches/apticket.der  (482 bytes, mode 0644, sha256 b295508af1630cc59ec99bff3e0f26d60211fd76c0db345a00d2810dd7b1413f)
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone/firmware
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone/firmware/FUD
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone/firmware/FUD/DCP.img4  (540 bytes, mode 0644, sha256 c54309598d0886b8ca5ebee81533477fe6e521e3ace7eb91f18331a78b6b876c)
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone/firmware/iBoot.img4  (542 bytes, mode 0644, sha256 11d86f278046a147436046787ba73ad99c2ebea22676e2245babfd322437fad9)
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone/firmware/shared-object.bin  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/active  (96 bytes, mode 0644, sha256 c105df8962fc376c66e4eb47b606ccb61524cf654bb2c0d47b75e7099a0df52b)
+  Preboot transaction: populate Restore bundle
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore
+    write   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 276ae3ab68a5e8a209d8dc1548e422685d6f79afc76a96fe8691c2616e2b11e8)
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Bootability
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Bootability/Bootability.framework
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Bootability/Bootability.framework/Versions/A
+    write   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/BuildManifest.plist  (1966 bytes, mode 0644, sha256 0dd225c8ff7cb7e6f47d458118f8ab1aa7a6f6614baf233778a9ec3c123b217a)
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Firmware
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Firmware/all_flash
+    write   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Firmware/dcp
+    write   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Firmware/dfu
+    write   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/usr
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/usr/standalone
+    write   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore/usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+  System transaction: disarm
+    rename  /.IAPhysicalMedia -> /IAPhysicalMedia-disabled.plist
+    rename  /System/Library/CoreServices/SystemVersion-disabled.plist -> /System/Library/CoreServices/SystemVersion.plist
+    committed as checkpoint 7 and read back
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (705 bytes, mode 0644, sha256 be1198277023b0d39fa8ea9f50c263b7b1e3c4978760b8b82fdaec885033e90b)
+    symlink /System/Restore -> /Volumes/Preboot/BBBBBBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF/System/Restore
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/usr
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/usr/standalone
+    mkdir   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/usr/standalone/firmware
+    write   /0EC4B952-7E7A-49DE-BF61-3435A7449A1A/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+    committed as checkpoint 8 and read back
+    committed as checkpoint 7 and read back
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    symlink /Restore -> /Volumes/Preboot/0EC4B952-7E7A-49DE-BF61-3435A7449A1A/Restore
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+  System transaction: arm-finish
+    rename  /System/Library/CoreServices/SystemVersion.plist -> /System/Library/CoreServices/SystemVersion-disabled.plist
+    rename  /IAPhysicalMedia-disabled.plist -> /.IAPhysicalMedia
+    committed as checkpoint 8 and read back
+test create::tests::create_end_to_end_personalized_with_isc_and_lifecycle ... ok
+test create::tests::create_handles_non_im4p_exclaveos_and_sidecars ... ok
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem and personalized boot/<nsih>
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/usr
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/usr/standalone
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/usr/standalone/firmware
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/System
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/System/Library
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/System/Library/Caches
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/System/Library/Caches/apticket.der  (482 bytes, mode 0644, sha256 b295508af1630cc59ec99bff3e0f26d60211fd76c0db345a00d2810dd7b1413f)
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone/firmware
+    mkdir   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone/firmware/FUD
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone/firmware/FUD/DCP.img4  (540 bytes, mode 0644, sha256 c54309598d0886b8ca5ebee81533477fe6e521e3ace7eb91f18331a78b6b876c)
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone/firmware/iBoot.img4  (542 bytes, mode 0644, sha256 11d86f278046a147436046787ba73ad99c2ebea22676e2245babfd322437fad9)
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone/firmware/shared-object.bin  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    symlink /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/BDD91BA09021131ADEB58AB9370E2CF354DCF3A99546972CE908623B13F693EF59931C063A5529512893A120C0A009E3/usr/standalone/firmware/arm64eBaseSystem.dmg -> ../../../../../usr/standalone/firmware/arm64eBaseSystem.dmg
+    write   /FCF09270-FE3F-4151-832F-BB35E8D30A65/boot/active  (96 bytes, mode 0644, sha256 c105df8962fc376c66e4eb47b606ccb61524cf654bb2c0d47b75e7099a0df52b)
+  Preboot transaction: populate Restore bundle
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore
+    write   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 276ae3ab68a5e8a209d8dc1548e422685d6f79afc76a96fe8691c2616e2b11e8)
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Bootability
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Bootability/Bootability.framework
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Bootability/Bootability.framework/Versions/A
+    write   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/BuildManifest.plist  (1966 bytes, mode 0644, sha256 0dd225c8ff7cb7e6f47d458118f8ab1aa7a6f6614baf233778a9ec3c123b217a)
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Firmware
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Firmware/all_flash
+    write   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (46 bytes, mode 0644, sha256 eac64456603c7f04d6fcf7fb61bed6c9edf004c31f5847b734819c7e79d22343)
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Firmware/dcp
+    write   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Firmware/dfu
+    write   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/RestoreVersion.plist  (244 bytes, mode 0644, sha256 fec8c19d525ca29e54cd722111fd1eafe2cf82b8efcb475f2b7ec23fb589e725)
+    write   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/SystemVersion.plist  (403 bytes, mode 0644, sha256 6ab68ed612c49e35517f0d8a8561b8c7eb7ba20b59bb4aa521b8971aae2d2a26)
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/usr
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/usr/standalone
+    write   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore/usr/standalone/bootcaches.plist  (705 bytes, mode 0644, sha256 be1198277023b0d39fa8ea9f50c263b7b1e3c4978760b8b82fdaec885033e90b)
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/usr
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/usr/standalone
+    mkdir   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/usr/standalone/firmware
+    write   /A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+    committed as checkpoint 7 and read back
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (705 bytes, mode 0644, sha256 be1198277023b0d39fa8ea9f50c263b7b1e3c4978760b8b82fdaec885033e90b)
+    symlink /System/Restore -> /Volumes/Preboot/A87C7129-1BB7-4A5F-8C0D-6631FF74DBAA/System/Restore
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+    committed as checkpoint 7 and read back
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (410 bytes, mode 0644, sha256 c4854789c6836caf4f1ad06452b0097019d41730c15a637875ae2ccea05db5f4)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (1022 bytes, mode 0644, sha256 59731d7b722760a4395554dbc9a9d9c19cd44bf4a71facd32df7a460252e1ab3)
+    symlink /Restore -> /Volumes/Preboot/FCF09270-FE3F-4151-832F-BB35E8D30A65/Restore
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+    committed as checkpoint 8 and read back
+    committed as checkpoint 8 and read back
+test create::tests::dry_run_leaves_image_untouched ... ok
+test create::tests::create_resolves_alternate_identity_boot_object_collision ... ok
+test create::tests::refuses_protected_and_ordinary_apfs_containers_even_with_force ... ok
+test tss::tests::send_request_roundtrips_over_https_and_rejects_untrusted_cert ... ok
+test create::tests::create_handles_manifest_rule_zero_boot_object_and_rejects_unknown_rule ... ok
+test create::tests::create_redacts_ecid_in_emitted_output_and_errors_while_preserving_on_disk_name ... ok
+  Preboot transaction: populate Restore bundle
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/Restore
+    write   /05291935-E5A5-4520-B78B-640143E741A1/Restore/apticket.j413ap.im4m  (370 bytes, mode 0644, sha256 06e633de8fb32f6b6d1d0458a2b16de27f2a07b7846bc5c97c3d0497c115a071)
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Bootability
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Bootability/Bootability.framework
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Bootability/Bootability.framework/Versions
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Bootability/Bootability.framework/Versions/A
+    write   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Bootability/Bootability.framework/Versions/A/Bootability  (15 bytes, mode 0644, sha256 a36f309c368c2229dfc3353a6f2bec376b8d94ea1e5fd37ac209574d5ffba6bc)
+    symlink /05291935-E5A5-4520-B78B-640143E741A1/Restore/Bootability/Bootability.framework/Versions/Current -> A
+    write   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Bootability/Bootability.trustcache  (16 bytes, mode 0644, sha256 09dc47d9e0f5273265fe87f7ed93a4c30709ece78f996181d92058476786799c)
+    write   /05291935-E5A5-4520-B78B-640143E741A1/Restore/BuildManifest.plist  (1967 bytes, mode 0644, sha256 db23b49eb7361ee044cc2040fb4490407c25d301e215d048218f6f7502712bb3)
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Firmware
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Firmware/all_flash
+    write   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Firmware/all_flash/iBoot.j413.RELEASE.im4p  (58 bytes, mode 0644, sha256 b90911df0464b275fcbbfcff5ad3171060dc34b4f5e6ea17a2df5b02245ae3e5)
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Firmware/dcp
+    write   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Firmware/dcp/dcp.im4p  (44 bytes, mode 0644, sha256 474a85ba47e134864baac1d38d86d81cbbbd03bfde07ce5dd8ee308b9c46c9e9)
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Firmware/dfu
+    write   /05291935-E5A5-4520-B78B-640143E741A1/Restore/Firmware/dfu/iBSS.im4p  (45 bytes, mode 0644, sha256 c8ec936be9142879d3b1224abcf85a377c4e5f1e88a934ddd0fe08b6063cba12)
+    write   /05291935-E5A5-4520-B78B-640143E741A1/Restore/RestoreVersion.plist  (245 bytes, mode 0644, sha256 b18947bb7a059ae91c5f2169f923261c043eda5e013abf388185cecc8b395cd4)
+    write   /05291935-E5A5-4520-B78B-640143E741A1/Restore/SystemVersion.plist  (404 bytes, mode 0644, sha256 5e3bc655ddefe773ad211cce8de0ebabe75259de639e5106a79f08c15a8211c1)
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/Restore/usr
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/Restore/usr/standalone
+    write   /05291935-E5A5-4520-B78B-640143E741A1/Restore/usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    committed as checkpoint 6 and read back
+  Recovery transaction: populate BaseSystem
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/usr
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/usr/standalone
+    mkdir   /05291935-E5A5-4520-B78B-640143E741A1/usr/standalone/firmware
+    write   /05291935-E5A5-4520-B78B-640143E741A1/usr/standalone/firmware/arm64eBaseSystem.dmg  (16384 bytes, mode 0644)
+    committed as checkpoint 7 and read back
+  System transaction: populate System stub (armed)
+    mkdir   /System
+    mkdir   /System/Library
+    mkdir   /System/Library/CoreServices
+    write   /System/Library/CoreServices/SystemVersion-disabled.plist  (411 bytes, mode 0644, sha256 bb388e8512314a518d97c99386dbc95d367f2fa64f9ffb1cbdd48b36cdf34b0f)
+    write   /System/Library/CoreServices/PlatformSupport.plist  (270 bytes, mode 0644, sha256 3cc095a8f76905358ac217b18c537615e4bbc728237543ab85d30aa6cf7b5400)
+    mkdir   /usr
+    mkdir   /usr/standalone
+    write   /usr/standalone/bootcaches.plist  (638 bytes, mode 0644, sha256 e5fc8a5fd56b2b7f1dcd48137878f8e1c369d5af3b2da45b3cbbe4dc037ef530)
+    symlink /Restore -> /Volumes/Preboot/05291935-E5A5-4520-B78B-640143E741A1/Restore
+    write   /.IAPhysicalMedia  (357 bytes, mode 0644, sha256 c637f3a8258944f38fa5f801fa66df4b2285263dd8f3fd844c68187a4fd9f0ce)
+    committed as checkpoint 8 and read back
+test create::tests::create_enforces_strict_system_firmware_and_dual_remediation ... ok
+test create::tests::honors_configured_restore_bundle_path_and_rejects_invalid_paths ... ok
+test create::tests::refuses_unsafe_inputs_and_respects_force ... ok
+
+test result: ok. 81 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+TEST_AURORA_STUB_RC=0
