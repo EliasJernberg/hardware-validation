@@ -11,3 +11,7 @@ The author ran the revised guard on J616s at exact `e9f1223b404864485ab203a999da
 ## Replacement head d78f3abd
 
 The author reran the suite at exact `d78f3abdbabe31f8cf2561b0792682b619ea821f` on J616s. All 16 selected tests and eight grouped shader validations passed, including the finite Q8_0 and NVFP4 cases. Greedy chat remained byte-identical. Three paired 512-prefill and 64-decode trials reported 387.8 tokens/s prefill (387.1–388.2) versus 302.4 (301.9–303.4) on dense base `874af14d`. Both measured 33.25 decode tokens/s. The kernel build ID remains unspecified. [Exact-head author report](https://github.com/aurora-silicon/aurora-lily/pull/87#issuecomment-7444653337).
+
+## Forward-merged head 2f68de3d
+
+The author reports 11/11 selected Inkling MoE and Vulkan backend tests on J616s at `2f68de3d07a92c137d65f7704856cf7e84112c24` after merging base `04a9c538`. The exact-head report covers unit tests and refers to the earlier grouped-MoE benchmarks above. [Exact forward-merge retest](https://github.com/aurora-silicon/aurora-lily/pull/87#issuecomment-7445358219).
