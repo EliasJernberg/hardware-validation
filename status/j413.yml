@@ -287,11 +287,10 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: clean reboot on nightly 1675a623 in the journal (boot -1 ended in systemd-shutdown),
-      next boot came up; Apple SoC watchdog present (reboot 2 min); power-off not
-      exercised
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-boot-recheck.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Plain reboot returned to saved December 5 nightly, stub 27.2, with boot_success=1
+      and next_entry empty. Power-off was not exercised.
     state: working
   s2idle:
     aura: 1.0.0b19
