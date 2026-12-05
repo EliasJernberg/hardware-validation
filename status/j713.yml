@@ -123,10 +123,11 @@ features:
     by: RyanTheTide
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/linux/pull/4347
+    issue: https://github.com/aurora-silicon/hardware-validation/issues/4
     kernel: 1675a62307d2
-    note: 'no apple skcipher registered on 1675a623: the T8132 AES fix (linux#4347,
-      merged 12-04 as e9b40e54) is not in this nightly; re-test on the next one'
+    note: 'Stub 27.2. No Apple skcipher registered on this saved nightly. Linux #4347
+      merged as 93596d5574dd. Verify on the first released default containing that
+      commit.'
     state: broken
   deep-sleep:
     aura: 1.0.0b19
