@@ -58,14 +58,15 @@ features:
     note: controller powered, 8 s scan sees 26 devices; pairing not exercised
     state: working
   boot:
-    aura: dev-90b2157ae49d
+    aura: 1.0.0b19
     by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge-43600d85.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-nightly-20261206-public-b19.log
     kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
-    note: Guarded published Edge one-shot booted with internal eDP and four total
-      outputs, GDM active, Enforcing and zero failed units, oops or DART faults. Saved
-      default restored and independently verified.
+    note: 12-06 Nightly guarded one-shot with public Aura b19 8d5513b85625 and matching
+      K114S DTB 8bfed4b22cd4. Internal eDP plus two DP and one EG02 HDMI output connected.
+      Btrfs root, GDM active, Enforcing, zero failed units. Saved kernel and both
+      Stage 2 copies verified after return.
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
