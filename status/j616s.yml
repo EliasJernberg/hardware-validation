@@ -554,6 +554,15 @@ features:
       modesets and no scoped DCP/RTKit/DART fault. Physical adaptive timing remains
       pending. Linked evidence retains released Edge control.'
     state: partial
+  wake-on-lan:
+    aura: 1.0.0b19
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-wowlan-nightly2.log
+    kernel: f5f6446c0265
+    note: 'Current public Nightly .2: no-packet control reached PMU RTC at 27.19s.
+      Both 12s unicast magic packets woke via Broadcom IRQ 193, after 0.70s/0.74s,
+      on the same boot and association. Signed saved return verified.'
+    state: working
   wifi:
     aura: 1.0.0b19
     date: '2026-12-05'
