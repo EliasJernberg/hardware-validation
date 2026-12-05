@@ -371,11 +371,13 @@ features:
   s2idle:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-nightly-20261206.2-b19.log
-    kernel: f5f6446c0265
-    note: Public Nightly .2 rtc1 s2idle wake passed in 21 s, same boot, success +1
-      and fail +0. DCP 3/3 and Wi-Fi returned.
-    state: working
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7439191333
+    issue: https://github.com/aurora-silicon/linux/issues/4155
+    kernel: 4339d2235b22
+    note: Signed batch14 made one RTC s2idle wake and rejected the second entry at
+      right USB DWC3 genpd_prepare -110. Public Nightly .2 passed a single RTC wake.
+      Signed saved return verified.
+    state: partial
   scaler:
     aura: 1.0.0b19
     by: RyanTheTide
