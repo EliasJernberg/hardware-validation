@@ -21,15 +21,18 @@ features:
     state: working
   bench-gpu:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/compute/7003049
+    issue: https://github.com/aurora-silicon/linux/issues/4390
     kernel: 1675a62307d2
     note: 'GB 6.7.1 Vulkan ok on default Mesa d4ad4a4dce (7003049) + gpubench VK/GL
       + vkQuake 1.37 (135-140 fps raster / 102-110 fps ray_query) + mesa#1654/#1655
       A/B (0 GPU faults). OpenCL 12-05: GB6 ''OpenCL is not available'': rusticl (mesa-aurora
       26.3.0-30 on this Mac) lists no asahi device even with RUSTICL_ENABLE=asahi
-      (llvmpipe works); the repo has -38 pending here, re-test after the update (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log)'
+      (llvmpipe works); the repo has -38 pending here, re-test after the update (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log).
+      Firmware 27.2 stock-kernel render baseline on Borealis f91845658e1a: 16/16 verified
+      Vulkan rows, zero GPU faults. render.light (tri, depth 4, P-core): 22.6 / 25.2
+      µs submit CPU and 170.3 / 242.3 µs median GPU gap across the two runs.'
     state: partial
   bluetooth:
     aura: 1.0.0b18
