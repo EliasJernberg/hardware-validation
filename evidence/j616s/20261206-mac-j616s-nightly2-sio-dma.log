@@ -1,0 +1,12 @@
+2026-12-06 AEDT, MacBook Pro 16-inch M4 Pro (J616s).
+Saved Aurora Nightly 2026-12-06.2, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, Aura 1.0.0b19.
+Boot d240cb27-188c-4ed7-8c91-478809f19de1. Original kernel command line and saved GRUB entry.
+
+64 KiB, AES-CBC-128, identical input and sector IV for explicit dm-crypt driver names.
+cbc-aes-apple-sio round trip passed, ciphertext SHA-256 28439c94b11bc2ba1d9b7b3d51dc8dd50e09ea44b1e8899082e80e64e739235e.
+cbc-aes-ce round trip passed, ciphertext SHA-256 28439c94b11bc2ba1d9b7b3d51dc8dd50e09ea44b1e8899082e80e64e739235e.
+Bit-exact SIO DMA and CPU reference. No new SIO/AES/DART error or kernel Oops in the scoped journal.
+
+Same boot and saved GRUB entry after the test. Temporary dm-crypt mappings, the loop fixture in /run and the test-loaded dm_crypt module cleared. SIO runtime status after cleanup: suspended. USB4 peer 0-1 present, SELinux Enforcing, zero failed units. Both original Stage 2 hashes matched, and all five Btrfs device counters were zero in the same-boot check.
+
+This is the awake DMA control for the guarded deep-sleep retest in Linux #4583. The previous 8 MiB CBC and CTR 128/256-bit results remain at evidence/j616s/20261205-board-sync.log. Data is generated lab input and measurements.
