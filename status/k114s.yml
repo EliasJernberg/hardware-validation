@@ -165,10 +165,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-test-rows-b-mesa.log
     kernel: 1675a62307d2
-    note: 'Borealis G17S B1 (Mesa 36623c0a4a): gpubench render.light Vulkan + GL ran,
-      0 GPU faults'
+    note: 'Borealis G17S B1: gpubench-vk (120-144/144 valid) + aurora-wip gpubench-rt-vk
+      (24/24 bit-exact) PASS with 0 GPU faults across merged #1659-#1673; #1666 compute.small_dispatches
+      -20.71% d1 / -17.78% d4'
     state: working
   gpu-neural:
     aura: 1.0.0b19
