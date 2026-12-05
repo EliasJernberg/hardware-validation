@@ -42,15 +42,15 @@ features:
       2,097,152 values; 0 GPU faults or SELinux AVCs.
     state: working
   bluetooth:
-    aura: 1.0.0b18-g16648d69
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'controller powered, scan sees 48 devices; no pairing in this check. 12-05
-      BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a pairing row
-      (12-05 scan sees devices on 1675a623)'
-    state: partial
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-bluetooth.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. Real BLE HoGP pairing and bonding (4.89 s), 5/5 F24 press and
+      release pairs delivered. Classic SSP paired and bonded (4.48 s), 11 SDP UUIDs.
+      Fixture-only bonds removed, original adapter flags and default boot verified.
+    state: working
   boot:
     aura: 1.0.0b19
     by: RyanTheTide
