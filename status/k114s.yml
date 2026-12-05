@@ -464,9 +464,11 @@ features:
       a known tunneled DP fixture.
     state: untested
   tb5:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: needs a TB5 (80 Gb/s) peer
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-ports.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. No TB5 peer; 80/120 Gb/s link not exercised.
     state: untested
   thread:
     aura: 1.0.0b19
