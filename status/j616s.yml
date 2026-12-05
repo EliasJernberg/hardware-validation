@@ -3,11 +3,10 @@ features:
   ane:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-h16-output-contract.log
-    kernel: 1675a62307d2
-    note: 'Saved signed H16G baseline and guarded #4027 candidate each classified
-      16/16 inputs, matched full copy digests and mmap output, and began with a zeroed
-      458752-byte surface. Previous published Edge 4315aae3 replay also passed.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
+    kernel: 43600d85f386
+    note: Published Edge H16G model 16/16 top-1 with host EXECUTE p50 0.249 ms and
+      p90 0.253 ms.
     state: working
   av1:
     aura: 1.0.0b19
