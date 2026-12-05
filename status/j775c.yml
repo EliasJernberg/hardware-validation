@@ -36,14 +36,13 @@ features:
     note: '27.2 sys / 27.0 stub: pure-tip Mesa c1dd713fd116 (mesa#1658 + mesa#1659
       merged), Geekbench 6.7.1 Vulkan (Borealis, G17C B1) 8/8 PASS (https://browser.geekbench.com/v6/compute/7003351)
       and OpenCL rusticl 8/8 PASS (https://browser.geekbench.com/v6/compute/7003350),
-      0 rejected compute metadata, 0 GPU/MMU faults; candidate Linux #4450 a073c636, exact tree
-      e8769658, ran four-boot J775c BAAB, Vulkan smoke 8/8 before and after
-      s2idle and delayed depth-2 wakes 10/10. Host review reported a separate
-      stamp-to-submission interleaving. See https://github.com/aurora-silicon/linux/pull/4450;
-      candidate Linux #4464 cf5d5aaf, exact tree 18008c2d, author reports four-boot
-      J775c BAAB, Vulkan API smoke 8/8 before and after s2idle, synchronization smoke
-      12/12, RTC wake and post-wake render at depths 8 and 32. See
-      https://github.com/aurora-silicon/linux/pull/4464'
+      0 rejected compute metadata, 0 GPU/MMU faults; candidate Linux #4450 a073c636,
+      exact tree e8769658, ran four-boot J775c BAAB, Vulkan smoke 8/8 before and after
+      s2idle and delayed depth-2 wakes 10/10. Host review reported a separate stamp-to-submission
+      interleaving. See https://github.com/aurora-silicon/linux/pull/4450; candidate
+      Linux #4464 cf5d5aaf, exact tree 18008c2d, author reports four-boot J775c BAAB,
+      Vulkan API smoke 8/8 before and after s2idle, synchronization smoke 12/12, RTC
+      wake and post-wake render at depths 8 and 32. See https://github.com/aurora-silicon/linux/pull/4464'
     state: working
   bluetooth:
     aura: 1.0.0b19-b226aae1
@@ -108,12 +107,14 @@ features:
     state: working
   gpu:
     aura: 1.0.0b19-b226aae1
-    by: satchlj
-    date: '2026-12-04'
+    date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/linux/pull/4366
     kernel: a665a66e57a3
     note: '27.2 sys / 27.0 stub: G17C B1 Borealis 5a1358eec378, dEQP-VK.api.smoke
-      8/8 + sync.smoke 12/12, full clocks, 6-boot ABBAAB, 0 faults'
+      8/8 + sync.smoke 12/12, full clocks, 6-boot ABBAAB, 0 faults Separate Mesa #1712
+      exact overlay a3d4731c on 7.3.0-1-84.20261205-ARCH: 710 dEQP-VK passes, zero
+      failures and zero GPU faults. Paired A/B/B/A render.light command recording
+      fell 2.5–3.4% at depths 4 through 32. https://github.com/aurora-silicon/mesa/pull/1712'
     state: working
   gpu-neural:
     aura: 1.0.0b19-b226aae1
@@ -183,11 +184,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
     kernel: 7c5a2a9dbc3b
     note: '27.2 sys / 27.0 stub: APPLE SSD AP2048Z 1.8T, TRIM enabled, survives s2idle.
-      Exact Linux #2989 bbbfc796 on J775c passed a 15-second RTC s2idle cycle
-      and verified 256-block fdatasync and O_DSYNC readback before and after
-      wake. FUA remained off on all three write-back namespaces, flush_interval
-      was 0, and the saved boot was restored.
-      https://github.com/aurora-silicon/linux/pull/2989#pullrequestreview-6202628287'
+      Exact Linux #2989 bbbfc796 on J775c passed a 15-second RTC s2idle cycle and
+      verified 256-block fdatasync and O_DSYNC readback before and after wake. FUA
+      remained off on all three write-back namespaces, flush_interval was 0, and the
+      saved boot was restored. https://github.com/aurora-silicon/linux/pull/2989#pullrequestreview-6202628287'
     state: working
   nvram:
     aura: 1.0.0b19-b226aae1
