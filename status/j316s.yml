@@ -384,12 +384,14 @@ features:
     aura: 1.0.0b19
     by: TEST-ROWS-A
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4474#issuecomment-7439487645
+    evidence: https://github.com/aurora-silicon/linux/pull/4547#issuecomment-7441613564
     kernel: f5f6446c0265
     note: 'apple_sep bound, hwrng=apple-sep (64 B reads, 257/256 byte values in 4
       KiB), trusted key (source applesep) sealed a 226 B blob in a session keyring
       12-06: main f5f6446c (#3537 merged) one-shot: xart enabled/open/ready, 0 refusals,
-      APFS-resolved .gl extent, SEAL_UNSEAL_OK, 0 AVC.'
+      APFS-resolved .gl extent, SEAL_UNSEAL_OK, 0 AVC. 12-06: linux#4547 tools (ANS-anchored
+      iBootSystemContainer lookup) resolve /dev/nvme0n1p1 under nvme-apple = by-partlabel;
+      --status/--check rc 0.'
     state: working
   smc:
     aura: 1.0.0b19
