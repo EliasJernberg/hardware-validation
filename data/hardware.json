@@ -1922,7 +1922,7 @@
    "gpu_gen": "G16G",
    "validation": {
     "working": 34,
-    "applicable": 54,
+    "applicable": 55,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md"
    }
   },
