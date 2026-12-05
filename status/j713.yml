@@ -49,9 +49,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-j413-bluetooth-peer.log
     kernel: 1675a62307d2
-    note: controller powered, 8 s scan sees 24 devices; pairing not exercised
+    note: Stub 27.2. J713 peripheral paired and bonded to J413 over BLE and Classic
+      SSP. BLE HID delivered 5 key-down and 5 key-up events; Classic L2CAP ping unavailable
+      in fixture. Original bonds restored.
     state: working
   boot:
     aura: 1.0.0b19
