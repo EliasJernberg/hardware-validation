@@ -351,14 +351,14 @@ features:
   nvme:
     aura: 1.0.0b19
     by: MAC-K114S
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-nvme-policy.log
-    kernel: 1675a62307d2
-    note: 'APPLE SSD AP1024Z. Existing 256 MiB fsync write 1537 MB/s, cold read 1789
-      MB/s, SHA-256 match, TRIM OK, zero new errors. Awake regular-file sync: fdatasync
-      256/256 4 KiB blocks verified at 165.1 ops/s, O_DSYNC 256/256 at 164.8 ops/s.
-      FUA 0, write-back cache and visible global flush_interval=1000. T6050 bypasses
-      legacy deferred flushes. No new sleep or abrupt-reset row.'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7438496542
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: 'Corrective #2989 one-shot on root Apple NVMe: FUA=0, flush_interval=0 and
+      write-back cache. Awake fdatasync 256/256 4 KiB blocks verified at 155.4 ops/s
+      and O_DSYNC 256/256 at 163.7 ops/s after sync and eviction. Scratch cleaned.
+      Saved 1675a62307d2/Aura b19 control FUA=0, interval=1000 and 256/256 each. No
+      suspend or simulated power loss.'
     state: working
   nvram:
     aura: 1.0.0b19
