@@ -319,15 +319,13 @@ features:
       All three desktop profiles drove apple-clpc. Restored Performance.
     state: working
   prores:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4094
-    kernel: 7.3.0-aurora-fleet94
-    note: 'encode p0-p5 7/7 decodable, decode 1080/2160/4320 8/8 at 70.9-80.9 dB vs
-      ffmpeg. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs
-      an encode row (12-05: HW decode re-verified 64.0 dB vs ffmpeg on 1675a623, see
-      the board-sync log)'
+    aura: 1.0.0b19
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-stock-prores-raw.log
+    kernel: 1675a62307d2
+    note: 'Signed saved decoder produced 20 total synthetic RAW frames over repeat
+      runs with identical RGP6 bytes at 320x240 and 1920x1080. Existing ProRes 422/4444
+      encode/decode coverage: linux#4094.'
     state: working
   reboot:
     aura: 1.0.0b19
