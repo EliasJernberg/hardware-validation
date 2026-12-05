@@ -1,0 +1,8 @@
+--- audio sinks (user session)
+ ├─ Sinks:
+ │      36. MacBook Neo J700 speaker protection hold (no device) [vol: 0.00 MUTED]
+ │      87. Built-in Audio Headphones           [vol: 0.00 MUTED]
+ │  *  153. Built-in Audio HDMI / DisplayPort Output [Apple USB-C DisplayPort] (Stereo) [vol: 1.00]
+ │  
+
+Playback via PipeWire default sink (node 153) -> MSI DP audio -> MSI line out -> buildbox line in (card 0 dev 1): 'Front Left', 'Front Right', 440 Hz tone captured, peak -24 dB; 440 Hz band ~19 dB above a 1 kHz control band.
