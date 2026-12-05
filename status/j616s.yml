@@ -11,13 +11,15 @@ features:
     state: working
   av1:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: AV1 hardware decode (v4l2slav1dec) bit-exact vs ffmpeg reference YUV, 60
-      frames 640x360 8-bit
-    state: working
+    by: MAC-J616S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/issues/4598
+    issue: https://github.com/aurora-silicon/linux/issues/4598
+    kernel: e8fed796ab67
+    note: 'Public e8fed796 + saved Nightly .2 f5f6446c on Aura b19: the 640x360 stock
+      GStreamer AV1 hardware arm emitted zero frames due to UNKNOWN capture format.
+      The earlier 1675a62307d2 60/60 byte-identical AV1 control remains documented.'
+    state: partial
   battery:
     aura: 1.0.0b19
     by: RyanTheTide
