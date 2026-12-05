@@ -185,13 +185,6 @@ features:
     kernel: 1675a62307d2
     note: default source sgv2.mic.j700 records room ambience (-23.9 dBFS over 3 s)
     state: working
-  nfc:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: e7015fb2d11e
-    note: no NFC
-    state: na
   nvme:
     aura: 1.0.0b19
     by: RyanTheTide

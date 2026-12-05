@@ -173,13 +173,6 @@ features:
     note: '27.2 sys / 27.0 stub: booted with MTE enabled on default cmdline (no arm64.nomte),
       0 faults'
     state: working
-  nfc:
-    aura: 1.0.0b19-b226aae1
-    by: satchlj
-    date: '2026-12-04'
-    kernel: 7c5a2a9dbc3b
-    note: no NFC hardware on Mac Studio J775c
-    state: na
   nvme:
     aura: 1.0.0b19-b226aae1
     by: satchlj

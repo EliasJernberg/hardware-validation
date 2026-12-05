@@ -218,11 +218,6 @@ features:
       1. One additional baseline 4:2:2 sampling layout was rejected. Candidate is
       still draft and depends on #4160.'
     state: partial
-  nfc:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: no NFC
-    state: na
   nvme:
     aura: 1.0.0b19
     by: RyanTheTide

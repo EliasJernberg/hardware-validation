@@ -73,7 +73,7 @@ features:
   - {id: kbd-backlight, name: "Keyboard backlight", boards: [j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804]}
   - {id: cam-privacy-led, name: "Camera privacy indicator LED", boards: [j316s, j313, j293, j314s, j314c, j316c, j456, j457, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct, j700]}
   - {id: crypto-aes, name: "Hardware AES crypto engine (apple-aes)"}
-  - {id: nfc, name: "NFC (Stockholm SPMI)"}
+  - {id: nfc, name: "NFC (Stockholm, Apple Pay controller on SPMI)"}
   - {id: touchscreen, name: "OLED touchscreen (Kiwi)", boards: [k114s, k114c, k116s, k116c]}
   - {id: cpu-info, name: "CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks"}
   - {id: bench-cpu, name: "Geekbench 6 CPU (single / multi)"}

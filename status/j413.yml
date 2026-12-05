@@ -285,11 +285,6 @@ features:
     note: default source effect_output.j413-mic records room ambience (-22.7 dBFS
       over 3 s)
     state: working
-  nfc:
-    by: RyanTheTide
-    date: '2026-12-04'
-    note: no NFC
-    state: na
   notch:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -311,9 +306,9 @@ features:
       to 0/600 for sibling writes, same-queue serialization held, and ten udev replays
       passed. https://github.com/aurora-silicon/linux/pull/4418#issuecomment-7434382193.
       Linux #2989 bbbfc796 one-shot on the default command line had flush_interval=0
-      and fua=0 on all three namespaces. The report records zero acknowledged
-      writes lost across three abrupt resets, successful s2idle and deep sleep,
-      and saved boot restored. https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7436726226'
+      and fua=0 on all three namespaces. The report records zero acknowledged writes
+      lost across three abrupt resets, successful s2idle and deep sleep, and saved
+      boot restored. https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7436726226'
     state: working
   nvram:
     aura: 1.0.0b19

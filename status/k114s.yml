@@ -339,14 +339,6 @@ features:
       SYNC, PROT_MTE stg/ldg granule readback exact (5/9), matching-tag RW OK, mismatched-tag
       deref raises SIGSEGV (SEGV_MTESERR)'
     state: working
-  nfc:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4486#issuecomment-7437211994
-    kernel: 7197d62fda20
-    note: 'Combined candidate includes #4486 at 518549ffc316. Boot and restoration
-      passed, with no sysfs NFC class or Stockholm probe in the targeted log.'
-    state: na
   notch:
     aura: 1.0.0b19
     by: RyanTheTide
