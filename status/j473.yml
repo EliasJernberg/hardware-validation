@@ -141,10 +141,13 @@ features:
   ext-display:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'HDMI-A-1: Acer QG270 S3 enabled at 1920x1080 (modes to 180 Hz listed)'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4507#issuecomment-7441559997
+    kernel: 9be14ecafcc72d65f863934d519871b3ae4bd7a7
+    note: Matched-awake HDMI 1920x1080 at 120 Hz on firmware 27.2. Saved Edge f5f6446c
+      used XR30 and the candidate used AR30. HDMI and fbdev active on both. Candidate
+      warned on XR24 during probe, then registered fb0. Saved boot and night policy
+      verified after return.
     state: working
   ext-display-max:
     aura: 1.0.0b19
