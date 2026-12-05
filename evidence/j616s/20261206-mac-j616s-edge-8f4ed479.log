@@ -1,0 +1,44 @@
+J616s M4 Pro 16-inch, public rolling Edge 8f4ed4792bda
+Exact Namespace build 47521236361 and artifact 15936361343.
+All nine public digest values matched the verified CI archive.
+Public Aura 1.0.0b19, U-Boot 5c0d5fe1, matched plain/tether DTBs.
+Guarded one-shot retained the normalized saved command line.
+SELinux Enforcing, GDM and SpeakerGuard v2 active, zero failed units.
+edp_status=connected mode=3456x2234
+wifi_device=wld0 associated=yes
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+dcp_bound=3
+Vulkan light-render PASS 3/3, submits: 38409, 38217, 37946
+
+JPEG native decoders
+engine=487000000 input=420-640x480-q90 640x480 420: Y psnr 65.65 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.73 max 1 gt4 0
+engine=487000000 input=420-641x481-q90 641x481 420: Y psnr 65.63 max 1 gt4 0 Cb psnr 65.78 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+engine=487000000 input=422-642x482-q90 642x482 422: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.75 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+engine=487060000 input=420-640x480-q90 640x480 420: Y psnr 65.65 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.73 max 1 gt4 0
+engine=487060000 input=420-641x481-q90 641x481 420: Y psnr 65.63 max 1 gt4 0 Cb psnr 65.78 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+engine=487060000 input=422-642x482-q90 642x482 422: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.75 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+PASS both JPEG engines, 6/6 pixel comparisons within one level
+
+NVMe and PMU RTC
+kernel=7.3.0-8f4ed4792bda-47521236361.1-aurora-edge aura=1.0.0b19 boot_id=2330ca25-c7d9-4a83-825d-5f2ddadbad2d rtc=rtc1 nvme_fua=0 flush_interval=0
+snapshot=before right_root_hubs=0 usb4_peer=present
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 14:54:09 2026
+snapshot=wake-1 right_root_hubs=0 usb4_peer=present
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 14:54:23 2026
+snapshot=wake-2 right_root_hubs=0 usb4_peer=present
+snapshot=after-20s right_root_hubs=0 usb4_peer=present
+suspend_success=0->2 suspend_fail=0->0
+[    3.040098] mbp kernel: apple-sio 429e00000.dma-controller: RTKit: endpoint discovery failed: -62
+[    3.040350] mbp kernel: apple-sio 429e00000.dma-controller: firmware did not come back from runtime suspend: -62
+[    4.064660] mbp kernel: apple-sio 429e00000.dma-controller: RTKit: endpoint discovery failed: -62
+[    4.065724] mbp kernel: apple-sio 429e00000.dma-controller: firmware did not come back from runtime suspend: -62
+[   70.880026] mbp kernel: PM: suspend entry (s2idle)
+[   71.582398] mbp kernel: PM: suspend exit
+[   74.595031] mbp kernel: PM: suspend entry (s2idle)
+[   75.322872] mbp kernel: PM: suspend exit
+journal_suspend_exits=2 last_exit_monotonic=75.3229
+right_usb_error_count=0 sio_error_count=4
+
+Verified saved return
+saved=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19 boot_id=378d3486-cd48-4319-ae4d-e1702f5b4f5a
+Original Stage 2 hashes, saved GRUB default, empty next entry, trial cleanup, security and USB4 checks passed.
