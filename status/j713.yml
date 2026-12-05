@@ -178,7 +178,10 @@ features:
       and compute CRC checks and GL/EGL FBO pixels passed, zero GPU/DART faults. M5
       HMUL A/B remains open. See https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078
       Mesa #1711 exact overlay 5e704683: Vulkan render and compute CRCs and GLES FBO
-      pixel passed on G16G, with zero GPU/DART errors. Non-G18G regression. https://github.com/aurora-silicon/mesa/pull/1711#issuecomment-7437433012'
+      pixel passed on G16G, with zero GPU/DART errors. Non-G18G regression. https://github.com/aurora-silicon/mesa/pull/1711#issuecomment-7437433012
+      Mesa #1706 exact overlay 2fae9225 on the saved kernel: Vulkan render and compute
+      CRCs and GLES FBO pixel passed on G16G, with zero GPU/DART errors. Non-G18G
+      regression. https://github.com/aurora-silicon/mesa/pull/1706#issuecomment-7436936914'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
