@@ -213,12 +213,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-test-rows-b-batch13.log
     kernel: f11d6f985ecd
     note: 'Integrated G17S B1. Batch13 carried exact #4522 94e763244078: two simultaneous
-      compute CRCs valid, 15/15 compute churn, three post-kill primary checks and
-      zero GPU/DART faults. Clean saved restore. Prior #4399 and #4391 signed arms
-      each passed 4/4 render/compute CRCs; #4391 merged c1511d4bc302. Saved Borealis
-      and #4512 pass records remain in the evidence history. EG02 status is tracked
-      in eGPU. https://github.com/aurora-silicon/linux/pull/4522#issuecomment-7439060357
-      https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7438918048'
+      compute CRCs valid, 15/15 compute churn, three post-kill primary checks, zero
+      GPU/DART faults and clean saved restore. #4522 merged as b9462df52582. Prior
+      #4399 and #4391 signed arms each passed four CRCs; #4391 merged c1511d4bc302.
+      EG02 remains separate. https://github.com/aurora-silicon/linux/pull/4522#issuecomment-7439060357'
     state: working
   gpu-neural:
     aura: 1.0.0b19
