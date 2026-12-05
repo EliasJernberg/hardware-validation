@@ -1,0 +1,43 @@
+=== BATCH29 TARGETED (j713) ===
+UNAME=7.3.0-trb-b29
+MODEL=Apple MacBook Air (13-inch, M4, 2025)
+BOOT_ID=a923a374-49c8-4fc8-a450-87370fe0c588
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4576 G17 warm compute pools + concurrent GPU stress ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":128.667,"p5":128.3368,"p95":128.9191,"n":5,"samples":[128.866,128.9324,128.3368,128.667,128.3368]},"latency_us":{"unit":"us","better":"lower","median":121.32,"p5":114.5307,"p95":165.5043,"n":9718},"submit_cpu_us":{"unit":"us","better":"lower","median":8.767,"p5":8.375,"p95":11.7213,"n":9718},"record_cpu_us":{"unit":"us","better":"lower","median":2.125,"p5":2.059,"p95":2.833,"n":9718},"gpu_us":{"unit":"us","better":"lower","median":11.5,"p5":10.416,"p95":12.291,"n":5764},"gpu_gap_us":{"unit":"us","better":"lower","median":112.542,"p5":105.625,"p95":166.7437,"n":5764},"us_per_submit_timed":{"unit":"us","better":"lower","median":130.0728,"p5":129.5272,"p95":130.7467,"n":3,"samples":[130.8216,129.4666,130.0728]}},"counts":{"submits":9718},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":70.7614,"p5":70.6774,"p95":70.8256,"n":5,"samples":[70.7414,70.8416,70.6614,70.7614,70.7614]},"latency_us":{"unit":"us","better":"lower","median":277.91,"p5":170.314,"p95":383.6457,"n":17667},"submit_cpu_us":{"unit":"us","better":"lower","median":5.209,"p5":3.21,"p95":10.541,"n":17667},"record_cpu_us":{"unit":"us","better":"lower","median":2.625,"p5":2.25,"p95":2.875,"n":17667},"gpu_us":{"unit":"us","better":"lower","median":18.5,"p5":11.209,"p95":23.666,"n":10582},"gpu_gap_us":{"unit":"us","better":"lower","median":3.292,"p5":2.25,"p95":171.459,"n":10582},"us_per_submit_timed":{"unit":"us","better":"lower","median":70.9019,"p5":70.8115,"p95":70.92,"n":3,"samples":[70.922,70.8015,70.9019]}},"counts":{"submits":17667},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":330.251,"p5":330.251,"p95":330.6005,"n":5,"samples":[330.251,330.251,330.251,330.6878,330.251]},"latency_us":{"unit":"us","better":"lower","median":1318.8035,"p5":1254.233,"p95":1382.5024,"n":3784},"submit_cpu_us":{"unit":"us","better":"lower","median":5.726,"p5":5.458,"p95":6.542,"n":3784},"record_cpu_us":{"unit":"us","better":"lower","median":2.667,"p5":2.625,"p95":2.75,"n":3784},"gpu_us":{"unit":"us","better":"lower","median":329.625,"p5":328.458,"p95":333.25,"n":2271},"gpu_gap_us":{"unit":"us","better":"lower","median":-778.208,"p5":-834.625,"p95":-754.208,"n":2271},"us_per_submit_timed":{"unit":"us","better":"lower","median":330.251,"p5":330.251,"p95":330.251,"n":3,"samples":[330.251,330.251,330.251]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":100.4618,"p5":100.3556,"p95":100.4618,"n":5,"samples":[100.4618,100.4618,100.4618,100.3291,100.4618]}},"counts":{"submits":3784},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":504.0323,"p5":504.0323,"p95":504.0323,"n":5,"samples":[504.0323,504.0323,504.0323,504.0323,504.0323]},"latency_us":{"unit":"us","better":"lower","median":2014.336,"p5":1921.9282,"p95":2108.37,"n":2480},"submit_cpu_us":{"unit":"us","better":"lower","median":8.602,"p5":7.726,"p95":10.101,"n":2480},"record_cpu_us":{"unit":"us","better":"lower","median":1.292,"p5":1.25,"p95":1.351,"n":2480},"gpu_us":{"unit":"us","better":"lower","median":500.834,"p5":494.7623,"p95":507.833,"n":1487},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.2623,"p95":6.917,"n":1487},"us_per_submit_timed":{"unit":"us","better":"lower","median":504.0323,"p5":504.0323,"p95":504.9487,"n":3,"samples":[504.0323,505.0505,504.0323]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4114.0224,"p5":4114.0224,"p95":4114.0224,"n":5,"samples":[4114.0224,4114.0224,4114.0224,4114.0224,4114.0224]}},"counts":{"submits":2480},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_RC=c1:0,c2:0,r1:0
+CONCURRENT_CRC=VALID
+COMPUTE_CLIENT_CHURN=15/15
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4192 M4 Apple Interchange scanout + DCP display ---
+[    2.088724] apple-dcp 48ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:19791: IOMFB: _rt_bandwidth_pmc_bw_map physical address 0x382830000
+[    2.088863] apple-dcp 48ae00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:1362: IOMFB init_power_lut: failed to read power-lut-data-x
+[    2.088867] apple-dcp 286e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:10105: HPD not present, skipping mode export
+[    2.089058] apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:10105: HPD not present, skipping mode export
+[    2.090265] apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:5381: IOMFB: power on -> off vmaod 0 aot 0
+[    2.090270] apple-dcp 286e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13022: set_run_mode_safe: no need to defer: 2 -> 1
+[    2.090336] apple-dcp 286e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13022: set_run_mode_safe: no need to defer: 1 -> 0
+[    2.090525] apple-dcp 48ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:5381: IOMFB: power on -> off vmaod 0 aot 0
+[    2.090532] apple-dcp 48ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13022: set_run_mode_safe: no need to defer: 2 -> 1
+[    2.090608] apple-dcp 48ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13022: set_run_mode_safe: no need to defer: 1 -> 0
+[    2.101231] apple-dcp 30ae00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[    2.101589] apple-dcp 30ae00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:1362: IOMFB init_power_lut: failed to read power-lut-data-x
+[    2.101852] apple-dcp 30ae00000.dcp: unsupported DFB layout 2560x1664 format=0x62336138 compression=3 (-22)
+[    2.101909] apple-dcp 30ae00000.dcp: RTKit: syslog message: FramebufferDCP.cpp:3293: IOMFB:create_default_fb_surface: Creating default FB surface failed - width = 2560, height = 1664
+[    2.103471] apple-dcp 30ae00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:2
+[    2.106644] apple-dcp 30ae00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:2
+[    2.146121] apple-dcp 30ae00000.dcp: set_digital_out_mode(color:1 timing:2) "2560x1600": 60 277042 2560 2568 2600 2640 1600 1633 1705 1749 0x48 0x5
+[    2.146124] apple-dcp 30ae00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[    2.146126] apple-dcp 30ae00000.dcp: inheriting the bootloader's display mode (1 fixed timing(s))
+[    2.146128] apple-dcp 30ae00000.dcp: set_digital_out_mode finished:8500
+  card1-eDP-1: status=connected enabled=enabled top=2560x1664
+--- s2idle (skipped on k114s) ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+--- kernel err summary ---
+[    2.072000] aurora kernel: apple-dcp 30ae00000.dcp: AFK[ep:20]: failed to extract init props: -2
+[    2.100287] aurora kernel: apple-dcp 30ae00000.dcp: unsupported DFB layout 2560x1664 format=0x62336138 compression=3 (-22)
+=== BATCH29 TARGETED DONE (j713) ===
