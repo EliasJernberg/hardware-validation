@@ -1,0 +1,16 @@
+2026-12-05 23:56 through 2026-12-06, AEDT. J616s MacBook Pro 16-inch M4 Pro T6040, stub 26.6.2.
+First signed corrective kernel artifact including Linux #2989 and merged JPEG decode #4160. Kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, source f5f6446c02653b0458d25d8f89b6d3977944c492, release-build artifact 15933188268. The artifact manifest passed verification. Uncompressed Image SHA-256 765074408841a570ac2cc4499eea40148ae25340abc25699d3d1cfab4742f6fc. Exact plain J616s DTB SHA-256 1fbf7345183fa25d51a72a6fa4fc06e6590e1008e1d4564e964780411111cb5e, exact tether DTB 83ded9a56e414fc54810bb581825b12ba6e11f1160c7308ecde51dfb7cb5f51d.
+Guarded Stage 2 m1n1/edgetry.bin SHA-256 52868e944fdb3ea156bdf347074da00092a487a06b2064085ca43533953a0a4f, Aura dev-470e4c9eee8e and U-Boot 5c0d5fe1. Signed saved kernel 1675a62307d2 and Aura 1.0.0b19 were retained as the production selector. Saved suspend was skipped due to the pre-fix NVMe caution.
+
+Trial boot: authenticated SSH after 41 s, SELinux Enforcing, zero failed units, one connected internal display, all three DCPs bound with zero handoff errors, GDM and silent SpeakerGuard v2 active, Wi-Fi gateway ping and ANE enumeration. GPU smoke 3/3 (23011, 23140, 23198), and Mesa overlay smoke 2/2.
+RTC s2idle: apple-pmu-rtc rtc1 wake returned in 23 s on the same boot, success +1 and failure +0. Internal eDP and Wi-Fi returned. The known right-port USB4 link dropped during resume and the DWC3 recovery reported -110. The scoped journal reported five DWC3 core initialization timeouts and one cable-revalidation exhaustion. Existing tracking: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7437912715
+Apple NVMe: actual trial root namespace nvme0n1 read back FUA=0 and flush_interval=0, versus FUA=1 and flush_interval=1000 on signed saved 1675a623. No scratch write or hard-reset durability trial was performed in this row.
+SIO: two RTKit endpoint discovery timeouts also produced two matching firmware runtime-resume failures (-62). SIO was runtime-suspended with the generic apple-sleep driver bound. The sleep controller exposes soc-east and soc-ps. Existing tracking: https://github.com/aurora-silicon/linux/issues/4514
+
+JPEG: both physical engines 487000000 and 487060000 exposed JPEG as their V4L2 OUTPUT format. Each decoded three valid fixtures with expected visible dimensions: 640x480 4:2:0, 641x481 4:2:0 and 642x482 4:2:2. All six hardware outputs matched FFmpeg with maximum absolute error one in Y, Cb and Cr, zero samples differed by more than four, and no new JPEG or DART errors occurred. Previously verified J616s hardware encode also passed. Earlier hardware encode evidence: 20261205-mac-j616s-public-edge.log.
+
+Corrective artifact: https://github.com/aurora-silicon/linux/actions/runs/47515862135/artifacts/15933188268
+NVMe fix: https://github.com/aurora-silicon/linux/pull/2989
+JPEG decode merge: https://github.com/aurora-silicon/linux/pull/4160
+
+Orderly saved return at 00:06:27 AEDT in 41 seconds. Independent owner readback verified signed 1675a62307d2, Aura b19, both original Stage 2 hashes, boot_success=1 and empty next entry, Enforcing, zero failed units, read-write root, USB4 peer, and active GDM and SpeakerGuard v2. Corrective trial EFI, loader and kernel files and JPEG scratch files cleared. Night mode restored and the lease released.
