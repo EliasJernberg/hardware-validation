@@ -1,0 +1,5 @@
+# J775D Linux #4605 PMGR parent deferral
+
+The author ran exact `c3b37294c65fb389f4638f024e7c6d86cfd9aee3` on J775D in the `genpd-defer-r7` trial, with the 27.2 stub, Aura `90b2157a`, and a read-only ALARM root. The saved test base kept `ps_auss` and `cio_reconfig0` disabled. The base run repeatedly deferred two dependent ATC power controllers and did not reach `/init`. The candidate reached `BOOT-OK` in 73 seconds. Both affected controllers returned `-ENODEV`, remained absent from the deferred-device list, and generated zero retries. [Exact-head hardware report](https://github.com/aurora-silicon/linux/pull/4605).
+
+The author counted 76 PMGR domains, two PMC devices, one PMP-report device and one PMP-report entry bound. The read-only root produced two failed network persistence units. The report also records an unrelated USB enumeration timeout and 11 messages matching the base. The powered-off parent configuration and narrow boot recovery are the scope of this test. M1–M4 boot rows remain open.
