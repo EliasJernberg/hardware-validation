@@ -22,7 +22,8 @@
 | Wi-Fi 6 GHz band (Wi-Fi 6E / 7) | ⬜ |
 | Bluetooth | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | Keyboard, trackpad, Force Touch | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
-| Touch ID (built-in, or Magic Keyboard with Touch ID on desktops) | ⬜ |
+| Touch ID, built-in sensor (enrol + unlock + sudo) | ⬜ |
+| Touch ID on an external Magic Keyboard with Touch ID | ⬜ |
 | Touch ID disabled while the lid is closed (clamshell; re-enabled on open) | ⬜ |
 | Secure Enclave: mailbox, secure storage, TRNG | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
@@ -53,7 +54,7 @@
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19558775) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [⚠️](https://browser.geekbench.com/v6/compute/7003192) |
 
-28 of 45 applicable cells working (1 not applicable).
+28 of 46 applicable cells working (1 not applicable).
 
 ## Not working / partial
 

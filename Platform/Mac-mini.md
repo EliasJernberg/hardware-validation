@@ -25,12 +25,12 @@
 | Bluetooth | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/2) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Thread radio (802.15.4) on Apple N1 | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
 | Keyboard, trackpad, Force Touch | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Touch ID (built-in, or Magic Keyboard with Touch ID on desktops) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Touch ID on an external Magic Keyboard with Touch ID | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Secure Enclave: mailbox, secure storage, TRNG | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4383) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| CPU frequency scaling (all clusters reach max, idle down) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/eaa6727bee4c2706036dd549f46f40457cb7559f/evidence/j473/20261205-m2-cpu-perf-linux-150717.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| CPU frequency scaling (all clusters reach max, idle down) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/a11d79272fe30a047da1be8f3596e43377798915/evidence/j473/20261205-m2-cpu-perf-boost-160920.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU idle states (deep idle, residency) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU performance counters (perf on every core type) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Arm SME matrix unit (M4 and later) | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -38,7 +38,7 @@
 | Sleep (s2idle) + wake | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3629#issuecomment-7362265408) | ⬜ | ⬜ | ⬜ |
 | Deep sleep (SoC off) + wake | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4226) | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4007) | ⬜ | ⬜ | ⬜ |
 | Reboot, power off, watchdog | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Boot NVRAM: set startup disk, reboot to macOS / recovery | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Boot NVRAM: set startup disk, reboot to macOS / recovery | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-boot-nvram.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Neural Engine | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-ane-hdmi-audio.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-media-parity.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -59,17 +59,16 @@
 | NFC (Stockholm SPMI) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558809) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4390) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003649) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-32 of 331 applicable cells working (4 not applicable).
+34 of 332 applicable cells working (3 not applicable).
 
 ## Not working / partial
 
 - ⚠️ **j473** Wi-Fi: Stub 27.2. Channel 1 at 20 MHz and 0/3 interface-bound ping replies in BOARD-SYNC. No saved profiles at the follow-up on the same default. Association plus traffic with known AP pending. (https://github.com/aurora-silicon/hardware-validation/issues/2)
 - ⚠️ **j473** Bluetooth: Stub 27.2. 19 devices seen in 8 seconds on this default. Two HID devices paired and both disconnected at follow-up. Reconnect and verify an input event. (https://github.com/aurora-silicon/hardware-validation/issues/2)
-- ⚠️ **j473** Power profiles (low power / balanced / performance, macOS-like budgets): Stub 27.2. Repeated on saved Fedora 45 default: stock ppd 0.30-4 accepts Power Saver, but apple-clpc stays balanced with CPU maxima 2424000/3204000 kHz. Performance is absent from D-Bus. Balanced restored. Retest with shipped Aurora ppd; T8112 GPU leg tracked separately in linked issue. (https://github.com/aurora-silicon/linux/issues/4383)
+- ⚠️ **j473** Power profiles (low power / balanced / performance, macOS-like budgets): Stub 27.2. Signed Fedora ppd .aurora1 and power-budget -10: all three desktop profiles reach apple-clpc; Power Saver lowers E/P ceilings to 2004000/1968000 kHz. GPU PP1b 2160p fill medians: Balanced 8.654 W, Power Saver 8.650 W, Balanced 8.699 W. T8112 GPU cap absent from DT. Balanced restored. (https://github.com/aurora-silicon/linux/issues/4383)
 - ❌ **j473** Deep sleep (SoC off) + wake: main 1675a623 + LAB notes: commit completes (note 0x7c), never wakes, WD2 60 s reset; stays s2idle by default (https://github.com/aurora-silicon/linux/issues/4226)
 - ⚠️ **j473** JPEG encode + decode (hardware): hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg nodes are encoders, no hardware decode (linux#4101) (https://github.com/aurora-silicon/linux/issues/4101)
-- ⚠️ **j473** Geekbench 6 GPU (Vulkan + OpenCL): GB 6.7.1 Vulkan ok on default Mesa d4ad4a4dce (7003049) + gpubench VK/GL + vkQuake 1.37 (135-140 fps raster / 102-110 fps ray_query) + mesa#1654/#1655 A/B (0 GPU faults). OpenCL 12-05: GB6 'OpenCL is not available': rusticl (mesa-aurora 26.3.0-30 on this Mac) lists no asahi device even with RUSTICL_ENABLE=asahi (llvmpipe works); the repo has -38 pending here, re-test after the update (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log). Firmware 27.2 stock-kernel render baseline on Borealis f91845658e1a: 16/16 verified Vulkan rows, zero GPU faults. render.light (tri, depth 4, P-core): 22.6 / 25.2 µs submit CPU and 170.3 / 242.3 µs median GPU gap across the two runs. (https://github.com/aurora-silicon/linux/issues/4390)
 - ❌ **j773g** Deep sleep (SoC off) + wake: refused on main: no ANS PCIe windows (#4007), no display-power on dcpext0/1 (https://github.com/aurora-silicon/linux/pull/4007)
 

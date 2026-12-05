@@ -21,7 +21,7 @@
 | Wi-Fi 6 GHz band (Wi-Fi 6E / 7) | ⬜ |
 | Bluetooth | ⬜ |
 | Keyboard, trackpad, Force Touch | ⬜ |
-| Touch ID (built-in, or Magic Keyboard with Touch ID on desktops) | ⬜ |
+| Touch ID on an external Magic Keyboard with Touch ID | ⬜ |
 | Secure Enclave: mailbox, secure storage, TRNG | ⬜ |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ |
 | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | ⬜ |

@@ -14,24 +14,24 @@ Platform: [MacBook Air](Platform/MacBook-Air.md) · [MacBook Pro](Platform/MacBo
 
 | Series | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
 |---|---|---|---|---|---|---|---|
-| [M1](Series/M1.md) | 11 | `█░░░░░░░░░` 6% | 33 | 4 | 1 | 496 | 1 |
-| [M2](Series/M2.md) | 12 | `█░░░░░░░░░` 10% | 61 | 10 | 1 | 534 | 5 |
-| [M3](Series/M3.md) | 12 | `██░░░░░░░░` 18% | 122 | 51 | 21 | 475 | 2 |
-| [M4](Series/M4.md) | 12 | `█░░░░░░░░░` 13% | 85 | 13 | 7 | 565 | 2 |
-| [M5](Series/M5.md) | 14 | `█░░░░░░░░░` 8% | 73 | 9 | 4 | 795 | 2 |
-| [M6](Series/M6.md) | 3 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 173 | 0 |
-| [A18 Pro](Series/A18-Pro.md) | 1 | `██████░░░░` 62% | 28 | 6 | 0 | 11 | 1 |
-| **All** | 65 | `█░░░░░░░░░` 11% | 402 | 93 | 34 | 3049 | 13 |
+| [M1](Series/M1.md) | 11 | `█░░░░░░░░░` 6% | 34 | 4 | 1 | 501 | 1 |
+| [M2](Series/M2.md) | 12 | `█░░░░░░░░░` 10% | 63 | 10 | 1 | 540 | 4 |
+| [M3](Series/M3.md) | 12 | `██░░░░░░░░` 18% | 122 | 51 | 21 | 484 | 2 |
+| [M4](Series/M4.md) | 12 | `█░░░░░░░░░` 13% | 87 | 11 | 7 | 572 | 2 |
+| [M5](Series/M5.md) | 14 | `█░░░░░░░░░` 8% | 73 | 9 | 4 | 806 | 2 |
+| [M6](Series/M6.md) | 3 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 174 | 0 |
+| [A18 Pro](Series/A18-Pro.md) | 1 | `██████░░░░` 61% | 28 | 6 | 0 | 12 | 1 |
+| **All** | 65 | `█░░░░░░░░░` 11% | 407 | 91 | 34 | 3089 | 12 |
 
 ## Platform tracker
 
 | Platform | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
 |---|---|---|---|---|---|---|---|
-| [MacBook Air](Platform/MacBook-Air.md) | 9 | `███░░░░░░░` 29% | 137 | 30 | 7 | 293 | 4 |
-| [MacBook Pro](Platform/MacBook-Pro.md) | 32 | `█░░░░░░░░░` 9% | 172 | 52 | 25 | 1701 | 3 |
-| [MacBook Neo](Platform/MacBook-Neo.md) | 1 | `██████░░░░` 62% | 28 | 6 | 0 | 11 | 1 |
+| [MacBook Air](Platform/MacBook-Air.md) | 9 | `███░░░░░░░` 29% | 137 | 31 | 7 | 301 | 4 |
+| [MacBook Pro](Platform/MacBook-Pro.md) | 32 | `█░░░░░░░░░` 9% | 175 | 50 | 25 | 1732 | 3 |
+| [MacBook Neo](Platform/MacBook-Neo.md) | 1 | `██████░░░░` 61% | 28 | 6 | 0 | 12 | 1 |
 | [iMac](Platform/iMac.md) | 7 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 343 | 0 |
-| [Mac mini](Platform/Mac-mini.md) | 7 | `█░░░░░░░░░` 10% | 32 | 5 | 2 | 292 | 4 |
+| [Mac mini](Platform/Mac-mini.md) | 7 | `█░░░░░░░░░` 10% | 34 | 4 | 2 | 292 | 3 |
 | [Mac Studio](Platform/Mac-Studio.md) | 8 | `█░░░░░░░░░` 8% | 33 | 0 | 0 | 361 | 1 |
 | [Mac Pro](Platform/Mac-Pro.md) | 1 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 48 | 0 |
 
