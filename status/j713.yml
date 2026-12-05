@@ -173,10 +173,10 @@ features:
       Apple G16G B0, no GPU fault lines. Earlier evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-gpu-perf-m3m4.log.
       Separate #4462 userspace GEM residency selftest 3fbe65de5a72 on saved kernel
       1675a62307d2: baseline and candidate each 2 pass, zero fail, 10 skip. Saved
-      kernel lacks the GEM residency capability. https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119. Mesa #1699 dc0de563abcc on F45 with saved
-      kernel 1675a62307d2: Vulkan render and compute CRC checks and GL/EGL FBO pixels passed,
-      zero GPU/DART faults. M5 HMUL A/B remains open. See
-      https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078'
+      kernel lacks the GEM residency capability. https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119.
+      Mesa #1699 dc0de563abcc on F45 with saved kernel 1675a62307d2: Vulkan render
+      and compute CRC checks and GL/EGL FBO pixels passed, zero GPU/DART faults. M5
+      HMUL A/B remains open. See https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
@@ -252,12 +252,15 @@ features:
     note: default source sgv2.mic.j713 records room ambience (-21.7 dBFS over 3 s)
     state: working
   nfc:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    kernel: e7015fb2d11e
-    note: no NFC
-    state: na
+    aura: 1.0.0b19
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/linux/pull/4486#issuecomment-7437211994
+    issue: https://github.com/aurora-silicon/linux/issues/4112
+    kernel: 7197d62fda20
+    note: 'Includes Linux #4486 at 518549ffc316. Stockholm 2-09 identified as NCI
+      1.0 and parked off, reporting zero RF interfaces. Two RTC s2idle cycles passed
+      and the saved boot was restored. No RF transaction was demonstrated.'
+    state: partial
   notch:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -275,10 +278,9 @@ features:
     kernel: 1675a62307d2
     note: 'APPLE SSD AP0256Z (idle re-measure): 256 MiB fsync write 1363 MB/s, cold
       read 2036 MB/s, sha256 MATCH (previous 336 MB/s run overlapped DFU host use).
-      Linux #2989 bbbfc796 one-shot on the default command line passed three
-      64 MiB direct writes with fsync and RTC s2idle resume. FUA remained off
-      on all three namespaces and the saved boot was restored.
-      https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7436809340'
+      Linux #2989 bbbfc796 one-shot on the default command line passed three 64 MiB
+      direct writes with fsync and RTC s2idle resume. FUA remained off on all three
+      namespaces and the saved boot was restored. https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7436809340'
     state: working
   nvram:
     aura: 1.0.0b19
