@@ -2,14 +2,12 @@
 features:
   ane:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-readonly.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/c25c6a491f9ca259c01da90bb764f574d53a416f/evidence/j616s/20261205-mac-j616s-ane.log
     kernel: 1675a62307d2
-    note: 'ane_t6021 bound (/dev/accel0, 484000000.ane). No receipt: our ANE program
-      kits are compiled for the M2 (H14) and M3 ANEs; this Mac needs a program set
-      compiled for its ANE generation (then the same in-kernel row as J413/J473: kits/test/20261202-m2-ane-272/tools/ane-run.py)'
-    state: untested
+    note: H16G MobileNetV1 on the saved 26.6.2 stub. All 16 top-1 results matched
+      the reference. Host execute p50 0.286 ms (5 timed runs). No new ANE faults.
+    state: working
   av1:
     aura: 1.0.0b19
     by: RyanTheTide
