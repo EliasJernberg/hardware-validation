@@ -383,9 +383,9 @@ features:
   wifi-6ghz:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 24 6 GHz channels enabled in iw list; no 6 GHz AP in range of the lab (needs
-      a Wi-Fi 6E/7 AP on 6 GHz)
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-wifi-6ghz.log
+    kernel: f5f6446c0265
+    note: WPA3-SAE join at 5975 MHz (6 GHz ch 5), HE-MCS 9 2x2, DHCP + 0% ping loss;
+      AP = buildbox mt7925u
+    state: working
