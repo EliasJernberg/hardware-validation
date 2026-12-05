@@ -402,7 +402,6 @@ features:
     state: working
   video-enc:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-media-parity.log
     kernel: 1675a62307d2
@@ -411,7 +410,8 @@ features:
       1080p 37.3 dB / 2160p 34.6 dB, Main10 1080p 35.3 dB; 0 decode errors, frame
       counts exact (the 12-04 duplicate-frame count came from the old ffmpeg harness);
       bytes identical to the J413. No apple-ave-mctf node on this SoC (MCTF per SoC:
-      linux#4105)'
+      linux#4105). Linux #4508 exact AVE module 4409cbe5 bound cleanly on the saved
+      EDGE. Clean unload and reboot. Non-MCTF regression. https://github.com/aurora-silicon/linux/pull/4508#issuecomment-7437824819'
     state: working
   wake-on-lan:
     aura: 1.0.0b19
