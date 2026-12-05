@@ -308,13 +308,14 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-power-saver-gpu.log
-    issue: https://github.com/aurora-silicon/linux/issues/4387
-    kernel: ee2e071d70a8
-    note: 'GPU leg merged: linux#4374 (main d3ab98964fba); proven on J615 with the
-      same design (GPU-only S8 9.8 W -> S4-S5 5.1 W, CPU+GPU 8.1 W; needs aurora-power-budget
-      >= 0.1.13-10). Default nightly 1675a623 predates it; remaining gap: thermal
-      trip under sustained balanced CPU+GPU (#4387)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4431-exact-head-thermal.log
+    issue: https://github.com/aurora-silicon/linux/pull/4431
+    kernel: db4bdeab5216
+    note: 'Power Saver GPU leg merged as linux#4374 (main d3ab9896; J615 exact-head
+      row cap 5000->1250 mW). Remaining #4387 thermal gap fixed by linux#4431: exact-head
+      J615 row, sustained 8T+GPU in Balanced 240 s -> aurora-g16g cooling state 7
+      (S1), peak 91 C (< 95 C control, 110 C critical), 0 shutdowns. Partial until
+      #4374 + #4431 ship in the default nightly'
     state: partial
   prores:
     aura: 1.0.0b19
