@@ -106,10 +106,10 @@ features:
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: 'Stub 27.2. Saved default: 20/20 fresh, ISP -19 after deep. Published EDGE
       4315aae3 reproduces it (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-public-edge.log).
-      Signed direct-parent runtime with exact DTBs and Aura eb62892b passes 80/80
-      across three deep wakes without ISP faults (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-camera-signed-parent.log).
-      Linux #4408 merged at a01325bc40e8. Saved camera remains partial pending a shipped
-      build with Aura #682.'
+      The signed paired trial passed 80/80 across three deep wakes without ISP faults
+      (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-camera-signed-parent.log).
+      Linux #4408 merged at a01325bc40e8 and Aura #682 at 79a0c862d4b8. First released
+      paired saved-build verification pending.'
     state: partial
   cpu-info:
     aura: 1.0.0b19
