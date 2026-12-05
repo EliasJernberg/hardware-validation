@@ -170,9 +170,10 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-gpu-perf-m3m4.log
     kernel: 1675a62307d2
-    note: 'Borealis G15G C0: gpubench + vkQuake + CTS (2883/2883 PASS across #1660/#1661/#1662/#1664/#1666)
-      + stress PASS, 0 faults; #1662 render.bindless_ubo 1.412x, #1666 compute.small_dispatches[pre=32]
-      2.769x'
+    note: 'Borealis G15G C0: gpubench + RT + vkQuake + CTS (3989/3989 PASS across
+      #1660-#1686) + stress 16/16 PASS, 0 faults; #1673 bindless_ubo 2.667x GPU, #1682
+      early-cov 3.935x, #1685 OQ 34.11x (d16 zero overhead), #1686 G15 gfx CProg render.heavy:fill
+      1.5055x / render.shadow 1.8648x GPU'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
