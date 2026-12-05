@@ -149,10 +149,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-gpu-perf-m3m4.log
     kernel: 1675a62307d2
-    note: 'Borealis G16S B1 (Mesa d4ad4a4dce): gpubench render.light Vulkan + GL ran,
-      0 GPU faults'
+    note: 'Borealis G16S B1: gpubench + rt.scene (285-287 fps) + stress PASS (215M+
+      checks, 146.7M rays, 0 faults) across #1660/#1661/#1662/#1664/#1666; #1664 compute.edge
+      1.057x, #1666 compute.small_dispatches[pre=32] 2.714x'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19

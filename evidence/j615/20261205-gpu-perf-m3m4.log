@@ -1,0 +1,10 @@
+board: j615 (Apple M3 Air, G15G C0)
+kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+mesa: aurora-wip f6d1c6012121 + PRs #1660/#1661/#1662/#1664/#1666 (VK_DRIVER_FILES, no reboot, no modprobe)
+gpubench-vk (--depths 4 --verify, paired ABBA):
+  #1660 (merged): render.pass_chain[all_bar,14,half] 1.078x (1262.6/1256.3 -> 1168.2/1168.2 us), CTS synchronization2 42/42 PASS, stress 11/12 PASS
+  #1661 (merged): vkQuake shaderdb -339 instrs / -1780 B, CTS 785/785 PASS, stress 3/3 PASS
+  #1662: render.bindless_ubo 1.412x (345.3/374.3 -> 254.8/254.6 us, 8.04 Mdraws/s), compute.small_dispatches rec 1.129x, CTS 157/157 PASS, stress 3/3 PASS
+  #1664: vkQuake shaderdb -526 instrs (-1.23%) / -521 ALU (-1.53%) / -1874 B, CTS 1052/1052 PASS, stress 4/4 PASS (58.6M+ checks)
+  #1666: compute.small_dispatches[pre=32] 2.769x (563.4/421.1 -> 177.8/177.8 us, gpu 4.046x, rec 3.235x), CTS 847/847 PASS, stress 3/3 PASS (68.1M+ checks)
+  Note: apple-pmp-report drops DRAM memory floor after ~527 ms on GPU-only workloads; short 80 ms windows used for ABBA.

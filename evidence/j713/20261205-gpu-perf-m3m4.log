@@ -1,0 +1,7 @@
+board: j713 (Apple M4 Air, G16G B0)
+kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+mesa: aurora-wip f6d1c6012121 + PRs #1664/#1666 (VK_DRIVER_FILES, no reboot)
+gpubench-vk + gpubench-rt-vk (--depths 4 --verify, paired ABBA):
+  aurora-wip tip RT: rt.rays coherent 524.0 Mray/s, rt.scene medium 120.3 fps (524.8 Mray/s, CPU ref check ok)
+  #1664: render.msaa_merge gpu 1.012x, render.shadow 1.001x, all CRCs exact, 0 faults
+  #1666: compute.small_dispatches[pre=32] 2.571x (446.4/446.4 -> 173.6/173.6 us, gpu 3.430x, rec 1.869x), compute.heavy 1.006x, stress 3/3 PASS (201M+ checks, 93.06M rays, 0 kernel GPU errors)
