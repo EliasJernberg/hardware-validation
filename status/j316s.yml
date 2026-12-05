@@ -26,8 +26,8 @@ features:
     kernel: 1675a62307d2
     note: 'Geekbench 6.7.1 CPU PASS on AC (idle-gated): Linux SC 2415 / MC 12362 vs
       same-Mac macOS 26.2 SC 2454 / MC 12908 (https://browser.geekbench.com/v6/cpu/19559710)
-      = 0.98x / 0.96x; lowest MC File Compression 0.83x, Horizon Detection 0.87x, Text
-      Processing 0.88x (CPU memory floor, linux#4423). Earlier run: https://browser.geekbench.com/v6/cpu/19558776'
+      = 0.98x / 0.96x; lowest MC File Compression 0.83x, Horizon Detection 0.87x,
+      Text Processing 0.88x (CPU memory floor, linux#4423). Earlier run: https://browser.geekbench.com/v6/cpu/19558776'
     state: working
   bench-gpu:
     aura: 1.0.0b19
@@ -42,9 +42,9 @@ features:
       ; log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-bt-nfc-opencl.log;
       stub 13.5). Default Mesa Vulkan 50,488 (https://browser.geekbench.com/v6/compute/7003717)
       vs same-Mac macOS 26.2 Metal 70,023 (https://browser.geekbench.com/v6/compute/7003794)
-      = 0.71x; lowest Face Detection 0.28x, Particle Physics 0.43x, Gaussian Blur 0.50x;
-      Stereo Matching 3.5x faster than Metal. Depth-1 gpubench parks the GPU at pstate
-      1 where macOS holds P6 (DVFS floor work in lane M1-BACKPORT)'
+      = 0.71x; lowest Face Detection 0.28x, Particle Physics 0.43x, Gaussian Blur
+      0.50x; Stereo Matching 3.5x faster than Metal. Depth-1 gpubench parks the GPU
+      at pstate 1 where macOS holds P6 (DVFS floor work in lane M1-BACKPORT)'
     state: working
   bluetooth:
     aura: 1.0.0b19
@@ -96,7 +96,10 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
     kernel: 1675a62307d2
-    note: every cluster reaches >=95% of cpuinfo_max under 1-core load and drops after
+    note: 'every cluster reaches >=95% of cpuinfo_max under 1-core load and drops
+      after Exact #4421 T600x regression preserved boost=1 and limits 2064/3228/3228
+      MHz. ACC reached 2064/3036/3036 under all-CPU load and 600 MHz at idle on every
+      cluster. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-m2-cpu-perf-4421-174328.txt'
     state: working
   cpuidle:
     aura: 1.0.0b19

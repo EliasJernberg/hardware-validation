@@ -32,7 +32,8 @@ features:
       GB/s Linux, 72.225/60.750 GB/s macOS; 16 KiB pages on both. Geekbench 6.7.1
       single/multi scores on this J413: Linux stock 2493/10096, Linux runtime boost
       2682/10074, native macOS 2717/10211. Boosted Linux was 1.29% and 1.34% below
-      native. One run per arm.'
+      native. One run per arm. Exact #4421 GB6 2746/10034, +1.07% single-core and
+      −1.73% multi-core vs same J413 native. https://browser.geekbench.com/v6/cpu/19559741'
     state: working
   bench-gpu:
     aura: 1.0.0b19
@@ -130,7 +131,9 @@ features:
     note: 'Stock Balanced E/P 2424/3204 MHz loaded and 600/660 MHz idle. Runtime-boost
       ABBA: pinned P1 dependent-add median 3140 vs 3429 MHz (ACC state 3504 MHz);
       four-P clock ~3140 MHz both arms. Restored boost=0 and max bounds; same-machine
-      macOS CPU score pending.'
+      macOS CPU score pending. Exact #4421 default boot control: boost=1, P1 3.4133
+      GHz vs parent 3.1361, four-P ACC 3204 unchanged; 2004/1968 Low Power caps still
+      apply. https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-m2-cpu-perf-4421-173951.txt'
     state: working
   cpuidle:
     aura: 1.0.0b19
