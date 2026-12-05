@@ -1520,7 +1520,7 @@ boards:
     year: 2026
     spec_url: https://support.apple.com/en-us/148299
     display: {size_in: 24, res: 4480x2520, ppi: 218, refresh_max_hz: 60, promotion: false, panel: LCD (IPS), hdr: false, nits_sdr: 500}
-    ports: ['Thunderbolt 4 / USB4 (40 Gb/s) (Two-port: 2; Four-port: 4)', Ethernet 2.5 GbE, 3.5 mm headphone jack (high-impedance)]
+    ports: [2x (two-port) or 4x (four-port) Thunderbolt 4 / USB4 (40 Gb/s), Ethernet 2.5 GbE, 3.5 mm headphone jack (high-impedance)]
     touch_id: Magic Keyboard
     touch_bar: false
     speakers: 6 speakers
