@@ -183,10 +183,10 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-b9462df5.log
-    kernel: b9462df52582
-    note: Signed Namespace main artifact boot 9808dd07. Native Vulkan render.light
-      passed all three depth-4 sweeps, 38932, 38667 and 38413 submissions.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7.log
+    kernel: 060733e7bbc7
+    note: Native Vulkan depth-4 render.light passed all three sweeps on signed boot
+      c0bdab2a.
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
