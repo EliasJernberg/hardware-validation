@@ -22,7 +22,7 @@
 | Wi-Fi | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/f0582530f62170490974d510930638ae223d6040/evidence/j473/20261205-stock-wifi-usb.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wi-Fi 6 GHz band (Wi-Fi 6E / 7) | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wi-Fi 7 (320 MHz, MLO) on Apple N1 | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
-| Bluetooth | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/2) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Bluetooth | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/3087886020f30a1ce9043186666c9c591dffdb4f/evidence/j473/20261205-stock-bluetooth-hogp.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Thread radio (802.15.4) on Apple N1 | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
 | Keyboard, trackpad, Force Touch | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Touch ID on an external Magic Keyboard with Touch ID | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -61,11 +61,10 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558809) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003649) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-35 of 332 applicable cells working (3 not applicable).
+36 of 332 applicable cells working (3 not applicable).
 
 ## Not working / partial
 
-- ⚠️ **j473** Bluetooth: Stub 27.2. 19 devices seen in 8 seconds on this default. Two HID devices paired and both disconnected at follow-up. Reconnect and verify an input event. (https://github.com/aurora-silicon/hardware-validation/issues/2)
 - ⚠️ **j473** Power profiles (low power / balanced / performance, macOS-like budgets): Stub 27.2. Signed Fedora ppd .aurora1 and power-budget -10: all three desktop profiles reach apple-clpc; Power Saver lowers E/P ceilings to 2004000/1968000 kHz. GPU PP1b 2160p fill medians: Balanced 8.654 W, Power Saver 8.650 W, Balanced 8.699 W. T8112 GPU cap absent from DT. Balanced restored. (https://github.com/aurora-silicon/linux/issues/4383)
 - ❌ **j473** Deep sleep (SoC off) + wake: Stub 27.2. Prior diagnostic one-shot at 866a4a28 (1675a623 plus PMU trace notes, deep enabled in its own DTB) reaches the end of the commit, never wakes, and resets on WD2. Saved nightly continues to use s2idle. (https://github.com/aurora-silicon/linux/issues/4226)
 - ⚠️ **j473** JPEG encode + decode (hardware): Stub 27.2. Stock signed driver exposes encoders only. Separate #4409 module at 4302e8a8 decoded the 21-file matrix on both J473 engines with max plane error 1. One additional baseline 4:2:2 sampling layout was rejected. Candidate is still draft and depends on #4160. (https://github.com/aurora-silicon/linux/issues/4101)
