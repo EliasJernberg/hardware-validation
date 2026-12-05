@@ -384,13 +384,13 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7443994572
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7444541215
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: f2cf320b64b9
-    note: Signed B30, boot 66959be2. RTC1 s2idle completed 1/2. The intermittent right
-      DWC3 -110 and cable revalidation failure repeated, then the second genpd prepare
-      failed. Public Edge e8fed796ab67 remains the clean 2/2 control. Signed saved
-      return verified.
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: Published Edge boot 415f1e2d PMU RTC1 s2idle completed 2/2, zero suspend
+      failures, USB4 peer present through 20 seconds after both wakes, zero scoped
+      right USB/SIO errors. No right DWC3 root hubs enumerated in this setup. B30
+      reproduced intermittent right DWC3 -110 in the tracked case.
     state: partial
   scaler:
     aura: 1.0.0b19
