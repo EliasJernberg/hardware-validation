@@ -41,13 +41,16 @@ features:
   bench-gpu:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://browser.geekbench.com/v6/compute/7000677
+    date: '2026-12-05'
+    evidence: https://browser.geekbench.com/v6/compute/7003685
     issue: https://github.com/aurora-silicon/mesa/issues/1571
-    kernel: aurora-edge-933f8226
-    note: 'Vulkan GB6 ok; OpenCL (rusticl 26.3.0-34) clBuildProgram ''nir_shader not
-      fully linked''. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test
-      needs Geekbench 6 Vulkan + OpenCL runs'
+    kernel: 1675a62307d2
+    note: '12-05 GB6 6.7.1 on edge 1675a623: Vulkan system Mesa 26.3.0-32 https://browser.geekbench.com/v6/compute/7003685,
+      Vulkan aurora-wip 83b9f91d https://browser.geekbench.com/v6/compute/7003691,
+      OpenCL https://browser.geekbench.com/v6/compute/7003696 (Fedora mesa-aurora-libOpenCL
+      26.3.0-39 Testing, process-local, all 8 workloads). Partial: the J615 default
+      install (Mesa -32) ships no OpenCL ICD/loader; working once -39 + ocl-icd land
+      on the default. Detail traces/gpu/20261205-m3-beat-gpumap'
     state: partial
   bluetooth:
     aura: 1.0.0b19
