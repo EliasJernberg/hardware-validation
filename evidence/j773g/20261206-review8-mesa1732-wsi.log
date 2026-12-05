@@ -1,0 +1,8 @@
+J773g M4, T8132 / G16G B0. Exact Mesa #1732 WSI A/B, no reboot.
+Candidate da72bfe6313fbce3cf35708ff78cdd131d186f1b versus direct parent 627d1aad2601a9f7689a40597af8c6355cb8f823. Same AArch64 release build seed and saved Linux 7.3.0-j773g-w4248, process-scoped ICD selection.
+Candidate ICD build ID eb73046230cb30942b825a13aa583a028ca306a6, SHA-256 d5f998e05db3c6d7c320e457560ccbd029fd3e164c6c2c89a6d91e003a54a50d.
+Parent ICD build ID 55d81a01ec437aeb154f87403857e86d9f3a2aee, SHA-256 c56d31ae682f0aff0a4e17752e4ff8b2f931ac557c34cb7e00ecd2dc36cd139f.
+Forced software headless with MESA_VK_WSI_DEBUG=sw and MESA_VK_WSI_HEADLESS_SWAPCHAIN=1 passed 31 cases in three independent processes per arm, 93/93 per arm. Cases covered image reacquire, finite acquire timeout, retired swapchains, 15 present-ID/wait cases and five FIFO present-fence cases.
+Normal Wayland with force variables unset passed 5/5 cases per arm and two 120-frame vkcube KWin runs per arm.
+No new GPU failures, recoveries, hang-kills, kernel faults or failed units. Stock ICD hashes and enumeration matched after private overlays were removed.
+https://github.com/aurora-silicon/mesa/pull/1732#issuecomment-7441509878
