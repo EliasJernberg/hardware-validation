@@ -211,12 +211,14 @@ features:
     state: partial
   hdmi-cec:
     aura: 1.0.0b19
+    by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-display.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-cec-radio.log
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Native HDMI apple-dcp CEC adapter registered; physical address
-      f.f.f.f with no CEC sink attached.
-    state: untested
+    note: Saved native HDMI-A-1 connector 107 exposes Apple DCP /dev/cec0. Adapter
+      readback reports CEC 2.0 and transmit capability. Sink absent, PA f.f.f.f. Native
+      wire exchange remains unverified.
+    state: partial
   hdmi-hfr:
     by: RyanTheTide
     date: '2026-12-05'
