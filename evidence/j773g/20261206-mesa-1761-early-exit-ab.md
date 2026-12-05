@@ -1,0 +1,3 @@
+# Mesa #1761 J773g nested early-exit preservation
+
+The contributor compared Mesa `95ef175eba28a7b44f89096dc9682ee9e49a83c2` against merge-base `0a0e2e606feecd7281eb8a77c4dfe0b7257bacdf` on J773g (M4, G16G B0) using paired Borealis overlays and stock kernel `7.3.0-j773g-w4248`. Both arms had zero mismatches in 64 lanes on two repeats of a nested early-exit and swizzled-disjunction workload, and both passed 16 focused Vulkan CTS cases. The current replacement `9ec4f249ed14aa47c31d13d95e34b9caece4ebdd` preserves the production compiler file and changes the host test fixture. The hardware receipt names the earlier revision. [Paired native receipt](https://github.com/aurora-silicon/mesa/pull/1761#issuecomment-7446361400).
