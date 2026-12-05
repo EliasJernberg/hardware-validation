@@ -1,0 +1,32 @@
+# J316c (MacBook Pro 16-inch 2021, M1 Max) CPU identification, 2026-12-05, kernel 7.3.0-54.fc44.aurora.aarch64 (aurora-silicon/linux 43600d85), aura 1.0.0b19
+
+Architecture:                            aarch64
+CPU op-mode(s):                          64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  10
+On-line CPU(s) list:                     0-9
+Model name:                              Icestorm-M1-Max
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Frequency boost:                         enabled
+CPU(s) scaling MHz:                      100%
+CPU max MHz:                             2064.0000
+CPU min MHz:                             600.0000
+Model name:                              Firestorm-M1-Max
+Thread(s) per core:                      1
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU(s) scaling MHz:                      51%
+CPU max MHz:                             3228.0000
+CPU min MHz:                             600.0000
+L1d cache:                               1.1 MiB (10 instances)
+L1i cache:                               1.8 MiB (10 instances)
+L2 cache:                                28 MiB (3 instances)
+
+policy0: cpus=0 1 min=600000 max=2064000 kHz, scaling_max=2064000 (profile: balanced), governor=schedutil, driver=apple-cpufreq, available=600000 972000 1332000 1704000 2064000 
+policy2: cpus=2 3 4 5 min=600000 max=3228000 kHz, scaling_max=3228000 (profile: balanced), governor=schedutil, driver=apple-cpufreq, available=600000 828000 1056000 1296000 1524000 1752000 1980000 2208000 2448000 2676000 2904000 3036000 
+policy6: cpus=6 7 8 9 min=600000 max=3228000 kHz, scaling_max=3228000 (profile: balanced), governor=schedutil, driver=apple-cpufreq, available=600000 828000 1056000 1296000 1524000 1752000 1980000 2208000 2448000 2676000 2904000 3036000 
+
+capacities: cpu0=456 cpu2=1024
+device tree opp tables: E cluster max 2064000000 Hz; P cluster max 3228000000 Hz (opp13-15 turbo)
