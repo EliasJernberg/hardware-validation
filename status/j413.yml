@@ -316,15 +316,15 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync-rows.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-signed-power-budget.log
     issue: https://github.com/aurora-silicon/linux/issues/4383
     kernel: 1675a62307d2
-    note: 'Aurora ppd .aurora1 drives apple-clpc. Power Saver = kernel low-power:
-      P 3204->1968 MHz, E 2424->2004 MHz, 1T P system power 8.1->4.3 W; Performance
-      = Balanced caps (no High Power mode on Airs, as macOS). No GPU leg: GPU-only
-      load keeps its power (5.1 W vs 3.7-4.3 W) and score (linux#4383). Boot ordering
-      cycle drops aurora-power-budget.service (fixed by aurora-platform#39, package
-      pending here)'
+    note: 'Fedora Testing signed aurora-power-budget 0.1.13-10 fixed the service boot
+      ordering cycle on saved 27.2. Both services active after reboot, 3/3 desktop
+      requests matched apple-clpc, Power Saver E/P caps 2004/1968 vs Balanced 2424/3204
+      MHz. Balanced restored. T8112 still lacks a machine package target on J413 and
+      a G14 GPU cap consumer. Prior stock GPU row: 5.1 W in Power Saver versus 3.7-4.3
+      W Balanced.'
     state: partial
   prores:
     aura: 1.0.0b19
