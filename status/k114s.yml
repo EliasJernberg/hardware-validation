@@ -619,11 +619,12 @@ features:
     state: partial
   wifi-6ghz:
     aura: 1.0.0b19
+    by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-radio.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-cec-radio.log
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Passive scan over 32 enabled 6 GHz channels found no 6 GHz BSS.
-      Requires a 6 GHz AP to test association and traffic.
+    note: Saved Apple N1 passive scan returned 24 BSS total and zero on 6 GHz. A compatible
+      6 GHz WPA3 AP is required for the association and traffic test.
     state: untested
   wifi7:
     aura: 1.0.0b19
