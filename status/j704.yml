@@ -281,12 +281,11 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/05-audio/speakerguardd.txt
-    issue: https://github.com/aurora-silicon/omarchy-aurora/issues/10
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/05-audio/speakers-working.txt
     kernel: 7.3.0-1-53-ARCH
-    note: speakerguardd-v2 is installed but the unit is masked, so the kernel interlock
-      keeps the speakers locked
-    state: partial
+    note: speakers play after aurora-speaker-upgrade switched the Mac to v2 (speakerguardd-v2
+      running, amps 1, default sink sgv2.voicing.j704)
+    state: working
   stub-272:
     aura: 1.0.0b19
     by: wyr1028
