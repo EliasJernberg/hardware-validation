@@ -256,11 +256,10 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-b9462df5.log
-    kernel: b9462df52582
-    note: Signed Namespace main artifact boot 9808dd07. Both native JPEG engines decoded
-      three valid fixtures each. All 6 pixel comparisons were within one level and
-      there were zero new JPEG or DART errors.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7.log
+    kernel: 060733e7bbc7
+    note: Both native JPEG engines decoded the three valid fixtures each. Six comparisons
+      within one level, zero new JPEG or DART errors on boot c0bdab2a.
     state: working
   kbd-backlight:
     aura: 1.0.0b19
