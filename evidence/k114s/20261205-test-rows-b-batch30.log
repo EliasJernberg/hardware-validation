@@ -1,0 +1,98 @@
+=== BATCH30 TARGETED (k114s) ===
+UNAME=7.3.0-trb-b30
+MODEL=Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026)
+BOOT_ID=75a1d88e-1206-4d29-ae0d-b4a25b6dbb56
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #3975 HID magicmouse / apple-mtp-haptic / J713 DT ---
+hid_magicmouse         98304  0
+hid_apple_mtp_haptic    65536  1 hid_magicmouse
+dockchannel_hid        98304  0
+apple_dockchannel      49152  1 dockchannel_hid
+apple_rtkit_helper     65536  1 dockchannel_hid
+[    2.107336] dockchannel-hid 294b30000.input: Direct firmware load for apple/tpkiwifw-k114s.bin failed with error -2
+[    2.168898] dockchannel-hid 294b30000.input: Direct firmware load for apple/tpkiwifw-k114s.bin failed with error -2
+[    2.226625] dockchannel-hid 294b30000.input: Direct firmware load for apple/tpkiwifw-k114s.bin failed with error -2
+[    2.311820] rtkit-helper 294600000.mtp: RTKit: syslog message: bootloader.c:537: (*)New AFE[0] cbor image received
+[    2.439935] rtkit-helper 294600000.mtp: RTKit: syslog message: touch_pwr_mgr.c:229: [TPM] Mac Power Manager State Machine Started
+[    2.440135] rtkit-helper 294600000.mtp: RTKit: syslog message: touch_iface.c:495: Touch interface ready
+[    2.440140] dockchannel-hid 294b30000.input: Interface multi-touch is now ready
+[    2.440286] rtkit-helper 294600000.mtp: RTKit: syslog message: touch_iface.c:512: Touch MT ready
+[    2.441539] rtkit-helper 294600000.mtp: RTKit: syslog message: touch_pwr_mgr_fsm.c:300: Sending Cumulus Report to enter Dependent Mode (9A)
+[    2.490625] dockchannel-hid 294b30000.input: Direct firmware load for apple/tpkiwifw-k114s.bin failed with error -2
+[    2.530753] dockchannel-hid 294b30000.input: Direct firmware load for apple/tpkiwifw-k114s.bin failed with error -2
+[    7.223332] rtkit-helper 294600000.mtp: RTKit: syslog message: actuator_cr.c:133: Intercepted 0x21 click handoff: 01
+[    7.243284] magicmouse 0019:05AC:0361.0002: host-driven click feedback active
+[    7.436952] rtkit-helper 294600000.mtp: RTKit: syslog message: bootloader.c:537: (*)New AFE[2] cbor image received
+[    7.694265] rtkit-helper 294600000.mtp: RTKit: syslog message: hcc_spi_trp.c:473: [HCCSPI_TRP][0] AFE Device attached
+[    7.695039] dockchannel-hid 294b30000.input: Interface kiwi is now ready
+[    7.695078] rtkit-helper 294600000.mtp: RTKit: syslog message: kiwi_iface.c:359: Kiwi interface ready with status:0
+[    7.695200] rtkit-helper 294600000.mtp: RTKit: syslog message: kiwi_iface.c:367: Kiwi Diag interface ready with status:0
+[    7.695280] dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+[    7.695375] rtkit-helper 294600000.mtp: RTKit: syslog message: kiwi_iface.c:384: Kiwi ready with status:0
+  PARAM /sys/bus/hid/drivers/hid-apple-mtp-haptic/0019:05AC:0361.0004/click_strength=0,0
+  INPUT input12: SteelSeries SteelSeries Rival 650 Wireless Keyboard
+  INPUT input14: Apple SMC power/lid events
+  INPUT input3: Apple MTP kiwi
+  INPUT input4: Apple HDMI HDMI/DP
+  INPUT input5: Apple MTP keyboard
+  INPUT input6: Apple USB-C DisplayPort HDMI/DP
+  INPUT input7: Apple USB-C DisplayPort HDMI/DP
+  INPUT input8: Apple MTP multi-touch
+  INPUT input9: Apple MTP multi-touch Force Click
+--- #4582 drm/asahi render scene scratch & aux_fb pool reuse ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":88.6525,"p5":87.4251,"p95":139.8571,"n":5,"samples":[150.5117,97.2384,87.3515,87.7193,88.6525]},"latency_us":{"unit":"us","better":"lower","median":81.327,"p5":79.202,"p95":142.9587,"n":12764},"submit_cpu_us":{"unit":"us","better":"lower","median":5.292,"p5":5.142,"p95":23.9545,"n":12764},"record_cpu_us":{"unit":"us","better":"lower","median":3.334,"p5":2.958,"p95":11.8894,"n":12764},"gpu_us":{"unit":"us","better":"lower","median":7.232,"p5":6.144,"p95":7.488,"n":7796},"gpu_gap_us":{"unit":"us","better":"lower","median":79.264,"p5":76.96,"p95":151.488,"n":7796},"us_per_submit_timed":{"unit":"us","better":"lower","median":88.4017,"p5":88.1773,"p95":114.3749,"n":3,"samples":[88.1523,88.4017,117.2608]}},"counts":{"submits":12764},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":18.9998,"p5":18.9294,"p95":19.7691,"n":5,"samples":[18.9753,19.7754,19.7441,18.9179,18.9998]},"latency_us":{"unit":"us","better":"lower","median":68.9105,"p5":52.077,"p95":114.8936,"n":64852},"submit_cpu_us":{"unit":"us","better":"lower","median":1.459,"p5":1.017,"p95":4.25,"n":64852},"record_cpu_us":{"unit":"us","better":"lower","median":1.184,"p5":0.959,"p95":1.792,"n":64852},"gpu_us":{"unit":"us","better":"lower","median":9.472,"p5":4.48,"p95":12.256,"n":33711},"gpu_gap_us":{"unit":"us","better":"lower","median":10.336,"p5":10.112,"p95":29.728,"n":33711},"us_per_submit_timed":{"unit":"us","better":"lower","median":22.3354,"p5":21.6435,"p95":22.8266,"n":3,"samples":[22.3354,22.8812,21.5666]}},"counts":{"submits":64852},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":9259.2593,"p5":8928.5714,"p95":9259.2593,"n":5,"samples":[8928.5714,9259.2593,9259.2593,8928.5714,9259.2593]},"latency_us":{"unit":"us","better":"lower","median":36495.808,"p5":36413.8644,"p95":37987.6554,"n":137},"submit_cpu_us":{"unit":"us","better":"lower","median":5.875,"p5":5.2918,"p95":17.3164,"n":137},"record_cpu_us":{"unit":"us","better":"lower","median":3.625,"p5":3.167,"p95":5.897,"n":137},"gpu_us":{"unit":"us","better":"lower","median":9533.6,"p5":9240.5728,"p95":9676.9024,"n":79},"gpu_gap_us":{"unit":"us","better":"lower","median":12.064,"p5":10.912,"p95":16.1792,"n":79},"us_per_submit_timed":{"unit":"us","better":"lower","median":9615.3846,"p5":9294.8718,"p95":9615.3846,"n":3,"samples":[9615.3846,9615.3846,9259.2593]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":3.5832,"p5":3.5832,"p95":3.7159,"n":5,"samples":[3.7159,3.5832,3.5832,3.7159,3.5832]}},"counts":{"submits":137},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":2631.5789,"p5":2604.1667,"p95":2631.5789,"n":5,"samples":[2604.1667,2631.5789,2631.5789,2604.1667,2631.5789]},"latency_us":{"unit":"us","better":"lower","median":10493.026,"p5":10290.2028,"p95":10624.4288,"n":477},"submit_cpu_us":{"unit":"us","better":"lower","median":6.625,"p5":5.2864,"p95":31.4002,"n":477},"record_cpu_us":{"unit":"us","better":"lower","median":3.542,"p5":2.875,"p95":11.323,"n":477},"gpu_us":{"unit":"us","better":"lower","median":2588.352,"p5":2546.88,"p95":2780.9216,"n":285},"gpu_gap_us":{"unit":"us","better":"lower","median":18.176,"p5":14.72,"p95":20.096,"n":285},"us_per_submit_timed":{"unit":"us","better":"lower","median":2631.5789,"p5":2631.5789,"p95":2631.5789,"n":3,"samples":[2631.5789,2631.5789,2631.5789]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":787.968,"p5":787.968,"p95":796.2624,"n":5,"samples":[796.2624,787.968,787.968,796.2624,787.968]}},"counts":{"submits":477},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_RC=r1:0,r2:0,c1:0
+CONCURRENT_CRC=VALID
+RENDER_CLIENT_CHURN=15/15
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4565 Centauri Wi-Fi (k114s primary) ---
+[    7.274099] apple_centauri_t6050 0000:01:00.0: enabling device (0000 -> 0002)
+[   10.536726] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channel list: 709 bytes, capabilities: 570 bytes
+[   10.537203] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (38 entries)
+[   10.537395] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (38 entries)
+[   10.550319] apple_centauri_t6050 0000:01:00.0 wlp1s0f0: renamed from wlan0
+[   10.587735] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+[   13.989370] apple_centauri_t6050 0000:01:00.0: host power state awake: rc=0 status=0
+[   13.991528] apple_centauri_t6050 0000:01:00.0: TX packet lifetime defaults: rc=0
+[   13.993621] apple_centauri_t6050 0000:01:00.0: TX control profile defaults: rc=0
+[   14.730909] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+  WIFI_IF=wlp1s0f0 operstate=up
+  CENTAURI_SCAN_1_BSS=24
+  CENTAURI_SCAN_2_BSS=25
+--- #4583 apple-sio sleep quiesce + s2idle (skipped on k114s) ---
+[    7.081481] apple-dcp 302e00000.dcp: RTKit: syslog message: CAHandler.cpp:257: IOMFB load_ca_data: Unrecognized data version 0 (expected 1 or 2)
+[    7.316917] KTAP version 1
+[    7.334888] KTAP version 1
+[    7.408628] cs42l84 1-004b: Cirrus Logic CS42L84, Revision: 36
+[    7.410654] avd 2309080000.avd: booting hw version: 40020
+[    7.417896] KTAP version 1
+[    7.427480] KTAP version 1
+[    9.015472] apple-dart 384000000.iommu: params ae313020 34110083 2a2a0204 00100100, version 0204, 256 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 6 tunables, 2 bypass streams, CTC flush off
+[    9.019095] apple_sep: xART guard level 1: 10 session records exist, 0 created by Linux; the other 10 are protected
+[    9.019103] apple_sep 502600000.sep: xART: APFS-resolved .gl extent (base 0x512000); 170 slots, 12 live records, max revision 1349, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+[    9.020130] KTAP version 1
+[   10.766360] nouveau 0003:03:00.0: bios: version 86.04.60.00.73
+[   11.200314] nouveau 0003:03:00.0: drm: TMDS table version 2.0
+[   22.631781] apple-t6050-dp-phy 2a3000000.phy: RTKit: Initializing (protocol version 12)
+[   22.639278] xhci-hcd xhci-hcd.9.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+S2IDLE=SKIPPED_k114s
+--- active displays ---
+  card1-DP-2: status=connected enabled=enabled top=1920x1080
+  card1-DP-6: status=connected enabled=enabled top=2560x1440
+  card1-eDP-1: status=connected enabled=enabled top=3024x1986
+  card2-HDMI-A-2: status=connected enabled=enabled top=1920x1080
+--- kernel err summary ---
+[    3.928074] k114s kernel: apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    5.039891] k114s kernel: apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+[    6.944941] k114s kernel: apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    7.065289] k114s kernel: apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+[    7.694717] k114s kernel: dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+[   10.563668] k114s kernel: pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+[   10.565312] k114s kernel: snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.581159] k114s kernel: nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+[   15.709090] k114s kernel:  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile
+=== BATCH30 TARGETED DONE (k114s) ===

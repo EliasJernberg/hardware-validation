@@ -1,0 +1,93 @@
+=== BATCH30 TARGETED (j700) ===
+UNAME=7.3.0-trb-b30
+MODEL=Apple MacBook Neo
+BOOT_ID=e78a477c-b947-4256-a880-ba434e86e649
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #3975 HID magicmouse / apple-mtp-haptic / J713 DT ---
+hid_magicmouse         98304  0
+hid_apple_mtp_haptic    65536  1 hid_magicmouse
+dockchannel_hid        98304  0
+apple_dockchannel      49152  1 dockchannel_hid
+apple_rtkit_helper     65536  2 dockchannel_hid
+[    0.000000] OF: reserved mem: 0x00000100fffdc000..0x00000100fffe3fff (32 KiB) nomap non-reusable mtp-rtkit@100fffdc000
+[    0.000000] OF: reserved mem: 0x00000100fffe4000..0x00000100fffe7fff (16 KiB) nomap non-reusable mtp-rtkit@100fffe4000
+[    0.000000] OF: reserved mem: 0x00000100fffe8000..0x00000100fffebfff (16 KiB) nomap non-reusable mtp-rtkit@100fffe8000
+[    0.000000] OF: reserved mem: 0x00000100fffec000..0x00000100fffeffff (16 KiB) nomap non-reusable mtp-rtkit@100fffec000
+[    0.085499] 30812c000.serial: ttyDC0 MMIO32:0x000000030812c000 (irq = 47, base_baud = 0) is a Apple DockChannel UART
+[    0.087726] platform 314600000.mtp: Adding to iommu group 7
+[    1.110668] rtkit-helper 314600000.mtp: adopted the running RTKit session (0 retained buffers)
+[    2.017217] input: Apple MTP multi-touch Mouse as /devices/platform/soc/314b14000.fifo/314b30000.input/0019:05AC:0000.0001/input/input1
+[    2.020351] input: Apple MTP multi-touch as /devices/platform/soc/314b14000.fifo/314b30000.input/0019:05AC:0000.0001/input/input4
+[    2.021456] hid-generic 0019:05AC:0000.0001: input,hidraw0: HOST HID v0.00 Mouse [Apple MTP multi-touch] on 314b30000.input-1 (multi-touch)
+[    2.021562] dockchannel-hid 314b30000.input: Interface keyboard is now ready
+[    2.024850] input: Apple MTP keyboard Keyboard as /devices/platform/soc/314b14000.fifo/314b30000.input/0019:05AC:0000.0002/input/input5
+[    2.062160] hid-generic 0019:05AC:0000.0002: input,hidraw1: HOST HID v0.00 Keyboard [Apple MTP keyboard] on 314b30000.input-3 (keyboard)
+[    3.441010] input: Apple MTP keyboard as /devices/platform/soc/314b14000.fifo/314b30000.input/0019:05AC:0000.0002/input/input7
+[    3.511993] apple 0019:05AC:0000.0002: input,hidraw1: HOST HID v0.00 Keyboard [Apple MTP keyboard] on 314b30000.input-3 (keyboard)
+[    3.685886] input: Apple MTP multi-touch as /devices/platform/soc/314b14000.fifo/314b30000.input/0019:05AC:0000.0001/input/input8
+[    3.704506] magicmouse 0019:05AC:0000.0001: input,hidraw0: HOST HID v0.00 Mouse [Apple MTP multi-touch] on 314b30000.input-1 (multi-touch)
+[    3.936978] dockchannel-hid 314b30000.input: Interface multi-touch is now ready
+  INPUT input0: Apple USB-C DisplayPort HDMI/DP
+  INPUT input7: Apple MTP keyboard
+  INPUT input8: Apple MTP multi-touch
+  INPUT input9: Apple SMC power/lid events
+--- #4582 drm/asahi render scene scratch & aux_fb pool reuse ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":143.1025,"p5":143.0206,"p95":143.3816,"n":5,"samples":[143.1844,143.4309,143.0206,143.1025,143.0206]},"latency_us":{"unit":"us","better":"lower","median":138.2365,"p5":132.6628,"p95":152.4814,"n":8732},"submit_cpu_us":{"unit":"us","better":"lower","median":15.185,"p5":14.726,"p95":15.791,"n":8732},"record_cpu_us":{"unit":"us","better":"lower","median":3.667,"p5":3.583,"p95":3.75,"n":8732},"gpu_us":{"unit":"us","better":"lower","median":2.417,"p5":2.375,"p95":2.459,"n":4310},"gpu_gap_us":{"unit":"us","better":"lower","median":168.5,"p5":159.792,"p95":190.7892,"n":4310},"us_per_submit_timed":{"unit":"us","better":"lower","median":172.0578,"p5":171.845,"p95":177.6908,"n":3,"samples":[178.3167,171.8213,172.0578]}},"counts":{"submits":8732},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":40.4924,"p5":40.4806,"p95":40.4976,"n":5,"samples":[40.4924,40.4989,40.4793,40.4924,40.4858]},"latency_us":{"unit":"us","better":"lower","median":157.212,"p5":148.755,"p95":166.087,"n":30872},"submit_cpu_us":{"unit":"us","better":"lower","median":14.433,"p5":12.916,"p95":19.059,"n":30872},"record_cpu_us":{"unit":"us","better":"lower","median":4.167,"p5":3.792,"p95":6.917,"n":30872},"gpu_us":{"unit":"us","better":"lower","median":2.417,"p5":2.416,"p95":150.625,"n":12580},"gpu_gap_us":{"unit":"us","better":"lower","median":10.167,"p5":1.667,"p95":152.3351,"n":12580},"us_per_submit_timed":{"unit":"us","better":"lower","median":59.5096,"p5":59.4842,"p95":59.8303,"n":3,"samples":[59.4813,59.5096,59.8659]}},"counts":{"submits":30872},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":530.7856,"p5":530.7856,"p95":531.689,"n":5,"samples":[530.7856,530.7856,531.9149,530.7856,530.7856]},"latency_us":{"unit":"us","better":"lower","median":2114.601,"p5":2095.08,"p95":2131.805,"n":2354},"submit_cpu_us":{"unit":"us","better":"lower","median":28.5505,"p5":24.4274,"p95":40.1076,"n":2354},"record_cpu_us":{"unit":"us","better":"lower","median":8.1015,"p5":6.416,"p95":12.518,"n":2354},"gpu_us":{"unit":"us","better":"lower","median":561.333,"p5":559.875,"p95":562.833,"n":1336},"gpu_gap_us":{"unit":"us","better":"lower","median":-1481.584,"p5":-1573.3747,"p95":-1476.333,"n":1336},"us_per_submit_timed":{"unit":"us","better":"lower","median":561.7978,"p5":560.6641,"p95":561.7978,"n":3,"samples":[560.5381,561.7978,561.7978]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":62.5066,"p5":62.4004,"p95":62.5066,"n":5,"samples":[62.5066,62.5066,62.3739,62.5066,62.5066]}},"counts":{"submits":2354},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":737.4631,"p5":735.2941,"p95":737.4631,"n":5,"samples":[737.4631,735.2941,735.2941,737.4631,737.4631]},"latency_us":{"unit":"us","better":"lower","median":2939.301,"p5":2916.945,"p95":2965.9352,"n":1697},"submit_cpu_us":{"unit":"us","better":"lower","median":20.518,"p5":16.3886,"p95":31.101,"n":1697},"record_cpu_us":{"unit":"us","better":"lower","median":5.643,"p5":3.458,"p95":9.625,"n":1697},"gpu_us":{"unit":"us","better":"lower","median":737.75,"p5":732.458,"p95":750.167,"n":1011},"gpu_gap_us":{"unit":"us","better":"lower","median":1.917,"p5":1.875,"p95":2,"n":1011},"us_per_submit_timed":{"unit":"us","better":"lower","median":741.8398,"p5":739.8644,"p95":743.8268,"n":3,"samples":[739.645,744.0476,741.8398]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":2811.8016,"p5":2811.8016,"p95":2820.096,"n":5,"samples":[2811.8016,2820.096,2820.096,2811.8016,2811.8016]}},"counts":{"submits":1697},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_RC=r1:0,r2:0,c1:0
+CONCURRENT_CRC=VALID
+RENDER_CLIENT_CHURN=15/15
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4565 Centauri Wi-Fi (k114s primary) ---
+[    2.326814] mt7932-fullmac 0000:01:00.0: enabling device (0000 -> 0002)
+[    2.971375] systemd[1]: nwt-arm.service - Aurora Wi-Fi test: arm a one-shot MT7932 candidate module for this boot skipped, no trigger condition checks were met.
+[    3.403610] mt7932-fullmac 0000:01:00.0 neo-wifi0: renamed from wlan0
+[    5.504237] mt7932_bt_pcie 0000:01:00.1: enabling device (0000 -> 0002)
+  WIFI_IF=wlp1s0f0 operstate=0
+  CENTAURI_SCAN_1_BSS=11
+  CENTAURI_SCAN_2_BSS=14
+--- #4583 apple-sio sleep quiesce + s2idle (skipped on k114s) ---
+[    2.547289] systemd[1]: Using hardware watchdog /dev/watchdog0: 'Apple SoC Watchdog', version 0.
+[    2.936787] systemd[1]: Created slice user.slice - User and Session Slice.
+[    2.970407] BTRFS info (device nvme0n1p10 state M): use zstd compression, level 1
+[    2.975945] fuse: init (API version 7.46)
+[    4.460101] apple-scaler 291000000.scaler: MSR hardware-version 22, id 0xf0009, stale status 0x0
+[    4.478933] KTAP version 1
+[    4.527584] KTAP version 1
+[    4.534746] avd 381080000.avd: booting hw version: 40018
+[    4.547369] KTAP version 1
+[    4.568498] KTAP version 1
+[    4.575969] cs42l83 3-0048: Cirrus Logic CS42L83, Revision: B0
+[    5.682210] apple_sep: unknown parameter 'provision_keybag' ignored
+[    5.706762] apple_sep 282600000.sep: xART guard off: the enclave may rewrite any session record
+[    5.706767] apple_sep 282600000.sep: xART: APFS-resolved .gl extent (base 0x4df000); 170 slots, 17 live records, max revision 4809, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+[    5.710443] KTAP version 1
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc0)
+--- active displays ---
+  card1-eDP-1: status=connected enabled=disabled top=2408x1506
+--- kernel err summary ---
+[   88.591015] neo kernel: usb 1-1.2: device descriptor read/64, error -71
+[   88.776061] neo kernel: usb 1-1.2: device descriptor read/64, error -71
+[   89.030047] neo kernel: usb 1-1.2: device descriptor read/64, error -71
+[   89.211018] neo kernel: usb 1-1.2: device descriptor read/64, error -71
+[   90.320013] neo kernel: usb 1-1.2: device not accepting address 5, error -71
+[   90.808023] neo kernel: usb 1-1.2: device not accepting address 6, error -71
+[   90.808126] neo kernel: usb 1-1-port2: unable to enumerate USB device
+[  123.352037] neo kernel: usb 1-1.2: device descriptor read/64, error -71
+[  123.530023] neo kernel: usb 1-1.2: device descriptor read/64, error -71
+[  123.782182] neo kernel: usb 1-1.2: device descriptor read/64, error -71
+[  123.962022] neo kernel: usb 1-1.2: device descriptor read/64, error -71
+[  125.064103] neo kernel: usb 1-1.2: device not accepting address 9, error -71
+[  125.552035] neo kernel: usb 1-1.2: device not accepting address 10, error -71
+[  125.552236] neo kernel: usb 1-1-port2: unable to enumerate USB device
+[  126.735023] neo kernel: usb 1-1.2: device descriptor read/64, error -71
+[  126.915097] neo kernel: usb 1-1.2: device descriptor read/64, error -71
+[  127.164135] neo kernel: usb 1-1.2: device descriptor read/64, error -71
+[  127.347099] neo kernel: usb 1-1.2: device descriptor read/64, error -71
+[  128.456022] neo kernel: usb 1-1.2: device not accepting address 13, error -71
+[  128.944034] neo kernel: usb 1-1.2: device not accepting address 14, error -71
+[  128.944203] neo kernel: usb 1-1-port2: unable to enumerate USB device
+=== BATCH30 TARGETED DONE (j700) ===
