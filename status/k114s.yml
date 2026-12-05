@@ -174,11 +174,10 @@ features:
   gpu-neural:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-compute.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-signed-mesa-cts.log
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Default Borealis 36623c0a4a advertised FP16/BF16 cooperative
-      matrices; FP16-to-FP32 GEMM CTS 1/1, 0 GPU faults. Packed signed/unsigned INT8
-      combinations require newer Mesa.
+    note: Stub 27.2. Signed Mesa -39 d1c183b2. FP16→FP32, signed INT8→INT32 and unsigned
+      INT8→UINT32 GEMM each PASS, 3/3 CTS compute and zero GPU faults.
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
