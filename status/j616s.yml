@@ -516,12 +516,12 @@ features:
   vrr:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
+    evidence: https://github.com/aurora-silicon/linux/issues/4405#issuecomment-7432952468
     issue: https://github.com/aurora-silicon/linux/issues/4405
-    kernel: 4315aae31d3e
-    note: Guarded public Edge on stub 26.6.2. Driver requested minimums of 120 Hz
-      off and 24 Hz on. At 90 Hz, median DCP swaps were 12.475/12.471 ms, still indistinguishable
-      between arms.
+    kernel: 1675a62307d2
+    note: Saved live atomic toggles 20/20 plus flip after 61.004 s idle, 22 DCP swap
+      completions, 11/10 requests for 24/120 Hz. No adaptive timestamps or cadence
+      proof; partial.
     state: partial
   wifi:
     aura: 1.0.0b19
