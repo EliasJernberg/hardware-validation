@@ -94,12 +94,13 @@ features:
     state: working
   cpufreq:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-m3-beat-cpu-clocks.log
     kernel: 1675a62307d2
-    note: every cluster reaches >= 95 % of cpuinfo_max under 1-core load and drops
-      at idle (P 4056, E 2748 MHz)
+    note: 'GB6/GB7 delivered: P 1-core 4056 (int and NEON FMA), 2-core 3960, 3-4-core
+      3636 (hardware caps); GB NEON-heavy single workloads 3780 at a 4056 request
+      (hardware); multi thermal cap 2808-3144 in long GB7 workloads at 86-92 C (power_allocator);
+      E 2748. CPU memory floor slow to raise on 1T bursts: linux#4423'
     state: working
   cpuidle:
     aura: 1.0.0b19
