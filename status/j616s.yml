@@ -394,11 +394,11 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-saved-nightly2-media.log
-    kernel: f5f6446c0265
-    note: 'Released Nightly .2 saved boot 55e4e383, signed stock scaler: two NV12
-      frames 1920x1080 to 1280x720, 2,764,800 bytes, 45.713 dB vs FFmpeg Lanczos,
-      8.194 dB vs crop, zero new dmesg messages.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7-prores-ane-scaler-nfc.log
+    kernel: 060733e7bbc7
+    note: Released Edge boot 5d862349, signed stock apple_scaler. Two NV12 1920x1080
+      to 1280x720 frames, 2,764,800 bytes. 45.713 dB vs Lanczos, 8.194 dB vs crop,
+      zero new kernel messages.
     state: working
   sdcard:
     aura: 1.0.0b19
