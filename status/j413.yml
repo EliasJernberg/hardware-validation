@@ -361,12 +361,16 @@ features:
       and next_entry empty. Power-off was not exercised.
     state: working
   s2idle:
-    aura: 1.0.0b19
+    aura: dev-90b2157ae49d
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'boot 0 of 1675a623: 2 s2idle + 3 deep entries, 5 exits (journal)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-published-edge-43600d85.log
+    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
+    note: 'boot 0 of 1675a623: 2 s2idle + 3 deep entries, 5 exits (journal) Prior
+      evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log.
+      The released 43600d85f386 kernel with development Aura dev-90b2157ae49d passed
+      the standard PMU RTC s2idle row on both guarded boots. Replay resumed on the
+      same boot after 22 s with one successful suspend and zero failures.'
     state: working
   scaler:
     aura: 1.0.0b19
