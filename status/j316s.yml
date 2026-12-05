@@ -296,12 +296,13 @@ features:
       a working panel
     state: untested
   s2idle:
-    aura: 1.0.0b19
-    by: RyanTheTide
+    aura: 1.0.0b19-37-g2fc0ac91
+    by: TEST-ROWS-A
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
+    evidence: https://github.com/aurora-silicon/aura/pull/671#issuecomment-7429070225
     kernel: 1675a62307d2
-    note: 'rtcwake -m freeze 20 s via PMU RTC: success, Wi-Fi back, 0 failed units'
+    note: 're-test 12-05 on aura#671 trial Stage 2: rtcwake rtc1 20 s s2idle PASS,
+      A/B = saved b19'
     state: working
   scaler:
     aura: 1.0.0b19
