@@ -337,8 +337,13 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log
     kernel: 1675a62307d2
-    note: xhci-hcd 480M/10G root hubs active, VIA Labs 2109:2122 USB2 hub enumerates;
-      Type-C port0/port1 report usb_power_delivery with partner=yes
+    note: 'xhci-hcd 480M/10G root hubs active, VIA Labs 2109:2122 USB2 hub enumerates;
+      Type-C port0/port1 report usb_power_delivery with partner=yes Separate T8140
+      Type-C regression trials of Linux #3747 e9c7ed3b3333a5f7a531d48691df5a0d65a3bebd
+      and #3748 b3c14ce136af6fa9cd9c1ad4c8221cebdfbe7e98 passed live DTB, TIPD and
+      PD partner checks and one RTC s2idle cycle each. Both restored stock. Functional
+      DP sink, USB4, physical hotplug and cold boot were outside these trials. https://github.com/aurora-silicon/linux/pull/3747#issuecomment-7421891336
+      https://github.com/aurora-silicon/linux/pull/3748#issuecomment-7421892186'
     state: working
   usb-pd:
     aura: 1.0.0b19
