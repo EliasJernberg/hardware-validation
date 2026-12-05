@@ -25,9 +25,9 @@ features:
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/cpu/19558960
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Geekbench 6.7.1 AArch64, AC, idle desktop, Balanced. Same-machine macOS
-      GB6 CPU reference pending. Linux scheduler wakeup proxy median/p95 72.81/101.33
-      us.
+    note: Stub 27.2. Geekbench 6.7.1 Linux AArch64 on AC, idle desktop, Balanced.
+      Same-unit native macOS 27.2.1 comparison https://browser.geekbench.com/v6/cpu/19559434.
+      Linux scheduler wakeup proxy median/p95 72.81/101.33 us.
     state: working
   bench-gpu:
     aura: 1.0.0b19
