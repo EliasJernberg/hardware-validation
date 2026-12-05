@@ -159,13 +159,11 @@ features:
     state: untested
   gpu:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-gpu-perf-m3m4.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-signed-mesa-vulkan.log
     kernel: 1675a62307d2
-    note: 'Borealis G16G B0: gpubench + aurora-wip rt.scene 120.3 fps (524.8 Mray/s)
-      + stress PASS (201M+ checks, 93.1M rays, 0 faults); #1666 compute.small_dispatches[pre=32]
-      2.571x'
+    note: Stub 27.2; signed Mesa -39. GPUBench ae90a40 standard Vulkan 111/111, native
+      Apple G16G B0, no GPU fault lines. Earlier evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-gpu-perf-m3m4.log
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
