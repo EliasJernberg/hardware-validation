@@ -210,14 +210,14 @@ features:
     aura: 1.0.0b19
     by: MAC-K114S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-test-rows-b-mesa.log
-    kernel: 1675a62307d2
-    note: 'Integrated G17S B1. Saved Borealis Vulkan 120–144/144 valid and ray 24/24
-      bit-exact. Saved #4462 9 pass, 0 fail, 3 skips. Exact merged #4512 passed 20/20
-      Vulkan churn and 3/3 post-kill checks. Signed #4399 3de706a2 and #4391 runtime
-      1dfc2777 each verified 4/4 render/compute CRCs with zero GPU faults and clean
-      saved returns. #4391 merged as c1511d4bc302. EG02 GTX 1080 status is tracked
-      in the separate eGPU cell. https://github.com/aurora-silicon/linux/pull/4399#issuecomment-7438885487
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-test-rows-b-batch13.log
+    kernel: f11d6f985ecd
+    note: 'Integrated G17S B1. Batch13 carried exact #4522 94e763244078: two simultaneous
+      compute CRCs valid, 15/15 compute churn, three post-kill primary checks and
+      zero GPU/DART faults. Clean saved restore. Prior #4399 and #4391 signed arms
+      each passed 4/4 render/compute CRCs; #4391 merged c1511d4bc302. Saved Borealis
+      and #4512 pass records remain in the evidence history. EG02 status is tracked
+      in eGPU. https://github.com/aurora-silicon/linux/pull/4522#issuecomment-7439060357
       https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7438918048'
     state: working
   gpu-neural:
