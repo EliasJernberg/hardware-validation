@@ -62,9 +62,13 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-bluetooth.log
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Real BLE HoGP pairing and bonding (4.89 s), 5/5 F24 press and
+    note: 'Stub 27.2. Real BLE HoGP pairing and bonding (4.89 s), 5/5 F24 press and
       release pairs delivered. Classic SSP paired and bonded (4.48 s), 11 SDP UUIDs.
       Fixture-only bonds removed, original adapter flags and default boot verified.
+      Separate exact Linux #4414 module trial at 2a109b4b61cfc2ff2a7921d299cd0726b6b4fa04
+      on BCM4387: 5/5 deep wakes completed firmware reboot with hci0 powered and bound,
+      zero timeouts, rebinds or faults. The timeout suppression branch was not triggered
+      on hardware. The stock module was restored. https://github.com/aurora-silicon/linux/pull/4414#issuecomment-7432906718'
     state: working
   boot:
     aura: 1.0.0b19
