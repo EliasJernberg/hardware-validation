@@ -45,9 +45,12 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-bt-nfc-opencl.log
     kernel: 1675a62307d2
-    note: hci_bcm4377 (BCM4387) powered, BR/EDR scan + live SSP pairing, bonding,
+    note: 'hci_bcm4377 (BCM4387) powered, BR/EDR scan + live SSP pairing, bonding,
       connection, 19 SDP UUIDs + 22 A2DP endpoints resolved with peer host, clean
-      disconnect/remove (stub 13.5)
+      disconnect/remove (stub 13.5) Separate exact Linux #4414 module 2a109b4b61cfc2ff2a7921d299cd0726b6b4fa04
+      completed 2/2 RTC s2idle wakes with live discovery and no timeouts, rebinds,
+      SErrors or DART faults. The exact Host fixture failed independently of hardware.
+      https://github.com/aurora-silicon/linux/pull/4414#issuecomment-7433008676'
     state: working
   boot:
     aura: 1.0.0b19
