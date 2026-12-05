@@ -1,0 +1,73 @@
+BOARD=k114s kernel=7.3.0-trb-b17 boot_id=07d8e1df-cca3-4991-85de-581b436fd7eb stage2=1.0.0b19 trial=m1n1/trbtry.bin selinux=Enforcing failed=0
+=== #4534: ATC PHY / Type-C / USB4 pre-sleep ===
+port0
+port1
+port1-partner
+port2
+port2-partner
+port3
+port3-partner
+0-0
+0-1
+domain0
+[    4.759743] thunderbolt 0-1: Intel TBT5
+[    4.764289] thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: tmu_cpu_manager.c:321: TMU CONFIGURED: is_master=1, mode=2, time_sync_interval=16
+[    4.766609] thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: guration_space_tx.c:105: TX path: src port=14, null port=0, hopid=8
+[    4.767385] thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: ration_space_null.c:170: RX path: null port=0, queue=1, target port=14, hopid=8
+[    6.483414] thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: guration_space_tx.c:105: TX path: src port=15, null port=0, hopid=9
+[    6.483953] thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: guration_space_tx.c:105: TX path: src port=16, null port=0, hopid=10
+[    6.484776] thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: ration_space_null.c:170: RX path: null port=0, queue=2, target port=16, hopid=8
+[    6.603639] apple-dcp 302e00000.dcp: display routed to Thunderbolt DP tunnel dpin0
+[    9.956388] thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: guration_space_tx.c:105: TX path: src port=13, null port=0, hopid=11
+[    9.956792] thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: ration_space_null.c:170: RX path: null port=0, queue=3, target port=13, hopid=8
+[    9.957119] thunderbolt-apple-acio 381ac0000.acio: PCIe-C Intr2AXI bridge enabled
+[    9.957147] thunderbolt-apple-acio 381ac0000.acio: PCIe-C clocking /pcie-tunnel-2/pcie@1c70000000 before DART probe
+[    9.957149] thunderbolt-apple-acio 381ac0000.acio: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 PCIe-C cold init, status 0x2
+[    9.957151] thunderbolt-apple-acio 381ac0000.acio: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 cold init: debug and fabric tunables
+[    9.957162] thunderbolt-apple-acio 381ac0000.acio: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 cold init: port reset table
+[    9.957264] thunderbolt-apple-acio 381ac0000.acio: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 cold init: PERST off, APPCLK on
+[    9.957277] thunderbolt-apple-acio 381ac0000.acio: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 cold init: root tunables
+[    9.957283] thunderbolt-apple-acio 381ac0000.acio: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 cold init done, status 0x3 link 0xa9000200 tunstat 0x1
+[    9.957286] thunderbolt-apple-acio 381ac0000.acio: PCIe-C populating tunnel children
+[   11.449402] thunderbolt-apple-acio 381ac0000.acio: PCIe-C populated after USB4 PCIe tunnel adapter enable
+=== #4533: M4 IOMFB / DCP display connectors ===
+  card1-DP-2: status=connected enabled=enabled top=1920x1080
+  card1-DP-6: status=connected enabled=enabled top=2560x1440
+  card1-eDP-1: status=connected enabled=enabled top=3024x1986
+  card2-HDMI-A-2: status=connected enabled=enabled top=1920x1080
+[    8.327059] apple-dcp 302e00000.dcp: set_digital_out_mode finished:8264
+[    8.329404] apple-dcp 302e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:746: IOMFB: update_legacy_skew for depth 10 narrow: Yes
+[    8.329502] apple-dcp 302e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:591: IOMFB: dither, enabled: Yes legacy: Yes
+[    8.329552] apple-dcp 302e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:746: IOMFB: update_legacy_skew for depth 10 narrow: Yes
+[    8.503153] apple-dcp 302e00000.dcp: mode 2560x1440@280: 1130980 kHz against one engine's 1640000000 Hz: one engine
+[    8.518107] apple-dcp 302e00000.dcp: set_digital_out_mode(color:108 timing:94) "2560x1440": 280 1130980 2560 2608 2640 2720 1440 1443 1448 1485 0x48 0x0
+[    8.518113] apple-dcp 302e00000.dcp: set_digital_out_mode() color mode depth:10 format:2 colorimetry:1 eotf:0 range:1 vrr:1
+[    8.518261] apple-dcp 302e00000.dcp: RTKit: syslog message: FramebufferDCP.cpp:7450: IOMFBParameter_adaptive_sync Req minRR = 0x0, mediaTargetRate = 0x0, Fractional Rate = 0
+[    8.518365] apple-dcp 302e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 108, timingID: 94
+[    8.518761] apple-dcp 302e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 94 colorID: 108. 2560x1440 link: 1
+[    8.518867] apple-dcp 302e00000.dcp: set_digital_out_mode finished:8499
+[   10.634194] apple-dcp 48ae00000.dcp: RTKit: syslog message: ipeDCP_H17GSCD.cpp:2985: brightness_changed: brightness value: 65536000
+=== #4027: H16/H17 ANE (/dev/accel/accel0) ===
+total 0
+drwxr-xr-x.  2 root root      60 Dec  6 01:44 .
+drwxr-xr-x. 21 root root    5700 Dec  6 01:44 ..
+crw-rw----+  1 root accel 261, 0 Dec  6 01:44 accel0
+[    8.199476] platform 508000000.neural-processor: H17 ANE: firmware 27.2 26B123/26B8125, TEXT code sha256 8d552dcd27c4f539e89a285c5af893849ab8ae2e3efffed0aba8944e44e431a8 (code pin)
+[    8.199546] platform 508000000.neural-processor: H17 ANE: loader hand-off verified; starting the engine
+[    8.199716] ane_t6021 508000000.neural-processor: H17 ANE: bound; ANE_SYS held until the bring-up owns it
+[    8.199866] ane_t6021 508000000.neural-processor: ANE probe: raw-boot evidence and cold child power verified; no writes
+[    8.223554] [drm] Initialized ane 3.2.0 for 508000000.neural-processor on minor 0
+[    8.223796] ane_t6021 508000000.neural-processor: [drm] H17 accel node ready (ABI 3, programs switch within one firmware boot)
+[    8.223808] ane_t6021 508000000.neural-processor: H17 ANE: accel node ready; firmware starts on the first request
+[    8.223865] ane_t6021 508000000.neural-processor: H17 ANE: DARTs off before ANE_SYS: streams were 0xffff 0xffff 0xffff, PMGR 0x3ff
+[    8.311352] apple-dcp 302e00000.dcp: RTKit: syslog message: ock_Tunables_v1.cpp:700: IOMFB: Got target DispTargetEXT for external panel.
+[    8.311418] apple-dcp 302e00000.dcp: RTKit: syslog message: ock_Tunables_v1.cpp:732: IOMFB: Target DispTargetEXT index 1 target_names[i] DispTargetEXT for external panel.
+[    8.311680] apple-dcp 302e00000.dcp: RTKit: syslog message: UPBlock_DPE_v1.cpp:178: IOMFB: find_and_write_ext_tunables Got target DispTargetEXT for external panel.
+[   12.218911] nouveau 0003:03:00.0: [drm] Registered 4 planes with drm panic
+=== GPU quick sanity ===
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":2604.1667,"p5":2604.1667,"p95":2631.5789,"n":5,"samples":[2604.1667,2631.5789,2604.1667,2631.5789,2604.1667]},"latency_us":{"unit":"us","better":"lower","median":10490.821,"p5":10290.2454,"p95":10622.7949,"n":478},"submit_cpu_us":{"unit":"us","better":"lower","median":5.583,"p5":5.209,"p95":16.3572,"n":478},"record_cpu_us":{"unit":"us","better":"lower","median":3.375,"p5":2.916,"p95":4.6213,"n":478},"gpu_us":{"unit":"us","better":"lower","median":2582.528,"p5":2544.1984,"p95":2784.9664,"n":285},"gpu_gap_us":{"unit":"us","better":"lower","median":17.216,"p5":14.56,"p95":19.872,"n":285},"us_per_submit_timed":{"unit":"us","better":"lower","median":2631.5789,"p5":2631.5789,"p95":2631.5789,"n":3,"samples":[2631.5789,2631.5789,2631.5789]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":796.2624,"p5":787.968,"p95":796.2624,"n":5,"samples":[796.2624,787.968,796.2624,787.968,796.2624]}},"counts":{"submits":478},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== #4534: s2idle + post-wake ATC/USB/display/GPU verify (J616s / J713; skipped on K114s) ===
+S2IDLE=SKIPPED_k114s
+=== dmesg oops/BUG/WARNING/SError/fault count ===
+1
+BATCH17_TARGETED_DONE_k114s

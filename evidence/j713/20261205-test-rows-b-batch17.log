@@ -1,0 +1,62 @@
+BOARD=j713 kernel=7.3.0-trb-b17 boot_id=7ae0fb6f-ed59-4a0d-a4fa-d5215fa261aa stage2=1.0.0b19 trial=aura/trbtry.bin selinux=Enforcing failed=0
+=== #4534: ATC PHY / Type-C / USB4 pre-sleep ===
+port0
+port0-partner
+port1
+port1-partner
+port2
+port2-partner
+[    3.079299] dwc3-apple 402280000.usb: No USB3 device PHY: gadget at high speed
+[    3.079306] phy-apple-atc 402a90000.phy: USB device role: no SuperSpeed device mode, using USB2
+[    3.079496] dwc3-apple 40a280000.usb: No USB3 device PHY: gadget at high speed
+[    3.079498] phy-apple-atc 40aa90000.phy: USB device role: no SuperSpeed device mode, using USB2
+=== #4533: M4 IOMFB / DCP display connectors ===
+  card1-eDP-1: status=connected enabled=enabled top=2560x1664
+[    2.099137] apple-dcp 30ae00000.dcp: RTKit: syslog message: TwoDTempGrid_v2.cpp:267: CommonTwoDTempGrid_v2: program_grid_points Bail recompute_grid_config failed
+[    2.126192] apple-dcp 30ae00000.dcp: using firmware-derived EDID metadata for connection 0
+[    2.214896] apple-dcp 30ae00000.dcp: dcp_poweron() starting
+[    2.215006] apple-dcp 30ae00000.dcp: dcp_set_power_state_req returned, 10000 ms remaining
+[    2.215015] apple-dcp 30ae00000.dcp: set_digital_out_mode(color:1 timing:2) "2560x1600": 60 277042 2560 2568 2600 2640 1600 1633 1705 1749 0x48 0x5
+[    2.215020] apple-dcp 30ae00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[    2.215023] apple-dcp 30ae00000.dcp: inheriting the bootloader's display mode (1 fixed timing(s))
+[    2.215025] apple-dcp 30ae00000.dcp: set_digital_out_mode finished:8500
+[    4.257099] apple-dcp 30ae00000.dcp: no loader brightness reported; backlight starts at 250 nits without a panel change
+[    6.015418] apple-dcp 30ae00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2807: brightness_changed: brightness value: 11665408
+[    6.015592] apple-dcp 30ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7097: send_brightness: dbv: 18151, unit: 0, value: 11665408
+[   13.189703] apple-dcp 30ae00000.dcp: v27 idle cache active (mem=49151616 host=1)
+=== #4027: H16/H17 ANE (/dev/accel/accel0) ===
+total 0
+drwxr-xr-x.  2 root root      60 Dec  5 14:43 .
+drwxr-xr-x. 20 root root    4860 Dec  5 14:44 ..
+crw-rw----+  1 root accel 261, 0 Dec  5 14:44 accel0
+[    5.022571] ane_t6021 500000000.ane: H16 startup ack 4 0
+[    5.022666] ane_t6021 500000000.ane: H16 startup ack 0 0
+[    5.022701] ane_t6021 500000000.ane: H16 startup ack 3 0
+[    5.022704] ane_t6021 500000000.ane: H16 CONFIG_GET tick 16e3600 0
+[    5.022723] ane_t6021 500000000.ane: H16 startup ack 22 0
+[    5.022727] ane_t6021 500000000.ane: H16 startup SHAREDMALLOC allocations/early polls held 5 1
+[    5.068055] [drm] Initialized ane 3.2.0 for 500000000.ane on minor 0
+[    5.068718] ane_t6021 500000000.ane: [drm] H16 accel node ready (ABI 3, programs switch within one firmware boot)
+[    5.068724] ane_t6021 500000000.ane: H16 stage 5 program window 10019300000..101192fffff, CLPC input attached
+[    5.068731] ane_t6021 500000000.ane: H16 stage program complete; held until reboot
+[    7.191578] ane_t6021 500000000.ane: H16 ANE: powered down
+[    7.191586] ane_t6021 500000000.ane: H16 ANE: idle: parked until the next request
+=== GPU quick sanity ===
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":512.2951,"p5":512.2951,"p95":513.347,"n":5,"samples":[512.2951,513.347,512.2951,512.2951,513.347]},"latency_us":{"unit":"us","better":"lower","median":2049.5845,"p5":1946.6199,"p95":2154.5288,"n":2438},"submit_cpu_us":{"unit":"us","better":"lower","median":8.542,"p5":7.685,"p95":9.917,"n":2438},"record_cpu_us":{"unit":"us","better":"lower","median":1.291,"p5":1.208,"p95":1.333,"n":2438},"gpu_us":{"unit":"us","better":"lower","median":509.792,"p5":502.958,"p95":517.25,"n":1461},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.25,"p95":6.917,"n":1461},"us_per_submit_timed":{"unit":"us","better":"lower","median":513.347,"p5":513.347,"p95":513.347,"n":3,"samples":[513.347,513.347,513.347]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4047.6672,"p5":4039.3728,"p95":4047.6672,"n":5,"samples":[4047.6672,4039.3728,4047.6672,4047.6672,4039.3728]}},"counts":{"submits":2438},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== #4534: s2idle + post-wake ATC/USB/display/GPU verify (J616s / J713; skipped on K114s) ===
+APPLE_PMU_RTC=rtc1
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 14:45:16 2026
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 14:45:29 2026
+S2IDLE_SUCCESS: 0 -> 2 fail=0
+--- Post-wake ATC/USB/DWC3 dmesg ---
+[    3.079299] dwc3-apple 402280000.usb: No USB3 device PHY: gadget at high speed
+[    3.079306] phy-apple-atc 402a90000.phy: USB device role: no SuperSpeed device mode, using USB2
+[    3.079496] dwc3-apple 40a280000.usb: No USB3 device PHY: gadget at high speed
+[    3.079498] phy-apple-atc 40aa90000.phy: USB device role: no SuperSpeed device mode, using USB2
+  POST_WAKE card1-eDP-1: status=connected enabled=enabled
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":502.008,"p5":502.008,"p95":502.8161,"n":5,"samples":[503.0181,502.008,502.008,502.008,502.008]},"latency_us":{"unit":"us","better":"lower","median":2005.711,"p5":1902.327,"p95":2112.5572,"n":2489},"submit_cpu_us":{"unit":"us","better":"lower","median":8.333,"p5":7.583,"p95":9.5,"n":2489},"record_cpu_us":{"unit":"us","better":"lower","median":1.292,"p5":1.25,"p95":1.334,"n":2489},"gpu_us":{"unit":"us","better":"lower","median":498.208,"p5":493.0308,"p95":504.3333,"n":1496},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.208,"p95":6.917,"n":1496},"us_per_submit_timed":{"unit":"us","better":"lower","median":502.008,"p5":500.2008,"p95":502.008,"n":3,"samples":[502.008,502.008,500]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4130.6112,"p5":4123.9757,"p95":4130.6112,"n":5,"samples":[4122.3168,4130.6112,4130.6112,4130.6112,4130.6112]}},"counts":{"submits":2489},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== dmesg oops/BUG/WARNING/SError/fault count ===
+0
+BATCH17_TARGETED_DONE_j713
