@@ -45,8 +45,12 @@ features:
     note: 'Signed Fedora 45 Testing Mesa 26.3.0-39, stub 27.2. Geekbench 6.7.1 Vulkan
       83131 and OpenCL 23756, both 8/8 on Apple M4 at default memlock and ICD. OpenCL
       https://browser.geekbench.com/v6/compute/7003578 . Log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-signed-mesa-geekbench.log
-      Mesa #1685 exact 0e00f2559e2c1: occlusion d16 0.37–0.99 us and stress 16/16,
-      no kernel errors. https://github.com/aurora-silicon/mesa/pull/1685'
+      . Borealis Mesa aurora-wip 87baa9114fbb3 (18 M3/M4 perf PRs #1660-#1697): gpubench-vk
+      29/29 pass (28/28 CRC/check valid), gpubench-rt-vk 11/11 (rt.rays coherent 674.2
+      Mrays/s, incoherent 442.8 Mrays/s; rt.scene medium 124.1 fps CRC 7242d0b0, solarbay
+      query 88.39 fps / pipeline 86.53 fps CRC 5c631757; rt.asupdate 207 refit 1003.3
+      us / build 8.18 ms CRC ee765372), gpubench-stress-vk 16/16 pass (1 skip sparse.churn,
+      0 fail, 0 kernel errors, rq.stress 84.67M rays). https://github.com/aurora-silicon/mesa/pull/1695'
     state: working
   bluetooth:
     aura: 1.0.0b19
@@ -165,11 +169,11 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-signed-mesa-vulkan.log
     kernel: 1675a62307d2
-    note: 'Stub 27.2; signed Mesa -39. GPUBench ae90a40 standard Vulkan 111/111, native Apple G16G B0,
-      no GPU fault lines. Earlier evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-gpu-perf-m3m4.log.
-      Separate #4462 userspace GEM residency selftest 3fbe65de5a72 on saved kernel 1675a62307d2: baseline
-      and candidate each 2 pass, zero fail, 10 skip. Saved kernel lacks the GEM residency capability.
-      https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119'
+    note: 'Stub 27.2; signed Mesa -39. GPUBench ae90a40 standard Vulkan 111/111, native
+      Apple G16G B0, no GPU fault lines. Earlier evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-gpu-perf-m3m4.log.
+      Separate #4462 userspace GEM residency selftest 3fbe65de5a72 on saved kernel
+      1675a62307d2: baseline and candidate each 2 pass, zero fail, 10 skip. Saved
+      kernel lacks the GEM residency capability. https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
