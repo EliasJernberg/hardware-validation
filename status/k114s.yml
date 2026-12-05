@@ -400,16 +400,15 @@ features:
       120 Hz fixed and awaits release with #4059.'
     state: partial
   s2idle:
-    aura: 1.0.0b19
-    by: RyanTheTide
+    aura: dev-90b2157ae49d
+    by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4447#issuecomment-7434240761
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge-43600d85.log
     issue: https://github.com/aurora-silicon/linux/issues/4447
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Saved 20-second PMU RTC suspend passed once and rebooted on repeat.
-      Both awake alarms advanced IRQ 104 once. The macsmc-rtc userspace wait returned
-      in 11 seconds, while the apple-pmu-rtc wait timed out. Boot and suspend counters
-      stayed unchanged and the alarms were cleared. Reset cause remains open.
+    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
+    note: 'One PMU RTC wake passed on saved and one on published Edge, both 23 seconds
+      with one success increment and no failure. Previous intermittent reset remains
+      open. The trial immediate Wi-Fi probe issue is tracked separately under #4487.'
     state: partial
   scaler:
     aura: 1.0.0b19
