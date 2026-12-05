@@ -1,0 +1,18 @@
+2026-12-06 AEDT, MacBook Pro 16-inch M4 Pro (J616s).
+Released Edge e8fed796ab67f64e9772bd8cf44c296e3513d2fa, kernel 7.3.0-e8fed796ab67-47541471300.1-aurora-edge.
+Boot 9cd45c69-3f6c-471e-855e-9963b506f5cd, Aura 1.0.0b19, U-Boot 2026.07-g5c0d5fe1a222.
+Guarded one-shot with both matching J616s DTBs and the saved default command line. GDM and SpeakerGuard v2 active, SELinux Enforcing and zero failed units.
+
+Release build and all 12 smoke shards, aggregate smoke and publication passed. The public tag and all nine asset sizes and SHA-256 digests matched the hosted signed artifact. The SIO, AVE and ATC module signatures verified against the artifact certificate.
+https://github.com/aurora-silicon/linux/actions/runs/47541471300/artifacts/15946800190
+https://github.com/aurora-silicon/linux/releases/tag/aurora-edge
+
+Built-in eDP connected at 3456x2234, three DCP controllers bound.
+Stock Wi-Fi wld0 associated, default Wi-Fi gateway replied 2/2.
+Stock Vulkan render.light depth 4, three sweeps passed. Median submission time 32.1048 to 32.8084 us.
+Both JPEG hardware engines passed all six 4:2:0/4:2:2 controls, including odd-size input. Each channel differed from the reference by at most one pixel level. Scoped JPEG/DART errors zero.
+NVMe default safety settings: FUA=0, Apple NVMe flush_interval=0.
+Two s2idle attempts armed through the Apple PMU rtc1 returned in the same boot. Kernel counters went from 0 to 2 successes and 0 to 0 failures. The USB4 peer was present before, after each wake, and at the 20-second follow-up. The right USB3 root hubs stayed absent, and scoped right DWC3 and SIO error counts were zero. Historical intermittent right-port resume failures remain tracked in Linux #4155.
+https://github.com/aurora-silicon/linux/issues/4155
+
+Verified saved Nightly .2 kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, Aura 1.0.0b19, returned on boot d785288e-ea3f-4f1c-a888-44fd3957839a. Saved GRUB and both Stage 2 hashes matched, boot_success=1 and next_entry empty. Trial files removed, both services present, Enforcing, zero failed units and all five Btrfs counters zero. Keyboard backlight 0 and Mutter power-save mode 3 restored.
