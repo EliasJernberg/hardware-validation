@@ -220,10 +220,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-signed-power-profiles.log
     issue: https://github.com/aurora-silicon/linux/issues/4383
     kernel: 1675a62307d2
-    note: 'Stub 27.2. Signed Fedora Testing ppd .aurora1 and power-budget -10: all
-      three desktop profiles reach apple-clpc; Power Saver reduces E/P ceilings to
-      2004000/1968000 kHz. Balanced restored. The live DT lacks the T8112 low-power
-      GPU cap.'
+    note: 'Stub 27.2. Signed Fedora ppd .aurora1 and power-budget -10: all three desktop
+      profiles reach apple-clpc; Power Saver lowers E/P ceilings to 2004000/1968000
+      kHz. GPU PP1b 2160p fill medians: Balanced 8.654 W, Power Saver 8.650 W, Balanced
+      8.699 W. T8112 GPU cap absent from DT. Balanced restored.'
     state: partial
   prores:
     aura: 1.0.0b19
