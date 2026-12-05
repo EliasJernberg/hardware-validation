@@ -216,16 +216,16 @@ features:
       palm or finger click was exercised.'
     state: untested
   jpeg:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4493
-    issue: https://github.com/aurora-silicon/linux/issues/4465
-    kernel: 1675a62307d2
-    note: 'default EDGE 1675a62307d2 encode-only (39.5 dB); T6000 hardware JPEG decode
-      PR #4493 MERGED into main (a718822afe8c) with J316s 21/21 native bit-identical
-      both engines max 1 gt4 0, 8/8 enc->dec roundtrip, GStreamer PASS, 19/19 arm64
-      KUnit PASS; flips green on next EDGE promotion'
-    state: partial
+    aura: dev-470e4c9eee8e
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-jpeg-edge-f5f6446c.log
+    kernel: f5f6446c0265
+    note: 'Signed EDGE 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (merged linux#4493,
+      tainted=4, default cmdline): both T6000 JPEG engines (409000000.jpeg + 409008000.jpeg,
+      HWREV 0xd1013) passed 8/8 hardware decode cases (640x480/641x481 4:2:0, 642x482
+      4:2:2, 3840x2160 4K 4:2:0; all Y/Cb/Cr PSNR > 65.5 dB, max diff <= 1 vs FFmpeg)
+      + GStreamer v4l2jpegdec + v4l2jpegenc (8 valid ffd8 frames), 0 JPEG/DART faults.'
+    state: working
   kbd-backlight:
     aura: 1.0.0b19
     by: RyanTheTide

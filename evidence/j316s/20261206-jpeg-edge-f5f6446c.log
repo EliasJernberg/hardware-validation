@@ -1,0 +1,109 @@
+=== J316s Guarded One-Shot Verification: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge ===
+Date: 2026-12-06 00:13:49 AEDT / 2026-12-05T13:13:49Z
+m1pro: ac=1 bat=100% Full
+m2: ac=0 bat=92% Discharging WARN(on battery)
+j615: UNREACHABLE WARN
+j713: UNREACHABLE WARN
+j616s: UNREACHABLE WARN
+neo-dev: ac=1 bat=100% Full
+took m1pro
+took j316s
+live_boot_bin=e8c40edf428a2af74e158cd961721ec2e35de34e474875fb10507a928d7c6123 (manifest=e8c40edf428a2af74e158cd961721ec2e35de34e474875fb10507a928d7c6123)
+cand_edgetry=d965c6426aa32410a7e773f12bfb08a400ba9fbacfdb25276ad9c5bebc22267e
+Space before stage: /boot=606MB /boot/efi=239MB
+Before stage: kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge | saved_entry=aurora-ref-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+=== Staging signed kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (non-default entry aurora-ref-7.3.0-f5f6446c0265-47515862135.1-aurora-edge) ===
+entry aurora-ref-7.3.0-f5f6446c0265-47515862135.1-aurora-edge already present
+=== Arming guarded one-shot (edgetry.bin + aurora-ref-7.3.0-f5f6446c0265-47515862135.1-aurora-edge + deadman 20m) ===
+Created symlink '/etc/systemd/system/timers.target.wants/aurora-trial-guard.timer' → '/etc/systemd/system/aurora-trial-guard.timer'.
+GUARD ON
+ARMED: armed m1n1/edgetry.bin | edgetry.bin d965c642; m1n1/boot.bin unchanged e8c40edf
+DEADMAN-ARMED 7.3.0-f5f6446c0265-47515862135.1-aurora-edge 20 min (next boot only)
+next_entry=aurora-ref-7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+Rebooting into 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (prev boot_id=adfbbd5e)...
+Trial booted in 50s (boot_id=dd7b30b0)
+TRIAL_BOOT: kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge | stage2=dev-470e4c9eee8e | trial=m1n1/edgetry.bin | tainted=4 | selinux=Enforcing | failed=0
+DT: Apple MacBook Pro (16-inch, M1 Pro, 2021) | apple,j316s,apple,t6000,apple,arm-platform,
+CMDLINE: BOOT_IMAGE=/vmlinuz-7.3.0-f5f6446c0265-47515862135.1-aurora-edge root=UUID=64d42efb-4b9b-4426-8b76-836f46daed1c ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 apple_sep.os_uuid_hi=[redacted] apple_sep.os_uuid_lo=[redacted]
+=== 1. Hardware JPEG Decode + Encode on BOTH T6000 Engines ===
+--- V4L2 apple-jpeg devices ---
+Apple JPEG encoder (platform:409000000.jpeg):
+	/dev/video13
+	/dev/video14
+
+Apple JPEG encoder (platform:409008000.jpeg):
+	/dev/video17
+	/dev/video18
+
+ENCODER: /dev/video13 (platform:409000000.jpeg)
+DECODER: /dev/video14 (platform:409000000.jpeg)
+ENCODER: /dev/video17 (platform:409008000.jpeg)
+DECODER: /dev/video18 (platform:409008000.jpeg)
+Found 2 encoders and 2 decoders
+--- Hardware JPEG Decode on BOTH engines (ajdec) ---
+fmt NV12 coded 3840x2160 visible 3840x2160 bpl 3840 size 12441600 payload 12441600 flags 0x4009 first 9.761 ms
+fmt NV12 coded 640x480 visible 640x480 bpl 640 size 460800 payload 460800 flags 0x4009 first 0.490 ms
+fmt NV12 coded 656x496 visible 641x481 bpl 656 size 488064 payload 488064 flags 0x4009 first 0.509 ms
+fmt NV16 coded 656x488 visible 642x482 bpl 656 size 640256 payload 640256 flags 0x4009 first 0.586 ms
+fmt NV12 coded 3840x2160 visible 3840x2160 bpl 3840 size 12441600 payload 12441600 flags 0x4009 first 9.639 ms
+fmt NV12 coded 640x480 visible 640x480 bpl 640 size 460800 payload 460800 flags 0x4009 first 0.569 ms
+fmt NV12 coded 656x496 visible 641x481 bpl 656 size 488064 payload 488064 flags 0x4009 first 0.561 ms
+fmt NV16 coded 656x488 visible 642x482 bpl 656 size 640256 payload 640256 flags 0x4009 first 0.645 ms
+--- GStreamer v4l2jpegdec + v4l2jpegenc smoke ---
+libva-v4l2request: detected 1 Request API decoder
+GST_V4L2JPEGDEC_OK=PASS
+GST_V4L2JPEGENC_OK=PASS frames=8 magic=ffd8
+--- 2. NVMe #2989 FUA/flush policy check ---
+/sys/block/nvme0n1/queue/write_cache=write back
+/sys/block/nvme0n1/queue/fua=0
+/sys/module/nvme_apple/parameters/flush_interval=0
+/sys/module/nvme_apple/parameters/sleep_untested=N
+[    0.580125] nvme-apple 393cc0000.nvme: RTKit: Initializing (protocol version 12)
+[    0.648284] nvme-apple 393cc0000.nvme: RTKit: syslog message: apcie.c:954: power up done[0]: PMU=Ocarina, PWR=0
+[    0.648288] nvme-apple 393cc0000.nvme: RTKit: syslog message: apcie.c:954: power up done[1]: PMU=Ocarina, PWR=0
+[    0.648291] nvme-apple 393cc0000.nvme: RTKit: syslog message: gc_search_bm.c:475: Restarting rebuild from lba 8572260
+[    0.648294] nvme-apple 393cc0000.nvme: RTKit: syslog message: cmd.c:6546:  boot mode normal
+[    0.648296] nvme-apple 393cc0000.nvme: RTKit: syslog message: gc_search_bm.c:414: Finished rebuilding GC Search BM
+[    0.648299] nvme-apple 393cc0000.nvme: RTKit: syslog message: cmd.c:8254: NVMe shutdown start seg->lba: 0, seg->size: 0
+[    0.648302] nvme-apple 393cc0000.nvme: RTKit: syslog message: util.c:4000: Util_Reset_FailGeom Info
+[    0.662068] nvme-apple 393cc0000.nvme: RTKit: syslog message: cmd.c:6546:  boot mode normal
+[    4.515199] apple-stockholm 5-0c: NCI 1.0 controller, manufacturer 0x04, firmware b90102b2, 5 RF interfaces; parked off
+[    4.655361] apple-jpeg 409000000.jpeg: JPEG encoder, HWREV 0xd1013
+[    4.712948] apple-jpeg 409008000.jpeg: JPEG encoder, HWREV 0xd1013
+--- 3. Stockholm NFC check ---
+=== Scoring decoded outputs against FFmpeg reference (ajcmp) ===
+engine=409000000 case=420-640x480-q90 640x480 420: Y psnr 65.65 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.73 max 1 gt4 0
+engine=409000000 case=420-641x481-q90 641x481 420: Y psnr 65.63 max 1 gt4 0 Cb psnr 65.78 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+engine=409000000 case=422-642x482-q90 642x482 422: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.75 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+engine=409000000 case=420-3840x2160-q90 3840x2160 420: Y psnr 65.56 max 1 gt4 0 Cb psnr 65.92 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+engine=409008000 case=420-640x480-q90 640x480 420: Y psnr 65.65 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.73 max 1 gt4 0
+engine=409008000 case=420-641x481-q90 641x481 420: Y psnr 65.63 max 1 gt4 0 Cb psnr 65.78 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+engine=409008000 case=422-642x482-q90 642x482 422: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.75 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+engine=409008000 case=420-3840x2160-q90 3840x2160 420: Y psnr 65.56 max 1 gt4 0 Cb psnr 65.92 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+JPEG_DECODE_SCORE=8/8 PASS (both engines 409000000.jpeg + 409008000.jpeg, max pixel diff <= 1)
+=== dmesg fault delta during JPEG tests (lines 1093 -> 1096) ===
+ZERO_JPEG_DART_ERRORS
+J316S_SIGNED_EDGE_JPEG_VERDICT=PASS
+=== Running guaranteed restore & cleanup (rc=0) ===
+CLEAN: marker none m1n1/boot.bin e8c40edf
+GUARD OFF
+dead-man timer off for this boot
+disarmed
+Still on trial kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge -> rebooting back to saved default...
+keep: 7.3.0-1675a62307d2-47318133913.1-aurora-edge aurora-ref-7.3.0-1675a62307d2-47318133913.1-aurora-edge 7.3.0-aurora-fleet89
+dangling entry f4cd3d6b1f2641c2b515616333dfdef0-7.3.0-25.fc45.aurora.aarch64.conf -> /vmlinuz-7.3.0-25.fc45.aurora.aarch64
+/dev/nvme0n1p5  974M  301M  606M  34% /boot
+=== Post-restore verification ===
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+tainted=4
+selinux=Enforcing
+failed=0
+saved_entry=aurora-ref-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+boot_success=1
+boot_bin_sha=e8c40edf428a2af74e158cd961721ec2e35de34e474875fb10507a928d7c6123
+aura_try=none
+edgetry=none
+/dev/nvme0n1p5  974M  301M  606M  34% /boot
+/dev/nvme0n1p4  499M  261M  239M  53% /boot/efi
+released j316s
+released m1pro
