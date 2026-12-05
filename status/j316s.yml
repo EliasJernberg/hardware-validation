@@ -153,7 +153,6 @@ features:
     state: untested
   gpu:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/mesa/pull/1654
     kernel: 1675a62307d2
@@ -165,7 +164,10 @@ features:
       unsupported and zero GPU faults. See https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7434413084.
       Mesa #1699 dc0de563abcc on F45 with saved kernel 1675a62307d2: Vulkan render
       and compute smoke and GL/EGL FBO pixels passed, zero GPU/DART faults. M5 HMUL
-      A/B remains open. See https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078'
+      A/B remains open. See https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078
+      Separate Linux #4509 guarded A/B used 569f378650f0 carrying the pool change
+      from ec9db2acf76e. Compute submit CPU fell 15–20% with zero GPU faults across
+      three boots; saved EDGE restored. https://github.com/aurora-silicon/linux/pull/4509#issuecomment-7437493022'
     state: working
   hdmi-cec:
     aura: 1.0.0b19
