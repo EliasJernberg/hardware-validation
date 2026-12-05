@@ -102,7 +102,11 @@ features:
     note: 'GB6/GB7 delivered: P 1-core 4056 (int and NEON FMA), 2-core 3960, 3-4-core
       3636 (hardware caps); GB NEON-heavy single workloads 3780 at a 4056 request
       (hardware); multi thermal cap 2808-3144 in long GB7 workloads at 86-92 C (power_allocator);
-      E 2748. CPU memory floor slow to raise on 1T bursts: linux#4423'
+      E 2748. Saved kernel CPU memory floor was slow to raise on 1T bursts.
+      The #4423 one-shot raised read bandwidth to 67 GB/s from the first
+      100 ms in all eight bursts. The driver blob 43cb2057 matches PR head
+      9519da8c and the tested 3afc9930. Saved boot restored. See
+      https://github.com/aurora-silicon/linux/pull/4423#issuecomment-7436677688'
     state: working
   cpuidle:
     aura: 1.0.0b19
