@@ -1,0 +1,3 @@
+# Linux #4320 late ambient light sensor calibration on downstream J704
+
+On a downstream J704 test tree based on `f53f2fe9dd86` with local board changes and both ALS commits applied, normal ambient light readings and userspace brightness control passed within the 65/68 baseline hardware checks. Moving the calibration file aside for ALS unbind/bind and restoring it triggered a successful retry after 5.4 seconds, with sensor readings returning. A first-commit control failed to reload while userspace kept reports running. This was a downstream module rebind result within an already-running AOP boot. [Author hardware report](https://github.com/aurora-silicon/linux/pull/4320).
