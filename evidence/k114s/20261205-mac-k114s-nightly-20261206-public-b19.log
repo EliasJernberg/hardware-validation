@@ -38,3 +38,10 @@ next_entry=empty
 SELinux=Enforcing gdm=active failed_units=0
 released k114s
 Saved 1675a62307d2 boot reached GDM with matching Stage 2 copies, no one-shot selector and zero failed units. Trial was unstaged and its lease released.
+
+Independent saved-boot recheck after the success timer settled:
+/boot/efi/m1n1/boot.bin: OK
+/boot/efi/m1n1/boot-ctxr.bin: OK
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19 saved_selector=matches next_entry=empty cleanup=complete guards=inactive SELinux=Enforcing gdm=active failed_units=0
+boot_success=1
+2026-12-05T22:35:12+11:00
