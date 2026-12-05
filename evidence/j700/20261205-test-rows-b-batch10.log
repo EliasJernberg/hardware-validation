@@ -1,0 +1,9 @@
+=== J700 #4511 TARGETED VERIFICATION (16K + user4k + cgroup v2 memory.max) ===
+BOARD=j700 kernel=7.3.0-trb-b10 boot_id=b4bb1ce5-8ebe-4e5f-b590-0b19a620d7f8 stage2=1.0.0b19 trial=m1n1/trbtry.bin selinux=Enforcing failed=1 pagesize=16384
+USER_SUBPAGE_4K_BASE_STRESS=PASS pages=2048
+CGROUP=/system.slice/trb-4511-memcg.scope memory.max=33554432
+MEMCG_32M_USER4K_ROUNDS=8/8_PASS elapsed=0.04s peak=30425088 events=[low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 0]
+MEMCG_TEST_RC=0
+=== dmesg oops/BUG/WARNING/sleeping/SError/OOM count ===
+0
+J700_4511_DONE
