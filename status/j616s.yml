@@ -161,13 +161,12 @@ features:
     state: untested
   gpu:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-gpu-perf-m3m4.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-shipping-gpubench.log
     kernel: 1675a62307d2
-    note: 'Borealis G16S B1: gpubench + rt.scene (285-287 fps) + stress PASS (215M+
-      checks, 146.7M rays, 0 faults) across #1660/#1661/#1662/#1664/#1666; #1664 compute.edge
-      1.057x, #1666 compute.small_dispatches[pre=32] 2.714x'
+    note: 'Saved Edge and system Mesa -30: GPUBench 209/209; 1.119x Metal geomean,
+      91/185 matched cases at or above native Metal; RT 1.210x; zero GPU fault lines.
+      Earlier Mesa PR/stress rows: evidence/j616s/20261205-gpu-perf-m3m4.log.'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
