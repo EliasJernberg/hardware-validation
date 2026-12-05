@@ -398,13 +398,13 @@ features:
     state: working
   reboot:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: clean reboot on nightly 1675a623 in the journal (boot -2 ended in a reboot),
-      next boot came up; Apple SoC watchdog present (reboot 2 min); power-off not
-      exercised
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-nightly-20261206-public-b19.log
+    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
+    note: Orderly systemctl reboot from 12-06 Nightly and release Aura b19 returned
+      to saved 1675a62307d2/Aura b19. GDM active, Enforcing, no failed units, empty
+      next entry and both saved Stage 2 hashes matched. Trial kernel unstaged.
     state: working
   refresh:
     aura: 1.0.0b19
