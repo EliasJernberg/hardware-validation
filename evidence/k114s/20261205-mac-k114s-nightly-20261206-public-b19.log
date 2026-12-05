@@ -1,0 +1,40 @@
+K114S MacBook Pro 14-inch M5 Pro. Guarded clean boot and saved restore, 2026-12-05 AEDT.
+Linux source: 43600d85f38649ddb648d8b4163da0f4d629f173
+Aura public Stage 2 source: b226aae125ac8ada2a227a786d1c57aeb9ac99f4
+U-Boot source: 5c0d5fe1a222edac2ffad2face9c720a443b7c06
+Default kernel command line inherited from saved BLS entry. No suspend or audio playback.
+https://github.com/aurora-silicon/linux/releases/tag/aurora-nightly-20261206
+https://github.com/aurora-silicon/aura/releases/tag/v1.0.0b19
+identical_linux_asset_digests=9/9
+306b0114da8941559f2427c525ae5e64d47e12e9be0759cf6b4c45a82690df01
+2026-12-05T22:30:39+11:00
+next_entry=empty
+/boot/efi/m1n1/boot.bin: OK
+/boot/efi/m1n1/boot-ctxr.bin: OK
+SELinux=Enforcing gdm=active failed_units=0
+dtb apple/t6050-k114s.dtb 8bfed4b22cd4218d (183199) replaces live 2debbcb4d8051db1 (183064) apple,k114s
+new_aura 8d5513b856257928d3618c52f0a7a7fe5c6c77c3422d26df06ca32d3b4411dc4 1.0.0b19 (3915776 bytes)
+new_uboot 34df061ce229c79a U-Boot 2026.07-g5c0d5fe1a222 gz 405053 trailer b'chosen.asahi,show-notch=1\n'
+candidate 9b83936f94ba3ba6f391e2723a5df416fcc281e0e5822844b867f04a0632a5f3 (4504054 bytes)
+dtb apple/t6050-k114s.dtb 8bfed4b22cd4218d (183199) replaces live 2debbcb4d8051db1 (183064) apple,k114s
+2288603427d10a8a0bf7c19347cf6d6f4e1428db143c3c0d55eb63bc2c30498c  /boot/vmlinuz-7.3.0-43600d85f386-47498894242.1-aurora-edge
+2026-12-05 22:31:06 k114s STAGED fleet-edge-trial (saved state unchanged)
+ARMED: armed m1n1/mac-k114s-nightly-43600d85.bin | mac-k114s-nightly-43600d85.bin 9b83936f; m1n1/boot-ctxr.bin unchanged 14e04d71
+2026-12-05T22:31:51+11:00
+trial=m1n1/mac-k114s-nightly-43600d85.bin kernel=7.3.0-43600d85f386-47498894242.1-aurora-edge aura=1.0.0b19
+next_entry=empty
+SELinux=Enforcing gdm=active failed_units=0
+card1-DP-2=connected
+card1-DP-6=connected
+card1-eDP-1=connected
+card2-HDMI-A-2=connected
+nvme_fua=0 flush_interval=1000
+btrfs
+GUARD OFF
+disarmed
+next_entry=empty
+/boot/efi/m1n1/boot.bin: OK
+/boot/efi/m1n1/boot-ctxr.bin: OK
+SELinux=Enforcing gdm=active failed_units=0
+released k114s
+Saved 1675a62307d2 boot reached GDM with matching Stage 2 copies, no one-shot selector and zero failed units. Trial was unstaged and its lease released.
