@@ -1,0 +1,67 @@
+# j700 power-profiles row (lane NEO-GREEN), default Fedora 45 Testing userland
+== 2026-12-06T10:32:03+11:00 7.3.0-f5f6446c0265-47515862135.1-aurora-edge aurora-power-budget-0.1.13-11.fc45.noarch
+tuned-ppd-2.28.0-1.fc45.noarch
+active active
+start ActiveProfile=balanced
+set power-saver:
+  dbus=power-saver platform-profile=low-power tuned=powersave policy0(cpus 0 5) max=3144000 policy1(cpus 1 2 3 4) max=2424000  clpc_power=1196
+set balanced:
+  dbus=balanced platform-profile=balanced tuned=balanced policy0(cpus 0 5) max=4044000 policy1(cpus 1 2 3 4) max=2424000  clpc_power=1190
+set performance:
+  dbus=performance platform-profile=performance tuned=aurora-performance policy0(cpus 0 5) max=4044000 policy1(cpus 1 2 3 4) max=2424000  clpc_power=1185
+set power-saver:
+  dbus=power-saver platform-profile=low-power tuned=powersave policy0(cpus 0 5) max=3144000 policy1(cpus 1 2 3 4) max=2424000  clpc_power=1167
+set performance:
+  dbus=performance platform-profile=performance tuned=aurora-performance policy0(cpus 0 5) max=4044000 policy1(cpus 1 2 3 4) max=2424000  clpc_power=1172
+restored:
+  dbus=balanced platform-profile=balanced tuned=balanced policy0(cpus 0 5) max=4044000 policy1(cpus 1 2 3 4) max=2424000  clpc_power=1166
+Dec 06 10:31:50 neo aurora-power-budget[14875]: clusters: policy0 744000-4044000 kHz x2, ceiling 2472000, policy1 816000-2424000 kHz x4, ceiling 2424000; power-saver CPU budget 1389 mW (energy-model units)
+Dec 06 10:31:50 neo aurora-power-budget[14875]: apple-clpc (platform-profile-0): balanced for balanced
+Dec 06 10:31:51 neo systemd[1]: Stopping aurora-power-budget.service - CPU power budget for the power-saver profile (Apple silicon)...
+Dec 06 10:31:51 neo systemd[1]: aurora-power-budget.service: Deactivated successfully.
+Dec 06 10:31:51 neo systemd[1]: Stopped aurora-power-budget.service - CPU power budget for the power-saver profile (Apple silicon).
+Dec 06 10:31:51 neo systemd[1]: Started aurora-power-budget.service - CPU power budget for the power-saver profile (Apple silicon).
+Dec 06 10:31:51 neo aurora-power-budget[15338]: kernel apple-clpc profile handler present: it gets each profile; the CPU is capped here only while it does not hold power-saver
+Dec 06 10:31:51 neo aurora-power-budget[15338]: clusters: policy0 744000-4044000 kHz x2, ceiling 2472000, policy1 816000-2424000 kHz x4, ceiling 2424000; power-saver CPU budget 1389 mW (energy-model units)
+Dec 06 10:31:51 neo aurora-power-budget[15338]: apple-clpc (platform-profile-0): balanced for balanced
+Dec 06 10:32:03 neo aurora-power-budget[15338]: apple-clpc (platform-profile-0): low-power for power-saver
+Dec 06 10:32:07 neo aurora-power-budget[15338]: apple-clpc (platform-profile-0): balanced for balanced
+Dec 06 10:32:11 neo aurora-power-budget[15338]: apple-clpc (platform-profile-0): performance for performance
+Dec 06 10:32:15 neo aurora-power-budget[15338]: apple-clpc (platform-profile-0): low-power for power-saver
+Dec 06 10:32:19 neo aurora-power-budget[15338]: apple-clpc (platform-profile-0): performance for performance
+Dec 06 10:32:23 neo aurora-power-budget[15338]: apple-clpc (platform-profile-0): balanced for balanced
+power-saver: cpu0 (P) loaded 1T cur_freq=3144000 kHz platform-profile=low-power
+balanced: cpu0 (P) loaded 1T cur_freq=3756000 kHz platform-profile=balanced
+performance: cpu0 (P) loaded 1T cur_freq=3756000 kHz platform-profile=performance
+restored s "balanced"
+
+## packages after the upgrade
+== after
+aurora-firstboot-0.1.13-11.fc45.noarch
+aurora-platform-core-44-63.fc45.noarch
+aurora-platform-selinux-44-63.fc45.noarch
+aurora-power-budget-0.1.13-11.fc45.noarch
+mesa-aurora-devel-26.3.0-40.fc45.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-40.fc45.aurora.aarch64
+mesa-aurora-fex-guest-26.3.0-40.fc45.aurora.noarch
+mesa-aurora-filesystem-26.3.0-40.fc45.aurora.aarch64
+mesa-aurora-libOpenCL-26.3.0-40.fc45.aurora.aarch64
+mesa-aurora-vulkan-drivers-26.3.0-40.fc45.aurora.aarch64
+mesa-aurora-vulkan-lavapipe-26.3.0-40.fc45.aurora.aarch64
+pipewire-1.6.11-1.fc45.aurora3.aarch64
+pipewire-alsa-1.6.11-1.fc45.aurora3.aarch64
+pipewire-gstreamer-1.6.11-1.fc45.aurora3.aarch64
+pipewire-jack-audio-connection-kit-1.6.11-1.fc45.aurora3.aarch64
+pipewire-jack-audio-connection-kit-libs-1.6.11-1.fc45.aurora3.aarch64
+pipewire-libs-1.6.11-1.fc45.aurora3.aarch64
+pipewire-module-filter-chain-lv2-1.6.11-1.fc45.aurora3.aarch64
+pipewire-plugin-libcamera-1.6.11-1.fc45.aurora3.aarch64
+pipewire-pulseaudio-1.6.11-1.fc45.aurora3.aarch64
+pipewire-utils-1.6.11-1.fc45.aurora3.aarch64
+speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64
+speakerguardd-v2-selinux-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.noarch
+wireplumber-0.5.19-1.fc45.aarch64
+wireplumber-libs-0.5.19-1.fc45.aarch64
+total 4
+-rw-r--r--. 1 root root 22 Dec  4 11:00 rusticl.icd
+libRusticlOpenCL.so.1
