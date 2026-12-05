@@ -520,9 +520,9 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4405#issuecomment-7432952468
     issue: https://github.com/aurora-silicon/linux/issues/4405
     kernel: 1675a62307d2
-    note: Saved live atomic toggles 20/20 plus flip after 61.004 s idle, 22 DCP swap
-      completions, 11/10 requests for 24/120 Hz. No adaptive timestamps or cadence
-      proof; partial.
+    note: 'Saved: 20/20 live toggles and flip after 61.004 s idle, 22 DCP swap completions
+      and 11/10 requests for 24/120 Hz. Independent 90 Hz fixed/adaptive pacing matched;
+      adaptive cadence remains partial.'
     state: partial
   wifi:
     aura: 1.0.0b19
