@@ -13,3 +13,9 @@ Three paired ABBA runs of Qwen4-35B-A3B-UD-IQ4_NL at 512 prefill tokens, 64 deco
 ## Replacement head 2582076c
 
 The exact J616s retest at `2582076c5a1770aa8da00f4c4c62dd8c241492f8` passed 13 selected Rust tests and 15 grouped shader validations. Three paired 512-prefill/64-decode runs reported median prefill 604.0 tokens/s (600.6–605.4) versus 580.6 (579.3–583.6) on dense base `8f2b0126`. Decode was 56.8 versus 56.9 tokens/s. The receipt leaves the kernel build ID unspecified. The added mixed-cancellation fixture satisfies the shader's full-K fallback, leaving the new in-order shared-memory path to a separate test. [Exact-head author report](https://github.com/aurora-silicon/aurora-lily/pull/89#issuecomment-7444774087).
+
+## Replacement head 3b64b34d
+
+The author reports 13/13 selected Rust tests and 15/15 grouped SPIR-V validations on J616s (M4 Pro T6040, Borealis) at exact `3b64b34d837b9296d017fe2fcbc3dda850a988ae`. The corrected mixed-cancellation fixture keeps the post-loop product bound at 32,768, so it exercises in-order subgroup scratch replay. The retest also covers isolated BF16 activation and weight underflow, Q8_0 underflow and overflow, and skipped-expert zeroing. The report leaves the kernel build ID unspecified. [Exact-head author report](https://github.com/aurora-silicon/aurora-lily/pull/89#issuecomment-7444924503).
+
+Three paired 512-prefill/64-decode trials on Qwen4-35B-A3B-UD-IQ4_NL with drafting disabled measured 605.0 prefill tokens/s (602.8–608.2) versus 582.4 (581.3–583.5) on #86 base `8f2b0126`. Median decode was 56.55 versus 56.75 tokens/s.
