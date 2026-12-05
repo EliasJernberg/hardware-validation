@@ -36,7 +36,10 @@ features:
     note: '27.2 sys / 27.0 stub: pure-tip Mesa c1dd713fd116 (mesa#1658 + mesa#1659
       merged), Geekbench 6.7.1 Vulkan (Borealis, G17C B1) 8/8 PASS (https://browser.geekbench.com/v6/compute/7003351)
       and OpenCL rusticl 8/8 PASS (https://browser.geekbench.com/v6/compute/7003350),
-      0 rejected compute metadata, 0 GPU/MMU faults'
+      0 rejected compute metadata, 0 GPU/MMU faults; candidate Linux #4450 a073c636, exact tree
+      e8769658, ran four-boot J775c BAAB, Vulkan smoke 8/8 before and after
+      s2idle and delayed depth-2 wakes 10/10. Host review reported a separate
+      stamp-to-submission interleaving. See https://github.com/aurora-silicon/linux/pull/4450'
     state: working
   bluetooth:
     aura: 1.0.0b19-b226aae1
