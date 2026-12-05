@@ -1,0 +1,9 @@
+J775c M5 Max, G17C B1. Same-boot render.light regression rerun for Mesa #1714.
+Exact source ab17140e314bcc50f3fde64a9deb3d9ec0455a69 versus direct parent f59282c04a1c. Kernel 7.3.0-1-85.20261205-ARCH. Separate Vulkan ICD overlays selected via VK_DRIVER_FILES.
+Candidate ICD SHA-256 087153c6f35b45a930739350ef281cda06204bb5d5dbb820cb18b167c1e8cce9.
+Parent ICD SHA-256 41c39b3d93bb13808e395d715476232bf142aeb2117b3e641f15f6e77a195ca7.
+Every active sample for the four A/B/B/A arms measured GPU p-state 13 at 1620 MHz (87, 86, 87, 87 samples).
+Depth-2 medians, us/submit: A1 60.569, B1 44.946, B2 62.495, A2 62.735. The upper pacing arms matched within 0.240 us; the earlier 29.2% slowdown did not reproduce. Both arms still span two pacing regimes.
+Depths 1, 4, 8 and 32 each matched or improved by at most 0.57% at the candidate. This receipt supports clearing the earlier performance hold under matched GPU state.
+https://github.com/aurora-silicon/mesa/pull/1714#issuecomment-7441639816
+https://github.com/aurora-silicon/mesa/pull/1714#issuecomment-7441736471
