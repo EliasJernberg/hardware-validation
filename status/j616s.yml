@@ -537,13 +537,14 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4598#issuecomment-7444313256
+    evidence: https://github.com/aurora-silicon/linux/issues/4598#issuecomment-7444395293
     issue: https://github.com/aurora-silicon/linux/issues/4598
     kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
-    note: Default GStreamer 1.28.9 stateless H.264, HEVC and VP9 emit zero frames
-      and fail negotiation at 640×360 UNKNOWN. Zero scoped AVD/IOMMU errors. Repeats
-      the prior Edge and saved Nightly .2 result.
-    state: partial
+    note: Original Board Sync I420-only GStreamer 1.28.9 hardware pipelines returned
+      60/60 byte-identical frames each for H.264, HEVC and VP9 on signed Edge boot
+      e28c0258. Zero scoped AVD/IOMMU errors. Same-boot width/height-constrained I420
+      caps stop before preroll and remain tracked in issue.
+    state: working
   video-enc:
     aura: 1.0.0b19
     by: MAC-J616S
