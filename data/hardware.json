@@ -1219,7 +1219,7 @@
    "gpu_gen": "G15G",
    "validation": {
     "working": 34,
-    "applicable": 52,
+    "applicable": 53,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j613.md"
    }
   },
