@@ -374,11 +374,14 @@ features:
       +13.9 dB pink / +23.3 dB sweep (+10..+43 dB across 160-4500 Hz)
     state: working
   stub-272:
+    aura: 1.0.0b19
     by: ORCH5
-    date: '2026-12-04'
+    date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log
-    issue: https://github.com/aurora-silicon/aurora-installer/pull/238
-    note: stub 13.5, system fw 26.2; last in the upgrade order
+    issue: https://github.com/aurora-silicon/linux/issues/4155
+    kernel: 1675a62307d2
+    note: stub 13.5, system fw 26.2; last in fleet 27.2 upgrade order (tracked in
+      linux#4155, aura#433 for T6000 27.2 ISP)
     state: partial
   tb-display-tunnel:
     by: RyanTheTide
