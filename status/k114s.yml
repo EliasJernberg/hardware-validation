@@ -307,13 +307,13 @@ features:
     state: working
   nvram:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: asahi-nvram reads 43 variables from the nvram mtd; set startup disk + reboot
-      to macOS/recovery not run (needs a reboot window, hands on Macs without a tether)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-boot.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. Same-build Linux aurora-bless selected Macintosh HD for one boot,
+      the enrolled boot path reached macOS guest SSH, and the saved Aurora default
+      booted again. Persistent startup selection and recovery were outside this row.
+    state: working
   perf-pmu:
     aura: 1.0.0b19
     by: RyanTheTide
