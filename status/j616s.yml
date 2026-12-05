@@ -2,12 +2,12 @@
 features:
   ane:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-e8fed796-media.log
-    kernel: e8fed796ab67
-    note: Released Edge boot 732fce82. H16G matched 16/16 top-1 classifications. Host
-      EXECUTE latency p50 0.279 ms and p90 0.280 ms. Zero scoped ANE/DART/AVC events.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-854a-media.log
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: On signed Edge boot 104acc2b, H16G ANE matched 16/16 top-1 CPU references,
+      host execute p50 0.281 ms and p90 0.283 ms. Zero scoped ANE/DART/AVC events.
     state: working
   av1:
     aura: 1.0.0b19
