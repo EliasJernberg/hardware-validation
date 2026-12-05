@@ -215,11 +215,14 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: 1675a62307d2
-    note: hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg
-      nodes are encoders, no hardware decode (linux#4101)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4374-exact-head-rows.log
+    issue: https://github.com/aurora-silicon/linux/pull/4409
+    kernel: adfd6e216e18
+    note: 'hardware JPEG encode works on the default; hardware DECODE proven on T8122
+      with linux#4160 + #4409 (4302e8a8) as a module on 7.3.0-mj4374: both engines,
+      4:2:0/4:2:2/4:4:4, odd sizes, restart markers, 4K, max abs diff 1 on every plane
+      vs ffmpeg (traces/codec/20261205-j615-jpeg-decode). Partial until #4160 + #4409
+      merge'
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
