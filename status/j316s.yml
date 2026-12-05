@@ -205,10 +205,15 @@ features:
       the 1.25/3 V RMS switch'
     state: untested
   input:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: this lab unit is headless (no working internal panel / keyboard access);
-      needs hands on a Mac with a working panel
+    evidence: https://github.com/aurora-silicon/linux/pull/4506#issuecomment-7437825172
+    kernel: 1675a62307d2
+    note: 'this lab unit is headless (no working internal panel / keyboard access);
+      needs hands on a Mac with a working panel. Separate Linux #4506 exact module
+      4893047b loaded on saved EDGE. Apple SPI Trackpad and MTP haptics initialized,
+      all 22 parameters were present and there were zero kernel warnings. No physical
+      palm or finger click was exercised.'
     state: untested
   jpeg:
     aura: 1.0.0b19
