@@ -294,11 +294,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-power-saver-gpu.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log
     issue: https://github.com/aurora-silicon/linux/issues/4306
-    kernel: ee2e071d70a8
-    note: 'GPU leg works with PR linux#4384: GPU-only S8 9.8 W -> S4-S5 5.1 W, CPU+GPU
-      8.1 W, cap from the ADT 5 W LPM target; default nightly lacks it until merge'
+    kernel: 1675a62307d2
+    note: 'on 1675a623 (no CLPC node in this DT): Power Saver CPU leg from aurora-power-budget,
+      P 4056 -> 2424 MHz, 1T P system power 13.6 -> 8.6 W; Performance = Balanced
+      caps (no High Power mode on Airs, as macOS). No GPU leg (linux#4306; the T8122
+      CLPC node + GPU cap, linux#4374/#4384, are not in this nightly)'
     state: partial
   prores:
     aura: 1.0.0b19
@@ -367,13 +369,14 @@ features:
   speakers:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371470399
-    kernel: 933f8226
-    note: 'audible: 1 kHz + 200 Hz tones via sgv2.voicing at 50 %, +50..60 dB on all
-      3 own mics (traces/audio/20261203-j615-speakers-audible); SGv2 0.70 ddbb58f6.
-      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a protected
-      speaker row'
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log
+    kernel: 1675a62307d2
+    note: '12-05 on 1675a623: audible row through speakerguardd v2 0.70 only (pink
+      noise + 200 Hz-4 kHz sweep, sgv2.voicing.j615 at 50 %): granted 35 ms after
+      the stream started, 6 amps, sense resistance moving, 0 frames over capacity,
+      engine health 0x0, no gain reduction, no trips. Earlier own-mic proof (12-03):
+      +50..60 dB tones, https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7371470399'
     state: working
   stub-272:
     by: ORCH5
@@ -402,11 +405,15 @@ features:
       nightly 1675a623; a re-test needs a finger (hands)'
     state: working
   touchid-lid-disable:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: 'needs hands: close the lid (clamshell with an external display) and try
-      Touch ID, then reopen'
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log
+    kernel: 1675a62307d2
+    note: 'emulated lid (uinput SW_LID, logind lid handling inhibited): lid closed
+      -> fprintd lists no reader within 1 s (libfprint aurora13 lid patch); lid opened
+      -> reader back within 1 s. A physical lid close with a finger still needs hands'
+    state: working
   usb:
     aura: 1.0.0b19
     by: RyanTheTide
