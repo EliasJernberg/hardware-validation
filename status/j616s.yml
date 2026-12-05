@@ -532,12 +532,13 @@ features:
   vrr:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-vrr-3361.log
     issue: https://github.com/aurora-silicon/linux/issues/4405
-    kernel: 43600d85f386
-    note: Published Edge passed fixed and live timing controls. The 90/72 Hz matched
-      120 Hz blocks still completed at 12.476–12.531 ms. Independent adaptive panel
-      timing is pending.
+    kernel: e03f4b3b894f
+    note: 'Exact #3361 J616s desktop 26.6 replay passed 20/20 live toggles and the
+      flip after 61.008 s idle. 22 DCP swaps, 11/10 requests at 24/120 Hz, zero live
+      modesets and no scoped DCP/RTKit/DART fault. Physical adaptive timing remains
+      pending. Linked evidence retains released Edge control.'
     state: partial
   wifi:
     aura: 1.0.0b19
