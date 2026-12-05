@@ -145,13 +145,13 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4581#issuecomment-7444678287
-    issue: https://github.com/aurora-silicon/linux/issues/4581
-    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
-    note: 'Published signed Edge boot 56dd9d85 selected deep mode and PMU RTC1 with
-      runtime-suspended SIO. First entry refused before commit (0 successful, 1 failure,
-      errno -16). Right DWC3 recovery returned -110 during unwind, USB4 recovered
-      and was present at 20 s. Isolated #4583 native row pending.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-4583-native.log
+    issue: https://github.com/aurora-silicon/linux/issues/4155
+    kernel: 3941e198b1ec390cf2ca0de56d818cf5db56f5dd
+    note: 'Signed #4583 candidate 7.3.0+ completed one deep entry with runtime-suspended
+      SIO. The second entry aborted in right DWC3 genpd_prepare -110. Separate exact
+      boot completed a single deep wake and passed SIO AES DMA. Repeated deep-sleep
+      reliability remains partial.'
     state: partial
   display:
     aura: 1.0.0b19
