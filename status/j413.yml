@@ -295,10 +295,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
     kernel: 1675a62307d2
     note: 'APPLE SSD AP0256Z: 256 MiB fsync write 3189 MB/s, cold read 1235 MB/s,
-      sha256 MATCH, fstrim OK, 0 new NVMe errors. Separate Linux #4418 candidate
-      c34c251cdb63004cad71fbdaccee7285ea4bc2c6: boot selected Kyber on all three
-      sibling namespaces, EBUSY fell from 400/600 to 0/600 for sibling writes,
-      same-queue serialization held, and ten udev replays passed. https://github.com/aurora-silicon/linux/pull/4418#issuecomment-7434382193'
+      sha256 MATCH, fstrim OK, 0 new NVMe errors. Separate Linux #4418 candidate c34c251cdb63004cad71fbdaccee7285ea4bc2c6:
+      boot selected Kyber on all three sibling namespaces, EBUSY fell from 400/600
+      to 0/600 for sibling writes, same-queue serialization held, and ten udev replays
+      passed. https://github.com/aurora-silicon/linux/pull/4418#issuecomment-7434382193'
     state: working
   nvram:
     aura: 1.0.0b19
@@ -323,15 +323,14 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-signed-power-budget.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-native-gpu-lpm.log
     issue: https://github.com/aurora-silicon/linux/issues/4383
     kernel: 1675a62307d2
-    note: 'Fedora Testing signed aurora-power-budget 0.1.13-10 fixed the service boot
-      ordering cycle on saved 27.2. Both services active after reboot, 3/3 desktop
-      requests matched apple-clpc, Power Saver E/P caps 2004/1968 vs Balanced 2424/3204
-      MHz. Balanced restored. T8112 still lacks a machine package target on J413 and
-      a G14 GPU cap consumer. Prior stock GPU row: 5.1 W in Power Saver versus 3.7-4.3
-      W Balanced.'
+    note: 'Signed Fedora power-budget 0.1.13-10 fixed the service boot cycle and 3/3
+      desktop profile requests reached apple-clpc on saved 27.2. Stock Power Saver
+      limits CPU only. Native 27.2.1 on battery kept 1398 MHz and about 82.5 Gpix/s
+      in Automatic, Low Power and Automatic for the same Metal fill workload. Native
+      mode power ranges overlap. AC and mixed workload GPU policy remain under #4383.'
     state: partial
   prores:
     aura: 1.0.0b19
