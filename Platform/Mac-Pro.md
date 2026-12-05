@@ -42,18 +42,19 @@
 | Hardware scaler / colour converter (M2M) | ⬜ |
 | USB-C data, USB4/Thunderbolt | ⬜ |
 | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ |
+| External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ |
 | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ |
 | USB-A ports | ⬜ |
 | HDMI-CEC (/dev/cec0) | ⬜ |
 | Wired Ethernet (1 / 2.5 / 10 GbE) | ⬜ |
-| Wake on LAN (wake from sleep by magic packet) | ⬜ |
+| Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | ⬜ |
 | Mac Pro PCIe Gen 4 slots (third-party cards) | ⬜ |
 | Mac Pro internal SATA ports | ⬜ |
 | Hardware AES crypto engine (apple-aes) | ⬜ |
-| NFC (Stockholm SPMI) | ⬜ |
+| NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-0 of 48 applicable cells working (0 not applicable).
+0 of 49 applicable cells working (0 not applicable).
 

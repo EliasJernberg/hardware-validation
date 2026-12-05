@@ -35,8 +35,9 @@
 | JPEG encode + decode (hardware) | ❓ |
 | Hardware scaler / colour converter (M2M) | ❓ |
 | USB-C data, USB4/Thunderbolt | ❓ |
+| Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | ❓ |
 | Hardware AES crypto engine (apple-aes) | ❓ |
-| NFC (Stockholm SPMI) | ❓ |
+| NFC (Stockholm, Apple Pay controller on SPMI) | ❓ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ❓ |
 | Geekbench 6 CPU (single / multi) | ❓ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ❓ |
