@@ -206,8 +206,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
     issue: https://github.com/aurora-silicon/linux/issues/4101
     kernel: 1675a62307d2
-    note: hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg
-      nodes are encoders, no hardware decode (linux#4101)
+    note: 'Saved stub 27.2, hardware JPEG encode produces valid 640x360 MJPEG and
+      stock has no hardware decode node. T8112 candidate #4409 passed 21 baseline
+      JPEGs per J413 engine at max pixel error 1 on a separate module trial; it is
+      stacked on #4160 and pending delivery. Candidate: https://github.com/aurora-silicon/linux/pull/4409#issuecomment-7432343263.'
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
