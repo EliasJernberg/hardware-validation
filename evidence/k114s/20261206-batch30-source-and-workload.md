@@ -1,0 +1,11 @@
+# Batch30 source and workload, 2026-12-06
+
+K114s, J616s and J700 booted `7.3.0-trb-b30` from combined source `f2cf320b64b91dd114aeff1134467c1201e1cb56`. All three passed two concurrent render jobs and one compute job with a valid CRC, 15/15 render-client churn runs and zero additional GPU faults. The source has all eight changed blobs from Linux #4582 `842d48f8`. The test shows rendering and churn on the combined build. The receipts contain no direct measurement of scene-scratch or `aux_fb` pool reuse. [K114s](20261205-test-rows-b-batch30.log), [J616s](../j616s/20261205-test-rows-b-batch30.log), [J700](../j700/20261205-test-rows-b-batch30.log), [Linux #4582 report](https://github.com/aurora-silicon/linux/pull/4582#issuecomment-7444014389).
+
+Linux #4565 `ada4c5e5` matches all four changed blobs. K114s bound `apple_centauri_t6050` and two scans on `wlp1s0f0` returned 24 and 25 BSS entries. The row script scanned the interface without changing its MAC address, so this receipt establishes startup and scanning. J700's reported MediaTek wireless bind is a different driver. [Linux #4565 report](https://github.com/aurora-silicon/linux/pull/4565#issuecomment-7444018286).
+
+Linux #3975 `813c4ad4` matches all ten changed blobs. The logs record HID and MTP binding, and K114s and J616s report the host-driven click-feedback path. None of the three Macs is J713, and the receipt contains no physical click on the trial. [Linux #3975](https://github.com/aurora-silicon/linux/pull/3975).
+
+Linux #4583 `3941e198` matches all six changed blobs. J616s recorded one successful and one failed s2idle attempt with `rtc1`. The log includes DWC3 recovery and suspend-prepare timeouts. These attempts establish neither the requested deep-sleep pass nor an SIO cause for the failed attempt. J700 used `rtc0` without a device-name readback, and K114s skipped suspend. [Linux #4583](https://github.com/aurora-silicon/linux/pull/4583).
+
+The four changed DT sources from Linux #4585 `1e5b7126` match this combined build. The separate exact K114s DTB trial identifies `macsmc-rtc` on `rtc0` without a wakealarm and `apple-pmu-rtc` on `rtc1` with a wakealarm. Its receipt establishes device binding and alarm ownership. [Exact K114s DTB trial](20261205-test-rows-b-dtb4585.log), [Linux #4585](https://github.com/aurora-silicon/linux/pull/4585).
