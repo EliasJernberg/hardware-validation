@@ -462,12 +462,14 @@ features:
     state: partial
   sep:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: apple_sep bound, hwrng=apple-sep (64 B reads, 257/256 byte values in 4 KiB),
-      trusted key (source applesep) sealed a 226 B blob in a session keyring
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-sep.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 'Saved SEP exposes bio, bio-rearm, key and pnon, and advertises apple-sep
+      RNG. Prior saved RNG read and trusted-key sealing passed. Separate batch5 c1c4d8a2646e
+      with Aura b19 exercised merged #3674: sensor registration retried after a nonce
+      timeout, preserved 2 enrolled identities, and passed unlock preflight.'
     state: working
   smc:
     aura: 1.0.0b19
