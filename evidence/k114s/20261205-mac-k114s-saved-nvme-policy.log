@@ -13,3 +13,11 @@ The T6050 profile already sets BROKEN_FUA, and the saved driver bypasses deferre
 Public 12-06 Nightly and dated Edge Linux releases have 9/9 matching asset digests at 43600d85f386. The #2989 follow-up starts at cc22dab9ed31.
 Existing saved throughput, TRIM and hash receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
 https://github.com/aurora-silicon/linux/pull/2989
+
+Awake, regular-file sync and readback baseline for the corrective Edge cut. The two 1 MiB test files were removed. No sleep or reset was exercised.
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19 namespace=nvme0n1 fua=0 flush_interval=1000 write_cache=write back
+fdatasync: readback=256/256 block_bytes=4096 ops_per_second=165.1
+O_DSYNC: readback=256/256 block_bytes=4096 ops_per_second=164.8
+scratch_cleanup=complete
+boot_success=1 next_entry=empty SELinux=Enforcing gdm=active failed_units=0
+2026-12-05T23:14:30+11:00
