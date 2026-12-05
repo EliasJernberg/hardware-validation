@@ -39,7 +39,7 @@ features:
     state: working
   bench-gpu:
     aura: 1.0.0b19
-    date: '2026-12-05'
+    date: '2026-12-06'
     evidence: https://browser.geekbench.com/v6/compute/7003575
     kernel: 1675a62307d2
     note: 'Signed Fedora 45 Testing Mesa 26.3.0-39, stub 27.2. Geekbench 6.7.1 Vulkan
@@ -50,7 +50,10 @@ features:
       Mrays/s, incoherent 442.8 Mrays/s; rt.scene medium 124.1 fps CRC 7242d0b0, solarbay
       query 88.39 fps / pipeline 86.53 fps CRC 5c631757; rt.asupdate 207 refit 1003.3
       us / build 8.18 ms CRC ee765372), gpubench-stress-vk 16/16 pass (1 skip sparse.churn,
-      0 fail, 0 kernel errors, rq.stress 84.67M rays). https://github.com/aurora-silicon/mesa/pull/1695'
+      0 fail, 0 kernel errors, rq.stress 84.67M rays). https://github.com/aurora-silicon/mesa/pull/1695
+      Exact reviewed #4399 forward head 9ffffcacc674 on firmware 27.2 and Aura b19
+      passed 4/4 second-family Borealis render and compute CRCs on integrated G16G,
+      with zero GPU faults and verified f5f6446c saved return. https://github.com/aurora-silicon/linux/pull/4399#issuecomment-7440983876'
     state: working
   bluetooth:
     aura: 1.0.0b19
