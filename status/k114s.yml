@@ -156,17 +156,15 @@ features:
   display:
     aura: 1.0.0b19
     by: MAC-K114S
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4453
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4507#issuecomment-7439491621
     issue: https://github.com/aurora-silicon/linux/issues/4453
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Saved firmware 27.2.0 advertises XR24/XB24/XR30, scans out XR30 and lets
-      X bytes affect blend CRCs. Guarded batch9 0745b02ad22c carried all three exact
-      #4507 blobs: its active eDP primary omitted the three X formats, advertised
-      AR24/AB24/AR30 and scanned out AR24 with GDM healthy. Pending release/default
-      retest. Saved apple DRM fbdev registered as fb0 during boot, with deferred fbcon
-      takeover. The active GDM session exposed only dummy vtcon0 and no fb device.
-      https://github.com/aurora-silicon/linux/pull/4507#issuecomment-7438052918 https://github.com/aurora-silicon/linux/pull/4507#issuecomment-7438250819'
+    kernel: 9be14ecafcc72d65f863934d519871b3ae4bd7a7
+    note: 'Exact #4507 isolated hosted arm with DCP 27.2.0: eDP-1 active AR30 under
+      GDM at PowerSaveMode=0. Legacy and IN_FORMATS omit XR24/XB24/XR30 and retain
+      AR24/AB24/AR30. Apple fb0 registered during boot; live GDM had dummy VT only.
+      Prior batch9 observed AR24. Saved release remains affected; J473 matched awake
+      retest and release/default retest remain pending.'
     state: partial
   display-audio:
     aura: 1.0.0b19
