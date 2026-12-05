@@ -307,10 +307,10 @@ features:
   nvme:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-nightly-20261206.2-b19.log
-    kernel: f5f6446c0265
-    note: Public corrected Nightly .2 root NVMe policy FUA=0 and flush_interval=0
-      before and after RTC wake, with signed saved handback.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-8f4ed479.log
+    kernel: 8f4ed4792bda
+    note: Exact published Edge root NVMe read FUA=0 and flush_interval=0. Two consecutive
+      PMU RTC s2idle cycles passed, with signed saved restoration verified.
     state: working
   nvram:
     aura: 1.0.0b19
