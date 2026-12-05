@@ -642,17 +642,17 @@ features:
       remains tracked under #3107.'
     state: partial
   wifi:
-    aura: dev-90b2157ae49d
+    aura: dev-470e4c9eee8e
     by: MAC-K114S
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge-43600d85.log
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/issues/4487#issuecomment-7438431264
     issue: https://github.com/aurora-silicon/linux/issues/4487
-    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
-    note: 'Trial N1 stayed associated at 5745 MHz, with 3/3 gateway replies before
-      PMU RTC s2idle and 0/3 approximately 23–31 s after wake. Saved wake returned
-      3/3 and saved awake probes 18/18. Separate K114S batch6 7197d62fda20 with Aura
-      b19 verified awake N1 initialization with merged #4489; K114S post-wake reachability
-      remains open. https://github.com/aurora-silicon/linux/issues/4487#issuecomment-7437415735'
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: 'Corrective fleet one-shot: N1 associated at 5745 MHz and replied 3/3 before
+      valid 23 s PMU RTC s2idle. Post-wake report started about 23 s after return.
+      Still associated, with changed BSSID and 2437 MHz, but gateway 0/3. Prior exact
+      released failure stayed at 5745 MHz. Saved awake control 18/18. Recovery timing
+      open.'
     state: partial
   wifi-6ghz:
     aura: 1.0.0b19
