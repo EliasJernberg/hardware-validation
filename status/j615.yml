@@ -182,12 +182,14 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-feed-mesa39.log
     issue: https://github.com/aurora-silicon/mesa/issues/1652
     kernel: 1675a62307d2
-    note: default Mesa 36623c0a exposes no ray query / acceleration structure / mesh
-      shader on G15G; gpubench rt.rays skips
-    state: broken
+    note: 'default install now signed mesa-aurora 26.3.0-39 (d1c183b2): AS/ray query/RT
+      pipeline exposed, rt.rays 316.8/306.0 Mray/s coherent/incoherent, rqlane 9/9,
+      CTS RQ+RTP 0 fail; VK_EXT_mesh_shader not exposed on G15G (mesh smoke 67/67
+      NotSupported, mesa#1652 open for mesh)'
+    state: partial
   headphones:
     by: RyanTheTide
     date: '2026-12-03'
