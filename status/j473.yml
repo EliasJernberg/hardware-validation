@@ -210,16 +210,17 @@ features:
     state: na
   jpeg:
     aura: 1.0.0b19
-    by: MAC-J473
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4409#issuecomment-7432731351
-    issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub 27.2. Stock signed driver exposes encoders only. Separate #4409 module
-      at 4302e8a8 decoded the 21-file matrix on both J473 engines with max plane error
-      1. One additional baseline 4:2:2 sampling layout was rejected. Candidate is
-      still draft and depends on #4160.'
-    state: partial
+    by: NEO-GREEN
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-jpeg-decode-stock.log
+    issue: https://github.com/aurora-silicon/linux/issues/4465
+    kernel: f5f6446c0265
+    note: 'Stock EDGE f5f6446c (no module swap): both T8112 engines decode 21/21 baseline
+      JPEGs (4:2:0/4:2:2/4:4:4/grey, odd sizes, 4K, restart markers) at max error
+      1 vs ffmpeg; HW encode->HW decode round trip OK; GStreamer v4l2jpegdec (rank
+      257) OK; malformed/progressive/4:1:1 refused cleanly. Known gap: a JPEG with
+      vertical chroma factor 2 (ffmpeg''s 2x2/1x2 4:2:2) is refused (#4465).'
+    state: working
   nvme:
     aura: 1.0.0b19
     by: RyanTheTide
