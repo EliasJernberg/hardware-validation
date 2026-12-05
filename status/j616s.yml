@@ -520,12 +520,12 @@ features:
   vrr:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-display-camera.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
     issue: https://github.com/aurora-silicon/linux/issues/4405
-    kernel: 1675a62307d2
-    note: Stub 26.6.2. DRM accepted the toggle. At 90 Hz, 34 DCP swap intervals per
-      arm gave 12.470/12.472 ms medians and the same 2.805 ms mean distance from a
-      fixed 120 Hz grid. No demonstrated separation.
+    kernel: 4315aae31d3e
+    note: Guarded public Edge on stub 26.6.2. Driver requested minimums of 120 Hz
+      off and 24 Hz on. At 90 Hz, median DCP swaps were 12.475/12.471 ms, still indistinguishable
+      between arms.
     state: partial
   wifi:
     aura: 1.0.0b19
