@@ -1,0 +1,3 @@
+# Mesa #1755 Gallium query smoke on J473
+
+The contributor ran the Fedora 45 aarch64 overlay for Mesa `691628cd2e71dc29ad63aa99ce1a8364292615dd` on J473 (M2, T8112, G14G B0), with kernel `7.3.0-f5f6446c0265-47515862135.1-aurora-edge`. The staged Gallium GLES 3.2 library was confirmed in the process mappings. Three `GL_ANY_SAMPLES_PASSED` begin/end, availability, readback, reuse and destruction cycles passed. An empty `GL_TIME_ELAPSED_EXT` returned exactly zero. The staged Borealis ICD initialized, and the report records SELinux Enforcing and zero failed units after cleanup. Query-buffer-object CTS remains a separate workload. [Exact overlay receipt](https://github.com/aurora-silicon/mesa/pull/1755#issuecomment-7445361487).
