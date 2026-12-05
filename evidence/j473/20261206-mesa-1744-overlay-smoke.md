@@ -1,0 +1,5 @@
+# Mesa #1744 overlay smoke on J473 and J616s
+
+J473 (M2, G14G B0) and J616s (M4 Pro, G16S B1) ran Mesa `696ffb1113e06a7e17abdcbb69657edf44376545` from F45 overlay build `47558564956` on kernel `f5f6446c0265`. Both reports identify the staged Gallium and Borealis libraries in the process maps and give their SHA-256 hashes. Both passed the headless GLES 3.2 framebuffer clear and `[64, 128, 191, 255]` readback, reported Vulkan 1.4.363 through `vulkaninfo`, and had SELinux enforcing with zero failed units. [J473 receipt](https://github.com/aurora-silicon/mesa/pull/1744#issuecomment-7443948604), [J616s receipt](https://github.com/aurora-silicon/mesa/pull/1744#issuecomment-7443972839).
+
+These native runs cover loading the exact overlay and graphics smoke. The 65-layer compute upload, stream rotation and attachment ranges were exercised by G18G and G17P host shims. Hardware execution of the changed compute attachment path remains a separate result. [PR and focused test details](https://github.com/aurora-silicon/mesa/pull/1744).
