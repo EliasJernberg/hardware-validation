@@ -530,15 +530,14 @@ features:
     state: working
   video-enc:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-ave.log
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/issues/4105#issuecomment-7439263073
     issue: https://github.com/aurora-silicon/linux/issues/4105
-    kernel: 1675a62307d2
-    note: 'Saved nightly on stub 26.6.2. Six H.264/HEVC inputs, including 2160p and
-      HEVC Main 10, decoded 12/12 frames each. Y PSNR 35.95–42.14 dB. No MCTF node
-      exposed.. Batch9 0745b02ad22c carries #4508 4409cbe5. AVE probed H.264/HEVC
-      without errors and the saved boot was restored. No native MCTF format negotiation
-      or GStreamer routing was exercised. Two RTC s2idle cycles passed. https://github.com/aurora-silicon/linux/pull/4508#issuecomment-7438027694'
+    kernel: 4339d2235b22
+    note: 'Signed batch14 bound AVE with the J616s DT changes now merged in #4526
+      for SIDs 0 and 12 on each DART. Earlier saved 1675a623/b19 H.264/HEVC encode
+      passed six profiles/resolutions, each decoded 12/12 frames (Y PSNR 35.95–42.14
+      dB). Any T6040 MCTF frame output and command layout remain unverified.'
     state: partial
   vrr:
     aura: 1.0.0b19
