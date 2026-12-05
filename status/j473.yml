@@ -25,8 +25,7 @@ features:
     state: working
   bench-gpu:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
+    date: '2026-12-06'
     evidence: https://browser.geekbench.com/v6/compute/7003649
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: 'Stub 27.2. Stock Fedora 45 with signed Mesa 1:26.3.0-39.fc45.aurora (d1c183b2c3),
@@ -46,7 +45,10 @@ features:
       to four over 13,428, all four at setup. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7435582267
       Each candidate passed 16/16 CRCs and 69/24 selected CTS with zero failures,
       zero GPU faults or AVCs and a verified saved boot return. J473 native Metal
-      comparison awaits the attended native slot.'
+      comparison awaits the attended native slot. Exact reviewed #4399 forward head
+      9ffffcacc674 on firmware 27.2 and Aura b19 passed 16/16 Borealis render CRCs
+      with both fragment capabilities and the VM-status mirror present, zero GPU faults,
+      and a verified saved return. https://github.com/aurora-silicon/linux/pull/4399#issuecomment-7440932936'
     state: working
   bluetooth:
     aura: 1.0.0b19
