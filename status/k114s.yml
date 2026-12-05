@@ -557,12 +557,15 @@ features:
     state: working
   usb4-pcie:
     aura: 1.0.0b19
+    by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-ports.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Bolt is active and no Thunderbolt router or hotplug PCIe slot
-      is present. Requires a USB4 PCIe endpoint.
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-eg02.log
+    kernel: 1675a62307d2
+    note: EG02 Intel TBT5 with GTX 1080 on saved default. Two downstream functions
+      enumerated through Apple tunneled PCIe, 20/20 hardware config reads per function,
+      snd_hda_intel bound. Nouveau probe -22 tracked separately. No storage or graphics
+      workload.
+    state: working
   video:
     aura: 1.0.0b19
     by: RyanTheTide
