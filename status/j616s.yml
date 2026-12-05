@@ -66,12 +66,13 @@ features:
     state: working
   boot:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-e8fed796.log
-    kernel: e8fed796ab67
-    note: Released Edge boot 9cd45c69, matched J616s DTB pair and default command
-      line. GDM and SGv2 active. Signed saved return verified.
+    evidence: https://github.com/aurora-silicon/linux/pull/3930#issuecomment-7444313279
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: Published signed Edge boot 86bc439a with matching J616s DTBs and saved default
+      command line. Signed Nightly .2 return 38cf79d4 verified original saved entry,
+      both Stage 2 hashes and empty next entry.
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
