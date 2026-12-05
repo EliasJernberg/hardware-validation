@@ -259,12 +259,11 @@ features:
     state: working
   magsafe:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'MagSafe port (TPS 1-08) has no partner: charging over USB-C now. Needs
-      the MagSafe cable (hands) for charge + LED'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-ports.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. MagSafe USB-PD controller has no partner, AC is over USB-C. Needs
+      MagSafe attachment and LED check.
     state: untested
   mic-lid-disconnect:
     by: RyanTheTide
