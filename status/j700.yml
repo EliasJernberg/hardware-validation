@@ -259,11 +259,13 @@ features:
     state: working
   s2idle:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: s2idle entry + exit logged on boots -5 and -4 of 1675a623 (journal)
+    evidence: https://github.com/aurora-silicon/linux/pull/2712#issuecomment-7433030734
+    kernel: 03a571ef
+    note: 'Saved EDGE 1675a62307d2 s2idle entry and exit verified (evidence/j700/20261205-board-sync.log).
+      Separate one-shot candidate 03a571ef included Linux #2712 at b6887f88249f. Three
+      15-second RTC s2idle cycles stopped and restarted display firmware, with panel
+      and backlight restored and no DCP crash. Saved default restored.'
     state: working
   scaler:
     aura: 1.0.0b19
