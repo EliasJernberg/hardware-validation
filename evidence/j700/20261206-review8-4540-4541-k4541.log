@@ -1,0 +1,6 @@
+J700 M5, 2026-12-06. Combined local kernel 7.3.0-k4541+.
+A guarded one-shot attempt used a local configuration missing CONFIG_APPLE_CENTAURI. The machine was unreachable over Wi-Fi during the trial, so the driver and RTC checks were not run.
+The armed guard returned to saved 7.3.0-f5f6446c0265-47515862135.1-aurora-edge. Settled verification showed SELinux Enforcing, zero failed units, boot_success=1 and an inactive trial guard. The machine lease was released.
+The tested release is identified by its local kernel suffix. Exact PR source equivalence awaits a matching source manifest.
+https://github.com/aurora-silicon/linux/pull/4540#issuecomment-7441175973
+https://github.com/aurora-silicon/linux/pull/4541#issuecomment-7441176340

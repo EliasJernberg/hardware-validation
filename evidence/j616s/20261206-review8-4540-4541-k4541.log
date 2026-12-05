@@ -1,0 +1,7 @@
+J616s M4 Pro, 2026-12-06. Combined local kernel 7.3.0-k4541+.
+Scope: native driver and RTC smoke for Linux #4540 (6200704819847dfc94930e2c514c29c77e1632a6) and #4541 (4a83dfeab79bf6eb46dab10c2d98306c08ed00e4).
+A guarded one-shot boot with t6040-j616s.dtb reached SELinux Enforcing with zero failed system units. Both macsmc GPIO banks, accel0 and 128 PMGR domains were visible. rtc1 s2idle returned once with no failed suspends.
+The saved 7.3.0-1675a62307d2-47318133913.1-aurora-edge boot returned with SELinux Enforcing and zero failed units. The immediate restore log reported boot_success=0. The guard was disarmed and the lease was released.
+The tested release is identified by its local kernel suffix. Exact PR source equivalence awaits a matching source manifest. The PMGR injected power-on failure path was outside this native smoke.
+https://github.com/aurora-silicon/linux/pull/4540#issuecomment-7441175973
+https://github.com/aurora-silicon/linux/pull/4541#issuecomment-7441176340
