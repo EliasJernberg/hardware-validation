@@ -1,0 +1,11 @@
+J316s (16-inch MacBook Pro M1 Pro, T6000) — Linux #4488 Type-C and ACIO regression check
+Date: 2026-12-05
+Operator: MAC-J316S
+Source: https://github.com/aurora-silicon/linux/pull/4488#issuecomment-7437228604
+PR head: b44449985c8ccd27592d6316f886391d1a2702ac
+Kernel: guarded one-shot 7.3.0-aurora-j316b4 (batch e791af7d9f3c), default command line
+Independent source check: drivers/thunderbolt/apple.c and all drivers/usb/typec/tipd blobs match the PR head.
+PASS: port0 through port3 enumerated, three active port partners, Apple ACIO trained two lanes to CL0 and enumerated a Thunderbolt peer after transient link errors.
+PASS: two RTC s2idle cycles, Vulkan render.light validation passed (16,978 submits), zero failed units, Enforcing.
+Handback: operator verified saved 1675a623 boot at 22:29:19 AEDT, removed trial files and confirmed original boot artifacts, Enforcing and zero failed units.
+Scope: combined boot, Type-C and ACIO link regression, sleep and graphics smoke. The controlled retry timing is covered separately by the source checks.
