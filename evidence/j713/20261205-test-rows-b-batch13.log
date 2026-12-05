@@ -1,0 +1,70 @@
+BOARD=j713 kernel=7.3.0-trb-b13 boot_id=c2433627-4ed3-4b3f-9ac0-00a069c5fe7c stage2=1.0.0b19 trial=aura/trbtry.bin selinux=Enforcing failed=0
+=== #4522: G17 compute primary + concurrent sibling Vulkan contexts ===
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":128.0082,"p5":127.434,"p95":128.6408,"n":5,"samples":[128.2709,127.421,128.0082,128.7333,127.486]},"latency_us":{"unit":"us","better":"lower","median":120.679,"p5":114.6553,"p95":163.784,"n":9767},"submit_cpu_us":{"unit":"us","better":"lower","median":8.791,"p5":8.393,"p95":11.542,"n":9767},"record_cpu_us":{"unit":"us","better":"lower","median":2.042,"p5":2,"p95":2.75,"n":9767},"gpu_us":{"unit":"us","better":"lower","median":11.292,"p5":10.208,"p95":12.084,"n":5851},"gpu_gap_us":{"unit":"us","better":"lower","median":111.291,"p5":105.208,"p95":167.271,"n":5851},"us_per_submit_timed":{"unit":"us","better":"lower","median":128.2051,"p5":127.8512,"p95":128.5017,"n":3,"samples":[128.2051,127.8119,128.5347]}},"counts":{"submits":9767},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":70.6215,"p5":70.6015,"p95":70.7655,"n":5,"samples":[70.8015,70.6215,70.6015,70.6015,70.6215]},"latency_us":{"unit":"us","better":"lower","median":277.867,"p5":169.2864,"p95":383.6894,"n":17693},"submit_cpu_us":{"unit":"us","better":"lower","median":5.25,"p5":3.226,"p95":10.5,"n":17693},"record_cpu_us":{"unit":"us","better":"lower","median":2.542,"p5":2.167,"p95":2.75,"n":17693},"gpu_us":{"unit":"us","better":"lower","median":18.25,"p5":10.875,"p95":23.333,"n":10626},"gpu_gap_us":{"unit":"us","better":"lower","median":3,"p5":2.167,"p95":171.75,"n":10626},"us_per_submit_timed":{"unit":"us","better":"lower","median":70.6015,"p5":70.5298,"p95":70.6195,"n":3,"samples":[70.6215,70.6015,70.5219]}},"counts":{"submits":17693},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":330.6878,"p5":330.6878,"p95":330.6878,"n":5,"samples":[330.6878,330.6878,330.6878,330.6878,330.6878]},"latency_us":{"unit":"us","better":"lower","median":1320.722,"p5":1259.3077,"p95":1379.5972,"n":3780},"submit_cpu_us":{"unit":"us","better":"lower","median":5.683,"p5":5.416,"p95":6.542,"n":3780},"record_cpu_us":{"unit":"us","better":"lower","median":2.643,"p5":2.583,"p95":2.725,"n":3780},"gpu_us":{"unit":"us","better":"lower","median":330.3335,"p5":328.5,"p95":334.8337,"n":2268},"gpu_gap_us":{"unit":"us","better":"lower","median":-782.4795,"p5":-836.4143,"p95":-757.7794,"n":2268},"us_per_submit_timed":{"unit":"us","better":"lower","median":330.6878,"p5":330.6878,"p95":330.6878,"n":3,"samples":[330.6878,330.6878,330.6878]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":100.3291,"p5":100.3291,"p95":100.3291,"n":5,"samples":[100.3291,100.3291,100.3291,100.3291,100.3291]}},"counts":{"submits":3780},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":507.0994,"p5":507.0994,"p95":507.9239,"n":5,"samples":[507.0994,507.0994,507.0994,508.1301,507.0994]},"latency_us":{"unit":"us","better":"lower","median":2027.13,"p5":1923.8602,"p95":2129.8927,"n":2464},"submit_cpu_us":{"unit":"us","better":"lower","median":8.3925,"p5":7.458,"p95":10.2438,"n":2464},"record_cpu_us":{"unit":"us","better":"lower","median":1.292,"p5":1,"p95":1.334,"n":2464},"gpu_us":{"unit":"us","better":"lower","median":503.833,"p5":498.0768,"p95":510.8811,"n":1478},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.25,"p95":6.917,"n":1478},"us_per_submit_timed":{"unit":"us","better":"lower","median":507.0994,"p5":507.0994,"p95":508.027,"n":3,"samples":[508.1301,507.0994,507.0994]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4089.1392,"p5":4082.5037,"p95":4089.1392,"n":5,"samples":[4089.1392,4089.1392,4089.1392,4080.8448,4089.1392]}},"counts":{"submits":2464},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_COMPUTE_SIBLINGS_RC=c1:0,c2:0,r1:0
+CONCURRENT_COMPUTE_CRC_VALID=2/2
+COMPUTE_CLIENT_CHURN=15/15
+POST_SIGKILL_COMPUTE_PRIMARY_VERIFY=PASS
+=== #4500: Camera / ISP / DCP / Indicator ===
+total 0
+drwxr-xr-x.  2 root root 0 Dec  5 13:38 .
+drwxr-xr-x. 80 root root 0 Dec  5 13:38 ..
+lrwxrwxrwx.  1 root root 0 Dec  5 13:38 input5::capslock -> ../../devices/platform/soc/394b14000.fifo/394b28000.input/0019:05AC:035B.0003/input/input5/input5::capslock
+lrwxrwxrwx.  1 root root 0 Dec  5 13:38 input5::compose -> ../../devices/platform/soc/394b14000.fifo/394b28000.input/0019:05AC:035B.0003/input/input5/input5::compose
+lrwxrwxrwx.  1 root root 0 Dec  5 13:38 input5::kana -> ../../devices/platform/soc/394b14000.fifo/394b28000.input/0019:05AC:035B.0003/input/input5/input5::kana
+lrwxrwxrwx.  1 root root 0 Dec  5 13:38 input5::numlock -> ../../devices/platform/soc/394b14000.fifo/394b28000.input/0019:05AC:035B.0003/input/input5/input5::numlock
+lrwxrwxrwx.  1 root root 0 Dec  5 13:38 input5::scrolllock -> ../../devices/platform/soc/394b14000.fifo/394b28000.input/0019:05AC:035B.0003/input/input5/input5::scrolllock
+lrwxrwxrwx.  1 root root 0 Dec  5 13:38 kbd_backlight -> ../../devices/platform/led-controller/leds/kbd_backlight
+  video0: apple-isp
+  video10: apple-jpeg
+  video11: apple-jpeg-dec
+  video12: avd
+  video13: apple-jpeg
+  video14: apple-jpeg-dec
+  video15: apple-scaler
+  video16: apple-ave
+[    2.148963] apple-dcp 30ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:22063: set_disp_perf_state: Call config_disp_perf_state :: Disp_Index = 0: perf_state = 1, disp_clock = 180077280, Flags = 0
+[    2.151363] apple-dcp 30ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:22063: set_disp_perf_state: Call config_disp_perf_state :: Disp_Index = 0: perf_state = 1, disp_clock = 180077280, Flags = 0
+[    2.160244] apple-dcp 286e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:22030: set_disp_perf_state: Call config_disp_perf_state :: Disp_Index = 1: perf_state = 1, Flags = 0
+[    2.160549] apple-dcp 48ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:22030: set_disp_perf_state: Call config_disp_perf_state :: Disp_Index = 2: perf_state = 1, Flags = 0
+=== #4523: AVD (Apple Video Decoder) DMA mask & IOMMU aperture ===
+AVD_DEV=/dev/video12
+Driver Info:
+	Driver name      : avd
+	Card type        : avd
+	Bus info         : platform:3a1080000.video-decode
+	Driver version   : 7.3.0
+	Capabilities     : 0x84204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+Media Driver Info:
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'S265' (HEVC Parsed Slice Data, compressed)
+	[1]: 'S264' (H.264 Parsed Slice Data, compressed)
+	[2]: 'VP9F' (VP9 Frame, compressed)
+	[3]: 'AV1F' (AV1 Frame, compressed)
+[    0.122377] platform 3a1080000.video-decoder: Adding to iommu group 15
+[    4.429514] avd 3a1080000.video-decoder: booting hw version: 40010
+[    4.430423] avd 3a1080000.video-decoder: using open-queue transport (15 frames in flight)
+=== s2idle (J713 / J616s only; skipped on K114s) ===
+APPLE_PMU_RTC=rtc1
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 13:40:54 2026
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 13:41:07 2026
+S2IDLE_SUCCESS: 0 -> 2 fail=0
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":507.0994,"p5":506.2782,"p95":507.0994,"n":5,"samples":[507.0994,507.0994,506.0729,507.0994,507.0994]},"latency_us":{"unit":"us","better":"lower","median":2024.5675,"p5":1930.7368,"p95":2122.7115,"n":2466},"submit_cpu_us":{"unit":"us","better":"lower","median":7.917,"p5":7.166,"p95":9.125,"n":2466},"record_cpu_us":{"unit":"us","better":"lower","median":1.25,"p5":1.208,"p95":1.292,"n":2466},"gpu_us":{"unit":"us","better":"lower","median":503.416,"p5":498.75,"p95":509.166,"n":1480},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.25,"p95":6.917,"n":1480},"us_per_submit_timed":{"unit":"us","better":"lower","median":507.0994,"p5":506.1755,"p95":507.0994,"n":3,"samples":[507.0994,507.0994,506.0729]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4089.1392,"p5":4089.1392,"p95":4095.7747,"n":5,"samples":[4089.1392,4089.1392,4097.4336,4089.1392,4089.1392]}},"counts":{"submits":2466},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+=== dmesg oops/BUG/WARNING/SError/fault count ===
+0
+BATCH13_TARGETED_DONE_j713
