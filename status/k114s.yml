@@ -583,12 +583,14 @@ features:
     aura: 1.0.0b19
     by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-eg02.log
-    kernel: 1675a62307d2
-    note: EG02 Intel TBT5 with GTX 1080 on saved default. Two downstream functions
-      enumerated through Apple tunneled PCIe, 20/20 hardware config reads per function,
-      snd_hda_intel bound. Nouveau probe -22 tracked separately. No storage or graphics
-      workload.
+    evidence: https://github.com/aurora-silicon/linux/pull/4488#issuecomment-7437382158
+    kernel: f2fe3bf7cd75
+    note: 'Guarded TEST-ROWS-B batch7 f2fe3bf7cd75 includes #4488 b44449985c8c, merged
+      as 208f72f4ebb0. Four Type-C ports and three partners enumerated. EG02 PCIe-C
+      tunnel populated and DP tunneling remained active with zero kernel faults. The
+      earlier saved 1675a62307d2 receipt verified 20/20 hardware config reads on each
+      downstream GTX 1080 function. This run covered attached enumeration; it did
+      not force link loss or run a storage workload.'
     state: working
   video:
     aura: 1.0.0b19
