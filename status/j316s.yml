@@ -319,15 +319,14 @@ features:
     state: working
   prores:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4430#issuecomment-7433342277
-    issue: https://github.com/aurora-silicon/linux/pull/4430
-    kernel: 1675a62307d2
-    note: Saved EDGE encode and decode each passed 7/7 (evidence/j316s/20261205-board-sync-2.log).
-      Saved stateful drain/EOS and restart had seven failures. The layout-matched
-      f8c6930a7b79 candidate passed with zero failures, unloaded cleanly and signed
-      stock was restored. Await signed release for working on the saved kernel.
-    state: partial
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-mac-j316s-prores-signed-b9462df5.log
+    kernel: b9462df52582
+    note: 'Published signed EDGE 7.3.0-b9462df52582-47527077356.1-aurora-edge (carries
+      linux#4430): apple_prores signed untainted; test_prores_drain.aarch64 PASS (enc-stop-queued-cap
+      LAST+EOS, enc-stop-delayed-cap LAST+EOS, dec-seq-reset pass2 seq=0, 0 failures,
+      0 dmesg errors, Enforcing)'
+    state: working
   reboot:
     aura: 1.0.0b19
     by: RyanTheTide
