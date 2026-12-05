@@ -40,9 +40,11 @@ features:
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/compute/7003644
     kernel: 1675a62307d2
-    note: Signed Fedora 45 Testing Mesa 26.3.0-39; Geekbench 6.7.1 Vulkan and OpenCL
-      both 8/8 with native Apple GPU and default memlock/ICD. OpenCL https://browser.geekbench.com/v6/compute/7003648
-      . GPUBench query and short-render controls 9/9. Log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-signed-mesa-geekbench.log
+    note: Signed Fedora 45 Testing Mesa 26.3.0-39. Dec 5 Geekbench 6.7.1 Vulkan 193829
+      and OpenCL 49367, both 8/8 at default memlock and ICD. Nov 23 native macOS 27.0
+      Metal scored 117265 on this unit. Vulkan reached 1.653x aggregate and led in
+      7/8 workloads. Metal https://browser.geekbench.com/v6/compute/6987964 . OpenCL
+      https://browser.geekbench.com/v6/compute/7003648 . Log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-signed-mesa-geekbench.log
     state: working
   bluetooth:
     aura: 1.0.0b19
