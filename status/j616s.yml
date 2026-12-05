@@ -313,12 +313,10 @@ features:
   power-profiles:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-power-profiles.log
-    kernel: 1675a62307d2
-    note: Stub 26.6.2. Signed Fedora 45 aurora-power-budget 0.1.13-10 handoff drives
-      balanced, low-power and performance. Power Saver caps both P clusters at 2868
-      MHz versus 4512 MHz in Balanced and Performance. Restored Performance. Only
-      the power-budget RPM changed.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
+    kernel: 4315aae31d3e
+    note: Guarded public Edge on stub 26.6.2, signed aurora-power-budget 0.1.13-10.
+      All three desktop profiles drove apple-clpc. Restored Performance.
     state: working
   prores:
     aura: 1.0.0b18
