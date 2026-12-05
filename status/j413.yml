@@ -108,18 +108,17 @@ features:
       tracks T8112 support. Visual off/on/off acceptance remains pending.'
     state: untested
   camera:
-    aura: 1.0.0b19
+    aura: dev-90b2157ae49d
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-camera-resume.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-published-edge-43600d85.log
     issue: https://github.com/aurora-silicon/linux/issues/4370
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub 27.2. Saved default: 20/20 fresh, ISP -19 after deep. Published EDGE
-      4315aae3 reproduces it (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-public-edge.log).
-      The signed paired trial passed 80/80 across three deep wakes without ISP faults
-      (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-camera-signed-parent.log).
-      Linux #4408 merged at a01325bc40e8 and Aura #682 at 79a0c862d4b8. First released
-      paired saved-build verification pending.'
+    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
+    note: Public Linux Edge 43600d85f386 + development Aura dev-90b2157ae49d, stub
+      27.2, passed 80/80 NV12 frames, three same-boot deep wakes, zero ISP or DART
+      faults. Saved Fedora 1675a623 / Aura b19 remains affected after deep sleep (stock
+      20/20 fresh then ISP -19). Saved default was restored. Await the released Aura
+      pair and guarded recheck before grading the delivered fix working.
     state: partial
   cpu-info:
     aura: 1.0.0b19
