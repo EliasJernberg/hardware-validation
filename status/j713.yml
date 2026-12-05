@@ -34,7 +34,8 @@ features:
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/cpu/19558853
     kernel: 1675a62307d2
-    note: Geekbench 6.7.1 CPU PASS on AC (100%, idle); see result URL
+    note: Geekbench 6.7.1 Linux AArch64, AC at 100%, idle. 3816 single-core / 14781
+      multi-core.
     state: working
   bench-gpu:
     aura: 1.0.0b19
