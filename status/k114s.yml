@@ -500,14 +500,15 @@ features:
       sensor + both enrolled fingers cleanly'
     state: working
   touchscreen:
+    aura: 1.0.0b19-g231d59c1
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261204-touchscreen.log
-    kernel: 7.3.0-k114sstack9
-    note: 'taps incl. corners, drag, 2-finger pinch; full X/Y range, 2 MT slots (raw
-      evdev; GNOME touch gestures not separately scored). 12-05 BOARD-SYNC: receipt
-      predates nightly 1675a623; a re-test needs touch input by hand (libinput lists
-      the Apple MTP touch screen on 1675a623)'
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-d0684a06-candidate.log
+    kernel: d0684a0604a0fc9a3cea3e0ee367b476d4196b11
+    note: Stub 27.2. Guarded prepublication Edge registered Apple MTP touch screen
+      with KIWI enabled. Manual taps, drag and two-finger pinch on the earlier stack
+      are recorded in evidence/k114s/20261204-touchscreen.log. Repeat gestures on
+      the saved release with hands.
     state: working
   usb:
     aura: 1.0.0b19
