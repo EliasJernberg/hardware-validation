@@ -1,0 +1,13 @@
+j700 MacBook Neo, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, fprintd + apple_sep journal:
+2026-12-06T09:08:20+11:00 neo fprintd[5994]: report_verify_status: result verify-match
+2026-12-06T09:08:20+11:00 neo fprintd[5994]: identify_cb: result verify-match
+2026-12-06T09:08:54+11:00 neo fprintd[5994]: report_verify_status: result verify-match
+2026-12-06T09:08:54+11:00 neo fprintd[5994]: identify_cb: result verify-match
+2026-12-06T09:18:17+11:00 neo fprintd[5994]: Lid closed
+2026-12-06T09:18:17+11:00 neo fprintd[5994]: Lid closed; removing apple-sep
+2026-12-06T09:19:51+11:00 neo fprintd[5994]: Lid opened
+2026-12-06T09:19:51+11:00 neo fprintd[5994]: Device reported probe completion (ID: apple-sep, name: (null), error: none)
+2026-12-06T09:19:56+11:00 neo fprintd[5994]: Lid closed
+2026-12-06T09:19:56+11:00 neo fprintd[5994]: Lid closed; removing apple-sep
+2026-12-06T09:21:29+11:00 neo fprintd[5994]: Lid opened
+2026-12-06T09:21:30+11:00 neo fprintd[5994]: Device reported probe completion (ID: apple-sep, name: (null), error: none)
