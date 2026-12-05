@@ -1,0 +1,8 @@
+J616s M4 Pro, H16 ANE. Median 0.114 ms.
+Vane #31 exact source 03222799bcbf3f0fe28fbd88c985e500393437f9, 2026-12-06.
+Stock Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge, SELinux Enforcing and zero failed units. No reboot or kernel change.
+Exact compiler and runner exercised the packed ABI v3 graph with two output surfaces and three validated tasks on /dev/accel/accel0.
+Both outputs matched all 1024 reference fp16 values at 0 ULP and were repeatable across three runs. Primary and alternate input output hashes matched across H16 and H17. The journal excerpt showed no scoped ANE or IOMMU errors.
+Runner SHA-256 13368e4aba1b4c4ea35366da756b62a098ae2fd6982550787745f73e22d1e649.
+Compiler SHA-256 6beefad08a5f2fd03e3475e62ed9287499cc679c4457995f06f08603249cafc9.
+https://github.com/aurora-silicon/vane/pull/31#issuecomment-7441297125
