@@ -179,16 +179,17 @@ features:
       its hardware pointer; line-out capture remains unverified.
     state: partial
   egpu:
-    aura: dev-90b2157ae49d
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge-43600d85.log
+    aura: 1.0.0b19
+    by: MAC-K114S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/issues/4494#issuecomment-7439053781
     issue: https://github.com/aurora-silicon/linux/issues/4494
-    kernel: 43600d85f386
-    note: EG02 with GTX 1080 over Thunderbolt 5. The matched public Edge trial exposed
-      Nouveau card2/renderD129 and active 1920x1080 HDMI-A-2. The saved 1675a623 build
-      returned probe -22. Vulkan and GL workloads under the board-power ceiling remain
-      to be qualified.
+    kernel: 1675a62307d2
+    note: Saved boot after batch13 exposes GTX 1080 PCI function 0003:03:00.0 through
+      EG02, unbound after Nouveau probe -22. Its companion audio function still enumerates.
+      Earlier exact Edge 43600d85f386/dev-90b2157ae49d exposed Nouveau display and
+      render nodes. Enclosure-only power cycle queued with operator. No reprobe or
+      GPU workload in latest readback.
     state: partial
   ext-display:
     aura: dev-90b2157ae49d
