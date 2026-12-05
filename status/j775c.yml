@@ -114,7 +114,10 @@ features:
       8/8 + sync.smoke 12/12, full clocks, 6-boot ABBAAB, 0 faults Separate Mesa #1712
       exact overlay a3d4731c on 7.3.0-1-84.20261205-ARCH: 710 dEQP-VK passes, zero
       failures and zero GPU faults. Paired A/B/B/A render.light command recording
-      fell 2.5–3.4% at depths 4 through 32. https://github.com/aurora-silicon/mesa/pull/1712'
+      fell 2.5–3.4% at depths 4 through 32. https://github.com/aurora-silicon/mesa/pull/1712
+      Separate Mesa #1713 exact overlay 6f01aaf4 on 7.3.0-1-84.20261205-ARCH: 3,136
+      dEQP-VK passes and zero GPU or kernel faults. Paired render.light submit CPU
+      fell 2.94–6.58% across queue depths 2 through 32. https://github.com/aurora-silicon/mesa/pull/1713'
     state: working
   gpu-neural:
     aura: 1.0.0b19-b226aae1
