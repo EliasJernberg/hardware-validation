@@ -1,0 +1,79 @@
+J616s M4 Pro 16-inch, exact signed Namespace release artifact 060733e7bbc7
+Build 47534384754 artifact 15942118328. Runtime native trial boot c0bdab2a.
+GitHub ZIP SHA-256 49541cf6d2836106faf0cb1131c63c57f9c07696d291b04e8e111a41e8d2781a.
+Verified all eight embedded artifact digests and the apple-sio, apple-ave and phy-apple-atc module signatures.
+https://github.com/aurora-silicon/linux/actions/runs/47534384754/artifacts/15942118328
+Matched J616s plain and tether DTBs, public Aura 1.0.0b19, U-Boot 5c0d5fe1, and normalized saved command line.
+SELinux Enforcing, zero failed units, GDM and SpeakerGuard v2 active. Silent coverage.
+This native run preceded rolling publication. b9462df52582 was the then-current rolling tag.
+
+edp_status=connected mode=3456x2234
+wifi_device=wld0 associated=yes
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+dcp_bound=3
+Vulkan render.light PASS 3/3, submissions: 38884, 38567, 38278
+
+JPEG native decoders
+new_jpeg_or_dart_errors=0
+engine=487000000 input=420-640x480-q90 640x480 420: Y psnr 65.65 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.73 max 1 gt4 0
+engine=487000000 input=420-641x481-q90 641x481 420: Y psnr 65.63 max 1 gt4 0 Cb psnr 65.78 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+engine=487000000 input=422-642x482-q90 642x482 422: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.75 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+engine=487060000 input=420-640x480-q90 640x480 420: Y psnr 65.65 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.73 max 1 gt4 0
+engine=487060000 input=420-641x481-q90 641x481 420: Y psnr 65.63 max 1 gt4 0 Cb psnr 65.78 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+engine=487060000 input=422-642x482-q90 642x482 422: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.75 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+PASS both JPEG engines, 6/6 pixel comparisons within one level
+
+AVE native encode and live device tree
+LIVE_AVE_IOMMU provider=/iommu@2830a0000 sid=0
+LIVE_AVE_IOMMU provider=/iommu@2830a0000 sid=12
+LIVE_AVE_IOMMU provider=/iommu@283080000 sid=0
+LIVE_AVE_IOMMU provider=/iommu@283080000 sid=12
+MCTF node count: 0
+scoped_ave_iommu_errors=0
+1080-nv12-h264-auto-video12.h264 codec_name=h264 profile=Baseline width=1920 height=1080 pix_fmt=yuv420p nb_read_frames=12  PSNR y:39.322535
+1080-nv12-h264-high-video12.h264 codec_name=h264 profile=High width=1920 height=1080 pix_fmt=yuv420p nb_read_frames=12  PSNR y:40.487754
+1080-nv12-h265-auto-video12.h265 codec_name=hevc profile=Main width=1920 height=1080 pix_fmt=yuv420p nb_read_frames=12  PSNR y:42.044478
+2160-nv12-h264-auto-video12.h264 codec_name=h264 profile=Baseline width=3840 height=2160 pix_fmt=yuv420p nb_read_frames=12  PSNR y:35.949693
+2160-nv12-h265-auto-video12.h265 codec_name=hevc profile=Main width=3840 height=2160 pix_fmt=yuv420p nb_read_frames=12  PSNR y:37.307380
+1080-p010-h265-main-10-video12.h265 codec_name=hevc profile=Main 10 width=1920 height=1080 pix_fmt=yuv420p10le nb_read_frames=12  PSNR y:42.135833
+All six encoded outputs match the SHA-256 hashes and sizes of the published b9462df52582 control.
+https://github.com/aurora-silicon/linux/issues/4105#issuecomment-7441598851
+
+NVMe and PMU RTC
+kernel=7.3.0-060733e7bbc7-47534384754.1-aurora-edge aura=1.0.0b19 boot_id=c0bdab2a-8d5e-4efc-bacc-3c6364c65582 rtc=rtc1 nvme_fua=0 flush_interval=0
+snapshot=before right_root_hubs=0 usb4_peer=present
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 16:45:05 2026
+snapshot=wake-1 right_root_hubs=0 usb4_peer=present
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 16:45:19 2026
+snapshot=wake-2 right_root_hubs=0 usb4_peer=present
+snapshot=after-20s right_root_hubs=0 usb4_peer=present
+suspend_success=0->2 suspend_fail=0->0
+[   78.022265] mbp kernel: PM: suspend entry (s2idle)
+[   78.615434] mbp kernel: PM: suspend exit
+[   81.641029] mbp kernel: PM: suspend entry (s2idle)
+[   82.249175] mbp kernel: PM: suspend exit
+journal_suspend_exits=2 last_exit_monotonic=82.2492
+right_usb_error_count=0 sio_error_count=0
+
+SIO journal excerpt
+[    1.212027] mbp kernel: apple-sio 429e00000.dma-controller: RTKit: Initializing (protocol version 12)
+[    1.212559] mbp kernel: apple-sio 429e00000.dma-controller: SIO protocol v10
+[    2.479041] mbp kernel: apple-sio 429e00000.dma-controller: RTKit: Initializing (protocol version 12)
+
+Verified saved return and idle state
+saved_entry=d00050d0adac442e80636d5a96d20cd4-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+boot_success=1
+next_entry=
+/boot/efi/m1n1/boot-ctxr.bin: OK
+/boot/efi/m1n1/boot.bin: OK
+active
+active
+saved=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19 boot_id=5cfe53aa-1190-4dc0-9e4b-3eccb86b49a4
+mbp kbd=0  sessions: user=psm3
+saved_kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot=5cfe53aa-1190-4dc0-9e4b-3eccb86b49a4
+[/dev/nvme0n1p6].write_io_errs    0
+[/dev/nvme0n1p6].read_io_errs     0
+[/dev/nvme0n1p6].flush_io_errs    0
+[/dev/nvme0n1p6].corruption_errs  0
+[/dev/nvme0n1p6].generation_errs  0
+Both original Stage 2 hashes, saved GRUB entry, empty next entry, absence of trial files, USB4 peer and night mode passed. Lease released.
