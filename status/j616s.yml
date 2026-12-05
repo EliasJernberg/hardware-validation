@@ -139,12 +139,10 @@ features:
   display:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/aura/pull/335#issuecomment-7434166854
-    kernel: 1675a62307d2
-    note: 'Saved stub 26.6.2 eDP connected and GDM active. Aura #335 exact-tree Stage
-      2-only trial on the same saved kernel enabled 3456x2234 eDP, 3/3 DCP, zero handoff
-      errors and no DART or AVC. Original Stage 2, command line and USB4 verified
-      after saved return. Public Edge 4315aae31d3e also passed.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
+    kernel: 43600d85f386
+    note: Internal eDP 3456x2234 with 3/3 DCP bound, zero handoff errors and active
+      GDM on guarded public Edge.
     state: working
   display-audio:
     by: RyanTheTide
