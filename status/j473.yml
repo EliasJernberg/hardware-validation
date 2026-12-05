@@ -160,18 +160,15 @@ features:
     state: untested
   gpu:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4434#issuecomment-7437618343
-    kernel: 1675a62307d2
-    note: 'Re-test 12-05 23:0x on saved EDGE 1675a623 (Mesa 26.3.0-devel d1c183b2c3):
-      GL/Vulkan desktop, gpubench, CTS rows from the previous cell still hold, BUT
-      dEQP-GLES31 functional.compute.* + synchronization.* run as one list = 17/299
-      (282 fail): an empty compute stream is refused with EINVAL (AddressAlignment)
-      and poisons later compute (linux#3851). Exact-head linux#4434 5ebb9ff9 one-shot
-      = 299/299 + the #3851 pair 2/2, 0 kernel rejections. Back to working when #4434
-      is on EDGE. Evidence traces/gpu/20261205-test-rows-a-4434. Mesa #1706 exact
-      overlay 2fae9225 on the saved kernel: Borealis Vulkan initialization and GLES
-      FBO pixel passed on G14G, with zero GPU/DART errors. Non-G18G regression. https://github.com/aurora-silicon/mesa/pull/1706#issuecomment-7436936914'
+    by: TEST-ROWS-A
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4434#issuecomment-7444150108
+    kernel: 7134d3ef817f
+    note: 'GL/Vulkan desktop, gpubench, CTS rows as before (Borealis G14G B0, fw 27.2,
+      Mesa 26.3.0-devel). GLES31 compute.* + synchronization.* as one list: 299/299
+      with linux#4434 (merged a565dbaa, fixes #3851; exact head 7134d3ef one-shot),
+      was 17/299 on EDGE f5f6446c (empty compute stream EINVAL). Default EDGE gets
+      the fix at the next cut after a565dbaa. Evidence traces/gpu/20261205-test-rows-a-4434.'
     state: working
   hdmi-cec:
     aura: 1.0.0b19
