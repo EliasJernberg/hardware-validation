@@ -1,0 +1,101 @@
+# Status for j316c. Edit with tools/hv set; history: git log -p status/j316c.yml
+features:
+  bench-cpu:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-05'
+    evidence: https://browser.geekbench.com/v6/cpu/19562755
+    kernel: 43600d85
+    note: 'Geekbench 6.7.2 Linux AArch64 preview, balanced profile, AC, idle desktop,
+      2 min idle: SC 2331 / MC 11896 vs same-Mac macOS 27.2 SC 2483 / MC 12912 (https://browser.geekbench.com/v6/cpu/19562651)
+      = 0.94x / 0.92x'
+    state: working
+  bench-gpu:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-05'
+    evidence: https://browser.geekbench.com/v6/compute/7005399
+    kernel: 43600d85
+    note: GB 6.7.2 Vulkan 67848 (Borealis, mesa-aurora 26.3.0-40) and OpenCL 23846
+      (rusticl, https://browser.geekbench.com/v6/compute/7005403), all workloads completed,
+      balanced profile, dock with two 1440p displays attached; same-Mac macOS 27.2
+      Metal 120075 (https://browser.geekbench.com/v6/compute/7005352) and OpenCL 73287
+      (https://browser.geekbench.com/v6/compute/7005355), built-in display only =
+      0.57x / 0.33x
+    state: working
+  cpu-info:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261205-cpu-info.log
+    kernel: 43600d85
+    note: 'lscpu + cpufreq policies (cpu-x not installed on this system): 2 E cores
+      (policy0, max 2064 MHz) + 8 P cores (policy2/6, max 3228 MHz, 3036 non-turbo);
+      all 10 online, P cores reach 3228 in balanced (see cpufreq row)'
+    state: working
+  cpufreq:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261205-cpufreq-power-profiles.log
+    kernel: 1675a623
+    note: 'schedutil: 100 % single-thread load runs at 3228 MHz on a P core (balanced/performance),
+      idles down to 0.6-1.1 GHz; 33 %-busy threads are placed on E cores (EAS). Measured
+      on 7.3.0-53'
+    state: working
+  ext-display:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/linux/issues/4593
+    kernel: 1675a623
+    note: 2560x1440 DP monitor in USB-C alt mode and a second one through a Dell WD22TB4
+      (one display per port) both work; HDMI not tested. stub 13.5, system firmware
+      27.2
+    state: working
+  ext-display-max:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/linux/issues/4593
+    issue: https://github.com/aurora-silicon/linux/issues/4593
+    kernel: 1675a623
+    note: 2 external displays work only on two separate ports; 2 on one dock pending
+      linux#4602; Apple's 4 is out of reach while dcpext2/dcpext3 stay disabled in
+      the DT (2 external pipelines)
+    state: partial
+  power-profiles:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261205-cpufreq-power-profiles.log
+    kernel: 1675a623
+    note: 'power-saver: aurora-power-budget 0.1.13 holds the P cores at its 0.64x
+      ceiling, which lands on the 1980 MHz OPP (0.61x of 3228): 3.0M vs 4.9M loop
+      iters/s for a 100 % thread; balanced and performance both uncapped with the
+      same clocks (aurora-performance has no frequency floor). Measured on 7.3.0-53'
+    state: working
+  tb-display-tunnel:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/linux/issues/4593
+    issue: https://github.com/aurora-silicon/linux/issues/4593
+    kernel: 1675a623
+    note: one DP tunnel display per dock works; the dock's second display is routed
+      to DP IN 1 but gets no connector (T600x ports wired single-stream). DT fix linux#4602
+      merged 2026-12-05; not yet tested on a kernel that carries it. stub 13.5, system
+      firmware 27.2
+    state: partial
+  usb4-pcie:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261205-usb4-pcie.log
+    kernel: 43600d85
+    note: 'Dell WD22TB4 (USB4): the PCIe tunnel comes up and the dock''s Goshen Ridge
+      switch enumerates (upstream + 5 downstream bridges, link up after 3 ms); no
+      PCIe endpoint behind it, the dock''s USB devices arrive by USB3 tunnelling on
+      the host xHCI. No PCIe data path (NVMe enclosure, eGPU) exercised yet. stub
+      13.5, system firmware 27.2'
+    state: partial

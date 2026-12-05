@@ -1,0 +1,53 @@
+# J316c USB4/Thunderbolt PCIe tunnel with a Dell WD22TB4 dock, kernel 7.3.0-54.fc44.aurora.aarch64 (aurora-silicon/linux 43600d85), aura 1.0.0b19, 2026-12-05
+# dock attached at boot; what sits behind the tunnel:
+
+$ journalctl -k -b 0 | grep -E "thunderbolt 0-1|PCIe-C|pcie-apple 730000000|pci 0001:"
+Dec 05 23:20:24 kernel: thunderbolt 0-1: new device found, vendor=0xd4 device=0xb071
+Dec 05 23:20:24 kernel: thunderbolt 0-1: Dell WD22TB4 Thunderbolt Dock
+Dec 05 23:20:24 kernel: thunderbolt-apple-acio 701ac0000.cio: PCIe-C Intr2AXI bridge enabled
+Dec 05 23:20:24 kernel: thunderbolt-apple-acio 701ac0000.cio: PCIe-C clocking /soc/usb4-pcie-tunnel-0/pcie@730000000 before DART probe
+Dec 05 23:20:24 kernel: thunderbolt-apple-acio 701ac0000.cio: port /soc/usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 PCIe-C cold init, status 0x2
+Dec 05 23:20:24 kernel: thunderbolt-apple-acio 701ac0000.cio: PCIe-C populating tunnel children
+Dec 05 23:20:24 kernel: pcie-apple 730000000.pcie: host bridge /soc/usb4-pcie-tunnel-0/pcie@730000000 ranges:
+Dec 05 23:20:24 kernel: pcie-apple 730000000.pcie:      MEM 0x0800000000..0x09ffffffff -> 0x0800000000
+Dec 05 23:20:24 kernel: pcie-apple 730000000.pcie:      MEM 0x0a00100000..0x0a3fffffff -> 0x0000100000
+Dec 05 23:20:24 kernel: pcie-apple 730000000.pcie:      MEM 0x0a40000000..0x0a7fffffff -> 0x0040000000
+Dec 05 23:20:24 kernel: pcie-apple 730000000.pcie: PCIe-C ordered after NHI and before DART resume (retained power)
+Dec 05 23:20:24 kernel: pcie-apple 730000000.pcie: port /soc/usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 already clocked, status 0x3
+Dec 05 23:20:24 kernel: pcie-apple 730000000.pcie: Link up on /soc/usb4-pcie-tunnel-0/pcie@730000000/pci@0,0
+Dec 05 23:20:24 kernel: pcie-apple 730000000.pcie: /soc/usb4-pcie-tunnel-0/pcie@730000000/pci@0,0 link up after 3ms
+Dec 05 23:20:25 kernel: pcie-apple 730000000.pcie: ECAM at [mem 0x730000000-0x73fffffff] for [bus 00-7f]
+Dec 05 23:20:25 kernel: pcie-apple 730000000.pcie: PCI host bridge to bus 0001:00
+Dec 05 23:20:25 kernel: pci 0001:00:00.0: [106b:100f] type 01 class 0x060400 PCIe Root Port
+Dec 05 23:20:25 kernel: pci 0001:01:00.0: [8086:0b26] type 01 class 0x060400 PCIe Switch Upstream Port
+Dec 05 23:20:25 kernel: pci 0001:02:00.0: [8086:0b26] type 01 class 0x060400 PCIe Switch Downstream Port
+Dec 05 23:20:25 kernel: pci 0001:02:01.0: [8086:0b26] type 01 class 0x060400 PCIe Switch Downstream Port
+Dec 05 23:20:25 kernel: pci 0001:02:02.0: [8086:0b26] type 01 class 0x060400 PCIe Switch Downstream Port
+Dec 05 23:20:25 kernel: pci 0001:02:03.0: [8086:0b26] type 01 class 0x060400 PCIe Switch Downstream Port
+Dec 05 23:20:25 kernel: pci 0001:02:04.0: [8086:0b26] type 01 class 0x060400 PCIe Switch Downstream Port
+Dec 05 23:20:26 kernel: thunderbolt-apple-acio 701ac0000.cio: PCIe-C populated after USB4 PCIe tunnel adapter enable
+
+$ lspci -nn -D | grep ^0001
+0001:00:00.0 PCI bridge [0604]: Apple Inc. Device [106b:100f]
+0001:01:00.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03)
+0001:02:00.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03)
+0001:02:01.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03)
+0001:02:02.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03)
+0001:02:03.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03)
+0001:02:04.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03)
+
+$ lsusb   (dock devices, all on the host xHCI buses 001/002 = USB3 tunnelling)
+Bus 001 Device 002: Fresco Logic USB2.0 Hub
+Bus 001 Device 003: Realtek Semiconductor Corp. Dell dock
+Bus 001 Device 004: Genesys Logic, Inc. Billboard Device
+Bus 001 Device 005: Realtek Semiconductor Corp. Dell dock
+Bus 001 Device 006: Dell Computer Corp. Dell Thunderbolt Dock WD22TB4
+Bus 001 Device 009: Dell Computer Corp. Dell dock
+Bus 002 Device 002: Intel Corp. USB3.0 Hub
+Bus 002 Device 003: Realtek Semiconductor Corp. Dell dock
+Bus 002 Device 004: Realtek Semiconductor Corp. Dell dock
+Bus 002 Device 005: Realtek Semiconductor Corp. RTL8153 Gigabit Ethernet Adapter
+Bus 002 Device 006: SanDisk Corp. Ultra
+Bus 003 Device 002: Genesys Logic, Inc. Billboard Device
+
+# No PCIe endpoint behind the dock's Goshen Ridge switch; the dock's USB devices arrive by USB3 tunnelling on the host xHCI. No PCIe data path (NVMe enclosure, eGPU) exercised.

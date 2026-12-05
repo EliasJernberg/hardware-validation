@@ -1,0 +1,27 @@
+# J316c (M1 Max) CPU frequency scaling and power profiles, 2026-12-05, kernel 7.3.0-53.fc44.aurora (aurora-silicon/linux 1675a623), aura 1.0.0b19, tuned-ppd + aurora-power-budget 0.1.13
+# Method: single-thread python busy loop (100 %, or duty-cycled 20 ms busy / 10 ms sleep = 67 %, 10/20 = 33 %), 15 s or 10 s each, sampling the running core's scaling_cur_freq at 10 Hz; profile switched over D-Bus (net.hadess.PowerProfiles). On AC, battery 100 %.
+
+Machine on AC, battery 100%, active profile "power-saver" (tuned profile powersave). aurora-power-budget caps
+policy2/policy6 (P-cores) scaling_max_freq at 1980000 kHz (ceiling 0.64 x 3228 MHz, by design, macOS Low Power Mode analogue).
+Single-thread python loop, 15 s each, sampled 10 Hz (scaling_cur_freq of the running core):
+| load                | profile     | cores used        | mean MHz | max MHz | iters/busy-s |
+| 100 % busy          | power-saver | P (cpu6-9)        | 1980     | 1980    | 3.04M |
+| 67 % (20 ms/10 ms)  | power-saver | P                 | 1918     | 1980    | 3.08M |
+| 33 % (10 ms/20 ms)  | power-saver | E (cpu0/1) mostly | 1896     | 2064    | 1.67M |
+| 100 % busy          | balanced    | P (cpu2)          | 3228     | 3228    | 4.92M |
+| 67 %                | balanced    | P                 | 2614     | 3228    | 4.18M |
+| 33 %                | balanced    | E mostly          | 1982     | 2904    | 1.60M |
+=> in power-saver a game thread gets ~62 % of the single-thread throughput it gets in balanced (3.06 vs 4.18-4.92M).
+A ~33 %-busy thread is placed on E-cores in both profiles (EAS), at half the P-core throughput.
+Profile restored to power-saver afterwards. Switch: busctl set-property net.hadess.PowerProfiles /net/hadess/PowerProfiles net.hadess.PowerProfiles ActiveProfile s balanced
+
+## Performance profile (tuned aurora-performance: throughput-performance minus the CPU section, governor schedutil, no floor), 21:30
+| load        | profile     | mean MHz | iters/busy-s |
+| 100 % busy  | performance | 3228     | 4.92M |
+| 67 % duty   | performance | 2076 (single run, noisy) | 3.42M |
+3 x 10 s repeats of the 67 % duty load:
+| balanced    | 4.55 / 4.32 / 4.14M | mean MHz 2772 / 2674 / 2610 |
+| performance | 4.16 / 4.33 / 3.93M | mean MHz 2563 / 2670 / 2712 |
+| power-saver | 3.04 / 3.07 / 3.12M | mean MHz 1919 / 1914 / 1919 |
+=> performance == balanced for CPU clocks on this machine (same governor, no floor, no cap); only power-saver differs.
+Idle clocks in performance after 5 s: E 2064 MHz, P 828-1056 MHz (no pinned clocks). Profile restored to power-saver.
