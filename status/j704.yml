@@ -4,9 +4,12 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/ane.txt
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/ane-usability.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: accel0 present and ane_t6021 bound (apple,t8142-ane); no inference was run
+    note: 'kernel side ready: accel0, ane_t6021 bound, apple,t8142-ane DT okay, ANE
+      firmware regions and three DARTs built; the userspace tools have no driver for
+      this chip (omarchy-ane-smoke: no omarchy-ane driver for this chip, generation
+      and firmware_version null, 0 jobs)'
     state: partial
   av1:
     aura: 1.0.0b19
