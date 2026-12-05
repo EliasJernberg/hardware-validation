@@ -341,11 +341,13 @@ features:
     note: fprintd verify-match on the SEP sensor (Ryan, 09:08)
     state: working
   touchid-lid-disable:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: close the lid (clamshell with an external display) and try
-      Touch ID, then reopen'
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-touchid.log
+    kernel: f5f6446c0265
+    note: fprintd removes apple-sep on lid close and re-probes it on open (3 cycles)
+    state: working
   usb:
     aura: 1.0.0b19
     by: RyanTheTide
