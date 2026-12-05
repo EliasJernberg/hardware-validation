@@ -63,9 +63,9 @@
 | NFC (Stockholm SPMI) | ⬜ | ➖ | ⬜ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558960) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | [✅](https://browser.geekbench.com/v6/cpu/19558853) | ⬜ | ⬜ | ⬜ |
-| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4390) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | [⚠️](https://browser.geekbench.com/v6/compute/7003228) | ⬜ | ⬜ | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4390) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | [✅](https://browser.geekbench.com/v6/compute/7003575) | ⬜ | ⬜ | ⬜ |
 
-132 of 467 applicable cells working (4 not applicable).
+133 of 467 applicable cells working (4 not applicable).
 
 ## Not working / partial
 
@@ -109,5 +109,4 @@
 - ⚠️ **j713** USB-C data, USB4/Thunderbolt: Stub 27.2. USB 2 gadget and 480 Mb/s host enumeration pass; on Mac-to-Mac tether local DR_SWAP times out and PR_SWAP returns EBUSY; partner replug negotiates host/source and registers 480 Mb/s and 10 Gb/s root hubs. SuperSpeed device pending. (https://github.com/aurora-silicon/linux/issues/4400)
 - ❌ **j713** Camera privacy indicator LED: Stub 27.2. Thirty frames stream, but the live DT lacks both properties required for the DCP privacy indicator. Visual confirmation pending. (https://github.com/aurora-silicon/linux/issues/4111)
 - ❌ **j713** Hardware AES crypto engine (apple-aes): no apple skcipher registered on 1675a623: the T8132 AES fix (linux#4347, merged 12-04 as e9b40e54) is not in this nightly; re-test on the next one (https://github.com/aurora-silicon/linux/pull/4347)
-- ⚠️ **j713** Geekbench 6 GPU (Vulkan + OpenCL): GB 6.7.1 Vulkan PASS on Borealis G16G B0 (Mesa d4ad4a4dce); no OpenCL ICD installed on default image (https://browser.geekbench.com/v6/compute/7003228)
 

@@ -38,13 +38,13 @@ features:
     state: working
   bench-gpu:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://browser.geekbench.com/v6/compute/7003228
+    evidence: https://browser.geekbench.com/v6/compute/7003575
     kernel: 1675a62307d2
-    note: GB 6.7.1 Vulkan PASS on Borealis G16G B0 (Mesa d4ad4a4dce); no OpenCL ICD
-      installed on default image
-    state: partial
+    note: Signed Fedora 45 Testing Mesa 26.3.0-39, stub 27.2, GB 6.7.1 default Vulkan
+      and OpenCL both 8/8, no memlock or ICD override. OpenCL https://browser.geekbench.com/v6/compute/7003578
+      . Log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-signed-mesa-geekbench.log
+    state: working
   bluetooth:
     aura: 1.0.0b19
     by: RyanTheTide
