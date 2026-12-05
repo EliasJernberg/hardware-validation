@@ -40,3 +40,13 @@ S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
 === BATCH21 TARGETED DONE (j616s) ===
 === KERNEL ERRORS (journalctl -b -k -p err) ===
 -- No entries --
+
+Exact source attribution checked on 2026-12-06.
+Combined tested source fd316cba7878a28ae8993ccbdcd6bba1b74b6508 contains the following GitHub PR heads as ancestors and their changed file blobs are identical in the combined tree.
+Linux #4552 66754f0c209ef092095a7f0f627bf186fba79375 (mm/gup.c and mm/madvise.c). The logged userspace MADV_MERGEABLE and MADV_FREE calls passed. The individual upstream regression paths were outside this smoke.
+Linux #4553 809e393466887f11aa1a60613393e52e14e8428d (arch/arm64/include/asm/kvm_host.h, arch/arm64/kvm/arm.c and arch/arm64/kvm/vgic/vgic-mmio-v3.c). The logs show /dev/kvm and successful VHE initialization. They contain no guest run.
+Linux #4549 9e280740e0609ebbb2802337d8c86c4234e89440 (t8142-j704-peripherals.dtsi). The observed dockchannel devices are bystander controls. A J704 runtime row for the changed panel buttons is still open.
+These source identifiers correct the full SHA strings in the PR hardware comments.
+https://github.com/aurora-silicon/linux/pull/4552#issuecomment-7441056343
+https://github.com/aurora-silicon/linux/pull/4553#issuecomment-7441056761
+https://github.com/aurora-silicon/linux/pull/4549#issuecomment-7441055973
