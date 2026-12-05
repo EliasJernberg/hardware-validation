@@ -296,11 +296,11 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-stockholm-4486.log
-    kernel: 0745b02ad22c
-    note: 'Merged #4486 on signed batch9 bound Stockholm at SPMI 7-09 and read NCI
-      1.0, vendor 0x04 and firmware 41010160, then parked the controller off. Zero
-      RF interfaces is expected model96 behavior under the supported controller contract.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-saved-nightly2-media.log
+    kernel: f5f6446c0265
+    note: Released Nightly .2 saved boot 55e4e383 confirmed live SPMI 7-09 binding
+      and NCI 1.0 vendor 0x04 firmware 41010160. The model96 controller reported the
+      expected zero RF interfaces and was parked off.
     state: working
   notch:
     aura: 1.0.0b19
