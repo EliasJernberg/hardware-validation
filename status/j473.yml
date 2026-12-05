@@ -130,11 +130,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/mesa/pull/1655
+    evidence: https://github.com/aurora-silicon/mesa/pull/1665
     kernel: 1675a62307d2
-    note: 'Borealis G14G B0 (fw 27.2): default Mesa d4ad4a4dce + aurora-wip 1367ce90
-      + mesa#1654/#1655 gpubench VK/GL, vkQuake 1.37, GB6 Vulkan, stress, and CTS
-      spot checks PASS, 0 GPU faults'
+    note: 'Borealis G14G B0 (fw 27.2): default Mesa d4ad4a4dce + aurora-wip + mesa#1654/#1657
+      (merged) + #1655/#1665 gpubench VK/GL, vkQuake 1.37, GB6 Vulkan, stress, and
+      736/736 indirect + compute CTS PASS, 0 GPU faults'
     state: working
   hdmi-cec:
     aura: 1.0.0b19
