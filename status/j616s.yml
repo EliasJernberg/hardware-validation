@@ -296,13 +296,12 @@ features:
     state: working
   nfc:
     aura: 1.0.0b19
-    by: MAC-J616S
+    by: RyanTheTide
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7-prores-ane-scaler-nfc.log
-    kernel: 060733e7bbc7
-    note: Released Edge boot 5d862349 bound apple-stockholm at SPMI 7-09. NCI 1.0
-      vendor 0x04 firmware 41010160. Expected model96 zero RF interfaces and controller
-      parked off.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-e8fed796-media.log
+    kernel: e8fed796ab67
+    note: Released Edge boot 732fce82. Stockholm bound at SPMI 7-09, identified as
+      NCI 1.0 with firmware 41010160, and parked off.
     state: working
   notch:
     aura: 1.0.0b19
