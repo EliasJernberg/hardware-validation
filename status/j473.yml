@@ -389,13 +389,15 @@ features:
     state: untested
   video:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-media-parity.log
-    kernel: 1675a62307d2
+    by: TEST-ROWS-A
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4523#issuecomment-7441485183
+    kernel: f5f6446c0265
     note: 'AVD decode bit-exact vs software for every clip: H.264 1080p/4K, HEVC Main/Main10
       1080p, 4K HDR10, 8K Main/Main10, VP9 profile 0/2 1080p + 4K (frame counts exact);
-      AV1 has no decoder on M2 (as macOS)'
+      AV1 has no decoder on M2 (as macOS) 12-06: saved EDGE f5f6446c + linux#4523
+      d6f79878 one-shot: 10/10 media-parity AVD clips bit-exact (H.264/HEVC 8+10-bit
+      to 8K, VP9 p0/p2/4K), 0 DART faults.'
     state: working
   video-enc:
     aura: 1.0.0b19
