@@ -1,0 +1,59 @@
+J616s M4 Pro 16-inch, signed Namespace main candidate b9462df52582
+Exact Namespace build 47527077356 and artifact 15939446306.
+Verified GitHub ZIP SHA-256 bba3f06db8202c24047ea6a979a41b5d64df2ff45a101a87d791e735038f28a7.
+All eight embedded file digests matched, and apple-sio.ko and phy-apple-atc.ko signatures verified against the embedded artifact certificate.
+https://github.com/aurora-silicon/linux/actions/runs/47527077356/artifacts/15939446306
+Public Aura 1.0.0b19, U-Boot 5c0d5fe1 and matched plain/tether DTBs.
+Guarded native boot used the normalized saved command line. SELinux Enforcing, GDM and SpeakerGuard v2 active, zero failed units.
+Rolling publication was pending at test time. Published Edge 8f4ed4792bda remains the pre-fix SIO control.
+
+edp_status=connected mode=3456x2234
+wifi_device=wld0 associated=yes
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+dcp_bound=3
+Vulkan light-render PASS 3/3, submissions: 38932, 38667, 38413
+
+JPEG native decoders
+new_jpeg_or_dart_errors=0
+engine=487000000 input=420-640x480-q90 640x480 420: Y psnr 65.65 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.73 max 1 gt4 0
+engine=487000000 input=420-641x481-q90 641x481 420: Y psnr 65.63 max 1 gt4 0 Cb psnr 65.78 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+engine=487000000 input=422-642x482-q90 642x482 422: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.75 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+engine=487060000 input=420-640x480-q90 640x480 420: Y psnr 65.65 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.73 max 1 gt4 0
+engine=487060000 input=420-641x481-q90 641x481 420: Y psnr 65.63 max 1 gt4 0 Cb psnr 65.78 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+engine=487060000 input=422-642x482-q90 642x482 422: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.75 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+PASS both JPEG engines, 6/6 pixel comparisons within one level
+
+NVMe and PMU RTC
+kernel=7.3.0-b9462df52582-47527077356.1-aurora-edge aura=1.0.0b19 boot_id=9808dd07-f160-4bc6-8389-6c2b5547f36e rtc=rtc1 nvme_fua=0 flush_interval=0
+snapshot=before right_root_hubs=0 usb4_peer=present
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 15:22:31 2026
+snapshot=wake-1 right_root_hubs=0 usb4_peer=present
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 15:22:45 2026
+snapshot=wake-2 right_root_hubs=0 usb4_peer=present
+snapshot=after-20s right_root_hubs=0 usb4_peer=present
+suspend_success=0->2 suspend_fail=0->0
+[   71.280374] mbp kernel: PM: suspend entry (s2idle)
+[   72.009302] mbp kernel: PM: suspend exit
+[   75.025041] mbp kernel: PM: suspend entry (s2idle)
+[   75.753011] mbp kernel: PM: suspend exit
+journal_suspend_exits=2 last_exit_monotonic=75.753
+right_usb_error_count=0 sio_error_count=0
+
+SIO journal excerpt
+[    1.220023] mbp kernel: apple-sio 429e00000.dma-controller: RTKit: Initializing (protocol version 12)
+[    1.221044] mbp kernel: apple-sio 429e00000.dma-controller: SIO protocol v10
+[    2.015037] mbp kernel: apple-sio 429e00000.dma-controller: RTKit: Initializing (protocol version 12)
+Previous Edge logged 2 endpoint-discovery errors and 2 firmware-resume errors. Exact signed main logged zero of each.
+https://github.com/aurora-silicon/linux/issues/4514#issuecomment-7440378073
+
+Verified saved return
+saved_entry=d00050d0adac442e80636d5a96d20cd4-7.3.0-1675a62307d2-47318133913.1-aurora-edge
+boot_success=1
+next_entry=
+/boot/efi/m1n1/boot-ctxr.bin: OK
+/boot/efi/m1n1/boot.bin: OK
+active
+active
+saved=7.3.0-1675a62307d2-47318133913.1-aurora-edge aura=1.0.0b19 boot_id=96417ff4-911a-47ac-a4a7-958d54d1e208
+mbp kbd=0  sessions: user=psm3
+Trial marker and assets removed, saved GRUB entry and both Stage 2 hashes verified. USB4 peer present. Lease released.
