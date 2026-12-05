@@ -204,7 +204,11 @@ features:
       + mesa#1655/#1668/#1670 gpubench VK/GL, border/minLod cache, GB6 Vulkan, and
       stress PASS, 0 GPU faults Historical same-J413 Geekbench 6.7.1 pair: native
       macOS 26.6.2 Metal 42081 (https://browser.geekbench.com/v6/compute/6987929),
-      fleet85 Vulkan 17940 (https://browser.geekbench.com/v6/compute/6987894).'
+      fleet85 Vulkan 17940 (https://browser.geekbench.com/v6/compute/6987894).
+      Mesa #1655 403e249f feature diff on 5998f9a1: corrected guard-chain A/B
+      reports unchanged FAST-16 instruction count and 221 compute CTS passes,
+      zero failures and four unsupported. See
+      https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7433391705'
     state: working
   headphones:
     by: RyanTheTide

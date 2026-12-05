@@ -160,7 +160,10 @@ features:
     note: 'Borealis G13X (fw 13.5): default Mesa be147e3625 + aurora-wip e6a50dbbb870
       + mesa#1654/#1657 (merged) + #1655/#1665/#1668/#1670 gpubench VK/GL, border/minLod
       cache, GB6 Vulkan, stress, and CTS spot checks PASS, 0 GPU faults (offscreen;
-      headless Mac)'
+      headless Mac). Mesa #1655 403e249f feature diff on 5998f9a1 matches
+      trial commit 4d34a96a. The reported peer run has 221 compute CTS passes,
+      zero failures, four unsupported and zero GPU faults. See
+      https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7434413084'
     state: working
   hdmi-cec:
     aura: 1.0.0b19
