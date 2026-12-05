@@ -1,0 +1,2 @@
+j473 exact Mesa #1735 399a2efdf1b8c7fa2685767bee4c86e83131a6f1, F45 cloud overlay 47543810978. Vulkan and Gallium identified git-399a2efdf1. EGL/GLES3 RGBA8 FBO exact readback and zero GPU/DART faults. SELinux enforcing, zero failed units and no reboot. General overlay smoke; targeted fence receipts are separate.
+https://github.com/aurora-silicon/mesa/pull/1735#issuecomment-7441820012
