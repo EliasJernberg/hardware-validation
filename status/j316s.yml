@@ -210,12 +210,14 @@ features:
     state: untested
   jpeg:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
-    issue: https://github.com/aurora-silicon/linux/issues/4101
+    evidence: https://github.com/aurora-silicon/linux/pull/4493
+    issue: https://github.com/aurora-silicon/linux/issues/4465
     kernel: 1675a62307d2
-    note: apple-jpeg encode 39.5 dB; both nodes encode-only, no hardware JPEG decode
+    note: 'default EDGE 1675a62307d2 encode-only (39.5 dB); T6000 hardware JPEG decode
+      verified at PR #4493 head 9092b90bfd50 across both engines (21/21 native bit-identical
+      max 1 gt4 0, 8/8 enc->dec roundtrip, GStreamer PASS, 19/19 arm64 KUnit PASS);
+      awaiting #4493 merge into EDGE'
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
