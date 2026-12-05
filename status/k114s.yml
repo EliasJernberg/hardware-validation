@@ -495,11 +495,15 @@ features:
     state: partial
   tb5:
     aura: 1.0.0b19
+    by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-ports.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. No TB5 peer; 80/120 Gb/s link not exercised.
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-eg02.log
+    issue: https://github.com/aurora-silicon/linux/issues/4479
+    kernel: 1675a62307d2
+    note: Intel TBT5 EG02 negotiated USB4 Gen4 80 Gb/s symmetric (40 Gb/s per lane,
+      two RX and two TX). The T6050 driver disables asymmetric width. 120 Gb/s Bandwidth
+      Boost remains unavailable.
+    state: partial
   thread:
     aura: 1.0.0b19
     date: '2026-12-05'
