@@ -1,0 +1,31 @@
+=== BATCH35 TARGETED (j700) ===
+UNAME=7.3.0-trb-b35
+MODEL=Apple MacBook Neo
+BOOT_ID=9491338c-e69a-453e-87af-6e5c3d473629
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #3701 drm/asahi g17 submit output install + 6-way concurrent + 25/25 churn ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":143.5132,"p5":143.2665,"p95":143.5956,"n":5,"samples":[143.5956,143.2665,143.5132,143.5956,143.2665]},"latency_us":{"unit":"us","better":"lower","median":138.57,"p5":133.671,"p95":152.0177,"n":8714},"submit_cpu_us":{"unit":"us","better":"lower","median":15.125,"p5":14.767,"p95":15.75,"n":8714},"record_cpu_us":{"unit":"us","better":"lower","median":3.685,"p5":3.625,"p95":3.791,"n":8714},"gpu_us":{"unit":"us","better":"lower","median":2.417,"p5":2.375,"p95":2.417,"n":4330},"gpu_gap_us":{"unit":"us","better":"lower","median":169.2085,"p5":159.583,"p95":186.25,"n":4330},"us_per_submit_timed":{"unit":"us","better":"lower","median":172.295,"p5":172.0815,"p95":175.0135,"n":3,"samples":[175.3156,172.0578,172.295]}},"counts":{"submits":8714},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":40.4793,"p5":40.4374,"p95":40.4989,"n":5,"samples":[40.4989,40.4793,40.4269,40.4989,40.4793]},"latency_us":{"unit":"us","better":"lower","median":157.296,"p5":147.046,"p95":167.6299,"n":30882},"submit_cpu_us":{"unit":"us","better":"lower","median":14.458,"p5":12.809,"p95":19.0152,"n":30882},"record_cpu_us":{"unit":"us","better":"lower","median":4.042,"p5":3.625,"p95":6.75,"n":30882},"gpu_us":{"unit":"us","better":"lower","median":2.417,"p5":2.375,"p95":149.7416,"n":12545},"gpu_gap_us":{"unit":"us","better":"lower","median":10.25,"p5":1.625,"p95":170.291,"n":12545},"us_per_submit_timed":{"unit":"us","better":"lower","median":59.7943,"p5":59.4363,"p95":60.1311,"n":3,"samples":[60.1685,59.3965,59.7943]}},"counts":{"submits":30882},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":530.7856,"p5":530.7856,"p95":530.7856,"n":5,"samples":[530.7856,530.7856,530.7856,530.7856,530.7856]},"latency_us":{"unit":"us","better":"lower","median":2115.581,"p5":2093.873,"p95":2132.7896,"n":2355},"submit_cpu_us":{"unit":"us","better":"lower","median":25.185,"p5":24.1,"p95":42.0763,"n":2355},"record_cpu_us":{"unit":"us","better":"lower","median":8.458,"p5":6.4511,"p95":11.351,"n":2355},"gpu_us":{"unit":"us","better":"lower","median":561.291,"p5":559.833,"p95":562.7164,"n":1337},"gpu_gap_us":{"unit":"us","better":"lower","median":-1522.041,"p5":-1575.359,"p95":-1476.375,"n":1337},"us_per_submit_timed":{"unit":"us","better":"lower","median":560.5381,"p5":560.5381,"p95":561.6718,"n":3,"samples":[560.5381,561.7978,560.5381]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":62.5066,"p5":62.5066,"p95":62.5066,"n":5,"samples":[62.5066,62.5066,62.5066,62.5066,62.5066]}},"counts":{"submits":2355},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":750.7508,"p5":750.7508,"p95":750.7508,"n":5,"samples":[750.7508,750.7508,750.7508,750.7508,750.7508]},"latency_us":{"unit":"us","better":"lower","median":2997.42,"p5":2977.6456,"p95":3015.8224,"n":1665},"submit_cpu_us":{"unit":"us","better":"lower","median":20.727,"p5":16.935,"p95":29.4768,"n":1665},"record_cpu_us":{"unit":"us","better":"lower","median":3.75,"p5":3.125,"p95":5.8098,"n":1665},"gpu_us":{"unit":"us","better":"lower","median":751.541,"p5":748.0287,"p95":756.9713,"n":995},"gpu_gap_us":{"unit":"us","better":"lower","median":1.917,"p5":1.875,"p95":2,"n":995},"us_per_submit_timed":{"unit":"us","better":"lower","median":753.012,"p5":753.012,"p95":755.0595,"n":3,"samples":[755.287,753.012,753.012]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":2762.0352,"p5":2762.0352,"p95":2762.0352,"n":5,"samples":[2762.0352,2762.0352,2762.0352,2762.0352,2762.0352]}},"counts":{"submits":1665},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_6WAY_FAIL=0 CRC_OK=3/3
+GPU_SUBMIT_CHURN=25/25
+DMESG_FAULT_DELTA=0
+--- #4605 genpd deferred-probe + #4606/#4607 DART/AVD/PMGR DT ---
+GENPD_COUNT=319
+DEFERRED_DEVICES=0
+[    0.087026] apple-pmgr-pwrstate 308280000.power-management:power-controller@4020: always-on domain audio_a is off at boot, turning it on
+[    0.087080] apple-pmgr-pwrstate 308280000.power-management:power-controller@40a8: always-on domain audio_fr is off at boot, turning it on
+[    0.087101] apple-pmgr-pwrstate 308280000.power-management:power-controller@40d0: always-on domain audio_p is off at boot, turning it on
+[    0.087117] apple-pmgr-pwrstate 308280000.power-management:power-controller@40d8: always-on domain audio_leap_a is off at boot, turning it on
+[    0.087185] apple-pmgr-pwrstate 308280000.power-management:power-controller@4130: always-on domain audio_leap_c is off at boot, turning it on
+[    0.087293] apple-pmgr-pwrstate 308280000.power-management:power-controller@80: always-on domain nub_ocla is off at boot, turning it on
+[    0.087839] apple-pmgr-pwrstate 308280000.power-management:power-controller@8028: always-on domain smc_i2cm0 is off at boot, turning it on
+[    0.164650] apple-pmgr-pwrstate 300700000.power-management:power-controller@1f0: always-on domain gfx is off at boot, turning it on
+DART_COUNT=25
+--- 2x RTC s2idle ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc0)
+--- kernel err summary ---
+-- No entries --
+=== BATCH35 TARGETED DONE (j700) ===

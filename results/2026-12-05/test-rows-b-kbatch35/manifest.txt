@@ -1,0 +1,21 @@
+# TEST-ROWS-B linux-batch35 Manifest
+# Generated: 2026-12-06T07:46:03+11:00
+# Worktree:  /Volumes/AuroraS500/work/linux/TEST-ROWS-B/linux-batch35
+# Base:      aurora/main c3a7dae640871bf000c5d0133c3e18ddec81ef27
+# Final HEAD: 000dece9e82ab741561f1a6130bfa41958ee49c7
+# Included:  4 PRs (4605 4606 4607 3701)
+# Skipped:   0 PRs
+
+MAIN_SHA=c3a7dae640871bf000c5d0133c3e18ddec81ef27
+FINAL_HEAD=000dece9e82ab741561f1a6130bfa41958ee49c7
+
+## Included PRs (merge order)
+1. PR #4605 | state OPEN | head c3b37294c65fb389f4638f024e7c6d86cfd9aee3 | mb b3323e111367 | merge 135dea67c1ab | blobs 6/8 | pmdomain: core, apple: fix genpd deferred-probe livelock
+2. PR #4606 | state OPEN | head 27804ccde91bb40ee39b166968c67d7c6a49510e | mb 9ee491af9d27 | merge 07ea8ef4647d | blobs 3/3 | arm64: dts: apple: fix t602x/t6031 OPP names and display-subsystem node
+3. PR #4607 | state OPEN | head 26064056f0785291e035d87ca7a9d3b1245afe3a | mb 9ee491af9d27 | merge a9e495e4c40e | blobs 5/5 | arm64: dts: apple: fix APCIE DART power domains, die-1 AVD domain and unit addresses
+4. PR #3701 | state OPEN | head b6ad82398efd66fcfb99cdd6736876970a25c22c | mb 49424e0e68e8 | merge 000dece9e82a | blobs 7/9 | drm/asahi: g17: install a submission's outputs only once it is queued
+
+## Scan Notes
+- PR #4607 (26064056f078): OPEN, MERGEABLE, aurora-silicon-review APPROVED@HEAD, 0 CR (included above)
+- PR #3701 (b6ad82398e...): folded in before make started (RyanTheTide APPROVED@HEAD, CI GREEN)
+- No open PRs >= #4608 at scan time

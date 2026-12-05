@@ -1,0 +1,28 @@
+=== BATCH35 TARGETED (j713) ===
+UNAME=7.3.0-trb-b35
+MODEL=Apple MacBook Air (13-inch, M4, 2025)
+BOOT_ID=6cf57396-82e0-436d-8ca6-651e9ed3dbc7
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #3701 drm/asahi g17 submit output install + 6-way concurrent + 25/25 churn ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":130.9586,"p5":130.7258,"p95":131.5929,"n":5,"samples":[131.6482,130.6848,130.8901,131.3715,130.9586]},"latency_us":{"unit":"us","better":"lower","median":125.072,"p5":115.696,"p95":162.8117,"n":9534},"submit_cpu_us":{"unit":"us","better":"lower","median":9.394,"p5":8.958,"p95":10.917,"n":9534},"record_cpu_us":{"unit":"us","better":"lower","median":2.167,"p5":2.125,"p95":2.833,"n":9534},"gpu_us":{"unit":"us","better":"lower","median":11.5,"p5":10.375,"p95":12.375,"n":5634},"gpu_gap_us":{"unit":"us","better":"lower","median":119.0205,"p5":106.2086,"p95":167.833,"n":5634},"us_per_submit_timed":{"unit":"us","better":"lower","median":133.3333,"p5":132.7601,"p95":133.3333,"n":3,"samples":[133.3333,132.6964,133.3333]}},"counts":{"submits":9534},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":71.0631,"p5":70.9864,"p95":71.221,"n":5,"samples":[71.0631,71.2251,71.0026,71.2048,70.9824]},"latency_us":{"unit":"us","better":"lower","median":278.534,"p5":172.9002,"p95":384.4189,"n":17582},"submit_cpu_us":{"unit":"us","better":"lower","median":5.725,"p5":3.458,"p95":11.167,"n":17582},"record_cpu_us":{"unit":"us","better":"lower","median":2.667,"p5":2.292,"p95":2.917,"n":17582},"gpu_us":{"unit":"us","better":"lower","median":18.375,"p5":11.125,"p95":25.125,"n":10565},"gpu_gap_us":{"unit":"us","better":"lower","median":3.208,"p5":2.292,"p95":172.3668,"n":10565},"us_per_submit_timed":{"unit":"us","better":"lower","median":70.9824,"p5":70.9643,"p95":71.0187,"n":3,"samples":[71.0227,70.9622,70.9824]}},"counts":{"submits":17582},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":330.6878,"p5":330.3384,"p95":330.6878,"n":5,"samples":[330.6878,330.6878,330.251,330.6878,330.6878]},"latency_us":{"unit":"us","better":"lower","median":1320.263,"p5":1261.478,"p95":1378.525,"n":3781},"submit_cpu_us":{"unit":"us","better":"lower","median":5.292,"p5":5.059,"p95":6.125,"n":3781},"record_cpu_us":{"unit":"us","better":"lower","median":2.583,"p5":2.5,"p95":2.625,"n":3781},"gpu_us":{"unit":"us","better":"lower","median":330.1875,"p5":328.459,"p95":335,"n":2268},"gpu_gap_us":{"unit":"us","better":"lower","median":-783.646,"p5":-838,"p95":-759.9164,"n":2268},"us_per_submit_timed":{"unit":"us","better":"lower","median":330.6878,"p5":330.6878,"p95":330.6878,"n":3,"samples":[330.6878,330.6878,330.6878]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":100.3291,"p5":100.3291,"p95":100.4352,"n":5,"samples":[100.3291,100.3291,100.4618,100.3291,100.3291]}},"counts":{"submits":3781},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":505.0505,"p5":505.0505,"p95":505.0505,"n":5,"samples":[505.0505,505.0505,505.0505,505.0505,505.0505]},"latency_us":{"unit":"us","better":"lower","median":2017.421,"p5":1915.3017,"p95":2121.0546,"n":2475},"submit_cpu_us":{"unit":"us","better":"lower","median":8.458,"p5":7.666,"p95":9.8999,"n":2475},"record_cpu_us":{"unit":"us","better":"lower","median":1.291,"p5":1.209,"p95":1.334,"n":2475},"gpu_us":{"unit":"us","better":"lower","median":501.542,"p5":495.458,"p95":508.459,"n":1486},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.25,"p95":6.917,"n":1486},"us_per_submit_timed":{"unit":"us","better":"lower","median":505.0505,"p5":504.1341,"p95":505.0505,"n":3,"samples":[505.0505,505.0505,504.0323]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4105.728,"p5":4105.728,"p95":4105.728,"n":5,"samples":[4105.728,4105.728,4105.728,4105.728,4105.728]}},"counts":{"submits":2475},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_6WAY_FAIL=0 CRC_OK=3/3
+GPU_SUBMIT_CHURN=25/25
+DMESG_FAULT_DELTA=0
+--- #4605 genpd deferred-probe + #4606/#4607 DART/AVD/PMGR DT ---
+GENPD_COUNT=219
+DEFERRED_DEVICES=0
+[    1.929216] apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0xf written=0xf00200f actual=0xf0023ff error=0
+[    1.929499] apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0x0 written=0xf0020f0 actual=0xf002b00 error=0
+[    2.068625] apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0xf written=0xf00200f actual=0xf0023ff error=0
+[   21.269203] apple-pmgr-pwrstate 380700000.power-management:power-controller@228: sync_state() pending due to 281000000.video-codec
+DART_COUNT=29
+--- 2x RTC s2idle ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+--- kernel err summary ---
+[    2.001179] aurora kernel: apple-dcp 30ae00000.dcp: AFK[ep:20]: failed to extract init props: -2
+[    2.028313] aurora kernel: apple-dcp 30ae00000.dcp: unsupported DFB layout 2560x1664 format=0x62336138 compression=3 (-22)
+=== BATCH35 TARGETED DONE (j713) ===
