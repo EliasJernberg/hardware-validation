@@ -1,0 +1,3 @@
+# Mesa #1766 focused descriptor layout validation on J773g
+
+The contributor compared exact Mesa head `60e51ed1465017e3b3620898e4d7ead4b6497e76` and its direct parent `296eca848be88283e8852d5a2c89ca9d838eeb29` on J773g (M4, G16G B0) using Borealis overlays on the same stock `7.3.0-j773g-w4248` boot. The candidate handled omitted mutable descriptor lists, oversized layout rejection, and a valid mutable layout on both repeats. Both arms passed two focused Vulkan CTS cases and produced matching valid compute results. Descriptor table reservation and sampler and dynamic-buffer count guards remain covered by host tests. [Paired native receipt](https://github.com/aurora-silicon/mesa/pull/1766#issuecomment-7446406758).
