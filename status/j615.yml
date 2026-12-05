@@ -114,11 +114,14 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows2.log
     kernel: 1675a62307d2
-    note: 'cbc/ctr/ecb-aes-apple-sio registered (selftest passed); the dm-crypt bit-exact
-      row was skipped: on this nightly the eGPU nouveau boot oops makes module loads
-      unsafe (12-05 reset). Rerun on the next nightly'
+    note: 'cbc/ctr/ecb-aes-apple-sio registered (selftest passed, priority 150). No
+      engine receipt yet: AF_ALG cannot bind by driver name on this kernel (ENOENT
+      for every driver) and the generic names go to the CPU *-aes-ce (300); the CPU
+      path is bit-exact vs OpenSSL (72/72). dm-crypt with an explicit apple-sio cipher
+      needs a module load, unsafe on this nightly (nouveau boot oops, linux#4326):
+      re-test on the next nightly'
     state: untested
   deep-sleep:
     aura: 1.0.0b19-23-gdfe97a4b
@@ -306,22 +309,24 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows2.log
     kernel: 1675a62307d2
-    note: apple-prores (NV16/P216/NV24/P416 -> PRES) and apple-prores-decode bound;
-      HW decode of a prores_ks 4:2:2 frame = 64.0 dB vs ffmpeg decode; HW encode not
-      run (harness needs dmabuf input)
-    state: untested
+    note: V4L2 hardware decode of all 6 profiles (1080p + 4K) = 63.3-63.5 dB vs ffmpeg,
+      hardware encode of every profile decodes cleanly (byte-identical to the J413/J473
+      results). ffmpeg prores_v4l2m2m / GStreamer v4l2prores* missing on this Mac
+      only because it has Fedora's stock ffmpeg/gst (Aurora builds pending; they work
+      on J413/J473)
+    state: working
   reboot:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows2.log
     kernel: 1675a62307d2
-    note: 'no clean reboot of the default kernel in the journal yet (the 12-05 09:30
-      reset was an oops: module load after the nouveau boot oops). Apple SoC watchdog
-      armed (60 s). Needs a planned reboot row after the next nightly'
-    state: untested
+    note: 'clean reboot of the default kernel in the journal (12-05 02:10 UTC): reboot.target
+      reached, filesystems synced, Apple SoC watchdog armed through shutdown, next
+      boot 72 s later; the Mac also came back on 1675a623 from a one-shot at 02:16'
+    state: working
   s2idle:
     aura: 1.0.0b18
     by: RyanTheTide
