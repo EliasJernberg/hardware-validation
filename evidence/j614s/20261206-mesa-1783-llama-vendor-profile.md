@@ -1,0 +1,3 @@
+# Mesa #1783 ggml Vulkan profile on J614s
+
+The contributor compared the existing loader profile against the proposed Apple vendor override on J614s (M4 Pro, G16S B1) using upstream llama-bench build `f5e6915c2` and SmolLM3-3B-Q4_K_M. Prompt throughput moved from 669.17 to 1014.92 tokens/s, generation from 77.84 to 78.24 tokens/s, and the two measured hot shaders reported zero spills with the override. No GPU fault or timeout was reported. The receipt describes a profile A/B and does not identify the installed Mesa build SHA. [Contributor test report](https://github.com/aurora-silicon/mesa/pull/1783).
