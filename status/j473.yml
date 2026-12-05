@@ -155,7 +155,6 @@ features:
     state: untested
   gpu:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/mesa/pull/1665
     kernel: 1675a62307d2
@@ -164,7 +163,9 @@ features:
       736/736 indirect + compute CTS PASS, 0 GPU faults The signed d0684a06 control
       passed 16/16 gpubench CRCs and 69 selected Vulkan CTS cases (24 unsupported);
       zero GPU faults or SELinux denials. The native same-mini Metal reference is
-      pending. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7432849964'
+      pending. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7432849964
+      Mesa #1711 exact overlay 5e704683: Borealis Vulkan initialization and GLES FBO
+      pixel passed on G14G, with zero GPU/DART errors. Non-G18G regression. https://github.com/aurora-silicon/mesa/pull/1711#issuecomment-7437433012'
     state: working
   hdmi-cec:
     aura: 1.0.0b19
