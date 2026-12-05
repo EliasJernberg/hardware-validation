@@ -168,12 +168,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-gpu-perf-m3m4.log
-    kernel: 1675a62307d2
-    note: 'Borealis G15G C0: gpubench + RT + vkQuake + CTS (3989/3989 PASS across
-      #1660-#1686) + stress 16/16 PASS, 0 faults; #1673 bindless_ubo 2.667x GPU, #1682
-      early-cov 3.935x, #1685 OQ 34.11x (d16 zero overhead), #1686 G15 gfx CProg render.heavy:fill
-      1.5055x / render.shadow 1.8648x GPU'
+    evidence: https://github.com/aurora-silicon/linux/pull/4425#issuecomment-7434544992
+    kernel: 26d6ad5a4662
+    note: 'linux#4425 (open; exact-head one-shot 12-05): g16 now reports GPU demand
+      to the PMP CPU memory floor; sustained GPU-only DRAM-bound work floor on/off:
+      conv2d 591/1599 us, copy.bw 1441/6284 us; vk+gl soak 0 failures. Saved edge
+      1675a623 still lacks it (floor down for GPU-only work). Earlier: Borealis G15G
+      gpubench/RT/vkQuake/CTS 3989/3989 + stress 16/16, 0 faults (20261205-gpu-perf-m3m4)'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
