@@ -243,17 +243,17 @@ features:
     state: partial
   jpeg:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
+    by: NEO-GREEN
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-jpeg-decode-stock.log
     issue: https://github.com/aurora-silicon/linux/issues/4465
-    kernel: 1675a62307d2
-    note: 'Saved stub 27.2. Hardware encode produced valid 640x360 MJPEG. The saved
-      install exposes no hardware decoder node. Exact T8112 #4409 verified 21 baseline
-      JPEGs per J413 engine at max pixel error 1 in a separate module trial. It is
-      stacked on #4160 and awaits a signed full-boot row. Remaining T8112 decode delivery
-      is tracked in #4465. Candidate evidence: https://github.com/aurora-silicon/linux/pull/4409#issuecomment-7432343263.'
-    state: partial
+    kernel: f5f6446c0265
+    note: 'Stock EDGE f5f6446c (no module swap): both T8112 engines decode 21/21 baseline
+      JPEGs (4:2:0/4:2:2/4:4:4/grey, odd sizes, 4K, restart markers) at max error
+      1 vs ffmpeg; HW encode->HW decode round trip OK; GStreamer v4l2jpegdec (rank
+      257) OK; malformed/progressive/4:1:1 refused cleanly. Known gap: a JPEG with
+      vertical chroma factor 2 (ffmpeg''s 2x2/1x2 4:2:2) is refused (#4465).'
+    state: working
   kbd-backlight:
     aura: 1.0.0b19
     by: RyanTheTide
