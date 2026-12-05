@@ -39,7 +39,7 @@ features:
     state: working
   bench-gpu:
     aura: 1.0.0b19
-    date: '2026-12-05'
+    date: '2026-12-06'
     evidence: https://browser.geekbench.com/v6/compute/7003602
     issue: https://github.com/aurora-silicon/hardware-validation/issues/5
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
@@ -47,7 +47,12 @@ features:
       2,097,152 values on Apple M5 Pro. OpenCL Geekbench stopped after scratch-using
       batches were dropped. Fedora #637 closes the ICD dependency issue #636. Signed
       Mesa #1658/#1659 pin and default Vulkan/OpenCL retest tracked in hardware-validation
-      #5. See evidence/k114s/20261205-mac-k114s-signed-mesa.log.'
+      #5. See evidence/k114s/20261205-mac-k114s-signed-mesa.log. Silent Linux GPU
+      regression on the integrated G17S with firmware 27.2, matched DTB and saved
+      command line. Each signed candidate passed four depth-4 render/compute CRCs,
+      zero GPU faults or AVCs, and restored signed saved 1675a62307d2. Fragment 3de706a2bb5f
+      https://github.com/aurora-silicon/linux/pull/4399#issuecomment-7438885487 and
+      submit runtime 1dfc2777a114 https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7438918048.'
     state: partial
   bluetooth:
     aura: 1.0.0b19
