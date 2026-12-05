@@ -29,14 +29,14 @@ features:
       restored
     state: working
   bench-cpu:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://browser.geekbench.com/v6/cpu/19550758
-    kernel: d1ae4f29
-    note: 'GB 6.7.1; scores on the result page (receipt https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366752294).
-      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a Geekbench
-      6 run'
+    date: '2026-12-05'
+    evidence: https://browser.geekbench.com/v6/cpu/19559389
+    kernel: 1675a62307d2
+    note: 'GB 6.7.1 CPU x2 on nightly 1675a623 (12-05 15:2x, lane M3-BEAT-MACOS, user
+      space, default cmdline): https://browser.geekbench.com/v6/cpu/19559389 and https://browser.geekbench.com/v6/cpu/19559412
+      (scores on the result pages); samples in traces/perf/20261205-m3-beat-cpu'
     state: working
   bench-gpu:
     aura: 1.0.0b19
