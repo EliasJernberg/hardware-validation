@@ -1,0 +1,10 @@
+2026-12-06 AEDT, MacBook Pro 16-inch M4 Pro (J616s).
+Published Edge 811de2e944fa74a365c9b5f4a7660db72e30e2fd, kernel 7.3.0-811de2e944fa-47559819002.1-aurora-edge.
+Trial boot 4c2cc3a0-60ed-40de-bb7c-00dcce3293a2, Aura 1.0.0b19. All nine published assets matched the signed kernel artifact. Both J616s DTBs matched and the normalized command line matched the saved install.
+
+GDM and SpeakerGuard v2 were active. Internal eDP enumerated at 3456×2234 with three DCP bindings. Wi-Fi associated and reached its IPv4 gateway 2/2 with zero packet loss. Three Vulkan render.light sweeps passed.
+Stock GStreamer hardware stateless H.264, HEVC, VP9 and AV1 each returned 60/60 byte-identical frames. Scoped AVD/IOMMU errors were zero and the temporary decoder fixture was verified absent.
+The Apple PMU RTC1 completed both s2idle requests, with two success counter increments and zero failures. The USB4 peer was present before the requests, after both wakes, and through 20 seconds after the final wake. Scoped right DWC3 and SIO errors were zero. No right DWC3 root hub enumerated in this setup. The intermittent right-port recovery case remains tracked in Linux #4155.
+The running NVMe policy read back FUA=0 and flush_interval=0.
+
+Verified signed saved Nightly .2 f5f6446c0265 with Aura 1.0.0b19 returned on boot a9b5f173-694c-4382-8d27-046a5349e99a. Both original Stage 2 hashes and saved GRUB matched, with empty next entry and removed trial staging. GDM, SpeakerGuard v2 and USB4 were present. SELinux was Enforcing, zero failed units and all five Btrfs counters were zero. Keyboard backlight 0 and Mutter mode 3 were verified.
