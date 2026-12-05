@@ -6,7 +6,7 @@
 
 | Feature | MacBook Neo<br>`j700` T8140 |
 |---|---|
-| Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
+| Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017) |
 | On the 27.2 stub (stub + system firmware upgraded) | [⚠️](https://github.com/aurora-silicon/aurora-installer/pull/238) |
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | External display (USB-C/TB/HDMI) | ⬜ |
@@ -18,9 +18,9 @@
 | Microphones (HQ default, LP hidden) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | Mic hardware disconnect on lid close (capture recovers on open) | ⬜ |
 | Camera | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
-| Wi-Fi | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
+| Wi-Fi | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017) |
 | Wi-Fi 6 GHz band (Wi-Fi 6E / 7) | ⬜ |
-| Bluetooth | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
+| Bluetooth | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017) |
 | Keyboard, trackpad, Force Touch | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log) |
 | Touch ID, built-in sensor (enrol + unlock + sudo) | ⬜ |
 | Touch ID on an external Magic Keyboard with Touch ID | ⬜ |
