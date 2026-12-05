@@ -3,8 +3,8 @@ features:
   ane:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
-    kernel: e8fed796ab67
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-854a9a06.log
+    kernel: 854a9a065827
     state: working
   battery:
     aura: 1.0.0b19
@@ -45,14 +45,14 @@ features:
   bluetooth:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
-    kernel: e8fed796ab67
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-854a9a06.log
+    kernel: 854a9a065827
     state: working
   boot:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
-    kernel: e8fed796ab67
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-854a9a06.log
+    kernel: 854a9a065827
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -72,8 +72,8 @@ features:
   cpu-info:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
-    kernel: e8fed796ab67
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-854a9a06.log
+    kernel: 854a9a065827
     state: working
   cpufreq:
     aura: 1.0.0b19
@@ -134,8 +134,8 @@ features:
   gpu:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
-    kernel: e8fed796ab67
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-854a9a06.log
+    kernel: 854a9a065827
     state: working
   hdmi-cec:
     aura: 1.0.0b19
@@ -311,8 +311,8 @@ features:
   s2idle:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
-    kernel: e8fed796ab67
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-854a9a06.log
+    kernel: 854a9a065827
     state: working
   scaler:
     aura: 1.0.0b19
@@ -344,14 +344,14 @@ features:
   sep:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
-    kernel: e8fed796ab67
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-854a9a06.log
+    kernel: 854a9a065827
     state: working
   smc:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
-    kernel: e8fed796ab67
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-854a9a06.log
+    kernel: 854a9a065827
     state: working
   speakers:
     aura: 1.0.0b19
@@ -402,8 +402,8 @@ features:
   usb:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
-    kernel: e8fed796ab67
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-854a9a06.log
+    kernel: 854a9a065827
     state: working
   usb-pd:
     aura: 1.0.0b19
@@ -464,6 +464,6 @@ features:
   wifi:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-e8fed796.log
-    kernel: e8fed796ab67
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-854a9a06.log
+    kernel: 854a9a065827
     state: working
