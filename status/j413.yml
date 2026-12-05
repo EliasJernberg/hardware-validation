@@ -81,9 +81,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-camera-resume.log
     issue: https://github.com/aurora-silicon/linux/issues/4370
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub and system firmware 27.2. 20 NV12 frames reached EOS on a fresh boot.
-      After one 17-second deep suspend using the PMU RTC, ISP fails to start (-19)
-      after a stream-0 DART translation fault.
+    note: 'Stub 27.2. Saved default streams 20/20 buffers after boot, then fails after
+      deep resume with ISP -19. The guarded Aura eb62892b56a9 + #4408 DTB trial streamed
+      80/80 through boot and three deep wakes, zero ISP errors. Saved install restored.
+      Trial receipt https://github.com/aurora-silicon/aura/pull/682#issuecomment-7432364879.'
     state: partial
   cpu-info:
     aura: 1.0.0b19
