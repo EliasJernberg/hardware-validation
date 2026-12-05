@@ -49,7 +49,12 @@ features:
       fleet85 Vulkan 17940 (https://browser.geekbench.com/v6/compute/6987894). Matched
       kernel control d0684a0604a0 with its own DTBs and the saved command line repeated
       16/16 CRC checks with zero GPU faults. Triangle submit CPU 24.7 / 25.0 µs, inter-render
-      GPU gap 241.8 / 223.1 µs. https://github.com/aurora-silicon/linux/issues/4390#issuecomment-7432418132'
+      GPU gap 241.8 / 223.1 µs. https://github.com/aurora-silicon/linux/issues/4390#issuecomment-7432418132
+      Separate guarded 3de706a2bb5f fragment driver trial with the same d0684a06 Image
+      and DTBs: repeated 16/16 verified gpubench rows, no GPU faults or AVCs. Geometry
+      1080p median of run medians 1027.0 to 550.7 µs (1.86×); GPU gap 261.2/267.8
+      to -24.2/-15.2 µs. CTS 69 Pass, 24 NotSupported, zero failures. Saved boot restored.
+      https://github.com/aurora-silicon/linux/pull/4399#issuecomment-7432790556'
     state: working
   bluetooth:
     aura: 1.0.0b19
