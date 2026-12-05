@@ -64,11 +64,11 @@ features:
   boot:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-nightly-public-b19.log
-    kernel: 43600d85f386
-    note: Published 2026-12-06 Nightly boot passed with public Aura b19 and matching
-      DTBs. DCP 3/3, Wi-Fi and three GPU sweeps passed. Verified saved 1675a623 return
-      and scoped trial cleanup.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-rolling-edge-b1eb586.log
+    kernel: b1eb586defb1
+    note: Published rolling Edge passed guarded boot, DCP 3/3, Wi-Fi and three GPU
+      sweeps. Verified signed saved return and trial cleanup. Two SIO runtime-resume
+      timeouts are scoped in evidence.
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
