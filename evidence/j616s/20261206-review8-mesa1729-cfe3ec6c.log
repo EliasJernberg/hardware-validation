@@ -1,0 +1,7 @@
+J616s M4 Pro, T6040 / G16S B1. Fedora 45, Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge.
+Mesa #1729 exact overlay cfe3ec6c12259bbad45c0fedad9dc92762ef2fc8, cloud-build run 47543239516.
+The native Vulkan driver identified Borealis 26.3.0-devel with the exact Git suffix. Gallium GLES 3.2 headless RGBA8 FBO readback returned (64, 128, 191, 255).
+Zero new GPU or DART faults, SELinux Enforcing and zero failed units. Userspace overlay removed without reboot.
+Scope is a non-G18 native regression control. This machine cannot exercise the paired Linux feature bit 52 on G18.
+https://github.com/aurora-silicon/mesa/pull/1729#issuecomment-7441643005
+https://github.com/aurora-silicon/cloud-build/actions/runs/47543239516
