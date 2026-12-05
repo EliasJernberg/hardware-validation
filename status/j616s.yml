@@ -249,11 +249,11 @@ features:
   jpeg:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-nightly-20261206.2-b19.log
-    kernel: f5f6446c0265
-    note: Published Nightly .2 with Aura b19 reproduced both-engine JPEG hardware
-      decode pass 6/6, max error one in all Y/Cb/Cr planes and zero new faults. Earlier
-      hardware encode also passed.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-8f4ed479.log
+    kernel: 8f4ed4792bda
+    note: Exact published Edge both JPEG hardware engines passed all six decoded 4:2:0
+      and 4:2:2 pixel comparisons within a single level. Earlier hardware encode remains
+      verified.
     state: working
   kbd-backlight:
     aura: 1.0.0b19
