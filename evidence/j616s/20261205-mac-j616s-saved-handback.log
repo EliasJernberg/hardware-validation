@@ -18,3 +18,10 @@ Saved boot-ctxr.bin SHA-256 ad5c4a5bd3ce762ce3ce6beedc97c3eca96340da9cd260900743
 Enforcing, 0 failed units, root rw, USB4 peer present, 0 current-boot Btrfs/NVMe error lines in the scoped journal check.
 2.0 GiB free on /boot, 177 MiB on the ESP. Read-only lease released at 19:49:08 AEDT.
 Picker result: https://github.com/aurora-silicon/apfs/issues/1#issuecomment-7435162184
+
+2026-12-05 22:57 AEDT, independent saved-boot recovery verification after the guarded GPU trial.
+Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge, original Aura 1.0.0b19 Stage 2 and running stub 26.6.2.
+Running kernel matched the saved GRUB kernel and selector. boot_success=1 and next_entry empty.
+Saved boot-ctxr.bin and boot.bin matched their pre-trial SHA-256 values. Trial marker, EFI, BLS, Image, initramfs and module files were absent.
+SELinux Enforcing, zero failed units, root rw, GDM and speakerguardd-v2 active, USB4 peer present and zero scoped Btrfs/NVMe error lines in this boot.
+The independent J616s lease was released after verification.
