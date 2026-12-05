@@ -65,3 +65,13 @@ Dec 06 03:47:37 k114s kernel: pcieport 0003:02:00.0: of_irq_parse_pci: failed wi
 Dec 06 03:47:37 k114s kernel: snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
 Dec 06 03:47:37 k114s kernel: nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
 Dec 06 03:47:38 k114s kernel:  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile
+
+Source and target coverage checked on 2026-12-06.
+Combined source 56f34c4c8016544994b077da7cc4edd6317fb577 contains all four reviewed heads cited below.
+Linux #4558 47d5d77f6c397b24995140fcb74d36d81e8b2423 keeps its feature-bit logic, parameter and UAPI in the combined tree. There are independent G18 job-lifetime and host-runner additions. This G17 boot is a compute/render regression control. It did not read feature bit 52 on G18 or dispatch the paired Mesa G18 path.
+Linux #4559 e635b0ba5ed4aa15ee05f4ba19ca5b71ccec3f5e and #4561 4f77169e5b9e8bdb071b24ef66f029be1de45b87 have identical changed DT source blobs in the combined tree. The local AVE and ANE probes cover the controllers on this machine. The changed T602x and T6030 boards were outside these two boots.
+Linux #4533 940ce7acc2f71267f5e4d18f124e54c2d9df1e46 has all ten changed blobs identical in the combined tree. The logged local display state covers a bystander platform. It does not exercise the J604/J715 firmware 26.6.2 selection or panel-node mapping.
+https://github.com/aurora-silicon/linux/pull/4558#issuecomment-7441659702
+https://github.com/aurora-silicon/linux/pull/4559#issuecomment-7441660347
+https://github.com/aurora-silicon/linux/pull/4561#issuecomment-7441660874
+https://github.com/aurora-silicon/linux/pull/4533#issuecomment-7441661400
