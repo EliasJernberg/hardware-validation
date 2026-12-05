@@ -119,13 +119,16 @@ features:
     note: ctr/cbc/ecb(aes) apple-sio drivers registered, kernel self-tests passed
     state: working
   deep-sleep:
-    by: M1M2-DEEP
+    aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/3534#issuecomment-7416001962
+    evidence: https://github.com/aurora-silicon/linux/pull/4239#issuecomment-7434510323
     issue: https://github.com/aurora-silicon/linux/issues/2198
-    kernel: 7.3.0-aurora-m1m2t6n
-    note: '#3534 dea5e8b9 + J316s node: reset ~30 s after entry, notes 0x7a (commit
-      step 9), no wake; nightly 1675a623 offers mem_sleep=[s2idle] only'
+    kernel: 1675a62307d2
+    note: '#4239 538b824f + J316s DTS (Namespace 47478825844): dry-run (apple_sleep.deep=1)
+      and pm_test=platform 100% PASS (0.357s/0.102s, CPUs 0-9, SEP hwrng OK); real
+      commit (apple,sleep-tested) resets ~38-43s after rtcwake (PMU panic counter
+      reg 6002=1) on both Aura 1.0.0b19 and Aura main 231d59c1; saved EDGE 1675a623
+      offers mem_sleep=[s2idle] only'
     state: broken
   display:
     by: RyanTheTide
