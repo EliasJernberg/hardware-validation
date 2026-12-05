@@ -136,14 +136,17 @@ features:
       deep suspend can start.
     state: broken
   display:
-    aura: 1.0.0b19-g231d59c1
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-d0684a06-candidate.log
-    kernel: d0684a0604a0fc9a3cea3e0ee367b476d4196b11
-    note: Stub 27.2. Guarded prepublication Edge. eDP-1 at 3024x1986, DP-2 at 1920x1080,
-      all five DCPs bound, no handoff errors before suspend.
-    state: working
+    evidence: https://github.com/aurora-silicon/linux/issues/4453
+    issue: https://github.com/aurora-silicon/linux/issues/4453
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. Internal eDP and DP-2 active. On eDP, 32/32 atomic commits passed.
+      Opaque AR24 passed; advertised XR24/XB24 incorrectly let the X byte control
+      blending (0, 255, mixed produced distinct CRCs). GDM and saved kernel restored,
+      0 kernel errors, AVCs or failed units during the qualified row.
+    state: partial
   display-audio:
     aura: 1.0.0b19
     date: '2026-12-05'
