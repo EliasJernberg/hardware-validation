@@ -1,0 +1,11 @@
+2026-12-06 AEDT, MacBook Pro 16-inch M4 Pro (J616s).
+Released Edge e8fed796ab67f64e9772bd8cf44c296e3513d2fa, kernel 7.3.0-e8fed796ab67-47541471300.1-aurora-edge.
+Boot 732fce82-bd62-451e-aec0-c681eed155e1, Aura 1.0.0b19, U-Boot 2026.07-g5c0d5fe1a222.
+Guarded one-shot with both matching J616s DTBs and the saved default command line. The nine public assets matched the signed hosted artifact by size and SHA-256.
+
+Stock ProRes: encoder stop with queued and delayed CAPTURE both delivered empty LAST and EOS. Decoder first pass sequences 0 and 1, second pass restarted at 0. 3/3 checks passed and zero failures.
+H16G ANE: matched 16/16 top-1 classifications against the CPU reference. Host EXECUTE p50 0.279 ms, p90 0.280 ms. No scoped ANE/DART/AVC events. SELinux Enforcing, zero failed units.
+Native scaler: two NV12 1920x1080 to 1280x720 frames, 2,764,800 output bytes, 45.712649 dB versus Lanczos and 8.194100 dB versus crop. No new driver journal entries.
+Stockholm NFC: apple-stockholm bound at SPMI 7-09, compatible apple,stockholm-nci. NCI 1.0, firmware 41010160, zero RF interfaces, controller parked off.
+
+Signed saved Nightly .2 f5f6446c0265/Aura 1.0.0b19 returned on boot 43e24be5-7f99-42ee-aaf8-25e82c31f5b6. Saved GRUB and both Stage 2 hashes matched, boot_success=1, next_entry empty, trial files removed. GDM and SpeakerGuard v2 active, SELinux Enforcing, zero failed units and all five Btrfs counters zero. Keyboard backlight 0 and Mutter mode 3 verified.
