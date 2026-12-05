@@ -1,0 +1,6 @@
+Batch27 b1b73a2d96391c59322820c74be189b6995beeee has all six exact reviewed commits as ancestors: Linux #4566 d6b2fef2, #4567 aea75301, #4568 52cdf466, #4569 28f033ec, #4570 aed5b6f5 and #4571 9f7f3964.
+Linux #4569 matches all three changed blobs. Both PCI device and bus rescan writes returned EOPNOTSUPP on K114s Centauri and J700 MT7932 with the expected bridge message. J616s did not write rescan.
+The #4566 GPU production files and #4571 ATC production file match byte for byte. The combined tree separately updates their host-test registration. The logs record no new GPU faults but have no gpubench workload results, and no targeted ATC parent-selection readback.
+The three DCP changes share dcp.c in the batch. The code retains the one RTKit idle request, link rate/lane reset on DPTX connect, and 180 Hz notifications on announce and connect. Native logs show internal-panel and external-display deployment controls. They do not capture a refused RTKit idle, stale-rate edge or 180 Hz transition. J700's rtc0 wake counter did not verify the PMU name or rtcwake return code.
+https://github.com/aurora-silicon/linux/pull/4569#issuecomment-7442571053
+https://github.com/aurora-silicon/hardware-validation/commit/fe16dde
