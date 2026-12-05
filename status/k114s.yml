@@ -256,14 +256,15 @@ features:
     state: untested
   hdr:
     aura: 1.0.0b19
-    date: '2026-12-05'
+    by: MAC-K114S
+    date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-msi-tunnel-hdr.log
     issue: https://github.com/aurora-silicon/linux/issues/4471
-    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
-    note: Saved default internal OLED HDR renders correctly in the same desktop. The
-      external MSI over the Thunderbolt DP tunnel clips highlights and shifts saturated
-      colors in HDR at 2560x1440 280 Hz. Driver selects 10-bit full-range BT.2020
-      RGB PQ. Same-monitor native DP and macOS comparisons remain due.
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Internal OLED HDR passed the saved same-desktop control. MSI at tunneled
+      2560x1440 280 Hz clipped highlights and shifted colors despite selected 10-bit
+      full-range BT.2020 RGB PQ. Saved 00:25 check reproduced DP2X admission -ENODEV
+      on MSI DP-6. Paired candidate and native DP visual controls remain open. https://github.com/aurora-silicon/linux/pull/4475#issuecomment-7438736478
     state: partial
   headphones:
     by: RyanTheTide
