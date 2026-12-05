@@ -1,0 +1,114 @@
+# j700 bench-gpu (lane NEO-GREEN): Geekbench 6.7.1 OpenCL + Vulkan on the default Fedora 45 Testing userland
+## OpenCL
+ 10:42:29 up  1:12,  2 users,  load average: 0.64, 0.81, 0.53
+0 0 1
+host=neo kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge profile=balanced mesa-aurora-libOpenCL-26.3.0-40.fc45.aurora.aarch64 mesa-aurora-dri-drivers-26.3.0-40.fc45.aurora.aarch64 date=2026-12-06T10:42:29+11:00
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+
+System Information
+  Operating System              Aurora Fedora Remix 45
+  Kernel                        Linux 7.3.0-f5f6446c0265-47515862135.1-aurora-edge aarch64
+  Model                         Apple Inc. MacBook Neo
+  Motherboard                   Apple Inc. J700
+
+CPU Information
+  Name                          ARMv8
+  Topology                      1 Processor, 6 Cores
+  Identifier                    ARM implementer 97 architecture 8 variant 1 part 97 revision 1
+  Base Frequency                4.04 GHz
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm sme-i8i32 sme-f32f32 sme2
+
+Memory Information
+  Size                          7.29 GB
+
+OpenCL Information
+  Platform Vendor               Mesa/X.org
+  Platform Name                 rusticl
+  Device Vendor                 Apple
+  Device Name                   Apple A18 Pro (G17P B1)
+  Device Driver Version         26.3 .0-devel (git-932669a560)
+  Maximum Frequency             1470 MHz
+  Compute Units                 5
+  Device Memory                 7.29 GB
+
+
+OpenCL
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v6/compute/7005476
+
+Visit the following link and add this result to your profile:
+
+  https://browser.geekbench.com/v6/compute/7005476/claim?key=661439
+
+
+## Vulkan
+host=neo kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge profile=balanced mesa-aurora-vulkan-drivers-26.3.0-40.fc45.aurora.aarch64 memlock=4194304 date=2026-12-06T10:44:52+11:00
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+
+System Information
+  Operating System              Aurora Fedora Remix 45
+  Kernel                        Linux 7.3.0-f5f6446c0265-47515862135.1-aurora-edge aarch64
+  Model                         Apple Inc. MacBook Neo
+  Motherboard                   Apple Inc. J700
+
+CPU Information
+  Name                          ARMv8
+  Topology                      1 Processor, 6 Cores
+  Identifier                    ARM implementer 97 architecture 8 variant 1 part 97 revision 1
+  Base Frequency                4.04 GHz
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm sme-i8i32 sme-f32f32 sme2
+
+Memory Information
+  Size                          7.29 GB
+
+Vulkan Information
+  Device Name                   Apple A18 Pro (G17P B1)
+
+
+Vulkan
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v6/compute/7005479
+
+Visit the following link and add this result to your profile:
+
+  https://browser.geekbench.com/v6/compute/7005479/claim?key=501649
+
+
+## kernel GPU log during the runs
+gpu kmsg lines: 0
