@@ -339,6 +339,18 @@ features:
       SYNC, PROT_MTE stg/ldg granule readback exact (5/9), matching-tag RW OK, mismatched-tag
       deref raises SIGSEGV (SEGV_MTESERR)'
     state: working
+  nfc:
+    aura: 1.0.0b19
+    by: MAC-K114S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/issues/4112#issuecomment-7438696822
+    issue: https://github.com/aurora-silicon/linux/issues/4112
+    kernel: 1675a62307d2
+    note: 'K114S macOS I/O Registry enumerates Stockholm at aop-spmi0 address 0x09.
+      Saved Linux SPMI controller disabled, NFC child absent, no driver binding and
+      no NCI device. Published corrective f5f6446c DTB with #4486 still lacks the
+      child. T6050 DT enablement tracked in #4112.'
+    state: broken
   notch:
     aura: 1.0.0b19
     by: RyanTheTide
