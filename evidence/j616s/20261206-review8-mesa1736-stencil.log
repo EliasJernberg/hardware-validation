@@ -1,0 +1,7 @@
+J616s M4 Pro, G16S B1 AGX3, kernel 7.3.0-1675a62307d2.
+Mesa #1736 exact ce539e13a404df78cd737bf4671b828dfb9ce86f. Focused stencil-only dynamic rendering, process-scoped ICD overlay, no reboot.
+ICD hash ed164ac2227d210f1b7b0a6b3ddf8eacc9b889d067e30231534f395a342a8c69, build ID 0e27a4ff53876dddcad8bacd38c338fdc499e6d7.
+VK_FORMAT_S8_UINT with no depth attachment. Four cases repeated three times: clear and store, load and persist, dead store followed by overwriting clear, and suspend/resume with stencil reload and store.
+All 12 runs passed with all 4096 pixels exact. Ten short-lived clients passed. Zero new GPU faults and system failures. The private overlay was cleaned up.
+https://github.com/aurora-silicon/mesa/pull/1736#issuecomment-7441884644
+https://github.com/aurora-silicon/cloud-build/actions/runs/47545634900
