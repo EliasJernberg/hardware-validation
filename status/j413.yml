@@ -199,11 +199,11 @@ features:
     note: no external monitor attached at sweep time; needs a USB-C/TB monitor (hands)
     state: untested
   gpu:
-    aura: 1.0.0b19
+    aura: dev-90b2157ae49d
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/mesa/pull/1670
-    kernel: 1675a62307d2
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-published-edge-43600d85.log
+    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
     note: 'Borealis G14G B0 (fw 27.2): default Mesa 36623c0a4a + aurora-wip e6a50dbbb870
       + mesa#1655/#1668/#1670 gpubench VK/GL, border/minLod cache, GB6 Vulkan, and
       stress PASS, 0 GPU faults Historical same-J413 Geekbench 6.7.1 pair: native
@@ -211,7 +211,11 @@ features:
       fleet85 Vulkan 17940 (https://browser.geekbench.com/v6/compute/6987894). Mesa
       #1655 403e249f feature diff on 5998f9a1: corrected guard-chain A/B reports unchanged
       FAST-16 instruction count and 221 compute CTS passes, zero failures and four
-      unsupported. See https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7433391705'
+      unsupported. See https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7433391705
+      Prior evidence: https://github.com/aurora-silicon/mesa/pull/1670. Released Edge
+      43600d85f386 plus development Aura dev-90b2157ae49d passed all three glmark2
+      samples on G14G B0 (3597, 3550, 3412), zero GPU errors. First fleet trial also
+      passed 3/3.'
     state: working
   headphones:
     by: RyanTheTide
