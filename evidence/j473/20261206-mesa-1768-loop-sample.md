@@ -1,0 +1,3 @@
+# Mesa #1768 loop texture-sample readback on J473
+
+Fedora 45 Cloud Build run [47576617587](https://github.com/aurora-silicon/cloud-build/actions/runs/47576617587) built Mesa `8be20a96aaebcade6b229a32261c1e921c33b4ef`. J473 (M2, G14G B0), running kernel `7.3.0-f5f6446c0265-47515862135.1-aurora-edge`, mapped the Borealis ICD and enumerated one device. Gallium GLES looped integer texture sampling with conditional continue and post-sample readback passed 16/16. Cleanup left SELinux Enforcing and zero failed units. [Native receipt](https://github.com/aurora-silicon/mesa/pull/1768#issuecomment-7446759892).
