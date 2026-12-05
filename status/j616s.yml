@@ -378,12 +378,13 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-b9462df5.log
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7440462632
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: b9462df52582
-    note: Signed Namespace main artifact boot 9808dd07, two named-PMU wakes and 20-second
-      delayed read, USB4 peer present. Zero SIO, DWC3 or cable errors in this setup.
-      Intermittent right DWC3 after wake remains open from signed B16.
+    kernel: fbafeabe9f58
+    note: 'Signed TEST-ROWS-B B19 boot 1d1d7795 with merged #4534 and byte-identical
+      ATC source. RTC1 1/2, right DWC3 392280000.usb core init and host recovery -110,
+      cable revalidation failed and next genpd_prepare aborted. This borrower run
+      used the plain J616s DTB in both variants. Signed saved restore verified.'
     state: partial
   scaler:
     aura: 1.0.0b19
