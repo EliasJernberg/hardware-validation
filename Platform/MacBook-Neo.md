@@ -10,7 +10,7 @@
 | On the 27.2 stub (stub + system firmware upgraded) | [⚠️](https://github.com/aurora-silicon/aurora-installer/pull/238) |
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | External display (USB-C/TB/HDMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-ext-display.log) |
-| Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ |
+| Audio over HDMI / DisplayPort (incl. multichannel) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-display-audio.txt) |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | Speakers (speakerguardd v2) | ⬜ |
@@ -55,7 +55,7 @@
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19558775) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [⚠️](https://browser.geekbench.com/v6/compute/7003192) |
 
-32 of 48 applicable cells working (0 not applicable).
+33 of 48 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
