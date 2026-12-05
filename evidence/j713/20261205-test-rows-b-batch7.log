@@ -1,0 +1,8 @@
+Date: 2026-12-05 (22:37-22:41 AEDT)
+Machine: MacBook Air 13" M4 (J713, T8132, G16G B0, Aura 1.0.0b19, sysfw 27.2, Fedora 45)
+Kernel: 7.3.0-trb-b7 (k-batch7 f2fe3bf7cd75 atop main babc3512cc05, guarded one-shot, t8132-j713.dtb 22cbaccaa001)
+Boot ID: 19b043bb (40s to SSH); restored to saved 7.3.0-1675a62307d2-47318133913.1-aurora-edge (boot_id=cdbc67e8), SELinux=Enforcing, failed=0, speakers silent.
+Results (0 oops/BUG/WARNING/SError/GPU/DART faults):
+- linux#4386 (93073c32700c) / #4495 (e5d091ebc881): eDP-1 2560x1664 + 2/2 rtc1 s2idle cycles (S2IDLE_SUCCESS 0->2 fail=0), POST-WAKE card1-eDP-1 enabled, post-wake gpubench-vk render.light 9,455 submits ok -> PASS (merged #4386).
+- linux#4488 (b44449985c8c): 3 Type-C tipd ports + partners (port0..2) + 2/2 s2idle -> PASS (merged).
+- linux#4492 (36ef9e917020) / #4467 (d0d95c9c5e42): accel0, nvme0n1, dwc3-apple, dockchannel-hid keyboard/multi-touch/actuator clean -> PASS.

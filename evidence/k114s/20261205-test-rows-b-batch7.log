@@ -1,0 +1,8 @@
+Date: 2026-12-05 (22:37-22:41 AEDT)
+Machine: MacBook Pro 14" M5 Pro (K114s, T6050, G17S B1, Aura 1.0.0b19, sysfw 27.2, Fedora 44)
+Kernel: 7.3.0-trb-b7 (k-batch7 f2fe3bf7cd75 atop main babc3512cc05, guarded one-shot, AES-disabled t6050-k114s.dtb e73474a74622)
+Boot ID: 051e072d (48s to SSH); restored to saved 7.3.0-1675a62307d2-47318133913.1-aurora-edge (boot_id=eee3aac5), SELinux=Enforcing, failed=0, speakers silent.
+Results (0 oops/BUG/WARNING/SError/GPU/DART faults):
+- linux#4488 (b44449985c8c): 4 Type-C tipd ports (port0..3 + 3 partners), TB5 domain0, acio DP tunnel dpin0 + USB4 PCIe-C tunnel (status 0x3, populated) -> PASS (merged).
+- linux#4386 (93073c32700c) / #4495 (e5d091ebc881): 4 displays (eDP-1 3024x1986, DP-2 1920x1080, DP-6 2560x1440, HDMI-A-2 1920x1080), dcp_fixed_hdmi_reconnect clean, gpubench-vk render.light d4 64,851 submits, compute.edge CRC 27c79e6d valid=true -> PASS.
+- linux#4492 (36ef9e917020) / #4467 (d0d95c9c5e42): accel0, nvme0n1, rtkit-helper Kiwi MTP, dockchannel-hid keyboard/multi-touch/actuator clean -> PASS.
