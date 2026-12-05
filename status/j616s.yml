@@ -202,11 +202,11 @@ features:
   hdr:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-display-camera.log
-    kernel: 1675a62307d2
-    note: Internal XDR on stub 26.6.2. GNOME BT.2100 enabled DCP EDR. At the saved
-      backlight (184), the two 1000-nit PQ input patches each raised the ALS by about
-      48 lux above black. The two SDR white controls raised it by about 7 lux.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
+    kernel: 4315aae31d3e
+    note: Guarded public Edge on stub 26.6.2. GNOME BT.2100 enabled internal DCP EDR.
+      Two PQ 1000 patches raised measured lux by 45.8 and 48.4 above black, versus
+      6.6 and 7.0 for SDR white.
     state: working
   headphones:
     by: RyanTheTide
