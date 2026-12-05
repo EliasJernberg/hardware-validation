@@ -1,0 +1,3 @@
+# Mesa #1785 Vulkan overlay smoke on J316s and J473
+
+J316s (G13S C0) and J473 (G14G B0) ran the Fedora 45 overlay of exact Mesa head `845e0d7865805008f1509d4283c600d9a3e91dde` from Cloud Build [47584180230](https://github.com/aurora-silicon/cloud-build/actions/runs/47584180230) on `7.3.0-f5f6446c0265-47515862135.1-aurora-edge` without reboot. Both passed Vulkan render and compute smoke with valid CRC `27c79e6d` and all 10 short clients. GPU error deltas and failed unit counts were zero, and SELinux remained Enforcing. This receipt covers runtime smoke. [Native receipt](https://github.com/aurora-silicon/mesa/pull/1785#issuecomment-7447912206).

@@ -1,0 +1,3 @@
+# Mesa #1780 Vulkan query preservation on J516s
+
+J516s (M3 Pro, G15S B1) compared exact Mesa head `e30e80254bb6ca971eb0ffcf4c62de4c362d1113` with merge base `65c9c7a781c79d387559fc2e044d68054294dfe2` on stock kernel `7.3.0-f3822` without reboot. Both arms passed two timestamp, mixed unavailable/ready and query-copy probes. Focused Vulkan query CTS recorded 18 passes, two unsupported cases and zero failures on each arm. Timestamped compute produced valid CRC `8cec83c8` with zero GPU faults. The host query stamps suite covers recovery-victim status accumulation. [Paired native receipt](https://github.com/aurora-silicon/mesa/pull/1780#issuecomment-7447901632).
