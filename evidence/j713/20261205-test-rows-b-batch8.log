@@ -1,0 +1,8 @@
+Date: 2026-12-05 (22:56-23:01 AEDT)
+Machine: MacBook Air 13" M4 (J713, T8132, G16G B0, Aura 1.0.0b19, sysfw 27.2, Fedora 45)
+Kernel: 7.3.0-trb-b8 (k-batch8 21529f5aec8d atop main 5fee50e3691d, guarded one-shot, t8132-j713.dtb 22cbaccaa001)
+Boot ID: ed62e1f4 (41s to SSH); restored to saved 7.3.0-1675a62307d2-47318133913.1-aurora-edge (boot_id=fca1ec5e), SELinux=Enforcing, failed=0, speakers silent.
+Results (0 oops/BUG/WARNING/SError/GPU/DART faults):
+- linux#4503 (86ffe1e080a7) / #4497 (574954f94efc): gpubench-vk render.heavy d4 100.33 Gpix/s, compute.edge d4 4,072.55 Mpix/s CRC 27c79e6d valid=true, 10/10 short-lived VK clients, 3x SIGKILL POST_SIGKILL_BO_DEFER_VERIFY=PASS -> PASS.
+- linux#4446 (34a52b9f863d): # CONFIG_DEBUG_PREEMPT is not set verified + 2/2 rtc1 s2idle (S2IDLE_SUCCESS 0->2 fail=0) + post-wake render.light 9,810 submits ok -> PASS.
+- linux#4500 (b0da14a31bcc) / #4498 (2d888a6e0d22) / #4501 (becfc13a5599): eDP-1 2560x1664 + 2/2 s2idle clean -> PASS.

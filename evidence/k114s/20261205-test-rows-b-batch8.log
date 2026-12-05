@@ -1,0 +1,9 @@
+Date: 2026-12-05 (23:02-23:07 AEDT)
+Machine: MacBook Pro 14" M5 Pro (K114s, T6050, G17S B1, Aura 1.0.0b19, sysfw 27.2, Fedora 44)
+Kernel: 7.3.0-trb-b8 (k-batch8 21529f5aec8d atop main 5fee50e3691d, guarded one-shot, AES-disabled t6050-k114s.dtb 0a8a0797ac3d)
+Boot ID: d9a0533f (66s to SSH); restored to saved 7.3.0-1675a62307d2-47318133913.1-aurora-edge (boot_id=4948fe18), SELinux=Enforcing, failed=0, speakers silent.
+Results (0 oops/BUG/WARNING/SError/GPU/DART faults):
+- linux#4501 (becfc13a5599): 4 displays up (eDP-1 3024x1986, DP-2 1920x1080, DP-6 2560x1440, HDMI-A-2 1920x1080), external 302e00000.dcp mode_set_gated 2560x1440@280 Hz DSC=NO VRR=NO link:1 -> PASS (merged).
+- linux#4503 (86ffe1e080a7) / #4497 (574954f94efc): gpubench-vk render.light d4 65,864 submits, render.heavy 3.58 Gpix/s, compute.edge CRC 27c79e6d valid=true, 10/10 short-lived VK clients, 3x SIGKILL drop_mappings_now + bo_defer drain POST_SIGKILL_BO_DEFER_VERIFY=PASS -> PASS.
+- linux#4446 (34a52b9f863d): # CONFIG_DEBUG_PREEMPT is not set verified -> PASS.
+- linux#4500 (b0da14a31bcc) / #4498 (2d888a6e0d22): 4-display DCP regression clean -> PASS.
