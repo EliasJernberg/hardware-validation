@@ -83,12 +83,12 @@ features:
   camera:
     aura: 1.0.0b19
     by: MAC-K114S
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7438053164
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Saved FaceTime HD v4l2 streamed 90/90 NV12 1920x1080 frames to /dev/null.
-      Guarded batch9 0745b02ad22c/Aura b19 also passed 90/90 frames. Images were discarded
-      at capture.
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7438496796
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: Corrective signed main kernel with release Aura and matched K114S DTB produced
+      90/90 NV12 camera frames, correct indicator plane lifecycle and zero failed
+      units.
     state: working
   center-stage:
     aura: 1.0.0b19
