@@ -212,9 +212,13 @@ features:
       monitor on the HDMI port
     state: untested
   hdr:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: needs an HDR row (GNOME HDR on, PQ content, eyes on the panel)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-hdr.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. Stock BT.2100 toggled output_edr 0→1→0; GTK queued PQ 594/700
+      but greeter ALS varied by less than 0.21 lux. Need an active desktop optical
+      row.
     state: untested
   headphones:
     by: RyanTheTide
