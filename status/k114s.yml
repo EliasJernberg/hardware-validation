@@ -39,11 +39,13 @@ features:
     aura: 1.0.0b19
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/compute/7003602
-    issue: https://github.com/aurora-silicon/fedora-aurora/issues/636
+    issue: https://github.com/aurora-silicon/hardware-validation/issues/5
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: 'Stub 27.2. Signed Fedora Mesa -39 d1c183b2: Vulkan 8/8 and Rusticl verified
       2,097,152 values on Apple M5 Pro. OpenCL Geekbench stopped after scratch-using
-      batches were dropped. Distro retest needs Mesa #1658 and #1659. See evidence/k114s/20261205-mac-k114s-signed-mesa.log.'
+      batches were dropped. Fedora #637 closes the ICD dependency issue #636. Signed
+      Mesa #1658/#1659 pin and default Vulkan/OpenCL retest tracked in hardware-validation
+      #5. See evidence/k114s/20261205-mac-k114s-signed-mesa.log.'
     state: partial
   bluetooth:
     aura: 1.0.0b19
