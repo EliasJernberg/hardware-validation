@@ -54,7 +54,11 @@ features:
       and DTBs: repeated 16/16 verified gpubench rows, no GPU faults or AVCs. Geometry
       1080p median of run medians 1027.0 to 550.7 µs (1.86×); GPU gap 261.2/267.8
       to -24.2/-15.2 µs. CTS 69 Pass, 24 NotSupported, zero failures. Saved boot restored.
-      https://github.com/aurora-silicon/linux/pull/4399#issuecomment-7432790556'
+      https://github.com/aurora-silicon/linux/pull/4399#issuecomment-7432790556 Independent
+      signed 1dfc2777a114 submit trial advertised and registered the VM-status mirror,
+      16/16 gpubench CRCs, 69 CTS Pass and 24 NotSupported, zero GPU faults/AVCs.
+      Triangle submit CPU 24.7/25.0 to 23.4/24.5 µs on the same Image and DTBs, a
+      small change over two runs. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7433102786'
     state: working
   bluetooth:
     aura: 1.0.0b19
