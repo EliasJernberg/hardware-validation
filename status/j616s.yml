@@ -90,12 +90,11 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-3930-b25.log
-    kernel: d43aff9f0dcd
-    note: 'Signed B25 with both reviewed #3930 ISP blobs and matching J616s DTBs.
-      Native 1080p NV12 12/12 on boot df009133, 19x17 8-bit grid, in-stream colour-shading
-      preparation then successful tuning upload, zero ISP errors and verified saved
-      return.'
+    evidence: https://github.com/aurora-silicon/linux/pull/3930#issuecomment-7444313279
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: Native /dev/video0 streamed 12/12 1920×1080 NV12 frames. Same-stream NVM
+      colour shading preparation preceded tuning upload. 19×17 8-bit per-module LSC
+      and zero scoped ISP errors. Attended image comparison pending.
     state: working
   center-stage:
     aura: 1.0.0b19
