@@ -1,0 +1,22 @@
+# TEST-ROWS-B linux-batch36 Manifest
+# Generated: 2026-12-06T08:06:15+11:00
+# Worktree:  /Volumes/AuroraS500/work/linux/TEST-ROWS-B/linux-batch36
+# Base:      aurora/main 19eec4768e0588b418ad37a1c8fb7ee0f33ce335
+# Final HEAD: 80c5986f04be2aef77dfa86c2ed8a629cedfe5bb
+# Included:  5 PRs (4603 4611 4610 4607 4365)
+# Skipped:   0 PRs
+
+MAIN_SHA=19eec4768e0588b418ad37a1c8fb7ee0f33ce335
+FINAL_HEAD=80c5986f04be2aef77dfa86c2ed8a629cedfe5bb
+
+## Included PRs (merge order)
+1. PR #4603 | state OPEN | head 41d1c0821abf595408ee071055370f4ae4ca135f | mb cfdb5cb8f634 | merge 8656e50c290d | blobs 6/6 | drm/asahi: g17: avoid quadratic scope traversal and bound chain walks in sync input
+2. PR #4611 | state OPEN | head daddb32255d8fb4ac44ea0cb92136001f172423d | mb 1cf9a4666093 | merge 2f9142efd474 | blobs 0/1 | drm/asahi: g17: tag PublicationBatch overflow entries by owner
+3. PR #4610 | state OPEN | head 74313980955b0ec0c6e18da76970dacff034e4f0 | mb c3a7dae64087 | merge 6f2d91dfc755 | blobs 8/8 | apple: kunit: fix iomem casts, macro expansion, and stack frames
+4. PR #4607 | state OPEN | head a5f6725fad07ea053505d691283a5f72094307ed | mb 9ee491af9d27 | merge 3a3c8a82d91c | blobs 6/6 | arm64: dts: apple: fix APCIE DART power domains, die-1 AVD domain and unit addresses
+5. PR #4365 | state OPEN | head 7a02897b3c9eed32c61b96049dde874d1225fae6 | mb 03e250c8a1d3 | merge 80c5986f04be | blobs 1/1 | arm64: dts: apple: t8142-j704: Wire nub-spmi0's interrupt and the PMU RTC
+
+## Scan Notes
+- PR #4608 (f8536b1f5172) & #4612 (97a6591ec83c): active CHANGES_REQUESTED by RyanTheTide & aurora-silicon-review (skipped)
+- PR #4192 (2de1fa8d684e): MERGEABLE, still awaiting approval (skipped)
+- No open PRs >= #4613 at scan time
