@@ -4,11 +4,10 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-saved-nightly2-media.log
-    kernel: f5f6446c0265
-    note: 'Released Nightly .2 saved boot 55e4e383, stock H16G MobileNet /dev/accel/accel0:
-      16/16 top-1, host EXECUTE p50/p90 0.286/0.291 ms, no scoped ANE, DART or AVC
-      errors.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7-prores-ane-scaler-nfc.log
+    kernel: 060733e7bbc7
+    note: Released Edge boot 5d862349, stock H16G MobileNet via accel0. Top-1 matched
+      16/16. Host EXECUTE p50/p90 0.286/0.289 ms. Zero scoped ANE, DART or AVC errors.
     state: working
   av1:
     aura: 1.0.0b19
