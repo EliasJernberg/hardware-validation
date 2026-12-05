@@ -536,7 +536,7 @@ features:
     issue: https://github.com/aurora-silicon/linux/issues/4405
     kernel: 43600d85f386
     note: Published Edge passed fixed and live timing controls. The 90/72 Hz matched
-      120 Hz blocks still completed at 12.477–12.531 ms. Independent adaptive panel
+      120 Hz blocks still completed at 12.476–12.531 ms. Independent adaptive panel
       timing is pending.
     state: partial
   wifi:
