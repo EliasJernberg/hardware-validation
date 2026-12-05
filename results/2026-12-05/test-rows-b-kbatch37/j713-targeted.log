@@ -1,0 +1,54 @@
+=== BATCH37 TARGETED (j713) ===
+UNAME=7.3.0-trb-b37
+MODEL=Apple MacBook Air (13-inch, M4, 2025)
+BOOT_ID=3883e9ca-d11e-4e76-a882-488ec2e841b2
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4614 wifi iftype_data / endian / mask truncation ---
+wld0             UP             06:3a:e9:c8:48:ca <BROADCAST,MULTICAST,UP,LOWER_UP> 
+phy#0
+	Interface wld0
+		ifindex 2
+		wdev 0x1
+		addr 06:3a:e9:c8:48:ca
+		ssid WiFiOnNeoGoBrr
+		type managed
+		channel 149 (5745 MHz), width: 40 MHz, center1: 5755 MHz
+		txpower 31.00 dBm
+WIFI_IFACE=wld0
+IW_LINK:
+Connected to d2:21:f9:43:59:ed (on wld0)
+	SSID: WiFiOnNeoGoBrr
+	freq: 5745.0
+	RX: 796275 bytes (3806 packets)
+	TX: 61759 bytes (317 packets)
+	signal: -55 dBm
+	rx bitrate: 270.0 MBit/s
+	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2
+	bss flags: 
+	dtim period: 3
+	beacon int: 100
+IW_SCAN_BSS_COUNT=1
+IW_PHY_HE_EHT_LINES=7
+[    4.093092] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    4.183385] usbcore: registered new interface driver brcmfmac
+[    4.183677] brcmfmac 0000:01:00.0: enabling device (0000 -> 0002)
+[    4.196808] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac4388c2-pcie for chip BCM4388/6
+[    5.603256] brcmfmac 0000:01:00.0: Using 41-bit DMA addresses
+[    5.612251] brcmfmac 0000:01:00.0: using bidirectional receive DMA
+[    5.754630] brcmfmac: brcmf_c_process_txcap_blob: TxCap blob found, loading
+[    5.757023] brcmfmac: brcmf_c_process_cal_blob: Calibration blob provided by platform, loading
+[    5.773224] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4388/6 wl0: Aug 26 2026 05:28:29 version 23.10.1042.0.41.51.242 FWID 01-ba1b359c
+[    6.197281] brcmfmac 0000:01:00.0 wld0: renamed from wlan0
+[   11.178130] brcmfmac: brcmf_cfg80211_update_country: country AU set in firmware (AU rev 0)
+--- GPU sanity (gpubench-vk) ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":128.5347,"p5":128.1789,"p95":128.7863,"n":5,"samples":[128.7996,128.5347,128.7333,128.3368,128.1394]},"latency_us":{"unit":"us","better":"lower","median":121.196,"p5":114.403,"p95":165.8735,"n":9727},"submit_cpu_us":{"unit":"us","better":"lower","median":8.686,"p5":8.333,"p95":12.375,"n":9727},"record_cpu_us":{"unit":"us","better":"lower","median":2.083,"p5":2.041,"p95":2.7917,"n":9727},"gpu_us":{"unit":"us","better":"lower","median":11.5,"p5":10.25,"p95":12.292,"n":5770},"gpu_gap_us":{"unit":"us","better":"lower","median":112.333,"p5":105.9164,"p95":167.4395,"n":5770},"us_per_submit_timed":{"unit":"us","better":"lower","median":129.8701,"p5":129.8701,"p95":130.1745,"n":3,"samples":[130.2083,129.8701,129.8701]}},"counts":{"submits":9727},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":70.7214,"p5":70.6534,"p95":70.7374,"n":5,"samples":[70.7414,70.6414,70.7214,70.7214,70.7014]},"latency_us":{"unit":"us","better":"lower","median":278.202,"p5":169.481,"p95":383.8172,"n":17679},"submit_cpu_us":{"unit":"us","better":"lower","median":5.142,"p5":3.25,"p95":10.5171,"n":17679},"record_cpu_us":{"unit":"us","better":"lower","median":2.542,"p5":2.208,"p95":2.792,"n":17679},"gpu_us":{"unit":"us","better":"lower","median":18.459,"p5":11.166,"p95":24.125,"n":10561},"gpu_gap_us":{"unit":"us","better":"lower","median":3.333,"p5":2.25,"p95":172.25,"n":10561},"us_per_submit_timed":{"unit":"us","better":"lower","median":71.0227,"p5":70.9502,"p95":71.0773,"n":3,"samples":[71.0833,71.0227,70.9421]}},"counts":{"submits":17679},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":505.0505,"p5":505.0505,"p95":505.0505,"n":5,"samples":[505.0505,505.0505,505.0505,505.0505,505.0505]},"latency_us":{"unit":"us","better":"lower","median":2017.754,"p5":1923.2173,"p95":2113.274,"n":2475},"submit_cpu_us":{"unit":"us","better":"lower","median":8.708,"p5":7.875,"p95":10.083,"n":2475},"record_cpu_us":{"unit":"us","better":"lower","median":1.291,"p5":1.209,"p95":1.334,"n":2475},"gpu_us":{"unit":"us","better":"lower","median":502.25,"p5":495.752,"p95":509.581,"n":1482},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.25,"p95":6.917,"n":1482},"us_per_submit_timed":{"unit":"us","better":"lower","median":506.0729,"p5":505.1527,"p95":506.9967,"n":3,"samples":[506.0729,505.0505,507.0994]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4105.728,"p5":4105.728,"p95":4105.728,"n":5,"samples":[4105.728,4105.728,4105.728,4105.728,4105.728]}},"counts":{"submits":2475},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+DMESG_FAULT_DELTA=0
+--- 2x RTC s2idle ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+--- kernel err summary ---
+[    2.056224] aurora kernel: apple-dcp 30ae00000.dcp: AFK[ep:20]: failed to extract init props: -2
+[    2.081973] aurora kernel: apple-dcp 30ae00000.dcp: unsupported DFB layout 2560x1664 format=0x62336138 compression=3 (-22)
+=== BATCH37 TARGETED DONE (j713) ===

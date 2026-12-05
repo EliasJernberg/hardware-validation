@@ -1,0 +1,21 @@
+# TEST-ROWS-B linux-batch37 Manifest
+# Generated: 2026-12-06T08:19:39+11:00
+# Worktree:  /Volumes/AuroraS500/work/linux/TEST-ROWS-B/linux-batch37
+# Base:      aurora/main d9a453c8f11dc93ab343cb532a2da45ae08446f4
+# Final HEAD: f2bc127fb7fe30ce0267085143ca66136c81a33e
+# Included:  1 PRs (4614)
+# Skipped:   0 PRs
+
+MAIN_SHA=d9a453c8f11dc93ab343cb532a2da45ae08446f4
+FINAL_HEAD=f2bc127fb7fe30ce0267085143ca66136c81a33e
+
+## Included PRs (merge order)
+1. PR #4614 | state OPEN | head 224101b7ae50da5db079f0813879a6a400fce25f | mb 19eec4768e05 | merge f2bc127fb7fe | blobs 6/6 | wifi, arm64: fix iftype_data, endian, mask truncation, and macro expansion
+
+## Scan Notes
+- PR #4608 (adf40c073fc1): re-pushed & aurora-silicon-review APPROVED@HEAD, but still active CHANGES_REQUESTED by RyanTheTide@f8536b1f (skipped)
+- PR #4612 (97a6591ec83c): active CHANGES_REQUESTED by RyanTheTide & aurora-silicon-review (skipped)
+- PR #4613 (b4f3e6b62fac): active CHANGES_REQUESTED by aurora-silicon-review (skipped)
+- PR #4192 (2de1fa8d684e): MERGEABLE, still awaiting approval (skipped)
+- PR #3701 (b6ad82398efd) & #3721 (98cef721f703): still CONFLICTING (not rebased)
+- No open PRs >= #4615 at scan time
