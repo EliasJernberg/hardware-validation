@@ -14,12 +14,11 @@ features:
     by: MAC-J616S
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/linux/issues/4598#issuecomment-7444395293
-    issue: https://github.com/aurora-silicon/linux/issues/4598
     kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
-    note: Original Board Sync I420-only GStreamer 1.28.9 v4l2slav1dec returned 60/60
-      byte-identical frames on signed Edge boot e28c0258. Zero scoped AVD/IOMMU errors.
-      Same-boot width/height-constrained I420 caps stop before preroll and remain
-      tracked in issue.
+    note: 'Signed Edge e28c0258 stock GStreamer 1.28.9 v4l2slav1dec decoded 60/60
+      byte-identical frames using the original I420-only pipeline, with zero scoped
+      AVD/IOMMU errors. Closed #4598 traced the explicit-size failure to coded versus
+      visible caps. Adding videoscale passed on saved Nightly .2.'
     state: working
   battery:
     aura: 1.0.0b19
