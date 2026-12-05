@@ -71,14 +71,14 @@ features:
   cam-privacy-led:
     aura: 1.0.0b19
     by: MAC-K114S
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7438053164
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7438496796
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: 0745b02ad22ca4fa65459bf6d0194c110c62e70a
-    note: 'Guarded batch9 with merged #4448 and matching DTB: ISP pointed at internal
-      DCP surface 3. During 90/90 NV12 frames, the 48x48 AR24 indicator plane remained
-      active for 5.42 s and cleared at stream close. The published 43600d85 Nightly
-      predates the wiring. Physical illumination and extinction remain unverified.'
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: 'Corrective signed main with merged #4448: ISP points to internal DCP surface
+      3. During 90/90 NV12 frames, the indicator plane was active for 5.54 s, present
+      in 47 of 53 samples and cleared at stream close. Physical visibility remains
+      unverified.'
     state: partial
   camera:
     aura: 1.0.0b19
