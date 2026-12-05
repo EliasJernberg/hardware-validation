@@ -190,14 +190,17 @@ features:
       GPU workload in latest readback.
     state: partial
   ext-display:
-    aura: dev-90b2157ae49d
+    aura: 1.0.0b19
     by: MAC-K114S
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge-43600d85.log
-    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
-    note: Apple DCP DP-2 1920x1080 and tunneled DP-6 2560x1440 enabled before and
-      after PMU RTC s2idle. Nouveau added a third external output on the EG02. Native
-      HDMI remains untested.
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/e228380389/main/evidence/k114s/20261205-test-rows-b-batch16.log
+    kernel: cd055ff9b0e5ee4deaf9e8f02fec97da499e5723
+    note: 'Batch16 awake control: internal eDP and Apple DCP DP-2 1920x1080 and tunneled
+      DP-6 2560x1440 were enabled. Card2 HDMI-A-2 also reported connected and enabled.
+      Native chassis HDMI remains unverified. Released Edge 43600d85f386/dev-90b2157ae49d
+      previously verified both Apple DCP external outputs before and after PMU RTC
+      s2idle. Batch16 has three #4520 changed files with additional integrated changes
+      and is a runtime control.'
     state: working
   ext-display-max:
     by: RyanTheTide
