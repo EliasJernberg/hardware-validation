@@ -367,11 +367,11 @@ features:
   s2idle:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
-    kernel: 43600d85f386
-    note: Published Edge named apple-pmu RTC rtc1 wake passed in the same boot, success
-      +1 fail +0. USB4 returned and no right DWC3 reset or cable revalidation failure
-      appeared in the scoped wake log.
+    evidence: https://github.com/aurora-silicon/linux/pull/4490#issuecomment-7437947741
+    kernel: 1675a62307d2
+    note: 'TEST-ROWS-B verified two RTC s2idle wakes with merged #4490 DTB from ee14210628da
+      on signed 1675a623. AOP and eDP healthy after wake, zero faults, saved return
+      verified. Earlier dated Edge 43600d85 RTC wake also passed.'
     state: working
   scaler:
     aura: 1.0.0b19
