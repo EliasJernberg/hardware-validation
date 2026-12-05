@@ -148,12 +148,11 @@ features:
   display:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4507#issuecomment-7439435162
-    kernel: 9be14ecafcc7
-    note: 'Signed exact #4507 on J616s pre-27 DCP firmware 26.6.2 retained the same
-      14 primary format codes, including XR24/XB24/XR30, in both lists. Active internal
-      eDP scanout stayed XR30 under GDM. Saved signed return verified. Prior public
-      Edge internal DCP/brightness board receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-8f4ed479.log
+    kernel: 8f4ed4792bda
+    note: Exact published Edge internal eDP connected 3456x2234, three DCP controllers
+      bound and GDM active. Previous brightness/eDP receipt retained on the board
+      history.
     state: working
   display-audio:
     by: RyanTheTide
