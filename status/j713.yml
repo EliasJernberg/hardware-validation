@@ -263,10 +263,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-mac-j713-default.log
     kernel: 1675a62307d2
-    note: asahi-nvram reads 34 variables from the nvram mtd; set startup disk + reboot
-      to macOS/recovery not run (needs a reboot window, hands on Macs without a tether)
+    note: Stub 27.2. Live nvram MTD flags 0xc00 include write admission; earlier read
+      returned 34 variables. One-shot macOS round trip and saved-default verification
+      still required.
     state: untested
   perf-pmu:
     aura: 1.0.0b19
