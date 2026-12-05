@@ -77,7 +77,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Keyboard backlight (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804) | `kbd-backlight` | 1/6 | 1/7 | 2/9 | 2/7 | 2/11 | 0/1 |  |  |
 | Camera privacy indicator LED (only j316s, j313, j293, j314s, j314c, j316c, j456, j457, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct, j700) | `cam-privacy-led` | 0/8 | 0/7 | 3/11 | 0/9 | 0/11 | 0/2 | 0/1 |  |
 | Hardware AES crypto engine (apple-aes) | `crypto-aes` | 1/11 | 2/12 | 4/12 | 1/12 | 0/14 | 0/3 | 1/1 |  |
-| NFC (Stockholm, Apple Pay controller on SPMI) | `nfc` | 1/11 | 0/12 | 1/12 | 0/12 | 0/14 | 0/3 | 0/1 |  |
+| NFC (Stockholm, Apple Pay controller on SPMI) | `nfc` | 1/11 | 0/12 | 1/12 | 1/12 | 0/14 | 0/3 | 0/1 |  |
 | OLED touchscreen (Kiwi) (only k114s, k114c, k116s, k116c) | `touchscreen` |  |  |  |  | 1/4 |  |  |  |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | `cpu-info` | 1/11 | 2/12 | 4/12 | 2/12 | 3/14 | 0/3 | 1/1 |  |
 | Geekbench 6 CPU (single / multi) | `bench-cpu` | 1/11 | 2/12 | 4/12 | 2/12 | 2/14 | 0/3 | 1/1 |  |
