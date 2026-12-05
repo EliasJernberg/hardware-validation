@@ -309,7 +309,11 @@ features:
       sha256 MATCH, fstrim OK, 0 new NVMe errors. Separate Linux #4418 candidate c34c251cdb63004cad71fbdaccee7285ea4bc2c6:
       boot selected Kyber on all three sibling namespaces, EBUSY fell from 400/600
       to 0/600 for sibling writes, same-queue serialization held, and ten udev replays
-      passed. https://github.com/aurora-silicon/linux/pull/4418#issuecomment-7434382193'
+      passed. https://github.com/aurora-silicon/linux/pull/4418#issuecomment-7434382193.
+      Linux #2989 bbbfc796 one-shot on the default command line had flush_interval=0
+      and fua=0 on all three namespaces. The report records zero acknowledged
+      writes lost across three abrupt resets, successful s2idle and deep sleep,
+      and saved boot restored. https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7436726226'
     state: working
   nvram:
     aura: 1.0.0b19
