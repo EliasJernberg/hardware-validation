@@ -6,7 +6,7 @@ Wi-Fi associated and passed gateway ping. glmark2 passed with Apple M4 Pro G16S 
 H16G model: top-1 16/16, median host EXECUTE 0.249 ms, p90 0.253 ms.
 Internal HDR: two complete PQ/SDR passes. At the requested PQ 1000-nit patch the measured changes from black were +4.005 and +4.160 lux.
 Camera: NV12 1080p 30/30 to fakesink. V4L2 QUERYCAP MacBook Pro Camera, apple,center-stage present, apple,camera-indicator absent. A 4032x3024 request still negotiated 1920x1080. No auto-framing or Desk View control. No frames retained.
-Internal VRR: fixed-60 and matched armed-120 pacing fixture valid. 48 D590 completions matched per 120 Hz block; firmware completion medians 12.477–12.531 ms across the OFF/ON/ON/OFF test at 90 and 72 Hz. Independent adaptive panel timing remains pending.
+Internal VRR: fixed-60 and matched armed-120 pacing fixture valid. 48 D590 completions matched per 120 Hz block; firmware completion medians 12.476–12.531 ms across the OFF/ON/ON/OFF test at 90 and 72 Hz. Independent adaptive panel timing remains pending.
 Named apple-pmu RTC rtc1 s2idle: same boot, success +1, failures +0, USB4 peer returned. Scoped trial/wake log showed no right DWC3 reset or cable revalidation failure.
 Release and packaged smoke: https://github.com/aurora-silicon/linux/actions/runs/47498894242
 Saved return: 7.3.0-1675a62307d2-47318133913.1-aurora-edge and Aura 1.0.0b19, original Stage 2 SHA-256 ad5c4a5bd3ce762ce3ce6beedc97c3eca96340da9cd260900743985d19b9b5b2.
