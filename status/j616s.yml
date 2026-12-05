@@ -245,14 +245,14 @@ features:
       and deliberate finger press remain untested. Two RTC s2idle cycles passed. https://github.com/aurora-silicon/linux/pull/4506#issuecomment-7438028228'
     state: working
   jpeg:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
-    issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: 4315aae31d3e
-    note: Guarded public Edge on stub 26.6.2. Hardware encoded 16 valid MJPEG frames
-      at 640x360. No v4l2jpegdec hardware path exposed.
-    state: partial
+    aura: dev-470e4c9eee8e
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-corrective-edge-f5f6446c.log
+    kernel: f5f6446c0265
+    note: 'Merged #4160: both native JPEG decoder engines passed 6/6 valid 4:2:0 and
+      4:2:2 cases, all Y/Cb/Cr samples within one level of FFmpeg and zero new faults.
+      Previously verified hardware encode also passed.'
+    state: working
   kbd-backlight:
     aura: 1.0.0b19
     by: RyanTheTide
