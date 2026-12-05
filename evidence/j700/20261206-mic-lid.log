@@ -1,0 +1,6 @@
+j700 MacBook Neo, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, 2 s poll of SW_LID (Apple SMC power/lid events) and AOP 'Internal Mic Jack':
+09:19:27 lid_closed=1 mic_jack=off
+09:19:51 lid_closed=0 mic_jack=on
+09:19:57 lid_closed=1 mic_jack=off
+capture from sgv2.mic.raw.j700 with lid closed: mean/max -91.0 dB (digital silence)
+source still listed while closed: speakerguardd#352
