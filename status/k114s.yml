@@ -255,13 +255,14 @@ features:
     state: working
   jpeg:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: 1675a62307d2
-    note: hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg
-      nodes are encoders, no hardware decode (linux#4101)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-jpeg-matrix.log
+    issue: https://github.com/aurora-silicon/linux/issues/4463
+    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
+    note: Both T6050 V4L2 JPEG engines encoded 24/24 synthetic frames across three
+      resolution and sampling cases. All outputs decoded in software with expected
+      geometry and chroma sampling. Both devices expose encode queues only and no
+      hardware JPEG decoder appeared.
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
