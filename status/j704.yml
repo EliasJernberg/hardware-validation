@@ -303,12 +303,13 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/touchid-works.txt
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/touchid-sudo-lockscreen.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'fprintd finds the Apple secure enclave fingerprint sensor and enrols right-index-finger;
-      sudo and the lock screen have not been pressed by the owner yet. Requires the
+    note: 'right-index-finger enrolled; the owner unlocked sudo and the lock screen
+      with it. pam_fprintd is in /etc/pam.d/{sudo,polkit-1,login,su}; there is no
+      /etc/pam.d/kde, so the lock screen resolves through one of those. Requires the
       SEP node in the device tree (the release DTB has none, PR #3791)'
-    state: partial
+    state: working
   usb:
     aura: 1.0.0b19
     by: wyr1028
