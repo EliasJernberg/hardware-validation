@@ -386,13 +386,12 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7444541215
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-811de2e9.log
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
-    note: Published Edge boot 415f1e2d PMU RTC1 s2idle completed 2/2, zero suspend
-      failures, USB4 peer present through 20 seconds after both wakes, zero scoped
-      right USB/SIO errors. No right DWC3 root hubs enumerated in this setup. B30
-      reproduced intermittent right DWC3 -110 in the tracked case.
+    kernel: 7.3.0-811de2e944fa-47559819002.1-aurora-edge
+    note: Published 811de2e944fa boot 4c2cc3a0 completed 2/2 PMU RTC1 s2idle wakes,
+      zero failures and USB4 present through 20 seconds. Right DWC3 root-hub count
+      was zero, so the intermittent right-port case remains partial.
     state: partial
   scaler:
     aura: 1.0.0b19
