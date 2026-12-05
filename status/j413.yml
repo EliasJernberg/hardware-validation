@@ -167,15 +167,18 @@ features:
       ciphertext bit-exact vs aes-ce, decrypt round trip OK'
     state: working
   deep-sleep:
-    aura: 1.0.0b19
+    aura: dev-90b2157ae49d
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-stock-deep-recheck.log
-    kernel: 1675a62307d2
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-published-edge-43600d85.log
+    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
     note: 'Saved Fedora Nightly, stub 27.2. Three ordinary PMU RTC deep cycles at
       17 s each resumed on the same boot, with 3 entries, 3 exits and zero fatal logs.
       SGv2 active and zero failed units after each wake. This follows four earlier
       same-build default resumes. The separate post-resume camera failure remains
-      under Linux #4370.'
+      under Linux #4370. Prior evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-stock-deep-recheck.log.
+      Released kernel 43600d85f386 with development Aura dev-90b2157ae49d additionally
+      passed all three same-boot PMU deep wakes, including post-wake camera streaming.
+      Saved production 1675a623/b19 restored.'
     state: working
   display:
     aura: 1.0.0b18-g16648d69
