@@ -29,8 +29,12 @@ features:
     state: working
   s2idle:
     by: DjDeveloperr
-    date: '2026-12-03'
+    date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/linux/pull/3629#issuecomment-7362265408
     kernel: 2c2788a9e76e
-    note: 3/3 on 27.2
+    note: '3/3 on 27.2 Separate Type-C trials at Linux #3747 e9c7ed3b3333a5f7a531d48691df5a0d65a3bebd
+      and #3748 b3c14ce136af6fa9cd9c1ad4c8221cebdfbe7e98 resumed after RTC s2idle
+      and recovered the existing 4K DisplayPort connector with no TIPD/DCP warnings
+      reported. The connector checks used software off/detect. https://github.com/aurora-silicon/linux/pull/3747#issuecomment-7362269041
+      https://github.com/aurora-silicon/linux/pull/3748#issuecomment-7366258146'
     state: working
