@@ -13,12 +13,11 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4598#issuecomment-7444395293
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-854a-media.log
     kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
-    note: 'Signed Edge e28c0258 stock GStreamer 1.28.9 v4l2slav1dec decoded 60/60
-      byte-identical frames using the original I420-only pipeline, with zero scoped
-      AVD/IOMMU errors. Closed #4598 traced the explicit-size failure to coded versus
-      visible caps. Adding videoscale passed on saved Nightly .2.'
+    note: 'On boot 104acc2b the maintained I420-only stock GStreamer hardware runner
+      decoded AV1 at 60/60 byte-identical frames. Zero scoped AVD/IOMMU errors. The
+      earlier pinned-size diagnosis is closed in #4598.'
     state: working
   battery:
     aura: 1.0.0b19
