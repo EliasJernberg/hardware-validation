@@ -1,0 +1,19 @@
+J616s M4 Pro T6040, 2026-12-06 05:02 AEDT
+Public Nightly .2, signed saved 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, source f5f6446c02653b0458d25d8f89b6d3977944c492
+Aura 1.0.0b19, U-Boot 2026.07-g5c0d5fe1a222, boot ad21941f-47fa-44ab-8c4a-7b91168316d0, stub OS firmware 26.6.2
+J616s S2R support merged in #2215. This public kernel contains the #2989 Apple NVMe flush fix.
+https://github.com/aurora-silicon/linux/pull/2215
+https://github.com/aurora-silicon/linux/pull/2989
+
+Default mem_sleep advertised s2idle [deep]. Apple PMU rtc1, mem, 14 s. Kernel monotonic scope:
+77.820029 PM suspend entry (deep)
+78.846977 apple-sleep 502888000.sleep-controller refused before commit because SIO 429e00000.dma-controller was still running
+78.853838 PM suspend exit, earlier than the RTC alarm
+79.316038 right DWC3 392280000.usb soft reset failed
+79.316577 to 79.317211 right DWC3 core startup and host recovery returned -110 during unwind
+85.152031 existing USB4 peer 0-1 re-enumerated
+
+One attempt, zero completed resumes, success delta 0, failure delta 1, last_failed_errno=-16, failed_prepare delta 0. The row stopped after the first failure. The SIO refusal preceded the DWC3 failure. The USB2-first candidate in #3653 targets a restart after actual SoC power loss. This unwind predates that condition.
+
+Twenty-second link check and final same-boot readback passed. USB4 peer 0-1 present, RTC alarm cleared, two saved Stage 2 digests verified, GRUB selection matches the running kernel, boot_success=1, next entry empty, Enforcing, GDM and SpeakerGuard v2 active, zero failed units and zero in all five Btrfs error counters. Keyboard 0 and Mutter mode 3. Lease released.
+https://github.com/aurora-silicon/linux/issues/4155
