@@ -1,0 +1,11 @@
+2026-12-06 AEDT, MacBook Pro 16-inch M4 Pro (J616s).
+Linux PR #4583 head 3941e198b1ec390cf2ca0de56d818cf5db56f5dd, signed hosted artifact 15953168792 from run 47557165345, kernel 7.3.0+, Aura 1.0.0b19.
+Both guarded boots used matching plain and tether J616s DTBs and the saved default command line. The GitHub artifact digest, embedded hashes and SIO module CMS signature against the kernel-embedded certificate were verified. Both trials had stock NVMe FUA=0 and flush_interval=0, Enforcing and SpeakerGuard v2 active.
+
+Multi-cycle boot f7725292-5923-4e65-9adc-2f7312f64bef. With SIO runtime-suspended, PMU rtc1 completed the first deep entry, the Apple sleep boot-object resume counter advanced 0 to 1 and USB4 reappeared about 10.95 seconds after exit. Right DWC3 recovery returned -110. The second attempt stopped in right DWC3 genpd_prepare with -110 before firmware commit. Suspend counters showed one success and one prepare failure. Both attempted entries began with SIO runtime-suspended. The runner stopped before the third entry.
+The prior published Edge 854a9a065827 control instead stopped in the SIO readiness check before the first firmware commit and recorded zero successful entries. See Linux #4581.
+
+Single-cycle follow-up boot 3c02eec3-7731-4b51-bada-c9b9f3e0d276. SIO was runtime-suspended before the PMU rtc1 deep entry. The kernel recorded one successful deep resume and zero failures. Its boot-object resume counter advanced 0 to 1. The right DWC3 recovery error -110 recurred, and USB4 reappeared about 10.86 seconds after exit and was present at the 20-second observation.
+On that same boot after the deep wake, the explicit Apple SIO AES-CBC-128 and CPU AES dm-crypt paths both decrypted the 64 KiB payload correctly and produced byte-identical ciphertext. The temporary storage, loop, mapping and test-loaded module were cleaned up.
+
+Both trials returned to signed saved Nightly .2 f5f6446c0265 with Aura 1.0.0b19. Verified saved boots 6093d5c4-c5e5-4ff1-a0c5-67caa68dbc56 and 23224849-5e20-479f-a340-1619db9a61b4. Both original Stage 2 hashes and the saved GRUB entry matched, trial staging was removed and next entry was empty. GDM, SpeakerGuard v2 and USB4 were present, SELinux Enforcing, zero failed units and five zero Btrfs counters. Keyboard 0 and Mutter mode 3.
