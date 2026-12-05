@@ -163,7 +163,10 @@ features:
       headless Mac). Mesa #1655 403e249f feature diff on 5998f9a1 matches
       trial commit 4d34a96a. The reported peer run has 221 compute CTS passes,
       zero failures, four unsupported and zero GPU faults. See
-      https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7434413084'
+      https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7434413084. Mesa #1699 dc0de563abcc on F45 with saved
+      kernel 1675a62307d2: Vulkan render and compute smoke and GL/EGL FBO pixels passed,
+      zero GPU/DART faults. M5 HMUL A/B remains open. See
+      https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078'
     state: working
   hdmi-cec:
     aura: 1.0.0b19

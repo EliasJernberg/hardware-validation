@@ -173,7 +173,10 @@ features:
       Apple G16G B0, no GPU fault lines. Earlier evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-gpu-perf-m3m4.log.
       Separate #4462 userspace GEM residency selftest 3fbe65de5a72 on saved kernel
       1675a62307d2: baseline and candidate each 2 pass, zero fail, 10 skip. Saved
-      kernel lacks the GEM residency capability. https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119'
+      kernel lacks the GEM residency capability. https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119. Mesa #1699 dc0de563abcc on F45 with saved
+      kernel 1675a62307d2: Vulkan render and compute CRC checks and GL/EGL FBO pixels passed,
+      zero GPU/DART faults. M5 HMUL A/B remains open. See
+      https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
