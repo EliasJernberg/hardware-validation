@@ -1,0 +1,85 @@
+=== j616s alarm-aurora#564 (1e7d8624253e96b6fd2c6208b4f4a6d9f1665eaf) ===
+host=mbp kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_id=3f2d51cc-de56-4b3a-aa13-f36c4ded3c33 selinux=Enforcing failed=0
+146b973d9ba388736b422029536fb5f1e0cd58bc72356960fcb2896265da4320  aurora-stage2-commit
+66f17e1677df1e14afe9383dbf9b455c6f8db9d2b264c611b6faf753cffb78c9  bootchain_arch.py
+ad33bce405b745b963c6f1b97525f6ccd18e510565bcf4daf95724cb7e2a2c9e  bootchain.py
+68941f7ffd33ab8081f0792b52df5d2765f2212585c29fdc86b9e1b868cef19f  test_bootchain_arch.py
+test_add_action_kernel_without_dtbs_refuses (test_bootchain_arch.ArchLayout.test_add_action_kernel_without_dtbs_refuses) ... ok
+test_boot_image_of_an_installed_package_is_that_kernel (test_bootchain_arch.ArchLayout.test_boot_image_of_an_installed_package_is_that_kernel) ... ok
+test_boot_image_without_its_package_allows_same_generation_and_refuses_later (test_bootchain_arch.ArchLayout.test_boot_image_without_its_package_allows_same_generation_and_refuses_later) ... update-m1n1: kernel linux-local has no /usr/lib/modules/linux-local/dtbs; skipping as DTB source (DT ABI generation 1 kept)
+ok
+test_failure_before_live_rename_keeps_live_stage2 (test_bootchain_arch.ArchLayout.test_failure_before_live_rename_keeps_live_stage2) ... ok
+test_fedora_dtb_directory_is_not_arch_layout (test_bootchain_arch.ArchLayout.test_fedora_dtb_directory_is_not_arch_layout) ... ok
+test_invalid_marker_refuses (test_bootchain_arch.ArchLayout.test_invalid_marker_refuses) ... ok
+test_local_kernel_without_dtbs_allows_stage2_update_on_same_generation (test_bootchain_arch.ArchLayout.test_local_kernel_without_dtbs_allows_stage2_update_on_same_generation) ... update-m1n1: kernel 7.4.0-local has no /usr/lib/modules/7.4.0-local/dtbs; skipping as DTB source (DT ABI generation 1 kept)
+ok
+test_local_kernel_without_dtbs_still_enforces_dt_abi_generation (test_bootchain_arch.ArchLayout.test_local_kernel_without_dtbs_still_enforces_dt_abi_generation) ... ok
+test_local_kernel_without_dtbs_still_refuses_explicit_older_or_invalid_dtb_abi (test_bootchain_arch.ArchLayout.test_local_kernel_without_dtbs_still_refuses_explicit_older_or_invalid_dtb_abi) ... ok
+test_missing_marker_is_generation_one (test_bootchain_arch.ArchLayout.test_missing_marker_is_generation_one) ... ok
+test_missing_marker_still_refuses_a_later_generation (test_bootchain_arch.ArchLayout.test_missing_marker_still_refuses_a_later_generation) ... ok
+test_newest_kernel_trees_are_written_with_a_backup_and_no_boot_dtb (test_bootchain_arch.ArchLayout.test_newest_kernel_trees_are_written_with_a_backup_and_no_boot_dtb) ... ok
+test_no_kernel_preserves_stage2 (test_bootchain_arch.ArchLayout.test_no_kernel_preserves_stage2) ... ok
+test_only_kernel_without_dtbs_still_refuses (test_bootchain_arch.ArchLayout.test_only_kernel_without_dtbs_still_refuses) ... ok
+test_removing_the_older_kernel_lets_the_new_trees_through (test_bootchain_arch.ArchLayout.test_removing_the_older_kernel_lets_the_new_trees_through) ... ok
+test_retained_older_generation_refuses_and_names_pacman (test_bootchain_arch.ArchLayout.test_retained_older_generation_refuses_and_names_pacman) ... ok
+test_stage2_symlink_is_preserved (test_bootchain_arch.ArchLayout.test_stage2_symlink_is_preserved) ... ok
+test_unrelated_refusals_pass_through_unchanged (test_bootchain_arch.ArchLayout.test_unrelated_refusals_pass_through_unchanged) ... ok
+test_abi_refusal_precedes_every_esp_write (test_bootchain_arch.ArchTrial.test_abi_refusal_precedes_every_esp_write) ... ok
+test_arm_keeps_the_live_image (test_bootchain_arch.ArchTrial.test_arm_keeps_the_live_image) ... ok
+test_aura_update_on_the_same_kernel_trials_after_a_commit (test_bootchain_arch.ArchTrial.test_aura_update_on_the_same_kernel_trials_after_a_commit) ... ok
+test_ctxr_trial_and_commit_touch_only_the_ctxr_slot (test_bootchain_arch.ArchTrial.test_ctxr_trial_and_commit_touch_only_the_ctxr_slot) ... ok
+test_direct_replacement_needs_the_same_proof_and_no_downgrade (test_bootchain_arch.ArchTrial.test_direct_replacement_needs_the_same_proof_and_no_downgrade) ... ok
+test_failed_boot_checks_refuse_the_commit (test_bootchain_arch.ArchTrial.test_failed_boot_checks_refuse_the_commit) ... ok
+test_fallback_keeps_the_live_image_and_never_rearms_this_kernel (test_bootchain_arch.ArchTrial.test_fallback_keeps_the_live_image_and_never_rearms_this_kernel) ... ok
+test_guard_reboots_an_uncommitted_trial (test_bootchain_arch.ArchTrial.test_guard_reboots_an_uncommitted_trial) ... Stage 2 verified at /tmp/tmp8jfyoxgf/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-1-ARCH
+Stage 2 verified at /tmp/tmp_qa7zlvw/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-1-ARCH
+Stage 2 verified at /tmp/tmp64z7rbfd/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-1-ARCH
+Stage 2 verified at /tmp/tmp8j1a6a77/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-1-ARCH
+Stage 2 verified at /tmp/tmp2al4pgg8/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+Stage 2 verified at /tmp/tmp2al4pgg8/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+Stage 2 verified at /tmp/tmp5v5myzcw/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-1-ARCH
+Stage 2 trial armed for kernel 7.3.0-1-24-ARCH at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpksxphgpw/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+Stage 2 trial armed for kernel 7.3.0-1-24-ARCH at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpf5hkozfh/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+Stage 2 trial armed for kernel 7.3.0-1-24-ARCH at m1n1/boot.bin.next, sha256 72b583a20bee3d2eed8a52376487efeb9f48c9b21929a89a31eb1d64b7d2935b; live image kept
+Stage 2 verified at /tmp/tmpf5hkozfh/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+Stage 2 trial armed for kernel 7.3.0-1-24-ARCH at m1n1/boot-ctxr.bin.next, sha256 2b43c6f0178706299fe8d5161ce06bc9d4476c444664f43d9e51f1f1453d5a07; live image kept
+Stage 2 verified at /tmp/tmpokl8zg6j/esp/m1n1/boot-ctxr.bin; DTBs from kernel 7.3.0-1-24-ARCH
+aurora-stage2-commit: committed m1n1/boot-ctxr.bin.next, sha256 2b43c6f0178706299fe8d5161ce06bc9d4476c444664f43d9e51f1f1453d5a07; backup boot-ctxr.bin.prev
+Stage 2 verified at /tmp/tmpt65o9lgh/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+Stage 2 trial armed for kernel 7.3.0-1-24-ARCH at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmppc5i3zth/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+Stage 2 trial armed for kernel 7.3.0-1-24-ARCH at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmphebf0lkn/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+Stage 2 trial already attempted for candidate 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f (kernel 7.3.0-1-24-ARCH); not rearming
+Stage 2 verified at /tmp/tmphebf0lkn/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+Stage 2 trial armed for kernel 7.3.0-1-24-ARCH at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpxjlbu1t3/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+aurora-stage2-guard: trial m1n1/boot.bin.next was not committed; rebooting to the configured Stage 2
+ok
+test_kernel_installed_after_arming_cannot_bypass_the_abi_guard (test_bootchain_arch.ArchTrial.test_kernel_installed_after_arming_cannot_bypass_the_abi_guard) ... ok
+test_stage1_loading_another_file_gets_no_trial (test_bootchain_arch.ArchTrial.test_stage1_loading_another_file_gets_no_trial) ... Stage 2 trial armed for kernel 7.3.0-1-24-ARCH at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmp0dv5rnle/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+Stage 2 trial armed for kernel 7.3.0-1-24-ARCH at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpz84t1lr8/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+Stage 2 verified at /tmp/tmptagraxjn/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+Stage 2 trial armed for kernel 7.3.0-1-24-ARCH at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmpmk0i5qi_/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+Stage 2 trial armed for kernel 7.3.0-1-24-ARCH at m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; live image kept
+Stage 2 verified at /tmp/tmp09zjs1pj/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+aurora-stage2-commit: committed m1n1/boot.bin.next, sha256 782a0331d58360372ad6bdfc50dfd6813a8ac26e59f0b2e49e29e83f8d54c42f; backup boot.bin.prev
+Stage 2 verified at /tmp/tmp09zjs1pj/esp/m1n1/boot.bin; DTBs from kernel 7.3.0-1-24-ARCH
+ok
+test_stage1_without_aura_try_replaces_directly (test_bootchain_arch.ArchTrial.test_stage1_without_aura_try_replaces_directly) ... ok
+test_stale_trial_is_withdrawn_once_the_live_image_matches (test_bootchain_arch.ArchTrial.test_stale_trial_is_withdrawn_once_the_live_image_matches) ... ok
+test_trial_boot_commits (test_bootchain_arch.ArchTrial.test_trial_boot_commits) ... ok
+test_commit_script_waits_for_probing_before_the_commit (test_bootchain_arch.CommandLine.test_commit_script_waits_for_probing_before_the_commit) ... ok
+test_wait_probe_waits_and_does_nothing_else (test_bootchain_arch.CommandLine.test_wait_probe_waits_and_does_nothing_else) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.259s
+
+OK
+--- read-only live probe ---
