@@ -292,11 +292,14 @@ features:
     aura: 1.0.0b19
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/linux/pull/4430
+    issue: https://github.com/aurora-silicon/linux/pull/4430
     kernel: 1675a62307d2
-    note: Saved EDGE ProRes decode and encode each passed 7/7 (evidence/j316s/20261205-board-sync-2.log).
-      Separate A/B with the exact f8c6930a7b79 module reduced empty LAST, EOS and
-      decoder sequence test failures from 7 to 0. No SError or DART fault.
-    state: working
+    note: Saved EDGE encode and decode each passed 7/7 (evidence/j316s/20261205-board-sync-2.log).
+      Saved-module empty LAST, EOS and sequence restart exposed seven failures. The
+      overlay from f8c6930a7b79 returned zero in that harness, but it is the same
+      BTF-layout-mismatched artifact identified on J616s. Diagnostic only; a layout-matched
+      module or signed candidate boot remains due.
+    state: partial
   reboot:
     aura: 1.0.0b19
     by: RyanTheTide
