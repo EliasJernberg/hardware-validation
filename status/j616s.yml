@@ -70,11 +70,11 @@ features:
     state: untested
   camera:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: apple-isp NV12 capture (20 frames gst, 30 frames v4l2), rc 0
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
+    kernel: 4315aae31d3e
+    note: Guarded public Edge on stub 26.6.2. Apple ISP captured 30 NV12 frames at
+      1920x1080 to fakesink.
     state: working
   center-stage:
     aura: 1.0.0b19
