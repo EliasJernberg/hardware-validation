@@ -118,15 +118,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows2.log
-    kernel: 1675a62307d2
-    note: 'cbc/ctr/ecb-aes-apple-sio registered (selftest passed, priority 150). No
-      engine receipt yet: AF_ALG cannot bind by driver name on this kernel (ENOENT
-      for every driver) and the generic names go to the CPU *-aes-ce (300); the CPU
-      path is bit-exact vs OpenSSL (72/72). dm-crypt with an explicit apple-sio cipher
-      needs a module load, unsafe on this nightly (nouveau boot oops, linux#4326):
-      re-test on the next nightly'
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4374-exact-head-rows.log
+    kernel: adfd6e216e18
+    note: 'dm-crypt with the engine named explicitly (capi:cbc-aes-apple-sio-plain64
+      / ctr-aes-apple-sio): 32 MiB ciphertext byte-identical to the CPU cbc/ctr-aes-ce
+      path, read-back MATCH; engine throughput ~14 MB/s cbc, ~25 MB/s ctr (CPU ~1.1-2.5
+      GB/s, so the kernel keeps the CPU driver at priority 300 by default)'
+    state: working
   deep-sleep:
     aura: 1.0.0b19-23-gdfe97a4b
     by: RyanTheTide
@@ -291,23 +289,26 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4374-exact-head-rows.log
     issue: https://github.com/aurora-silicon/linux/issues/4368
-    kernel: 1675a62307d2
-    note: no CPU PMU registered on T8122; perf_event_open cycles/instructions ENOENT
-      on P and E cores
-    state: broken
+    kernel: adfd6e216e18
+    note: apple_t8122_pmu registers (10 counters, cpus 0-7); perf_event_open cycles+instructions
+      count on every P and E core (identical 1.77e9 instr, E ~3.8 / P ~8 IPC on a
+      busy loop). Fix = linux#4358 (merged 12-04 as 2e430d4e, in main); nightly 1675a623
+      predates it, so the default gets it with the next nightly
+    state: working
   power-profiles:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-power-saver-gpu.log
-    issue: https://github.com/aurora-silicon/linux/issues/4306
-    kernel: ee2e071d70a8
-    note: 'GPU leg proven on J615 with the T8122 CLPC design (closed duplicate linux#4384;
-      same design merges as linux#4374): GPU-only S8 9.8 W -> S4-S5 5.1 W, CPU+GPU
-      8.1 W; needs aurora-power-budget >= 0.1.13-10; default nightly lacks it until
-      #4374 lands'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4374-exact-head-rows.log
+    issue: https://github.com/aurora-silicon/linux/pull/4374
+    kernel: adfd6e216e18
+    note: 'linux#4374 EXACT head adfd6e21 on J615: Power Saver -> platform profile
+      low-power, CPU ceilings 2172/2004 MHz, CLPC GPU cap engages under glmark2 (5000
+      -> 1250 mW, S8 -> S1), terrain 924 -> 439 FPS, system power under GPU load ~16.2
+      -> 6.8 W; back to Balanced: cap 0, S8, 925 FPS. Partial only until #4374 merges
+      and ships (needs aurora-power-budget >= 0.1.13-10)'
     state: partial
   prores:
     aura: 1.0.0b19
