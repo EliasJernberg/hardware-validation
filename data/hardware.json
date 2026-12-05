@@ -330,7 +330,7 @@
    "chip_name": "M1 Max",
    "gpu_gen": "G13X",
    "validation": {
-    "working": 0,
+    "working": 6,
     "applicable": 59,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316c.md"
    }
