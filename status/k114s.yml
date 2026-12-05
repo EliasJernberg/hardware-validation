@@ -79,11 +79,11 @@ features:
   center-stage:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-camera-sleep.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
     issue: https://github.com/aurora-silicon/linux/issues/4398
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Captured 30 frames at 1920x1080, the only advertised size and
-      returned size for a 4032x3024 request. Auto-framing and Desk View remain unverified.
+    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
+    note: Stub 27.2. Guarded public Edge, 4032x3024 NV12 request returned 1920x1080.
+      Thirty frames captured. Auto-framing and Desk View remain unverified.
     state: partial
   cpu-info:
     aura: 1.0.0b19
