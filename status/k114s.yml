@@ -389,11 +389,12 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4447
     issue: https://github.com/aurora-silicon/linux/issues/4447
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub 27.2. Saved default passed named apple-pmu-rtc with a 20-second alarm,
-      22 seconds elapsed, success +1 and failure +0, same boot, displays and Wi-Fi
-      recovered. Guarded d0684a06/Aura 231d59c1 rebooted during the candidate test
-      before the fixture completed. Candidate triage #4447.'
-    state: working
+    note: Stub 27.2. Same saved-default 20-second apple-pmu-rtc fixture passed in
+      22 seconds at 18:05, then rebooted at 18:25 during a second control run. d0684a06/Aura
+      231d59c1 also rebooted during the test. Default returned with Enforcing and
+      zero failed units. Reset cause unknown. Stage 2-only comparison stopped before
+      arming.
+    state: partial
   scaler:
     aura: 1.0.0b19
     by: RyanTheTide
