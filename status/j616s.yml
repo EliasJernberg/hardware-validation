@@ -392,12 +392,13 @@ features:
     state: partial
   scaler:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'apple-scaler via v4l2convert: 640x360 -> 320x180 NV12, correct size, 35.8
-      dB vs ffmpeg bilinear (linux#4165 in this nightly)'
+    by: MAC-J616S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-saved-nightly2-media.log
+    kernel: f5f6446c0265
+    note: 'Released Nightly .2 saved boot 55e4e383, signed stock scaler: two NV12
+      frames 1920x1080 to 1280x720, 2,764,800 bytes, 45.713 dB vs FFmpeg Lanczos,
+      8.194 dB vs crop, zero new dmesg messages.'
     state: working
   sdcard:
     aura: 1.0.0b19
