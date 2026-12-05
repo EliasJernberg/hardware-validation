@@ -460,8 +460,8 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-mac-j713-default.log
     kernel: 1675a62307d2
-    note: 24 6 GHz channels enabled in iw list; no 6 GHz AP in range of the lab (needs
-      a Wi-Fi 6E/7 AP on 6 GHz)
+    note: Stub 27.2. Refreshed scan saw no 6 GHz BSS. A 6 GHz AP is needed for association
+      and traffic validation.
     state: untested
