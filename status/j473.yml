@@ -302,12 +302,15 @@ features:
       dB vs ffmpeg bilinear (linux#4165 in this nightly)'
     state: working
   sep:
+    aura: 1.0.0b19
     by: TEST-ROWS-A
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/3537#issuecomment-7435619659
-    kernel: ff66e351c6fe
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4547#issuecomment-7441613564
+    kernel: f5f6446c0265
     note: '12-05 linux#3537 head f4415af7 (merged on main 1da34113): Enforcing xART
-      seal/unseal, keystore open, 0 SEP AVCs'
+      seal/unseal, keystore open, 0 SEP AVCs 12-06: linux#4547 tools (ANS-anchored
+      iBootSystemContainer lookup) resolve /dev/nvme0n1p1 under nvme-apple = by-partlabel;
+      --status/--check rc 0.'
     state: working
   smc:
     aura: 1.0.0b19
