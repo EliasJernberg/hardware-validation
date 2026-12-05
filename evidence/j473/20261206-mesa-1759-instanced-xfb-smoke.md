@@ -1,0 +1,3 @@
+# Mesa #1759 native instanced transform feedback
+
+The contributor tested exact Mesa head `c8991b8bb3a16f72410ad6e9012aaa00f677120e` using the Fedora 45 aarch64 overlay on kernel `7.3.0-f5f6446c0265-47515862135.1-aurora-edge`. The staged Borealis ICD initialized and the staged Gallium GLES instanced triangle draw reported four of four generated primitives and 12 of 12 captured vertices. The report records SELinux Enforcing and zero failed units after cleanup. Zero-stride DrawAuto and M5-specific CPU XFB/SWTNL are separate coverage. [Exact two-family receipt](https://github.com/aurora-silicon/mesa/pull/1759#issuecomment-7445922114).
