@@ -2605,7 +2605,7 @@
    "name": "MacBook Pro 14\" M5",
    "soc": "T8142",
    "group": "M5",
-   "tester": "",
+   "tester": "wyr1028",
    "chip": "m5",
    "product": "MacBook Pro (14-inch, M5, 2025)",
    "apple_model": "Mac17,2",
@@ -2651,7 +2651,7 @@
    "chip_name": "M5",
    "gpu_gen": "G17G",
    "validation": {
-    "working": 0,
+    "working": 21,
     "applicable": 65,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md"
    }
