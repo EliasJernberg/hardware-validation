@@ -204,15 +204,17 @@ features:
       the first core of every cluster'
     state: working
   power-profiles:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'power-profiles D-Bus answers (balanced); per-profile budgets not verified.
-      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a per-profile
-      budget row'
-    state: partial
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log
+    kernel: 1675a62307d2
+    note: 'kernel side present (apple-clpc platform profile: low-power/balanced/performance,
+      low-power ceiling 1960 MHz from the DT). This Mac runs Fedora''s stock power-profiles-daemon
+      0.30-4 (placeholder driver), so Power Saver capped nothing (measured); Aurora''s
+      ppd .aurora1 is staged in a pending offline update (216 upgrades). Needs the
+      update applied, then a per-profile row'
+    state: untested
   prores:
     by: RyanTheTide
     date: '2026-12-05'

@@ -15,13 +15,13 @@ Platform: [MacBook Air](Platform/MacBook-Air.md) · [MacBook Pro](Platform/MacBo
 | Series | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
 |---|---|---|---|---|---|---|---|
 | [M1](Series/M1.md) | 11 | `░░░░░░░░░░` 4% | 22 | 9 | 3 | 500 | 1 |
-| [M2](Series/M2.md) | 12 | `█░░░░░░░░░` 8% | 48 | 13 | 3 | 543 | 4 |
+| [M2](Series/M2.md) | 12 | `█░░░░░░░░░` 8% | 48 | 12 | 3 | 544 | 4 |
 | [M3](Series/M3.md) | 12 | `██░░░░░░░░` 17% | 115 | 52 | 22 | 480 | 2 |
 | [M4](Series/M4.md) | 12 | `█░░░░░░░░░` 11% | 75 | 10 | 6 | 579 | 2 |
 | [M5](Series/M5.md) | 14 | `█░░░░░░░░░` 7% | 65 | 5 | 4 | 807 | 2 |
 | [M6](Series/M6.md) | 3 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 173 | 0 |
 | [A18 Pro](Series/A18-Pro.md) | 1 | `██████░░░░` 62% | 28 | 6 | 0 | 11 | 1 |
-| **All** | 65 | `█░░░░░░░░░` 10% | 353 | 95 | 38 | 3093 | 12 |
+| **All** | 65 | `█░░░░░░░░░` 10% | 353 | 94 | 38 | 3094 | 12 |
 
 ## Platform tracker
 
@@ -31,7 +31,7 @@ Platform: [MacBook Air](Platform/MacBook-Air.md) · [MacBook Pro](Platform/MacBo
 | [MacBook Pro](Platform/MacBook-Pro.md) | 32 | `█░░░░░░░░░` 8% | 150 | 49 | 27 | 1724 | 3 |
 | [MacBook Neo](Platform/MacBook-Neo.md) | 1 | `██████░░░░` 62% | 28 | 6 | 0 | 11 | 1 |
 | [iMac](Platform/iMac.md) | 7 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 343 | 0 |
-| [Mac mini](Platform/Mac-mini.md) | 7 | `█░░░░░░░░░` 8% | 27 | 6 | 3 | 296 | 3 |
+| [Mac mini](Platform/Mac-mini.md) | 7 | `█░░░░░░░░░` 8% | 27 | 5 | 3 | 297 | 3 |
 | [Mac Studio](Platform/Mac-Studio.md) | 8 | `█░░░░░░░░░` 8% | 32 | 1 | 0 | 361 | 1 |
 | [Mac Pro](Platform/Mac-Pro.md) | 1 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 48 | 0 |
 
