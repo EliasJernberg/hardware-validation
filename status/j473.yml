@@ -125,9 +125,13 @@ features:
     note: 'HDMI-A-1: Acer QG270 S3 enabled at 1920x1080 (modes to 180 Hz listed)'
     state: working
   ext-display-max:
-    by: RyanTheTide
+    aura: 1.0.0b19
+    by: MAC-J473
     date: '2026-12-05'
-    note: 'needs hands: Apple''s maximum number of external monitors attached at once'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f22bb87b6aff89166d1db36fcf41c4762d9994da/evidence/j473/20261205-stock-fixtures.log
+    kernel: 1675a62307d2
+    note: Stub 27.2. HDMI-A-1 connected and enabled at 1920x1080. Both DP connectors
+      disconnected. A second active display is required for the two-sink row.
     state: untested
   gpu:
     aura: 1.0.0b19
