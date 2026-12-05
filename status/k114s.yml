@@ -191,11 +191,11 @@ features:
     state: partial
   hdmi-cec:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: /dev/cec0 registered (apple-dcp adapter); needs an HDMI-CEC TV
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-display.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. Native HDMI apple-dcp CEC adapter registered; physical address
+      f.f.f.f with no CEC sink attached.
     state: untested
   hdmi-hfr:
     by: RyanTheTide
