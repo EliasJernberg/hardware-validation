@@ -400,12 +400,12 @@ features:
     state: working
   sep:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: apple_sep bound, hwrng=apple-sep (64 B reads, 257/256 byte values in 4 KiB),
-      trusted key (source applesep) sealed a 226 B blob in a session keyring
+    evidence: https://github.com/aurora-silicon/linux/pull/4502#issuecomment-7438026386
+    kernel: 0745b02ad22c
+    note: 'Merged #4502 exact 31e8ac5d5668: J616s batch9 had all four SEP nodes, restored
+      one enrolled identity, passed unlock preflight and two RTC s2idle cycles, and
+      returned cleanly to signed saved.'
     state: working
   smc:
     aura: 1.0.0b19
