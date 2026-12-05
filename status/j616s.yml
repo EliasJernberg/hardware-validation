@@ -162,11 +162,11 @@ features:
   gpu:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-shipping-gpubench.log
-    kernel: 1675a62307d2
-    note: 'Saved Edge and system Mesa -30: GPUBench 209/209; 1.119x Metal geomean,
-      91/185 matched cases at or above native Metal; RT 1.210x; zero GPU fault lines.
-      Earlier Mesa PR/stress rows: evidence/j616s/20261205-gpu-perf-m3m4.log.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
+    kernel: 4315aae31d3e
+    note: Guarded public Edge on stub 26.6.2. Hardware glmark2 score 22997 on G16S
+      B1 versus 23042 on the saved nightly with the same Mesa -39 userland. Zero kernel
+      error-priority entries in the trial.
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
