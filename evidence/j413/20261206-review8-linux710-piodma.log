@@ -1,0 +1,7 @@
+J413 M2, T8112. Native AVD PIODMA DT and decode regression for Linux #710.
+Author tested source 0dfa2316da856d7f7e392e621ce0dac8d8a3045d in combined kernel source 7ba979eb7a99093b70950498c6a0446a8f25c2b6. Guarded one-shot used the matching DTB and saved default returned.
+Live AVD registered five regions including PIODMA and two DART streams. The existing 27.2 open-queue transport probed without the PIODMA warning and no DART faults were reported.
+H.264, HEVC and VP9 each matched 300/300 FFmpeg reference frame hashes after three s2idle cycles and again after AVD driver unload/reload. Zero new kernel errors vs the production kernel and zero failed units.
+Reviewer built the trial and current 8aad607f6d23a0ed8b6e38ed4fe0629ca30c7b35 DTBs independently. J413 AVD register names, ranges and resolved DART streams match, and avd-pm.c is byte-identical. The full combined kernel and current PR head have distinct source trees.
+https://github.com/aurora-silicon/linux/pull/710#issuecomment-7441262221
+https://github.com/aurora-silicon/cloud-build/actions/runs/47526043556
