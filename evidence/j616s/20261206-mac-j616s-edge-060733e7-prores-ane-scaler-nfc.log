@@ -1,0 +1,20 @@
+J616s M4 Pro T6040 | 2026-12-06 | released Edge supplemental native validation
+Linux 7.3.0-060733e7bbc7-47534384754.1-aurora-edge, exact source 060733e7bbc7e5b03dc65d88ca9916bb9ee244bc
+Trial boot 5d862349-1ace-4d3c-9d30-95f3a0151d91 | Aura 1.0.0b19 | U-Boot 2026.07-g5c0d5fe1a222
+Both matching J616s DTB variants from the already verified public assets. Normalized command line matched the saved install.
+
+ProRes: signed untainted stock apple_prores, encoder /dev/video16, decoder /dev/video17. Both queued and delayed CAPTURE STOP paths produced a LAST buffer and EOS. Decoder STREAMOFF/STREAMON restarted at sequence 0. SUMMARY: PASS (0 failures). Prior raw output verification and signed precursor rows are in the #4430 receipt.
+https://github.com/aurora-silicon/linux/pull/4430#issuecomment-7439036734
+
+ANE: stock H16G MobileNet via /dev/accel/accel0 matched top-1 on all 16 inputs. Five-run host EXECUTE p50/p90 0.286/0.289 ms. Zero scoped ANE, DART or AVC errors, Enforcing and zero failed units.
+
+Scaler: signed untainted apple_scaler /dev/video18 reduced two synthetic 1920x1080 NV12 frames to 1280x720, stride 1280, output 2,764,800 bytes in 11 ms. Average PSNR 45.712649 dB versus Lanczos resize and 8.194100 dB versus top-left crop. No new kernel journal entries in the scaler window.
+
+Stockholm: live apple-stockholm bound at SPMI 7-09, compatible apple,stockholm-nci. NCI 1.0, manufacturer 0x04, firmware 41010160 and controller parked off. Zero RF interfaces is the specified model96 behavior.
+https://github.com/aurora-silicon/linux/issues/4112#issuecomment-7440064915
+
+Release and original eight-cell evidence:
+https://github.com/aurora-silicon/linux/releases/tag/aurora-edge
+https://github.com/aurora-silicon/hardware-validation/commit/21adc943a8e38fa902af9dbc103368cecc695a92
+
+Restored signed saved f5f6446c0265 / Aura 1.0.0b19, boot 27289893-c032-4a29-a84a-d28703299708. Saved GRUB, both Stage 2 hashes, empty next entry and absence of trial artifacts verified. USB4, GDM and SpeakerGuard v2 active, Enforcing, zero failed units and all five Btrfs error counters zero. Night mode verified and lock released.
