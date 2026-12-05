@@ -563,11 +563,11 @@ features:
     state: working
   wifi:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
-    kernel: 43600d85f386
-    note: Published Edge associated on brcmfmac and passed the explicit Wi-Fi gateway
-      ping.
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-8f4ed479.log
+    kernel: 8f4ed4792bda
+    note: Exact published Edge associated on wld0 and reached the Wi-Fi gateway on
+      both packets with no loss.
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
