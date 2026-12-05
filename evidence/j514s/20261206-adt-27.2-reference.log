@@ -1,0 +1,4 @@
+J514s Mac15,6/T6030 live Apple Device Tree reference, reported from Linux on a macOS 27.2 (26B123) boot stub with Aura 1.0.0b19.
+Reference file live/27.2/t6030-j514s.txt, adt-collection #11 exact 9d4fe0c009615784e715de4ec428e0c306e45d7d, blob 715ce9bae5e6ba3cefa4e4e7be0fbbbf462dd2fe.
+Export and history validators and identifier scans pass. Capture verifies the live reference for this boot stub. No individual driver or installation behavior was measured by this capture.
+https://github.com/aurora-silicon/adt-collection/pull/11
