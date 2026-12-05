@@ -579,9 +579,9 @@ features:
   wifi7:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-radio.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
     issue: https://github.com/aurora-silicon/linux/issues/4371
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub 27.2. Centauri reports no EHT, 320 MHz or MLO. Retest on the first
-      release containing Linux #4282.'
+    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
+    note: 'Stub 27.2. Guarded public Edge, iw phy still has zero EHT, 320 MHz or MLO
+      capability lines. Recheck on the deployed build carrying Linux #4282.'
     state: broken
