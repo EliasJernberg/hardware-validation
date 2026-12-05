@@ -549,12 +549,12 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4415#issuecomment-7444150308
+    evidence: https://github.com/aurora-silicon/linux/pull/4415#issuecomment-7444313288
     issue: https://github.com/aurora-silicon/linux/issues/4105
-    kernel: e8fed796ab67
-    note: 'Released pre-#4415 Edge e8fed796 leaked ts=14.127456 and field=0 on empty
-      H.264 and HEVC LAST buffers with zero scoped AVE/IOMMU errors. Six stock encode
-      cases pass on the same release (Linux #4105). Native MCTF output remains due.'
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: Stock H.264 and HEVC empty CAPTURE LAST both bytesused=0 ts=0.000000 field=1
+      stale_flags=0 and zero scoped AVE errors. Native MCTF node and output still
+      unresolved.
     state: partial
   vrr:
     aura: 1.0.0b19
