@@ -57,6 +57,15 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
     kernel: e7109a0e77bd
     state: working
+  stub-272:
+    aura: 1.0.0b19-g70d844e3
+    by: Axxzy
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
+    kernel: e7109a0e77bd
+    note: Live /chosen OS stub and system firmware both 27.2 (26B123, mBoot-20457.41.3),
+      verified on a default-command-line Linux boot.
+    state: working
   wifi:
     aura: 1.0.0b19-g70d844e3
     by: Axxzy
