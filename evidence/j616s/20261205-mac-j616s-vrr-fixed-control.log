@@ -13,3 +13,16 @@ arm-4	72	0	48	12.515	2.678	0
 arm-4	90	0	48	12.474	2.763	0
 Fixed 60 calibration followed the 16.667 ms grid, mean distance 0.030 ms. Armed 120 Hz completion pacing remained near 12.5 ms for all OFF and ON blocks. Readbacks passed, 24/120 Hz floors were requested, and no new DCP kernel errors occurred.
 Saved kernel and Stage 2, GDM, Enforcing, zero failed, empty next_entry and the USB4 peer matched before and after. No optical scanout timestamp was captured.
+
+J616s firmware reply check, 17:49 AEDT, same saved 1675a62307d2/Aura b19.
+
+Trace paired one scoped eDP dcpep_set_parameter_dcp (A442) command and one validated desktop callback per plain atomic flip. The original CTM was preserved, a valid CTM change selected the callback during each test, and the original transform was restored.
+
+Columns: requested floor Hz, atomic rc, command count, paired reply count, modeset count, firmware reply u32.
+24	0	1	1	0	0
+120	0	1	1	0	0
+24	0	1	1	0	0
+120	0	1	1	0	0
+24	0	1	1	0	0
+120	0	1	1	0	0
+All 6 replies returned zero. CRTC property and transform matched each request. The software observation is independent of actual panel scanout. Stock kernel and signed ProRes, global taint 4, GDM, Stage 2 and USB4 were verified after the probe was removed.
