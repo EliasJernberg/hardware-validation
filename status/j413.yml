@@ -25,10 +25,11 @@ features:
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/cpu/19558960
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Geekbench 6.7.1 AArch64, AC, quiet Balanced stock Linux. Same J413 native
-      macOS 27.2.1 GB6 https://browser.geekbench.com/v6/cpu/19559434. Browser aggregate
-      extraction was blocked. Matched 1T/8T STREAM triad 72.262/60.894 GB/s Linux,
-      72.225/60.750 GB/s macOS; 16 KiB pages on both.
+    note: 'Same physical J413, GB 6.7.1: saved Linux Balanced https://browser.geekbench.com/v6/cpu/19558960,
+      native macOS 27.2.1 https://browser.geekbench.com/v6/cpu/19559434, runtime boost
+      trial https://browser.geekbench.com/v6/cpu/19559467 (boost restored). Browser
+      aggregate reads blocked. Matched 1T/8T STREAM triad 72.262/60.894 GB/s Linux,
+      72.225/60.750 GB/s macOS; 16 KiB pages on both.'
     state: working
   bench-gpu:
     aura: 1.0.0b19
