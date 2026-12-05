@@ -158,7 +158,9 @@ features:
       X bytes affect blend CRCs. Guarded batch9 0745b02ad22c carried all three exact
       #4507 blobs: its active eDP primary omitted the three X formats, advertised
       AR24/AB24/AR30 and scanned out AR24 with GDM healthy. Pending release/default
-      retest. https://github.com/aurora-silicon/linux/pull/4507#issuecomment-7438052918'
+      retest. Saved apple DRM fbdev registered as fb0 during boot, with deferred fbcon
+      takeover. The active GDM session exposed only dummy vtcon0 and no fb device.
+      https://github.com/aurora-silicon/linux/pull/4507#issuecomment-7438052918 https://github.com/aurora-silicon/linux/pull/4507#issuecomment-7438250819'
     state: partial
   display-audio:
     aura: 1.0.0b19
