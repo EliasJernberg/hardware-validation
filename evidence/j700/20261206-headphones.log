@@ -1,0 +1,4 @@
+j700 MacBook Neo, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+plug-in: Headphones port -> available (Built-in Audio Headphones sink, alsa_output.platform-sound.HiFi__Headphones__sink)
+playback: left-only clip heard left only, right-only clip heard right only (Ryan, 12-06 ~09:27)
+gap: plug-in does not move the default output to headphones; headphone sink was muted at 0 % (#4625)
