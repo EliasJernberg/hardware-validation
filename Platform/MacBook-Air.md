@@ -56,6 +56,7 @@
 | Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4183) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261204-checks.log) | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4079) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-usb4-pcie-tunnel.log) | ⬜ | ⬜ | ⬜ | ⬜ |
+| Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ | ⬜ | ⬜ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4303) | ⬜ | ⬜ | ⬜ | ⬜ |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | Keyboard backlight | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | Camera privacy indicator LED | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4201) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-camera-led.log) | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -65,7 +66,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19550758) | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [⚠️](https://browser.geekbench.com/v6/compute/7003059) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1571) | ⬜ | ⬜ | ⬜ | ⬜ |
 
-114 of 467 applicable cells working (4 not applicable).
+114 of 476 applicable cells working (4 not applicable).
 
 ## Not working / partial
 
@@ -99,6 +100,7 @@
 - ⚠️ **j615** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: HEVC Main 1080p 37.25 dB / Main10 35.10 dB / 2160p 34.28 dB, H.264 34.26 dB (VBR 4 Mbit/s defaults, parity with other Macs), all frames, byte-identical reruns; no MCTF node on T8122 27.2 (no layout, #4105). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs an encode quality row (the 12-05 sweep encoded fine, rc 0, but its PSNR harness was not trustworthy) (https://github.com/aurora-silicon/linux/issues/4105)
 - ⚠️ **j615** JPEG encode + decode (hardware): hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg nodes are encoders, no hardware decode (linux#4101) (https://github.com/aurora-silicon/linux/issues/4101)
 - ⚠️ **j615** USB-C data, USB4/Thunderbolt: USB4 tbnet 8.59/7.48 Gb/s to M1 Pro; dwc3 device mode never attaches with data_role device (#4079); USB-C host w/ a device needs hands. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs USB-C device + host rows (https://github.com/aurora-silicon/linux/issues/4079)
+- ❌ **j615** Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough): DP tunnel built then torn down (DP-IN disabled for T8122 by a SoC list); fix linux#4319 (https://github.com/aurora-silicon/linux/issues/4303)
 - ⚠️ **j615** Geekbench 6 GPU (Vulkan + OpenCL): Vulkan GB6 ok; OpenCL (rusticl 26.3.0-34) clBuildProgram 'nir_shader not fully linked'. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs Geekbench 6 Vulkan + OpenCL runs (https://github.com/aurora-silicon/mesa/issues/1571)
 - ❌ **j713** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): Mesa d4ad4a4d exposes no ray query / acceleration structure / mesh on G16G (same build exposes them on G16S); gpubench rt.rays skips (https://github.com/aurora-silicon/mesa/issues/1652)
 - ❌ **j713** CPU performance counters (perf on every core type): no CPU PMU registered on T8132; perf_event_open cycles/instructions ENOENT on P and E cores (https://github.com/aurora-silicon/linux/issues/4368)

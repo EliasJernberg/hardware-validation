@@ -42,6 +42,7 @@
 | Hardware scaler / colour converter (M2M) | ⬜ |
 | USB-C data, USB4/Thunderbolt | ⬜ |
 | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ |
+| Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ |
 | USB-A ports | ⬜ |
 | HDMI-CEC (/dev/cec0) | ⬜ |
 | Wired Ethernet (1 / 2.5 / 10 GbE) | ⬜ |
@@ -54,5 +55,5 @@
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-0 of 47 applicable cells working (0 not applicable).
+0 of 48 applicable cells working (0 not applicable).
 
