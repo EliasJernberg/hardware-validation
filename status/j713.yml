@@ -176,7 +176,9 @@ features:
       kernel lacks the GEM residency capability. https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119.
       Mesa #1699 dc0de563abcc on F45 with saved kernel 1675a62307d2: Vulkan render
       and compute CRC checks and GL/EGL FBO pixels passed, zero GPU/DART faults. M5
-      HMUL A/B remains open. See https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078'
+      HMUL A/B remains open. See https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078
+      Mesa #1711 exact overlay 5e704683: Vulkan render and compute CRCs and GLES FBO
+      pixel passed on G16G, with zero GPU/DART errors. Non-G18G regression. https://github.com/aurora-silicon/mesa/pull/1711#issuecomment-7437433012'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
