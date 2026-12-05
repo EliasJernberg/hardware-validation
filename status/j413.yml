@@ -1,10 +1,15 @@
 # Status for j413. Edit with tools/hv set; history: git log -p status/j413.yml
 features:
   ane:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs an ANE inference row on 1675a623 (/dev/accel0 bound)
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-ane.log
+    kernel: 1675a62307d2
+    note: 'in-kernel ane_t6021 (H14), no module swap: add / mul / relu elementwise
+      and MobileNetV1 224 (28-task linked ring) bit-exact vs reference, 200 runs each
+      (MobileNet p50 0.73 ms host latency); 0 kernel warnings'
+    state: working
   battery:
     aura: 1.0.0b19
     by: RyanTheTide
