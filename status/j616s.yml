@@ -83,11 +83,13 @@ features:
     state: untested
   camera:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
-    kernel: 43600d85f386
-    note: Published Edge captured 30/30 NV12 1080p frames to fakesink. V4L2 identifies
-      MacBook Pro Camera. No frames retained.
+    by: MAC-J616S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4449#issuecomment-7440506096
+    kernel: fbafeabe9f58
+    note: Matched signed B19 on J616s boot 0b1d429e. Ordinary 1920x1080 NV12 V4L2
+      capture requested 180 frames and returned zero with the internal panel active.
+      Images discarded to /dev/null.
     state: working
   center-stage:
     aura: 1.0.0b19
