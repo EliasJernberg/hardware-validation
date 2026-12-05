@@ -297,11 +297,11 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-saved-nightly2-media.log
-    kernel: f5f6446c0265
-    note: Released Nightly .2 saved boot 55e4e383 confirmed live SPMI 7-09 binding
-      and NCI 1.0 vendor 0x04 firmware 41010160. The model96 controller reported the
-      expected zero RF interfaces and was parked off.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7-prores-ane-scaler-nfc.log
+    kernel: 060733e7bbc7
+    note: Released Edge boot 5d862349 bound apple-stockholm at SPMI 7-09. NCI 1.0
+      vendor 0x04 firmware 41010160. Expected model96 zero RF interfaces and controller
+      parked off.
     state: working
   notch:
     aura: 1.0.0b19
