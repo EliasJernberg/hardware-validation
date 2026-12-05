@@ -1,0 +1,5 @@
+2026-12-05 23:26–23:27 AEDT. J616s, MacBook Pro 16-inch M4 Pro T6040, stub 26.6.2, signed saved kernel 7.3.0-1675a62307d2-47318133913.1-aurora-edge and Aura 1.0.0b19.
+After orderly return from the independent Linux #4490 DTB row, the saved kernel, both original Stage 2 digests, GRUB boot_success=1 and empty next entry, Enforcing, zero failed units, read-write root and an existing USB4 peer were verified.
+The root namespace reports /sys/block/nvme0n1/queue/fua=1 and /sys/module/nvme_apple/parameters/flush_interval=1000. This is the exact read-only saved control for the merged #2989 correction. The scratch-I/O comparison was skipped with 15 GiB available on the target, and no abrupt reset was performed.
+Prior functional NVMe control remains documented in 20261205-board-sync.log.
+Follow-up: https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7437961372
