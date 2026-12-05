@@ -24,16 +24,25 @@ features:
       restored
     state: working
   bench-cpu:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs a Geekbench 6 CPU run on 1675a623 (geekbench6 is not on the lab image)
-    state: untested
+    evidence: https://browser.geekbench.com/v6/cpu/19559083
+    kernel: 1675a62307d2
+    note: Geekbench 6.7.1 AArch64, AC, idle, Performance profile (as found); scores
+      on the result page; log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-geekbench.log
+    state: working
   bench-gpu:
+    aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    note: needs Geekbench 6 Vulkan + OpenCL runs on 1675a623 (geekbench6 is not on
-      the lab image)
-    state: untested
+    evidence: https://browser.geekbench.com/v6/compute/7003373
+    issue: https://github.com/aurora-silicon/mesa/issues/1571
+    kernel: 1675a62307d2
+    note: 'GB 6.7.1 Vulkan ok on default Mesa 26.3.0-30 (7003373), 0 GPU fault lines.
+      OpenCL not run: mesa-aurora-libOpenCL is not installed on this Mac (images ship
+      it); GB6 OpenCL on rusticl is tracked in mesa#1571. Log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-geekbench.log'
+    state: partial
   bluetooth:
     aura: 1.0.0b19
     by: RyanTheTide
