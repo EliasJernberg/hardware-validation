@@ -233,14 +233,13 @@ features:
     state: working
   scaler:
     aura: 1.0.0b19-b226aae1
-    by: satchlj
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/linux/pull/4376
-    kernel: d3843719801f
+    kernel: a944d533a79c
     note: '27.2 sys / 27.0 stub: both MSR23 scalers (2285000000.scaler + 23a1000000.scaler)
-      bit-identical pre & post s2idle: 640x360->320x180 NV12 34.28 dB (Y 39.08 dB),
-      1920x1080->960x540 NV12 39.58 dB (Y 42.84 dB), 640x360 NV12->AR24, 0 faults
-      (linux#4376)'
+      live on pure linux@main a944d533a79c, bit-identical pre & post s2idle: 640x360->320x180
+      NV12 34.28 dB (Y 39.08 dB), 1920x1080->960x540 NV12 39.58 dB (Y 42.84 dB), 640x360
+      NV12->AR24, 0 faults'
     state: working
   smc:
     aura: 1.0.0b19-b226aae1
