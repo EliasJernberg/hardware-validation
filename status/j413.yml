@@ -36,11 +36,14 @@ features:
     date: '2026-12-05'
     evidence: https://browser.geekbench.com/v6/compute/7003583
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub and system firmware 27.2. Default saved Fedora 45 kernel and cmdline
+    note: 'Stub and system firmware 27.2. Default saved Fedora 45 kernel and cmdline
       with signed Mesa 1:26.3.0-39.fc45.aurora (d1c183b2c3), no overrides. Geekbench
       6.7.1 on Apple M2 completed all 8/8 Vulkan and 8/8 OpenCL workloads; OpenCL
       https://browser.geekbench.com/v6/compute/7003581. Stock OpenCL smoke verified
-      2,097,152 values; 0 GPU faults or SELinux AVCs.
+      2,097,152 values; 0 GPU faults or SELinux AVCs. Firmware 27.2 rendering baseline
+      with Borealis f91845658e1a and the default cmdline passed all 16 gpubench CRC
+      checks with zero GPU faults. At render.light depth 4 on CPU 4, submit CPU was
+      25.8 / 25.3 µs and the GPU gap was 221.8 / 155.8 µs. Follow-up: https://github.com/aurora-silicon/linux/issues/4390.'
     state: working
   bluetooth:
     aura: 1.0.0b19
