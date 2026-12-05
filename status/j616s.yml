@@ -534,11 +534,11 @@ features:
     state: partial
   wifi:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: BCM4388 wld0 associated at 5745 MHz, ping to the buildbox 0 % loss
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
+    kernel: 4315aae31d3e
+    note: Guarded public Edge on stub 26.6.2. Wi-Fi associated and passed connectivity
+      ping.
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
