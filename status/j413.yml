@@ -61,7 +61,10 @@ features:
       signed 1dfc2777a114 submit trial advertised and registered the VM-status mirror,
       16/16 gpubench CRCs, 69 CTS Pass and 24 NotSupported, zero GPU faults/AVCs.
       Triangle submit CPU 24.7/25.0 to 23.4/24.5 µs on the same Image and DTBs, a
-      small change over two runs. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7433102786'
+      small change over two runs. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7433102786
+      Repeated matched submit profile: 24.790 to 23.729 µs median triangle submit
+      CPU, GET_PARAMS 14917/11891 to 4/11445 per SUBMIT with all four before the first
+      submit, 16/16 CRCs and zero faults on each arm. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7433545869'
     state: working
   bluetooth:
     aura: 1.0.0b19
