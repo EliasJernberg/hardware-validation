@@ -46,20 +46,15 @@ features:
     state: partial
   bluetooth:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017
     kernel: 1675a62307d2
-    note: controller powered, scan sees devices; pairing not exercised
     state: working
   boot:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017
     kernel: 1675a62307d2
-    note: default 1675a623 boots to the GNOME Wayland session, 0 failed units, next_entry
-      empty, Enforcing
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -377,11 +372,9 @@ features:
     state: working
   wifi:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017
     kernel: 1675a62307d2
-    note: MediaTek 7932 associated at 5745 MHz, ping to the buildbox 0 % loss
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
