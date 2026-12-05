@@ -121,14 +121,14 @@ features:
   deep-sleep:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4239#issuecomment-7434510323
+    evidence: https://github.com/aurora-silicon/linux/pull/4239#issuecomment-7436802012
     issue: https://github.com/aurora-silicon/linux/issues/2198
     kernel: 1675a62307d2
-    note: '#4239 538b824f + J316s DTS (Namespace 47478825844): dry-run (apple_sleep.deep=1)
-      and pm_test=platform 100% PASS (0.357s/0.102s, CPUs 0-9, SEP hwrng OK); real
-      commit (apple,sleep-tested) resets ~38-43s after rtcwake (PMU panic counter
-      reg 6002=1) on both Aura 1.0.0b19 and Aura main 231d59c1; saved EDGE 1675a623
-      offers mem_sleep=[s2idle] only'
+    note: 'default EDGE 1675a62307d2 has no T6000 deep sleep yet; root-caused headless
+      J316s #4239 reset (DISP0 sub-domains held cl[6] DISPLAY BUSY) and verified 2-line
+      dcp_s2r_park() fix on pristine #4239 + J316s DTS: 3/3 consecutive WARM_S2R_VERIFIED
+      wakes (resumes 0->1->2->3, gpubench-vk --verify PASS, 0 faults); awaiting #4239
+      split merge'
     state: broken
   display:
     by: RyanTheTide
@@ -160,13 +160,12 @@ features:
     note: 'Borealis G13X (fw 13.5): default Mesa be147e3625 + aurora-wip e6a50dbbb870
       + mesa#1654/#1657 (merged) + #1655/#1665/#1668/#1670 gpubench VK/GL, border/minLod
       cache, GB6 Vulkan, stress, and CTS spot checks PASS, 0 GPU faults (offscreen;
-      headless Mac). Mesa #1655 403e249f feature diff on 5998f9a1 matches
-      trial commit 4d34a96a. The reported peer run has 221 compute CTS passes,
-      zero failures, four unsupported and zero GPU faults. See
-      https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7434413084. Mesa #1699 dc0de563abcc on F45 with saved
-      kernel 1675a62307d2: Vulkan render and compute smoke and GL/EGL FBO pixels passed,
-      zero GPU/DART faults. M5 HMUL A/B remains open. See
-      https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078'
+      headless Mac). Mesa #1655 403e249f feature diff on 5998f9a1 matches trial commit
+      4d34a96a. The reported peer run has 221 compute CTS passes, zero failures, four
+      unsupported and zero GPU faults. See https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7434413084.
+      Mesa #1699 dc0de563abcc on F45 with saved kernel 1675a62307d2: Vulkan render
+      and compute smoke and GL/EGL FBO pixels passed, zero GPU/DART faults. M5 HMUL
+      A/B remains open. See https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078'
     state: working
   hdmi-cec:
     aura: 1.0.0b19
