@@ -185,6 +185,14 @@ features:
     kernel: 1675a62307d2
     note: default source sgv2.mic.j700 records room ambience (-23.9 dBFS over 3 s)
     state: working
+  nfc:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-nfc-nvram.log
+    kernel: f5f6446c0265
+    note: apple-stockholm bound, NCI 1.0 controller identified (fw 37010160)
+    state: working
   nvme:
     aura: 1.0.0b19
     by: RyanTheTide
