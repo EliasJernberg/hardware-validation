@@ -167,15 +167,15 @@ features:
     state: partial
   gpu:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4425#issuecomment-7434544992
-    kernel: 26d6ad5a4662
-    note: 'linux#4425 (open; exact-head one-shot 12-05): g16 now reports GPU demand
-      to the PMP CPU memory floor; sustained GPU-only DRAM-bound work floor on/off:
-      conv2d 591/1599 us, copy.bw 1441/6284 us; vk+gl soak 0 failures. Saved edge
-      1675a623 still lacks it (floor down for GPU-only work). Earlier: Borealis G15G
-      gpubench/RT/vkQuake/CTS 3989/3989 + stress 16/16, 0 faults (20261205-gpu-perf-m3m4)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-m3-beat-combo.log
+    kernel: 042eb5f0
+    note: '12-05 combined one-shot (main d0684a06 + linux#4425 MERGED f28f4e2b + #4423
+      + #4034) with Mesa 26.3.0-39: gpubench 1.086x macOS Metal geomean on 109 rows
+      (1.123x on 189), was 0.711x on edge 1675a623 + Mesa -32; floor-bound rows back
+      to parity (compute.heavy bw 1.03x). Remaining <1: render.heavy fill 0.69 (mesa#1686
+      merged), queries (mesa#1685 merged), rt refit 1M 0.66. Saved default is still
+      edge 1675a623 until the next EDGE slot carries #4425.'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
