@@ -1,0 +1,23 @@
+# TEST-ROWS-B linux-batch33 Manifest
+# Generated: 2026-12-06T07:01:20+11:00
+# Worktree:  /Volumes/AuroraS500/work/linux/TEST-ROWS-B/linux-batch33
+# Base:      aurora/main eb6a409156a6256b317bbccf8afbe67369dca7e6
+# Final HEAD: 4d7e2f66db522a6868edcabe2eb79515080caa19
+# Included:  7 PRs (4485 4468 4599 4597 4595 4600 4602)
+# Skipped:   0 PRs
+
+MAIN_SHA=eb6a409156a6256b317bbccf8afbe67369dca7e6
+FINAL_HEAD=4d7e2f66db522a6868edcabe2eb79515080caa19
+
+## Included PRs (merge order)
+1. PR #4485 | state OPEN | head 318e4bd3159dd97eb40a9b15067430bc5fb24ca6 | mb 49c60a4fdef6 | merge 890c30ae6951 | blobs 5/6 | drm/asahi: g16: add per-VM restart budget for attributed recoveries
+2. PR #4468 | state OPEN | head fb0e4e18c7cb29f361b40439654433256416c0d8 | mb 5ad86b457fb6 | merge 764a4465511b | blobs 11/16 | media: apple: ave: propagate auxiliary DMA faults to encoding sessions
+3. PR #4599 | state OPEN | head 2cd159742dbdfdf8ab253379b8980af5a482e48a | mb 3f66d50ec89f | merge dd193f28e22f | blobs 1/1 | ASoC: tas2770: make SDZ regulator supply optional
+4. PR #4597 | state OPEN | head f7163ca6b2765cfdb5cb469bac326ec97732b372 | mb 54656604b5f3 | merge 51b95ce0c68b | blobs 7/7 | drm/asahi: g18: remove post-publication audit allocations and steady-state rebind/prepare locks
+5. PR #4595 | state OPEN | head f99c7e271d0c7943c3585a61070147a06a7a3d17 | mb b3323e111367 | merge a61550ae6b41 | blobs 3/3 | drm/asahi: g16: skip receipt-tail spins on non-recovery stats and pre-drained non-terminal EP 0x20 wakes
+6. PR #4600 | state OPEN | head 5165a61fb2b8e049c700fd3c2966d5447ec92d09 | mb a565dbaa577d | merge b137c6ae1a92 | blobs 3/3 | Revert "drm/apple: treat XRGB/XBGR X byte as alpha on all firmware 27 planes"
+7. PR #4602 | state OPEN | head f9decd45387d06c7fe3019637fcb385e57674453 | mb a565dbaa577d | merge 4d7e2f66db52 | blobs 3/4 | arm64: dts: apple: t600x-j314-j316: wire dual-stream DP IN mux controls
+
+## Scan Notes
+- PR #4595: moved to new exact head f99c7e271d0c (satchlj+App APPROVED, included above)
+- PR #4600 (5165a61fb2b8) & #4602 (f9decd45387d): brand-new satchlj+App APPROVED@HEAD (included above)
