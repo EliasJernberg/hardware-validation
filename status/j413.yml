@@ -163,7 +163,9 @@ features:
     kernel: 1675a62307d2
     note: 'Borealis G14G B0 (fw 27.2): default Mesa 36623c0a4a + aurora-wip e6a50dbbb870
       + mesa#1655/#1668/#1670 gpubench VK/GL, border/minLod cache, GB6 Vulkan, and
-      stress PASS, 0 GPU faults'
+      stress PASS, 0 GPU faults Historical same-J413 Geekbench 6.7.1 pair: native
+      macOS 26.6.2 Metal 42081 (https://browser.geekbench.com/v6/compute/6987929),
+      fleet85 Vulkan 17940 (https://browser.geekbench.com/v6/compute/6987894).'
     state: working
   headphones:
     by: RyanTheTide
