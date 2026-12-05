@@ -245,13 +245,11 @@ features:
     aura: 1.0.0b19-g647f1d5a
     by: satchlj
     date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/pull/4358
-    issue: https://github.com/aurora-silicon/linux/pull/4362
-    kernel: 2e430d4e439d
-    note: 'apple,t8122-pmu (#4358 merged 2e430d4e439d): host perf + KVM PMUv3 working
-      on all 8 cores (4E+4P); post-deep-sleep boot-CPU IMPDEF PMU trap restore tracked
-      in #4362'
-    state: partial
+    evidence: https://github.com/aurora-silicon/linux/pull/4362
+    kernel: 3ee509d
+    note: 'apple,t8122-pmu (#4358 + #4362 merged 3ee509d): host perf + KVM PMUv3 working
+      on all 8 cores (4E+4P) pre and post deep sleep'
+    state: working
   power-profiles:
     aura: 1.0.0b19-gdfe97a4b
     by: satchlj
