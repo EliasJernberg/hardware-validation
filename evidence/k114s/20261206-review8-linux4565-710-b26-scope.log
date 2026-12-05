@@ -1,0 +1,6 @@
+Batch26 d63cbbb2012219edebc417e0bf6cdaa2b7d25346 contains Linux #4565 e3109c8c7f244421e3774f3c2897c9739a93752d (four matching source and fixture blobs) and Linux #710 8aad607f6d23a0ed8b6e38ed4fe0629ca30c7b35 (five matching DT/binding blobs).
+K114s T6050 Centauri registered an up interface, reported awake, enumerated 117 firmware channels and returned 17 and 23 BSS entries in two scans with zero Centauri errors. The row did not change the MAC address. J700 uses MT7932 as a different-driver smoke control.
+K114s T6050 AVD registered and reported open-queue capacity of 15 frames with no AVD errors, and is a deployment control for #710. The PR does not change the T6050 DT.
+https://github.com/aurora-silicon/linux/pull/4565#issuecomment-7442405234
+https://github.com/aurora-silicon/linux/pull/710#issuecomment-7442405579
+https://github.com/aurora-silicon/hardware-validation/commit/a41db1f

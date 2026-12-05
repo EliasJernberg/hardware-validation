@@ -1,0 +1,4 @@
+Batch26 d63cbbb2012219edebc417e0bf6cdaa2b7d25346 contains Linux #710 exact 8aad607f6d23a0ed8b6e38ed4fe0629ca30c7b35; all five changed DT/binding blobs match byte for byte.
+J700 T8140 probed PIODMA, registered AVD and reported open-queue transport with capacity for seven frames in flight. The report does not measure decoded frame count. J700's generic sleep counter used the first available wakealarm (rtc0 in the report), without verifying the PMU name or the rtcwake return code. Leave wake attribution with the separate J413 playback, reload and suspend row.
+https://github.com/aurora-silicon/linux/pull/710#issuecomment-7442405579
+https://github.com/aurora-silicon/hardware-validation/commit/a41db1f
