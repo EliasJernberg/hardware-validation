@@ -1,0 +1,15 @@
+=== J700 alarm-aurora#559 (9a80862d51ba) ===
+host=neo kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_id=320ad0ec-2669-4015-b1b5-2a771521852b model=Apple MacBook Neo selinux=Enforcing failed=0
+aurora-stage2-commit: OK
+bootchain.py: OK
+bootchain_arch.py: OK
+test_bootchain.py: OK
+test_bootchain_arch.py: OK
+sssssssssssssssssssssssssss..
+----------------------------------------------------------------------
+Ran 29 tests in 0.001s
+
+OK (skipped=27)
+WAIT_PROBE_CLI_RC=0
+LIVE_DEFERRED_DT_DEVICES_COUNT=0 items={}
+AURORA_STAGE2_COMMIT_SYNTAX=OK
