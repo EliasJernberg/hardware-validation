@@ -562,12 +562,11 @@ features:
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 32 6 GHz channels enabled in iw list; no 6 GHz AP in range of the lab (needs
-      a Wi-Fi 6E/7 AP on 6 GHz)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-radio.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. Passive scan over 32 enabled 6 GHz channels found no 6 GHz BSS.
+      Requires a 6 GHz AP to test association and traffic.
     state: untested
   wifi7:
     aura: 1.0.0b19
