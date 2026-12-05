@@ -79,4 +79,4 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | OLED touchscreen (Kiwi) (only k114s, k114c, k116s, k116c) | `touchscreen` |  |  |  |  | 1/4 |  |  |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | `cpu-info` | 1/11 | 2/12 | 4/12 | 2/12 | 2/14 | 0/3 | 1/1 |
 | Geekbench 6 CPU (single / multi) | `bench-cpu` | 1/11 | 2/12 | 4/12 | 2/12 | 2/14 | 0/3 | 1/1 |
-| Geekbench 6 GPU (Vulkan + OpenCL) | `bench-gpu` | 1/11 | 0/12 | 2/12 | 2/12 | 1/14 | 0/3 | 0/1 |
+| Geekbench 6 GPU (Vulkan + OpenCL) | `bench-gpu` | 1/11 | 1/12 | 2/12 | 2/12 | 1/14 | 0/3 | 0/1 |
