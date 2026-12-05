@@ -42,6 +42,9 @@ features:
     date: '2026-12-03'
     evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
     kernel: e7109a0e77bd
+    note: 'Separate Mesa #1709 cedb6527 Borealis ABBA on 7.3.0-j616c-272-perf5+
+      reported 21.7–36.5% lower median four-thread recording time at 12–24 variants,
+      with zero GPU faults. https://github.com/aurora-silicon/mesa/pull/1709'
     state: working
   input:
     aura: 1.0.0b19-g70d844e3
