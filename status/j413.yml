@@ -82,9 +82,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: all CPUs online, every cpufreq cluster listed with its max clock (see cpu-info)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f672b07ccfc1edd6aef4a3df178725460595196f/evidence/j413/20261205-m2-cpu-perf-cpu-x.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: CPU-X 5.4.1 ARM64 identified Apple M2 Blizzard and read 600 MHz idle. Its
+      1-core count conflicts with the 8 online CPU IDs and kernel 4E+4P policy masks.
+      Kernel inventory supplies cluster topology and maximum clocks (2424/3204 MHz
+      with stock boost disabled).
     state: working
   cpufreq:
     aura: 1.0.0b19
