@@ -546,14 +546,13 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4105#issuecomment-7441218313
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7.log
     issue: https://github.com/aurora-silicon/linux/issues/4105
-    kernel: fd316cba7878
-    note: 'Signed matched B21 boot 5bbd2c9a with merged #4526. The live AVE device
-      tree lists SID 0 and SID 12 on both DARTs. Six native stock H.264/HEVC cases
-      decoded 12/12 frames each and every encoded stream matched the released b9462df5
-      control byte for byte. Zero scoped AVE/IOMMU errors. The trial exposes no MCTF
-      node; native MCTF output remains open.'
+    kernel: 060733e7bbc7
+    note: 'Live SIDs 0 and 12 on both encoder DARTs with merged #4526. Native stock
+      V4L2 6/6 encode cases decoded 12/12 frames each, and all six bitstreams match
+      released b9462df5. Zero scoped AVE/IOMMU errors. MCTF node and native output
+      remain due.'
     state: partial
   vrr:
     aura: 1.0.0b19
