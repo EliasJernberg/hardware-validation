@@ -652,11 +652,11 @@ features:
     evidence: https://github.com/aurora-silicon/linux/issues/4487#issuecomment-7438431264
     issue: https://github.com/aurora-silicon/linux/issues/4487
     kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
-    note: 'Corrective fleet one-shot: N1 associated at 5745 MHz and replied 3/3 before
-      valid 23 s PMU RTC s2idle. Post-wake report started about 23 s after return.
-      Still associated, with changed BSSID and 2437 MHz, but gateway 0/3. Prior exact
-      released failure stayed at 5745 MHz. Saved awake control 18/18. Recovery timing
-      open.'
+    note: 'Released corrective Edge: N1 3/3 at 5745 MHz before valid 23 s s2idle,
+      0/3 after resume with BSSID change to 2437 MHz while associated. Earlier release
+      failed at 5745 MHz. Batch11 awake-only association and 19 BSS scan at exact
+      #4517 head, merged as bbe144097770. K114S resume with the roam change remains
+      unverified. https://github.com/aurora-silicon/linux/pull/4517#issuecomment-7438634825'
     state: partial
   wifi-6ghz:
     aura: 1.0.0b19
