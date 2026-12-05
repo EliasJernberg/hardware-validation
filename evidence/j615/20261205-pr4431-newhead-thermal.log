@@ -1,0 +1,171 @@
+# J615 linux#4431 head d6726d3e71f1 one-shot (cloud kernel 7.3.0+, fleet config, own t8122-j615.dtb), lane MAC-J615, 2026-12-05 22:25-22:41 AEDT; J615 ON BATTERY (no AC, ~48 %), eGPU dock unplugged, Balanced, NO s2idle (NVME-DATALOSS caution); restored after
+######## trial-info.txt
+tag=trial host=m3-mba kernel=7.3.0+ boot_id=284e3697 up=242s date=2026-12-05 11:28:31
+stage1=1.0.0b13-g3d517e63 stage2=1.0.0b19 trial=aura/triotry.bin uboot=2026.07-g5c0d5fe1a222 model=Apple MacBook Air (15-inch, M3, 2024)
+FEAT stage2=1.0.0b19
+FEAT trial=aura/triotry.bin
+esp: m1n1/boot.bin=ac4bd9b3 aura/stage2.bin=4222d999  aura-try=spent aura/triotry.bin 
+grub: saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-1675a62307d2-47318133913.1-aurora-edge boot_success=1 next_entry= 
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+--- display
+card1-DP-1 disconnected disabled dpms=On mode=
+card1-DP-2 disconnected disabled dpms=On mode=
+card1-eDP-1 connected enabled dpms=On mode=2880x1864
+FEAT conn.eDP-1=connected/enabled/2880x1864
+FEAT connectors_connected=1
+card0 driver=aurora-g16
+card1 driver=apple-drm
+FEAT drm_drivers=apple-drm,aurora-g16,
+dcp: 28ec00000.dcp=apple-dcp 31ac00000.dcp=apple-dcp 
+FEAT dcp_bound=2/2
+backlight: apple-panel-bl:500/500 
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+handoff_problems: none
+FEAT handoff_errors=0
+gdm=active sessions=4 shell=2 greeter_or_user=root,user,
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+--- input
+  "Apple USB-C DisplayPort HDMI/DP"
+  "Apple MTP keyboard"
+  "Apple MTP multi-touch Force Click"
+  "Apple MTP multi-touch"
+  "Apple SMC power/lid events"
+  "MacBook Air J615 Headphone Jack"
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";
+  libinput: Apple MTP keyboard -> keyboard 
+  libinput: Apple MTP multi-touch Force Click -> keyboard 
+  libinput: Apple MTP multi-touch -> pointer gesture
+  libinput: Apple SMC power/lid events -> keyboard switch
+  libinput: MacBook Air J615 Headphone Jack -> keyboard 
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+--- net
+  wld0             UP             10.1.1.120/24 2404:e80:4f74:2:74f6:47ff:fee9:def0/64 fe80::74f6:47ff:fee9:def0/64 
+  thunderbolt0     UP             169.254.162.90/16 fe80::ea0c:51c1:9cd9:cb2d/64 
+wifi: wld0:wifi:connected:lab-wifi
+FEAT wifi_state=connected
+FEAT wifi_driver=brcmfmac
+wifi ping gw=10.1.1.1: 3 received
+FEAT wifi_ping=ok
+  Connected to d2:21:f9:43:59:ed (on wld0) 	freq: 5745.0 	signal: -53 dBm 	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2 
+FEAT bt=1
+--- usb / usb-c
+typec: port0([host] device,[source] sink) port0-partner(,) port1([host] device,[source] sink) port1-partner(,) port2([device],[sink]) 
+FEAT typec_ports=3
+FEAT typec_partners=2
+FEAT usb_hosts=4
+FEAT usb_devices_nonroot=0
+FEAT tb_domains=1
+  Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+  Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+  Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+  Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+--- gpu
+by-path card0 card1 renderD128 
+FEAT gpu_render_driver=aurora-g16,
+vulkan: 	deviceName = Apple M3 (G15G C0);	driverName = Borealis;	driverInfo = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp;
+FEAT vulkan_device=Apple M3 (G15G C0)
+gpu_kernel_errors: none
+FEAT gpu_kernel_errors=0
+--- ane
+FEAT ane_accel=accel0,
+ane_t6021 ane_fw_pages ane_h16_preload ane_h16_program ane_h16_load ane_h16_hwx 
+  Dec 05 11:26:59 m3-mba kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_init.c:343: Entering Phase 2
+  Dec 05 11:26:59 m3-mba kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_init.c:396: Entering Phase 3
+  Dec 05 11:26:59 m3-mba kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_init.c:882: Got AT register 12. 3 bytes. 0x03 0xf3 0x03
+  Dec 05 11:26:59 m3-mba kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_init.c:1024: Entering Connected
+  Dec 05 11:27:00 m3-mba kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_training_cl0.c:24: Gen2/3 lane=1 entered CL0!
+  Dec 05 11:27:00 m3-mba kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: lane_training_cl0.c:24: Gen2/3 lane=0 entered CL0!
+FEAT ane_kernel_errors=0
+--- camera/audio (listed only, nothing played or captured)
+FEAT video_nodes=8
+FEAT sound_cards=3
+   0 [AppleJ615HPAI  ]: aop_audio - MacBook Air J615 HPAI
+                        MacBook Air J615 High-Power Audio Interface
+   1 [AppleJ615      ]: macaudio - MacBook Air J615
+                        MacBook Air J615
+   8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                        Apple USB-C DisplayPort audio
+  default_sink=sgv2.voicing.j615
+--- power
+mem_sleep=s2idle [deep] suspend success=0 fail=0
+  rtc0 macsmc-rtc wakeup=
+  rtc1 apple-pmu-rtc wakeup=enabled
+FEAT hwmon=15
+FEAT cpus_online=0-7
+--- aura logs (phram rings)
+aura_stage1: 107 lines; aura 1.0.0b13-g3d517e63
+aura_stage2: 229 lines; 
+  stage2: [  4.848054] pcie: Error getting node /arm-io/apcie0
+  stage2: [  4.848226] pcie: Error getting node /arm-io/apcie-ge0
+  stage2: [  4.848399] pcie: Error getting node /arm-io/apcie-ge1
+--- kernel
+FEAT kerr_count=1
+FEAT oops=0
+FEAT dart_faults=0
+avc=1
+  kerr: Dec 05 11:24:31 m3-mba kernel: dockchannel-hid 2fab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+ROW-DONE
+######## trial-gpu.txt
+gpu smoke as user (wayland-0)
+      GL_RENDERER:    Apple M3 (G15G C0)
+      GL_VERSION:     OpenGL ES 3.2 Mesa 26.3.0-devel (git-d1c183b2c3)
+  [build] duration=4:use-vbo=true: FPS: 7272 FrameTime: 0.138 ms
+  [shading] duration=4:shading=phong: FPS: 6111 FrameTime: 0.164 ms
+  [texture] duration=4: FPS: 10429 FrameTime: 0.096 ms
+                                    glmark2 Score: 7936 
+GPU-SMOKE PASS glmark2=7936 renderer=Apple M3 (G15G C0)
+######## row-thermal.txt
+== 2026-12-05T11:28:47+00:00 7.3.0+ profile balanced
+## cooling devices
+cooling_device0 type=cpufreq-cpu0 max=19 cur=0
+cooling_device1 type=cpufreq-cpu1 max=6 cur=0
+cooling_device2 type=aurora-g16g max=7 cur=0
+cooling_device3 type=PCIe_Port_Link_Speed_0000:00:00.0 max=1 cur=0
+GPU_CDEV=/sys/class/thermal/cooling_device2
+## zones
+thermal_zone0 type=macsmc-battery policy=power_allocator temp=23100 sust=0 cdevs=
+thermal_zone1 type=cpu-e0-thermal policy=power_allocator temp=38781 sust=6000 cdevs=cpufreq-cpu1,cpufreq-cpu0,aurora-g16g,
+thermal_zone2 type=cpu-e1-thermal policy=power_allocator temp=45401 sust=6000 cdevs=cpufreq-cpu1,cpufreq-cpu0,aurora-g16g,
+thermal_zone3 type=cpu-p0-thermal policy=power_allocator temp=39740 sust=6000 cdevs=cpufreq-cpu1,cpufreq-cpu0,aurora-g16g,
+thermal_zone4 type=cpu-p1-thermal policy=power_allocator temp=39727 sust=6000 cdevs=cpufreq-cpu1,cpufreq-cpu0,aurora-g16g,
+thermal_zone5 type=cpu-p2-thermal policy=power_allocator temp=40256 sust=6000 cdevs=cpufreq-cpu1,cpufreq-cpu0,aurora-g16g,
+thermal_zone6 type=cpu-p3-thermal policy=power_allocator temp=39610 sust=6000 cdevs=cpufreq-cpu1,cpufreq-cpu0,aurora-g16g,
+thermal_zone7 type=macsmc_soc_die policy=power_allocator temp=45401 sust=0 cdevs=
+[    2.358600] aurora-g16 292400000.gpu: G16: stopped UAT epoch published, root[0..2]=0x0 0x0 0x101fff74003
+[    2.722292] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(2722082003) mc=42979 sensor=None governor=0 power=0 backstop=8 clpc_cap=0mW(L0) limit=S1
+[   12.960502] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(12960285745) mc=40307 sensor=None governor=0 power=0 backstop=7 clpc_cap=0mW(L0) limit=S1
+[   14.035502] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(14035286158) mc=39338 sensor=None governor=0 power=0 backstop=6 clpc_cap=0mW(L0) limit=S2
+[   15.110439] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(15110221807) mc=39338 sensor=None governor=0 power=0 backstop=5 clpc_cap=0mW(L0) limit=S3
+[   16.043718] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(16043501560) mc=39338 sensor=None governor=0 power=0 backstop=4 clpc_cap=0mW(L0) limit=S4
+[   16.678009] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(16677793477) mc=44916 sensor=None governor=0 power=0 backstop=3 clpc_cap=0mW(L0) limit=S5
+[   16.929211] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(16928992486) mc=58528 sensor=None governor=0 power=0 backstop=2 clpc_cap=0mW(L0) limit=S6
+[   17.187235] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(17187018220) mc=58528 sensor=None governor=0 power=0 backstop=1 clpc_cap=0mW(L0) limit=S7
+[   17.448356] aurora-g16 292400000.gpu: M4 cooling: sample_ns=Some(17448138436) mc=58528 sensor=None governor=0 power=0 backstop=0 clpc_cap=0mW(L0) limit=S8
+S 1796470127 tmax=45 gcdev=0 gpu=S2/S2 sys=16248115 f0=696000 f1=2268000 cpu-e0-thermal=38 cpu-e1-thermal=45 cpu-p0-thermal=39 cpu-p1-thermal=39 cpu-p2-thermal=40 cpu-p3-thermal=39 macsmc_soc_die=45 
+S 1796470128 tmax=43 gcdev=0 gpu=S2/S2 sys=12875138 f0=696000 f1=2004000 cpu-e0-thermal=36 cpu-e1-thermal=43 cpu-p0-thermal=38 cpu-p1-thermal=38 cpu-p2-thermal=38 cpu-p3-thermal=38 macsmc_soc_die=43 
+S 1796470129 tmax=40 gcdev=0 gpu=S2/S2 sys=11519971 f0=696000 f1=2004000 cpu-e0-thermal=35 cpu-e1-thermal=40 cpu-p0-thermal=36 cpu-p1-thermal=36 cpu-p2-thermal=36 cpu-p3-thermal=36 macsmc_soc_die=40 
+S 1796470130 tmax=39 gcdev=0 gpu=S2/S2 sys=10557092 f0=696000 f1=1476000 cpu-e0-thermal=34 cpu-e1-thermal=39 cpu-p0-thermal=36 cpu-p1-thermal=36 cpu-p2-thermal=36 cpu-p3-thermal=36 macsmc_soc_die=39 
+S 1796470131 tmax=38 gcdev=0 gpu=S2/S2 sys=10446835 f0=1092000 f1=1476000 cpu-e0-thermal=34 cpu-e1-thermal=38 cpu-p0-thermal=35 cpu-p1-thermal=35 cpu-p2-thermal=35 cpu-p3-thermal=35 macsmc_soc_die=38 
+S 1796470132 tmax=38 gcdev=0 gpu=S2/S2 sys=10379915 f0=696000 f1=2004000 cpu-e0-thermal=33 cpu-e1-thermal=38 cpu-p0-thermal=35 cpu-p1-thermal=35 cpu-p2-thermal=35 cpu-p3-thermal=35 macsmc_soc_die=38 
+S 1796470133 tmax=40 gcdev=0 gpu=S2/S2 sys=10380832 f0=1092000 f1=2004000 cpu-e0-thermal=33 cpu-e1-thermal=40 cpu-p0-thermal=35 cpu-p1-thermal=35 cpu-p2-thermal=35 cpu-p3-thermal=35 macsmc_soc_die=40 
+S 1796470134 tmax=38 gcdev=0 gpu=S2/S2 sys=10503364 f0=696000 f1=2004000 cpu-e0-thermal=33 cpu-e1-thermal=38 cpu-p0-thermal=35 cpu-p1-thermal=35 cpu-p2-thermal=35 cpu-p3-thermal=34 macsmc_soc_die=38 
+S 1796470135 tmax=37 gcdev=0 gpu=S2/S2 sys=10369524 f0=696000 f1=2556000 cpu-e0-thermal=33 cpu-e1-thermal=37 cpu-p0-thermal=34 cpu-p1-thermal=34 cpu-p2-thermal=34 cpu-p3-thermal=34 macsmc_soc_die=37 
+S 1796470136 tmax=38 gcdev=0 gpu=S2/S2 sys=10368607 f0=696000 f1=1476000 cpu-e0-thermal=32 cpu-e1-thermal=38 cpu-p0-thermal=34 cpu-p1-thermal=34 cpu-p2-thermal=34 cpu-p3-thermal=34 macsmc_soc_die=38 
+S 1796470137 tmax=37 gcdev=0 gpu=S2/S2 sys=10369525 f0=4056000 f1=2748000 cpu-e0-thermal=32 cpu-e1-thermal=37 cpu-p0-thermal=34 cpu-p1-thermal=34 cpu-p2-thermal=34 cpu-p3-thermal=34 macsmc_soc_die=37 
+S 1796470138 tmax=55 gcdev=0 gpu=S8/S8 sys=10370444 f0=4056000 f1=2748000 cpu-e0-thermal=37 cpu-e1-thermal=55 cpu-p0-thermal=48 cpu-p1-thermal=49 cpu-p2-thermal=49 cpu-p3-thermal=49 macsmc_soc_die=55 
+S 1796470139 tmax=97 gcdev=7 gpu=S8/S1 sys=37694652 f0=696000 f1=2748000 cpu-e0-thermal=58 cpu-e1-thermal=68 cpu-p0-thermal=91 cpu-p1-thermal=94 cpu-p2-thermal=96 cpu-p3-thermal=97 macsmc_soc_die=97 
+S 1796470140 tmax=63 gcdev=6 gpu=S8/S2 sys=54566165 f0=2172000 f1=2748000 cpu-e0-thermal=57 cpu-e1-thermal=63 cpu-p0-thermal=60 cpu-p1-thermal=60 cpu-p2-thermal=60 cpu-p3-thermal=60 macsmc_soc_die=63 
+S 1796470141 tmax=86 gcdev=0 gpu=S8/S4 sys=20489904 f0=4056000 f1=2748000 cpu-e0-thermal=62 cpu-e1-thermal=72 cpu-p0-thermal=82 cpu-p1-thermal=84 cpu-p2-thermal=84 cpu-p3-thermal=86 macsmc_soc_die=86 
+S 1796470142 tmax=111 gcdev=0 gpu=S8/S8 sys=27483726 f0=4056000 f1=2748000 cpu-e0-thermal=72 cpu-e1-thermal=80 cpu-p0-thermal=105 cpu-p1-thermal=109 cpu-p2-thermal=110 cpu-p3-thermal=111 macsmc_soc_die=111 
+GUARD abort at 111728
+[terrain] duration=240: FPS: 660 FrameTime: 1.516 ms
+######## restore
+2026-12-05 22:25:35 j615 ON THE TRIAL aura/triotry.bin kernel 7.3.0+
+2026-12-05 22:40:58 FINAL: 7.3.0-1675a62307d2-47318133913.1-aurora-edge Enforcing 0 saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-1675a62307d2-47318133913.1-aurora-edge next_entry= ls: cannot access '/boot/efi/aura-try': No such file or directory 4222d99981e1f0de 
+2026-12-05 22:40:58 RELEASED
