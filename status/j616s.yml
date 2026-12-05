@@ -372,13 +372,12 @@ features:
   s2idle:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7439714896
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-8f4ed479.log
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: cd055ff9b0e5
-    note: Signed batch16 completed both RTC s2idle cycles. The full journal logged
-      right DWC3 soft reset and core init -110 8.86 s after the second wake. Batch15
-      passed both control wakes without that signature. Batch14 also reproduced a
-      second-entry failure. Signed saved return verified.
+    kernel: 8f4ed4792bda
+    note: Exact Edge 8f4ed479 two PMU RTC cycles passed. B17 native also passed a
+      20s post-wake observation with the USB4 peer present. The prior signed B16 right
+      DWC3 reset 8.86s after wake remains open.
     state: partial
   scaler:
     aura: 1.0.0b19
