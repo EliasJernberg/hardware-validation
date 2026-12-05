@@ -140,12 +140,12 @@ features:
     state: working
   display-audio:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    kernel: 1675a62307d2
-    note: Apple USB-C DisplayPort [QG270 S3] PipeWire sink + ALSA card9 DMA verified
-      (pw-play rc=0, 48 kHz S24_LE RUNNING, hw_ptr 22272->60672 in 0.80 s); Acer monitor
-      has 3.5 mm jack only (no built-in speakers/line-in capture yet)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-display.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. QG270 S3 DP ELD stereo, 48 kHz S24_LE DMA advanced 18592 to 59648.
+      Exact DP tone wrote successfully but the buildbox line input showed no matching
+      tone. Need a known loopback cable and HDMI/multichannel sink.
     state: untested
   ext-display:
     aura: 1.0.0b19
