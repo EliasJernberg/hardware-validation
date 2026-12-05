@@ -395,11 +395,10 @@ features:
     state: working
   sdcard:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: GL9755 SD host bound (mmc0); needs a card inserted
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-ports.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. sdhci-pci mmc0 bound, no card inserted.
     state: untested
   sensors-aop:
     aura: 1.0.0b19
