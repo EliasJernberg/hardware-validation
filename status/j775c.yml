@@ -195,13 +195,12 @@ features:
     note: '27.2 sys / 27.0 stub: apple_t6050_pmu registered'
     state: working
   power-profiles:
-    aura: 1.0.0b19-b226aae1
     by: satchlj
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log
-    kernel: 7c5a2a9dbc3b
-    note: '27.2 sys / 27.0 stub: apple-clpc platform_profile low-power/balanced/performance
-      switches and reads back cleanly'
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/linux/pull/4374#issuecomment-7431026628
+    kernel: adfd6e216e181c66040f8481a5b4cc551ff63005
+    note: 'Linux #4374 candidate, default command line, tree f83660e55c7d. PMC profile
+      cycling and two s2idle wakes passed. Default-install baseline remains in evidence/j775c/20261204-checks.log.'
     state: working
   prores:
     aura: 1.0.0b19-b226aae1
