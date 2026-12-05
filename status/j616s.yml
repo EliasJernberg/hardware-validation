@@ -6,8 +6,8 @@ features:
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-e8fed796-media.log
     kernel: e8fed796ab67
-    note: Released Edge boot 732fce82. H16G matched 16/16 top-1 classifications, executive
-      latency p50 0.279 ms and p90 0.280 ms. Zero scoped ANE/DART/AVC events.
+    note: Released Edge boot 732fce82. H16G matched 16/16 top-1 classifications. Host
+      EXECUTE latency p50 0.279 ms and p90 0.280 ms. Zero scoped ANE/DART/AVC events.
     state: working
   av1:
     aura: 1.0.0b19
