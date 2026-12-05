@@ -204,11 +204,10 @@ features:
       + mesa#1655/#1668/#1670 gpubench VK/GL, border/minLod cache, GB6 Vulkan, and
       stress PASS, 0 GPU faults Historical same-J413 Geekbench 6.7.1 pair: native
       macOS 26.6.2 Metal 42081 (https://browser.geekbench.com/v6/compute/6987929),
-      fleet85 Vulkan 17940 (https://browser.geekbench.com/v6/compute/6987894).
-      Mesa #1655 403e249f feature diff on 5998f9a1: corrected guard-chain A/B
-      reports unchanged FAST-16 instruction count and 221 compute CTS passes,
-      zero failures and four unsupported. See
-      https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7433391705'
+      fleet85 Vulkan 17940 (https://browser.geekbench.com/v6/compute/6987894). Mesa
+      #1655 403e249f feature diff on 5998f9a1: corrected guard-chain A/B reports unchanged
+      FAST-16 instruction count and 221 compute CTS passes, zero failures and four
+      unsupported. See https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7433391705'
     state: working
   headphones:
     by: RyanTheTide
@@ -236,12 +235,13 @@ features:
     by: RyanTheTide
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/linux/issues/4101
+    issue: https://github.com/aurora-silicon/linux/issues/4465
     kernel: 1675a62307d2
-    note: 'Saved stub 27.2, hardware JPEG encode produces valid 640x360 MJPEG and
-      stock has no hardware decode node. T8112 candidate #4409 passed 21 baseline
-      JPEGs per J413 engine at max pixel error 1 on a separate module trial; it is
-      stacked on #4160 and pending delivery. Candidate: https://github.com/aurora-silicon/linux/pull/4409#issuecomment-7432343263.'
+    note: 'Saved stub 27.2. Hardware encode produced valid 640x360 MJPEG. The saved
+      install exposes no hardware decoder node. Exact T8112 #4409 verified 21 baseline
+      JPEGs per J413 engine at max pixel error 1 in a separate module trial. It is
+      stacked on #4160 and awaits a signed full-boot row. Remaining T8112 decode delivery
+      is tracked in #4465. Candidate evidence: https://github.com/aurora-silicon/linux/pull/4409#issuecomment-7432343263.'
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
