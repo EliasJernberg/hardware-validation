@@ -1,0 +1,27 @@
+=== BATCH38 TARGETED (j700) ===
+UNAME=7.3.0-trb-b38
+MODEL=Apple MacBook Neo
+BOOT_ID=54167986-d2ea-4a36-9a53-0fa5df566211
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4617 i2c: pasemi live controllers & clients ---
+  i2c-2: PA Semi SMBus adapter (385018000.i2c)
+  i2c-3: PA Semi SMBus adapter (385010000.i2c)
+  i2c-4: apple-dcp DDC typec0
+I2C_ADAPTER_COUNT=3
+PASEMI_CONTROLLERS=0
+0
+I2C_CLIENT_COUNT=3
+--- #4613 DART / deferred devices ---
+DART_COUNT=25
+DEFERRED_DEVICES=0
+--- GPU sanity (gpubench-vk) ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":143.5132,"p5":143.2994,"p95":143.6617,"n":5,"samples":[143.5132,143.4309,143.2665,143.5956,143.6782]},"latency_us":{"unit":"us","better":"lower","median":138.171,"p5":134.1125,"p95":154.837,"n":8711},"submit_cpu_us":{"unit":"us","better":"lower","median":15.143,"p5":14.893,"p95":15.583,"n":8711},"record_cpu_us":{"unit":"us","better":"lower","median":3.625,"p5":3.542,"p95":3.709,"n":8711},"gpu_us":{"unit":"us","better":"lower","median":2.417,"p5":2.375,"p95":2.458,"n":4340},"gpu_gap_us":{"unit":"us","better":"lower","median":168.375,"p5":158.167,"p95":186.2962,"n":4340},"us_per_submit_timed":{"unit":"us","better":"lower","median":171.7033,"p5":171.3855,"p95":175.0651,"n":3,"samples":[175.4386,171.3502,171.7033]}},"counts":{"submits":8711},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":40.1929,"p5":40.1865,"p95":40.2382,"n":5,"samples":[40.2123,40.1865,40.2447,40.1929,40.1865]},"latency_us":{"unit":"us","better":"lower","median":156.171,"p5":147.4625,"p95":166.647,"n":31091},"submit_cpu_us":{"unit":"us","better":"lower","median":14.351,"p5":12.893,"p95":18.916,"n":31091},"record_cpu_us":{"unit":"us","better":"lower","median":3.958,"p5":3.583,"p95":6.625,"n":31091},"gpu_us":{"unit":"us","better":"lower","median":2.417,"p5":2.416,"p95":150.2869,"n":12723},"gpu_gap_us":{"unit":"us","better":"lower","median":9.875,"p5":1.667,"p95":168.3289,"n":12723},"us_per_submit_timed":{"unit":"us","better":"lower","median":58.9623,"p5":58.8125,"p95":59.0751,"n":3,"samples":[59.0877,58.7959,58.9623]}},"counts":{"submits":31091},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":757.5758,"p5":755.287,"p95":759.4179,"n":5,"samples":[757.5758,757.5758,755.287,759.8784,755.287]},"latency_us":{"unit":"us","better":"lower","median":3023.731,"p5":3002.047,"p95":3047.844,"n":1651},"submit_cpu_us":{"unit":"us","better":"lower","median":27,"p5":17.06,"p95":29.6625,"n":1651},"record_cpu_us":{"unit":"us","better":"lower","median":5.375,"p5":3.25,"p95":5.958,"n":1651},"gpu_us":{"unit":"us","better":"lower","median":761.292,"p5":752.916,"p95":771.334,"n":981},"gpu_gap_us":{"unit":"us","better":"lower","median":1.917,"p5":1.875,"p95":2,"n":981},"us_per_submit_timed":{"unit":"us","better":"lower","median":764.526,"p5":762.4282,"p95":766.6366,"n":3,"samples":[764.526,762.1951,766.8712]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":2737.152,"p5":2730.5165,"p95":2745.4464,"n":5,"samples":[2737.152,2737.152,2745.4464,2728.8576,2745.4464]}},"counts":{"submits":1651},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+DMESG_FAULT_DELTA=0
+--- 2x RTC s2idle ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc0)
+--- kernel err summary ---
+[   21.033039] neo kernel: usb 1-1.1.3.4: device descriptor read/64, error -110
+=== BATCH38 TARGETED DONE (j700) ===

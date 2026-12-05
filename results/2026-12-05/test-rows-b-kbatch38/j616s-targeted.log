@@ -1,0 +1,35 @@
+=== BATCH38 TARGETED (j616s) ===
+UNAME=7.3.0-trb-b38
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+BOOT_ID=92803032-dd3f-48a6-8b03-ad077c0e6dad
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4617 i2c: pasemi live controllers & clients ---
+  i2c-0: PA Semi SMBus adapter (429014000.i2c)
+  i2c-1: PA Semi SMBus adapter (429018000.i2c)
+  i2c-2: PA Semi SMBus adapter (42901c000.i2c)
+  i2c-3: PA Semi SMBus adapter (429020000.i2c)
+  i2c-4: PA Semi SMBus adapter (429028000.i2c)
+  i2c-5: PA Semi SMBus adapter (429030000.i2c)
+  i2c-6: apple-dcp DDC 3a2e00000.dcp
+  i2c-7: apple-dcp DDC typec0
+  i2c-8: apple-dcp DDC typec1
+  i2c-9: apple-dcp DDC typec2
+I2C_ADAPTER_COUNT=10
+PASEMI_CONTROLLERS=0
+0
+I2C_CLIENT_COUNT=12
+[    3.822730] cs42l84 1-004b: Cirrus Logic CS42L84, Revision: 36
+--- #4613 DART / deferred devices ---
+DART_COUNT=33
+DEFERRED_DEVICES=0
+--- GPU sanity (gpubench-vk) ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":122.2494,"p5":121.2653,"p95":122.5853,"n":5,"samples":[122.2494,122.6693,122.2494,121.1827,121.5953]},"latency_us":{"unit":"us","better":"lower","median":113.986,"p5":106.719,"p95":130.32,"n":10247},"submit_cpu_us":{"unit":"us","better":"lower","median":26.559,"p5":21.9753,"p95":32.767,"n":10247},"record_cpu_us":{"unit":"us","better":"lower","median":4.292,"p5":4.125,"p95":5.292,"n":10247},"gpu_us":{"unit":"us","better":"lower","median":8.25,"p5":7.667,"p95":8.5,"n":6144},"gpu_gap_us":{"unit":"us","better":"lower","median":110.333,"p5":106.3402,"p95":125.875,"n":6144},"us_per_submit_timed":{"unit":"us","better":"lower","median":122.0703,"p5":121.8562,"p95":122.2853,"n":3,"samples":[122.0703,122.3092,121.8324]}},"counts":{"submits":10247},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":37.696,"p5":37.5804,"p95":37.7918,"n":5,"samples":[37.5657,37.81,37.7188,37.696,37.6393]},"latency_us":{"unit":"us","better":"lower","median":146.671,"p5":121.569,"p95":170.1286,"n":33169},"submit_cpu_us":{"unit":"us","better":"lower","median":22.143,"p5":16.808,"p95":31.85,"n":33169},"record_cpu_us":{"unit":"us","better":"lower","median":3.583,"p5":2.917,"p95":6.9266,"n":33169},"gpu_us":{"unit":"us","better":"lower","median":7.208,"p5":6.75,"p95":7.541,"n":19784},"gpu_gap_us":{"unit":"us","better":"lower","median":32.667,"p5":-0.5,"p95":54.458,"n":19784},"us_per_submit_timed":{"unit":"us","better":"lower","median":37.9363,"p5":37.8072,"p95":37.9934,"n":3,"samples":[37.9997,37.9363,37.7929]}},"counts":{"submits":33169},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":185.1852,"p5":185.0755,"p95":185.3225,"n":5,"samples":[185.3225,185.1852,185.3225,185.1852,185.0481]},"latency_us":{"unit":"us","better":"lower","median":735.878,"p5":711.2848,"p95":762.8116,"n":6749},"submit_cpu_us":{"unit":"us","better":"lower","median":23.041,"p5":13.625,"p95":30.101,"n":6749},"record_cpu_us":{"unit":"us","better":"lower","median":4.726,"p5":3,"p95":5.542,"n":6749},"gpu_us":{"unit":"us","better":"lower","median":184.666,"p5":183.292,"p95":187.708,"n":4041},"gpu_gap_us":{"unit":"us","better":"lower","median":0.417,"p5":0.375,"p95":0.417,"n":4041},"us_per_submit_timed":{"unit":"us","better":"lower","median":185.5976,"p5":185.4737,"p95":185.7217,"n":3,"samples":[185.7355,185.4599,185.5976]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":11197.44,"p5":11189.1456,"p95":11204.0755,"n":5,"samples":[11189.1456,11197.44,11189.1456,11197.44,11205.7344]}},"counts":{"submits":6749},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+DMESG_FAULT_DELTA=0
+--- 2x RTC s2idle ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+--- kernel err summary ---
+-- No entries --
+=== BATCH38 TARGETED DONE (j616s) ===
