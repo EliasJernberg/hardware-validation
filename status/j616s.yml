@@ -74,11 +74,11 @@ features:
   camera:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-camera-stock-noise-control.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-camera-querycap.log
     kernel: 1675a62307d2
-    note: Stock apple-isp delivered 450/450 NV12 1920x1080 frames across three starts
-      at 29.991–30.038 fps, no ISP/DART failures. Aggregate luma baseline recorded
-      for incoming MLVNR qualification.
+    note: Signed default 26.6.2. Apple ISP QUERYCAP FaceTime HD Camera. Thirty 1920x1080
+      NV12 frames reached fakesink, no ISP/DART faults in the capture window. Saved
+      boot verified.
     state: working
   center-stage:
     aura: 1.0.0b19
@@ -171,11 +171,12 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
     kernel: 4315aae31d3e
-    note: 'Guarded public Edge on stub 26.6.2. Hardware glmark2 score 22997 on G16S B1 versus 23042
-      on the saved nightly with the same Mesa -39 userland. Zero kernel error-priority entries in the
-      trial. Separate #4462 userspace GEM residency selftest 3fbe65de5a72 on saved kernel 1675a62307d2:
-      baseline 7 pass, 2 fail, 3 skip; candidate 9 pass, zero fail, 3 skip with opt-in reclaim and cache
-      drop. https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119'
+    note: 'Guarded public Edge on stub 26.6.2. Hardware glmark2 score 22997 on G16S
+      B1 versus 23042 on the saved nightly with the same Mesa -39 userland. Zero kernel
+      error-priority entries in the trial. Separate #4462 userspace GEM residency
+      selftest 3fbe65de5a72 on saved kernel 1675a62307d2: baseline 7 pass, 2 fail,
+      3 skip; candidate 9 pass, zero fail, 3 skip with opt-in reclaim and cache drop.
+      https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
