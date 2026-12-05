@@ -10,5 +10,5 @@ M2-BEAT-METAL carried out the one-shot under the J473 and tether host locks.
          macOS product version 27.2, build 26B123.
 15:49    Verified after a tether-assisted restart: Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge, SELinux Enforcing, saved target Aurora Fedora Remix, effective next target Aurora Fedora Remix.
 
-The guest reset during a later Metal workload. The owner used a VDM restart to return to Linux.
+Both macOS guest attempts reset at approximately 480 seconds of guest uptime. In the second attempt the reset preceded the workload. The owner used VDM to restart the machine and verified return to saved Linux. MAC-J473 independently confirmed the saved default, effective next target Aurora Fedora Remix, empty GRUB one-shot, Enforcing SELinux and zero failed units at 16:03.
 This receipt covers one-shot NVRAM selection, arrival in macOS, and boot of the saved Aurora target after the one-shot.
