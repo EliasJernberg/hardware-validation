@@ -1,0 +1,4 @@
+J516s T6030/M3 Pro, Linux #4367 exact 63d418981cc751985cada3cf931b4a308b47d14e. Signed guarded one-shot kernel 7.3.0-j516s-atcidle+ #15 and matching DTB. Owner reports VDM and watchdog verified before trial.
+ATC mux KUnit 38/38, four PMGR banks bound with zero pending sync state, and four crossbars plus idle ATC3 stayed suspended through five snapshots. One s2idle, two deep wakes and live crossbar unbind/rebind passed. Internal NVMe and dock USB4 NVMe retained authorization and presence. Zero new WARN, BUG, Oops or taint. Restored and verified saved 7.3.0-f3822 and cleared one-shot staging.
+J700 rear-port SuperSpeed and cold DP/AUX remain separate scoped work per the owner.
+https://github.com/aurora-silicon/linux/pull/4367#issuecomment-7442499142
