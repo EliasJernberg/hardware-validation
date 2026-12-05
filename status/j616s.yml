@@ -314,11 +314,10 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-b9462df5.log
-    kernel: b9462df52582
-    note: Signed Namespace main artifact boot 9808dd07. Root NVMe FUA and flush interval
-      both read zero. Two PMU RTC wakes passed, and the original signed saved boot
-      was restored.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7.log
+    kernel: 060733e7bbc7
+    note: Root NVMe FUA and flush interval both zero on the signed Namespace artifact.
+      Two PMU RTC wakes and verified signed return.
     state: working
   nvram:
     aura: 1.0.0b19
