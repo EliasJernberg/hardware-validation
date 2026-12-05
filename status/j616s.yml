@@ -205,11 +205,10 @@ features:
   hdr:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge.log
-    kernel: 4315aae31d3e
-    note: Guarded public Edge on stub 26.6.2. GNOME BT.2100 enabled internal DCP EDR.
-      Two PQ 1000 patches raised measured lux by 45.8 and 48.4 above black, versus
-      6.6 and 7.0 for SDR white.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
+    kernel: 43600d85f386
+    note: Published Edge internal HDR completed two PQ/SDR sweeps. The requested PQ
+      1000-nit patch measured +4.005 and +4.160 lux above black.
     state: working
   headphones:
     by: RyanTheTide
