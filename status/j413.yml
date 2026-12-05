@@ -57,10 +57,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: default 1675a623 boots to the GDM greeter (Wayland), 0 failed units, next_entry
-      empty
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-boot-recheck.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Default Fedora 45 nightly boot and same saved kernel after a plain reboot,
+      matching default cmdline. Stub and system firmware 27.2. GRUB boot_success=1,
+      no next entry, SELinux Enforcing, 0 failed units.
     state: working
   cam-privacy-led:
     by: RyanTheTide
