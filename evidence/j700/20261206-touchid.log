@@ -11,3 +11,9 @@ j700 MacBook Neo, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, fprintd +
 2026-12-06T09:19:56+11:00 neo fprintd[5994]: Lid closed; removing apple-sep
 2026-12-06T09:21:29+11:00 neo fprintd[5994]: Lid opened
 2026-12-06T09:21:30+11:00 neo fprintd[5994]: Device reported probe completion (ID: apple-sep, name: (null), error: none)
+
+After lid re-open (09:21:29): fprintd-verify user
+fpv.log:Verifying: right-thumb
+fpv.log:Verify result: verify-no-match (done)
+fpv2.log:Verifying: right-thumb
+fpv2.log:Verify result: verify-match (done)
