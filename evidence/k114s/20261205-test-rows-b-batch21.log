@@ -1,0 +1,62 @@
+=== TARGETED (k114s, k-batch21, 7.3.0-trb-b21, fd316cba7878) ===
+=== BATCH21 TARGETED (k114s) ===
+UNAME=7.3.0-trb-b21
+MODEL=Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026)
+BOOT_ID=feae3fc0-9be8-464c-8a43-bedca542ff8a
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4548 M5 G17 render template cache + multi-client render/compute stress ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":88.8099,"p5":87.4748,"p95":106.9668,"n":5,"samples":[109.3135,97.58,87.321,88.8099,88.0902]},"latency_us":{"unit":"us","better":"lower","median":81.969,"p5":78.95,"p95":142.519,"n":13365},"submit_cpu_us":{"unit":"us","better":"lower","median":5.333,"p5":5.167,"p95":24.0598,"n":13365},"record_cpu_us":{"unit":"us","better":"lower","median":3.292,"p5":2.917,"p95":11.3518,"n":13365},"gpu_us":{"unit":"us","better":"lower","median":7.328,"p5":7.04,"p95":7.552,"n":8549},"gpu_gap_us":{"unit":"us","better":"lower","median":78.272,"p5":76.352,"p95":88.4032,"n":8549},"us_per_submit_timed":{"unit":"us","better":"lower","median":87.6578,"p5":87.5473,"p95":87.9632,"n":3,"samples":[87.6578,87.9972,87.535]}},"counts":{"submits":13365},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":18.8069,"p5":18.3138,"p95":19.6904,"n":5,"samples":[18.9294,18.8069,18.2708,19.8807,18.4857]},"latency_us":{"unit":"us","better":"lower","median":68.493,"p5":50.1858,"p95":109.9869,"n":66282},"submit_cpu_us":{"unit":"us","better":"lower","median":1.459,"p5":1.041,"p95":6.875,"n":66282},"record_cpu_us":{"unit":"us","better":"lower","median":1.125,"p5":0.958,"p95":1.584,"n":66282},"gpu_us":{"unit":"us","better":"lower","median":9.44,"p5":4.448,"p95":12.224,"n":34440},"gpu_gap_us":{"unit":"us","better":"lower","median":10.272,"p5":10.048,"p95":28.736,"n":34440},"us_per_submit_timed":{"unit":"us","better":"lower","median":21.602,"p5":21.249,"p95":22.4671,"n":3,"samples":[21.2098,21.602,22.5632]}},"counts":{"submits":66282},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":9259.2593,"p5":8928.5714,"p95":9259.2593,"n":5,"samples":[8928.5714,9259.2593,9259.2593,8928.5714,9259.2593]},"latency_us":{"unit":"us","better":"lower","median":36494.849,"p5":36401.1346,"p95":38064.2162,"n":137},"submit_cpu_us":{"unit":"us","better":"lower","median":29.81,"p5":5.7828,"p95":66.7354,"n":137},"record_cpu_us":{"unit":"us","better":"lower","median":12.875,"p5":3.329,"p95":13.7728,"n":137},"gpu_us":{"unit":"us","better":"lower","median":9514.016,"p5":9156.272,"p95":9676.6656,"n":79},"gpu_gap_us":{"unit":"us","better":"lower","median":12.16,"p5":10.9088,"p95":13.8912,"n":79},"us_per_submit_timed":{"unit":"us","better":"lower","median":9615.3846,"p5":9294.8718,"p95":9615.3846,"n":3,"samples":[9615.3846,9615.3846,9259.2593]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":3.5832,"p5":3.5832,"p95":3.7159,"n":5,"samples":[3.7159,3.5832,3.5832,3.7159,3.5832]}},"counts":{"submits":137},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":2604.1667,"p5":2604.1667,"p95":2631.5789,"n":5,"samples":[2604.1667,2631.5789,2604.1667,2631.5789,2604.1667]},"latency_us":{"unit":"us","better":"lower","median":10478.5,"p5":10267.2836,"p95":10614.7625,"n":478},"submit_cpu_us":{"unit":"us","better":"lower","median":12.592,"p5":5.3689,"p95":64.2081,"n":478},"record_cpu_us":{"unit":"us","better":"lower","median":4.229,"p5":2.9348,"p95":11.875,"n":478},"gpu_us":{"unit":"us","better":"lower","median":2579.328,"p5":2540.912,"p95":2785.2,"n":286},"gpu_gap_us":{"unit":"us","better":"lower","median":17.84,"p5":14.592,"p95":19.872,"n":286},"us_per_submit_timed":{"unit":"us","better":"lower","median":2631.5789,"p5":2606.9079,"p95":2631.5789,"n":3,"samples":[2631.5789,2631.5789,2604.1667]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":796.2624,"p5":787.968,"p95":796.2624,"n":5,"samples":[796.2624,787.968,796.2624,787.968,796.2624]}},"counts":{"submits":478},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_M5_TEMPLATES_RC=r1:0,r2:0,c1:0
+CONCURRENT_CRC=VALID
+GPU_CLIENT_CHURN=12/12
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4552 mm GUP-fast & MADV_FREE user-space stress ---
+MM_MADV_STRESS=PASS mergeable_rc=0 free_rc=0
+--- #4553 KVM/arm64 + #4549 MTP/HID non-regression ---
+crw-rw-rw-. 1 root kvm 10, 232 Dec  6 03:04 /dev/kvm
+[    0.075220] kvm [1]: nv: 571 coarse grained trap handlers
+[    0.075325] kvm [1]: nv: 710 fine grained trap handlers
+[    0.075387] kvm [1]: IPA Size Limit: 42 bits
+[    0.075428] kvm [1]: Non-architectural vgic, tainting kernel
+[    0.075430] kvm [1]: GICv3: no GICV resource entry
+[    0.075433] kvm [1]: disabling GICv2 emulation
+[    0.075434] kvm [1]: GICv3 sysreg trapping enabled ([G0G1CD], reduced performance)
+[    0.075502] kvm [1]: GIC system register CPU interface enabled
+[    0.075511] kvm [1]: vgic interrupt IRQ33
+[    0.075590] kvm [1]: VHE mode initialized successfully
+[    1.795714] dockchannel-hid 294b30000.input: multi-touch: clamping Report Size 524288 to 16384
+[    1.795887] dockchannel-hid 294b30000.input: kiwi: clamping Report Size 524288 to 16384
+[    1.796308] dockchannel-hid 294b30000.input: Interface stm is now ready
+[    1.807816] dockchannel-hid 294b30000.input: Interface keyboard is now ready
+[    1.858824] dockchannel-hid 294b30000.input: Interface actuator is now ready
+--- Display + s2idle (skipped on k114s) ---
+  card1-DP-2: status=connected enabled=enabled top=1920x1080
+  card1-DP-6: status=connected enabled=enabled top=2560x1440
+  card1-eDP-1: status=connected enabled=enabled top=3024x1986
+  card2-HDMI-A-2: status=connected enabled=enabled top=1920x1080
+S2IDLE=SKIPPED_k114s
+--- kernel err summary ---
+[    4.386303] apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    5.534828] apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+[    6.447904] apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    8.263670] apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+[    8.359332] dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+[   11.323391] pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+[   11.332917] snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+[   11.353931] nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+[   16.566711]  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile
+=== BATCH21 TARGETED DONE (k114s) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+Dec 06 03:04:18 k114s kernel: apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+Dec 06 03:04:19 k114s kernel: apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+Dec 06 03:04:20 k114s kernel: apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+Dec 06 03:04:22 k114s kernel: apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+Dec 06 03:04:22 k114s kernel: dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+Dec 06 03:04:25 k114s kernel: pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 06 03:04:25 k114s kernel: snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+Dec 06 03:04:25 k114s kernel: nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 06 03:04:30 k114s kernel:  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile

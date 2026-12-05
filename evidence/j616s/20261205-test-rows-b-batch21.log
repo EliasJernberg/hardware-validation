@@ -1,0 +1,42 @@
+=== TARGETED (j616s, k-batch21, 7.3.0-trb-b21, fd316cba7878) ===
+=== BATCH21 TARGETED (j616s) ===
+UNAME=7.3.0-trb-b21
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+BOOT_ID=9231cd81-2d29-4661-b554-2cc0befa4645
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4548 M5 G17 render template cache + multi-client render/compute stress ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":115.6337,"p5":115.5375,"p95":115.73,"n":5,"samples":[115.6337,115.7407,115.6872,115.5802,115.5268]},"latency_us":{"unit":"us","better":"lower","median":110.778,"p5":106.3025,"p95":115.3855,"n":10810},"submit_cpu_us":{"unit":"us","better":"lower","median":29.475,"p5":27.56,"p95":31.727,"n":10810},"record_cpu_us":{"unit":"us","better":"lower","median":4.166,"p5":4.083,"p95":4.25,"n":10810},"gpu_us":{"unit":"us","better":"lower","median":8.25,"p5":7.791,"p95":8.625,"n":6478},"gpu_gap_us":{"unit":"us","better":"lower","median":107,"p5":103.125,"p95":111.75,"n":6478},"us_per_submit_timed":{"unit":"us","better":"lower","median":115.7943,"p5":115.6979,"p95":115.8426,"n":3,"samples":[115.6872,115.848,115.7943]}},"counts":{"submits":10810},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":32.4549,"p5":32.3549,"p95":32.4971,"n":5,"samples":[32.4549,32.375,32.5013,32.4802,32.3499]},"latency_us":{"unit":"us","better":"lower","median":123.277,"p5":106.47,"p95":153.462,"n":38542},"submit_cpu_us":{"unit":"us","better":"lower","median":23.226,"p5":16.084,"p95":32.643,"n":38542},"record_cpu_us":{"unit":"us","better":"lower","median":2.959,"p5":2.583,"p95":6.291,"n":38542},"gpu_us":{"unit":"us","better":"lower","median":7.208,"p5":6.542,"p95":7.458,"n":23004},"gpu_gap_us":{"unit":"us","better":"lower","median":26.084,"p5":-0.666,"p95":42.167,"n":23004},"us_per_submit_timed":{"unit":"us","better":"lower","median":32.6371,"p5":32.4845,"p95":32.6986,"n":3,"samples":[32.6371,32.4675,32.7054]}},"counts":{"submits":38542},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":127.6161,"p5":127.551,"p95":127.6813,"n":5,"samples":[127.551,127.6813,127.551,127.6161,127.6813]},"latency_us":{"unit":"us","better":"lower","median":500.881,"p5":464.3905,"p95":542.8632,"n":9795},"submit_cpu_us":{"unit":"us","better":"lower","median":46.476,"p5":24.167,"p95":57.619,"n":9795},"record_cpu_us":{"unit":"us","better":"lower","median":8.083,"p5":5.185,"p95":10.267,"n":9795},"gpu_us":{"unit":"us","better":"lower","median":126.958,"p5":126.209,"p95":130.417,"n":5877},"gpu_gap_us":{"unit":"us","better":"lower","median":-239.959,"p5":-245.1332,"p95":-209.834,"n":5877},"us_per_submit_timed":{"unit":"us","better":"lower","median":127.6161,"p5":127.5575,"p95":127.6748,"n":3,"samples":[127.6813,127.551,127.6161]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":259.9797,"p5":259.847,"p95":260.1124,"n":5,"samples":[260.1124,259.847,260.1124,259.9797,259.847]}},"counts":{"submits":9795},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":157.928,"p5":157.928,"p95":158.0278,"n":5,"samples":[157.928,158.0278,157.928,157.928,158.0278]},"latency_us":{"unit":"us","better":"lower","median":628.64,"p5":596.114,"p95":651.1234,"n":7913},"submit_cpu_us":{"unit":"us","better":"lower","median":25.977,"p5":16.101,"p95":31.6004,"n":7913},"record_cpu_us":{"unit":"us","better":"lower","median":4.333,"p5":3.167,"p95":5.3334,"n":7913},"gpu_us":{"unit":"us","better":"lower","median":158.75,"p5":155.625,"p95":160.208,"n":4729},"gpu_gap_us":{"unit":"us","better":"lower","median":0.417,"p5":0.375,"p95":0.5,"n":4729},"us_per_submit_timed":{"unit":"us","better":"lower","median":158.6294,"p5":158.5389,"p95":158.6294,"n":3,"samples":[158.5289,158.6294,158.6294]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":13130.0352,"p5":13121.7408,"p95":13130.0352,"n":5,"samples":[13130.0352,13121.7408,13130.0352,13130.0352,13121.7408]}},"counts":{"submits":7913},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_M5_TEMPLATES_RC=r1:0,r2:0,c1:0
+CONCURRENT_CRC=VALID
+GPU_CLIENT_CHURN=12/12
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #4552 mm GUP-fast & MADV_FREE user-space stress ---
+MM_MADV_STRESS=PASS mergeable_rc=0 free_rc=0
+--- #4553 KVM/arm64 + #4549 MTP/HID non-regression ---
+crw-rw-rw-. 1 root kvm 10, 232 Dec  6 03:04 /dev/kvm
+[    0.103509] kvm [1]: nv: 571 coarse grained trap handlers
+[    0.103631] kvm [1]: nv: 710 fine grained trap handlers
+[    0.103700] kvm [1]: IPA Size Limit: 42 bits
+[    0.103725] kvm [1]: Non-architectural vgic, tainting kernel
+[    0.103727] kvm [1]: GICv3: no GICV resource entry
+[    0.103729] kvm [1]: disabling GICv2 emulation
+[    0.103730] kvm [1]: GICv3 sysreg trapping enabled ([G0G1CD], reduced performance)
+[    0.103795] kvm [1]: GIC system register CPU interface enabled
+[    0.103813] kvm [1]: vgic interrupt IRQ33
+[    0.103880] kvm [1]: VHE mode initialized successfully
+[    1.891201] dockchannel-hid 514b28000.input: AFE power sequence via SMC gp1c
+[    1.893388] dockchannel-hid 514b28000.input: Interface stm is now ready
+[    1.904268] dockchannel-hid 514b28000.input: Interface keyboard is now ready
+[    1.968752] dockchannel-hid 514b28000.input: Interface actuator is now ready
+[    1.968933] dockchannel-hid 514b28000.input: Interface tp-accel is now ready
+--- Display + s2idle (skipped on k114s) ---
+  card2-eDP-1: status=connected enabled=disabled top=3456x2234
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+--- kernel err summary ---
+=== BATCH21 TARGETED DONE (j616s) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+-- No entries --
