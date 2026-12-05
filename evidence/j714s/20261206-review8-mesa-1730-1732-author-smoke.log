@@ -1,0 +1,9 @@
+J714s M5 Pro. Author-reported native benchmark observations, 2026-12-06.
+
+Mesa #1730
+The PR reports that a GTA V B1 benchmark stack ran with zero GPU faults and zero clamps. The report gives the PR head db6463610336f1920b25a07f7fe526669a69e5a2 only through the associated pull request. The installed ICD build and benchmark stack source identifiers have not been supplied.
+https://github.com/aurora-silicon/mesa/pull/1730
+
+Mesa #1732
+The PR reports headless Vulkan benchmark runs with zero GPU faults and clean swapchain teardown. The associated PR head is da72bfe6313fbce3cf35708ff78cdd131d186f1b. The report does not identify the installed ICD build, path flags, or raw results.
+https://github.com/aurora-silicon/mesa/pull/1732
