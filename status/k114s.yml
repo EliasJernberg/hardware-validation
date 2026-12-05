@@ -268,9 +268,10 @@ features:
     issue: https://github.com/aurora-silicon/linux/issues/4471
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: Internal OLED HDR passed the saved same-desktop control. MSI at tunneled
-      2560x1440 280 Hz clipped highlights and shifted colors despite selected 10-bit
-      full-range BT.2020 RGB PQ. Saved 00:25 check reproduced DP2X admission -ENODEV
-      on MSI DP-6. Paired candidate and native DP visual controls remain open. https://github.com/aurora-silicon/linux/pull/4475#issuecomment-7438736478
+      2560x1440 280 Hz clipped highlights and shifted colors despite 10-bit full-range
+      BT.2020 RGB PQ. Saved awake SDR control had a Good DP-6 link and active CRTC
+      with no HDR metadata, while DP2X admission still returned -ENODEV. Candidate
+      HDR and native DP controls remain open. https://github.com/aurora-silicon/linux/pull/4475#issuecomment-7438939158
     state: partial
   headphones:
     by: RyanTheTide
