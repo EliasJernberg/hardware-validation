@@ -38,12 +38,12 @@ features:
   bench-gpu:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://browser.geekbench.com/v6/compute/7003205
+    evidence: https://browser.geekbench.com/v6/compute/7003602
     issue: https://github.com/aurora-silicon/fedora-aurora/issues/636
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Geekbench 6.7.1 Vulkan PASS, Mesa 36623c0a4a. Existing Fedora
-      44 install lacks ocl-icd and the matching Mesa OpenCL RPM; live Testing update
-      path is under qualification.
+    note: 'Stub 27.2. Signed Fedora Mesa -39 d1c183b2: Vulkan 8/8 and Rusticl verified
+      2,097,152 values on Apple M5 Pro. OpenCL Geekbench stopped after scratch-using
+      batches were dropped. Distro retest needs Mesa #1658 and #1659. See evidence/k114s/20261205-mac-k114s-signed-mesa.log.'
     state: partial
   bluetooth:
     aura: 1.0.0b19
