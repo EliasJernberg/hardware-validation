@@ -1,0 +1,57 @@
+=== TARGETED (k114s, k-batch25, 7.3.0-trb-b25, d43aff9f0dcd) ===
+=== BATCH25 TARGETED (k114s) ===
+UNAME=7.3.0-trb-b25
+MODEL=Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026)
+BOOT_ID=42d85a5c-36eb-44a9-a4bf-4896f080d079
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #3721 G17 cached queue records + multi-client GPU stress ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":139.5089,"p5":123.8819,"p95":150.6198,"n":5,"samples":[139.5089,151.4234,147.4057,122.2494,130.4121]},"latency_us":{"unit":"us","better":"lower","median":134.404,"p5":83.719,"p95":160.605,"n":9101},"submit_cpu_us":{"unit":"us","better":"lower","median":22.892,"p5":5.833,"p95":32.06,"n":9101},"record_cpu_us":{"unit":"us","better":"lower","median":11.292,"p5":3.5,"p95":13.81,"n":9101},"gpu_us":{"unit":"us","better":"lower","median":7.296,"p5":6.496,"p95":7.52,"n":7539},"gpu_gap_us":{"unit":"us","better":"lower","median":78.464,"p5":76.352,"p95":151.488,"n":7539},"us_per_submit_timed":{"unit":"us","better":"lower","median":90.1551,"p5":87.5221,"p95":127.4366,"n":3,"samples":[131.5789,90.1551,87.2296]}},"counts":{"submits":9101},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":19.0447,"p5":18.4448,"p95":19.2098,"n":5,"samples":[19.2116,18.3729,19.0447,18.7322,19.2027]},"latency_us":{"unit":"us","better":"lower","median":69.91,"p5":50.785,"p95":108.2479,"n":66112},"submit_cpu_us":{"unit":"us","better":"lower","median":1.458,"p5":1,"p95":6.0184,"n":66112},"record_cpu_us":{"unit":"us","better":"lower","median":1.125,"p5":0.958,"p95":1.708,"n":66112},"gpu_us":{"unit":"us","better":"lower","median":9.344,"p5":4.448,"p95":12.16,"n":33521},"gpu_gap_us":{"unit":"us","better":"lower","median":10.272,"p5":10.016,"p95":30.432,"n":33521},"us_per_submit_timed":{"unit":"us","better":"lower","median":22.3894,"p5":22.154,"p95":22.588,"n":3,"samples":[22.1278,22.6101,22.3894]}},"counts":{"submits":66112},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":9259.2593,"p5":8928.5714,"p95":9259.2593,"n":5,"samples":[8928.5714,9259.2593,9259.2593,8928.5714,9259.2593]},"latency_us":{"unit":"us","better":"lower","median":36487.057,"p5":36394.3502,"p95":38026.1536,"n":137},"submit_cpu_us":{"unit":"us","better":"lower","median":31.725,"p5":29.3838,"p95":59.885,"n":137},"record_cpu_us":{"unit":"us","better":"lower","median":13.708,"p5":12.9944,"p95":14.5454,"n":137},"gpu_us":{"unit":"us","better":"lower","median":9532.704,"p5":9152.7968,"p95":9677.0144,"n":79},"gpu_gap_us":{"unit":"us","better":"lower","median":12.032,"p5":10.88,"p95":14.8192,"n":79},"us_per_submit_timed":{"unit":"us","better":"lower","median":9615.3846,"p5":9294.8718,"p95":9615.3846,"n":3,"samples":[9615.3846,9615.3846,9259.2593]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":3.5832,"p5":3.5832,"p95":3.7159,"n":5,"samples":[3.7159,3.5832,3.5832,3.7159,3.5832]}},"counts":{"submits":137},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":2604.1667,"p5":2604.1667,"p95":2631.5789,"n":5,"samples":[2631.5789,2604.1667,2604.1667,2631.5789,2604.1667]},"latency_us":{"unit":"us","better":"lower","median":10480.214,"p5":10272.1358,"p95":10620.1368,"n":478},"submit_cpu_us":{"unit":"us","better":"lower","median":8.1635,"p5":5.917,"p95":33.0359,"n":478},"record_cpu_us":{"unit":"us","better":"lower","median":3.7915,"p5":2.959,"p95":12.1687,"n":478},"gpu_us":{"unit":"us","better":"lower","median":2580.992,"p5":2541.536,"p95":2794.784,"n":286},"gpu_gap_us":{"unit":"us","better":"lower","median":18.048,"p5":14.496,"p95":20.032,"n":286},"us_per_submit_timed":{"unit":"us","better":"lower","median":2631.5789,"p5":2606.9079,"p95":2631.5789,"n":3,"samples":[2631.5789,2631.5789,2604.1667]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":796.2624,"p5":787.968,"p95":796.2624,"n":5,"samples":[787.968,796.2624,796.2624,787.968,796.2624]}},"counts":{"submits":478},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_RC=r1:0,c1:0
+CONCURRENT_CRC=VALID
+GPU_CLIENT_CHURN=15/15
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #3630 USB4 / Thunderbolt / Type-C ---
+total 0
+drwxr-xr-x. 2 root root 0 Dec  6 04:10 .
+drwxr-xr-x. 4 root root 0 Dec  6 04:10 ..
+lrwxrwxrwx. 1 root root 0 Dec  6 04:10 0-0 -> ../../../devices/platform/soc@200000000/381ac0000.acio/381f00000.nhi/domain0/0-0
+lrwxrwxrwx. 1 root root 0 Dec  6 04:10 0-1 -> ../../../devices/platform/soc@200000000/381ac0000.acio/381f00000.nhi/domain0/0-0/0-1
+lrwxrwxrwx. 1 root root 0 Dec  6 04:10 domain0 -> ../../../devices/platform/soc@200000000/381ac0000.acio/381f00000.nhi/domain0
+/sys/class/typec/port0
+/sys/class/typec/port1
+/sys/class/typec/port1-partner
+/sys/class/typec/port2
+/sys/class/typec/port2-partner
+/sys/class/typec/port3
+/sys/class/typec/port3-partner
+--- Display + s2idle (skipped on k114s) ---
+  card1-DP-2: status=connected enabled=enabled top=1920x1080
+  card1-DP-6: status=connected enabled=enabled top=2560x1440
+  card1-eDP-1: status=connected enabled=enabled top=3024x1986
+  card2-HDMI-A-2: status=connected enabled=enabled top=1920x1080
+S2IDLE=SKIPPED_k114s
+--- kernel err summary ---
+[    3.691732] apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    4.767046] apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+[    6.933359] apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    7.875960] dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+[    7.918191] apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+[   10.361649] pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+[   10.369501] snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.382177] nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+[   15.542322]  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile
+=== BATCH25 TARGETED DONE (k114s) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+Dec 06 04:10:48 k114s kernel: apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+Dec 06 04:10:50 k114s kernel: apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+Dec 06 04:10:52 k114s kernel: apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+Dec 06 04:10:53 k114s kernel: dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+Dec 06 04:10:53 k114s kernel: apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+Dec 06 04:10:55 k114s kernel: pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 06 04:10:55 k114s kernel: snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+Dec 06 04:10:55 k114s kernel: nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 06 04:11:00 k114s kernel:  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile

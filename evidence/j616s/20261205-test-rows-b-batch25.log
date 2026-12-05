@@ -1,0 +1,37 @@
+=== TARGETED (j616s, k-batch25, 7.3.0-trb-b25, d43aff9f0dcd) ===
+=== BATCH25 TARGETED (j616s) ===
+UNAME=7.3.0-trb-b25
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+BOOT_ID=3b6e36a3-f901-4e98-86fa-f1c56083e2b5
+SELINUX=Enforcing
+FAILED_UNITS=1
+--- #3721 G17 cached queue records + multi-client GPU stress ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":114.9954,"p5":114.679,"p95":115.0483,"n":5,"samples":[115.0483,115.0483,114.9954,114.6263,114.8897]},"latency_us":{"unit":"us","better":"lower","median":109.279,"p5":103.72,"p95":116.7362,"n":10877},"submit_cpu_us":{"unit":"us","better":"lower","median":29.559,"p5":25.4768,"p95":32.893,"n":10877},"record_cpu_us":{"unit":"us","better":"lower","median":5.1,"p5":4.208,"p95":5.333,"n":10877},"gpu_us":{"unit":"us","better":"lower","median":8.208,"p5":7.75,"p95":8.542,"n":6514},"gpu_gap_us":{"unit":"us","better":"lower","median":105.959,"p5":101.834,"p95":113.0413,"n":6514},"us_per_submit_timed":{"unit":"us","better":"lower","median":115.1543,"p5":115.0589,"p95":115.2021,"n":3,"samples":[115.2074,115.0483,115.1543]}},"counts":{"submits":10877},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":32.5394,"p5":32.4979,"p95":33.0012,"n":5,"samples":[33.0644,32.5182,32.4929,32.5394,32.7482]},"latency_us":{"unit":"us","better":"lower","median":123.278,"p5":107.678,"p95":156.8801,"n":38260},"submit_cpu_us":{"unit":"us","better":"lower","median":24.35,"p5":16.292,"p95":32.976,"n":38260},"record_cpu_us":{"unit":"us","better":"lower","median":3,"p5":2.625,"p95":6.333,"n":38260},"gpu_us":{"unit":"us","better":"lower","median":7.125,"p5":6.583,"p95":7.416,"n":22731},"gpu_gap_us":{"unit":"us","better":"lower","median":26.333,"p5":-0.625,"p95":42.417,"n":22731},"us_per_submit_timed":{"unit":"us","better":"lower","median":33.012,"p5":32.7901,"p95":33.1896,"n":3,"samples":[33.2094,32.7654,33.012]}},"counts":{"submits":38260},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":127.551,"p5":127.499,"p95":127.6683,"n":5,"samples":[127.486,127.551,127.6813,127.551,127.6161]},"latency_us":{"unit":"us","better":"lower","median":501.621,"p5":466.3825,"p95":539.9383,"n":9798},"submit_cpu_us":{"unit":"us","better":"lower","median":46.91,"p5":23.809,"p95":56.6181,"n":9798},"record_cpu_us":{"unit":"us","better":"lower","median":7.875,"p5":4.458,"p95":10.208,"n":9798},"gpu_us":{"unit":"us","better":"lower","median":126.917,"p5":126.25,"p95":130.375,"n":5878},"gpu_gap_us":{"unit":"us","better":"lower","median":-239.2295,"p5":-245.042,"p95":-210.042,"n":5878},"us_per_submit_timed":{"unit":"us","better":"lower","median":127.6161,"p5":127.5575,"p95":127.6161,"n":3,"samples":[127.551,127.6161,127.6161]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":260.1124,"p5":259.8735,"p95":260.2186,"n":5,"samples":[260.2451,260.1124,259.847,260.1124,259.9797]}},"counts":{"submits":9798},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":168.691,"p5":168.691,"p95":168.7821,"n":5,"samples":[168.691,168.691,168.691,168.691,168.8049]},"latency_us":{"unit":"us","better":"lower","median":669.718,"p5":640.2992,"p95":699.861,"n":7409},"submit_cpu_us":{"unit":"us","better":"lower","median":23.058,"p5":13.5,"p95":30.976,"n":7409},"record_cpu_us":{"unit":"us","better":"lower","median":4.75,"p5":3.042,"p95":5.958,"n":7409},"gpu_us":{"unit":"us","better":"lower","median":169.125,"p5":166.042,"p95":170.375,"n":4442},"gpu_gap_us":{"unit":"us","better":"lower","median":0.416,"p5":0.375,"p95":0.417,"n":4442},"us_per_submit_timed":{"unit":"us","better":"lower","median":168.8049,"p5":168.8049,"p95":168.9075,"n":3,"samples":[168.8049,168.9189,168.8049]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":12292.3008,"p5":12285.6653,"p95":12292.3008,"n":5,"samples":[12292.3008,12292.3008,12292.3008,12292.3008,12284.0064]}},"counts":{"submits":7409},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+CONCURRENT_RC=r1:0,c1:0
+CONCURRENT_CRC=VALID
+GPU_CLIENT_CHURN=15/15
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #3630 USB4 / Thunderbolt / Type-C ---
+total 0
+drwxr-xr-x. 2 root root 0 Dec  6 04:10 .
+drwxr-xr-x. 4 root root 0 Dec  6 04:10 ..
+lrwxrwxrwx. 1 root root 0 Dec  6 04:10 0-0 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0/0-0
+lrwxrwxrwx. 1 root root 0 Dec  6 04:10 0-1 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0/0-0/0-1
+lrwxrwxrwx. 1 root root 0 Dec  6 04:10 0-1.0 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0/0-0/0-1/0-1.0
+lrwxrwxrwx. 1 root root 0 Dec  6 04:10 domain0 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0
+/sys/class/typec/port0
+/sys/class/typec/port1
+/sys/class/typec/port1-partner
+/sys/class/typec/port2
+/sys/class/typec/port2-partner
+/sys/class/typec/port3
+--- Display + s2idle (skipped on k114s) ---
+  card2-eDP-1: status=connected enabled=disabled top=3456x2234
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+--- kernel err summary ---
+=== BATCH25 TARGETED DONE (j616s) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+-- No entries --
