@@ -1,0 +1,36 @@
+=== TARGETED (j616s, k-batch24, 7.3.0-trb-b24, ec65c8425955) ===
+=== BATCH24 TARGETED (j616s) ===
+UNAME=7.3.0-trb-b24
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+BOOT_ID=876fd093-42b3-44b2-a10d-95fd07417502
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #3956 G17 client_backing() memcg charging + GPU stress ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":127.2912,"p5":125.8095,"p95":127.538,"n":5,"samples":[127.486,127.551,127.2912,125.439,127.2912]},"latency_us":{"unit":"us","better":"lower","median":117.737,"p5":111.195,"p95":133.194,"n":9842},"submit_cpu_us":{"unit":"us","better":"lower","median":30.393,"p5":25.85,"p95":33.935,"n":9842},"record_cpu_us":{"unit":"us","better":"lower","median":5.541,"p5":4.583,"p95":6.558,"n":9842},"gpu_us":{"unit":"us","better":"lower","median":8.208,"p5":7.792,"p95":8.458,"n":5885},"gpu_gap_us":{"unit":"us","better":"lower","median":114.25,"p5":109.958,"p95":131.583,"n":5885},"us_per_submit_timed":{"unit":"us","better":"lower","median":127.3561,"p5":127.3561,"p95":127.5901,"n":3,"samples":[127.6161,127.3561,127.3561]}},"counts":{"submits":9842},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":37.8215,"p5":37.6314,"p95":38.1249,"n":5,"samples":[37.8215,38.1272,37.7358,38.1156,37.6053]},"latency_us":{"unit":"us","better":"lower","median":145.796,"p5":121.5279,"p95":184.2711,"n":32999},"submit_cpu_us":{"unit":"us","better":"lower","median":23.042,"p5":17.583,"p95":34.3292,"n":32999},"record_cpu_us":{"unit":"us","better":"lower","median":3.375,"p5":2.875,"p95":6.667,"n":32999},"gpu_us":{"unit":"us","better":"lower","median":7.167,"p5":6.833,"p95":7.541,"n":19675},"gpu_gap_us":{"unit":"us","better":"lower","median":32.833,"p5":-0.334,"p95":54.583,"n":19675},"us_per_submit_timed":{"unit":"us","better":"lower","median":37.9997,"p5":37.9997,"p95":38.3251,"n":3,"samples":[37.9997,38.3612,37.9997]}},"counts":{"submits":32999},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":170.6485,"p5":170.5321,"p95":170.6485,"n":5,"samples":[170.5321,170.6485,170.6485,170.6485,170.5321]},"latency_us":{"unit":"us","better":"lower","median":678.925,"p5":647.545,"p95":705.9427,"n":7327},"submit_cpu_us":{"unit":"us","better":"lower","median":25.184,"p5":13.8801,"p95":31.3497,"n":7327},"record_cpu_us":{"unit":"us","better":"lower","median":4.333,"p5":2.958,"p95":5.791,"n":7327},"gpu_us":{"unit":"us","better":"lower","median":171.209,"p5":168.167,"p95":172.5,"n":4387},"gpu_gap_us":{"unit":"us","better":"lower","median":0.417,"p5":0.375,"p95":0.417,"n":4387},"us_per_submit_timed":{"unit":"us","better":"lower","median":170.9986,"p5":170.8934,"p95":170.9986,"n":3,"samples":[170.9986,170.9986,170.8817]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":12151.296,"p5":12151.296,"p95":12159.5904,"n":5,"samples":[12159.5904,12151.296,12151.296,12151.296,12159.5904]}},"counts":{"submits":7327},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+MEMCG_VK_RC=0 peak=3129344 oom=0
+GPU_CLIENT_CHURN=12/12
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #2809 AVD probe & #4562 dpaudio/pmp ---
+  video14: apple-ave
+  video15: avd
+[    0.248342] platform 281080000.avd: Adding to iommu group 8
+[    2.437759] apple-pmp-report 5003c0000.pmp-report: PMP running (status 0x1), requests 0x63c00
+[    3.950189] avd 281080000.avd: Apple transport awaits Borage register/reply facts; using open firmware
+[    3.956794] avd 281080000.avd: booting hw version: 40010
+[    3.957181] avd 281080000.avd: using open-queue transport (15 frames in flight)
+--- Display + s2idle (skipped on k114s) ---
+  card2-eDP-1: status=connected enabled=disabled top=3456x2234
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+--- kernel err summary ---
+[   99.234083] dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[  101.087761] dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[  101.087776] dwc3-apple 392280000.usb: Failed to start after sleep, err=-110
+[  101.087779] dwc3-apple 392280000.usb: USB host recovery failed: -110
+=== BATCH24 TARGETED DONE (j616s) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+Dec 06 03:59:01 mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+Dec 06 03:59:09 mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+Dec 06 03:59:09 mbp kernel: dwc3-apple 392280000.usb: Failed to start after sleep, err=-110
+Dec 06 03:59:09 mbp kernel: dwc3-apple 392280000.usb: USB host recovery failed: -110

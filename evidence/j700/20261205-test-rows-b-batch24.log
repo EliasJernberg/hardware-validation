@@ -1,0 +1,28 @@
+=== TARGETED (j700, k-batch24, 7.3.0-trb-b24, ec65c8425955) ===
+=== BATCH24 TARGETED (j700) ===
+UNAME=7.3.0-trb-b24
+MODEL=Apple MacBook Neo
+BOOT_ID=1baf1177-257d-46f7-8a29-29cfd1bdd084
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #3956 G17 client_backing() memcg charging + GPU stress ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":152.9052,"p5":149.5397,"p95":153.1863,"n":5,"samples":[149.4322,149.97,153.1863,153.1863,152.9052]},"latency_us":{"unit":"us","better":"lower","median":147.653,"p5":131.5444,"p95":170.6502,"n":8239},"submit_cpu_us":{"unit":"us","better":"lower","median":15.75,"p5":15.334,"p95":16.393,"n":8239},"record_cpu_us":{"unit":"us","better":"lower","median":3.625,"p5":3.542,"p95":3.709,"n":8239},"gpu_us":{"unit":"us","better":"lower","median":2.417,"p5":2.375,"p95":2.458,"n":4360},"gpu_gap_us":{"unit":"us","better":"lower","median":165.875,"p5":161.208,"p95":192.958,"n":4360},"us_per_submit_timed":{"unit":"us","better":"lower","median":170.765,"p5":170.2419,"p95":174.7499,"n":3,"samples":[175.1927,170.765,170.1838]}},"counts":{"submits":8239},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":40.3226,"p5":40.2901,"p95":40.3291,"n":5,"samples":[40.2901,40.2901,40.3291,40.3291,40.3226]},"latency_us":{"unit":"us","better":"lower","median":156.545,"p5":139.004,"p95":179.098,"n":31008},"submit_cpu_us":{"unit":"us","better":"lower","median":15.85,"p5":13.209,"p95":23.9919,"n":31008},"record_cpu_us":{"unit":"us","better":"lower","median":3.833,"p5":3.5,"p95":5.208,"n":31008},"gpu_us":{"unit":"us","better":"lower","median":2.417,"p5":2.416,"p95":120.317,"n":12737},"gpu_gap_us":{"unit":"us","better":"lower","median":10.333,"p5":1.667,"p95":171.3332,"n":12737},"us_per_submit_timed":{"unit":"us","better":"lower","median":58.9484,"p5":58.7614,"p95":58.9609,"n":3,"samples":[58.9623,58.7406,58.9484]}},"counts":{"submits":31008},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":726.7442,"p5":726.7442,"p95":728.863,"n":5,"samples":[726.7442,728.863,728.863,726.7442,726.7442]},"latency_us":{"unit":"us","better":"lower","median":2905.8145,"p5":2867.4968,"p95":2948.6996,"n":1718},"submit_cpu_us":{"unit":"us","better":"lower","median":25.183,"p5":9.917,"p95":31.558,"n":1718},"record_cpu_us":{"unit":"us","better":"lower","median":5.5,"p5":1.834,"p95":6,"n":1718},"gpu_us":{"unit":"us","better":"lower","median":731.792,"p5":723.375,"p95":755.1794,"n":1018},"gpu_gap_us":{"unit":"us","better":"lower","median":1.916,"p5":1.833,"p95":2,"n":1018},"us_per_submit_timed":{"unit":"us","better":"lower","median":737.4631,"p5":735.511,"p95":737.4631,"n":3,"samples":[735.2941,737.4631,737.4631]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":2853.2736,"p5":2844.9792,"p95":2853.2736,"n":5,"samples":[2853.2736,2844.9792,2844.9792,2853.2736,2853.2736]}},"counts":{"submits":1718},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+MEMCG_VK_RC=0 peak=3145728 oom=0
+GPU_CLIENT_CHURN=12/12
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+--- #2809 AVD probe & #4562 dpaudio/pmp ---
+  video10: avd
+  video11: apple-ave
+  video12: apple-ave-mctf
+[    0.194751] platform 381080000.avd: Adding to iommu group 23
+[    3.304444] avd 381080000.avd: booting hw version: 40018
+[    3.305228] avd 381080000.avd: using open-queue transport (7 frames in flight)
+--- Display + s2idle (skipped on k114s) ---
+  card1-eDP-1: status=connected enabled=disabled top=2408x1506
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc0)
+--- kernel err summary ---
+=== BATCH24 TARGETED DONE (j700) ===
+=== KERNEL ERRORS (journalctl -b -k -p err) ===
+-- No entries --
