@@ -7,3 +7,4 @@ Trial journal: apple-sio 429e00000.dma-controller reported two RTKit endpoint di
 Orderly saved return in 41 seconds to signed 1675a62307d2 and Aura 1.0.0b19. Both original Stage 2 digests passed. GRUB boot_success=1, empty next entry, Enforcing, zero failed units, root rw, USB4 peer present, GDM and SpeakerGuard v2 active. Trial EFI image, BLS, kernel, initramfs, metadata, modules, and armed guard cleared. Night display mode restored and lease released.
 Build: https://github.com/aurora-silicon/linux/actions/runs/47506542895
 Separate published Nightly chain: 20261205-mac-j616s-nightly-public-b19.log
+SIO runtime-resume follow-up: https://github.com/aurora-silicon/linux/issues/4514
