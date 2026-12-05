@@ -2,11 +2,13 @@
 features:
   ane:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
-    kernel: 43600d85f386
-    note: Published Edge H16G model 16/16 top-1 with host EXECUTE p50 0.249 ms and
-      p90 0.253 ms.
+    by: MAC-J616S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-saved-nightly2-media.log
+    kernel: f5f6446c0265
+    note: 'Released Nightly .2 saved boot 55e4e383, stock H16G MobileNet /dev/accel/accel0:
+      16/16 top-1, host EXECUTE p50/p90 0.286/0.291 ms, no scoped ANE, DART or AVC
+      errors.'
     state: working
   av1:
     aura: 1.0.0b19
