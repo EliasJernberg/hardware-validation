@@ -168,12 +168,14 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-signed-mesa-rt.log
     issue: https://github.com/aurora-silicon/mesa/issues/1652
     kernel: 1675a62307d2
-    note: Mesa d4ad4a4d exposes no ray query / acceleration structure / mesh on G16G
-      (same build exposes them on G16S); gpubench rt.rays skips
-    state: broken
+    note: Stub 27.2; signed Mesa -39 d1c183b2c3. Apple M4 G16G B0 exposes ray query,
+      acceleration structures and RT pipeline; gpubench rt.rays passed 3/3 at 515.5
+      Mray/s median. Mesh shader is exposed by llvmpipe only, with no mesh support
+      on the hardware device.
+    state: partial
   headphones:
     by: RyanTheTide
     date: '2026-12-05'
