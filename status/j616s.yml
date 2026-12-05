@@ -13,12 +13,12 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4598
+    evidence: https://github.com/aurora-silicon/linux/issues/4598#issuecomment-7444313256
     issue: https://github.com/aurora-silicon/linux/issues/4598
-    kernel: e8fed796ab67
-    note: 'Public e8fed796 + saved Nightly .2 f5f6446c on Aura b19: the 640x360 stock
-      GStreamer AV1 hardware arm emitted zero frames due to UNKNOWN capture format.
-      The earlier 1675a62307d2 60/60 byte-identical AV1 control remains documented.'
+    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
+    note: Default GStreamer 1.28.9 v4l2slav1dec emits zero frames and fails negotiation
+      at 640×360 UNKNOWN. Fixture hashes matched and scoped AVD/IOMMU errors were
+      zero. Repeats the prior Edge and saved Nightly .2 result.
     state: partial
   battery:
     aura: 1.0.0b19
