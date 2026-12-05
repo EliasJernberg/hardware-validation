@@ -403,12 +403,13 @@ features:
     aura: dev-90b2157ae49d
     by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge-43600d85.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-43600d85-s2idle-repeat.log
     issue: https://github.com/aurora-silicon/linux/issues/4447
     kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
-    note: 'One PMU RTC wake passed on saved and one on published Edge, both 23 seconds
-      with one success increment and no failure. Previous intermittent reset remains
-      open. The trial immediate Wi-Fi probe issue is tracked separately under #4487.'
+    note: Initial PMU RTC wake passed in 23 seconds. Exact Edge/Aura repeat with byte-identical
+      Stage 2 returned autonomously to saved with a new boot ID, with no post-wake
+      sample or recorded panic. Saved restoration and cleanup verified. Reset phase
+      remains open.
     state: partial
   scaler:
     aura: 1.0.0b19
