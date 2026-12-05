@@ -570,13 +570,13 @@ features:
       remains tracked under #3107.'
     state: partial
   wifi:
-    aura: 1.0.0b19
+    aura: 1.0.0b19-g231d59c1
+    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
-    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
-    note: Stub 27.2. Guarded public Edge, Apple N1 associated and the settled gateway
-      probe passed. Stayed associated after s2idle. Gateway ping 0/3 on first probe
-      after wake and 3/3 on retry.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-d0684a06-candidate.log
+    kernel: d0684a0604a0fc9a3cea3e0ee367b476d4196b11
+    note: Stub 27.2. Guarded prepublication Edge. Apple N1 associated and reached
+      its gateway before suspend. EHT and post-wake are outside this receipt.
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
