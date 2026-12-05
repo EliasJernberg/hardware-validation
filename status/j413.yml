@@ -399,22 +399,24 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-media-parity.log
     kernel: 1675a62307d2
-    note: H.264, HEVC and VP9 hardware decode (v4l2sl*) bit-exact vs ffmpeg reference
-      YUVs, 60 frames each
+    note: 'AVD decode bit-exact vs software for every clip: H.264 1080p/4K, HEVC Main/Main10
+      1080p, 4K HDR10, 8K Main/Main10, VP9 profile 0/2 1080p + 4K (frame counts exact);
+      AV1 has no decoder on M2 (as macOS)'
     state: working
   video-enc:
-    aura: 1.0.0b18-g16648d69
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'H.264 enc 54.8 dB; HEVC enc 43.2 dB aligned but 62 frames for 60 inputs
-      (duplicate pts). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test
-      needs an encode quality row (the 12-05 sweep encoded fine, rc 0, but its PSNR
-      harness was not trustworthy)'
-    state: partial
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-media-parity.log
+    kernel: 1675a62307d2
+    note: 'AVE encode (GStreamer v4l2h264enc/v4l2h265enc), software-decoded on another
+      host: H.264 Baseline 1080p 34.3 dB / High 35.1 dB / 2160p 31.9 dB, HEVC Main
+      1080p 37.3 dB / 2160p 34.6 dB, Main10 1080p 35.3 dB; 0 decode errors, frame
+      counts exact (60/60, 10/10, 20/20: the 12-04 duplicate-frame count came from
+      the old ffmpeg harness). No apple-ave-mctf node on this SoC (MCTF per SoC: linux#4105)'
+    state: working
   wifi:
     aura: 1.0.0b19
     by: RyanTheTide
