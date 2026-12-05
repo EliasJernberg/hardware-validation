@@ -200,13 +200,14 @@ features:
     state: working
   nvram:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: M2-BEAT-METAL
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-boot-nvram.log
     kernel: 1675a62307d2
-    note: asahi-nvram reads 36 variables from the nvram mtd; set startup disk + reboot
-      to macOS/recovery not run (needs a reboot window, hands on Macs without a tether)
-    state: untested
+    note: Stub 27.2. One-shot read-back Macintosh HD, macOS 27.2 guest reached SSH;
+      saved Aurora Fedora Remix preserved and effective next reverted to Aurora. VDM-assisted
+      Linux return after a separate Metal workload reset.
+    state: working
   perf-pmu:
     aura: 1.0.0b19
     by: RyanTheTide
