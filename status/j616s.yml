@@ -72,11 +72,10 @@ features:
   camera:
     aura: 1.0.0b19
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-camera-querycap.log
-    kernel: 1675a62307d2
-    note: Signed default 26.6.2. Apple ISP QUERYCAP FaceTime HD Camera. Thirty 1920x1080
-      NV12 frames reached fakesink, no ISP/DART faults in the capture window. Saved
-      boot verified.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
+    kernel: 43600d85f386
+    note: Published Edge captured 30/30 NV12 1080p frames to fakesink. V4L2 identifies
+      MacBook Pro Camera. No frames retained.
     state: working
   center-stage:
     aura: 1.0.0b19
