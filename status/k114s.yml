@@ -193,7 +193,7 @@ features:
     aura: 1.0.0b19
     by: MAC-K114S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/e228380389/main/evidence/k114s/20261205-test-rows-b-batch16.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/e228380389/evidence/k114s/20261205-test-rows-b-batch16.log
     kernel: cd055ff9b0e5ee4deaf9e8f02fec97da499e5723
     note: 'Batch16 awake control: internal eDP and Apple DCP DP-2 1920x1080 and tunneled
       DP-6 2560x1440 were enabled. Card2 HDMI-A-2 also reported connected and enabled.
