@@ -246,13 +246,13 @@ features:
       and deliberate finger press remain untested. Two RTC s2idle cycles passed. https://github.com/aurora-silicon/linux/pull/4506#issuecomment-7438028228'
     state: working
   jpeg:
-    aura: dev-470e4c9eee8e
+    aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-corrective-edge-f5f6446c.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-nightly-20261206.2-b19.log
     kernel: f5f6446c0265
-    note: 'Merged #4160: both native JPEG decoder engines passed 6/6 valid 4:2:0 and
-      4:2:2 cases, all Y/Cb/Cr samples within one level of FFmpeg and zero new faults.
-      Previously verified hardware encode also passed.'
+    note: Published Nightly .2 with Aura b19 reproduced both-engine JPEG hardware
+      decode pass 6/6, max error one in all Y/Cb/Cr planes and zero new faults. Earlier
+      hardware encode also passed.
     state: working
   kbd-backlight:
     aura: 1.0.0b19
