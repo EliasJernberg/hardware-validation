@@ -154,10 +154,10 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-b9462df5.log
-    kernel: b9462df52582
-    note: Signed Namespace main artifact boot 9808dd07. Internal eDP connected at
-      3456x2234, all three DCP drivers bound and GDM active.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-060733e7.log
+    kernel: 060733e7bbc7
+    note: Native boot c0bdab2a connected internal eDP at 3456x2234, DCP 3/3 bound
+      and GDM active.
     state: working
   display-audio:
     by: RyanTheTide
