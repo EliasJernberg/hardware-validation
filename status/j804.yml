@@ -1,0 +1,12 @@
+# Status for j804. Edit with tools/hv set; history: git log -p status/j804.yml
+features:
+  input:
+    by: stefanodvx
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4524
+    kernel: 9af0b508beaab0823975e47aff096d4211c0c6e2
+    note: Author-reported Fedora trial with the matched J804 DTB. SCMMailbox registered
+      three rings and delivered 360 bytes of trackpad and 288 bytes of keyboard events.
+      Desktop gestures and host-driven Force Click worked. Teardown was outside this
+      trial.
+    state: working
