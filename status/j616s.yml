@@ -73,13 +73,15 @@ features:
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-camera-indicator-4449.log
+    by: MAC-J616S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4449#issuecomment-7440506096
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: 43600d85f386
-    note: 'Physical LED needs a witness. The separate #4449 software indicator bound
-      to DCP surface 3 but timed out on two successful captures, including active
-      rendering. Exact DTB head 9538204b on matched kernel.'
+    kernel: fbafeabe9f58
+    note: 'Physical privacy LED needs a witness. The separate DCP software indicator
+      bound to surface 3 with active eDP. Signed matched #4449 plus merged #4500 completed
+      180-frame capture and showed no matching indicator plane or withdrawal warning.
+      Software presentation remains unconfirmed.'
     state: untested
   camera:
     aura: 1.0.0b19
