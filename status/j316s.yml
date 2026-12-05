@@ -497,6 +497,16 @@ features:
     note: this lab unit is headless (no working internal panel); needs a J316s with
       a working panel
     state: untested
+  wake-on-lan:
+    aura: 1.0.0b19
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-wake-on-lan.log
+    kernel: 1675a62307d2
+    note: 'WoWLAN magic packet enabled by default on BCM4387 (wld0/phy0); controlled
+      A/B on saved EDGE: 12s s2idle control stayed asleep 14.09s, 35s s2idle woke
+      1s after UDP magic packet (~22s before rtc1 fallback), suspend_stats/success
+      1->3, fail=0'
+    state: working
   wifi:
     aura: 1.0.0b19
     by: RyanTheTide

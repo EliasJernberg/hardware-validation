@@ -1,0 +1,54 @@
+=== J316s (T6000, M1 Pro) Controlled A/B Wake-on-LAN (WoWLAN) Test on Saved EDGE ===
+Date: 2026-12-06 01:14:03 AEDT / 2026-12-05T14:14:03Z
+m1pro ac=1 battery=100%
+took m1pro
+took j316s
+kernel=7.3.0-1675a62307d2-47318133913.1-aurora-edge
+stage2=1.0.0b19
+tainted=4 selinux=Enforcing failed=0
+IFACE=wld0 PHY=phy0 MAC=[mac-redacted]
+WoWLAN is enabled:
+ * wake up on magic packet
+PCI_WAKEUP=enabled
+=== CONTROL A: 12s s2idle with ZERO network traffic / NO magic packet ===
+CONTROL_PRE_SUCCESS=1
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 14:14:18 2026
+CONTROL_POST_SUCCESS=2
+CONTROL_WALL_S=14.09
+[   56.562091] PM: suspend entry (s2idle)
+[   56.802529] PM: suspend devices took 0.225 seconds
+[   57.033996] PM: suspend exit
+[  130.912915] PM: suspend entry (s2idle)
+[  131.154215] PM: suspend devices took 0.227 seconds
+[  131.408490] PM: suspend exit
+=== TEST B: 35s s2idle (rtc1 safety fallback), ZERO pings, send WoL magic packet at t=+12s ===
+TESTB_PRE_SUCCESS=2
+TESTB_PRE_IRQ= 271:       1672       2133        557        218        127        110        693       1059         68        125  PCI-MSI-0000:01:00.0      0 Edge      brcmf_pcie_intr;
+Sending WoL magic packet to [mac-redacted] (broadcast + subnet + unicast) at t=+14s (12s into 35s s2idle)...
+MAGIC_SENT_AT_T14=OK
+SSH_BACK_AFTER_MAGIC_S=1
+TESTB_POST_SUCCESS=3
+TESTB_POST_FAIL=0
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sat Dec  5 14:14:56 2026
+TESTB_WALL_S=
+--- Last 10 PM suspend/exit dmesg lines ---
+[    7.648033] brcmfmac: brcmf_c_process_txcap_blob: TxCap blob found, loading
+[    7.651001] brcmfmac: brcmf_c_process_cal_blob: Calibration blob provided by platform, loading
+[    7.669703] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4387/7 wl0: Sep 22 2025 22:41:34 version 20.131.4.0.8.7.215 FWID 01-45655c04
+[    8.026027] brcmfmac: brcmf_cfg80211_update_country: country AU set in firmware (AU rev 0)
+[    8.153338] brcmfmac 0000:01:00.0 wld0: renamed from wlan0
+[   10.517049] brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
+[   56.562091] PM: suspend entry (s2idle)
+[   56.802529] PM: suspend devices took 0.225 seconds
+[   57.033996] PM: suspend exit
+[  130.912915] PM: suspend entry (s2idle)
+[  131.154215] PM: suspend devices took 0.227 seconds
+[  131.408490] PM: suspend exit
+[  133.711485] PM: suspend entry (s2idle)
+[  133.951825] PM: suspend devices took 0.231 seconds
+[  134.157104] PM: suspend exit
+selinux=Enforcing failed=0 tainted=4
+released j316s
+released m1pro
