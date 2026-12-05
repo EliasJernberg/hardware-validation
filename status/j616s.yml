@@ -142,15 +142,15 @@ features:
     state: working
   deep-sleep:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7434012071
+    by: MAC-J616S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-saved-nightly2-deep.log
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: 1675a62307d2
-    note: 'Stub 26.6.2. Saved PMU RTC deep 1/3, then right DWC3 392280000.usb reset
-      -110 and two prepare failures. Saved reboot restored USB4. The d0684a0604a0
-      b19-g231d59c1 cadence candidate also logged three right DWC3 resets and cable
-      revalidation failure after a same-boot s2idle wake. The cold USB2-first change
-      in #3653 is still pending.'
+    kernel: f5f6446c0265
+    note: 'J616s S2R support merged in #2215. Saved Nightly .2 includes #2989. PMU
+      RTC deep 0/1 on ad21941f: SIO 429e00000 refused before commit (-16), then right
+      DWC3 reset -110 during unwind. USB4 peer returned by +7.332 s after entry, saved
+      state verified.'
     state: partial
   display:
     aura: 1.0.0b19
