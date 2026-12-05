@@ -41,14 +41,14 @@ features:
   bench-gpu:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-feed-mesa39.log
+    date: '2026-12-06'
+    evidence: https://browser.geekbench.com/v6/compute/7003804
     issue: https://github.com/aurora-silicon/mesa/issues/1571
     kernel: 1675a62307d2
-    note: 'default install signed mesa-aurora 26.3.0-39 + libOpenCL (Rusticl, libclc
-      embedded): GB6 OpenCL 8/8 https://browser.geekbench.com/v6/compute/7003804,
-      Vulkan https://browser.geekbench.com/v6/compute/7003807, 0 scratch refusals,
-      0 GPU faults; Rusticl 2-kernel smoke PASS'
+    note: 'Vulkan + OpenCL scores on the saved Edge install after the signed Fedora
+      45 Mesa 26.3.0-39 update. Vulkan: https://browser.geekbench.com/v6/compute/7003807.
+      OpenCL: 8/8 workloads and both Rusticl smoke kernels passed. Standard installer
+      first-boot benchmark pending. Receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-feed-mesa39.log'
     state: working
   bluetooth:
     aura: 1.0.0b19
