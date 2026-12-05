@@ -1,0 +1,76 @@
+# J316s (MacBook Pro 16" M1 Pro) signed aurora-edge 7.3.0-854a9a065827 verification
+# Date: 2026-12-06 (20:03Z-20:10Z)
+# Kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge (linux main 854a9a065827)
+# DTB: t6000-j316s.dtb (sha256: fe1f95bb31db8f6a), Stage 2: aura 1.0.0b19 (m1n1/edgetry.bin, 78985653)
+# Board: headless j316s (absent internal panel), stub 13.5, sysfw 26.2, default cmdline
+# Saved default cleanly restored afterward: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (Enforcing, 0 failed, next_entry empty)
+
+=== b18row.sh trial info (42/42 features) ===
+FEAT stage2=1.0.0b19
+FEAT trial=m1n1/edgetry.bin
+FEAT mesa=package mesa-vulkan-drivers is not installed
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+FEAT connectors_connected=0
+FEAT drm_drivers=apple-drm,aurora,
+FEAT dcp_bound=3/3
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard="Apple SPI Keyboard";
+FEAT input_trackpad="Apple SPI Trackpad";"Apple SPI Trackpad Force Click";
+FEAT libinput_internal=Apple SMC power/lid events;Apple SPI Keyboard;Apple SPI Trackpad;Apple SPI Trackpad Force Click;
+FEAT wifi_state=connected
+FEAT wifi_driver=brcmfmac
+FEAT wifi_ping=ok
+FEAT bt=1
+FEAT typec_ports=4
+FEAT typec_partners=3
+FEAT usb_hosts=0
+FEAT usb_devices_nonroot=0
+FEAT tb_domains=1
+FEAT gpu_render_driver=aurora,
+FEAT vulkan_device=Apple M1 Pro (G13S C0)
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=10
+FEAT sound_cards=4
+FEAT sgv2=speakerguardd-v2-seat.path,speakerguardd-v2.service,
+FEAT speakersafetyd=inactive
+FEAT hwmon=14
+FEAT cpus_online=0-9
+FEAT kerr_count=0
+FEAT oops=0
+FEAT dart_faults=0
+
+=== b18row.sh trial GPU smoke (3x gpubench-vk render.light verify) ===
+GPU-SMOKE PASS gpubench-vk render.light verify rc=0 gpu=
+GPU-SMOKE PASS gpubench-vk render.light verify rc=0 gpu=
+GPU-SMOKE PASS gpubench-vk render.light verify rc=0 gpu=
+
+=== b18row.sh trial s2idle (apple-pmu-rtc rtc1) ===
+start 07:08:14 rtc=rtc1 (apple-pmu-rtc) mem_sleep=[s2idle] boot_id=61a1fdab
+rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep=
+after: cpus=0-9 connected=0 wifi=wifi:connected
+  k: Dec 06 07:08:14 j316s kernel: PM: suspend entry (s2idle)
+  k: Dec 06 07:08:35 j316s kernel: apple-pmp-report 28e3c0000.pmp_report: memory floor release (suspend) after 864 ms held, valid floor 0 published
+  k: Dec 06 07:08:35 j316s kernel: PM: suspend devices took 0.223 seconds
+  k: Dec 06 07:08:35 j316s kernel: PM: suspend exit
+SLEEP PASS
+DONE
+
+=== b18row.sh post-s2idle ===
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT dcp_bound=3/3
+FEAT wifi_state=connected
+FEAT wifi_ping=ok
+FEAT kerr_count=0
+FEAT oops=0
+FEAT dart_faults=0
