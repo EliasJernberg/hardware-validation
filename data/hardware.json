@@ -55,7 +55,7 @@
    "chip_name": "M1 Pro",
    "gpu_gen": "G13X",
    "validation": {
-    "working": 33,
+    "working": 34,
     "applicable": 58,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md"
    }
@@ -3228,7 +3228,7 @@
    "chip_name": "M6",
    "gpu_gen": "G18G",
    "validation": {
-    "working": 0,
+    "working": 1,
     "applicable": 69,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j804.md"
    }
