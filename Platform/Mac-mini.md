@@ -22,7 +22,7 @@
 | Wi-Fi | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/2) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wi-Fi 6 GHz band (Wi-Fi 6E / 7) | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wi-Fi 7 (320 MHz, MLO) on Apple N1 | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
-| Bluetooth | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Bluetooth | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/2) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Thread radio (802.15.4) on Apple N1 | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
 | Keyboard, trackpad, Force Touch | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Touch ID (built-in, or Magic Keyboard with Touch ID on desktops) | ⬜ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -66,7 +66,7 @@
 ## Not working / partial
 
 - ⚠️ **j473** Wi-Fi: Stub 27.2. Channel 1 at 20 MHz and 0/3 interface-bound ping replies in BOARD-SYNC. No saved profiles at the follow-up on the same default. Association plus traffic with known AP pending. (https://github.com/aurora-silicon/hardware-validation/issues/2)
-- ⚠️ **j473** Bluetooth: controller powered, scan sees 42 devices; no pairing in this check. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a pairing row (12-05 scan sees devices on 1675a623) (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log)
+- ⚠️ **j473** Bluetooth: Stub 27.2. 19 devices seen in 8 seconds on this default. Two HID devices paired and both disconnected at follow-up. Reconnect and verify an input event. (https://github.com/aurora-silicon/hardware-validation/issues/2)
 - ⚠️ **j473** Power profiles (low power / balanced / performance, macOS-like budgets): Stub 27.2. Repeated on saved Fedora 45 default: stock ppd 0.30-4 accepts Power Saver, but apple-clpc stays balanced with CPU maxima 2424000/3204000 kHz. Performance is absent from D-Bus. Balanced restored. Retest with shipped Aurora ppd; T8112 GPU leg tracked separately in linked issue. (https://github.com/aurora-silicon/linux/issues/4383)
 - ❌ **j473** Deep sleep (SoC off) + wake: main 1675a623 + LAB notes: commit completes (note 0x7c), never wakes, WD2 60 s reset; stays s2idle by default (https://github.com/aurora-silicon/linux/issues/4226)
 - ⚠️ **j473** JPEG encode + decode (hardware): hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg nodes are encoders, no hardware decode (linux#4101) (https://github.com/aurora-silicon/linux/issues/4101)

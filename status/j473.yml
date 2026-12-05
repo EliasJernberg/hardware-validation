@@ -36,14 +36,13 @@ features:
       µs submit CPU and 170.3 / 242.3 µs median GPU gap across the two runs.'
     state: partial
   bluetooth:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'controller powered, scan sees 42 devices; no pairing in this check. 12-05
-      BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a pairing row
-      (12-05 scan sees devices on 1675a623)'
+    aura: 1.0.0b19
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
+    issue: https://github.com/aurora-silicon/hardware-validation/issues/2
+    kernel: 1675a62307d2
+    note: Stub 27.2. 19 devices seen in 8 seconds on this default. Two HID devices
+      paired and both disconnected at follow-up. Reconnect and verify an input event.
     state: partial
   boot:
     aura: 1.0.0b19
