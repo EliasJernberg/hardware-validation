@@ -371,12 +371,14 @@ features:
   s2idle:
     aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7439191333
+    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7439389345
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: 4339d2235b22
-    note: Signed batch14 made one RTC s2idle wake and rejected the second entry at
-      right USB DWC3 genpd_prepare -110. Public Nightly .2 passed a single RTC wake.
-      Signed saved return verified.
+    kernel: ce89452a82de
+    note: 'Signed batch15 J616s passed two PMU RTC s2idle cycles and two post-wake
+      NVMe reads. No scoped right DWC3, cable revalidation or SIO entry in the priority
+      error journal. Prior B14 4339d2235b22 second entry failed on right USB DWC3
+      genpd_prepare -110. Current pass does not establish a fix for the intermittent
+      #4155 symptom.'
     state: partial
   scaler:
     aura: 1.0.0b19
