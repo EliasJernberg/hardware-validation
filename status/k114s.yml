@@ -522,9 +522,12 @@ features:
       psy online, AC online); source role not exercised
     state: working
   usb4-pcie:
-    by: RyanTheTide
+    aura: 1.0.0b19
     date: '2026-12-05'
-    note: no USB4/TB PCIe device attached; needs a TB dock/NVMe enclosure (hands)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-ports.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. Bolt is active and no Thunderbolt router or hotplug PCIe slot
+      is present. Requires a USB4 PCIe endpoint.
     state: untested
   video:
     aura: 1.0.0b19
