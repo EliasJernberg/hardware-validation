@@ -82,12 +82,13 @@ features:
     state: partial
   camera:
     aura: 1.0.0b19
+    by: MAC-K114S
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-camera-indicator.log
-    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
-    note: Saved default. FaceTime HD Camera streamed 30/30 NV12 1920x1080 frames to
-      /dev/null at approximately 30 fps. No new ISP, DCP, or kernel fault lines in
-      the capture window. Public Edge 4315aae31d3e also passed the 30-frame stream.
+    evidence: https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7438053164
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Saved FaceTime HD v4l2 streamed 90/90 NV12 1920x1080 frames to /dev/null.
+      Guarded batch9 0745b02ad22c/Aura b19 also passed 90/90 frames. Images were discarded
+      at capture.
     state: working
   center-stage:
     aura: 1.0.0b19
