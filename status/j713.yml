@@ -286,16 +286,9 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-distro-qa2-power-profiles.log
     kernel: 1675a62307d2
-<<<<<<< HEAD
     note: 'Stub 27.2. Signed Fedora 45 aurora-power-budget 0.1.13-10: tuned-ppd D-Bus
       selects CLPC low-power (P/E 2088/2172 MHz), performance and balanced (4464/2892
       MHz each). Original balanced restored, Enforcing, zero failed units.'
-=======
-    note: 'Verified on F45 Testing after signed dnf upgrade aurora-power-budget 0.1.13-6
-      -> 0.1.13-10.fc45: tuned-ppd D-Bus switches drive apple-clpc platform-profile-0
-      across low-power (P/E caps 2088/2172 MHz), performance (4464/2892 MHz), and
-      balanced (4464/2892 MHz); 0 failed units.'
->>>>>>> e92e0bf (j713: power-profiles working)
     state: working
   prores:
     aura: 1.0.0b19
