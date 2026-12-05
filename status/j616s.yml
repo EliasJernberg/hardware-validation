@@ -506,16 +506,14 @@ features:
       YUVs, 60 frames each
     state: working
   video-enc:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4094
+    aura: 1.0.0b19
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-ave.log
     issue: https://github.com/aurora-silicon/linux/issues/4105
-    kernel: 7.3.0-aurora-fleet94
-    note: 'H.264/HEVC/Main10 1080p+2160p 6/6 decode clean; no MCTF node (T6040 layout
-      unqualified, #4105). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a
-      re-test needs an encode quality row (the 12-05 sweep encoded fine, rc 0, but
-      its PSNR harness was not trustworthy)'
+    kernel: 1675a62307d2
+    note: Saved nightly on stub 26.6.2. Six H.264/HEVC inputs, including 2160p and
+      HEVC Main 10, decoded 12/12 frames each. Y PSNR 35.95–42.14 dB. No MCTF node
+      exposed.
     state: partial
   vrr:
     aura: 1.0.0b19
