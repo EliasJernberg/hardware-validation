@@ -1,0 +1,3 @@
+# Mesa #1751 large image layout on J616S
+
+The author verified the Fedora 45 staged Borealis and Gallium libraries on M4 Pro J616s (T6040, G16S B1). Mesa revision `046c74d77c3f6e096d8d96cb4f9656e2bc8db69a` ran with signed kernel `7.3.0-f5f6446c0265-47515862135.1-aurora-edge`. Vulkan image creation and memory-requirements queries returned 4,303,355,904 bytes for 16384×16384 RGBA32F and 6,723,993,600 bytes for a 2048×2048×100 RGBA32F array. GLES compute SSBO writeback passed 16/16 and 2048×2048×16 RGBA32F texture storage succeeded. The report records Enforcing and zero failed units afterwards. The Vulkan cases cover layout creation and memory requirements. [Exact overlay receipt](https://github.com/aurora-silicon/mesa/pull/1751#issuecomment-7445178959).
