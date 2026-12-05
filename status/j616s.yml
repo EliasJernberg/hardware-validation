@@ -87,11 +87,12 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4449#issuecomment-7440506096
-    kernel: fbafeabe9f58
-    note: Matched signed B19 on J616s boot 0b1d429e. Ordinary 1920x1080 NV12 V4L2
-      capture requested 180 frames and returned zero with the internal panel active.
-      Images discarded to /dev/null.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-3930-b25.log
+    kernel: d43aff9f0dcd
+    note: 'Signed B25 with both reviewed #3930 ISP blobs and matching J616s DTBs.
+      Native 1080p NV12 12/12 on boot df009133, 19x17 8-bit grid, in-stream colour-shading
+      preparation then successful tuning upload, zero ISP errors and verified saved
+      return.'
     state: working
   center-stage:
     aura: 1.0.0b19
