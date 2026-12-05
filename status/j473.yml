@@ -310,14 +310,14 @@ features:
       the Acer is on HDMI. Needs a TB dock with DP out or a TB monitor (hands)'
     state: untested
   usb:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'USB3 mass storage at 5 Gb/s on xhci; USB4/TB host link up (thunderbolt-net
-      40 Gb/s). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs
-      USB-C device + host rows'
+    aura: 1.0.0b19
+    by: MAC-J473
+    date: '2026-12-05'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f0582530f62170490974d510930638ae223d6040/evidence/j473/20261205-stock-wifi-usb.log
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Stub 27.2. SuperSpeed xHCI storage enumerated at 5 Gb/s, repeated direct
+      8 MiB reads hash-identical. USB4 XDomain present. Prior host link receipt is
+      in the Dec 4 board history.
     state: working
   usb-a:
     aura: 1.0.0b19
