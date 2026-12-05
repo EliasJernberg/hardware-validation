@@ -1,0 +1,4 @@
+Linux #4548 exact 7f091066c20e839df1458e0500ace221e65ebb67 is an ancestor of tested batch21 fd316cba7878a28ae8993ccbdcd6bba1b74b6508 (Aura b19). All three files match byte for byte: G17 M5 render_template.rs, render/memory.rs and g17-m5-render-template-tests.py. The PR comment's different full SHA is corrected here from the batch manifest and Git objects.
+K114s G17S M5 Pro primary and J616s G16S comparison passed light/heavy render, compute CRC 27c79e6d, all three concurrent clients and 12/12 client churn, with zero new GPU/DART faults and clean saved kernel restoration.
+https://github.com/aurora-silicon/linux/pull/4548#issuecomment-7441055542
+https://github.com/aurora-silicon/hardware-validation/commit/e4fd4e1

@@ -1,0 +1,5 @@
+Linux #4539 exact 34edc6f248865e09c4898cd64fe006900439c0c2 is an ancestor of tested batch19 fbafeabe9f58de41d86b42f89a5b5c4860df878b (Aura b19). Both changed files match byte for byte: drivers/gpu/drm/asahi/g17/queue/render.rs and tools/asahi/g17-render-owed-stamp-tests.py.
+The author PR comment gave a different full SHA. The batch manifest and Git objects resolve it to the exact head above. K114s G17S and J700 G17P exercise normal render/compute and CRC, with J616s G16S as comparison, zero new GPU faults, and clean return to saved kernels. No GPU timeout was injected. The diagnostic branch is covered by the separate host test.
+https://github.com/aurora-silicon/linux/pull/4539#issuecomment-7440457922
+https://github.com/aurora-silicon/linux/pull/4539#issuecomment-7441309145
+https://github.com/aurora-silicon/hardware-validation/commit/6509f4b

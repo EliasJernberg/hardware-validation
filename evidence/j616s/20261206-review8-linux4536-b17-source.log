@@ -1,0 +1,5 @@
+Linux #4536 exact 00c5349befc84095c31039d9379686c8921d31bf is an ancestor of tested batch17 c150ce2def441438db81a75b0704afb847908314 (Aura b19).
+All four other files match byte for byte. drivers/phy/apple/atc-test.c has two later KUnit cases for CIO/USB4 PM and no deletion or replacement of the PR's fixture edit. Both production blobs, DCP outside the T6030 path and macaudio throughout the patch, are identical.
+J616s, J713 and K114s booted the guarded trial with SELinux enforcing and zero failed units. Generic ANE, USB4/Type-C, display, compute CRC and two RTC s2idle cycles on J616s/J713 passed. The row is deployment smoke, with no audio playback or focused T6030 test reported.
+https://github.com/aurora-silicon/linux/pull/4536#issuecomment-7439884252
+https://github.com/aurora-silicon/hardware-validation/commit/5247a31

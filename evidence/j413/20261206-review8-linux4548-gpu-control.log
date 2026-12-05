@@ -1,0 +1,3 @@
+J413 T8112/M2 G14G B0, firmware 27.2, exact Linux #4548 7f091066c20e839df1458e0500ace221e65ebb67, default command line without GPU overrides.
+GPU probe and DRM registration passed. Vulkan and surfaceless/device EGL identified the M2. Offscreen 2560x1664 GLES glmark2 passed build, shading, and texture with aggregate score 1172. Zero failed units or new warnings, faults, resets or hangs. G14 regression coverage; the M5 template feature is covered on K114s and J775c separately.
+https://github.com/aurora-silicon/linux/pull/4548#issuecomment-7441110221
