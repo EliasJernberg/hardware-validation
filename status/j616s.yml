@@ -341,14 +341,13 @@ features:
     state: working
   prores:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-prores-drain-exact-abi.log
-    issue: https://github.com/aurora-silicon/linux/pull/4430
-    kernel: 1675a62307d2
-    note: 'Signed saved ProRes RAW passed 20/20. Stock drain/restart 7 failures; layout-matched
-      #4430 overlay passed all, unloaded and restored signed stock. Await signed release
-      for working.'
-    state: partial
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-prores-signed-4430.log
+    kernel: f11d6f985ecd
+    note: 'Signed batch13 including merged #4430 passed both encoder LAST/EOS paths
+      and decoder STREAMOFF/STREAMON sequence reset with zero failures. Prior saved
+      ProRes RAW 20/20 passed. Signed saved boot restored.'
+    state: working
   reboot:
     aura: 1.0.0b19
     by: RyanTheTide
