@@ -1,0 +1,68 @@
+=== BATCH28 TARGETED (j616s) ===
+UNAME=7.3.0-trb-b28
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+BOOT_ID=2f908c47-e975-46a9-8ff5-ac2164ff0650
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4572 net: thunderbolt: unregister protocol handler before teardown ---
+thunderbolt_net        98304  0
+thunderbolt_apple     163840  3
+phy_apple_atc         491520  2 dwc3_apple,thunderbolt_apple
+typec                 180224  7 phy_apple_atc,atc_t6050_dp,appledrm,thunderbolt_apple,phy_apple_t6040_usb2,sn201202x,tps6598x_core
+thunderbolt           638976  3 thunderbolt_net,typec,thunderbolt_apple
+[    3.329592] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: w_speed_transport.c:398: Timeout for at_rt command response expired!!!. register=12
+[    3.329601] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_init.c:945: Got AT register 12. 3 bytes. 0x03 0xf3 0x03
+[    3.329738] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_init.c:1090: Entering Connected
+[    3.329744] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: port_group.c:248: RT Broadcast - LOCAL: gen=2, legacy_speed=0, rs_fec=1
+[    3.329749] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: port_group.c:249: usb4=1, l0_en=1, l1_en=1, 3tx=0, 3rx=0
+[    3.539789] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_txffe_rx.c:443: TXFFE RX complete - Lane=1, preset=5
+[    3.544256] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_txffe_rx.c:443: TXFFE RX complete - Lane=0, preset=0
+[    3.572481] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_txffe_tx.c:297: TXFFE TX complete - Lane=0, preset=6
+[    3.572714] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_txffe_tx.c:297: TXFFE TX complete - Lane=1, preset=5
+[    3.577044] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_training_cl0.c:21: Gen2/3 lane=1 entered CL0, error_recovery=1
+[    3.577273] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_training_cl0.c:21: Gen2/3 lane=0 entered CL0, error_recovery=1
+[    8.933320] thunderbolt 0-1: new host found, vendor=0x1d6b device=0x4
+[    8.933327] thunderbolt 0-1: Linux m2-mm
+[   10.054764] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: ration_space_null.c:170: RX path: null port=0, queue=1, target port=1, hopid=1
+[   10.054915] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: guration_space_tx.c:105: TX path: src port=1, null port=0, hopid=8
+--- #4573 wifi: apple: centauri: t6050 NAPI/wake (k114s primary) ---
+  WIFI_IF=wlp1s0f0 operstate=1
+  CENTAURI_SCAN_1_BSS=18
+  CENTAURI_SCAN_2_BSS=25
+--- #4563 drm/apple: uncompressed PQ on clockless no_dsc engines ---
+[    2.155993] apple-dcp 402e00000.dcp: takeover trial mode "3456x2234": 120 1042130 3456 3464 3496 3536 2234 2352 2360 2456 0x48 0x5 accepted
+[   11.705405] apple-dcp 402e00000.dcp: RTKit: syslog message: FramebufferDCP.cpp:6854: IOMFBParameter_adaptive_sync Req minRR = 0x180000, mediaTargetRate = 0x0, Fractional Rate = 0
+[   11.705511] apple-dcp 402e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:10414: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[   11.705853] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12859: set_run_mode_safe: deferring: 4 -> 1
+[   11.705869] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12774: virtual IOMFBStatus IOMFB::UPPipeDCP_H16GSC::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode cha
+[   11.705878] apple-dcp 402e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:148: power_down_M3: request mode change: Auto
+[   11.709151] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12839: set_run_mode_safe: no need to defer: 1 -> 0
+[   11.804539] apple-dcp 402e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:10761: set_mode: timingID: 2 colorID: 1
+[   11.804633] apple-dcp 402e00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:869: plug gated: modeset received.
+[   11.807395] apple-dcp 402e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:10310: IOMFBStatus UnifiedPipeline::mode_set_gated(uint32_t, uint32_t): 3456x2234@120 Hz DSC=NO VRR=YES link: 1
+[   11.807836] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12839: set_run_mode_safe: no need to defer: 0 -> 1
+[   11.819912] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12839: set_run_mode_safe: no need to defer: 1 -> 2
+[   11.839379] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12859: set_run_mode_safe: deferring: 2 -> 4
+[   11.839386] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12774: virtual IOMFBStatus IOMFB::UPPipeDCP_H16GSC::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode cha
+[   11.852724] apple-dcp 402e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[   12.074847] apple-dcp 402e00000.dcp: RTKit: syslog message: PipeDCP_H16GSC.cpp:2787: brightness_changed: brightness value: 2818048
+[   60.837464] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12859: set_run_mode_safe: deferring: 4 -> 1
+[   60.837488] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12774: virtual IOMFBStatus IOMFB::UPPipeDCP_H16GSC::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode cha
+[   60.837490] apple-dcp 402e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:148: power_down_M3: request mode change: Auto
+[   60.845220] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12839: set_run_mode_safe: no need to defer: 1 -> 0
+  card2-eDP-1: status=connected enabled=disabled top=3456x2234
+--- GPU sanity (gpubench-vk) ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":169.262,"p5":169.1475,"p95":169.262,"n":5,"samples":[169.262,169.262,169.1475,169.1475,169.262]},"latency_us":{"unit":"us","better":"lower","median":672.049,"p5":640.6163,"p95":704.3051,"n":7387},"submit_cpu_us":{"unit":"us","better":"lower","median":22.208,"p5":13.227,"p95":30.893,"n":7387},"record_cpu_us":{"unit":"us","better":"lower","median":4.392,"p5":2.958,"p95":5.75,"n":7387},"gpu_us":{"unit":"us","better":"lower","median":169.625,"p5":166.584,"p95":171.459,"n":4424},"gpu_gap_us":{"unit":"us","better":"lower","median":0.417,"p5":0.375,"p95":0.5,"n":4424},"us_per_submit_timed":{"unit":"us","better":"lower","median":169.4915,"p5":169.4915,"p95":169.595,"n":3,"samples":[169.6065,169.4915,169.4915]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":12250.8288,"p5":12250.8288,"p95":12259.1232,"n":5,"samples":[12250.8288,12250.8288,12259.1232,12259.1232,12250.8288]}},"counts":{"submits":7387},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+DMESG_FAULT_DELTA=0
+--- s2idle (skipped on k114s; exercises #4572 thunderbolt-net suspend/resume on j616s & j700) ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+  POST_WAKE card2-eDP-1: status=connected enabled=disabled
+--- kernel err summary ---
+[   73.711656] mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[   74.932375] mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[   76.154401] mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[   76.154692] mbp kernel: sn201202x 2-0c: cable revalidation failed after 3 attempts
+[   77.692908] mbp kernel: dwc3-apple 392280000.usb: Failed to initialize DWC3 Core, err=-110
+[   77.693241] mbp kernel: dwc3-apple 392280000.usb: Failed to start after sleep, err=-110
+[   77.693544] mbp kernel: dwc3-apple 392280000.usb: USB host recovery failed: -110
+=== BATCH28 TARGETED DONE (j616s) ===

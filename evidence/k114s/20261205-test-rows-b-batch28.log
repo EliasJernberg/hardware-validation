@@ -1,0 +1,81 @@
+=== BATCH28 TARGETED (k114s) ===
+UNAME=7.3.0-trb-b28
+MODEL=Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026)
+BOOT_ID=2e94185e-3533-40f7-8d15-f9ceacce0dbe
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4572 net: thunderbolt: unregister protocol handler before teardown ---
+thunderbolt_apple     163840  3
+phy_apple_atc         491520  2 dwc3_apple,thunderbolt_apple
+typec                 180224  8 typec_displayport,phy_apple_atc,atc_t6050_dp,appledrm,thunderbolt_apple,phy_apple_t6040_usb2,sn201202x,tps6598x_core
+thunderbolt           638976  2 typec,thunderbolt_apple
+[    5.753797] thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: guration_space_tx.c:105: TX path: src port=16, null port=0, hopid=10
+[    5.754679] thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: ration_space_null.c:170: RX path: null port=0, queue=2, target port=16, hopid=8
+[    5.875833] apple-dcp 302e00000.dcp: display routed to Thunderbolt DP tunnel dpin0
+[    9.289686] thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: guration_space_tx.c:105: TX path: src port=13, null port=0, hopid=11
+[    9.290971] thunderbolt-apple-acio 381ac0000.acio: RTKit: syslog message: ration_space_null.c:170: RX path: null port=0, queue=3, target port=13, hopid=8
+[    9.291444] thunderbolt-apple-acio 381ac0000.acio: PCIe-C Intr2AXI bridge enabled
+[    9.291474] thunderbolt-apple-acio 381ac0000.acio: PCIe-C clocking /pcie-tunnel-2/pcie@1c70000000 before DART probe
+[    9.291477] thunderbolt-apple-acio 381ac0000.acio: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 PCIe-C cold init, status 0x2
+[    9.291478] thunderbolt-apple-acio 381ac0000.acio: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 cold init: debug and fabric tunables
+[    9.291489] thunderbolt-apple-acio 381ac0000.acio: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 cold init: port reset table
+[    9.291589] thunderbolt-apple-acio 381ac0000.acio: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 cold init: PERST off, APPCLK on
+[    9.291602] thunderbolt-apple-acio 381ac0000.acio: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 cold init: root tunables
+[    9.291608] thunderbolt-apple-acio 381ac0000.acio: port /pcie-tunnel-2/pcie@1c70000000/pci@0,0 cold init done, status 0x3 link 0xa9000200 tunstat 0x1
+[    9.291611] thunderbolt-apple-acio 381ac0000.acio: PCIe-C populating tunnel children
+[   10.806877] thunderbolt-apple-acio 381ac0000.acio: PCIe-C populated after USB4 PCIe tunnel adapter enable
+--- #4573 wifi: apple: centauri: t6050 NAPI/wake (k114s primary) ---
+[    7.553234] apple_centauri_t6050 0000:01:00.0: enabling device (0000 -> 0002)
+[   10.791645] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channel list: 709 bytes, capabilities: 570 bytes
+[   10.791770] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (38 entries)
+[   10.791825] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (38 entries)
+[   10.798362] apple_centauri_t6050 0000:01:00.0 wlp1s0f0: renamed from wlan0
+[   10.954666] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+[   14.288662] apple_centauri_t6050 0000:01:00.0: host power state awake: rc=0 status=0
+[   14.290662] apple_centauri_t6050 0000:01:00.0: TX packet lifetime defaults: rc=0
+[   14.292662] apple_centauri_t6050 0000:01:00.0: TX control profile defaults: rc=0
+[   15.023880] apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+  WIFI_IF=wlp1s0f0 operstate=up
+  CENTAURI_SCAN_1_BSS=22
+  CENTAURI_SCAN_2_BSS=28
+--- #4563 drm/apple: uncompressed PQ on clockless no_dsc engines ---
+[    6.970876] apple-dcp 302e00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:915: plug gated: modeset received.
+[    6.984877] apple-dcp 302e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12367: IOMFB operator(): unknown IOAVVideoColorimetry coeff (1), defaulting to sRGB
+[    6.985637] apple-dcp 302e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11504: virtual IOMFBStatus UnifiedPipeline::mode_set_gated(uint32_t, uint32_t): 2560x1440@280 Hz DSC=NO VRR=NO link: 1
+[    6.987446] apple-dcp 302e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13782: set_run_mode_safe: no need to defer: 0 -> 1
+[    6.988803] apple-dcp 302e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13782: set_run_mode_safe: no need to defer: 1 -> 2
+[    6.995477] apple-dcp 302e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13802: set_run_mode_safe: deferring: 2 -> 4
+[    6.995643] apple-dcp 302e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13709: virtual IOMFBStatus IOMFB::UPPipeDCP_H17GSCD::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode ch
+[    7.004294] apple-dcp 302e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[    7.010052] apple-dcp 302e00000.dcp: set_digital_out_mode finished:8254
+[    7.373221] apple-dcp 302e00000.dcp: mode 2560x1440@280: 1130980 kHz against one engine's 1640000000 Hz: one engine
+[    7.388083] apple-dcp 302e00000.dcp: set_digital_out_mode(color:108 timing:94) "2560x1440": 280 1130980 2560 2608 2640 2720 1440 1443 1448 1485 0x48 0x0
+[    7.388085] apple-dcp 302e00000.dcp: set_digital_out_mode() color mode depth:10 format:2 colorimetry:1 eotf:0 range:1 vrr:1
+[    7.388357] apple-dcp 302e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 108, timingID: 94
+[    7.388755] apple-dcp 302e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 94 colorID: 108. 2560x1440 link: 1
+[    7.388855] apple-dcp 302e00000.dcp: set_digital_out_mode finished:8499
+[   17.466677] apple-dcp 48ae00000.dcp: set_digital_out_mode(color:1 timing:2) "3024x1986": 120 1047153 3024 3048 3056 3064 1986 2754 2812 2848 0x48 0x5
+[   17.466682] apple-dcp 48ae00000.dcp: set_digital_out_mode() color mode depth:9 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[   17.466741] apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[   17.466838] apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3024x1986 link: 1
+[   17.466845] apple-dcp 48ae00000.dcp: set_digital_out_mode finished:8500
+  card1-DP-2: status=connected enabled=enabled top=1920x1080
+  card1-DP-6: status=connected enabled=enabled top=2560x1440
+  card1-eDP-1: status=connected enabled=enabled top=3024x1986
+  card2-HDMI-A-2: status=connected enabled=enabled top=1920x1080
+--- GPU sanity (gpubench-vk) ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":2604.1667,"p5":2604.1667,"p95":2631.5789,"n":5,"samples":[2604.1667,2631.5789,2604.1667,2604.1667,2631.5789]},"latency_us":{"unit":"us","better":"lower","median":10486.4205,"p5":10275.0594,"p95":10622.155,"n":478},"submit_cpu_us":{"unit":"us","better":"lower","median":5.417,"p5":5.125,"p95":13.5233,"n":478},"record_cpu_us":{"unit":"us","better":"lower","median":3.542,"p5":2.875,"p95":3.9195,"n":478},"gpu_us":{"unit":"us","better":"lower","median":2579.264,"p5":2542.976,"p95":2786.912,"n":286},"gpu_gap_us":{"unit":"us","better":"lower","median":17.456,"p5":14.688,"p95":20.024,"n":286},"us_per_submit_timed":{"unit":"us","better":"lower","median":2631.5789,"p5":2606.9079,"p95":2631.5789,"n":3,"samples":[2631.5789,2631.5789,2604.1667]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":796.2624,"p5":787.968,"p95":796.2624,"n":5,"samples":[796.2624,787.968,796.2624,796.2624,787.968]}},"counts":{"submits":478},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+DMESG_FAULT_DELTA=0
+--- s2idle (skipped on k114s; exercises #4572 thunderbolt-net suspend/resume on j616s & j700) ---
+S2IDLE=SKIPPED_k114s
+--- kernel err summary ---
+[    3.807054] k114s kernel: apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    4.924932] k114s kernel: apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
+[    5.916049] k114s kernel: apple-dcp 302e00000.dcp: AFK service DCPDP2XService admission failed: -19 (ep=0x2a interface=1 name=dcpav-service-epic unit=0)
+[    7.202384] k114s kernel: apple-dcp 302e00000.dcp: DCP requested undeclared provider clock index 0
+[    7.863753] k114s kernel: dockchannel-hid 294b30000.input: Got ready notification for unknown iface 8
+[   10.813270] k114s kernel: pcieport 0003:02:00.0: of_irq_parse_pci: failed with rc=-22
+[   10.815290] k114s kernel: snd_hda_intel 0003:03:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.818098] k114s kernel: nouveau 0003:03:00.0: of_irq_parse_pci: failed with rc=-22
+[   16.021014] k114s kernel:  Secondary: ASoC: no backend DAIs enabled for Secondary, possibly missing ALSA mixer-based routing or UCM profile
+=== BATCH28 TARGETED DONE (k114s) ===

@@ -1,0 +1,40 @@
+=== BATCH28 TARGETED (j700) ===
+UNAME=7.3.0-trb-b28
+MODEL=Apple MacBook Neo
+BOOT_ID=46402698-30e1-4331-ab2a-7da5b5464b5f
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4572 net: thunderbolt: unregister protocol handler before teardown ---
+thunderbolt           638976  1 typec
+--- #4573 wifi: apple: centauri: t6050 NAPI/wake (k114s primary) ---
+[    2.315073] mt7932-fullmac 0000:01:00.0: enabling device (0000 -> 0002)
+[    2.942711] systemd[1]: nwt-arm.service - Aurora Wi-Fi test: arm a one-shot MT7932 candidate module for this boot skipped, no trigger condition checks were met.
+[    3.345602] mt7932-fullmac 0000:01:00.0 neo-wifi0: renamed from wlan0
+[    5.474958] mt7932_bt_pcie 0000:01:00.1: enabling device (0000 -> 0002)
+  WIFI_IF=wlp1s0f0 operstate=0
+  CENTAURI_SCAN_1_BSS=12
+  CENTAURI_SCAN_2_BSS=17
+--- #4563 drm/apple: uncompressed PQ on clockless no_dsc engines ---
+[    1.464101] apple-dcp 412e00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:0
+[    1.491594] apple-dcp 412e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[    1.493457] apple-dcp 416e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:9103: HPD not present, skipping mode export
+[    1.495151] apple-dcp 412e00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:1
+[    1.496589] apple-dcp 416e00000.dcp: RTKit: syslog message: UPPipeDCP_H17P.cpp:2076: set_run_mode_safe: no need to defer: 2 -> 1
+[    1.496726] apple-dcp 416e00000.dcp: RTKit: syslog message: UPPipeDCP_H17P.cpp:2076: set_run_mode_safe: no need to defer: 1 -> 0
+[    1.498035] apple-dcp 412e00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:1
+[    1.560608] apple-dcp 412e00000.dcp: set_digital_out_mode(color:1 timing:2) "2408x1506": 60 240000 2408 2416 2468 2476 1506 1566 1574 1616 0x48 0x5
+[    1.560610] apple-dcp 412e00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[    1.560612] apple-dcp 412e00000.dcp: inheriting the bootloader's display mode (1 fixed timing(s))
+[    1.560613] apple-dcp 412e00000.dcp: set_digital_out_mode finished:8500
+[   60.247362] apple-dcp 412e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:148: power_down_M3: request mode change: Auto
+[   60.259462] apple-dcp 412e00000.dcp: RTKit: syslog message: UPPipeDCP_H17P.cpp:2076: set_run_mode_safe: no need to defer: 1 -> 0
+  card1-eDP-1: status=connected enabled=disabled top=2408x1506
+--- GPU sanity (gpubench-vk) ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":728.863,"p5":728.863,"p95":728.863,"n":5,"samples":[728.863,728.863,728.863,728.863,728.863]},"latency_us":{"unit":"us","better":"lower","median":2911.245,"p5":2865.6615,"p95":2956.3499,"n":1715},"submit_cpu_us":{"unit":"us","better":"lower","median":26.142,"p5":9.893,"p95":30.9333,"n":1715},"record_cpu_us":{"unit":"us","better":"lower","median":5.541,"p5":1.875,"p95":5.8999,"n":1715},"gpu_us":{"unit":"us","better":"lower","median":733.417,"p5":718.958,"p95":740.959,"n":1021},"gpu_gap_us":{"unit":"us","better":"lower","median":1.958,"p5":1.916,"p95":2,"n":1021},"us_per_submit_timed":{"unit":"us","better":"lower","median":735.2941,"p5":733.3535,"p95":735.2941,"n":3,"samples":[735.2941,735.2941,733.1378]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":2844.9792,"p5":2844.9792,"p95":2844.9792,"n":5,"samples":[2844.9792,2844.9792,2844.9792,2844.9792,2844.9792]}},"counts":{"submits":1715},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+DMESG_FAULT_DELTA=0
+--- s2idle (skipped on k114s; exercises #4572 thunderbolt-net suspend/resume on j616s & j700) ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc0)
+  POST_WAKE card1-eDP-1: status=connected enabled=disabled
+--- kernel err summary ---
+-- No entries --
+=== BATCH28 TARGETED DONE (j700) ===
