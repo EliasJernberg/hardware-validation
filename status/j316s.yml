@@ -30,11 +30,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://browser.geekbench.com/v6/compute/7003044
+    evidence: https://browser.geekbench.com/v6/compute/7003424
     kernel: 1675a62307d2
-    note: GB 6.7.1 Vulkan ok on default Mesa be147e3625 (7003044, Metal ref 70738),
-      aurora-wip 1367ce90 (7003057), and mesa#1655 (7003094); OpenCL unavailable in
-      GB 6.7.1 on default image (rusticl.icd present, GB reports API not available)
+    note: 'GB 6.7.1 Vulkan ok on default Mesa be147e3625 (7003044, Metal ref 70738),
+      aurora-wip 1367ce90 (7003057), mesa#1655 (7003094), and all-6 cumulative #1654/#1657/#1655/#1665/#1668/#1670
+      (7003424; gpubench compute.desc_search 2.01x, conv2d 1.21x, render.heavy[geom]
+      2.09x, mdi rec 2.90x); OpenCL unavailable in GB 6.7.1 on default image'
     state: partial
   bluetooth:
     aura: 1.0.0b19
@@ -136,9 +137,10 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/mesa/pull/1654
     kernel: 1675a62307d2
-    note: 'Borealis G13S C0 (fw 13.5): default Mesa be147e3625 + aurora-wip 1367ce90
-      + mesa#1654/#1655 gpubench VK/GL, GB6 Vulkan, stress, and CTS spot checks PASS,
-      0 GPU faults (offscreen; headless Mac)'
+    note: 'Borealis G13X (fw 13.5): default Mesa be147e3625 + aurora-wip e6a50dbbb870
+      + mesa#1654/#1657 (merged) + #1655/#1665/#1668/#1670 gpubench VK/GL, border/minLod
+      cache, GB6 Vulkan, stress, and CTS spot checks PASS, 0 GPU faults (offscreen;
+      headless Mac)'
     state: working
   hdmi-cec:
     aura: 1.0.0b19

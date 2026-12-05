@@ -32,10 +32,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://browser.geekbench.com/v6/compute/7003059
+    evidence: https://browser.geekbench.com/v6/compute/7003428
     kernel: 1675a62307d2
-    note: GB 6.7.1 Vulkan ok on default Mesa 36623c0a4a (7003059) + gpubench VK baseline
-      on default and aurora-wip 1367ce90 (0 GPU faults); OpenCL untested
+    note: 'GB 6.7.1 Vulkan ok on default Mesa 36623c0a4a (7003059, Metal ref 42081)
+      and all-6 cumulative #1654/#1657/#1655/#1665/#1668/#1670 (7003428; gpubench
+      compute.desc_search 1.51x, conv2d 1.27x, tile_reduce 1.14x, heavy 1.11x), 0
+      GPU faults; OpenCL untested'
     state: partial
   bluetooth:
     aura: 1.0.0b18-g16648d69
@@ -141,10 +143,11 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/mesa/pull/1670
     kernel: 1675a62307d2
-    note: 'Borealis G14G B0 (Mesa 36623c0a4a): gpubench render.light Vulkan + GL ran,
-      0 GPU faults'
+    note: 'Borealis G14G B0 (fw 27.2): default Mesa 36623c0a4a + aurora-wip e6a50dbbb870
+      + mesa#1655/#1668/#1670 gpubench VK/GL, border/minLod cache, GB6 Vulkan, and
+      stress PASS, 0 GPU faults'
     state: working
   headphones:
     by: RyanTheTide
