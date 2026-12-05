@@ -168,12 +168,12 @@ features:
   input:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
-    date: '2026-12-04'
+    date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
+    issue: https://github.com/aurora-silicon/hardware-validation/issues/3
     kernel: e7015fb2d11e
-    note: 'keyboard + trackpad input devices bound; typing/clicks/Force Touch not
-      exercised. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs
-      hands on keyboard/trackpad'
+    note: Keyboard and trackpad enumerated on the recorded build. Physical keyboard,
+      trackpad and Force Click acceptance on the Dec 5 nightly is pending.
     state: partial
   jpeg:
     aura: 1.0.0b19
