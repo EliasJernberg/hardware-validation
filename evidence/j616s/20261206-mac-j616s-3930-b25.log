@@ -1,0 +1,28 @@
+J616s M4 Pro T6040 | 2026-12-06 | signed lab batch25
+Linux 7.3.0-trb-b25 | source d43aff9f0dcd56c26786c59884cf18630666ef17
+Boot df009133-6897-4da5-9470-e6757ce7b462 | Aura 1.0.0b19 | U-Boot 2026.07-g5c0d5fe1a222
+Apple ISP firmware and compatibility 26.6.2 | SELinux Enforcing | 0 failed units
+
+The known lab kernel package passed its nine manifest checks. Its signed Apple ISP module matched the B25 kernel certificate. Signed module SHA-256 da0df22e7c8d28c0a610f09f03516bd8db618d46aa042a166a8abe564bc2be08.
+The two ISP source blobs in the booted build are byte-identical to those in Linux #3930 merge 871855e842f5db5865c4f45c8748d9715bb03433.
+The guarded trial used both matching J616s DTB variants and the saved default command line after normalizing the kernel and initrd paths.
+The probe captured 12/12 NV12 buffers at 1920x1080 via /dev/video0 to a null sink. No image data was retained.
+The ISP read one 19x17 8-bit module grid. A single journal cursor covered both colour-shading preparation and the later successful tuning upload for the same stream.
+Scoped ISP errors 0. The two temporary dynamic-debug flags were restored and read back. The test stayed on the same boot.
+Optical flat-field A/B and camera indicator checks remain separately tracked. The exact signed public descendant has its own recheck.
+
+Merged Linux change https://github.com/aurora-silicon/linux/pull/3930
+Previous ordinary camera and indicator receipt https://github.com/aurora-silicon/linux/pull/4449#issuecomment-7440506096
+source=d43aff9f0dcd56c26786c59884cf18630666ef17 release=7.3.0-trb-b25
+source blobs d43aff9f0dcd56c26786c59884cf18630666ef17
+1c283c702faaf3ada39d058cefeff27cf2c6d263
+017ebcf2970c20f9edf94c5877833bb35e1d3800
+source blobs 871855e842f5db5865c4f45c8748d9715bb03433
+1c283c702faaf3ada39d058cefeff27cf2c6d263
+017ebcf2970c20f9edf94c5877833bb35e1d3800
+230eafd40df98e840992e1990612dc4310e598d18e3c186cdb7085b405e67805  t6040-j616s-tether.dtb
+92fc1efefbcf4c9d439a9cc51c6f7d738694e3f03617b31405b4b4a759440b68  t6040-j616s.dtb
+
+Restored signed saved Linux 7.3.0-1675a62307d2-47318133913.1-aurora-edge and Aura 1.0.0b19, boot 486bd46c-29a1-4fcd-964b-550c2061c93c. The original Stage 2 hashes and saved entry matched, with no next entry or trial files.
+
+Enforcing, zero failed units and zero in all five Btrfs error counters. GDM, SpeakerGuard v2, USB4 peer and night mode verified. The Mac lease was released.
