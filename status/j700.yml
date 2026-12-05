@@ -320,14 +320,12 @@ features:
   speakers:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    kernel: 1675a62307d2
-    note: 'SGv2 audible speaker row queued (12-05); blocked by neo-dev wedged since
-      11:50 (gpubench-stress-vk mem.limit) and j713 1-0c VDM reboot EIO while device/sink
-      (needs power-cycle). Separate speakerguardd #345 exact 6be2c630 silent ARM64
-      CLI test passed all five synthetic fixtures, including the no-output refusal.
-      No audio playback or reboot. https://github.com/aurora-silicon/speakerguardd/pull/345#issuecomment-7436812369'
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log
+    kernel: f5f6446c0265
+    note: 'SGv2 speakers: music after headphone unplug, low/medium/high volume, no
+      distortion, play/pause (Ryan listened 12-06)'
+    state: working
   stub-272:
     by: ORCH5
     date: '2026-12-04'
