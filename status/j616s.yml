@@ -300,12 +300,11 @@ features:
     state: working
   nvme:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-nvme-saved-policy.log
     kernel: 1675a62307d2
-    note: 'APPLE SSD AP0512Z: 256 MiB fsync write 2386 MB/s, cold read 2041 MB/s,
-      sha256 MATCH, fstrim OK, 0 new NVMe errors'
+    note: 'Previous fsync/readback and trim passed. Current signed saved control reports
+      FUA enabled and flush_interval=1000 before #2989. Corrective cut readback pending.'
     state: working
   nvram:
     aura: 1.0.0b19
