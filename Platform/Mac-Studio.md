@@ -60,11 +60,7 @@
 | NFC (Stockholm SPMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ➖ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558526) | ⬜ |
-| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/mesa/issues/1653) | ⬜ |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003351) | ⬜ |
 
-32 of 394 applicable cells working (1 not applicable).
-
-## Not working / partial
-
-- ⚠️ **j775c** Geekbench 6 GPU (Vulkan + OpenCL): 27.2 sys / 27.0 stub: Geekbench 6.7.1 Vulkan (Borealis 5a1358eec378, G17C B1) 8/8 PASS (https://browser.geekbench.com/v6/compute/7003054, 0 faults); OpenCL rusticl (https://browser.geekbench.com/v6/compute/7003061, 0 faults) fails validation on 3/8 workloads (303/401/503) due to G17C scratch compute Ioto dispatch rejection (mesa#1653) (https://github.com/aurora-silicon/mesa/issues/1653)
+33 of 394 applicable cells working (1 not applicable).
 

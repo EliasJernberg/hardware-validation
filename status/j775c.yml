@@ -31,15 +31,13 @@ features:
     aura: 1.0.0b19-b226aae1
     by: satchlj
     date: '2026-12-04'
-    evidence: https://browser.geekbench.com/v6/compute/7003054
-    issue: https://github.com/aurora-silicon/mesa/issues/1653
-    kernel: 7c5a2a9dbc3b
-    note: '27.2 sys / 27.0 stub: Geekbench 6.7.1 Vulkan (Borealis 5a1358eec378, G17C
-      B1) 8/8 PASS (https://browser.geekbench.com/v6/compute/7003054, 0 faults); OpenCL
-      rusticl (https://browser.geekbench.com/v6/compute/7003061, 0 faults) fails validation
-      on 3/8 workloads (303/401/503) due to G17C scratch compute Ioto dispatch rejection
-      (mesa#1653)'
-    state: partial
+    evidence: https://browser.geekbench.com/v6/compute/7003351
+    kernel: f02bd68a08cb
+    note: '27.2 sys / 27.0 stub: pure-tip Mesa c1dd713fd116 (mesa#1658 + mesa#1659
+      merged), Geekbench 6.7.1 Vulkan (Borealis, G17C B1) 8/8 PASS (https://browser.geekbench.com/v6/compute/7003351)
+      and OpenCL rusticl 8/8 PASS (https://browser.geekbench.com/v6/compute/7003350),
+      0 rejected compute metadata, 0 GPU/MMU faults'
+    state: working
   bluetooth:
     aura: 1.0.0b19-b226aae1
     by: satchlj
