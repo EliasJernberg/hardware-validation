@@ -1,0 +1,52 @@
+=== BATCH31 TARGETED (j713) ===
+UNAME=7.3.0-trb-b31
+MODEL=Apple MacBook Air (13-inch, M4, 2025)
+BOOT_ID=bd954b57-890a-45af-8745-6567bd2e3267
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4589 pmgr-pwrstate PS transition timeout ---
+[    1.982409] apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0xf written=0xf00200f actual=0xf0023ff error=0
+[    1.982667] apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0x0 written=0xf0020f0 actual=0xf002b00 error=0
+[    2.052907] apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0xf written=0xf00200f actual=0xf0023ff error=0
+[    2.053089] apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0x0 written=0xf0020f0 actual=0xf002b00 error=0
+[    2.115387] apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0xf written=0xf00200f actual=0xf0023ff error=0
+[   20.647224] apple-pmgr-pwrstate 380700000.power-management:power-controller@228: sync_state() pending due to 281000000.video-codec
+PMGR_TIMEOUT_COUNT=0
+--- #4588 apple_sep xART & Touch ID (primary J616s / J700 / J713) ---
+[   10.829777] apple_sep 3aa600000.sep: sbio: lock state of user 1000 is 0x0208 (lockout clear: unlock-token)
+[   10.829889] apple_sep 3aa600000.sep: scrd: cold-match credential established true (2 live)
+[   10.829980] apple_sep 3aa600000.sep: sbio: identity count 1 after Catacomb restore with sensor registered
+[   10.829986] apple_sep 3aa600000.sep: sbio: cold restore candidate ready; waiting for device-view proof
+[   10.848317] apple_sep 3aa600000.sep: sbio: registering sensor at bring-up stage 0
+[   10.848779] apple_sep 3aa600000.sep: sbio: the enclave's biometric device list changed
+[   10.875872] apple_sep 3aa600000.sep: sbio: identity count 1 after sensor serial registration
+[   10.987502] apple_sep 3aa600000.sep: sbio: identity count 1 after device-view synchronisation
+[   10.987511] apple_sep 3aa600000.sep: sbio: device-view identity count Some(1), restore-ready before proof false
+[   10.987651] apple_sep 3aa600000.sep: Touch ID: restored 1 enrolled identity/identities; enrolment survived reboot
+[   10.987656] apple_sep 3aa600000.sep: sbio: restore-ready after device-view proof true
+[   10.987809] apple_sep 3aa600000.sep: sbio: protected unlock for user 1000: set=enabled, effective=enabled, admits an unlock match true
+[   10.988252] apple_sep 3aa600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 1
+[   10.988259] apple_sep 3aa600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[   10.988262] apple_sep 3aa600000.sep: Touch ID: unlock preflight gate passed for user 1000
+[   10.988583] apple-mesa spi1.0: sep sensor: data-ready IRQ 166 configured for interrupt capture
+[   10.988591] apple_sep 3aa600000.sep: sensor: data-ready interrupt configured
+[   11.002492] apple_sep 3aa600000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+[   11.002577] apple_sep 3aa600000.sep: scrd: cold-match credential established true (3 live)
+[   11.099963] apple_sep 3aa600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+--- #4590 phy: apple: atc SuperSpeed & post-sleep mode reapply ---
+[    3.035359] phy-apple-atc 40aa90000.phy: USB device role: no SuperSpeed device mode, using USB2
+--- GPU sanity (gpubench-vk) ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":510.2041,"p5":509.3728,"p95":510.2041,"n":5,"samples":[510.2041,509.165,510.2041,510.2041,510.2041]},"latency_us":{"unit":"us","better":"lower","median":2039.215,"p5":1943.2035,"p95":2138.3085,"n":2451},"submit_cpu_us":{"unit":"us","better":"lower","median":8.291,"p5":7.56,"p95":9.75,"n":2451},"record_cpu_us":{"unit":"us","better":"lower","median":1.291,"p5":1.25,"p95":1.334,"n":2451},"gpu_us":{"unit":"us","better":"lower","median":507.208,"p5":500.1828,"p95":514.7086,"n":1469},"gpu_gap_us":{"unit":"us","better":"lower","median":3.375,"p5":0.25,"p95":6.917,"n":1469},"us_per_submit_timed":{"unit":"us","better":"lower","median":510.2041,"p5":510.2041,"p95":511.1431,"n":3,"samples":[510.2041,511.2474,510.2041]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":4064.256,"p5":4064.256,"p95":4070.8915,"n":5,"samples":[4064.256,4072.5504,4064.256,4064.256,4064.256]}},"counts":{"submits":2451},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+DMESG_FAULT_DELTA=0
+--- #4589/#4590/#4588 2x s2idle cycles ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc1)
+[    6.526666] apple_sep: xART guard level 1: 8 session records exist, 0 created by Linux; the other 8 are protected
+[    6.526691] apple_sep 3aa600000.sep: xART: APFS-resolved .gl extent (base 0x4d4000); 170 slots, 10 live records, max revision 442, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+[    7.363320] apple_sep 3aa600000.sep: xART: using /chosen/apfs-preboot-uuid
+[   10.988591] apple_sep 3aa600000.sep: sensor: data-ready interrupt configured
+--- active displays ---
+  card1-eDP-1: status=connected enabled=enabled top=2560x1664
+--- kernel err summary ---
+[    2.062019] aurora kernel: apple-dcp 30ae00000.dcp: AFK[ep:20]: failed to extract init props: -2
+[    2.081988] aurora kernel: apple-dcp 30ae00000.dcp: unsupported DFB layout 2560x1664 format=0x62336138 compression=3 (-22)
+=== BATCH31 TARGETED DONE (j713) ===

@@ -1,0 +1,53 @@
+=== BATCH31 TARGETED (j700) ===
+UNAME=7.3.0-trb-b31
+MODEL=Apple MacBook Neo
+BOOT_ID=e651af12-4ad0-4c9f-8ad3-5cb78e462ef3
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4589 pmgr-pwrstate PS transition timeout ---
+[    0.082845] apple-pmgr-pwrstate 308280000.power-management:power-controller@4020: always-on domain audio_a is off at boot, turning it on
+[    0.082897] apple-pmgr-pwrstate 308280000.power-management:power-controller@40a8: always-on domain audio_fr is off at boot, turning it on
+[    0.082913] apple-pmgr-pwrstate 308280000.power-management:power-controller@40d0: always-on domain audio_p is off at boot, turning it on
+[    0.082928] apple-pmgr-pwrstate 308280000.power-management:power-controller@40d8: always-on domain audio_leap_a is off at boot, turning it on
+[    0.082990] apple-pmgr-pwrstate 308280000.power-management:power-controller@4130: always-on domain audio_leap_c is off at boot, turning it on
+[    0.083090] apple-pmgr-pwrstate 308280000.power-management:power-controller@80: always-on domain nub_ocla is off at boot, turning it on
+[    0.083606] apple-pmgr-pwrstate 308280000.power-management:power-controller@8028: always-on domain smc_i2cm0 is off at boot, turning it on
+[    0.169776] apple-pmgr-pwrstate 300700000.power-management:power-controller@1f0: always-on domain gfx is off at boot, turning it on
+PMGR_TIMEOUT_COUNT=0
+--- #4588 apple_sep xART & Touch ID (primary J616s / J700 / J713) ---
+[    7.582967] apple_sep 282600000.sep: sbio: lock state of user 1000 is 0x0208 (lockout clear: unlock-token)
+[    7.583057] apple_sep 282600000.sep: scrd: cold-match credential established true (2 live)
+[    7.583141] apple_sep 282600000.sep: sbio: identity count 2 after Catacomb restore with sensor registered
+[    7.583147] apple_sep 282600000.sep: sbio: cold restore candidate ready; waiting for device-view proof
+[    7.604366] apple_sep 282600000.sep: sbio: registering sensor at bring-up stage 0
+[    7.604861] apple_sep 282600000.sep: sbio: the enclave's biometric device list changed
+[    7.632024] apple_sep 282600000.sep: sbio: identity count 2 after sensor serial registration
+[    7.745999] apple_sep 282600000.sep: sbio: identity count 2 after device-view synchronisation
+[    7.746007] apple_sep 282600000.sep: sbio: device-view identity count Some(2), restore-ready before proof false
+[    7.746146] apple_sep 282600000.sep: Touch ID: restored 2 enrolled identity/identities; enrolment survived reboot
+[    7.746150] apple_sep 282600000.sep: sbio: restore-ready after device-view proof true
+[    7.747750] apple_sep 282600000.sep: sbio: protected unlock for user 1000: set=enabled, effective=enabled, admits an unlock match true
+[    7.748195] apple_sep 282600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 1
+[    7.748205] apple_sep 282600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[    7.748210] apple_sep 282600000.sep: Touch ID: unlock preflight gate passed for user 1000
+[    7.749935] apple-mesa spi1.0: sep sensor: data-ready IRQ 176 configured for interrupt capture
+[    7.749938] apple_sep 282600000.sep: sensor: data-ready interrupt configured
+[    7.763764] apple_sep 282600000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+[    7.763842] apple_sep 282600000.sep: scrd: cold-match credential established true (3 live)
+[    7.903955] apple_sep 282600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+--- #4590 phy: apple: atc SuperSpeed & post-sleep mode reapply ---
+--- GPU sanity (gpubench-vk) ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.edge","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":702.2472,"p5":700.6735,"p95":703.8297,"n":5,"samples":[702.2472,700.2801,704.2254,702.2472,702.2472]},"latency_us":{"unit":"us","better":"lower","median":2803.1315,"p5":2781.9546,"p95":2834.753,"n":1780},"submit_cpu_us":{"unit":"us","better":"lower","median":23.3725,"p5":17.06,"p95":29.0171,"n":1780},"record_cpu_us":{"unit":"us","better":"lower","median":3.75,"p5":3.208,"p95":5.8941,"n":1780},"gpu_us":{"unit":"us","better":"lower","median":704.667,"p5":697.3584,"p95":730.942,"n":1057},"gpu_gap_us":{"unit":"us","better":"lower","median":1.834,"p5":1.791,"p95":1.917,"n":1057},"us_per_submit_timed":{"unit":"us","better":"lower","median":710.2273,"p5":708.4165,"p95":710.2273,"n":3,"samples":[710.2273,708.2153,710.2273]},"mpix_s":{"unit":"Mpix/s","better":"higher","median":2952.8064,"p5":2946.1709,"p95":2959.4419,"n":5,"samples":[2952.8064,2961.1008,2944.512,2952.8064,2952.8064]}},"counts":{"submits":1780},"check":{"crc":"27c79e6d","expected":"27c79e6d","valid":true},"status":"ok","primary":"us_per_submit"}
+DMESG_FAULT_DELTA=0
+--- #4589/#4590/#4588 2x s2idle cycles ---
+S2IDLE_SUCCESS: 0 -> 2 fail=0 (rtc=rtc0)
+[    5.731059] apple_sep: unknown parameter 'xart_writes' ignored
+[    5.776404] apple_sep 282600000.sep: xART guard off: the enclave may rewrite any session record
+[    5.776407] apple_sep 282600000.sep: xART: APFS-resolved .gl extent (base 0x4df000); 170 slots, 17 live records, max revision 4809, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+[    6.408253] apple_sep 282600000.sep: xART: using explicit OS identity
+[    7.749938] apple_sep 282600000.sep: sensor: data-ready interrupt configured
+--- active displays ---
+  card1-eDP-1: status=connected enabled=disabled top=2408x1506
+--- kernel err summary ---
+-- No entries --
+=== BATCH31 TARGETED DONE (j700) ===
