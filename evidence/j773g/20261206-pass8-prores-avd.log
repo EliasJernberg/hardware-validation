@@ -1,0 +1,29 @@
+# J773g (Apple M4 Mac mini, T8132 / G16G B0) — Pass 8 ProRes & AVD Hardware Verification
+Date: 2026-12-06
+Host: minihw (10.55.0.5, Mac mini J773g, Apple M4 T8132)
+Kernel: 7.3.0-j773g-w4248 (stock)
+Aura: 1.0.0b19-g06c581d1
+By: DjDeveloperr
+
+## 1. Apple ProRes Hardware Codec (/dev/video15 enc, /dev/video16 dec)
+- Firmware extracted locally on J773g from /boot/efi/asahi/kernelcache.release.mac16g via aurora-installer asahi_firmware.prores -> /usr/lib/firmware/apple/prores-t8132-init.bin (2,560 bytes, APRI v1, soc=0x8132, 3 blocks).
+- Zero-reboot module reload (rmmod/modprobe apple_prores):
+  apple-prores 281000000.video-codec: initialization rows from apple/prores-t8132-init.bin
+  apple-prores 281000000.video-codec: ProRes codec, id 0x40008
+  Registered /dev/video15 (Apple ProRes encoder) and /dev/video16 (Apple ProRes decoder).
+- Hardware encode (/dev/video15, tools/asahi/prores-enc.c) + Hardware decode (/dev/video16) vs FFmpeg software decode:
+  - 1080p p0 (422 Proxy, nv16):   2334 FPS, 0 errors, HW-vs-SW decode PSNR 65.45 dB
+  - 1080p p1 (422 LT, nv16):      2190 FPS, 0 errors, HW-vs-SW decode PSNR 68.91 dB
+  - 1080p p2 (422, nv16):         2052 FPS, 0 errors, HW-vs-SW decode PSNR 71.88 dB
+  - 1080p p3 (422 HQ, nv16):      1955 FPS, 0 errors, HW-vs-SW decode PSNR 74.30 dB
+  - 1080p p4 (4444, nv24):        1666 FPS, 0 errors, HW-vs-SW decode PSNR 73.04 dB
+  - 1080p p5 (4444 XQ, nv24):     1600 FPS, 0 errors, HW-vs-SW decode PSNR 73.89 dB
+  - 4K p3 (3840x2160 422 HQ, nv16): 554.3 FPS, 0 errors, enc_vs_src=75.02 dB, hwdec_vs_swdec=75.02 dB
+- Result: 7/7 HW encode + 7/7 HW decode PASS; 0 ProRes/DART errors in dmesg.
+
+## 2. AVD VA-API Bit-Exact Hardware Decode (/dev/video12 avd, /dev/dri/renderD128)
+- LIBVA_DRIVER_NAME=v4l2_request ffmpeg -hwaccel vaapi -hwaccel_device /dev/dri/renderD128 (640x360 @ 30fps, 60 frames, NV12 = 20,736,000 bytes):
+  - H.264: sw=1d56af47697dd8fd6a34d79b1596f7e550db1a0cc38a249ab938005f540cd7e7 hw=1d56af47697dd8fd6a34d79b1596f7e550db1a0cc38a249ab938005f540cd7e7 BIT-EXACT MATCH
+  - HEVC:  sw=b9f9958aa0cf6385b8a113a3e1b9b89f812b353c73cfb155dd7baf2f07e4f055 hw=b9f9958aa0cf6385b8a113a3e1b9b89f812b353c73cfb155dd7baf2f07e4f055 BIT-EXACT MATCH
+  - VP9:   sw=511a74ea061298176cc9daf3c6276609548d6dc4f994ccb7760749944e21f438 hw=511a74ea061298176cc9daf3c6276609548d6dc4f994ccb7760749944e21f438 BIT-EXACT MATCH
+- Result: 3/3 codecs 60/60 frames BIT-EXACT MATCH; 0 AVD/DART errors in dmesg.

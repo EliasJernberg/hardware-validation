@@ -218,12 +218,13 @@ features:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log
-    issue: https://github.com/aurora-silicon/aurora-installer/issues/349
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-prores-avd.log
     kernel: 5b572f4c6a52
-    note: 'apple-prores 281000000.video-codec: no apple/prores-t8132-init.bin and
-      no built-in rows, engine not used (#349)'
-    state: broken
+    note: 'apple-prores 281000000.video-codec (id 0x40008) with local /usr/lib/firmware/apple/prores-t8132-init.bin
+      (2560 B, APRI v1): 7/7 HW encode (/dev/video15: 1080p p0-p3 1955-2334 FPS, p4-p5
+      1600-1666 FPS, 4K p3 554.3 FPS) + 7/7 HW decode (/dev/video16: 65.45-75.02 dB
+      PSNR vs sw), 0 ProRes/DART errors'
+    state: working
   reboot:
     aura: 1.0.0b19
     by: DjDeveloperr
