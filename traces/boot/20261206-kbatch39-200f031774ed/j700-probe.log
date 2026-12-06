@@ -1,0 +1,83 @@
+=== K-BATCH39 TRIAL PROBE ===
+HOST=neo
+MODEL=Apple MacBook Neo
+COMPAT=apple,j700,apple,t8140,apple,arm-platform,
+UNAME=7.3.0+
+BOOT_ID=27840604-567b-419c-b46c-4b1d5e7a708e
+TRIAL=m1n1/trbtry.bin
+STAGE2=1.0.0b19
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4637 macsmc-power ---
+filename:       /lib/modules/7.3.0+/kernel/drivers/power/supply/macsmc-power.ko
+vermagic:       7.3.0+ SMP preempt mod_unload aarch64
+PS=macsmc-ac type=Mains status=- online=1 cap=- uV=- uA=- uW=31417064
+PS=macsmc-battery type=Battery status=Charging online=- cap=54 uV=4053000 uA=5976000 uW=24192000
+PS=tps6598x-source-psy-1-0a type=USB status=- online=0 cap=- uV=- uA=- uW=-
+PS=tps6598x-source-psy-1-0c type=USB status=- online=1 cap=- uV=- uA=- uW=-
+[    1.888761] macsmc-reboot macsmc-reboot: Handling reboot and poweroff requests via SMC
+--- #4632 apple-piodma & display ---
+ls: cannot access '/sys/bus/platform/drivers/apple-piodma/': No such file or directory
+DRM=card1-DP-1 status=connected enabled=enabled
+DRM=card1-eDP-1 status=connected enabled=enabled
+[    0.181089] platform 390030000.piodma: Adding to iommu group 19
+[    1.527378] apple-dcp 416e00000.dcp: DCP index:1 dptx target phy: 0 dptx die: 0
+[    1.527634] platform 416e00000.dcp:piodma: Adding to iommu group 26
+[    1.528248] apple-dcp 416e00000.dcp: RTKit: Initializing (protocol version 12)
+[    1.528354] apple-dcp 416e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    1.528459] apple-dcp 416e00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff800083e8c000
+[    1.529892] apple-dcp 416e00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff800080fd4000
+[    1.530133] apple-dcp 416e00000.dcp: shmem_setup: iova: 100087a4000 -> pa: 101ea79c000 -> iomem: ffff800083e40000
+[    1.530221] apple-dcp 416e00000.dcp: RTKit: syslog message: _logging_common.cpp:425: [AFK]binary_log_infrastructure_late_init coalescer initialized
+[    1.531936] apple-dcp 412e00000.dcp: panel ADT: parsed, panel node absent, dimensions 279x175 mm
+[    1.531975] platform 412e00000.dcp:piodma: Adding to iommu group 27
+[    1.533311] apple-dcp 412e00000.dcp: RTKit: Initializing (protocol version 12)
+[    1.533386] apple-dcp 412e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    1.533460] apple-dcp 412e00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff800083c10000
+[    1.534440] apple-dcp 412e00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff800083bec000
+--- #4618 dockchannel & HID ---
+ls: cannot access '/sys/bus/platform/drivers/apple-dockchannel/': No such file or directory
+total 0
+drwxr-xr-x.   2 root root     0 Dec  6 13:06 .
+drwxr-xr-x. 516 root root     0 Dec  6 13:06 ..
+lrwxrwxrwx.   1 root root     0 Dec  6 13:07 314b30000.input -> ../../../../devices/platform/soc/314b14000.fifo/314b30000.input
+lrwxrwxrwx.   1 root root     0 Dec  6 13:06 module -> ../../../../module/dockchannel_hid
+--w-------.   1 root root 16384 Dec  6 13:06 uevent
+0003:0BDA:1100.0004
+0003:1209:0001.000D
+0003:1462:3FA4.0003
+0003:1B1C:1B65.0007
+0003:1B1C:1B65.0008
+0003:1B1C:1B65.0009
+0003:1B1C:1B65.000A
+0003:1B1C:1B65.000B
+0003:1B1C:1B65.000C
+0003:25A7:FA70.0005
+0003:25A7:FA70.0006
+0019:05AC:0000.0001
+0019:05AC:0000.0002
+DC_IRQ_PRE= 119:          0          0          0          0          0          0  dockchannel-irqc        2 Edge      apple-dockchannel-tx; 120:          2          8          3          4          1          0  dockchannel-irqc        3 Edge      apple-dockchannel-rx;
+DC_LED_TEST=3x_capslock_ok led=/sys/class/leds/input12::capslock/brightness
+DC_IRQ_POST_LED= 119:          0          0          0          0          0          0  dockchannel-irqc        2 Edge      apple-dockchannel-tx; 120:          2          8          3          4          1          0  dockchannel-irqc        3 Edge      apple-dockchannel-rx;
+--- #4626 apple_z2 ---
+filename:       /lib/modules/7.3.0+/kernel/drivers/input/touchscreen/apple_z2.ko
+vermagic:       7.3.0+ SMP preempt mod_unload aarch64
+--- 2x silent s2idle ---
+S2IDLE_BEFORE success=0 fail=0
+S2IDLE_CYCLE_1 rc=0 success=1 fail=0
+S2IDLE_CYCLE_2 rc=0 success=2 fail=0
+S2IDLE_BOOT_ID_MATCH=YES
+--- post-s2idle checks ---
+POST_PS=macsmc-ac status=- online=1 cap=- uV=-
+POST_PS=macsmc-battery status=Charging online=- cap=54 uV=4068000
+POST_PS=tps6598x-source-psy-1-0a status=- online=0 cap=- uV=-
+POST_PS=tps6598x-source-psy-1-0c status=- online=1 cap=- uV=-
+POST_DRM=card1-DP-1 status=connected enabled=enabled
+POST_DRM=card1-eDP-1 status=connected enabled=enabled
+POST_DC_LED_TEST=3x_capslock_ok
+POST_DC_IRQ= 119:          0          0          0          0          0          0  dockchannel-irqc        2 Edge      apple-dockchannel-tx; 120:          2         10          3          4          1          0  dockchannel-irqc        3 Edge      apple-dockchannel-rx;
+BAD_DMESG_COUNT=3
+[    0.000000] Kernel command line: BOOT_IMAGE=(hd0,gpt9)/vmlinuz-7.3.0+ root=UUID=33697d9e-a7ef-4df5-b1eb-dfd15a37c666 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 apple_sep.os_uuid_hi=3704630288864726517 apple_sep.os_uuid_lo=12820586854495012454
+[    0.209114] simple-framebuffer 101eb4b8000.framebuffer: [drm] Registered 1 planes with drm panic
+[    1.598536] apple-drm display-subsystem: [drm] Registered 2 planes with drm panic
+=== PROBE DONE ===

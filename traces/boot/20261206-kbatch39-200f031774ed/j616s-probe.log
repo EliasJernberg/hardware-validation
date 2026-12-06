@@ -1,0 +1,96 @@
+=== K-BATCH39 TRIAL PROBE ===
+HOST=mbp
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+COMPAT=apple,j616s,apple,t6040,apple,arm-platform,
+UNAME=7.3.0+
+BOOT_ID=1793bcc6-6cf3-45c1-ba0a-07d798f88f2c
+TRIAL=m1n1/trbtry.bin
+STAGE2=1.0.0b19
+SELINUX=Enforcing
+FAILED_UNITS=0
+--- #4637 macsmc-power ---
+filename:       /lib/modules/7.3.0+/kernel/drivers/power/supply/macsmc-power.ko
+vermagic:       7.3.0+ SMP preempt mod_unload aarch64
+PS=macsmc-ac type=Mains status=- online=1 cap=- uV=- uA=- uW=5426839
+PS=macsmc-battery type=Battery status=Full online=- cap=100 uV=13041000 uA=0 uW=0
+PS=tps6598x-source-psy-1-08 type=USB status=- online=0 cap=- uV=- uA=- uW=-
+PS=tps6598x-source-psy-1-0a type=USB status=- online=0 cap=- uV=- uA=- uW=-
+PS=tps6598x-source-psy-1-0c type=USB status=- online=1 cap=- uV=- uA=- uW=-
+PS=tps6598x-source-psy-2-0c type=USB status=- online=1 cap=- uV=- uA=- uW=-
+[    1.910880] macsmc-reboot macsmc-reboot: Handling reboot and poweroff requests via SMC
+--- #4632 apple-piodma & display ---
+total 0
+drwxr-xr-x.   2 root root     0 Dec  6 13:06 .
+drwxr-xr-x. 523 root root     0 Dec  6 13:06 ..
+lrwxrwxrwx.   1 root root     0 Dec  6 13:07 410030000.dma -> ../../../../devices/platform/soc/410030000.dma
+lrwxrwxrwx.   1 root root     0 Dec  6 13:07 411030000.dma -> ../../../../devices/platform/soc/411030000.dma
+--w-------.   1 root root 16384 Dec  6 13:07 bind
+lrwxrwxrwx.   1 root root     0 Dec  6 13:06 module -> ../../../../module/apple_piodma
+--w-------.   1 root root 16384 Dec  6 13:06 uevent
+--w-------.   1 root root 16384 Dec  6 13:07 unbind
+DRM=card2-DP-1 status=disconnected enabled=disabled
+DRM=card2-DP-2 status=disconnected enabled=disabled
+DRM=card2-DP-3 status=disconnected enabled=disabled
+DRM=card2-eDP-1 status=connected enabled=enabled
+DRM=card2-HDMI-A-1 status=disconnected enabled=disabled
+DRM=card2-USB-1 status=disconnected enabled=disabled
+[    2.068882] apple-dcp 3a2e00000.dcp: fwnode_typec_mux_get() returned: 0
+[    2.069380] apple-dcp 402e00000.dcp: coprocessor handoff: CPU_CONTROL 0x10 CPU_STATUS 0xec
+[    2.069384] apple-dcp 402e00000.dcp: Detected display with notch of 74 pixel (shown)
+[    2.069660] apple-dcp 402e00000.dcp: panel ADT: parsed, panel node absent, dimensions 345x223 mm
+[    2.069662] apple-dcp 402e00000.dcp: panel EDR headroom up to 16.000
+[    2.069720] platform 402e00000.dcp:piodma: Adding to iommu group 24
+[    2.070110] apple-drm display-subsystem: bound 402e00000.dcp (ops dcp_comp_ops [appledrm])
+[    2.070316] apple-dcp 3a2e00000.dcp: coprocessor handoff: CPU_CONTROL 0x10 CPU_STATUS 0x6c
+[    2.070318] apple-dcp 3a2e00000.dcp: DCP index:0 dptx target phy: 3 dptx die: 0
+[    2.070406] platform 3a2e00000.dcp:piodma: Adding to iommu group 25
+[    2.070652] apple-drm display-subsystem: bound 3a2e00000.dcp (ops dcp_comp_ops [appledrm])
+[    2.075574] apple-drm display-subsystem: bound audio-controller-1 (ops dcpaud_comp_ops [appledrm])
+[    2.075775] apple-dcp 602e00000.dcp: coprocessor handoff: CPU_CONTROL 0x10 CPU_STATUS 0x6c
+[    2.075898] platform 602e00000.dcp:piodma: Adding to iommu group 26
+[    2.076205] apple-drm display-subsystem: bound 602e00000.dcp (ops dcp_comp_ops [appledrm])
+--- #4618 dockchannel & HID ---
+ls: cannot access '/sys/bus/platform/drivers/apple-dockchannel/': No such file or directory
+total 0
+drwxr-xr-x.   2 root root     0 Dec  6 13:06 .
+drwxr-xr-x. 523 root root     0 Dec  6 13:06 ..
+lrwxrwxrwx.   1 root root     0 Dec  6 13:07 514b28000.input -> ../../../../devices/platform/514b14000.fifo/514b28000.input
+lrwxrwxrwx.   1 root root     0 Dec  6 13:06 module -> ../../../../module/dockchannel_hid
+--w-------.   1 root root 16384 Dec  6 13:06 uevent
+0019:0000:0000.0001
+0019:05AC:035A.0002
+0019:05AC:035A.0003
+0019:05AC:035A.0004
+0019:05AC:035A.0005
+0019:05AC:035A.0006
+DC_IRQ_PRE= 147:          0          0          0          0          0          0          0          0          0          0          0          0          0          0  dockchannel-irqc          2 Edge      apple-dockchannel-tx; 148:          2          9          6          1          3          2          3          2          0          4          1          1          0          0  dockchannel-irqc          3 Edge      apple-dockchannel-rx;
+DC_LED_TEST=3x_capslock_ok led=/sys/class/leds/input6::capslock/brightness
+DC_IRQ_POST_LED= 147:          0          0          0          0          0          0          0          0          0          0          0          0          0          0  dockchannel-irqc          2 Edge      apple-dockchannel-tx; 148:          2         14          7          1          3          2          3          2          0          4          1          1          0          0  dockchannel-irqc          3 Edge      apple-dockchannel-rx;
+--- #4626 apple_z2 ---
+filename:       /lib/modules/7.3.0+/kernel/drivers/input/touchscreen/apple_z2.ko
+vermagic:       7.3.0+ SMP preempt mod_unload aarch64
+--- 2x silent s2idle ---
+S2IDLE_BEFORE success=0 fail=0
+S2IDLE_CYCLE_1 rc=1 success=0 fail=0
+S2IDLE_CYCLE_2 rc=1 success=0 fail=0
+S2IDLE_BOOT_ID_MATCH=YES
+--- post-s2idle checks ---
+POST_PS=macsmc-ac status=- online=1 cap=- uV=-
+POST_PS=macsmc-battery status=Full online=- cap=100 uV=13043000
+POST_PS=tps6598x-source-psy-1-08 status=- online=0 cap=- uV=-
+POST_PS=tps6598x-source-psy-1-0a status=- online=0 cap=- uV=-
+POST_PS=tps6598x-source-psy-1-0c status=- online=1 cap=- uV=-
+POST_PS=tps6598x-source-psy-2-0c status=- online=1 cap=- uV=-
+POST_DRM=card2-DP-1 status=disconnected enabled=disabled
+POST_DRM=card2-DP-2 status=disconnected enabled=disabled
+POST_DRM=card2-DP-3 status=disconnected enabled=disabled
+POST_DRM=card2-eDP-1 status=connected enabled=enabled
+POST_DRM=card2-HDMI-A-1 status=disconnected enabled=disabled
+POST_DRM=card2-USB-1 status=disconnected enabled=disabled
+POST_DC_LED_TEST=3x_capslock_ok
+POST_DC_IRQ= 147:          0          0          0          0          0          0          0          0          0          0          0          0          0          0  dockchannel-irqc          2 Edge      apple-dockchannel-tx; 148:          2         19          7          1          4          2          3          2          0          4          1          1          0          0  dockchannel-irqc          3 Edge      apple-dockchannel-rx;
+BAD_DMESG_COUNT=3
+[    0.000000] Kernel command line: BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0+ root=UUID=33697d9e-a7ef-4df5-b1eb-dfd15a37c666 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60
+[    0.161402] simple-framebuffer 105ddc74000.framebuffer: [drm] Registered 1 planes with drm panic
+[    2.186207] apple-drm display-subsystem: [drm] Registered 3 planes with drm panic
+=== PROBE DONE ===

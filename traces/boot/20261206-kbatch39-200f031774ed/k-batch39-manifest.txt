@@ -1,0 +1,61 @@
+# TEST-ROWS-B k-batch39 Manifest
+# Generated: 2026-12-06T11:33:59+11:00
+# Worktree:  /Volumes/AuroraS500/work/linux/trb-kbatch39
+BASE=b1b69f407ded1716d6f021c15b004265b7e345d6
+BATCH_SHA=200f031774ed40b49e3a987f30feba1eb0dcdcda
+INCLUDED_COUNT=10
+SKIPPED_COUNT=0
+
+## Included PRs (100% blob-identical)
+PR#4618 1ebb47d631183a1d215ccd8ddde811fabfc715b5
+  16abaa0e283216b1a779f58fecf77eb990d2bd3a drivers/soc/apple/dockchannel-test.c
+  2bbc5f21181f3b87bd1ef88fa4c060c48d960ae6 drivers/soc/apple/dockchannel.c
+PR#4619 e0f767d350507eadf9c9d3d606e7123b7219a675
+  a47738b0cc745cbe6bea06a1e2ebb56e3770129e arch/arm64/boot/dts/apple/t6002-j375d.dts
+  07c6faa0df61793e3101e5918761ac4d93d2072a arch/arm64/boot/dts/apple/t600x-common.dtsi
+  3f0a1f411e2890d8ea88f80e8178af103364c79b arch/arm64/boot/dts/apple/t6021-j414-j416-hwmon.dtsi
+  08a3849f843da82626f04eaf0c7a27fa39ca3dd1 arch/arm64/boot/dts/apple/t6022.dtsi
+  24810c041015bbdcfbbd90eaa6fc7143b5994d41 arch/arm64/boot/dts/apple/t602x-common.dtsi
+  f65e2b85d9e75d6895bb72fa5b80625df071da8f arch/arm64/boot/dts/apple/t6050-atc0-enable.dtsi
+  57b3cf64d8d926334791470ba818fa0ebaebae33 arch/arm64/boot/dts/apple/t6050-j714s-left-usb4.dtsi
+  6f5210ea326f5292162bc80b16a6790448e5009c arch/arm64/boot/dts/apple/t6050-max-atc2.dtsi
+  f1408e5d42ed29fe2b4566adeaf573a067f1ecfb arch/arm64/boot/dts/apple/t8132-dcpext.dtsi
+PR#4625 6f88110d069673edfa69a1c9824d2da42cafabd0
+  8bbb3e2fc6e7ae483e14306e22337b9a3e320e32 arch/arm64/boot/dts/apple/t8122-j613-j615.dtsi
+  4efaeda40edbb61e10f0c837f90f478ecd96411c arch/arm64/boot/dts/apple/t8122-peripherals.dtsi
+  14553e03f152947f65f5b382198172e8c7cd3f9e arch/arm64/boot/dts/apple/t8132-isp.dtsi
+  676d6fd1748ee9882ad1b11d1c7db03211dd34f0 arch/arm64/boot/dts/apple/t8132-j713-pmgr.dtsi
+  699210d0ae5d43f2728376cdf77cf729b5876e5e arch/arm64/boot/dts/apple/t8132-laptop.dtsi
+  7257716ecec0021e2661f7afa16b27b174aea7dd arch/arm64/boot/dts/apple/t8132-peripherals.dtsi
+  d3c9c973dcd447fc8835e15f228c062aeab05248 arch/arm64/boot/dts/apple/t8132-usb4.dtsi
+  ed349618af157855efe056a2d4ab8b1523188d35 arch/arm64/boot/dts/apple/t8152.dtsi
+PR#4626 6d45a72c3ca1f7c3fa4cceebaa050200f3e943da
+  0fb7435032f76085e501088b135421280c8c0572 drivers/input/touchscreen/Kconfig
+  5e176e2b6e328023e4040b008eb229461c88887f drivers/input/touchscreen/apple_z2-test.c
+  01e400241b0c681fa8898c57790658974324521b drivers/input/touchscreen/apple_z2.c
+  07ce8e4a208c93334fdbc966f3fff1663626b3cd drivers/input/touchscreen/apple_z2.kunitconfig
+PR#4627 e0aa9ad86e0d979772cc6af21f578c92b01c214e
+  321516231657a8a582b1c32b2d4cdad85f12f8a7 drivers/tty/serial/apple_dockchannel_uart-test.c
+  e2566d388589ae1270b9c6758ffe75f2162c5326 drivers/tty/serial/apple_dockchannel_uart.c
+PR#4630 d8b58edd9cb8b6ff1b09fe14669b934985ef79ea
+  e68699c8b315615f3a0572359c9d6890fb2ff384 drivers/gpu/drm/apple/audio.c
+  ad8547e7c8eb6f91e4af461374ed3c42cc1903c5 drivers/gpu/drm/apple/audio.h
+  628438a4fc7bfb5fca9d521bced06ead88672b6d drivers/gpu/drm/apple/av.c
+  593641c52be06abef48417d33886fc1593474e4d drivers/gpu/drm/apple/t8132_ext_drm.c
+  c9b813da8559cd95adbe3004f22b8e939ab8e32a drivers/gpu/drm/apple/t8132_ext_drm.h
+PR#4632 60230d1e6f566f9034693fea23cd47f08f725529
+  b010f3e9fe3185fa7ab875112494cb749b8aa4f8 drivers/dma/Kconfig
+  8bc479d2fb943c121da8755a149ea27c0738184a drivers/dma/apple-piodma-test.c
+  4ac52d5f199061b54da7efa2cea95c9fe70258c8 drivers/dma/apple-piodma.c
+PR#4634 861f598047f44d6774cc9ccbdd3e2053f3609d30
+  cd76fad743294648c8805edec64bb8c830515eff arch/arm64/boot/dts/apple/t6022-jxxxd.dtsi
+  e58553a2c8d875eefe83520acbc4f8ea36fb9388 arch/arm64/boot/dts/apple/t6031-dcp.dtsi
+  2708393ca03e10918830f682cfce63020a3a16f2 arch/arm64/boot/dts/apple/t8103-j313.dts
+  3bc56adec2b1dedf8ce0a7bd394117c7e2584b85 arch/arm64/boot/dts/apple/t8103-jxxx.dtsi
+  9efce20d0384f39339c7348bfd3fdeda4520af00 arch/arm64/boot/dts/apple/t8132-desktop.dtsi
+PR#4635 1ff646d1c3c7944359d53cff2cc313226c4a689d
+  fae5b10dbd68be22cdde94eb586c32242f97529b drivers/soc/apple/sart-test.c
+  cea5fb134934a9cc0987fea32ef8b34131ab9598 drivers/soc/apple/sart.c
+PR#4637 abece5d100b1c663aad9b4bd468a224480b0dc72
+  b87bcf81c5f477a22aeec25f859db3b154503dc6 drivers/power/supply/macsmc-power-test.c
+  42264b1c57ba8a6daf4d2ff7a1e97ee690b23041 drivers/power/supply/macsmc-power.c
