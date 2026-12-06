@@ -1,0 +1,5 @@
+j713 M4 Air, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, Apple EarPods, 2026-12-06 15:31-15:33 AEDT
+sink alsa_output.platform-sound-jack.stereo-fallback (jack card AppleJack, no UCM verb), GNOME headset dialog shown on plug
+Jack DAC was 0 % (-inf dB) -> silent; after amixer -c 1 -- sset "Jack DAC" -12dB: left-only clip heard left only, right-only clip right only (Ryan)
+inline buttons move GNOME volume OSD
+regression vs 11-27 PASS: alsa-ucm-conf-asahi#42
