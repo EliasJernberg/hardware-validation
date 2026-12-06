@@ -115,16 +115,16 @@ features:
       ciphertext bit-exact vs aes-ce, decrypt round trip OK'
     state: working
   deep-sleep:
-    aura: 1.0.0b18-g16648d69
-    by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-main-9105d01f-mesa-3537e239-e2e.log
-    kernel: 9105d01fffff
-    note: 'Guarded J700 e2e PASS on linux@main 9105d01fffffe + mesa@aurora-wip 3537e2392076
-      (Borealis G17P B1): SELinux Enforcing, 0 failed units, eDP-1/AOP/macaudio/ISP/AVD/AVE/ProRes/JPEG/scaler/ANE/SEP/SMC/Wi-Fi/BT/USB/ALS
-      all bound, gpubench-vk + mesh_shader/ray_query CTS PASS, GStreamer v4l2convert
-      (apple-scaler) 30f EOS, s2idle + deep sleep RTC0 wake + post-sleep GPU PASS,
-      0 GPU faults, clean stock return.'
+    aura: 1.0.0b19
+    by: DEEPSLEEP-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/b94623071d6e2ec86b3558f84123dd9325b62dc4/evidence/j700/20261207-deepsleep-all-f5f6446c-deep.log
+    kernel: f5f6446c0265
+    note: 'Saved production default f5f6446c / Aura b19, default cmdline: 4/4 PMU
+      RTC deep cycles (3x20 s + 120 s), firmware-confirmed resumes 0->4, same boot,
+      wake 0.37 s after the alarm, suspend/resume devices 0.11/0.14 s, devices identical,
+      0 kernel errors. Sleep power ~0.08 W from the battery (force-discharge 120 s;
+      awake 1.15 W cross-checked against SMC Total System Power).'
     state: working
   display:
     date: '2026-12-06'
