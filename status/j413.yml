@@ -144,7 +144,7 @@ features:
     aura: 1.0.0b19
     by: DEEPSLEEP-ALL
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/5990ca31fc25debb45c5830d6156586261e568f2/evidence/j413/20261207-deepsleep-all-f5f6446c-deep.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/0e8fdb8/evidence/j413/20261207-deepsleep-all-f5f6446c-deep.log
     kernel: f5f6446c0265
     note: 'Saved EDGE f5f6446c, stub 27.2, default cmdline: rtc1 (apple-pmu-rtc) deep
       4/4 (3x20 s + 120 s), firmware resumes 0->4, wake 1.0-1.3 s after the alarm,
