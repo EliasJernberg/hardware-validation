@@ -160,13 +160,15 @@ features:
   display-audio:
     aura: 1.0.0b19
     by: MAC-J616S
-    date: '2026-12-06'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/linux/issues/4702#issuecomment-7453335393
     issue: https://github.com/aurora-silicon/linux/issues/4702
     kernel: f5f6446c0265
-    note: 'Native Samsung S90F HDMI: direct Apple HDMI PCM stayed OPEN and aplay failed
-      hw_params. SIO runtime-resume reported RTKit endpoint discovery -62 before DCP
-      dmaengine_slave_config -62. Published #4521 replay pending.'
+    note: 'Native Samsung S90F HDMI on saved f5f6446c: Apple HDMI PCM stayed OPEN,
+      aplay failed hw_params after SIO runtime-resume RTKit endpoint discovery -62
+      (= #4514). Saved f5f6446c predates the #4521 SIO fix (79593e80, GitHub compare:
+      behind); published Edge 5afe919c and the #4703 hht3 kernel carry it. Re-row
+      pending the S90F back on the J616s HDMI (now on K114s).'
     state: broken
   egpu:
     aura: 1.0.0b19
