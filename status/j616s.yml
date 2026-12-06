@@ -179,10 +179,14 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
+    aura: dev-2cac96b1d4d7
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12061358-75868135.log
-    kernel: 758681358af7
-    note: EDGE cut c12061358-75868135
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-fleet-76e60a8c-native.log
+    kernel: 7.3.0-76e60a8cca04-47617577596.1-aurora-edge
+    note: 'Fleet Cadence one-shot: GPU smoke 3/3 and Mesa 2/2. Performance remained
+      below saved, glmark2 median 23239 to 21199 (-8.78%). Fleet Cadence owns the
+      bisect. No promotion.'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
