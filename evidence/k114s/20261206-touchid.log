@@ -1,0 +1,4 @@
+k114s M5 Pro, kernel 7.3.0-f5f6446c0265, 2026-12-06 15:5x
+post-boot password re-arm via PAM system-auth: Success
+fprintd-verify user: 1st verify-no-match, 2nd verify-unknown-error (left-index-finger)
+kernel: enclave match + unlock policy satisfied, MATCH_CANCEL in the same window (linux#4684)
