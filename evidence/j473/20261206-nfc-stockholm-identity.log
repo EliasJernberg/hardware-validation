@@ -1,0 +1,57 @@
+# J473 Stockholm NFC identity (-110) root cause (2026-12-06, MAC-J473-NFCID)
+
+What: why apple-stockholm on the Mac mini M2 (J473, ADT nfccModel 0xd2) logs "identity read failed (-110)" at linux#4659 head f85a227b.
+How: guarded edge.sh one-shots (LANE=MAC-J473-NFCID, runner work/swarm/MAC-J473/nfcid-20261206/run.sh) of the exact f85a227b
+cloud kernel (kit kits/test/20261206-j473-nfc-head, DTB bfd74b6d) + live Aura b19 + U-Boot 5c0d5fe1. On the trial the stock module
+is swapped (rmmod/insmod, unsigned; lockdown none, sig_enforce N) for DEBUG builds of apple-stockholm.ko
+(kits/test/20261206-j473-nfcid/apple-stockholm-<name>.ko + <name>.patch, built against the cloud config/Module.symvers,
+this_module 0x500/exit 0x4d8 = stock) with module-param knobs, one probe per knob set (exp.sh).
+- j473-nfcid/exp.txt (run1, dbg1 .ko): 8 probes. In all: no data-ready SPMI IRQ (hwirq 182 count 0); error IRQ (179) fires when
+  the debug dump reads unimplemented regs 0xc-0xf (so follower IRQs do reach the AP); SPMI Reset and Wakeup commands are NACKed;
+  RX FIFO read after the 500 ms timeout returns 40 00 03 = a CORE_RESET_RSP header: the controller answered, nothing told us.
+  Follower regs with VEN high: 0x0=14, 0x100..0x107 = 18 02 00 60 00 b0 20 00.
+Restored after each run: saved f5f6446c, next_entry empty, boot_success=1, Enforcing, 0 failed, aura-try absent, boot.bin 235ed86f.
+Used by: MAC-J473 board cell j473/nfc, linux#4659 / #4662. Tainted: no (our own Linux logs and register reads; ADT facts are pin/IRQ numbers).
+- j473-nfcid2/exp.txt (run2 19:25-19:41, dbg2 .ko, same kernel/DTB): watches AOP GPIO 38 (the ADT stockholm child's interrupt,
+  aop-gpio pin 0x26). Idle 0; goes 1 when a response waits in the RX FIFO; back to 0 right after the FIFO read
+  ("poll 0 gpio 1" -> "polled pkt 40 00 03 00 10 01 gpio-after 0"; CORE_INIT the same). Polled mode identifies.
+  With GPIO 38 rising edge as the data-ready IRQ and the unchanged RX handler:
+  "NCI 1.0 controller, manufacturer 0x04, firmware 880102d2, 5 RF interfaces; parked off" (both responses within ~7 ms).
+  Falling edge or SPMI data-ready (hwirq 182): -110. SPMI event IRQs 176-182 never fire in a clean run.
+  CORE_INIT_RSP raw: 40 01 16 00 03 0e 02 00 05 00 01 02 03 80 02 06 04 ff 02 00 04 d2 02 01 88.
+ROOT CAUSE: the nfccModel 0xd2 controller (J473, J415, T602x) signals receive-data-ready on a GPIO host interrupt line
+  (ADT: stockholm child "interrupts" on aop-gpio), not on SPMI event 6. Fix branch fix/j473-stockholm-data-ready-gpio:
+  DT data-ready = <&pinctrl_aop 38 IRQ_TYPE_LEVEL_HIGH> via interrupts-extended + driver parses the first interrupt
+  (of_irq_parse_one) for the IRQ base + binding text. Kit kits/test/20261206-j473-nfcid-fix (DTB 984cbd03, fix1 .ko).
+- j473-nfcid3/exp.txt (run3 19:48, f85a227b kernel + fix DTB 984cbd03 + fix1 .ko from 47bbf28f, 2 loads): both identify,
+  "NCI 1.0 controller, manufacturer 0x04, firmware 880102d2, 5 RF interfaces; parked off"; /proc/interrupts Apple-GPIO 38 Level 3-08 =
+  2 per probe (level-high trigger, no storm). Stock f85a227b module on the new DTB: "unexpected IRQ base 0xb0" (fixed by the driver commit).
+- j473-nfcid-head/ (run4 21:28-21:40): EXACT HEAD 47bbf28f cloud kernel (run 47630658860, kit kits/test/20261206-j473-nfcid-head,
+  DTB 984cbd03 = local build). Boot-time probe: "apple-stockholm 3-08: NCI 1.0 controller, manufacturer 0x04, firmware 880102d2,
+  5 RF interfaces; parked off"; GPIO 38 IRQ 2; 0 err-level kernel lines; GPU smoke 3/3; 0 failed units on the trial. trial-vs-base:
+  usb_hosts 4->2 (same 3 non-root devices; delta f85a227b..47bbf28f is NFC-only and runs 1-3 had no USB diff -> environmental Type-C state).
+  Restore: GeoClue start timeout on the saved default (known recurring on J473), reset-failed -> 0 failed; saved f5f6446c verified.
+- kunit-uml-47bbf28f.log: apple-stockholm KUnit 11/11.
+
+== j473-nfcid-head/exp.txt
+kernel 7.3.0+ ko 5e240130a3f5
+ 202:          0          1          0          0          0          1          0          0  Apple-GPIO              38 Level     3-08
+ 203:          0          0          0          0          0          0          0          0  apple_spmi             179 Edge      3-08
+Dec 06 10:30:30 m2-mm kernel: apple-stockholm 3-08: NCI 1.0 controller, manufacturer 0x04, firmware 880102d2, 5 RF interfaces; parked off
+=== restored stock module
+apple_stockholm        65536  0
+kunit                 114688  13 i2c_pasemi_core,phy_apple_atc,apple_stockholm,spi_apple,snd_soc_cs42l84,appledrm,apple_avd,of_kunit_helpers,apple_sep,drm_kunit_helpers,phy_apple_t6040_usb2,apple_ave,apple_ave_dma
+[  269.154148] KTAP version 1
+[  269.154150] 1..1
+[  269.154151] kunit: disabled
+taint 4
+-- No entries --
+ls: cannot access '/sys/class/nfc': No such file or directory
+m1n1/edgetry.bin
+7.3.0+
+
+== j473-nfcid-head/trial-kerr.txt
+-- No entries --
+
+== j473-nfcid-head/final.txt
+FINAL: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge Enforcing 1 saved_entry=7ebac7681f1a4c23b42161b9c58009ba-7.3.0-f5f6446c0265-47515862135.1-aurora-edge boot_success=1 next_entry= ls: cannot access '/boot/efi/aura-try': No such file or directory 235ed86f12cf645d 
