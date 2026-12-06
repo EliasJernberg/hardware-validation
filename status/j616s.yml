@@ -210,7 +210,7 @@ features:
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-hdmi.log
     kernel: f5f6446c0265
-    note: TV's highest refresh rates offered in GNOME Displays (Ryan)
+    note: 3840x2160 @ 120 Hz over HDMI scanned out (SDR)
     state: working
   hdmi-out:
     aura: 1.0.0b19
