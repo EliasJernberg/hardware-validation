@@ -1,0 +1,6 @@
+j616s (M4 Pro MacBook Pro) SD card, 2026-12-07 09:2x, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (default)
+Reader: Genesys GL9755. Card: Samsung EC1S5 64 GB SDXC (manfid 0x1b, 07/2025), hot-plugged: mmc0: new UHS-I speed SDR104 SDXC card at address 59b4
+Bus: UHS SDR104, actual clock 205 MHz
+Raw O_DIRECT read 2 GiB: 93.2 MB/s
+Write: 4 x 512 MiB random files to ext4 at 26 MB/s; unmounted, caches dropped, remounted: 4/4 sha256 MATCH; files removed
+Errors: none (no mmc0 CRC/timeout, no mmcblk0 I/O errors)
