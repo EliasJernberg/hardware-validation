@@ -1,0 +1,44 @@
+# j616s touchid-external, 2026-12-07T00:35:10+11:00, MAC-J616S
++ uname -r
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
++ cat /proc/sys/kernel/random/boot_id
+ce7afca8-c69b-4d51-b7c3-da646d600711
++ tr -d '\0'
+1.0.0b19
++ echo
++ bluetoothctl devices Paired
+Device 20:91:DF:E8:31:22 Ryan's Magic Keyboard
+Device 08:FF:44:18:64:7D Ryan’s AirPods Max
++ bluetoothctl info 20:91:DF:E8:31:22
++ grep -E 'Name|Modalias|Connected|Paired|Trusted'
+	Name: Ryan's Magic Keyboard
+	Paired: yes
+	Trusted: yes
+	Connected: no
+	Modalias: bluetooth:v004Cp029Fd0206
+	BREDR.Paired: yes
+	BREDR.Connected: no
++ ls /sys/bus/hid/drivers/
+apple
+hid-apple-mtp-haptic
+hid-apple-mtp-kiwi
+hid-generic
+magicmouse
+ntrig
++ modinfo apple-sep-stac
+modinfo: ERROR: Module apple-sep-stac not found.
++ ls /sys/bus/platform/drivers/apple_sep/
+406600000.sep
+bind
+module
+uevent
+unbind
++ fprintd-list user
++ head
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+ - #0: right-index-finger
++ lsusb
+# Result: Magic Keyboard is paired (BR/EDR) but Linux has no driver for its trusted-accessory (SEP stac 0x18) fingerprint path: no kernel module, no fprintd device for it. Enrolment/verify on the keyboard is impossible. Gap tracked in linux#4426.
