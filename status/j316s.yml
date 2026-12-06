@@ -368,13 +368,16 @@ features:
   speakers:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-speakers-lid.log
     kernel: 1675a62307d2
-    note: speakerguardd-v2 0.69 (5144ca72) active on AppleJ316 (12 V/I sense switches,
+    note: 'speakerguardd-v2 0.69 (5144ca72) active on AppleJ316 (12 V/I sense switches,
       crossover declared, 11890 mV FS); pink noise + 150-4000 Hz speech-band sweep
       via sgv2.voicing.j316 at 50% vol -> protection granted, 0 trips; sgv2.mic.j316
-      +13.9 dB pink / +23.3 dB sweep (+10..+43 dB across 160-4500 Hz)
+      +13.9 dB pink / +23.3 dB sweep (+10..+43 dB across 160-4500 Hz) Separate speakerguardd
+      #204 exact 699fa40b064d silent cold boot reached protection ready, initialized
+      12 sense switches and had no udev-settle activation, failed units or SELinux
+      denials. https://github.com/aurora-silicon/speakerguardd/pull/204#issuecomment-7458364613'
     state: working
   stub-272:
     aura: 1.0.0b19
