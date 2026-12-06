@@ -241,10 +241,13 @@ features:
       1000-nit patch measured +4.005 and +4.160 lux above black.
     state: working
   headphones:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: headphones plugged in (jack detect, auto-switch, playback)'
-    state: untested
+    date: '2026-12-06'
+    evidence: evidence/j616s/20261206-headphones.log
+    kernel: f5f6446c0265
+    note: 3.5 mm jack detected and active, playback passes (Ryan)
+    state: working
   headphones-hiz:
     by: RyanTheTide
     date: '2026-12-05'
