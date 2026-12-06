@@ -1,0 +1,34 @@
+# J773g (Apple M4 / T8132 / G16G B0) — Mesa aurora-wip df060d829b5 (incl. merged mesa#1960)
+# Date: 2026-12-06
+# Kernel: 7.3.0-j773g-w4248 (linux@main baseline), Aura 1.0.0b19
+# Mesa: aurora-wip df060d829b5 (merged PR #1960 / 19e3042a5b9a + sparse #1928 + RT/Gallium #1895/#1933)
+
+=== Unit tests (aarch64 on J773g) ===
+hk_host_flush_test: 109/109 PASS (incl. 20 chip-gating assertions)
+hk_sync_prior_test: 4484/4484 PASS
+hk_cdm_barrier_stream_test: PASS
+hk_sparse_submit_wait_test: modes 0..6 (incl. G16G) PASS
+hk_memory_oom_test: PASS
+hk_native_feature_defaults_test: PASS
+asahi-agx-chip: 919/919 PASS
+asahi-agx-chip-caps: 542/542 PASS
+asahi-agx-cdm-barrier-word: PASS
+asahi-agx3-packing: 26076754/26076754 PASS
+
+=== Vulkan CTS on J773g (G16G B0, zero dmesg GPU errors) ===
+dEQP-VK.draw.renderpass.indexed_draw.*: 203/203 x 3 consecutive runs (609/609, 100.0%) PASS
+dEQP-VK.draw.dynamic_rendering.primary_cmd_buff.indexed_draw.*: 160/160 (100.0%) PASS
+dEQP-VK.sparse_resources.buffer.*: 70/70 supported PASS (0 fail, 179 NS), incl. sparse_binding_aliased* 6/6 PASS
+dEQP-VK.ray_query.*.vert.*: 48/48 PASS
+dEQP-VK.ray_query.watertightness.*: 36/36 PASS
+dEQP-VK.ssbo.layout.single_basic_type.std430.*: 303/303 PASS
+dEQP-VK.api.copy_and_blit.core.buffer_to_buffer.*: 8/8 PASS
+dEQP-VK.synchronization.basic.{event,fence,binary_semaphore}.*: 21/21 PASS
+dEQP-VK.synchronization2.basic.*: 26/26 PASS
+dEQP-VK.synchronization.op.single_queue.{event,barrier}.write_copy_buffer_read_*: 80/80 PASS
+dEQP-VK.query_pool.statistics_query.*: 18775/18775 PASS
+dEQP-VK.glsl.texture_functions.query.texturesize.*: 103/103 PASS
+dEQP-VK.image.image_size.*: 108/108 PASS
+dEQP-VK.texture.filtering.2d.formats.*: 146/146 supported PASS (94 NS)
+dEQP-VK.texture.filtering.2d.sizes.*: 72/72 supported PASS (36 NS)
+dEQP-VK.texture.mipmap.2d.basic.*: 72/72 PASS

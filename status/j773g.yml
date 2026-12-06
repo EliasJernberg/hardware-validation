@@ -136,10 +136,12 @@ features:
     aura: 1.0.0b19
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: 'Mesa aurora-wip 3537e239207 (Apple M4 G16G B0): gpubench-vk/gl render.light
-      PASS, gpubench-stress-vk 16/16 PASS (555,567 jobs, 0 faults, health 0/0/0)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass10-mesa-df060d82.log
+    kernel: 5afe919c8cc7
+    note: 'Mesa aurora-wip df060d829b5 (Apple M4 G16G B0, incl. merged #1960/#1928):
+      20,000+ Vulkan CTS PASS (indexed_draw 203/203 x3, dynamic indexed_draw 160/160,
+      sparse_resources.buffer 70/70 incl. aliased 6/6, ray_query 84/84, ssbo 303/303,
+      sync/sync2 127/127, statistics_query 18775/18775, 0 faults)'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19-g06c581d1
