@@ -40,12 +40,14 @@ features:
   bluetooth:
     aura: 1.0.0b19
     by: MAC-J473
-    date: '2026-12-05'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/3087886020f30a1ce9043186666c9c591dffdb4f/evidence/j473/20261205-stock-bluetooth-hogp.log
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Standard BlueZ BLE HOGP discovery, pairing in 6.46 s, services
+    note: 'Stub 27.2. Standard BlueZ BLE HOGP discovery, pairing in 6.46 s, services
       resolved and 5/5 expected evdev reports from a J713 keyboard fixture. Test bond
-      removed and original pairings preserved.
+      removed and original pairings preserved. Separate Linux #2975 combined-kernel
+      result at 0b87551d1a94 had no failed codec queries after two s2idle wakes, with
+      the controller still powered. Pair/reconnect was outside this trial. https://github.com/aurora-silicon/linux/pull/2975#issuecomment-7438677451'
     state: working
   boot:
     date: '2026-12-06'
