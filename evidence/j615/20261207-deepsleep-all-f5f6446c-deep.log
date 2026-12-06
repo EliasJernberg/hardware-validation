@@ -1,0 +1,50 @@
+# J615 deep sleep (mem), saved production default, lane DEEPSLEEP-ALL 2026-12-07
+Linux m3-mba 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
+BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-f5f6446c0265-47515862135.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 user4k=on
+
+RESULT c1 PASS rc=0 slept_s=21.169 wake_latency_s=1.1780 fw='boot object resumes 0 -> 1' suspend_devices_s=0.728 resume_devices_s=0.430 kern_err_lines=1
+devices back c1: identical
+RESULT c2 PASS rc=0 slept_s=20.906 wake_latency_s=1.1836 fw='boot object resumes 1 -> 2' suspend_devices_s=0.694 resume_devices_s=0.435 kern_err_lines=1
+devices back c2: identical
+RESULT c3 PASS rc=0 slept_s=20.902 wake_latency_s=1.1845 fw='boot object resumes 2 -> 3' suspend_devices_s=0.743 resume_devices_s=0.428 kern_err_lines=1
+devices back c3: identical
+RESULT drain PASS rc=0 slept_s=120.88 wake_latency_s=1.1911 fw='boot object resumes 3 -> 4' suspend_devices_s=0.738 resume_devices_s=0.435 kern_err_lines=1
+DRAIN q0=-13352 q1=-46423 dq_mAs=33071 v_uV=12876000/12801000 window_s=123.93 mean_W=
+devices back post: DIFF
+
+## firmware resume + wake record (per cycle)
+[ 2702.654072] m3-mba kernel: PM: suspend entry (deep)
+[ 2703.979184] m3-mba kernel: apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+[ 2703.981059] m3-mba kernel: macsmc 2ec400000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+[ 2703.996223] m3-mba kernel: PM: suspend exit
+[ 2729.466418] m3-mba kernel: PM: suspend entry (deep)
+[ 2730.797520] m3-mba kernel: apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 2 -> 3
+[ 2730.797912] m3-mba kernel: macsmc 2ec400000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+[ 2730.804492] m3-mba kernel: PM: suspend exit
+[ 2762.921036] m3-mba kernel: PM: suspend entry (deep)
+[ 2764.240016] m3-mba kernel: apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 3 -> 4
+[ 2764.240324] m3-mba kernel: macsmc 2ec400000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+[ 2764.252343] m3-mba kernel: PM: suspend exit
+[ 2716.075227] m3-mba kernel: PM: suspend entry (deep)
+[ 2717.364936] m3-mba kernel: apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 1 -> 2
+[ 2717.365387] m3-mba kernel: macsmc 2ec400000.smc: wake record: MBSE 0x10050, MBSW 00 00 00 00 00 04 00 00: USB-C_plug
+[ 2717.373185] m3-mba kernel: PM: suspend exit
+
+## device snapshot before
+boot_id 99cdc91d-4c21-4cc4-939d-691d41cdaca9
+mem_sleep s2idle [deep]
+drm card1-DP-1 disconnected disabled
+drm card1-DP-2 disconnected disabled
+drm card1-eDP-1 connected disabled
+usb_devices 4
+link lo UNKNOWN
+link wld0 UP
+wifi wld0 Connected to d2:21:f9:43:59:ed (on wld0)
+bt hci0 
+input 6
+sound_cards 3
+failed_units 0
+selinux Enforcing
+suspend_stats success=0 fail=0 last_failed_dev=
+
+## power: not measured (J615 port0 sources PD power to a partner; battery counter includes it)
