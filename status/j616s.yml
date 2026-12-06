@@ -205,13 +205,12 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4733
+    evidence: https://github.com/aurora-silicon/linux/issues/4733#issuecomment-7454500902
     issue: https://github.com/aurora-silicon/linux/issues/4733
-    kernel: f5f6446c0265
-    note: Native S90F HDMI with HPD and valid CEC physical address 2.0.0.0. Adapter
-      mapped to the live DRM connector. Logical-address polls for 4, 8, 11 and 12
-      timed out (0x00a0); no bidirectional exchange. Original address count and mask
-      restored on the same saved boot.
+    kernel: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+    note: Native S90F physical address 2.0.0.0, five allocation polls timed out. Fedora
+      cec-ctl aborted on configuration-failed status. Direct kernel readback verified
+      zero addresses, original RC mode and clean signed saved boot.
     state: partial
   hdmi-hfr:
     aura: 1.0.0b19
