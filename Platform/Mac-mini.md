@@ -30,7 +30,7 @@
 | Secure Enclave: mailbox, secure storage, TRNG | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4547#issuecomment-7441613564) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
-| Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4383) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
+| Power profiles (low power / balanced / performance, macOS-like budgets) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-power-profiles-macos-parity.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | CPU frequency scaling (all clusters reach max, idle down) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/a11d79272fe30a047da1be8f3596e43377798915/evidence/j473/20261205-m2-cpu-perf-boost-160920.txt) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | ⬜ |
 | CPU idle states (deep idle, residency) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | CPU performance counters (perf on every core type) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
@@ -63,12 +63,11 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558809) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19564319) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006139) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006193) | ⬜ | ⬜ | ⬜ |
 
-70 of 346 applicable cells working (3 not applicable).
+71 of 346 applicable cells working (3 not applicable).
 
 ## Not working / partial
 
 - ⚠️ **j473** Headphone jack: plays and detects, but mono, no auto-switch, inline buttons dead (#4678) (https://github.com/aurora-silicon/linux/issues/4678)
-- ⚠️ **j473** Power profiles (low power / balanced / performance, macOS-like budgets): Stub 27.2. CPU leg works (Power Saver lowers E/P ceilings to 2004000/1968000 kHz). GPU leg: linux#4762 (merged 4eef05b9) makes G14 fw 27.2 obey the CLPC GPU cap (dev row: 12 W target -> ceiling S8->S1, GPU ~3-4 W -> 1.1 W, restored on Balanced), but on the mini SMC PHPC reads 0 mW and the ADT Low Power target is 30 W, so the cap never engages (source-equivalent kernel 1013e5ae: level 0, no regression, soak 0 fail). Needs a power-policy decision (routed to ORCH5). (https://github.com/aurora-silicon/linux/issues/4383)
 - ❌ **j473** Deep sleep (SoC off) + wake: Stub 27.2. Prior diagnostic one-shot at 866a4a28 (1675a623 plus PMU trace notes, deep enabled in its own DTB) reaches the end of the commit, never wakes, and resets on WD2. Saved nightly continues to use s2idle. (https://github.com/aurora-silicon/linux/issues/4226)
 - ⚠️ **j473** External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt): first eGPU on M2 mini: GTX 1080 hot-plug, nouveau bind, GL (NV134) + Vulkan (NVK) OK, HDMI scanout OK; GNOME desktop breaks (#4736) (https://github.com/aurora-silicon/linux/issues/4736)
 - ❌ **j773g** Speakers (speakerguardd v2): Internal SN012776 speaker amp (i2c3 codec@38) is disabled in DT pending sound card and speakerguardd v2 protection profile (linux#4155) (https://github.com/aurora-silicon/linux/issues/4155)
