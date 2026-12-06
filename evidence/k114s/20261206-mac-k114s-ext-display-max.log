@@ -1,0 +1,11 @@
+date=2026-12-06T18:07:12+11:00 kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge aura=1.0.0b19
+card1-DP-2 connected enabled=enabled dpms=On
+card1-DP-6 connected enabled=enabled dpms=On
+card1-eDP-1 connected enabled=enabled dpms=On
+/dev/dri/card1 crtc 53 ACTIVE 3024x1986 120.0 Hz
+/dev/dri/card1 crtc 72 ACTIVE 2560x1440 280.0 Hz
+/dev/dri/card1 crtc 85 ACTIVE 1920x1080 180.0 Hz
+17     0 root        -     5137 user          -    no -
+ 3 60578 gdm-greeter -     2206 manager-early -    no -
+ 8     0 root        -     4661 manager-early -    no -
+c1 60578 gdm-greeter seat0 2134 greeter       tty1 no -
