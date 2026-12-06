@@ -8,7 +8,8 @@ features:
     kernel: f5f6446c
     note: ane 1.0.0 bound to 285c04000.ane (apple,t6000-ane), /dev/accel/accel0 with
       uaccess ACL, ane_stats 0 jobs, wedged 0, no kernel errors; device level only,
-      no inference run (no userspace stack installed), same basis as the j316s row
+      no inference run (no userspace stack installed), the same level as the j316s
+      evidence (accel node present, no kernel errors)
     state: working
   battery:
     aura: 1.0.0b19
@@ -247,8 +248,9 @@ features:
     kernel: f5f6446c
     note: '140 W MagSafe 3 adapter: macsmc-ac online, input power limit 139.72 W,
       66.9 W drawn while charging at 56.9 W / 4.5 A (85 %, 80 min to full), negotiated
-      as a USB-PD source on tps6598x port 0; LED amber while charging, green within
-      seconds once charging was held off via charge_control_end_threshold (restored)'
+      as a USB-PD source on tps6598x port 0; LED amber while charging and green once
+      charging was held off via charge_control_end_threshold (user observation; restored
+      to 100)'
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b19
@@ -260,8 +262,8 @@ features:
     note: 'real lid close: ALSA Internal Mic Jack off and the default source captures
       digital silence (peak -inf dBFS) while closed, live again on open; the PipeWire
       node stays present while closed (session-side hiding is speakerguardd#353, merged
-      2026-12-06, not yet packaged); fake SW_LID via uinput behaves the same on the
-      jack and fprintd side'
+      upstream, not yet in the packaged 0.69); a fake SW_LID via uinput behaves the
+      same on the jack and fprintd side'
     state: working
   mics:
     aura: 1.0.0b19
@@ -340,11 +342,13 @@ features:
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
     kernel: f5f6446c
-    note: 'both engines (311000000/489000000.video-codec, V4L2 M2M MPLANE, apple-prores):
+    note: 'both engines (311000000/489000000.video-codec, apple-prores, V4L2 M2M MPLANE):
       1080p NV16 -> ProRes 422 icpf frames 258-304 KB, decoded back at 75.7-80.0 dB
-      PSNR(Y); all 6 profiles and 4:2:2/4:4:4 8/16-bit inputs accepted; 0.67 ms per
-      encode, 1.6 ms per decode engine time; caveats: decoder OUTPUT sizeimage defaults
-      to 4096 (app must set it), MMAP read-back uncached ~190 MB/s, no 4:2:0 input'
+      PSNR(Y); P216/NV24/P416 inputs and all six profiles round-trip (Proxy 36.6 dB
+      up to lossless for HQ/NV24/XQ on the test image); engine time 0.67 ms per encode,
+      1.6-3.0 ms per decode; caveats: the application must set the decoder OUTPUT
+      sizeimage, MMAP read-back is uncached (~190 MB/s, 40-45 fps for a CPU consumer),
+      no 4:2:0 input'
     state: working
   reboot:
     aura: 1.0.0b19
@@ -488,8 +492,8 @@ features:
     note: 'same adapter over USB-C on each port (rear left 0-0038/port1, front left
       0-003f/port2, right 0-003b/port3): usb_power_delivery mode, SMC input limit
       89.2 W (MagSafe path 139.7 W), charging at 37-39 W; ports advertise the source
-      role, the dock and its devices were powered on 2026-12-05; PD source capabilities
-      not exposed in sysfs'
+      role, the dock and its devices were powered on the earlier 7.3.0-54 boot (usb
+      row); PD source capabilities not exposed in sysfs'
     state: working
   usb4-pcie:
     aura: 1.0.0b19
@@ -541,11 +545,11 @@ features:
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
     kernel: f5f6446c
-    note: 'WoWLAN magic packet over Wi-Fi (brcmfmac BCM4387, PCI wakeup enabled):
-      control s2idle 12 s without packets slept the full 12 s; s2idle with a 150 s
-      rtc1 fallback woke after 26.7 s on the first magic packet from a second host
-      on the WLAN, pm_wakeup_irq = brcmf_pcie_intr; rtc0 is not wakeup-capable, rtc1
-      (apple-pmu-rtc) is'
+    note: 'WoWLAN magic packet over Wi-Fi (wld0, brcmfmac BCM4387, PCI wakeup enabled):
+      a control s2idle of 12 s without packets slept the full 12 s (an earlier attempt
+      was cut short by a keypress); s2idle with a 150 s rtc1 fallback woke after 26.7
+      s on the first magic packet from a second host on the WLAN, pm_wakeup_irq =
+      brcmf_pcie_intr; rtc0 is not wakeup-capable, rtc1 (apple-pmu-rtc) is'
     state: working
   wifi:
     aura: 1.0.0b19

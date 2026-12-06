@@ -654,3 +654,140 @@ post_persistent=Aurora Fedora Remix   (sudo aurora-bless --get-boot, run by the 
 post_next=Aurora Fedora Remix   (sudo aurora-bless --get-boot --next)
 macOS side (user report): macOS 27.2, build 26B123, native boot via the one-shot target, then a normal restart from macOS
 RESULT nvram working: one-shot bless (aurora-bless 0.4.4 --next --set-boot "Macintosh HD") kept the persistent target on Aurora and set next=Macintosh HD; the Mac booted macOS 27.2 (26B123) natively, a restart from macOS came back to Aurora on 7.3.0-55 without intervention (down 23:24, up 23:26:52), persistent and next both read Aurora Fedora Remix afterwards, efivars 22 -> 21 (the next-boot variable consumed), grub saved_entry unchanged
+
+### prores, addendum: profile and input-format variants (2 frames each, encoder video10 / decoder video11); and corrections to the RESULT line above
+## prores variants (profiles and input formats), 2 frames each, encoder /dev/video10, decoder /dev/video11, 23:38:12
+### variant: --fmt P216
+  S_FMT CAPTURE -> PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  S_FMT OUTPUT  -> P216 1920x1080 num_planes=1 plane0:size=8355840,bpl=3840
+  frame 0: 258474 bytes -> prores-frame-0.bin (ratio 32.33:1 vs raw 8355840)
+    header OK: icpf frame_size=258474 (buffer 258474) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  frame 1: 303628 bytes -> prores-frame-1.bin (ratio 27.52:1 vs raw 8355840)
+    header OK: icpf frame_size=303628 (buffer 303628) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  S_FMT OUTPUT  -> PRES 1920x1080 num_planes=1 plane0:size=372736,bpl=0 (asked sizeimage=372736 for largest frame 303628)
+  S_FMT CAPTURE -> P216 1920x1080 num_planes=1 plane0:size=8355840,bpl=3840
+  decoded frame 0: [8355840] bytes -> prores-dec-0.p216.yuv
+    PSNR(Y) frame 0: 56.05 dB (MSE 0.161, 1920x1080, dec P216 vs src P216)
+    PSNR(CbCr) frame 0: 56.20 dB (MSE 0.156, interleaved chroma plane)
+  decoded frame 1: [8355840] bytes -> prores-dec-1.p216.yuv
+    PSNR(Y) frame 1: 56.08 dB (MSE 0.160, 1920x1080, dec P216 vs src P216)
+    PSNR(CbCr) frame 1: 56.18 dB (MSE 0.157, interleaved chroma plane)
+RESULT: PASS
+### variant: --fmt NV24
+  S_FMT CAPTURE -> PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  S_FMT OUTPUT  -> NV24 1920x1080 num_planes=1 plane0:size=6266880,bpl=1920
+  frame 0: 320810 bytes -> prores-frame-0.bin (ratio 19.53:1 vs raw 6266880)
+    header OK: icpf frame_size=320810 (buffer 320810) hdr_size=148 version=1 creator=b'aurr' 1920x1080 chroma=4:4:4 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  frame 1: 380565 bytes -> prores-frame-1.bin (ratio 16.47:1 vs raw 6266880)
+    header OK: icpf frame_size=380565 (buffer 380565) hdr_size=148 version=1 creator=b'aurr' 1920x1080 chroma=4:4:4 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  S_FMT OUTPUT  -> PRES 1920x1080 num_planes=1 plane0:size=446464,bpl=0 (asked sizeimage=446464 for largest frame 380565)
+  S_FMT CAPTURE -> NV24 1920x1080 num_planes=1 plane0:size=6266880,bpl=1920
+  decoded frame 0: [6266880] bytes -> prores-dec-0.nv24.yuv
+    PSNR(Y) frame 0: inf dB (MSE 0.000, 1920x1080, dec NV24 vs src NV24)
+    PSNR(CbCr) frame 0: inf dB (MSE 0.000, interleaved chroma plane)
+  decoded frame 1: [6266880] bytes -> prores-dec-1.nv24.yuv
+    PSNR(Y) frame 1: inf dB (MSE 0.000, 1920x1080, dec NV24 vs src NV24)
+    PSNR(CbCr) frame 1: inf dB (MSE 0.000, interleaved chroma plane)
+RESULT: PASS
+### variant: --fmt P416 --profile 4444
+  S_FMT CAPTURE -> PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  S_FMT OUTPUT  -> P416 1920x1080 num_planes=1 plane0:size=12533760,bpl=3840
+  frame 0: 320810 bytes -> prores-frame-0.bin (ratio 39.07:1 vs raw 12533760)
+    header OK: icpf frame_size=320810 (buffer 320810) hdr_size=148 version=1 creator=b'aurr' 1920x1080 chroma=4:4:4 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  frame 1: 380565 bytes -> prores-frame-1.bin (ratio 32.93:1 vs raw 12533760)
+    header OK: icpf frame_size=380565 (buffer 380565) hdr_size=148 version=1 creator=b'aurr' 1920x1080 chroma=4:4:4 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  S_FMT OUTPUT  -> PRES 1920x1080 num_planes=1 plane0:size=446464,bpl=0 (asked sizeimage=446464 for largest frame 380565)
+  S_FMT CAPTURE -> P416 1920x1080 num_planes=1 plane0:size=12533760,bpl=3840
+  decoded frame 0: [12533760] bytes -> prores-dec-0.p416.yuv
+    PSNR(Y) frame 0: 57.51 dB (MSE 0.115, 1920x1080, dec P416 vs src P416)
+    PSNR(CbCr) frame 0: 56.72 dB (MSE 0.139, interleaved chroma plane)
+  decoded frame 1: [12533760] bytes -> prores-dec-1.p416.yuv
+    PSNR(Y) frame 1: 57.42 dB (MSE 0.118, 1920x1080, dec P416 vs src P416)
+    PSNR(CbCr) frame 1: 56.67 dB (MSE 0.140, interleaved chroma plane)
+RESULT: PASS
+### variant: --profile Proxy
+  S_FMT CAPTURE -> PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  S_FMT OUTPUT  -> NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  frame 0: 114221 bytes -> prores-frame-0.bin (ratio 36.58:1 vs raw 4177920)
+    header OK: icpf frame_size=114221 (buffer 114221) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  frame 1: 127828 bytes -> prores-frame-1.bin (ratio 32.68:1 vs raw 4177920)
+    header OK: icpf frame_size=127828 (buffer 127828) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  S_FMT OUTPUT  -> PRES 1920x1080 num_planes=1 plane0:size=196608,bpl=0 (asked sizeimage=196608 for largest frame 127828)
+  S_FMT CAPTURE -> NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  decoded frame 0: [4177920] bytes -> prores-dec-0.nv16.yuv
+    PSNR(Y) frame 0: 36.58 dB (MSE 14.285, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 0: 37.07 dB (MSE 12.752, interleaved chroma plane)
+  decoded frame 1: [4177920] bytes -> prores-dec-1.nv16.yuv
+    PSNR(Y) frame 1: 36.75 dB (MSE 13.733, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 1: 36.15 dB (MSE 15.788, interleaved chroma plane)
+RESULT: PASS
+### variant: --profile LT
+  S_FMT CAPTURE -> PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  S_FMT OUTPUT  -> NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  frame 0: 212776 bytes -> prores-frame-0.bin (ratio 19.64:1 vs raw 4177920)
+    header OK: icpf frame_size=212776 (buffer 212776) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  frame 1: 251023 bytes -> prores-frame-1.bin (ratio 16.64:1 vs raw 4177920)
+    header OK: icpf frame_size=251023 (buffer 251023) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  S_FMT OUTPUT  -> PRES 1920x1080 num_planes=1 plane0:size=319488,bpl=0 (asked sizeimage=319488 for largest frame 251023)
+  S_FMT CAPTURE -> NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  decoded frame 0: [4177920] bytes -> prores-dec-0.nv16.yuv
+    PSNR(Y) frame 0: 69.79 dB (MSE 0.007, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 0: 67.25 dB (MSE 0.012, interleaved chroma plane)
+  decoded frame 1: [4177920] bytes -> prores-dec-1.nv16.yuv
+    PSNR(Y) frame 1: 66.58 dB (MSE 0.014, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 1: 66.08 dB (MSE 0.016, interleaved chroma plane)
+RESULT: PASS
+### variant: --profile HQ
+  S_FMT CAPTURE -> PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  S_FMT OUTPUT  -> NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  frame 0: 335463 bytes -> prores-frame-0.bin (ratio 12.45:1 vs raw 4177920)
+    header OK: icpf frame_size=335463 (buffer 335463) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  frame 1: 392595 bytes -> prores-frame-1.bin (ratio 10.64:1 vs raw 4177920)
+    header OK: icpf frame_size=392595 (buffer 392595) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  S_FMT OUTPUT  -> PRES 1920x1080 num_planes=1 plane0:size=458752,bpl=0 (asked sizeimage=458752 for largest frame 392595)
+  S_FMT CAPTURE -> NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  decoded frame 0: [4177920] bytes -> prores-dec-0.nv16.yuv
+    PSNR(Y) frame 0: inf dB (MSE 0.000, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 0: inf dB (MSE 0.000, interleaved chroma plane)
+  decoded frame 1: [4177920] bytes -> prores-dec-1.nv16.yuv
+    PSNR(Y) frame 1: inf dB (MSE 0.000, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 1: inf dB (MSE 0.000, interleaved chroma plane)
+RESULT: PASS
+### variant: --profile 4444
+  S_FMT CAPTURE -> PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  S_FMT OUTPUT  -> NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  frame 0: 258474 bytes -> prores-frame-0.bin (ratio 16.16:1 vs raw 4177920)
+    header OK: icpf frame_size=258474 (buffer 258474) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  frame 1: 303628 bytes -> prores-frame-1.bin (ratio 13.76:1 vs raw 4177920)
+    header OK: icpf frame_size=303628 (buffer 303628) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  S_FMT OUTPUT  -> PRES 1920x1080 num_planes=1 plane0:size=372736,bpl=0 (asked sizeimage=372736 for largest frame 303628)
+  S_FMT CAPTURE -> NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  decoded frame 0: [4177920] bytes -> prores-dec-0.nv16.yuv
+    PSNR(Y) frame 0: 80.00 dB (MSE 0.001, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 0: 75.15 dB (MSE 0.002, interleaved chroma plane)
+  decoded frame 1: [4177920] bytes -> prores-dec-1.nv16.yuv
+    PSNR(Y) frame 1: 75.67 dB (MSE 0.002, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 1: 74.53 dB (MSE 0.002, interleaved chroma plane)
+RESULT: PASS
+### variant: --fmt NV24 --profile XQ
+  S_FMT CAPTURE -> PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  S_FMT OUTPUT  -> NV24 1920x1080 num_planes=1 plane0:size=6266880,bpl=1920
+  frame 0: 338568 bytes -> prores-frame-0.bin (ratio 18.51:1 vs raw 6266880)
+    header OK: icpf frame_size=338568 (buffer 338568) hdr_size=148 version=1 creator=b'aurr' 1920x1080 chroma=4:4:4 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  frame 1: 403849 bytes -> prores-frame-1.bin (ratio 15.52:1 vs raw 6266880)
+    header OK: icpf frame_size=403849 (buffer 403849) hdr_size=148 version=1 creator=b'aurr' 1920x1080 chroma=4:4:4 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info
+  S_FMT OUTPUT  -> PRES 1920x1080 num_planes=1 plane0:size=471040,bpl=0 (asked sizeimage=471040 for largest frame 403849)
+  S_FMT CAPTURE -> NV24 1920x1080 num_planes=1 plane0:size=6266880,bpl=1920
+  decoded frame 0: [6266880] bytes -> prores-dec-0.nv24.yuv
+    PSNR(Y) frame 0: inf dB (MSE 0.000, 1920x1080, dec NV24 vs src NV24)
+    PSNR(CbCr) frame 0: inf dB (MSE 0.000, interleaved chroma plane)
+  decoded frame 1: [6266880] bytes -> prores-dec-1.nv24.yuv
+    PSNR(Y) frame 1: inf dB (MSE 0.000, 1920x1080, dec NV24 vs src NV24)
+    PSNR(CbCr) frame 1: inf dB (MSE 0.000, interleaved chroma plane)
+RESULT: PASS
+### decoder OUTPUT sizeimage without a size hint: not measured by the tool; it always sets sizeimage explicitly (see S_FMT OUTPUT lines above)
+CORRECTIONS to 'RESULT prores' above: (a) the first run encoded NV16 at the default profile only; the eight variants here cover P216, NV24, P416 and all six profiles, each with an encode + decode round trip (PSNR(Y) 36.6 dB Proxy, 56.1 P216, 57.5 P416, 66.6-69.8 LT, 75.7-80.0 422/4444 with NV16, lossless on this test image for HQ, NV24 and XQ); the chroma format of the stream follows the input format, not the profile menu. (b) decode engine time: 1.6 ms per frame on 489000000 and 3.0 ms on 311000000 in the 60-frame bench (1.98 ms in the 3-frame run). (c) the decoder OUTPUT sizeimage default was not measured; the tool always sets it explicitly (largest frame plus 64 KB). (d) 'no new kernel lines': one new unrelated apple-pmp-report line in the first run. (e) the uncached read-back caps a CPU consumer at 40 to 45 fps (both engines).
+
+### wake-on-lan, addendum: the first rtc1 control attempt (CONTROL_WALL_S=8.6, suspend_stats 3 -> 4) ran while the user was typing in the terminal; a keypress wakes s2idle, so that attempt is void; the repeat slept the full 12 s. phy0 / BCM4387 in the RESULT line come from 'iw phy phy0' and the brcmfmac firmware line in the boot journal; the interface is wld0.
+
+### magsafe, addendum: the LED colour change was reported by the user about a minute after charging was held off; the log does not time the change.
