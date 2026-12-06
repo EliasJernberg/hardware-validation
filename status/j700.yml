@@ -195,13 +195,15 @@ features:
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: NEO-GREEN
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-mic-lid.log
-    issue: https://github.com/aurora-silicon/speakerguardd/issues/352
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-mic-lid-353.log
+    issue: https://github.com/aurora-silicon/speakerguardd/pull/353
     kernel: f5f6446c0265
-    note: hardware cut works (jack follows lid, closed capture = silence); mic still
-      listed in settings while closed (speakerguardd#352)
+    note: 'Fix in speakerguardd#353 (65133acd, CI green): with it the SGv2 mic leaves
+      the graph when Internal Mic Jack goes off (lid closed) and returns as the default
+      input on open; J700 row PASS (fake SW_LID). Working once #353 is merged and
+      pinned in the distro.'
     state: partial
   mics:
     aura: 1.0.0b19
