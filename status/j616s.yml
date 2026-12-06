@@ -207,12 +207,11 @@ features:
   hdmi-out:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: HDMI-A-1 connector registered, nothing attached; needs a monitor on the
-      HDMI port
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-hdmi.log
+    kernel: f5f6446c0265
+    note: 'Samsung S90F over native HDMI: 4K picture, HDR offered (Ryan)'
+    state: working
   hdr:
     aura: 1.0.0b19
     date: '2026-12-05'
