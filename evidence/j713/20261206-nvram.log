@@ -1,0 +1,2 @@
+j713 M4 Air, kernel 7.3.0-f5f6446c0265, 2026-12-06
+aurora-nvram write system:aurora-bench-test=ok; read -> system:aurora-bench-test=ok; delete; read -> VariableNotFound
