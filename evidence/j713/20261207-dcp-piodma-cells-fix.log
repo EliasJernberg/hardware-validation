@@ -1,0 +1,31 @@
+UNAME=7.3.0-5afe919c8cc7-47676140564.1-aurora-edge
+STAGE2=dev-fd476e2940db
+TRIAL=aura/edgetry.bin
+TAINTED=4
+BAD_PRE=0
+=== PIODMA / IOMMU-ADDRESSES ===
+[    2.128900] platform 30ae00000.dcp:piodma: Adding to iommu group 24
+[    2.132026] platform 286e00000.dcp:piodma: Adding to iommu group 25
+[    2.136593] platform 48ae00000.dcp:piodma: Adding to iommu group 26
+=== DCP ===
+[    2.128121] apple-dcp 30ae00000.dcp: Detected display with notch of 64 pixel (shown)
+[    2.142360] apple-dcp 30ae00000.dcp: RTKit: syslog message: ap_link.c:278: ap_link: IOMFB: DCP heap size: 0x1030000 [iBoot:0x1030000] [LinkService:0x0]
+[    2.144017] apple-dcp 30ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6922: IOMFB: Could not find Backlight service
+[    2.144062] apple-dcp 30ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6933: IOMFB: Could not find nvram service
+[    2.150341] apple-dcp 30ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13784: IOMFB updateFrequencies: minimum-frequency property not found, using getClockFrequency(0) instead.
+[    2.150418] apple-dcp 30ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13787: IOMFB updateFrequencies getClockFrequency returned pixelClock = 300000000
+[    2.152684] apple-dcp 30ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13784: IOMFB updateFrequencies: minimum-frequency property not found, using getClockFrequency(0) instead.
+[    2.152809] apple-dcp 30ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13787: IOMFB updateFrequencies getClockFrequency returned pixelClock = 300000000
+[    2.153328] apple-dcp 286e00000.dcp: RTKit: syslog message: ap_link.c:278: ap_link: IOMFB: DCP heap size: 0x1030000 [iBoot:0x1030000] [LinkService:0x0]
+[    2.153397] apple-dcp 30ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:19791: IOMFB: _rt_bandwidth_pmc_bw_map physical address 0x382820000
+[    2.153438] apple-dcp 30ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12957: virtual IOMFBStatus IOMFB::UPPipeDCP_H16GSC::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode cha
+[    2.153521] apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6889: IOMFB: Could not find Product service
+[    2.153576] apple-dcp 48ae00000.dcp: RTKit: syslog message: ap_link.c:278: ap_link: IOMFB: DCP heap size: 0x1030000 [iBoot:0x1030000] [LinkService:0x0]
+[    2.153763] apple-dcp 48ae00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6889: IOMFB: Could not find Product service
+[    2.154093] apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6922: IOMFB: Could not find Backlight service
+=== S2IDLE ===
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sun Dec  6 21:45:44 2026
+S2IDLE rc=0 success 0->1
+BAD_POST=0
+TAINTED_POST=4
