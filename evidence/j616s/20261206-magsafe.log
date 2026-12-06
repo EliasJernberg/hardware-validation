@@ -1,0 +1,12 @@
+j616s, kernel 7.3.0-f5f6446c0265, 2026-12-06 16:2x, MagSafe 3 charger (MacBook Air brick)
+macsmc-ac: Mains online=1 status= 
+macsmc-battery: Battery online= status=Full 
+tps6598x-source-psy-1-08: USB online=1 status= C [PD]
+tps6598x-source-psy-1-0a: USB online=0 status= [C] PD
+tps6598x-source-psy-1-0c: USB online=1 status= C [PD]
+tps6598x-source-psy-2-0c: USB online=1 status= C [PD]
+port0 1-08 partner=y usb_power_delivery
+port1 1-0c partner=y usb_power_delivery
+port2 2-0c partner=y usb_power_delivery
+port3 1-0a partner= default
+MagSafe controller tipd 1-08 (port0) gained a PD partner on plug; macsmc-ac Mains online=1; battery Full (no charge current to show)
