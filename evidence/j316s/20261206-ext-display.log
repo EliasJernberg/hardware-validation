@@ -2,3 +2,5 @@ j316s M1 Pro, kernel 7.3.0-f5f6446c0265, pre-27 DCP firmware (no "firmware 27" i
 DP-1 2560x1440 @ 280 Hz, colorspace BT2020_RGB, max_requested_bpc 12 (HDR on)
 Ryan: picture correct, HDR looks fine (unlike J713/J413/K114s on fw 27, linux#4682)
 (display was dark at first: night timer still enabled on this Mac, disabled 16:0x)
+DP audio (16:4x): 440 Hz tone on alsa_output.platform-39b580000.audio-controller.HiFi__HDMI1__sink captured at the buildbox line in via the MSI line out: 440 Hz -69.5 dB vs 1 kHz -84.3 dB (+15 dB, reproducible)
+mic-lid: no "Internal Mic Jack" control on any J316s card (fake SW_LID changes nothing in the kernel), so the lid mic-disconnect signal is not wired on T600x yet
