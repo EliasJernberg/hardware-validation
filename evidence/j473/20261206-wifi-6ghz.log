@@ -1,0 +1,83 @@
+# J473 6 GHz Wi-Fi rows (2026-12-06, MAC-J473)
+
+What: can the Mac mini (M2, J473) BCM4388 (fw 23.10.1042.0.41.51.242, ccode US/110) discover and join the buildbox
+6 GHz AP (Aurora6G-Test, mt7925u hostapd, op_class 131 ch 5 = 5975 MHz, HE20, WPA3-SAE H2E, PMF required).
+How: work/swarm/MAC-J473/wifi6g/row.sh on saved EDGE 7.3.0-f5f6446c0265 (Aura b19): 3x nmcli rescan + list, SAE profile
+join, 20 pings to 192.168.66.1, profile deleted. Locks MAC-J473-WIFI6, no reboot, silent.
+Result: j473-side-1-noscan.txt (13:35) and j473-side.txt (14:36): 2.4/5 GHz BSSes listed, NO 6 GHz BSS, join
+"network could not be found". iw phy: 5955/5975/5995... enabled at 30 dBm. Targeted `iw scan freq 5975` returned
+only cached 2.4 GHz BSSes. Comparator: J616s (BCM4388, same kernel) joined the same AP at 13:53
+(traces/wifi-bt/20261206-j616s-6ghz-fixture, HE-MCS 8, 0% loss); Neo J700 joined 12-05 at -46 dBm.
+Open: J473 firmware/CLM 6 GHz discovery vs physical range. Ethernet/Wi-Fi state restored after each run.
+Used by: hardware-validation j473/wifi-6ghz. Tainted: no.
+
+== j473-side (14:36 run)
+if=wld0 2026-12-06T03:36:35Z 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+end0:connected:Wired connection 1
+thunderbolt0:connected:Wired connection 2
+lo:connected (externally):lo
+wld0:disconnected:
+global
+country 00: DFS-UNSET
+	(755 - 928 @ 2), (N/A, 20), (N/A), PASSIVE-SCAN
+	(2402 - 2472 @ 40), (N/A, 20), (N/A)
+channels=103
+			* 5955.0 MHz [1] (30.0 dBm)
+			* 5975.0 MHz [5] (30.0 dBm)
+Error: Connection activation failed: The Wi-Fi network could not be found
+Hint: use 'journalctl -xe NM_CONNECTION=0d59615c-6fea-40bb-a9c5-8ee6a29e73d9 + NM_DEVICE=wld0' to get more details.
+--- link (up rc=4)
+Not connected.
+--- addr
+--- ping
+ping: Warning: source address might be selected on device other than: wld0
+20 packets transmitted, 0 received, 100% packet loss, time 10467ms
+
+--- restore
+Connection 'Aurora6G-Test' (0d59615c-6fea-40bb-a9c5-8ee6a29e73d9) successfully deleted.
+end0:connected:Wired connection 1
+thunderbolt0:connected:Wired connection 2
+lo:connected (externally):lo
+wld0:disconnected:
+done 2026-12-06T03:38:06Z
+1
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+
+== j473-side (13:35 run)
+if=wld0 2026-12-06T02:35:03Z 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+end0:connected:Wired connection 1
+thunderbolt0:connected:Wired connection 2
+lo:connected (externally):lo
+wld0:disconnected:
+global
+country 00: DFS-UNSET
+	(755 - 928 @ 2), (N/A, 20), (N/A), PASSIVE-SCAN
+	(2402 - 2472 @ 40), (N/A, 20), (N/A)
+channels=103
+			* 5955.0 MHz [1] (30.0 dBm)
+			* 5975.0 MHz [5] (30.0 dBm)
+SSID                 CHAN  FREQ      SIGNAL  SECURITY  
+SSID                 CHAN  FREQ      SIGNAL  SECURITY  
+SSID                 CHAN  FREQ      SIGNAL  SECURITY  
+Error: Connection activation failed: The Wi-Fi network could not be found
+Hint: use 'journalctl -xe NM_CONNECTION=b623df64-dcd7-4f37-b6bd-c67378bbc31f + NM_DEVICE=wld0' to get more details.
+--- link (up rc=4)
+Not connected.
+--- addr
+--- ping
+ping: Warning: source address might be selected on device other than: wld0
+20 packets transmitted, 0 received, 100% packet loss, time 10471ms
+
+--- restore
+Connection 'Aurora6G-Test' (b623df64-dcd7-4f37-b6bd-c67378bbc31f) successfully deleted.
+end0:connected:Wired connection 1
+thunderbolt0:connected:Wired connection 2
+lo:connected (externally):lo
+wld0:disconnected:
+done 2026-12-06T02:36:07Z
+end0:connected:Wired connection 1
+thunderbolt0:connected:Wired connection 2
+lo:connected (externally):lo
+wld0:disconnected:
+0
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
