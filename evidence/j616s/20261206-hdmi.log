@@ -2,3 +2,4 @@ j616s M4 Pro, kernel 7.3.0-f5f6446c0265, 2026-12-06 17:2x, Samsung S90F TV on th
 HDMI-A-1 connected, modes up to 4096x2160; active 3840x2160 @ 60 Hz on crtc-2 after the displays woke (GNOME had blanked them after the reboot)
 Ryan: picture on the TV; highest refresh rates offered and HDR supported (confirmed in GNOME Displays)
 HDMI audio sink alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink present
+HDMI audio (17:2x): sink "HDMI Output [S90F]" present; dcp-dp-audio dmaengine_slave_config -62 at boot; PCM state OPEN, hw_ptr 0; pw-play never drains (rc 124); no sound (linux#4702)
