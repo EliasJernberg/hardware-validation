@@ -252,7 +252,7 @@ features:
       kHz). GPU leg: linux#4762 (merged 4eef05b9) makes G14 fw 27.2 obey the CLPC
       GPU cap (dev row: 12 W target -> ceiling S8->S1, GPU ~3-4 W -> 1.1 W, restored
       on Balanced), but on the mini SMC PHPC reads 0 mW and the ADT Low Power target
-      is 30 W, so the cap never engages (exact-head row 1013e5ae: level 0, no regression,
+      is 30 W, so the cap never engages (source-equivalent kernel 1013e5ae: level 0, no regression,
       soak 0 fail). Needs a power-policy decision (routed to ORCH5).'
     state: partial
   prores:
