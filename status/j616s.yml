@@ -163,6 +163,15 @@ features:
       hw_params. SIO runtime-resume reported RTKit endpoint discovery -62 before DCP
       dmaengine_slave_config -62. Published #4521 replay pending.'
     state: broken
+  egpu:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-06'
+    evidence: evidence/j616s/20261128-egpu-summary.txt
+    kernel: tbpcie1
+    note: 'RX 7900 XTX over TB5 PASS 11-28 on a one-shot kernel; all its PRs merged
+      since (#2069 #3512 #2301); needs a default-kernel re-row'
+    state: partial
   ext-display:
     aura: 1.0.0b18
     by: RyanTheTide
