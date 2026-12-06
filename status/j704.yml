@@ -103,6 +103,18 @@ features:
       all; apple-aes.ko loads but binds nothing, /proc/crypto has no apple-aes and
       block crypto runs on xts-aes-ce (aes-xts-256 4695/4684 MiB/s)
     state: broken
+  deep-sleep:
+    aura: 1.0.0b19
+    by: wyr1028
+    date: '2026-12-06'
+    issue: https://github.com/aurora-silicon/linux/issues/4531
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: Any tree that carries sleep-controller@380700000 makes apple-sleep probe
+      and offer deep, but the MTP coprocessor then crashes at 0.9 s, the login screen
+      has no input and the SMC forces a shutdown. Same on a local pin+#3736 build
+      and with apple,sleep-late-notice removed. The release DTB has no sleep node,
+      so mem_sleep stays s2idle.
+    state: broken
   display:
     aura: 1.0.0b19
     by: wyr1028
@@ -238,6 +250,18 @@ features:
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/refresh-switch.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     state: working
+  s2idle:
+    aura: 1.0.0b19
+    by: wyr1028
+    date: '2026-12-06'
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/findings/13-sleep-and-sep-experiments.md
+    issue: https://github.com/aurora-silicon/linux/pull/3791#issuecomment-7440991876
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: 's2idle completes on the release device tree. With a tree that carries soc/sep@30a600000
+      the suspend crashes apple_pmp (RTKit: co-processor has crashed) and the trackpad
+      loses its haptic click until reboot; reported in #3791. mem_sleep offers s2idle
+      only.'
+    state: partial
   scaler:
     aura: 1.0.0b19
     by: wyr1028
