@@ -1,0 +1,3 @@
+j616s, kernel 7.3.0-f5f6446c0265, 2026-12-06 16:1x
+after boot: fprintd verify-password-required-after-boot (correct policy); password auth for user via PAM system-auth (pam_aurora_touchid re-arm) -> Success
+fprintd-verify user: verify-match (Ryan touched the sensor, enrolled right-index-finger)
