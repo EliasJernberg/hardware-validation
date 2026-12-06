@@ -1,5 +1,69 @@
 # Status for j813. Edit with tools/hv set; history: git log -p status/j813.yml
 features:
+  bluetooth:
+    aura: 1.0.0b19
+    by: itspollo
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/issues/4616
+    issue: https://github.com/aurora-silicon/linux/issues/4616
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: 'Beta HCI transport registers once N1 is manually started via rom_boot 1->2->3;
+      pairing untested and automatic boot tracked in linux#4616 / PR #4624.'
+    state: partial
+  boot:
+    aura: 1.0.0b19
+    by: itspollo
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: 'ALARM Testing linux-aurora 7.3.0.aurora1-56 + aurora-boot 20261018-29 UKI
+      on 27.2 stub: 10 CPUs online, GPU bound to aurora (card0/card1/renderD128),
+      Omarchy Hyprland desktop boots cleanly.'
+    state: working
+  display:
+    aura: 1.0.0b19
+    by: itspollo
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7446326204
+    issue: https://github.com/aurora-silicon/omarchy-aurora/issues/30
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: Internal eDP-1 2560x1664@60Hz works via ARGB8888 with Hyprland fallback
+      (omacom/omarchy-pkgs#4336); XR24 primary-plane support on fw 27.2 tracked in
+      linux#4715.
+    state: partial
+  headphones:
+    aura: 1.0.0b19
+    by: itspollo
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: Headphone jack audio and automatic output switching work on -56.
+    state: working
+  mics:
+    aura: 1.0.0b19
+    by: itspollo
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: Internal microphone works on -56.
+    state: working
+  s2idle:
+    aura: 1.0.0b19
+    by: itspollo
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: Suspend and resume work cleanly with audio on -56.
+    state: working
+  speakers:
+    aura: 1.0.0b19
+    by: itspollo
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: apple_admac works without blacklist on -56 (linux#4256); aurora-speaker-upgrade
+      run passed all checks and speakerguardd v2 owns speakers.
+    state: working
   stub-272:
     by: sithglan
     date: '2026-12-05'
@@ -7,3 +71,13 @@ features:
     note: Live OS stub and system firmware both 27.2 (26B123). Debian minimal booted
       from internal NVMe with 0 failed units on kernel 7.3.0-1-aurora.
     state: working
+  wifi:
+    aura: 1.0.0b19
+    by: itspollo
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/issues/4616
+    issue: https://github.com/aurora-silicon/linux/issues/4616
+    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
+    note: 'N1 scans, connects and passes traffic once started manually via debugfs
+      rom_boot 1->2->3; automatic boot on probe tracked in linux#4616 / PR #4624.'
+    state: partial
