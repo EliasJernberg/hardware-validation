@@ -139,13 +139,15 @@ features:
       still disables this node.'
     state: partial
   deep-sleep:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-camera-sleep.log
-    issue: https://github.com/aurora-silicon/linux/issues/4397
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Default mem_sleep=[s2idle]; selecting deep returns EINVAL. No
-      deep suspend can start.
+    aura: dev-413fbc9daf36
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4708#issuecomment-7453427275
+    issue: https://github.com/aurora-silicon/linux/pull/4708
+    kernel: 758681358af7
+    note: Stub 27.2. Saved DT has no T6050 sleep description (mem_sleep [s2idle] only).
+      With linux#4708's K114s DTB on EDGE 758681358af7 the sleep controller probes
+      and deep is the default, but rtc1 deep x3 is refused cleanly by external DCP
+      302e00000 (ext 2 quiesce -16) with two externals attached; no reset.
     state: broken
   display:
     date: '2026-12-06'
