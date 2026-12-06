@@ -1,0 +1,4 @@
+j413 M2 Air, kernel 7.3.0-f5f6446c0265, DCP firmware 27, MSI over USB-C DP, 2026-12-06 15:5x
+DP-2 2560x1440 @ 280 Hz, colorspace BT2020_RGB, max_requested_bpc 12 (HDR on)
+Ryan: picture shows; HDR over-exposed like J713/K114s (linux#4682 / #4475)
+DP audio: 440 Hz tone on alsa_output.platform-238334000.audio-controller.HiFi__HDMI1__sink.2 captured at the buildbox line in via the MSI line out: 440 Hz -59.7 dB vs 1 kHz -80.8 dB (+21 dB)
