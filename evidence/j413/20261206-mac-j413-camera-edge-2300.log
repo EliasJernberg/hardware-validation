@@ -1,0 +1,18 @@
+# J413 camera on released Linux Edge aurora-edge-20261205-2300 (FLEET-CADENCE guarded cut c12060957, J413 trial boot)
+# release: https://github.com/aurora-silicon/linux/releases/tag/aurora-edge-20261205-2300 (published 2026-12-05T23:58Z)
+# method: normal camera capture to fakesink, 20 NV12 buffers fresh and after each of three PMU RTC deep wakes; ISP DART faults + ISP boot errors counted from the kernel log
+# J413 camera on guarded fleet cut
+
+Normal camera capture to fakesink, fresh and after three short PMU RTC deep wakes. Used by MAC-J413, FLEET-CADENCE and hardware-validation. Tainted: no.
+## inputs
+Linux 078b889fe0b2060d21d1af95bccd7807032b7329 7.3.0-078b889fe0b2-47571115415.1-aurora-edge
+Aura dev-be655e8e3eb9 28be3b0061bca54a32f339094fb8cb9ea2e569d48fe0132c854e1c28375e6c56
+## preflight
+Exact trial kernel 7.3.0-078b889fe0b2-47571115415.1-aurora-edge, Aura dev-be655e8e3eb9, stub and system firmware 27.2. Saved default retained, Enforcing, SGv2 active, zero failed units, PMU wakealarm free.
+## summary
+received 20/20 buffers
+received 20/20 buffers
+received 20/20 buffers
+received 20/20 buffers
+deep entries=3 exits=3 ISP DART faults=0 ISP boot errors=0
+row.exit=0
