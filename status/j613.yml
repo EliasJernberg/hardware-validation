@@ -402,16 +402,16 @@ features:
       ms EOS) round-trip PASS
     state: working
   video-enc:
-    aura: 1.0.0b19-gdfe97a4b
+    aura: 1.0.0b19
     by: satchlj
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276
-    issue: https://github.com/aurora-silicon/linux/issues/4105
-    kernel: 6985e45a
-    note: 'apple-ave (/dev/video15): 1080p30 H.264 Y 41.28 dB, HEVC 8-bit Y 43.42
-      dB, HEVC 10-bit P010 ffmpeg decode PASS, venc_* off-0, 0 faults; no MCTF pre-filter
-      on T8122 (#4105)'
-    state: partial
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/pull/4954#pullrequestreview-6213836503
+    kernel: 9deaf9378692
+    note: 'H.264/HEVC 8+10-bit encode (15/15 non-regression) + AVE MCTF 26B123 (#4954
+      merged 9deaf9378692, exact-head b8aefef5204b): apple-ave-mctf /dev/video18,
+      30f 1080p 63.8 fps (+4.80 dB PSNR-Y), repeat & post-s2idle/post-deep byte-identical,
+      0 stream-15/MCTF faults; 27.2 stub'
+    state: working
   wifi:
     aura: 1.0.0b18-g16648d69
     by: satchlj
