@@ -45,7 +45,7 @@
 | Neural Engine | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-ane-hdmi-audio.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4523#issuecomment-7441485183) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | ⬜ |
 | AV1 hardware decode (M3 / A18 Pro and later) | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-venc-prores-f5f6446c.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4105) | ⬜ | ⬜ | ⬜ |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-venc-prores-f5f6446c.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-video-enc-mctf-26b123.log) | ⬜ | ⬜ | ⬜ |
 | JPEG encode + decode (hardware) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-jpeg-decode-stock.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | ProRes encode + decode (hardware) | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-venc-prores-f5f6446c.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | ⬜ |
 | Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
@@ -64,7 +64,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558809) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19564319) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006139) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006193) | ⬜ | ⬜ | ⬜ |
 
-71 of 353 applicable cells working (3 not applicable).
+72 of 353 applicable cells working (3 not applicable).
 
 ## Not working / partial
 
@@ -73,6 +73,5 @@
 - ❌ **j473** Deep sleep (SoC off) + wake: Stub 27.2. Prior diagnostic one-shot at 866a4a28 (1675a623 plus PMU trace notes, deep enabled in its own DTB) reaches the end of the commit, never wakes, and resets on WD2. Saved nightly continues to use s2idle. (https://github.com/aurora-silicon/linux/issues/4226)
 - ⚠️ **j473** External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt): first eGPU on M2 mini: GTX 1080 hot-plug, nouveau bind, GL (NV134) + Vulkan (NVK) OK, HDMI scanout OK; GNOME desktop breaks (#4736) (https://github.com/aurora-silicon/linux/issues/4736)
 - ❌ **j773g** Speakers (speakerguardd v2): Internal SN012776 speaker amp (i2c3 codec@38) is disabled in DT pending sound card and speakerguardd v2 protection profile (linux#4155) (https://github.com/aurora-silicon/linux/issues/4155)
-- ⚠️ **j773g** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: direct V4L2 on /dev/video15 (apple-ave): H.264 10/10 frames 51.43 dB PSNR, HEVC 10/10 frames 56.23 dB PSNR, 0 AVE errors; no MCTF node on T8132 (#4105) (https://github.com/aurora-silicon/linux/issues/4105)
 - ⚠️ **j773g** USB-C data, USB4/Thunderbolt: Rear USB-C/USB4 ports (port0..2 active partners, xHCI usb1..8 incl. 10 Gb/s SS root hubs) and front USB2 hub (05ac:800b, 480 Mb/s) work pre- and post-deep-sleep; front USB3 SuperSpeed (05ac:800c) pending linux#2683 (https://github.com/aurora-silicon/linux/pull/2683)
 
