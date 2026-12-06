@@ -162,8 +162,10 @@ features:
     by: RyanTheTide
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-ext-display.log
+    issue: https://github.com/aurora-silicon/linux/issues/4621
     kernel: f5f6446c0265
-    note: DP audio to the MSI captured on its line out (+25 dB tone)
+    note: DP audio reaches the MSI (line-out capture); output named generically, not
+      after the monitor (#4621, all DCP Macs)
     state: working
   ext-display:
     aura: 1.0.0b19
