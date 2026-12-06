@@ -326,17 +326,14 @@ features:
     state: working
   power-profiles:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-stock-ac-gpu-lpm.log
-    issue: https://github.com/aurora-silicon/linux/issues/4383
-    kernel: 1675a62307d2
-    note: 'Signed Fedora power-budget 0.1.13-10 restored 3/3 desktop profile requests.
-      J413 saved Fedora 27.2 on AC lowered both CPU ceilings in Power Saver; offscreen
-      Vulkan GPU power ranges overlapped across Balanced, Power Saver and Balanced
-      (12 samples each), with 67.234, 66.549 and 66.820 Gpix/s. Native 27.2.1 on battery
-      likewise held 1398 MHz and about 82.5 Gpix/s across Automatic/Low Power/Automatic
-      for its Metal fill. Native AC and mixed loads remain under #4383.'
-    state: partial
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/7ee4d9d1c45e4295969954ed3016a41db90c0073/evidence/j413/20261206-mac-j413-native-lpm-ac-mixed.log
+    kernel: f5f6446c0265
+    note: Power Saver lowers both CPU ceilings (signed power-budget 0.1.13-10, 3/3
+      profile requests), GPU untouched. Native macOS 27.2.1 Low Power also leaves
+      the J413 GPU at 1398 MHz / ~10 W on battery and AC, GPU-only and mixed loads,
+      so Linux matches macOS. linux#4383 closed.
+    state: working
   prores:
     aura: 1.0.0b19
     by: RyanTheTide
