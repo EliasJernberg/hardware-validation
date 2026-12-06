@@ -221,6 +221,19 @@ features:
       257) OK; malformed/progressive/4:1:1 refused cleanly. Known gap: a JPEG with
       vertical chroma factor 2 (ffmpeg''s 2x2/1x2 4:2:2) is refused (#4465).'
     state: working
+  nfc:
+    aura: 1.0.0b19
+    by: MAC-J473
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-nfc-stockholm.log
+    issue: https://github.com/aurora-silicon/linux/pull/4659
+    kernel: f85a227b03d4
+    note: 'Stub 27.2. Live ADT: Stockholm (nfccModel 0xd2) at USID 8 on aop-spmi1,
+      IRQs 176-182, VEN gP0f. Saved/Edge kernels: node uses the driver-less apple,spmi-nfc
+      binding (unbound). linux#4659 head f85a227b one-shot: apple-stockholm binds
+      3-08 (follower ID 0x18 = 0x10|USID, IRQ base accepted), but the NCI identity
+      read times out (-110) and VEN is parked off; no nfc device yet.'
+    state: partial
   nvme:
     aura: 1.0.0b19
     by: RyanTheTide
