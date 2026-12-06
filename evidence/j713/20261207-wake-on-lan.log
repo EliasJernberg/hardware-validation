@@ -1,0 +1,81 @@
+# J713 Wake-on-LAN (WoWLAN magic packet) rows, default EDGE 7.3.0-f5f6446c0265 (saved default), aura 1.0.0b19
+# Method: kits wol-row.sh on the buildbox: control = PMU-RTC alarm only (15 s); test = 90 s PMU-RTC safety alarm, magic packets (unicast + subnet broadcast UDP 9) sent 20 s into sleep; no traffic otherwise.
+# Result: s2idle WORKS (woke +2 s after the magic packet, wakeup_irq brcmf_pcie_intr, 70 s before the alarm).
+# deep (the default mem_sleep) does NOT: brcmfmac logs 'WoWLAN wakes only from suspend-to-idle here, sleeping without it'; magic ignored, RTC alarm woke it at 90 s. Tracking: linux#4653.
+# 00:40/00:42 deep rows were void (SMC wake on USB-C_plug from the tether after 4-5 s); deep re-run 08:10.
+
+## s2idle (2026-12-07 00:38)
+== 2026-12-07T00:38:46+11:00 j713 host=j713-linux ip=10.1.1.192 if=wld0 mac=06:3a:e9:c8:48:ca rtc=rtc1
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+s2idle [deep]
+WoWLAN is enabled:
+ * wake up on magic packet
+pci_wakeup=enabled
+	SSID: WiFiOnNeoGoBrr
+	freq: 5745.0
+	signal: -55 dBm
+Enforcing
+-- freeze control: rtcwake -d rtc1 -m freeze -s 15 (success before=0) at 2026-12-07T00:38:47+11:00
+Running as unit: fnh-wol-freeze-control-1796564327.service; invocation ID: 378babe1cae649098861dad53c0a3fd4
+ssh back: +1s after alarm+12s
+success=1 fail=0
+wakeup_irq=75 388714000.spmi:pmic@0:rtc
+1796564327.726543 j713 kernel: PM: suspend entry (s2idle)
+1796564343.125182 j713 kernel: PM: resume devices took 0.095 seconds
+1796564343.126538 j713 kernel: PM: suspend exit
+success 0 -> 1
+-- freeze test: rtcwake -d rtc1 -m freeze -s 90 (success before=1) at 2026-12-07T00:39:30+11:00
+Running as unit: fnh-wol-freeze-test-1796564370.service; invocation ID: 09b4739cc6db450cb0d6bef2b4946175
+magic sent at 2026-12-07T00:39:50+11:00 (1796564390.537717031) to 06:3a:e9:c8:48:ca via 10.1.1.192 + 10.1.1.255:9 (x3)
+ssh back: +2s after magic
+success=2 fail=0
+wakeup_irq=154 brcmf_pcie_intr
+1796564370.562718 j713 kernel: PM: suspend entry (s2idle)
+1796564390.784389 j713 kernel: PM: resume devices took 0.095 seconds
+1796564390.787063 j713 kernel: PM: suspend exit
+success 1 -> 2
+
+## deep retry (2026-12-07 08:10)
+## retry 2026-12-07 08:2x (lane relaunched; earlier mem rows woke early on SMC USB-C_plug)
+== 2026-12-07T08:10:04+11:00 j713 host=j713-linux ip=10.1.1.192 if=wld0 mac=06:3a:e9:c8:48:ca rtc=rtc1
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+s2idle [deep]
+WoWLAN is enabled:
+ * wake up on magic packet
+pci_wakeup=enabled
+	SSID: WiFiOnNeoGoBrr
+	freq: 5745.0
+	signal: -59 dBm
+Enforcing
+-- mem control: rtcwake -d rtc1 -m mem -s 15 (success before=0) at 2026-12-07T08:10:05+11:00
+Running as unit: fnh-wol-mem-control-1796591405.service; invocation ID: 2d8b1afeed964946af6838f788cad5da
+ssh back: +0s after alarm+12s
+success=1 fail=0
+wakeup_irq=75 388714000.spmi:pmic@0:rtc
+1796591405.337887 j713 kernel: PM: suspend entry (deep)
+1796591421.602934 j713 kernel: ieee80211 phy0: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it
+1796591421.604782 j713 kernel: apple-sleep 380700000.sleep-controller: wake source: NUB.SPMI0.SW3
+1796591421.605297 j713 kernel: macsmc 38c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+1796591421.613727 j713 kernel: PM: resume devices took 0.088 seconds
+1796591421.613792 j713 kernel: PM: suspend exit
+success 0 -> 1
+-- mem test: rtcwake -d rtc1 -m mem -s 90 (success before=1) at 2026-12-07T08:10:47+11:00
+Running as unit: fnh-wol-mem-test-1796591447.service; invocation ID: 1e39446efe7c451a84ee32cd7a93e435
+magic sent at 2026-12-07T08:11:08+11:00 (1796591468.124826071) to 06:3a:e9:c8:48:ca via 10.1.1.192 + 10.1.1.255:9 (x3)
+ssh back: +72s after magic
+success=2 fail=0
+wakeup_irq=75 388714000.spmi:pmic@0:rtc
+1796591448.223501 j713 kernel: PM: suspend entry (deep)
+1796591539.610784 j713 kernel: apple-sleep 380700000.sleep-controller: wake source: NUB.SPMI0.SW3
+1796591539.611185 j713 kernel: macsmc 38c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+1796591539.620315 j713 kernel: PM: resume devices took 0.090 seconds
+1796591539.620386 j713 kernel: PM: suspend exit
+success 1 -> 2
+== end 2026-12-07T08:12:33+11:00
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+saved_entry=ff2dc8b6098d48e3bee7933f68d3f4c4-7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+next_entry=
+Enforcing
+failed=0
+	SSID: WiFiOnNeoGoBrr
+	freq: 5745.0
