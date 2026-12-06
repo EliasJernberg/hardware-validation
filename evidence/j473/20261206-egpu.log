@@ -1,0 +1,12 @@
+j473 (M2 mini) eGPU, 2026-12-06 23:15-23:25, Ryan hands-on. EG02 + GTX 1080 (GP104), hot-plugged, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+0001:03:00.0 VGA compatible controller [0300]: NVIDIA Corporation GP104 [GeForce GTX 1080] [10de:1b80] (rev a1)
+0001:03:00.1 Audio device [0403]: NVIDIA Corporation GP104 High Definition Audio Controller [10de:10f0] (rev a1)
+[  249.354628] [drm] Initialized nouveau 1.4.3 for 0001:03:00.0 on minor 2
+[  249.520291] nouveau 0001:03:00.0: [drm] fb1: nouveaudrmfb frame buffer device
+	deviceName         = NVIDIA GeForce GTX 1080 (NVK GP104)
+	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3)
+	deviceName         = Apple M2 (G14G B0)
+	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp
+OpenGL core profile renderer: NV134
+Outputs: nouveau DP-4 (MSI) + HDMI-A-2 (HD60 S) enabled; HD60 S capture shows desktop frame (media/screenshots/20261206-m2mini-egpu).
+Desktop: GNOME apps never show (spinner), MSI on nouveau DP blank = linux#4736 (same as k114s).
