@@ -1,0 +1,782 @@
+# 20261206-j413-native-ac-mixed: native macOS Low Power Mode on AC, GPU-only and mixed CPU+GPU (J413, linux#4383)
+
+- What: does macOS 27.2.1 Low Power Mode lower the J413 (M2 Air 13") GPU power or clock on AC, under a GPU-only load and under a mixed CPU+GPU load? This decides whether Linux Power Saver needs a GPU leg (linux#4383).
+- How: MAC-J413 owner-guarded Macintosh HD one-shot (aurora-bless --next; saved Aurora default unchanged; 18 min safety reboot; audio muted), work/swarm/MAC-J413/release-callback/native-power-window.sh start/measure/return. Workload = archived Metal executor kits/test/20261117-gpuperf/gpubench-mtl (sha 618514757c18...) render.heavy fill 2160p, queue depth 4, 24 s per phase. The mixed arm adds one busy loop per CPU. Phases Automatic -> Low Power -> Automatic. `powermetrics --samplers cpu_power,gpu_power,thermal -i 1000 -n 12`. Every pmset setting was compared before and after (pm-restored.log: match).
+- Result: summary.txt. GPU stays at 1398 MHz / ~10 W in every phase of both arms. No LPM CPU effect is resolvable on AC: the clock drifts down with temperature. Logs: native-gpu.log, native-mixed.log.
+- Returned: saved Linux 7.3.0-f5f6446c0265, Aura b19, boot_success=1, Enforcing, 0 failed, SGv2 active (saved-after.log).
+- private/: boot selector and pmset snapshots (machine config, not tainted; kept private by habit).
+- Used by: MAC-J413, linux#4383, hardware-validation j413 power-profiles. Tainted: no (our own measurements).
+
+J413 (Mac14,2) macOS 27.2.1 (26B131), AC Power, 2026-12-06 06:07-06:12 UTC. Medians of 12 x 1 s powermetrics samples per phase (range in brackets).
+Workload: archived Metal executor (sha 61851475...), render.heavy fill 2160p, queue depth 4; mixed arm adds one busy-loop per CPU (hw.ncpu=8).
+
+GPU-only            GPU power (mW)          GPU active MHz   CPU power (mW)   P-cluster MHz
+  Automatic (A)     9992 (9958-10182)       1398             1172             1091
+  Low Power         10052 (10014-10231)     1398             1172             1093
+  Automatic (B)     10076 (10029-10274)     1398             1187             1097
+Mixed CPU+GPU
+  Automatic (A)     10388 (10013-10610)     1398             13314            2451
+  Low Power         10521 (9860-10854)      1398             11421            2265
+  Automatic (B)     10568 (10286-10874)     1398             10278            2129
+
+Reading: Low Power Mode on AC leaves the GPU operating point untouched (1398 MHz, ~10 W) under both loads.
+The mixed-load CPU clock falls monotonically A -> LPM -> B (thermal drift on the fanless Air), so no CPU-cap effect
+from LPM is resolvable on AC here. With the 12-05 battery row (GPU 9.9-10.0 W, 1398 MHz in all three modes) native
+Low Power never limits the J413 GPU.
+## native-info
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Mac14,2
+Now drawing from 'AC Power'
+## native-gpu.log
+/Users/user/.cache/j413-native-power.aHRM42Ed/bin/gpubench-mtl: OK
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Mac14,2; AC Power; archived 2026-11-17 Metal executor; render.heavy fill/2160p, queue depth 4; load=gpu
+phase=automatic-a lowpowermode=0 utc=2026-12-06T06:07:21Z
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{"kind":"fill","res":"2160p"},"mode":"queue","depth":4,"warmup_ms":5000,"runs":1,"run_ms":24000,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1606.8559,"p5":1606.8559,"p95":1606.8559,"n":1,"samples":[1606.8559]},"latency_us":{"unit":"us","better":"lower","median":6388,"p5":6369,"p95":6413,"n":14936},"submit_cpu_us":{"unit":"us","better":"lower","median":9,"p5":5,"p95":13,"n":14936},"record_cpu_us":{"unit":"us","better":"lower","median":32,"p5":24,"p95":33,"n":14936},"gpix_s":{"unit":"Gpix/s","better":"higher","median":82.5901,"p5":82.5901,"p95":82.5901,"n":1,"samples":[82.5901]}},"counts":{"submits":14936},"status":"ok","primary":"us_per_submit"}
+*** Sampled system activity (Sun Dec  6 17:07:30 2026 +1100) (1004.08ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1149 MHz
+CPU Power: 1133 mW
+GPU Power: 9958 mW
+Combined Power (CPU + GPU + ANE): 11092 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:07:31 2026 +1100) (1004.39ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1092 MHz
+CPU Power: 1177 mW
+GPU Power: 9962 mW
+Combined Power (CPU + GPU + ANE): 11139 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:07:32 2026 +1100) (1004.15ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1094 MHz
+CPU Power: 1174 mW
+GPU Power: 9972 mW
+Combined Power (CPU + GPU + ANE): 11146 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:07:33 2026 +1100) (1004.28ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1101 MHz
+CPU Power: 1173 mW
+GPU Power: 10142 mW
+Combined Power (CPU + GPU + ANE): 11315 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:07:34 2026 +1100) (1004.27ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1093 MHz
+CPU Power: 1170 mW
+GPU Power: 9982 mW
+Combined Power (CPU + GPU + ANE): 11152 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:07:35 2026 +1100) (1004.20ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1094 MHz
+CPU Power: 1171 mW
+GPU Power: 9988 mW
+Combined Power (CPU + GPU + ANE): 11159 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:07:36 2026 +1100) (1004.28ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1090 MHz
+CPU Power: 1170 mW
+GPU Power: 9992 mW
+Combined Power (CPU + GPU + ANE): 11162 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:07:37 2026 +1100) (1004.22ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1091 MHz
+CPU Power: 1173 mW
+GPU Power: 10167 mW
+Combined Power (CPU + GPU + ANE): 11340 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:07:38 2026 +1100) (1004.31ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1090 MHz
+CPU Power: 1201 mW
+GPU Power: 10004 mW
+Combined Power (CPU + GPU + ANE): 11205 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:07:39 2026 +1100) (1004.29ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1090 MHz
+CPU Power: 1171 mW
+GPU Power: 10008 mW
+Combined Power (CPU + GPU + ANE): 11179 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:07:40 2026 +1100) (1004.23ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1089 MHz
+CPU Power: 1172 mW
+GPU Power: 10007 mW
+Combined Power (CPU + GPU + ANE): 11179 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:07:41 2026 +1100) (1004.26ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1090 MHz
+CPU Power: 1173 mW
+GPU Power: 10182 mW
+Combined Power (CPU + GPU + ANE): 11355 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+phase=low-power lowpowermode=1 utc=2026-12-06T06:08:05Z
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{"kind":"fill","res":"2160p"},"mode":"queue","depth":4,"warmup_ms":5000,"runs":1,"run_ms":24000,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1605.8883,"p5":1605.8883,"p95":1605.8883,"n":1,"samples":[1605.8883]},"latency_us":{"unit":"us","better":"lower","median":6387,"p5":6368,"p95":6413,"n":14945},"submit_cpu_us":{"unit":"us","better":"lower","median":9,"p5":3,"p95":13,"n":14945},"record_cpu_us":{"unit":"us","better":"lower","median":31,"p5":24,"p95":33,"n":14945},"gpix_s":{"unit":"Gpix/s","better":"higher","median":82.6399,"p5":82.6399,"p95":82.6399,"n":1,"samples":[82.6399]}},"counts":{"submits":14945},"status":"ok","primary":"us_per_submit"}
+*** Sampled system activity (Sun Dec  6 17:08:14 2026 +1100) (1004.00ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1152 MHz
+CPU Power: 1128 mW
+GPU Power: 10014 mW
+Combined Power (CPU + GPU + ANE): 11142 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:08:15 2026 +1100) (1004.32ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1092 MHz
+CPU Power: 1165 mW
+GPU Power: 10181 mW
+Combined Power (CPU + GPU + ANE): 11346 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:08:16 2026 +1100) (1004.21ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1089 MHz
+CPU Power: 1170 mW
+GPU Power: 10021 mW
+Combined Power (CPU + GPU + ANE): 11191 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:08:17 2026 +1100) (1004.28ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1094 MHz
+CPU Power: 1168 mW
+GPU Power: 10031 mW
+Combined Power (CPU + GPU + ANE): 11199 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:08:18 2026 +1100) (1004.20ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1094 MHz
+CPU Power: 1174 mW
+GPU Power: 10037 mW
+Combined Power (CPU + GPU + ANE): 11211 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:08:19 2026 +1100) (1004.21ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1093 MHz
+CPU Power: 1173 mW
+GPU Power: 10211 mW
+Combined Power (CPU + GPU + ANE): 11384 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:08:20 2026 +1100) (1004.22ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1094 MHz
+CPU Power: 1169 mW
+GPU Power: 10047 mW
+Combined Power (CPU + GPU + ANE): 11216 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:08:21 2026 +1100) (1004.23ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1093 MHz
+CPU Power: 1174 mW
+GPU Power: 10052 mW
+Combined Power (CPU + GPU + ANE): 11227 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:08:22 2026 +1100) (1004.22ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1092 MHz
+CPU Power: 1175 mW
+GPU Power: 10057 mW
+Combined Power (CPU + GPU + ANE): 11232 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:08:23 2026 +1100) (1004.25ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1094 MHz
+CPU Power: 1172 mW
+GPU Power: 10231 mW
+Combined Power (CPU + GPU + ANE): 11403 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:08:24 2026 +1100) (1004.11ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1090 MHz
+CPU Power: 1172 mW
+GPU Power: 10069 mW
+Combined Power (CPU + GPU + ANE): 11241 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:08:25 2026 +1100) (1004.15ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1097 MHz
+CPU Power: 1172 mW
+GPU Power: 10071 mW
+Combined Power (CPU + GPU + ANE): 11243 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+phase=automatic-b lowpowermode=0 utc=2026-12-06T06:08:49Z
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{"kind":"fill","res":"2160p"},"mode":"queue","depth":4,"warmup_ms":5000,"runs":1,"run_ms":24000,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1606.9635,"p5":1606.9635,"p95":1606.9635,"n":1,"samples":[1606.9635]},"latency_us":{"unit":"us","better":"lower","median":6390,"p5":6369,"p95":6425,"n":14935},"submit_cpu_us":{"unit":"us","better":"lower","median":7,"p5":2,"p95":12,"n":14935},"record_cpu_us":{"unit":"us","better":"lower","median":31,"p5":24,"p95":33,"n":14935},"gpix_s":{"unit":"Gpix/s","better":"higher","median":82.5846,"p5":82.5846,"p95":82.5846,"n":1,"samples":[82.5846]}},"counts":{"submits":14935},"status":"ok","primary":"us_per_submit"}
+*** Sampled system activity (Sun Dec  6 17:08:58 2026 +1100) (1004.08ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1162 MHz
+CPU Power: 1145 mW
+GPU Power: 10046 mW
+Combined Power (CPU + GPU + ANE): 11191 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:08:59 2026 +1100) (1004.26ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1096 MHz
+CPU Power: 1186 mW
+GPU Power: 10049 mW
+Combined Power (CPU + GPU + ANE): 11235 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:01 2026 +1100) (1004.26ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1094 MHz
+CPU Power: 1287 mW
+GPU Power: 10029 mW
+Combined Power (CPU + GPU + ANE): 11316 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:02 2026 +1100) (1004.30ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1097 MHz
+CPU Power: 1274 mW
+GPU Power: 10212 mW
+Combined Power (CPU + GPU + ANE): 11486 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:03 2026 +1100) (1004.20ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1097 MHz
+CPU Power: 1182 mW
+GPU Power: 10070 mW
+Combined Power (CPU + GPU + ANE): 11252 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:04 2026 +1100) (1004.17ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1099 MHz
+CPU Power: 1187 mW
+GPU Power: 10071 mW
+Combined Power (CPU + GPU + ANE): 11258 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:05 2026 +1100) (1004.16ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1093 MHz
+CPU Power: 1184 mW
+GPU Power: 10076 mW
+Combined Power (CPU + GPU + ANE): 11260 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:06 2026 +1100) (1004.26ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1094 MHz
+CPU Power: 1188 mW
+GPU Power: 10249 mW
+Combined Power (CPU + GPU + ANE): 11437 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:07 2026 +1100) (1004.28ms elapsed) ***
+E-Cluster HW active frequency: 2423 MHz
+P-Cluster HW active frequency: 1096 MHz
+CPU Power: 1212 mW
+GPU Power: 10087 mW
+Combined Power (CPU + GPU + ANE): 11299 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:08 2026 +1100) (1004.24ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1662 MHz
+CPU Power: 1192 mW
+GPU Power: 10094 mW
+Combined Power (CPU + GPU + ANE): 11286 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:09 2026 +1100) (1004.36ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1689 MHz
+CPU Power: 1187 mW
+GPU Power: 10100 mW
+Combined Power (CPU + GPU + ANE): 11287 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:10 2026 +1100) (1004.28ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 1691 MHz
+CPU Power: 1186 mW
+GPU Power: 10274 mW
+Combined Power (CPU + GPU + ANE): 11460 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+PM RESTORED: all power-source settings match; AC Power lowpowermode=0
+## native-mixed.log
+/Users/user/.cache/j413-native-power.aHRM42Ed/bin/gpubench-mtl: OK
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Mac14,2; AC Power; archived 2026-11-17 Metal executor; render.heavy fill/2160p, queue depth 4; load=mixed
+phase=automatic-a lowpowermode=0 utc=2026-12-06T06:09:44Z
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{"kind":"fill","res":"2160p"},"mode":"queue","depth":4,"warmup_ms":5000,"runs":1,"run_ms":24000,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1712.9398,"p5":1712.9398,"p95":1712.9398,"n":1,"samples":[1712.9398]},"latency_us":{"unit":"us","better":"lower","median":6406,"p5":4034,"p95":10190.5,"n":14011},"submit_cpu_us":{"unit":"us","better":"lower","median":8,"p5":2,"p95":10,"n":14011},"record_cpu_us":{"unit":"us","better":"lower","median":22,"p5":11,"p95":36,"n":14011},"gpix_s":{"unit":"Gpix/s","better":"higher","median":77.4752,"p5":77.4752,"p95":77.4752,"n":1,"samples":[77.4752]}},"counts":{"submits":14011},"status":"ok","primary":"us_per_submit"}
+*** Sampled system activity (Sun Dec  6 17:09:53 2026 +1100) (1004.53ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2665 MHz
+CPU Power: 15934 mW
+GPU Power: 10211 mW
+Combined Power (CPU + GPU + ANE): 26145 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1397 MHz
+GPU HW active residency:  99.32% (444 MHz: .07% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz:  99%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:54 2026 +1100) (1004.77ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2623 MHz
+CPU Power: 15433 mW
+GPU Power: 10013 mW
+Combined Power (CPU + GPU + ANE): 25447 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1397 MHz
+GPU HW active residency:  98.73% (444 MHz: .12% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz:  99%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:55 2026 +1100) (1004.74ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2578 MHz
+CPU Power: 14892 mW
+GPU Power: 10317 mW
+Combined Power (CPU + GPU + ANE): 25209 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.76% (444 MHz: .04% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:56 2026 +1100) (1004.70ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2555 MHz
+CPU Power: 14623 mW
+GPU Power: 10439 mW
+Combined Power (CPU + GPU + ANE): 25062 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1397 MHz
+GPU HW active residency:  99.17% (444 MHz: .09% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz:  99%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:57 2026 +1100) (1004.87ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2507 MHz
+CPU Power: 14010 mW
+GPU Power: 10312 mW
+Combined Power (CPU + GPU + ANE): 24322 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.75% (444 MHz: .03% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:58 2026 +1100) (1004.98ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2480 MHz
+CPU Power: 13675 mW
+GPU Power: 10388 mW
+Combined Power (CPU + GPU + ANE): 24063 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:09:59 2026 +1100) (1004.76ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2451 MHz
+CPU Power: 13314 mW
+GPU Power: 10610 mW
+Combined Power (CPU + GPU + ANE): 23923 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:00 2026 +1100) (1004.99ms elapsed) ***
+E-Cluster HW active frequency: 2423 MHz
+P-Cluster HW active frequency: 2429 MHz
+CPU Power: 13022 mW
+GPU Power: 10448 mW
+Combined Power (CPU + GPU + ANE): 23470 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:01 2026 +1100) (1005.12ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2408 MHz
+CPU Power: 12767 mW
+GPU Power: 10447 mW
+Combined Power (CPU + GPU + ANE): 23214 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.84% (444 MHz: .01% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:02 2026 +1100) (1004.95ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2391 MHz
+CPU Power: 12630 mW
+GPU Power: 10547 mW
+Combined Power (CPU + GPU + ANE): 23177 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:03 2026 +1100) (1005.00ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2365 MHz
+CPU Power: 12373 mW
+GPU Power: 10515 mW
+Combined Power (CPU + GPU + ANE): 22889 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.62% (444 MHz: .05% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:04 2026 +1100) (1004.83ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2351 MHz
+CPU Power: 12246 mW
+GPU Power: 10159 mW
+Combined Power (CPU + GPU + ANE): 22405 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1397 MHz
+GPU HW active residency:  99.50% (444 MHz: .08% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz:  99%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+phase=low-power lowpowermode=1 utc=2026-12-06T06:10:28Z
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{"kind":"fill","res":"2160p"},"mode":"queue","depth":4,"warmup_ms":5000,"runs":1,"run_ms":24000,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1659.292,"p5":1659.292,"p95":1659.292,"n":1,"samples":[1659.292]},"latency_us":{"unit":"us","better":"lower","median":6400,"p5":3590,"p95":10148,"n":14464},"submit_cpu_us":{"unit":"us","better":"lower","median":8,"p5":2,"p95":9,"n":14464},"record_cpu_us":{"unit":"us","better":"lower","median":21,"p5":11,"p95":27,"n":14464},"gpix_s":{"unit":"Gpix/s","better":"higher","median":79.9801,"p5":79.9801,"p95":79.9801,"n":1,"samples":[79.9801]}},"counts":{"submits":14464},"status":"ok","primary":"us_per_submit"}
+*** Sampled system activity (Sun Dec  6 17:10:37 2026 +1100) (1004.92ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2436 MHz
+CPU Power: 13175 mW
+GPU Power: 10617 mW
+Combined Power (CPU + GPU + ANE): 23792 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.72% (444 MHz: .05% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:38 2026 +1100) (1004.90ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2404 MHz
+CPU Power: 12793 mW
+GPU Power: 10550 mW
+Combined Power (CPU + GPU + ANE): 23344 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.76% (444 MHz: .02% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:39 2026 +1100) (1004.96ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2362 MHz
+CPU Power: 12372 mW
+GPU Power: 10521 mW
+Combined Power (CPU + GPU + ANE): 22893 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:40 2026 +1100) (1005.14ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2329 MHz
+CPU Power: 12037 mW
+GPU Power: 10659 mW
+Combined Power (CPU + GPU + ANE): 22696 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.86% (444 MHz: .03% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:41 2026 +1100) (1005.09ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2313 MHz
+CPU Power: 11897 mW
+GPU Power: 10327 mW
+Combined Power (CPU + GPU + ANE): 22225 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1397 MHz
+GPU HW active residency:  99.79% (444 MHz: .05% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:42 2026 +1100) (1004.91ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2293 MHz
+CPU Power: 11699 mW
+GPU Power: 10301 mW
+Combined Power (CPU + GPU + ANE): 22000 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1397 MHz
+GPU HW active residency:  99.55% (444 MHz: .07% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz:  99%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:43 2026 +1100) (1004.94ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2265 MHz
+CPU Power: 11421 mW
+GPU Power: 10708 mW
+Combined Power (CPU + GPU + ANE): 22129 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.91% (444 MHz: .01% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:44 2026 +1100) (1004.88ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2261 MHz
+CPU Power: 11393 mW
+GPU Power: 9860 mW
+Combined Power (CPU + GPU + ANE): 21253 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1396 MHz
+GPU HW active residency:  98.21% (444 MHz: .17% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz:  98%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:45 2026 +1100) (1005.14ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2248 MHz
+CPU Power: 11265 mW
+GPU Power: 10341 mW
+Combined Power (CPU + GPU + ANE): 21606 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1397 MHz
+GPU HW active residency:  99.43% (444 MHz: .06% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz:  99%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:46 2026 +1100) (1005.13ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2212 MHz
+CPU Power: 10906 mW
+GPU Power: 10689 mW
+Combined Power (CPU + GPU + ANE): 21595 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:47 2026 +1100) (1005.08ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2191 MHz
+CPU Power: 10749 mW
+GPU Power: 10854 mW
+Combined Power (CPU + GPU + ANE): 21603 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:10:48 2026 +1100) (1005.10ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2183 MHz
+CPU Power: 10689 mW
+GPU Power: 10283 mW
+Combined Power (CPU + GPU + ANE): 20971 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1397 MHz
+GPU HW active residency:  99.06% (444 MHz: .10% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz:  99%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+phase=automatic-b lowpowermode=0 utc=2026-12-06T06:11:12Z
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{"kind":"fill","res":"2160p"},"mode":"queue","depth":4,"warmup_ms":5000,"runs":1,"run_ms":24000,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1732.6018,"p5":1732.6018,"p95":1732.6018,"n":1,"samples":[1732.6018]},"latency_us":{"unit":"us","better":"lower","median":6411,"p5":3844,"p95":10285,"n":13852},"submit_cpu_us":{"unit":"us","better":"lower","median":8,"p5":2,"p95":11,"n":13852},"record_cpu_us":{"unit":"us","better":"lower","median":23,"p5":12,"p95":38,"n":13852},"gpix_s":{"unit":"Gpix/s","better":"higher","median":76.596,"p5":76.596,"p95":76.596,"n":1,"samples":[76.596]}},"counts":{"submits":13852},"status":"ok","primary":"us_per_submit"}
+*** Sampled system activity (Sun Dec  6 17:11:22 2026 +1100) (1004.89ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2315 MHz
+CPU Power: 11882 mW
+GPU Power: 10495 mW
+Combined Power (CPU + GPU + ANE): 22377 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:11:23 2026 +1100) (1005.06ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2277 MHz
+CPU Power: 11506 mW
+GPU Power: 10716 mW
+Combined Power (CPU + GPU + ANE): 22222 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.88% (444 MHz: .01% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:11:24 2026 +1100) (1005.26ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2245 MHz
+CPU Power: 11206 mW
+GPU Power: 10529 mW
+Combined Power (CPU + GPU + ANE): 21735 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.81% (444 MHz: .01% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:11:25 2026 +1100) (1005.21ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2213 MHz
+CPU Power: 10902 mW
+GPU Power: 10695 mW
+Combined Power (CPU + GPU + ANE): 21597 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.98% (444 MHz: .01% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:11:26 2026 +1100) (1005.24ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2213 MHz
+CPU Power: 10911 mW
+GPU Power: 10287 mW
+Combined Power (CPU + GPU + ANE): 21198 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1397 MHz
+GPU HW active residency:  98.85% (444 MHz: .14% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz:  99%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:11:27 2026 +1100) (1005.18ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2167 MHz
+CPU Power: 10566 mW
+GPU Power: 10608 mW
+Combined Power (CPU + GPU + ANE): 21174 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.96% (444 MHz: .01% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:11:28 2026 +1100) (1005.15ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2121 MHz
+CPU Power: 10211 mW
+GPU Power: 10695 mW
+Combined Power (CPU + GPU + ANE): 20906 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.66% (444 MHz: .03% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:11:29 2026 +1100) (1005.34ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2129 MHz
+CPU Power: 10278 mW
+GPU Power: 10504 mW
+Combined Power (CPU + GPU + ANE): 20782 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1397 MHz
+GPU HW active residency:  99.48% (444 MHz: .06% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz:  99%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:11:30 2026 +1100) (1005.23ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2099 MHz
+CPU Power: 10055 mW
+GPU Power: 10568 mW
+Combined Power (CPU + GPU + ANE): 20623 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.95% (444 MHz: .03% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:11:31 2026 +1100) (1005.48ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2096 MHz
+CPU Power: 10037 mW
+GPU Power: 10286 mW
+Combined Power (CPU + GPU + ANE): 20323 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1397 MHz
+GPU HW active residency:  99.37% (444 MHz: .09% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz:  99%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:11:32 2026 +1100) (1005.47ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2060 MHz
+CPU Power: 9781 mW
+GPU Power: 10874 mW
+Combined Power (CPU + GPU + ANE): 20656 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency:  99.86% (444 MHz: .01% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+*** Sampled system activity (Sun Dec  6 17:11:33 2026 +1100) (1005.17ms elapsed) ***
+E-Cluster HW active frequency: 2424 MHz
+P-Cluster HW active frequency: 2037 MHz
+CPU Power: 9585 mW
+GPU Power: 10733 mW
+Combined Power (CPU + GPU + ANE): 20318 mW
+Current pressure level: Nominal
+GPU HW active frequency: 1398 MHz
+GPU HW active residency: 100.00% (444 MHz:   0% 612 MHz:   0% 808 MHz:   0% 968 MHz:   0% 1110 MHz:   0% 1236 MHz:   0% 1338 MHz:   0% 1398 MHz: 100%)
+GPU SW requested state: (P1 :   0% P2 :   0% P3 :   0% P4 :   0% P5 :   0% P6 :   0% P7 :   0% P8 : 100%)
+PM RESTORED: all power-source settings match; AC Power lowpowermode=0
+## pm-restored
+callback_exit=0; full macOS power settings match
+## saved-after
+/boot/efi/m1n1/boot.bin: OK
+Saved and running 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, Aura 1.0.0b19, stub/system 27.2, boot_success=1, no pending boot/RTC, Enforcing, zero failed and SGv2 active.
