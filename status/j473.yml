@@ -439,10 +439,13 @@ features:
   wifi-6ghz:
     aura: 1.0.0b19
     by: MAC-J473
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f22bb87b6aff89166d1db36fcf41c4762d9994da/evidence/j473/20261205-stock-fixtures.log
-    kernel: 1675a62307d2
-    note: Stub 27.2. Advertised channel inventory has 59 6 GHz channels. No 6 GHz
-      BSS in the cached scan, and the approved AP was visible on 2437 and 5745 MHz.
-      Awaiting a 6 GHz fixture.
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-wifi-6ghz.log
+    issue: https://github.com/aurora-silicon/linux/issues/4673
+    kernel: f5f6446c0265
+    note: Stub 27.2. BCM4388 fw 23.10.1042 (ccode US/110) advertises the 6 GHz channels
+      and scans 2.4/5 GHz normally, but finds no 6 GHz BSS from the lab AP (hostapd
+      mt7925u, ch 5 5975 MHz, HE20, WPA3-SAE) in two runs, so the join fails. J616s
+      (same BCM4388 and kernel, next to the mini) joined the same AP. Firmware/CLM
+      6 GHz discovery vs range is open in linux#4673.
+    state: partial
