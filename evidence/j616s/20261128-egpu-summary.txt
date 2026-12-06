@@ -1,0 +1,15 @@
+j616s (M4 Pro) eGPU evidence summary, compiled 2026-12-06 by ORCH5 from traces/gpu/20261128-j616s-egpu (+ glfloor, pm)
+# 20261128-j616s-egpu: RX 7900 XTX over Thunderbolt 5 on the J616s (M4 Pro, T6040)
+What: first PCIe-tunnelled GPU on a T6040. AOOSTAR EG02 (Intel JHL9480 TB5) + Sapphire RX 7900 XTX on the J616s LEFT FRONT port (ACIO1 / usb4-pcie-tunnel-1).
+How: one-shot kernel 7.3.0-aurora-tbpcie1+ = aurora-silicon/linux main 844781f1 + linux#2069 (T6040 PCIe-C) + J616s DT b07c993b (== linux#3512 DTB) + linux#2301 (Gen4 cable word; thunderbolt modules rebuilt c100d0ae, signed, in the one-shot initramfs), fleet89 config, DTB via one-shot aura-try (boot-ctxr-tbpcie1.bin), grub next_entry + dead-man. Kit: kits/test/20261128-egpu-j616s (build.sh, trial.sh, row.sh, arm-j616s.sh, netcon.sh, fm-hdmi.sh). Userspace: stock Fedora 44 Mesa 26.2.7 prefix (+ F44 libxml2.so.2 and liblua-5.4 for Fedora 45) in /var/lib/aurora-test/tbpcie (kept on the J616s for the fleet eGPU matrix).
+Files:
+- 1-trial-boot-nodevice.txt: tunnels okay, no device (22:17).
+- dmesg-plug1.txt: plug WITHOUT #2301: cable word 0x13, no REMOTE broadcast, "SBX disconnected!", Dead End restart loop 3/3; enclosure on USB2 only.
+- plug2-boot.txt: WITH #2301: lane init 0x803, Gen4 training completed, TBT5 2x40 Gb/s, 7900 XTX enumerated.
+- row/: enum.txt (BARs, links), bind.txt, render.txt, glmark2-7900xtx.txt (7950), glmark2-m4pro.txt (15046), vkmark-7900xtx.txt (20954), vkmark-m4pro.txt (14115), tput.txt (SDMA GTT<->VRAM 48.2/49.6 Gb/s).
+- render-tput.txt, render-bench.txt, bind-summary.txt, dmesg-bound.txt.
+- journal-k-dmub.txt + dmub-errors-check.txt: DMUB wedge after stopping GDM (mutter released the eGPU outputs at 1732 s; "Error queueing DMUB command status=2").
+- journal-k-hdmi-run.txt, out/, FurMark_arm64/_furmark_log.txt, furmark-hdmi-summary.txt: clean run (amdgpu loaded after gdm stop), Weston HDMI-A-2, FurMark GL 150 s avg 338 FPS.
+- pics/: elgato-j616s-weston.png (Weston background via the card's HDMI), elgato-j616s-furmark.png (+ -30s.png), elgato-j616s-furmark.mp4 (50.0 s, HD60 S, sha256 cd26572737468cd8...).
+
+The one-shot kernel's parts are all merged since: linux#2069 (11-28), #3512 (11-28), #2301 (12-01). Needs a re-row on the default EDGE kernel.

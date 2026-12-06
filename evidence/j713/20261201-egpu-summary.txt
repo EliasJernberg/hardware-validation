@@ -1,0 +1,12 @@
+j713 (M4 Air) eGPU evidence summary, compiled 2026-12-06 by ORCH5 from traces/gpu/20261201-j713-egpu + 20261201-j713-egpu-gnome
+## Results (EGPU-M4AIR, 12-01 03:52-08:25 AEDT)
+- Enumeration: 1002:744c behind JHL9480 + Navi switch; TB4 40 Gb/s (2x20); tunnel DART 40c000000 AS 42, no PCI abort bits; BAR 256M (no large BAR, same on all hosts).
+- amdgpu binds on the default fleet85 cmdline. glmark2 16925 / vkmark 18674 (cpu8). SDMA plateau 23.75 Gb/s.
+- Display: default GNOME leaves the eGPU heads black (fbcon FB; pin -EINVAL + AR30 zero-copy fail, same as K114s). Direct KMS (weston) PASS on both heads (kms1/).
+- Soak 4 h PASS: 63 runs, 0 resets/timeouts/fw/faults/SError (soak1/).
+- pm_test=devices PASS and real s2idle (rtc1, 30 s) PASS, each with amdgpu 'S3 suspend aborted -> MODE1 reset' that recovered (pm/, pm-*-kernel.txt).
+- Software unplug/replug: after the two MODE1-reset cycles = SILENT J713 RESET right after `systemctl stop gdm` (self-recovered, no log); on a fresh boot the same replug PASS, enclosure link returns at 16GT/s x4, vkmark 19582 (pm2/, kmsg.txt).
+
+## Follow-up 09:47-10:23 (ORCH5 08:49 item 1: RADEON-STABILITY stack)
+- **What:** Before/after verification of GNOME 51.1 on J713 (M4 Air, T8132, `7.3.0-aurora-fleet91`) with EG02 (AMD Radeon RX 7900 XTX, `0001:05:00.0`, `card2`) driving two external monitors (`DP-6` 2560x1440@60, `HDMI-A-1` 1920x1080@60) using the signed Fedora 45 Testing (`testing-f45-20261130.2`) six-RPM cohort from `kits/test/20261201-j713-signed-gnome/` (`mesa-aurora 26.3.0-34` carrying `fedora
+- **Result:** PASS.
