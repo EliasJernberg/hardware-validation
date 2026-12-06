@@ -507,6 +507,15 @@ features:
       counts exact (60/60, 10/10, 20/20: the 12-04 duplicate-frame count came from
       the old ffmpeg harness). No apple-ave-mctf node on this SoC (MCTF per SoC: linux#4105)'
     state: working
+  wake-on-lan:
+    aura: 1.0.0b19
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/945b56ba4c8b1f0256fbd8f4ac7420106b215ab5/evidence/j413/20261206-mac-j413-wowlan.log
+    issue: https://github.com/aurora-silicon/linux/issues/4653
+    kernel: f5f6446c0265
+    note: WoWLAN magic packet wakes from s2idle (brcmf_pcie_intr); default deep powers
+      Wi-Fi off (D3hot->D0 inaccessible), no wake
+    state: partial
   wifi:
     aura: 1.0.0b19
     by: RyanTheTide
