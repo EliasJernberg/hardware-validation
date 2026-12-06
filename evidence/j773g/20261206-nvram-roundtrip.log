@@ -1,0 +1,37 @@
+# J773g (Apple Mac mini M4, T8132) NVRAM read/write/delete round-trip
+# Date: 2026-12-06
+# Host: minihw (J773g, stub 27.2, Aura 1.0.0b19)
+# Kernel: 7.3.0-j773g-w4248 (#1-main SMP PREEMPT_DYNAMIC)
+
+$ uname -a
+Linux alarm 7.3.0-j773g-w4248 #1-main SMP PREEMPT_DYNAMIC Thu Dec  3 00:00:00 UTC 2026 aarch64 GNU/Linux
+
+$ cat /proc/mtd
+dev:    size   erasesize  name
+mtd0: 00004000 00004000 "aura_stage2.log"
+mtd1: 00070000 00004000 "adt"
+mtd2: 00100000 00001000 "nvram"
+
+$ pacman -Q aurora-nvram
+aurora-nvram 0.4.4.aurora5-1
+
+$ asahi-nvram read | wc -l
+37
+
+$ asahi-nvram read system:boot-volume
+system:boot-volume=EF57347C-0000-AA11-AA11-00306543ECAC:D5BDA045-6D4E-4342-B914-142E278F9EA3:35EAD612-BDC2-46D8-823F-EE55C74DD897
+
+$ asahi-nvram write system:aurora-j773g-test=ok
+(rc=0)
+
+$ asahi-nvram read system:aurora-j773g-test
+system:aurora-j773g-test=ok
+
+$ asahi-nvram delete system:aurora-j773g-test
+(rc=0)
+
+$ asahi-nvram read system:aurora-j773g-test
+VariableNotFound
+
+$ asahi-nvram read | wc -l
+37
