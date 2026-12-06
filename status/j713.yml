@@ -455,16 +455,17 @@ features:
       sensor + enrolled right-index-finger cleanly'
     state: working
   usb:
-    aura: 1.0.0b19
+    aura: dev-fd476e2940db
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-usb-hostrole.log
-    issue: https://github.com/aurora-silicon/linux/issues/4400
-    kernel: 1675a62307d2
-    note: Stub 27.2. USB 2 gadget and 480 Mb/s host enumeration pass; on Mac-to-Mac
-      tether local DR_SWAP times out and PR_SWAP returns EBUSY; partner replug negotiates
-      host/source and registers 480 Mb/s and 10 Gb/s root hubs. SuperSpeed device
-      pending.
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/9f5ffded42e9d1a8e912c369842024a03713eb12/evidence/j713/20261207-usb-drswap-4400-fix.log
+    issue: https://github.com/aurora-silicon/linux/pull/4957
+    kernel: 5afe919c8cc7
+    note: 'Stub 27.2. USB 2 gadget and 480 Mb/s host enumeration pass; 480 Mb/s and
+      10 Gb/s root hubs register on host attach. Dual-role J413 tether capture proved
+      J713 SN201202x SWDF permanently wedges CMD1; fix PR adds apple,no-data-role-swap
+      on hpm0/hpm1 (verified on J713: -EOPNOTSUPP in 0.02 ms, CMD1=00000000, LOCK
+      OK, s2idle PASS). SuperSpeed device fixture still pending.'
     state: partial
   usb-pd:
     aura: 1.0.0b19
