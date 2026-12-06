@@ -1,0 +1,3 @@
+# J613 Linux #4943 mesh workgroup validation
+
+The [contributor's J613 report](https://github.com/aurora-silicon/linux/pull/4943) identifies Linux `9fcc185d3bfa4ede673196ba4f62ed54d2c255ab` on a 10-core G15G C0 MacBook Air (T8122, 26B123 firmware) with Borealis `c64d058f70`. The pre-change atomic sweep covered 52 configurations and 260 draws, reaching 128 active mesh workgroups when unconstrained. The trial kernel advertised 128 through the DRM parameter. The spilling mesh pipeline compiled and rendered exact RGBA values across the tested grid sizes, and a subsequent spill test passed after both s2idle and deep suspend. The report records zero GPU faults. The earlier zero-limit control refused the spilling pipeline.
