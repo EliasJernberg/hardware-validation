@@ -243,11 +243,13 @@ features:
   nvram:
     aura: 1.0.0b19-g647f1d5a
     by: satchlj
-    date: '2026-12-04'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
     kernel: 5bce6852512b
-    note: mtd0..3 present and asahi-nvram read returns 39 variables; write + reboot-to-macOS
-      round-trip pending hands
+    note: 'mtd0..3 present and asahi-nvram read returns 39 variables; write + reboot-to-macOS
+      round-trip pending hands. Separate Linux #4831 result at 12445097e1c8: 1 MiB
+      reads were bit-exact during concurrent access and after runtime resume, rebind,
+      s2idle and deep. The replacement 4292df86 changes the KUnit harness only. https://github.com/aurora-silicon/linux/pull/4831#issuecomment-7458183214'
     state: partial
   perf-pmu:
     aura: 1.0.0b19-g647f1d5a
