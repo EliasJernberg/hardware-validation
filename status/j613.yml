@@ -178,15 +178,16 @@ features:
       actuator bound
     state: working
   jpeg:
-    aura: 1.0.0b19-gdfe97a4b
+    aura: 1.0.0b19-80-g14c22a91
     by: satchlj
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276
-    issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: 6985e45a
-    note: both engines (/dev/video10 + /dev/video11) encode 720p NV12+NV16 Y 42.93
-      dB, jpg off-0, 0 faults; no hardware decode path (#4101)
-    state: partial
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j613/20261206-jpeg-enc-dec.md
+    kernel: f60af8d4def3
+    note: both apple-jpeg engines (299000000/299008000.jpeg, HWREV 0xf0008, linux#4409
+      merged) pass 24/24 V4L2 M2M encode+decode across 640x480..3840x2160 NV12/NV16/NV24
+      (sw vs hw decode MAE 0.0000 on 720p..4K, 0.0004 on 640x480), runtime PM autosuspend,
+      0 faults
+    state: working
   kbd-backlight:
     aura: 1.0.0b19-gdfe97a4b
     by: satchlj
