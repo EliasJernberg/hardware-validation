@@ -498,6 +498,16 @@ features:
       frames, 0 errors, 38.56 dB verified on buildbox ffmpeg); no MCTF pre-filter
       node on T8132 (linux#4105)
     state: partial
+  wake-on-lan:
+    aura: 1.0.0b19
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/12f9bda9a01de5fb25965c9202bc75cf40770d7f/evidence/j713/20261207-wake-on-lan.log
+    issue: https://github.com/aurora-silicon/linux/issues/4653
+    kernel: f5f6446c0265
+    note: 'WoWLAN magic packet wakes from s2idle (+2 s, brcmf_pcie_intr); default
+      deep sleeps without WoWLAN (brcmfmac: wakes only from suspend-to-idle), RTC
+      woke it'
+    state: partial
   wifi:
     date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-edge-c12070705-5afe919c.log
