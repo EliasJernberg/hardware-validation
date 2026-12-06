@@ -163,10 +163,14 @@ features:
     note: needs an external monitor with speakers attached and a listen or capture
     state: untested
   ext-display:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: no external monitor attached at sweep time; needs a USB-C/TB monitor (hands)
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-ext-display.log
+    issue: https://github.com/aurora-silicon/linux/issues/4682
+    kernel: f5f6446c0265
+    note: MSI 2560x1440 @ 240 Hz HDR (BT2020 12 bpc) shows; HDR too dark (#4682)
+    state: partial
   gpu:
     aura: 1.0.0b19
     date: '2026-12-05'
