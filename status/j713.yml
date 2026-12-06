@@ -497,14 +497,15 @@ features:
     state: working
   video-enc:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync-2.log
+    by: VENC-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-venc-parity-f5f6446c.log
     issue: https://github.com/aurora-silicon/linux/issues/4105
-    kernel: 1675a62307d2
-    note: AVE 1080p60 H.264 (60/60 frames, 0 errors, 35.51 dB) and HEVC Main (60/60
-      frames, 0 errors, 38.56 dB verified on buildbox ffmpeg); no MCTF pre-filter
-      node on T8132 (linux#4105)
+    kernel: f5f6446c0265
+    note: 'AVE T8132 on saved EDGE f5f6446c + Aurora ffmpeg/gst: 8/8 streams 0 decode
+      errors (H.264 Baseline 34.26 dB / High 35.13 dB / 4K 31.86 dB, HEVC Main 37.34
+      dB / Main10 35.03 dB / 4K 34.24 dB, ffmpeg H.264 33.97 dB & HEVC 35.91 dB).
+      Partial only because apple-ave-mctf node is not yet enabled on T8132 (linux#4105).'
     state: partial
   wake-on-lan:
     aura: 1.0.0b19

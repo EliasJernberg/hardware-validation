@@ -1,0 +1,21 @@
+Date: 2026-12-07
+Board: k114s (MacBook Pro 14" M5 Pro, T6050)
+Kernel: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (saved default EDGE, default cmdline, Enforcing)
+Aura: 1.0.0b19
+Userspace: ffmpeg-free-8.1.3-3.fc44.aurora1.aarch64, gstreamer1-plugins-good-1.28.9-1.fc44.aurora1.aarch64
+V4L2 nodes: /dev/video10 (apple-ave), /dev/video11 (apple-prores); apple-ave-mctf absent (linux#4105)
+Kernel health: serror=0 dartfault=0 oops=0
+
+AVE V4L2 encode sweep (8/8 streams, buildbox ffmpeg verified, 0 decode errors):
+  - gst-ave1-1080-nv12.h264 (H.264 Baseline 1080p, 60f): PSNR y:34.26 avg:35.51 dB
+  - gst-ave1-1080-nv12-high.h264 (H.264 High 1080p, 60f): PSNR y:35.13 avg:36.32 dB
+  - gst-ave1-2160-nv12.h264 (H.264 Baseline 4K, 10f): PSNR y:31.86 avg:33.29 dB
+  - gst-ave1-1080-nv12.h265 (HEVC Main 1080p, 60f): PSNR y:37.34 avg:38.56 dB
+  - gst-ave1-1080-p010-main10.h265 (HEVC Main 10 1080p, 20f): PSNR y:35.03 avg:36.30 dB
+  - gst-ave1-2160-nv12.h265 (HEVC Main 4K, 10f): PSNR y:34.24 avg:35.60 dB
+  - ff-1080-nv12.h264 (ffmpeg h264_v4l2m2m Main 1080p, 60f): PSNR y:33.97 avg:35.26 dB
+  - ff-1080-nv12.h265 (ffmpeg hevc_v4l2m2m Main 1080p, 60f): PSNR y:35.91 avg:37.18 dB
+
+ProRes V4L2 encode sweep (2/2 streams, buildbox ffmpeg verified, 0 decode errors):
+  - ff-1080-nv16-p3.mov (ffmpeg prores_v4l2m2m HQ 1080p): PSNR y:36.09 avg:38.25 dB
+  - gst-prores-1080-nv16.mov (GStreamer v4l2proresenc Proxy 1080p): PSNR y:31.32 avg:33.68 dB
