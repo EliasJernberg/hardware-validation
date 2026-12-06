@@ -495,12 +495,14 @@ features:
     state: working
   wake-on-lan:
     aura: 1.0.0b19
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/945b56ba4c8b1f0256fbd8f4ac7420106b215ab5/evidence/j413/20261206-mac-j413-wowlan.log
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/139faa1/evidence/j413/20261207-mac-j413-native-wowlan-macos.log
     issue: https://github.com/aurora-silicon/linux/issues/4653
     kernel: f5f6446c0265
-    note: WoWLAN magic packet wakes from s2idle (brcmf_pcie_intr); default deep powers
-      Wi-Fi off (D3hot->D0 inaccessible), no wake
+    note: 'Linux: WoWLAN wakes from s2idle only (deep powers Wi-Fi off). macOS 27.2.1
+      on this J413 wakes from Deep Idle on a magic packet at the same second via SMC
+      wake reason ''wifibt'' (2026-12-07 row), so deep WoWLAN is not a hardware limit;
+      Linux deep path fix tracked in #4653.'
     state: partial
   wifi:
     date: '2026-12-07'
