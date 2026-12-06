@@ -1,0 +1,191 @@
+# J615 6 GHz Wi-Fi join row, 2026-12-07 (FLEET-NOHANDS)
+
+What: J615 (M3 Air, BCM4388) discovers and joins the buildbox 6 GHz fixture AP (Aurora6G-Test, mt7925u hostapd, op_class 131
+ch 5 = 5975 MHz, HE20, WPA3-SAE H2E, PMF required, country AU), DHCP from the fixture, 20 pings to 192.168.66.1 bound to wld0.
+How: kits/test/20261207-fleet-nohands/wifi6g-row.sh run on the Mac via systemd-run (temporary NM profile, 300 s dead-man
+restoring the original lab-wifi profile), default EDGE 7.3.0-f5f6446c0265, no reboot. The fixture had been down since the
+buildbox reboot (07:54) and was restarted at 08:15 (and once more at 08:28).
+Result (j615-side.txt, 4 attempts):
+  08:25 seen in scan (5975 MHz, signal 57) but 4x ASSOC-REJECT status_code=16 -> NM "secrets required" (no join)
+  08:28 right after an AP restart: "network could not be found"
+  08:30 JOINED: HE-MCS 6 HE-NSS 2, DHCPACK 192.168.66.72 (fixture dnsmasq), 18/20 pings
+  08:32 JOINED: HE-MCS 6 HE-NSS 2, DHCPACK 192.168.66.72, 20/20 pings
+Original 5745 MHz lab-wifi connection restored after each attempt. Credentials and unrelated scan results omitted.
+Used by: hardware-validation j615/wifi-6ghz. Tainted: no.
+
+## Mac-side log (scan lines for other networks removed)
+##### attempt 6g-0825
+	freq: 5745.0
+	signal: -61 dBm
+-- scan
+	freq: 5745.0
+	signal: -57.00 dBm
+SSID                 CHAN  FREQ      SIGNAL  SECURITY  
+Aurora6G-Test        5     5975 MHz  57      WPA3      
+profile added
+-- up
+Passwords or encryption keys are required to access the wireless network 'Aurora6G-Test'.
+Warning: password for '802-11-wireless-security.psk' not given in 'passwd-file' and nmcli cannot ask without '--ask' option.
+Error: Connection activation failed: Secrets were required, but not provided
+Hint: use 'journalctl -xe NM_CONNECTION=7e1cfc99-c20e-40d8-8739-cf455d718267 + NM_DEVICE=wld0' to get more details.
+real	0m25.821s
+user	0m0.026s
+sys	0m0.005s
+	signal:  	-58 [-59, -57] dBm
+	signal avg:	-61 [-62, -60] dBm
+	tx bitrate:	400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2
+	rx bitrate:	270.0 MBit/s
+	connected time:	1 seconds
+-- ping fixture gateway (bound to wld0)
+--- 192.168.66.1 ping statistics ---
+20 packets transmitted, 0 received, 100% packet loss, time 5778ms
+country AU: DFS-ETSI
+	(2400 - 2483 @ 40), (N/A, 36), (N/A)
+	(5470 - 5600 @ 80), (N/A, 26), (0 ms), DFS
+	(5650 - 5730 @ 80), (N/A, 26), (0 ms), DFS
+== RESTORE 2026-12-06T21:26:35+00:00
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/7)
+Connection 'fnh-6g' (7e1cfc99-c20e-40d8-8739-cf455d718267) successfully deleted.
+	freq: 5745.0
+== END 2026-12-06T21:26:46+00:00
+##### attempt 6g-0828
+	freq: 5745.0
+	signal: -63 dBm
+-- scan
+	freq: 5745.0
+	signal: -57.00 dBm
+SSID                              CHAN  FREQ      SIGNAL  SECURITY  
+profile added
+-- up
+Error: Connection activation failed: The Wi-Fi network could not be found
+Hint: use 'journalctl -xe NM_CONNECTION=d13e4269-c376-4808-b587-1be26cc2696e + NM_DEVICE=wld0' to get more details.
+real	0m25.492s
+user	0m0.026s
+sys	0m0.007s
+	signal:  	-58 [-59, -57] dBm
+	signal avg:	-58 [-59, -57] dBm
+	tx bitrate:	400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2
+	rx bitrate:	270.0 MBit/s
+	connected time:	1 seconds
+-- ping fixture gateway (bound to wld0)
+--- 192.168.66.1 ping statistics ---
+20 packets transmitted, 0 received, 100% packet loss, time 5780ms
+country AU: DFS-ETSI
+	(2400 - 2483 @ 40), (N/A, 36), (N/A)
+	(5470 - 5600 @ 80), (N/A, 26), (0 ms), DFS
+	(5650 - 5730 @ 80), (N/A, 26), (0 ms), DFS
+== RESTORE 2026-12-06T21:29:26+00:00
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/10)
+Connection 'fnh-6g' (d13e4269-c376-4808-b587-1be26cc2696e) successfully deleted.
+	freq: 5745.0
+== END 2026-12-06T21:29:37+00:00
+##### attempt 6g-0830
+	freq: 5745.0
+	signal: -58 dBm
+-- scan
+	freq: 5745.0
+	signal: -57.00 dBm
+SSID                              CHAN  FREQ      SIGNAL  SECURITY  
+profile added
+-- up
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/11)
+real	0m7.501s
+user	0m0.025s
+sys	0m0.007s
+	signal:  	-67 [-68, -66] dBm
+	signal avg:	-67 [-67, -67] dBm
+	tx bitrate:	146.2 MBit/s HE-MCS 6 HE-NSS 2 HE-GI 1 HE-DCM 0
+	rx bitrate:	8.6 MBit/s
+	connected time:	9 seconds
+-- ping fixture gateway (bound to wld0)
+--- 192.168.66.1 ping statistics ---
+20 packets transmitted, 18 received, 10% packet loss, time 5729ms
+rtt min/avg/max/mdev = 5.187/18.914/134.940/28.420 ms
+country AU: DFS-ETSI
+	(2400 - 2483 @ 40), (N/A, 36), (N/A)
+	(5470 - 5600 @ 80), (N/A, 26), (0 ms), DFS
+	(5650 - 5730 @ 80), (N/A, 26), (0 ms), DFS
+== RESTORE 2026-12-06T21:30:55+00:00
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/12)
+Connection 'fnh-6g' (3addfcbd-4669-4ba1-b5a3-59c8de9a9244) successfully deleted.
+	freq: 5745.0
+== END 2026-12-06T21:31:04+00:00
+##### attempt 6g-0832
+	freq: 5745.0
+	signal: -63 dBm
+-- scan
+	freq: 5745.0
+	signal: -56.00 dBm
+BSS 28:94:01:c1:e7:66(on wld0)
+	freq: 5975.0
+	signal: -64.00 dBm
+SSID                              CHAN  FREQ      SIGNAL  SECURITY  
+Aurora6G-Test                     5     5975 MHz  60      WPA3      
+profile added
+-- up
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/13)
+real	0m15.508s
+user	0m0.023s
+sys	0m0.009s
+	signal:  	-69 [-73, -66] dBm
+	signal avg:	-69 [-72, -66] dBm
+	tx bitrate:	146.2 MBit/s HE-MCS 6 HE-NSS 2 HE-GI 1 HE-DCM 0
+	rx bitrate:	17.2 MBit/s
+	connected time:	5 seconds
+-- ping fixture gateway (bound to wld0)
+--- 192.168.66.1 ping statistics ---
+20 packets transmitted, 20 received, 0% packet loss, time 5716ms
+rtt min/avg/max/mdev = 2.804/27.079/310.316/65.192 ms, pipe 2
+country AU: DFS-ETSI
+	(2400 - 2483 @ 40), (N/A, 36), (N/A)
+	(5470 - 5600 @ 80), (N/A, 26), (0 ms), DFS
+	(5650 - 5730 @ 80), (N/A, 26), (0 ms), DFS
+== RESTORE 2026-12-06T21:33:02+00:00
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/14)
+Connection 'fnh-6g' (48b638be-55a5-4d77-b4d4-c2dc1bd4a63a) successfully deleted.
+	freq: 5745.0
+== END 2026-12-06T21:33:08+00:00
+##### supplicant 08:25-now
+Dec 06 21:25:57.805119 m3-mba wpa_supplicant[1465]: wld0: Trying to associate with SSID 'Aurora6G-Test'
+Dec 06 21:25:57.938636 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-ASSOC-REJECT bssid=28:94:01:c1:e7:66 status_code=16
+Dec 06 21:25:57.938742 m3-mba wpa_supplicant[1465]: wld0: Added BSSID 28:94:01:c1:e7:66 into ignore list, ignoring for 10 seconds
+Dec 06 21:26:01.010548 m3-mba wpa_supplicant[1465]: wld0: Removed BSSID 28:94:01:c1:e7:66 from ignore list (clear)
+Dec 06 21:26:01.010720 m3-mba wpa_supplicant[1465]: wld0: Trying to associate with SSID 'Aurora6G-Test'
+Dec 06 21:26:05.191123 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-ASSOC-REJECT bssid=28:94:01:c1:e7:66 status_code=16
+Dec 06 21:26:05.191296 m3-mba wpa_supplicant[1465]: wld0: Added BSSID 28:94:01:c1:e7:66 into ignore list, ignoring for 10 seconds
+Dec 06 21:26:08.559511 m3-mba wpa_supplicant[1465]: wld0: Removed BSSID 28:94:01:c1:e7:66 from ignore list (clear)
+Dec 06 21:26:08.559683 m3-mba wpa_supplicant[1465]: wld0: Trying to associate with SSID 'Aurora6G-Test'
+Dec 06 21:26:12.637841 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-ASSOC-REJECT bssid=28:94:01:c1:e7:66 status_code=16
+Dec 06 21:26:12.638027 m3-mba wpa_supplicant[1465]: wld0: Added BSSID 28:94:01:c1:e7:66 into ignore list, ignoring for 10 seconds
+Dec 06 21:26:16.563187 m3-mba wpa_supplicant[1465]: wld0: Removed BSSID 28:94:01:c1:e7:66 from ignore list (clear)
+Dec 06 21:26:16.563362 m3-mba wpa_supplicant[1465]: wld0: Trying to associate with SSID 'Aurora6G-Test'
+Dec 06 21:26:20.727182 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-ASSOC-REJECT bssid=28:94:01:c1:e7:66 status_code=16
+Dec 06 21:26:20.727311 m3-mba wpa_supplicant[1465]: wld0: Added BSSID 28:94:01:c1:e7:66 into ignore list, ignoring for 10 seconds
+Dec 06 21:26:20.727502 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-SSID-TEMP-DISABLED id=0 ssid="Aurora6G-Test" auth_failures=1 duration=10 reason=CONN_FAILED
+Dec 06 21:26:26.450481 m3-mba wpa_supplicant[1465]: wld0: Removed BSSID 28:94:01:c1:e7:66 from ignore list (clear)
+Dec 06 21:26:26.607293 m3-mba wpa_supplicant[1465]: wld0: Associated with d2:21:f9:43:59:ed
+Dec 06 21:26:41.562195 m3-mba wpa_supplicant[1465]: wld0: Associated with d2:21:f9:43:59:ed
+Dec 06 21:29:17.613602 m3-mba wpa_supplicant[1465]: wld0: Associated with d2:21:f9:43:59:ed
+Dec 06 21:29:32.573831 m3-mba wpa_supplicant[1465]: wld0: Associated with d2:21:f9:43:59:ed
+Dec 06 21:30:41.294989 m3-mba wpa_supplicant[1465]: wld0: Trying to associate with SSID 'Aurora6G-Test'
+Dec 06 21:30:41.519713 m3-mba wpa_supplicant[1465]: wld0: Associated with 28:94:01:c1:e7:66
+Dec 06 21:30:41.519796 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-CONNECTED - Connection to 28:94:01:c1:e7:66 completed [id=0 id_str=]
+Dec 06 21:30:55.907064 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-DISCONNECTED bssid=28:94:01:c1:e7:66 reason=3 locally_generated=1
+Dec 06 21:30:58.989421 m3-mba wpa_supplicant[1465]: wld0: Associated with d2:21:f9:43:59:ed
+Dec 06 21:32:37.665435 m3-mba wpa_supplicant[1465]: wld0: Trying to associate with SSID 'Aurora6G-Test'
+Dec 06 21:32:37.796366 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-ASSOC-REJECT bssid=28:94:01:c1:e7:66 status_code=16
+Dec 06 21:32:37.796468 m3-mba wpa_supplicant[1465]: wld0: Added BSSID 28:94:01:c1:e7:66 into ignore list, ignoring for 10 seconds
+Dec 06 21:32:40.725895 m3-mba wpa_supplicant[1465]: wld0: Removed BSSID 28:94:01:c1:e7:66 from ignore list (clear)
+Dec 06 21:32:40.726075 m3-mba wpa_supplicant[1465]: wld0: Trying to associate with SSID 'Aurora6G-Test'
+Dec 06 21:32:44.812438 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-ASSOC-REJECT bssid=28:94:01:c1:e7:66 status_code=16
+Dec 06 21:32:44.812611 m3-mba wpa_supplicant[1465]: wld0: Added BSSID 28:94:01:c1:e7:66 into ignore list, ignoring for 10 seconds
+Dec 06 21:32:48.087776 m3-mba wpa_supplicant[1465]: wld0: Removed BSSID 28:94:01:c1:e7:66 from ignore list (clear)
+Dec 06 21:32:48.087963 m3-mba wpa_supplicant[1465]: wld0: Trying to associate with SSID 'Aurora6G-Test'
+Dec 06 21:32:48.205938 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-ASSOC-REJECT bssid=28:94:01:c1:e7:66 status_code=16
+Dec 06 21:32:48.206107 m3-mba wpa_supplicant[1465]: wld0: Added BSSID 28:94:01:c1:e7:66 into ignore list, ignoring for 10 seconds
+Dec 06 21:32:52.173253 m3-mba wpa_supplicant[1465]: wld0: Removed BSSID 28:94:01:c1:e7:66 from ignore list (clear)
+Dec 06 21:32:52.173427 m3-mba wpa_supplicant[1465]: wld0: Trying to associate with SSID 'Aurora6G-Test'
+Dec 06 21:32:52.361162 m3-mba wpa_supplicant[1465]: wld0: Associated with 28:94:01:c1:e7:66
+Dec 06 21:32:52.361233 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-CONNECTED - Connection to 28:94:01:c1:e7:66 completed [id=0 id_str=]
+Dec 06 21:33:02.861883 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-DISCONNECTED bssid=28:94:01:c1:e7:66 reason=3 locally_generated=1
+Dec 06 21:33:03.098975 m3-mba wpa_supplicant[1465]: wld0: Associated with d2:21:f9:43:59:ed

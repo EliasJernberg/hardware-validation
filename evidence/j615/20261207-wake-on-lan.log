@@ -1,0 +1,73 @@
+# J615 Wake-on-LAN (WoWLAN magic packet) rows, default EDGE 7.3.0-f5f6446c0265 (saved default), aura 1.0.0b19, 2026-12-07 08:15 AEDT
+# Method as evidence/j713/20261207-wake-on-lan.log (control = 15 s PMU-RTC alarm; test = 90 s alarm, magic packets 20 s in).
+# s2idle WORKS: wakeup_irq brcmf_pcie_intr, woke ~20 s into a 90 s alarm. deep (default mem_sleep): brcmfmac 'WoWLAN wakes only from suspend-to-idle here', RTC woke it (linux#4653).
+# Every resume here took ~25.5 s: separate cs42l84 regcache bug (linux#4935), present this boot because of an earlier debugfs regmap read; not WoL.
+
+== 2026-12-07T08:15:56+11:00 j615 host=j615 ip=10.1.1.120 if=wld0 mac=76:f6:47:e9:de:f0 rtc=rtc1
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+s2idle [deep]
+WoWLAN is enabled:
+ * wake up on magic packet
+pci_wakeup=enabled
+	SSID: WiFiOnNeoGoBrr
+	freq: 5745.0
+	signal: -62 dBm
+Enforcing
+-- freeze control: rtcwake -d rtc1 -m freeze -s 15 (success before=0) at 2026-12-07T08:15:56+11:00
+Running as unit: fnh-wol-freeze-control-1796591756.service; invocation ID: 724be0df88d747fe8a0f1b87631edd29
+ssh back: +15s after alarm+12s
+success=1 fail=0
+wakeup_irq=75 2e4714000.spmi:pmic@e:rtc
+1796591757.107075 m3-mba kernel: PM: suspend entry (s2idle)
+1796591798.999179 m3-mba kernel: PM: resume devices took 25.569 seconds
+1796591798.999585 m3-mba kernel: WARNING: kernel/power/suspend_test.c:54 at suspend_test_finish+0x90/0xa0, CPU#3: rtcwake/87308
+1796591798.999735 m3-mba kernel: CPU: 3 UID: 0 PID: 87308 Comm: rtcwake Tainted: G S                  7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 PREEMPT(lazy) 
+1796591799.006643 m3-mba kernel: PM: suspend exit
+success 0 -> 1
+-- freeze test: rtcwake -d rtc1 -m freeze -s 90 (success before=1) at 2026-12-07T08:16:54+11:00
+Running as unit: fnh-wol-freeze-test-1796591814.service; invocation ID: fc5d99a75f1845e4a7e83cdb5b236854
+magic sent at 2026-12-07T08:17:14+11:00 (1796591834.522048380) to 76:f6:47:e9:de:f0 via 10.1.1.120 + 10.1.1.255:9 (x3)
+ssh back: +27s after magic
+success=2 fail=0
+wakeup_irq=165 brcmf_pcie_intr
+1796591814.545388 m3-mba kernel: PM: suspend entry (s2idle)
+1796591860.254140 m3-mba kernel: PM: resume devices took 25.575 seconds
+1796591860.254238 m3-mba kernel: WARNING: kernel/power/suspend_test.c:54 at suspend_test_finish+0x90/0xa0, CPU#1: rtcwake/87594
+1796591860.254370 m3-mba kernel: CPU: 1 UID: 0 PID: 87594 Comm: rtcwake Tainted: G S      W           7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 PREEMPT(lazy) 
+1796591860.257320 m3-mba kernel: PM: suspend exit
+success 1 -> 2
+-- mem control: rtcwake -d rtc1 -m mem -s 15 (success before=2) at 2026-12-07T08:17:55+11:00
+Running as unit: fnh-wol-mem-control-1796591875.service; invocation ID: 32da31a6715e4ad4ac5035ccc0031f3e
+ssh back: +23s after alarm+12s
+success=3 fail=0
+wakeup_irq=75 2e4714000.spmi:pmic@e:rtc
+1796591875.519202 m3-mba kernel: PM: suspend entry (deep)
+1796591917.226583 m3-mba kernel: ieee80211 phy0: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it
+1796591917.228554 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: wake source: NUB.SPMI0.SW3
+1796591917.228920 m3-mba kernel: macsmc 2ec400000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+1796591917.236475 m3-mba kernel: PM: resume devices took 25.480 seconds
+1796591917.236499 m3-mba kernel: WARNING: kernel/power/suspend_test.c:54 at suspend_test_finish+0x90/0xa0, CPU#3: rtcwake/87948
+1796591917.236564 m3-mba kernel: CPU: 3 UID: 0 PID: 87948 Comm: rtcwake Tainted: G S      W           7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 PREEMPT(lazy) 
+1796591917.237256 m3-mba kernel: PM: suspend exit
+success 2 -> 3
+-- mem test: rtcwake -d rtc1 -m mem -s 90 (success before=3) at 2026-12-07T08:18:58+11:00
+Running as unit: fnh-wol-mem-test-1796591938.service; invocation ID: c48ac020edc945ffad43b653fdb6dd10
+magic sent at 2026-12-07T08:19:19+11:00 (1796591959.316366690) to 76:f6:47:e9:de:f0 via 10.1.1.120 + 10.1.1.255:9 (x3)
+ssh back: +103s after magic
+success=4 fail=0
+wakeup_irq=75 2e4714000.spmi:pmic@e:rtc
+1796592056.247819 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: wake source: NUB.SPMI0.SW3
+1796592056.248330 m3-mba kernel: macsmc 2ec400000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+1796592056.258892 m3-mba kernel: PM: resume devices took 25.502 seconds
+1796592056.258912 m3-mba kernel: WARNING: kernel/power/suspend_test.c:54 at suspend_test_finish+0x90/0xa0, CPU#2: rtcwake/88531
+1796592056.258967 m3-mba kernel: CPU: 2 UID: 0 PID: 88531 Comm: rtcwake Tainted: G S      W           7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 PREEMPT(lazy) 
+1796592056.259421 m3-mba kernel: PM: suspend exit
+success 3 -> 4
+== end 2026-12-07T08:21:15+11:00
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+next_entry=
+Enforcing
+failed=0
+	SSID: WiFiOnNeoGoBrr
+	freq: 5745.0
