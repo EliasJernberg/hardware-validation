@@ -183,10 +183,10 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-platform.log
-    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
-    note: Published Edge f60af8d4 boot 998e3c4c passed all three native Vulkan render.light
-      sweeps at queue depth 4.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f13e38dc-deep-desktop.log
+    kernel: f13e38dc28df90b2e2a99468fdd7acd94990e415
+    note: Published Edge f13e38dc boot 1600833d passed all three native Vulkan render.light
+      sweeps at queue depth four after the deep attempts.
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
