@@ -153,10 +153,15 @@ features:
     note: EDGE cut c12061358-75868135
     state: working
   display-audio:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: needs an external monitor with speakers attached and a listen or capture
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-hdmi.log
+    issue: https://github.com/aurora-silicon/linux/issues/4702
+    kernel: f5f6446c0265
+    note: HDMI audio sink appears (named S90F) but the DMA config times out (-62)
+      and nothing plays (#4702)
+    state: broken
   ext-display:
     aura: 1.0.0b18
     by: RyanTheTide
