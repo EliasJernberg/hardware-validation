@@ -1,0 +1,6 @@
+j316s M1 Pro, kernel 7.3.0-f5f6446c0265, Apple EarPods, 2026-12-06
+15:43:39 RyanMBP-Fedora 7.3.0-f5f6446c0265-47515862135.1-aurora-edge waiting for headphones (wpctl)
+16:22:58 headphones detected on alsa_output.platform-sound.HiFi__Headphones__sink (default: alsa_output.platform-sound.HiFi__Headphones__sink)
+16:23:12 played L/R x3 on alsa_output.platform-sound.HiFi__Headphones__sink
+default sink switched to alsa_output.platform-sound.HiFi__Headphones__sink on plug ('Headphones')
+Ryan: left-only clip left, right-only clip right; inline volume up/down move the GNOME OSD
