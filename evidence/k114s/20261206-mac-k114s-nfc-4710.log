@@ -1,0 +1,28 @@
+K114s Stockholm NFC row for linux#4710 head 700eccf7 (DT-only), 2026-12-06 18:41 (MAC-K114S)
+kernel 7.3.0-f5f6446c0265 (saved), aura dev-413fbc9daf36 one-shot, default cmdline; only t6050-k114s.dtb swapped: e73474a7 (saved) -> cc8e5da1 (f5f6446c + #4710)
+HOOK kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge boot_id=96fa0a9f-0ae2-420f-b813-0b8cef2244e3
+dt_node=/proc/device-tree/soc/spmi@290914000 status=okay nfc_child=yes
+dt_nfc_compat=apple,stockholm-nci 
+== spmi devices
+0-0e driver=apple-spmi-nvmem of=pmic
+1-08 driver=sn201202x of=usb-pd
+1-0a driver=sn201202x of=usb-pd
+1-0c driver=sn201202x of=usb-pd
+2-0c driver=sn201202x of=usb-pd
+3-09 driver=apple-stockholm of=nfc
+spmi-0 driver= of=spmi
+spmi-1 driver= of=spmi
+spmi-2 driver= of=spmi
+spmi-3 driver= of=spmi
+== platform controller
+*spmi*290914000* driver=
+== kernel log
+[    7.116798] k114s kernel: apple-stockholm 3-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+== irqs
+ 105:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0  apple_spmi              2 Edge      macsmc-rtc
+ 166:          0          2          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0  apple_spmi            230 Edge      3-09
+ 167:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0  apple_spmi            227 Edge      3-09
+== gpio
+apple_stockholm        65536  0
+kunit                 114688  13 i2c_pasemi_core,phy_apple_atc,apple_stockholm,spi_apple,snd_soc_cs42l84,appledrm,apple_avd,of_kunit_helpers,apple_sep,drm_kunit_helpers,phy_apple_t6040_usb2,apple_ave,apple_isp
+RESULT bound=yes dev=3-09 identity_lines=1
