@@ -1,0 +1,9 @@
+2026-12-06 11:38 AEDT. J616s MacBook Pro 16-inch M4 Pro.
+Published Edge 7.3.0-f60af8d4def3-47577713885.1-aurora-edge, source f60af8d4def343a431f79c2c8cc770c4389e7ace, Aura 1.0.0b19 and platform firmware 26.6.2.
+Trial boot 8d5b413a-0cc0-4a70-aa97-69977bfa3292 used the matching plain and tether DTBs with the saved default command line. The nine public assets matched the signed archive. SELinux Enforcing and zero failed units.
+
+The Apple ISP delivered all 12 requested 1920x1080 NV12 frames. Lens-shading preparation from the module NVM preceded tuning upload in the same stream, with zero scoped ISP errors. Scoped debug flags were restored. Camera frames were discarded.
+The signed Apple AVE encoder returned empty LAST CAPTURE buffers for H.264 and HEVC. Both had bytesused=0, timestamp 0.000000, field 1 and stale_flags=0. Scoped AVE errors were zero, and the temporary encoder fixture was verified absent. MCTF was absent from live device-tree and V4L2 inventories. Video encode remains partial under Linux #4105.
+Read-only fixtures showed HDMI and DP disconnected, no SD device, MagSafe offline and the existing USB4 peer present.
+
+Restored signed saved Nightly .2 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, Aura 1.0.0b19, boot 3a11027c-0108-4ce9-b053-2d306d74789f. Both original Stage 2 hashes and saved GRUB matched, next entry empty, trial files removed. GDM, SpeakerGuard v2 and USB4 present, SELinux Enforcing, zero failed units and five zero Btrfs counters. Released J616s at 11:39:40.
