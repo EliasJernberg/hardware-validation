@@ -1,0 +1,5 @@
+j615 (M3 MacBook Air) headphones, 2026-12-06 23:2x, Ryan hands-on
+kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, speakerguardd-v2 alpha.2-0.69 (5144ca72), wireplumber 0.5.19
+Ryan: playback through the 3.5 mm jack works, but plugging in did NOT auto-switch output; had to pick Headphones manually.
+Sink priorities: Headphones 1100, sgv2.voicing 1000, sgv2.spatial 900 (same as j413, which auto-switched).
+WirePlumber default-nodes keeps a stale Bluetooth sink (bluez_output 18_E6_71...) as configured.sink.0 on j615 only.
