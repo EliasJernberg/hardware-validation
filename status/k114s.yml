@@ -301,12 +301,12 @@ features:
     state: working
   magsafe:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-ports.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. MagSafe USB-PD controller has no partner, AC is over USB-C. Needs
-      MagSafe attachment and LED check.
-    state: untested
+    by: RyanTheTide
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-magsafe.log
+    kernel: f5f6446c0265
+    note: MagSafe 3 PD contract on tipd 1-08, AC online (battery full)
+    state: working
   mic-lid-disconnect:
     by: RyanTheTide
     date: '2026-12-05'
