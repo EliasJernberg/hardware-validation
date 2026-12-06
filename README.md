@@ -16,22 +16,22 @@ Hardware: [Chips](Chips.md) · [GPUs](GPUs.md) · [Boards](Boards/README.md) (ev
 
 | Series | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
 |---|---|---|---|---|---|---|---|
-| [M1](Series/M1.md) | 11 | `█░░░░░░░░░` 9% | 49 | 4 | 1 | 503 | 1 |
+| [M1](Series/M1.md) | 11 | `█░░░░░░░░░` 9% | 50 | 4 | 1 | 502 | 1 |
 | [M2](Series/M2.md) | 12 | `█░░░░░░░░░` 12% | 75 | 9 | 1 | 550 | 2 |
 | [M3](Series/M3.md) | 12 | `██░░░░░░░░` 20% | 140 | 44 | 18 | 499 | 0 |
-| [M4](Series/M4.md) | 12 | `██░░░░░░░░` 19% | 131 | 19 | 6 | 541 | 1 |
+| [M4](Series/M4.md) | 12 | `██░░░░░░░░` 19% | 133 | 20 | 6 | 538 | 1 |
 | [M5](Series/M5.md) | 14 | `█░░░░░░░░░` 11% | 102 | 35 | 7 | 775 | 0 |
-| [M6](Series/M6.md) | 3 | `░░░░░░░░░░` 1% | 1 | 0 | 0 | 177 | 0 |
+| [M6](Series/M6.md) | 3 | `░░░░░░░░░░` 1% | 1 | 2 | 0 | 175 | 0 |
 | [A18 Pro](Series/A18-Pro.md) | 1 | `██████████` 96% | 46 | 1 | 0 | 1 | 0 |
 | [DTK](Series/DTK.md) | 1 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 0 | 0 |
-| **All** | 66 | `█░░░░░░░░░` 15% | 544 | 112 | 33 | 3046 | 4 |
+| **All** | 66 | `█░░░░░░░░░` 15% | 547 | 115 | 33 | 3040 | 4 |
 
 ## Platform tracker
 
 | Platform | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |
 |---|---|---|---|---|---|---|---|
-| [MacBook Air](Platform/MacBook-Air.md) | 9 | `███░░░░░░░` 32% | 158 | 35 | 2 | 303 | 0 |
-| [MacBook Pro](Platform/MacBook-Pro.md) | 32 | `█░░░░░░░░░` 12% | 240 | 70 | 28 | 1710 | 1 |
+| [MacBook Air](Platform/MacBook-Air.md) | 9 | `███░░░░░░░` 32% | 159 | 35 | 2 | 302 | 0 |
+| [MacBook Pro](Platform/MacBook-Pro.md) | 32 | `█░░░░░░░░░` 12% | 242 | 73 | 28 | 1705 | 1 |
 | [MacBook Neo](Platform/MacBook-Neo.md) | 1 | `██████████` 96% | 46 | 1 | 0 | 1 | 0 |
 | [iMac](Platform/iMac.md) | 7 | `░░░░░░░░░░` 0% | 0 | 0 | 0 | 350 | 0 |
 | [Mac mini](Platform/Mac-mini.md) | 7 | `██░░░░░░░░` 20% | 67 | 6 | 3 | 263 | 3 |
