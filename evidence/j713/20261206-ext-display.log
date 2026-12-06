@@ -1,4 +1,4 @@
 j713 M4 Air, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, MSI over USB-C DP, 2026-12-06 15:5x
 DP-1 2560x1440 @ 240 Hz, colorspace BT2020_RGB, max_requested_bpc 12 (HDR on)
-Ryan: picture shows; HDR too dark (linux#4682; opposite of K114s #4475)
+Ryan: picture shows; HDR over-exposed when brightness is up (linux#4682 = same as K114s #4475; first report "too dark" was low brightness)
 DP audio: 440 Hz tone played to alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink captured on the MSI line out at the buildbox line in, 440 Hz band -59.7 dB vs 1 kHz control -84.3 dB (+25 dB)
