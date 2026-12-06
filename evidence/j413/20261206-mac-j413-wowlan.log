@@ -1,0 +1,99 @@
+# 20261206-j413-wowlan: Wake-on-LAN (Wi-Fi WoWLAN magic packet) on J413 (M2 Air 13", T8112)
+
+- What: does a WoWLAN magic packet wake the J413 from s2idle and from deep (S2R)? With a no-packet control for each mode.
+- Board: J413, saved default kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (aurora-edge-20261205-1300), Aura 1.0.0b19, stub/system 27.2, default cmdline, Enforcing, on AC. Wi-Fi BCM4387 (brcmfmac), associated to the lab AP, 10.1.1.230.
+- How: `iw phy wowlan enable magic-packet` (already enabled), `systemd-run rtcwake -d rtc1 -m freeze|mem -s N` as fallback alarm, magic packet from the buildbox (work/swarm/tools/wol-send.py: UDP 9+7, unicast + 10.1.1.255) ~26-30 s after entry. Wake time from kernel `PM: suspend entry/exit` and /sys/power/pm_wakeup_irq.
+- Results:
+  - s2idle + packet: entry 13:10:55.93, packet ~13:11:21, exit 13:11:21.94, pm_wakeup_irq 186 = brcmf_pcie_intr. WAKES. (s2idle.log)
+  - s2idle control (no packet, 75 s alarm): entry 13:11:40.24, exit 13:12:57.39, irq 71 = apple-pmu-rtc. (rows2.log)
+  - deep + packet: entry 13:12:58.10, packet 13:13:28, exit 13:15:31.19 = the 150 s RTC alarm, irq 71. NO WAKE.
+  - deep control: entry 13:15:36.51, exit 13:16:54.09 (alarm), irq 71.
+  - Cause visible in kernel-13h10-13h17.log: after each deep resume `brcmfmac 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible` and a full firmware reload/reprobe (wiphy phy0 -> phy2). The Wi-Fi chip is powered off in deep, so WoWLAN cannot fire. mem_sleep default is `deep`, so a lid-close suspend does not wake on LAN.
+- Verdict: wake-on-lan PARTIAL (works from s2idle, not from default deep).
+- Note: the brcmfmac firmware answers ping while the host is in s2idle (ping at +25 s answered), so ping is not a liveness test.
+- Used by: MAC-J413, hardware-validation j413 wake-on-lan. Tainted: no.
+Running as unit: wolrow-s2idle.service; invocation ID: 124a49c0f561401f81fff35098c177d0
+s2idle: STILL UP at +25 (not suspended?)
+sent ee:3e:4e:6c:98:a4 ['10.1.1.230', '10.1.1.255']
+s2idle: sent at +26s, ping back at +26s (fallback alarm at +150s)
+Dec 06 13:10:55 j413 kernel: PM: suspend entry (s2idle)
+Dec 06 13:11:21 j413 kernel: PM: suspend devices took 0.506 seconds
+Dec 06 13:11:21 j413 kernel: PM: suspend exit
+186
+0
+Unit wolrow-s2idle.service could not be found.
+## control + deep rows
+Running as unit: wolrow-ctrl-s2idle.service; invocation ID: 921e509485914e2fb88d6f0a0b0a5e3b
+ctrl-s2idle start 13:11:40
+ctrl-s2idle ssh back 13:12:57
+[ 6977.113592] PM: suspend entry (s2idle)
+[ 6978.088725] PM: resume devices took 0.382 seconds
+[ 6978.095384] PM: suspend exit
+Dec 06 13:10:55.926349 j413 kernel: PM: suspend entry (s2idle)
+Dec 06 13:11:21.936968 j413 kernel: PM: suspend exit
+Dec 06 13:11:40.240677 j413 kernel: PM: suspend entry (s2idle)
+Dec 06 13:12:57.394809 j413 kernel: PM: suspend exit
+wakeirq=71
+Running as unit: wolrow-deep-wol.service; invocation ID: 2d7936df0b924d89bb094409f19c4052
+deep-wol start 13:12:58
+sent ee:3e:4e:6c:98:a4 ['10.1.1.230', '10.1.1.255']
+deep-wol magic sent 13:13:28
+deep-wol ssh back 13:15:35
+[ 6978.804947] PM: suspend entry (deep)
+[ 6980.176714] PM: resume devices took 0.716 seconds
+[ 6980.188350] PM: suspend exit
+Dec 06 13:12:57.394809 j413 kernel: PM: suspend exit
+Dec 06 13:12:58.101666 j413 kernel: PM: suspend entry (deep)
+Dec 06 13:15:31.185478 j413 kernel: PM: suspend exit
+wakeirq=71
+Running as unit: wolrow-ctrl-deep.service; invocation ID: 47538d865cb04e48a48cee4e19b4154d
+ctrl-deep start 13:15:36
+ctrl-deep ssh back 13:16:58
+[ 6985.570300] PM: suspend entry (deep)
+[ 6986.957288] PM: resume devices took 0.711 seconds
+[ 6986.974092] PM: suspend exit
+Dec 06 13:15:31.185478 j413 kernel: PM: suspend exit
+Dec 06 13:15:36.510794 aurora kernel: PM: suspend entry (deep)
+Dec 06 13:16:54.087205 aurora kernel: PM: suspend exit
+wakeirq=71
+## kernel log 13:10-13:17
+Dec 06 13:10:55.926349 j413 kernel: PM: suspend entry (s2idle)
+Dec 06 13:11:21.927406 j413 kernel: PM: suspend devices took 0.506 seconds
+Dec 06 13:11:21.936968 j413 kernel: PM: suspend exit
+Dec 06 13:11:40.240677 j413 kernel: PM: suspend entry (s2idle)
+Dec 06 13:12:57.389961 j413 kernel: PM: suspend devices took 0.540 seconds
+Dec 06 13:12:57.394809 j413 kernel: PM: suspend exit
+Dec 06 13:12:58.101666 j413 kernel: PM: suspend entry (deep)
+Dec 06 13:15:31.125162 j413 kernel: ieee80211 phy0: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it
+Dec 06 13:15:31.153436 j413 kernel: PM: suspend devices took 0.568 seconds
+Dec 06 13:15:31.159298 j413 kernel: pcie-apple 690000000.pcie: S2R: /soc/pcie@690000000/pci@0,0 lost its link, setting it up again
+Dec 06 13:15:31.160534 j413 kernel: hci_bcm4377 0000:01:00.1: Unable to change power state from D3hot to D0, device inaccessible
+Dec 06 13:15:31.161472 j413 kernel: brcmfmac 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
+Dec 06 13:15:31.182762 j413 kernel: pcie-apple 690000000.pcie: S2R: /soc/pcie@690000000/pci@0,0 link back, PWREN and PERST# cycled as at probe
+Dec 06 13:15:31.183032 j413 kernel: pcieport 0000:00:00.0: S2R: bridge configuration restored (buses 0x010100, command 0x406)
+Dec 06 13:15:31.183364 j413 kernel: brcmfmac 0000:01:00.0: S2R: L1.2 off on the link set up again
+Dec 06 13:15:31.184176 j413 kernel: brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac4387c2-pcie for chip BCM4387/7
+Dec 06 13:15:31.185478 j413 kernel: PM: suspend exit
+Dec 06 13:15:31.901819 aurora kernel: brcmfmac 0000:01:00.0: using bidirectional receive DMA
+Dec 06 13:15:31.989827 aurora kernel: brcmfmac: brcmf_c_process_txcap_blob: TxCap blob found, loading
+Dec 06 13:15:31.991812 aurora kernel: brcmfmac: brcmf_c_process_cal_blob: Calibration blob provided by platform, loading
+Dec 06 13:15:32.010815 aurora kernel: brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4387/7 wl0: Aug 11 2026 16:07:12 version 20.10.1215.0.8.7.211 FWID 01-46bb1917
+Dec 06 13:15:32.201805 aurora kernel: brcmfmac: brcmf_cfg80211_update_country: country AU set in firmware (AU rev 0)
+Dec 06 13:15:32.424809 aurora kernel: brcmfmac 0000:01:00.0 wld0: renamed from wlan0
+Dec 06 13:15:34.769820 aurora kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
+Dec 06 13:15:36.510794 aurora kernel: PM: suspend entry (deep)
+Dec 06 13:16:54.072810 aurora kernel: PM: suspend devices took 0.589 seconds
+Dec 06 13:16:54.074740 aurora kernel: pcie-apple 690000000.pcie: S2R: /soc/pcie@690000000/pci@0,0 lost its link, setting it up again
+Dec 06 13:16:54.074854 aurora kernel: brcmfmac 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
+Dec 06 13:16:54.075064 aurora kernel: hci_bcm4377 0000:01:00.1: Unable to change power state from D3hot to D0, device inaccessible
+Dec 06 13:16:54.085821 aurora kernel: pcie-apple 690000000.pcie: S2R: /soc/pcie@690000000/pci@0,0 link back, PWREN and PERST# cycled as at probe
+Dec 06 13:16:54.085951 aurora kernel: pcieport 0000:00:00.0: S2R: bridge configuration restored (buses 0x010100, command 0x406)
+Dec 06 13:16:54.086573 aurora kernel: brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac4387c2-pcie for chip BCM4387/7
+Dec 06 13:16:54.087205 aurora kernel: PM: suspend exit
+Dec 06 13:16:54.841066 aurora kernel: brcmfmac 0000:01:00.0: using bidirectional receive DMA
+Dec 06 13:16:54.929064 aurora kernel: brcmfmac: brcmf_c_process_txcap_blob: TxCap blob found, loading
+Dec 06 13:16:54.932071 aurora kernel: brcmfmac: brcmf_c_process_cal_blob: Calibration blob provided by platform, loading
+Dec 06 13:16:54.951069 aurora kernel: brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4387/7 wl0: Aug 11 2026 16:07:12 version 20.10.1215.0.8.7.211 FWID 01-46bb1917
+Dec 06 13:16:55.142139 aurora kernel: brcmfmac: brcmf_cfg80211_update_country: country AU set in firmware (AU rev 0)
+Dec 06 13:16:55.356075 aurora kernel: brcmfmac 0000:01:00.0 wld0: renamed from wlan0
+Dec 06 13:16:57.713066 aurora kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
