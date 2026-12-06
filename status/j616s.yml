@@ -66,11 +66,11 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-078b889f-deep.log
-    kernel: 078b889fe0b2060d21d1af95bccd7807032b7329
-    note: Signed published Edge 078b889f boot d39b2d8f used both matching J616s DTBs
-      and the saved command line. Signed saved Nightly .2 returned on ed1f0915, both
-      Stage 2 hashes matched, and the one-shot staging was removed.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-nightly-d4fdb3a0-deep.log
+    kernel: d4fdb3a0070e0c92de2653ac320fd25222bb1380
+    note: Signed rolling Nightly d4fdb3a0 boot dca7760f used both matching J616s DTBs
+      and the saved command line. Signed saved Nightly .2 returned on 32a0b562, both
+      Stage 2 hashes matched and the one-shot trial files were removed.
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
