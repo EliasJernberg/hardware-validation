@@ -1,0 +1,61 @@
+# 20261206-j613-wowlan: Wake-on-LAN (Wi-Fi WoWLAN magic packet) on J613 (M3 Air 13", T8122)
+
+- What: controlled A/B test of Wi-Fi WoWLAN magic-packet wake from `s2idle` and default `deep` (S2R), with a no-packet `s2idle` control.
+- Board: J613 (`Apple MacBook Air (13-inch, M3, 2024)`, `T8122`), OS + System FW 27.2 (`mBoot-20457.41.3`), on AC.
+- Build: matched kernel + DTB `7.3.0-5afe919c8cc7-47676140564.1-aurora-edge` (`linux` `5afe919c8cc7d3a3a66401192c1545e1a6acba3c`, includes `4d2d6df94407` adding `wakeup-source;` on `wifi0`), Stage 2 `aura dev-fd476e2940db` (`fd476e2940dbeb4ee5bbfd2db7b12f9bd36770c4`).
+- Wi-Fi: `BCM4388/4` (`brcmfmac`), associated on 5 GHz (`5785 MHz`, 40 MHz), `/sys/class/net/wlan0/device/of_node/wakeup-source` present, `iw phy0 wowlan show` reports `wake up on magic packet` enabled.
+- Method: `rtcwake -d /dev/rtc1 -m mem -s N` with `/sys/power/mem_sleep` set to `s2idle` or `deep`. Magic packets (3x UDP:9; unicast for `s2idle`, unicast + subnet broadcast for `deep`) sent from a peer on the same L2 subnet after ARP refresh. Wake source verified via `/sys/power/pm_wakeup_irq`, `/proc/interrupts`, `suspend_stats`, and kernel `dmesg`.
+
+## Results (single boot, `suspend_stats/success` 0 -> 4, `fail=0`, 0 kernel faults, 0 failed units)
+
+1. **`s2idle` control (no packet, 15 s `/dev/rtc1` alarm):**
+   - `T_ENTER=2026-12-06T20:31:41.671Z`, `T_WAKE=2026-12-06T20:31:57.650Z` (`elapsed_s=15.853 s`)
+   - `pm_wakeup_irq=75` (`2e4714000.spmi:pmic@e:rtc`, IRQ 75 count `0 -> 1`)
+   - `suspend_stats`: `success 0 -> 1, fail=0`; 5 GHz link intact.
+
+2. **`s2idle` + magic packet #1 (22 s `/dev/rtc1` fallback, unicast UDP:9 packet at `2026-12-06T20:32:19.338Z`):**
+   - `T_ENTER=2026-12-06T20:32:10.246Z`, `T_WAKE=2026-12-06T20:32:19.754Z` (`elapsed_s=9.508 s`, `+0.415 s` after packet, ~13.5 s before RTC fallback)
+   - `pm_wakeup_irq=218` (`PCI-MSI-0000:01:00.0`, `brcmf_pcie_intr`); RTC IRQ 75 unchanged (`1`)
+   - `suspend_stats`: `success 1 -> 2, fail=0`; 5 GHz link intact. WAKES.
+
+3. **`s2idle` + magic packet #2 (22 s `/dev/rtc1` fallback, unicast UDP:9 packet at `2026-12-06T20:32:49.752Z`):**
+   - `T_ENTER=2026-12-06T20:32:40.331Z`, `T_WAKE=2026-12-06T20:32:49.862Z` (`elapsed_s=9.532 s`, `+0.110 s` after packet, ~13.5 s before RTC fallback)
+   - `pm_wakeup_irq=218` (`PCI-MSI-0000:01:00.0`, `brcmf_pcie_intr`); RTC IRQ 75 unchanged (`1`)
+   - `suspend_stats`: `success 2 -> 3, fail=0`; 5 GHz link intact. WAKES.
+
+4. **Default `deep` + magic packet (15 s `/dev/rtc1` fallback, unicast + broadcast UDP:9 packets at `2026-12-06T20:33:10.030Z`):**
+   - `T_ENTER=2026-12-06T20:33:02.142Z`, `T_WAKE=2026-12-06T20:33:18.878Z` (`elapsed_s=16.718 s`, slept full RTC alarm)
+   - `pm_wakeup_irq=75` (`2e4714000.spmi:pmic@e:rtc`, IRQ 75 count `1 -> 2`), `boot object resumes 0 -> 1`, `wake source: NUB.SPMI0.SW3`
+   - Kernel refused WoWLAN in `deep` and powered off PCIe Wi-Fi during S2R, then reloaded `BCM4388/4` cleanly on `phy1` with WoWLAN re-armed (`5/5` gateway ping `0%` loss post-sleep, `suspend_stats`: `success 3 -> 4, fail=0`). NO WAKE.
+
+## Kernel log excerpts
+
+```text
+[  227.537091] PM: suspend entry (s2idle)
+[  228.401539] PM: suspend devices took 0.856 seconds
+[  228.576274] PM: resume devices took 0.142 seconds
+[  228.582895] PM: suspend exit
+[  241.352911] PM: suspend entry (s2idle)
+[  242.306896] PM: suspend devices took 0.946 seconds
+[  242.440483] PM: resume devices took 0.102 seconds
+[  242.443455] PM: suspend exit
+[  263.062722] PM: suspend entry (s2idle)
+[  264.040028] PM: suspend devices took 0.970 seconds
+[  264.173157] PM: resume devices took 0.101 seconds
+[  264.176052] PM: suspend exit
+[  276.495888] PM: suspend entry (deep)
+[  276.589000] ieee80211 phy0: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it
+[  277.579093] PM: suspend devices took 1.076 seconds
+[  277.668078] apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+[  277.668085] apple-sleep 2d0700000.sleep-controller: wake source: NUB.SPMI0.SW3
+[  277.670210] pcie-apple 580000000.pcie: S2R: /soc/pcie@580000000/pci@0,0 lost its link, setting it up again
+[  277.674411] brcmfmac 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
+[  278.010029] pcie-apple 580000000.pcie: S2R: /soc/pcie@580000000/pci@0,0 link back, PWREN and PERST# cycled as at probe
+[  278.085661] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac4388c0-pcie for chip BCM4388/4
+[  278.111560] PM: resume devices took 0.428 seconds
+[  278.127100] PM: suspend exit
+```
+
+## Verdict
+
+`wake-on-lan`: **partial** (works reliably from `s2idle` via `brcmf_pcie_intr`; does not wake from default `deep` where PCIe Wi-Fi is powered off; tracked in `aurora-silicon/linux#4653`).
