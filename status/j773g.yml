@@ -144,13 +144,13 @@ features:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-gpu-rt-mesh.log
-    kernel: 8ea27212acca
-    note: 'linux@main 8ea27212acca (#4745) + mesa@aurora-wip c779f51a8b6 (#1877):
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log
+    kernel: 5b572f4c6a52
+    note: 'linux@main 5b572f4c6a52 (#4745) + mesa@aurora-wip d1c92c8f (#1877 + #1913):
       VK_EXT_mesh_shader (taskShader+meshShader) 26317/26317 PASS across 8 dEQP suites
-      incl. 24680/24680 query + 2 concurrent VMs; VK_KHR_ray_query + AS working (475/516
-      builtin PASS on comp/frag/geom/tesc/tese; 41 .vert. cases fail, tracked); 0
-      GPU faults.'
+      incl. 24680/24680 query + 2 concurrent VMs; VK_KHR_ray_query + AS 516/516 builtin
+      (100%, all 43/43 .vert. PASS) + 36/36 watertightness (100%, all 3/3 .vert. PASS)
+      + 61/67 mesh_shader.ext.smoke (0 FAIL); 0 GPU faults.'
     state: working
   input:
     by: DjDeveloperr
