@@ -140,12 +140,14 @@ features:
     state: working
   deep-sleep:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync-2.log
-    kernel: 1675a62307d2
-    note: 'rtcwake -d rtc1 (apple-pmu-rtc) -m mem -s 15: deep suspend entry + exit
-      clean, same boot_id, Wi-Fi back, Enforcing, 0 failed units'
+    by: DEEPSLEEP-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/ef2dd50/evidence/j713/20261207-deepsleep-all-f5f6446c-deep.log
+    kernel: f5f6446c0265
+    note: 'Saved EDGE f5f6446c, stub 27.2, default cmdline: rtc1 (apple-pmu-rtc) deep
+      4/4 (3x20 s + 120 s), firmware resumes 2->6, wake 0.61 s after the alarm, suspend/resume
+      devices 0.15/0.09 s, devices identical incl. Wi-Fi, 0 errors. Deep window battery-side
+      <= 0.39 W (awake force-discharge control anomalous, see evidence).'
     state: working
   display:
     date: '2026-12-07'
