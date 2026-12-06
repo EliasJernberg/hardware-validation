@@ -28,7 +28,7 @@
 | Bluetooth | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-bluetooth.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-j413-bluetooth-peer.log) | ⬜ | ⬜ | ⬜ |
 | Thread radio (802.15.4) on Apple N1 | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
 | Keyboard, trackpad, Force Touch | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/3) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [⚠️](https://github.com/aurora-silicon/linux/issues/4021) | [✅](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374247896) | ⬜ | ⬜ | ⬜ |
-| Touch ID, built-in sensor (enrol + unlock + sudo) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/3) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-touchid-forcetouch.log) | ⬜ | ⬜ | ⬜ | ⬜ |
+| Touch ID, built-in sensor (enrol + unlock + sudo) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/3) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-touchid-forcetouch.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-touchid.log) | ⬜ | ⬜ | ⬜ |
 | Touch ID on an external Magic Keyboard with Touch ID | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Touch ID disabled while the lid is closed (clamshell; re-enabled on open) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync-rows.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j613/20261205-touchid-lid-disable.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-speakers-lid.log) | ⬜ | ⬜ | ⬜ |
 | Secure Enclave: mailbox, secure storage, TRNG | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ |
@@ -68,7 +68,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558960) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19559389) | [✅](https://browser.geekbench.com/v6/cpu/19558853) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003583) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [✅](https://browser.geekbench.com/v6/compute/7003804) | [✅](https://browser.geekbench.com/v6/compute/7003575) | ⬜ | ⬜ | ⬜ |
 
-146 of 498 applicable cells working (0 not applicable).
+147 of 498 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
