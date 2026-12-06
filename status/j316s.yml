@@ -115,9 +115,9 @@ features:
     state: broken
   display:
     by: RyanTheTide
-    date: '2026-12-05'
-    note: this lab unit is headless (no working internal panel / keyboard access);
-      needs hands on a Mac with a working panel
+    date: '2026-12-06'
+    note: lab unit's internal panel is physically broken (hardware damage, not a driver
+      result); needs another J316s
     state: untested
   display-audio:
     by: RyanTheTide
