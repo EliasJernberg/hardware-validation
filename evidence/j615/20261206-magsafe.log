@@ -5,3 +5,4 @@ watch (j615 clock): 12:04:04 ac=1 p08=1 p0c=1 w=6W
 watch (j615 clock): 12:04:28 ac=1 p08=0 p0c=1 w=2W
 watch (j615 clock): 12:04:30 ac=1 p08=1 p0c=1 w=3W
 MagSafe unplug drops psy-1-08 and input power 6 W -> 2 W (USB-C tether keeps ac online); replug restores it within 2 s.
+Ryan: MagSafe LED green (battery full).
