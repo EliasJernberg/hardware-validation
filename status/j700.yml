@@ -393,11 +393,14 @@ features:
   video:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
     kernel: 1675a62307d2
-    note: H.264, HEVC and VP9 hardware decode (v4l2sl*) bit-exact vs ffmpeg reference
-      YUVs, 60 frames each
+    note: 'H.264, HEVC and VP9 hardware decode (v4l2sl*) bit-exact vs ffmpeg reference
+      YUVs, 60 frames each Separate Fedora #443 exact 3f29cd92 isolated Firefox .aurora5
+      RPM started and decoded 507 1080p H.264 frames without drops using the stock
+      software fallback under 4 KiB userspace pages. This trial provides browser compatibility
+      evidence. https://github.com/aurora-silicon/fedora-aurora/pull/443#issuecomment-7458352645'
     state: working
   video-enc:
     aura: 1.0.0b19
