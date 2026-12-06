@@ -5,3 +5,9 @@ The Core report records an ABBA comparison and a bit-exact digest check on J616s
 [Exact-head hardware report](https://github.com/aurora-silicon/aurora-lily/pull/99#issuecomment-7449565233)
 
 [Benchmark details and test report](https://github.com/aurora-silicon/aurora-lily/pull/99)
+
+## Recheck after merging main
+
+Lily head `a1ac89994a5f2fb32adeb6231811121b0cfa68c5` merged main and preserved both tests from the append conflict. On J616s M4 Pro (T6040) with Borealis, the author reports eight Vulkan 1.3 shader validations, 2/2 narrow GEMV checks, 3/3 general GEMV tests, the stable grouping boundary test and 10/10 metal-interface tests. The updated PR reports Qwen4-35B-A3B 512p/32d decode parity and a quiet three-pair ABBA pass on this head. The earlier timing and digest values above refer to the original head. No kernel pin is reported for the recheck.
+
+[Exact replacement test report](https://github.com/aurora-silicon/aurora-lily/pull/99#issuecomment-7449816406)
