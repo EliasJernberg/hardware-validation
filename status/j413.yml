@@ -193,12 +193,13 @@ features:
     state: untested
   ext-display:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-ext-display.log
     issue: https://github.com/aurora-silicon/linux/issues/4682
     kernel: f5f6446c0265
-    note: MSI 2560x1440 @ 280 Hz HDR shows; HDR over-exposed (#4682)
+    note: 'MSI 2560x1440 @ 280 Hz HDR shows; HDR over-exposed on fw 27 (#4682). Likely
+      cause #3841 (A007(0) + no BT.2020 tag on Type-C DP); draft fix linux#4716 awaits
+      an eyes-on HDR row.'
     state: partial
   gpu:
     date: '2026-12-06'
