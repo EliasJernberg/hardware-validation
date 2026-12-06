@@ -1,0 +1,11 @@
+# Status for j775d. Edit with tools/hv set; history: git log -p status/j775d.yml
+features:
+  ext-display:
+    aura: 3211ddad7c5249ef30dd974120687f6a5f57158f
+    by: DRAFT-USERSPACE
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/aura/pull/471#issuecomment-7454668147
+    note: Exact Stage 2 author trial on a headless J775D. dcpext0 handed off outside
+      usable RAM and Linux apple-dcp initialized it without display or memory errors.
+      This row covers handoff and probe.
+    state: partial
