@@ -251,14 +251,14 @@ features:
     aura: 1.0.0b19
     by: MAC-K114S
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hdmi-out-saved-0modes.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hdmi-out-saved-coldboot-65modes.log
     issue: https://github.com/aurora-silicon/linux/issues/4806
     kernel: f5f6446c0265
-    note: 'Saved default: Samsung TV on native HDMI asserts HPD, but DCP''s 1.15-1.23
-      MB property dictionary is rejected by the 1 MiB H17 cap, so 0 modes. Fix branch
-      fix/dcp-h17-property-cap (046b0005) owned by HDMI-HDR-TRACE; hdmi-hfr waits
-      on it.'
-    state: broken
+    note: 'Saved default: native HDMI to the Samsung TV works when its DCP mode dictionary
+      is under 1 MiB (09:36 cold boot: 65 modes up to 4096x2160, 0 rejections) and
+      fails with 0 modes when it is larger (22:54-22:57 plugs: 1.15-1.23 MB rejected
+      by the H17 cap). Fix linux#4921 (#4806); exact-head trial showed no regression.'
+    state: partial
   hdr:
     aura: 1.0.0b19
     by: RyanTheTide
