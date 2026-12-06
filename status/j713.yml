@@ -67,9 +67,9 @@ features:
     state: working
   boot:
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12061903-76e60a8c.log
-    kernel: 76e60a8cca04
-    note: EDGE cut c12061903-76e60a8c
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12062302-5b572f4c.log
+    kernel: 5b572f4c6a52
+    note: EDGE cut c12062302-5b572f4c
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
@@ -147,9 +147,9 @@ features:
     state: working
   display:
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12061903-76e60a8c.log
-    kernel: 76e60a8cca04
-    note: EDGE cut c12061903-76e60a8c
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12062302-5b572f4c.log
+    kernel: 5b572f4c6a52
+    note: EDGE cut c12062302-5b572f4c
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -183,9 +183,9 @@ features:
     state: partial
   gpu:
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12061903-76e60a8c.log
-    kernel: 76e60a8cca04
-    note: EDGE cut c12061903-76e60a8c
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12062302-5b572f4c.log
+    kernel: 5b572f4c6a52
+    note: EDGE cut c12062302-5b572f4c
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
@@ -349,9 +349,9 @@ features:
     state: working
   s2idle:
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12061903-76e60a8c.log
-    kernel: 76e60a8cca04
-    note: EDGE cut c12061903-76e60a8c
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12062302-5b572f4c.log
+    kernel: 5b572f4c6a52
+    note: EDGE cut c12062302-5b572f4c
     state: working
   scaler:
     aura: 1.0.0b19
@@ -487,9 +487,9 @@ features:
     state: partial
   wifi:
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12061903-76e60a8c.log
-    kernel: 76e60a8cca04
-    note: EDGE cut c12061903-76e60a8c
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12062302-5b572f4c.log
+    kernel: 5b572f4c6a52
+    note: EDGE cut c12062302-5b572f4c
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

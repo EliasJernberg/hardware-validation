@@ -64,9 +64,9 @@ features:
     state: working
   boot:
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12061903-76e60a8c.log
-    kernel: 76e60a8cca04
-    note: EDGE cut c12061903-76e60a8c
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12062302-5b572f4c.log
+    kernel: 5b572f4c6a52
+    note: EDGE cut c12062302-5b572f4c
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
@@ -148,9 +148,9 @@ features:
     state: partial
   display:
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12061903-76e60a8c.log
-    kernel: 76e60a8cca04
-    note: EDGE cut c12061903-76e60a8c
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12062302-5b572f4c.log
+    kernel: 5b572f4c6a52
+    note: EDGE cut c12062302-5b572f4c
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -188,14 +188,10 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    aura: 1.0.0b19
-    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4754
-    kernel: 7.3.0-aurora-glmR
-    note: 'FLEET-CADENCE-GLM B6: b144b2fd Asahi code on saved f5f6446c, hardware smoke
-      3/3 and median glmark2 22993 to 23212. Published 76e60a8c full Fleet trial still
-      measured -8.78%. B6 was one-shot with signed saved return.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12062302-5b572f4c.log
+    kernel: 5b572f4c6a52
+    note: EDGE cut c12062302-5b572f4c
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
@@ -400,9 +396,9 @@ features:
     state: working
   s2idle:
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12061903-76e60a8c.log
-    kernel: 76e60a8cca04
-    note: EDGE cut c12061903-76e60a8c
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12062302-5b572f4c.log
+    kernel: 5b572f4c6a52
+    note: EDGE cut c12062302-5b572f4c
     state: working
   scaler:
     aura: 1.0.0b19
@@ -591,9 +587,9 @@ features:
     state: working
   wifi:
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12061903-76e60a8c.log
-    kernel: 76e60a8cca04
-    note: EDGE cut c12061903-76e60a8c
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12062302-5b572f4c.log
+    kernel: 5b572f4c6a52
+    note: EDGE cut c12062302-5b572f4c
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
