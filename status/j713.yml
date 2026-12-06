@@ -484,9 +484,8 @@ features:
   wifi-6ghz:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-mac-j713-default.log
-    kernel: 1675a62307d2
-    note: Stub 27.2. Refreshed scan saw no 6 GHz BSS. A 6 GHz AP is needed for association
-      and traffic validation.
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-wifi-6ghz.log
+    kernel: f5f6446c0265
+    note: WPA3-SAE join at 5975 MHz, HE-MCS 6-9 2x2, -40 dBm, 0% ping loss
+    state: working
