@@ -1,0 +1,46 @@
+# j615 mic-lid-disconnect row (lane FLEET-NOHANDS): merged speakerguardd#353 files (30876bef, session sha ae5da241) overlaid on packaged 0.69, fake SW_LID via uinput under systemd-inhibit handle-lid-switch; packaged files restored after (rpm -V clean)
+# method: kits/test/20261207-fleet-nohands/mic-lid-row.sh
+== 2026-12-06T13:32:34+00:00 m3-mba 7.3.0-f5f6446c0265-47515862135.1-aurora-edge speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64 user=user card=0(AppleJ615HPAI)
+gen.py: OK
+speakerguardd-provision: OK
+speakerguardd-session: OK
+overlay sha: ae5da241b146ce0a
+active active inactive
+sgv2-mic-j615.chain.conf
+speakerguardd-selfcheck: verify: pass (j615, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+Dec 06 13:32:52 m3-mba speakerguardd[4359]: protection granted
+[13:32:58] 353 lid open: card=0(AppleJ615HPAI) jack=values=on nodes=['sgv2.mic.j615', 'sgv2.mic.j615.in', 'sgv2.mic.raw.j615'] default=sgv2.mic.j615 chain=2
+[13:33:02] open capture sgv2.mic.raw.j615: frames=190464 ch=2 peak=-56.3 dBFS rms=-68.4 dBFS chpeak=[-57.3,-56.3] nonzero=379570
+[13:33:06] open capture sgv2.mic.j615: frames=189440 ch=2 peak=-38.4 dBFS rms=-50.2 dBFS chpeak=[-38.4,-38.4] nonzero=374904
+13:33:08 lid closed
+[13:33:15] 353 lid CLOSED (fake): card=0(AppleJ615HPAI) jack=values=off nodes=['sgv2.mic.raw.j615'] default= chain=1
+[13:33:19] closed capture sgv2.mic.raw.j615: frames=189440 ch=2 peak=-57.5 dBFS rms=-69.3 dBFS chpeak=[-58.5,-57.5] nonzero=377536
+13:33:24 lid open
+[13:33:31] 353 lid open again: card=0(AppleJ615HPAI) jack=values=on nodes=['sgv2.mic.j615', 'sgv2.mic.j615.in', 'sgv2.mic.raw.j615'] default=sgv2.mic.j615 chain=2
+[13:33:35] reopen capture sgv2.mic.raw.j615: frames=190464 ch=2 peak=-56.8 dBFS rms=-70.2 dBFS chpeak=[-57.9,-56.8] nonzero=379583
+[13:33:39] reopen capture sgv2.mic.j615: frames=190464 ch=2 peak=-38.2 dBFS rms=-49.7 dBFS chpeak=[-38.2,-38.2] nonzero=376954
+Dec 06 13:32:36 m3-mba pipewire[4236]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 06 13:33:08 m3-mba pipewire[4236]: speakerguardd-session: mic: Internal Mic Jack off: the microphone is off
+Dec 06 13:33:24 m3-mba pipewire[4236]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 06 13:33:07 m3-mba kernel: input: orch5 fake lid as /devices/virtual/input/input11
+== RESTORE
+active active inactive
+speakerguardd-selfcheck: verify: refused (j615, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+Dec 06 13:33:57 m3-mba speakerguardd[4961]: protection granted
+rpm -V clean
+[13:34:03] restored: card=0(AppleJ615HPAI) jack=values=on nodes=['sgv2.mic.j615', 'sgv2.mic.j615.in', 'sgv2.mic.raw.j615'] default=sgv2.mic.j615 chain=0
+
+# note: the 'verify: refused' at RESTORE is a flaky pilot-start xrun on j615 (3 of 7 verify runs, packaged and merged-main files alike); re-check:
+speakerguardd-selfcheck: verify graph: refused: the speaker graph xruns when a stream starts: sgv2.speaker.j615 +1 over 5 silent pilot starts
+speakerguardd-selfcheck: verify graph: refused: the speaker graph xruns when a stream starts: sgv2.speaker.j615 +4 over 5 silent pilot starts
+speakerguardd-selfcheck: verify graph: refused: the speaker graph xruns when a stream starts: sgv2.speaker.j615 +1 over 5 silent pilot starts
+speakerguardd-selfcheck: verify graph: refused: the speaker graph xruns when a stream starts: sgv2.speaker.j615 +1 over 5 silent pilot starts
+== A/B 2026-12-06T13:35:50+00:00: overlay 30876bef
+speakerguardd-selfcheck: verify graph: refused: the speaker graph xruns when a stream starts: sgv2.speaker.j615 +1 over 5 silent pilot starts
+speakerguardd-selfcheck: verify graph: pass: 512-frame quantum locked; 5 silent pilot starts, no xrun on sgv2.sense.j615, sgv2.speaker.j615
+== packaged 0.69 (restored)
+speakerguardd-selfcheck: verify graph: pass: 512-frame quantum locked; 5 silent pilot starts, no xrun on sgv2.sense.j615, sgv2.speaker.j615
+speakerguardd-selfcheck: verify graph: pass: 512-frame quantum locked; 5 silent pilot starts, no xrun on sgv2.sense.j615, sgv2.speaker.j615
+rpmV-clean
