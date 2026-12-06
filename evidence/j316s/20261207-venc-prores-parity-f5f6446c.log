@@ -1,0 +1,23 @@
+Date: 2026-12-07
+Board: j316s (MacBook Pro 16" M1 Pro, T6000)
+Kernel: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (saved default EDGE, default cmdline, Enforcing)
+Aura: 1.0.0b19
+Userspace: ffmpeg-free-9.0.2-4.fc45.aurora2.aarch64 (upgraded from stock 9.0.2-3.fc45), gstreamer1-plugins-good-1.28.9-1.aurora1.fc45.aarch64
+
+AVE V4L2 encode sweep (venc.sh + buildbox ffmpeg decode verify, 0 decode errors on all):
+  - gst-h264-base-1080.mp4: 60/60f H.264 Constrained Baseline 1080p, 0 errors
+  - gst-h264-main-1080.mp4: 60/60f H.264 Main 1080p, 0 errors
+  - gst-h264-high-1080.mp4: 60/60f H.264 High 1080p, 0 errors
+  - gst-h264-high-4k.mp4:   10/10f H.264 High 2160p, 0 errors
+  - gst-hevc-main-1080.mp4: 60/60f HEVC Main 1080p, 0 errors
+  - gst-hevc-main-4k.mp4:   10/10f HEVC Main 2160p, 0 errors
+  - ff-h264-1080.mp4:       60/60f H.264 High 1080p via ffmpeg h264_v4l2m2m, 0 errors
+
+ProRes userspace parity:
+  - ff-1080-nv16-p3.mov (ffmpeg prores_v4l2m2m HQ): 0 decode errors, PSNR Y 36.09 dB
+  - gst-prores-1080-nv16.mov (GStreamer v4l2proresenc Proxy): 0 decode errors, PSNR Y 31.32 dB
+
+OBS Studio V4L2 M2M plugin (fedora-aurora#669, exact head 180593bc93af, live libobs):
+  - Detected /dev/video18 (apple-ave); registered v4l2m2m_h264 + v4l2m2m_hevc
+  - v4l2m2m_h264: 59 packets (141733 B), H.264 High 1080p yuv420p, decode_errors=0
+  - v4l2m2m_hevc: 60 packets (63102 B), HEVC Main 1080p yuv420p, decode_errors=0

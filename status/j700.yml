@@ -409,18 +409,16 @@ features:
     state: working
   video-enc:
     aura: 1.0.0b19
+    by: VENC-ALL
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-test-rows-b-linux4508.log
-    kernel: 0745b02ad22c
-    note: 'AVE 1080p60 H.264 (60/60 frames, 0 errors, 35.63 dB) and HEVC Main (60/60
-      frames, 0 errors, 38.53 dB verified on buildbox ffmpeg) + apple-ave-mctf 30/30
-      frames rc 0 (saved results at 1675a62307d2). Batch9 carries exact #4508 4409cbe5.
-      Generic GStreamer v4l2convert selected Apple scaler. The AL8V scaler/MCTF/scaler
-      DMA-buffer path processed 30/30 frames with zero blank outputs, timestamp copy
-      and no unsafe DART entries; saved boot restored. https://github.com/aurora-silicon/linux/pull/4508#issuecomment-7438166866
-      Fedora #662 J700/J616s resource-overlay trials exercised GNOME Shell DMABuf
-      and memfd H.264 High on F45. Both decoded cleanly with monotonic PTS and DTS.
-      Installed RPM verification remains pending. https://github.com/aurora-silicon/fedora-aurora/pull/662'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-venc-gnome-shell-662-rpm.log
+    kernel: f5f6446c0265
+    note: 'AVE 1080p60 H.264 (35.63 dB) & HEVC Main (38.53 dB) + apple-ave-mctf 30/30f
+      (zero blank outputs, scaler/MCTF/scaler DMABuf path, linux#4508). GNOME Shell
+      V4L2 H.264 hardware screen recording (fedora-aurora#662, merged 9d756212): installed
+      exact CI RPM gnome-shell-51.1-1.fc45.aurora4 on saved EDGE f5f6446c (no overlay),
+      hwenc-dmabuf-h264-v4l2 recorded 212f 2408x1506 H.264 High at 4.7% gjs CPU (0.53
+      s) vs stock vp8enc 138.6% (5.65 s), 0 decode errors, monotonic PTS/DTS.'
     state: working
   wake-on-lan:
     aura: 1.0.0b19

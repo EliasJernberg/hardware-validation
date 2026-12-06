@@ -300,13 +300,14 @@ features:
     state: working
   prores:
     aura: 1.0.0b19
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-mac-j316s-prores-signed-b9462df5.log
-    kernel: b9462df52582
-    note: 'Published signed EDGE 7.3.0-b9462df52582-47527077356.1-aurora-edge (carries
-      linux#4430): apple_prores signed untainted; test_prores_drain.aarch64 PASS (enc-stop-queued-cap
-      LAST+EOS, enc-stop-delayed-cap LAST+EOS, dec-seq-reset pass2 seq=0, 0 failures,
-      0 dmesg errors, Enforcing)'
+    by: VENC-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-venc-prores-parity-f5f6446c.log
+    kernel: f5f6446c0265
+    note: 'Signed apple_prores untainted (test_prores_drain PASS on b9462df5, linux#4430)
+      + userspace parity on saved EDGE f5f6446c with ffmpeg-free-9.0.2-4.fc45.aurora2:
+      ffmpeg prores_v4l2m2m HQ 1080p (0 errors, PSNR Y 36.09 dB) and GStreamer v4l2proresenc
+      Proxy 1080p (0 errors, PSNR Y 31.32 dB).'
     state: working
   reboot:
     aura: 1.0.0b19
@@ -454,16 +455,15 @@ features:
     state: working
   video-enc:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-media-parity.log
-    kernel: 1675a62307d2
-    note: 'AVE 6070.11.1 encode via GStreamer v4l2h264enc/v4l2h265enc, buildbox ffmpeg
-      verified (0 decode errors, exact frame counts): H.264 Baseline 1080p 34.51 dB
-      (60/60) / High 34.88 dB (60/60) / 2160p 37.91 dB (10/10), HEVC Main 1080p 33.56
-      dB (60/60) / 2160p 37.69 dB (10/10); 10-bit P010 Main10 in open linux#3913,
-      no MCTF node on T6000 (stub 13.5). Linux #4508 exact AVE module 4409cbe5 bound
-      to the encoder and exposed NV12 to H264/HEVC on the saved EDGE. Clean unload
-      and reboot. Non-MCTF regression. https://github.com/aurora-silicon/linux/pull/4508#issuecomment-7437824819'
+    by: VENC-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-venc-prores-parity-f5f6446c.log
+    kernel: f5f6446c0265
+    note: 'AVE 6070.11.1 on saved EDGE f5f6446c + ffmpeg-free-9.0.2-4.fc45.aurora2:
+      7/7 AVE streams (H.264 Baseline/Main/High 1080p+4K, HEVC Main 1080p+4K, GStreamer
+      + ffmpeg h264_v4l2m2m, 0 decode errors; no MCTF node on T6000 stub 13.5). Also
+      verified GStreamer B-frame DTS/GAP fix (fedora-aurora#665) and OBS Studio V4L2
+      M2M H.264+HEVC plugin via live libobs (fedora-aurora#669, 0 decode errors).'
     state: working
   vrr:
     by: RyanTheTide

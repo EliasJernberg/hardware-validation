@@ -1,0 +1,15 @@
+Date: 2026-12-07
+Board: j700 (MacBook Neo, T8140)
+Kernel: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (saved default EDGE, default cmdline, Enforcing)
+Aura: 1.0.0b19
+PR: https://github.com/aurora-silicon/fedora-aurora/pull/662 (MERGED 9d7562127926ef011cb36a1ada5b2497f5bb5ff5)
+CI Run: https://github.com/aurora-silicon/fedora-aurora/actions/runs/47656474356
+
+Installed exact CI F45 RPMs (no G_RESOURCE_OVERLAYS):
+  gnome-shell-51.1-1.fc45.aurora4.aarch64.rpm (sha256: 55967723...)
+  gnome-shell-common-51.1-1.fc45.aurora4.noarch.rpm (sha256: 8a5a891f...)
+
+Live GNOME Shell screen recording on J700 (2408x1506):
+  - hwenc-dmabuf-h264-v4l2 (installed RPM): 4.7% gjs CPU (0.53 s CPU time), 212 frames, H.264 High 2408x1506, decode_errors=0, non_mono_pts=0, non_mono_dts=0, pts_ne_dts=0
+  - stock vp8enc baseline: 138.6% gjs CPU (5.65 s CPU time) -> ~29x CPU reduction
+  - Restored stock gnome-shell-51.1-1.fc45 (rpm -V clean), PowerSaveMode=3.
