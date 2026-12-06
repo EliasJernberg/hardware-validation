@@ -52,7 +52,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Sleep (s2idle) + wake | `s2idle` | 2/11 | 2/12 | 4/12 | 4/12 | 3/14 | 0/3 | 1/1 |  |
 | Deep sleep (SoC off) + wake | `deep-sleep` | 0/11 | 1/12 | 3/12 | 3/12 | 0/14 | 0/3 | 1/1 |  |
 | Reboot, power off, watchdog | `reboot` | 1/11 | 2/12 | 2/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
-| Boot NVRAM: set startup disk, reboot to macOS / recovery | `nvram` | 1/11 | 2/12 | 1/12 | 2/12 | 3/14 | 0/3 | 1/1 |  |
+| Boot NVRAM: set startup disk, reboot to macOS / recovery | `nvram` | 1/11 | 2/12 | 1/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
 | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | `nvme` | 1/11 | 2/12 | 3/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
 | Neural Engine | `ane` | 1/11 | 2/12 | 3/12 | 3/12 | 2/14 | 0/3 | 1/1 |  |
 | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | `video` | 1/11 | 2/12 | 3/12 | 3/12 | 4/14 | 0/3 | 1/1 |  |
