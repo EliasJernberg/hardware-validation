@@ -1,5 +1,80 @@
 # Status for j775d. Edit with tools/hv set; history: git log -p status/j775d.yml
 features:
+  ane:
+    aura: 1.0.0b19-7bf44a63
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/2876
+    kernel: 6cb2228167a1
+    note: '27.2 stub: H17 die-0 ANE verified bit-exact (A.hwx 1000/1000, B.hwx 200/200,
+      h17-mobilenet 16/16, ANE KUnit 304/304) with local die-0 DT opt-in; J775D ANE
+      DT node not yet enabled in main'
+    state: partial
+  av1:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551
+    kernel: 690e8cc4b8b7
+    note: '27.0/27.2 stub: AVD hardware AV1 decode verified across 246 conformance
+      streams (245-246 bit-exact md5)'
+    state: working
+  bluetooth:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: btcentauri_t6050 hci0 powered (manufacturer 0x004c,
+      HCI/LMP v0x11), 5 s scan sees 20 nearby devices, 0 BT driver errors'
+    state: working
+  boot:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: boots headless ALARM to SSH with 0 failed units and
+      0 oops; current main still needs PR #3989 (disabled ps_auss) and arm64.nomte,
+      and no monitor is attached for desktop verification'
+    state: partial
+  cpu-info:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: 30 CPUs online (0-29), 6 clusters (4x 5M 4380 MHz
+      + 2x 5P 4608 MHz)'
+    state: working
+  cpufreq:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: 30 CPUs across 6 cpufreq policies (4x 5M 300-4380
+      MHz + 2x 5P 300-4608 MHz) active under schedutil governor'
+    state: working
+  cpuidle:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: apple_idle + menu governor active; state0/state1
+      WFI residency accumulating across M and P clusters'
+    state: working
+  crypto-aes:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4440#issuecomment-7462086220
+    kernel: e30af4983296
+    note: '27.2 sys / 27.2 stub: passes on open PR linux#4440 (apple-sio-aes rev 5
+      42-bit DMA, 9/9 1 MiB dm-crypt modes bit-exact vs aes-ce, 47,232 reqs, 0 errors,
+      clean autosuspend and reload); pending merge of #4440'
+    state: partial
   ethernet:
     aura: af255cf49f3f1452839f48374397b7dc27a8840d
     by: DRAFT-USERSPACE
@@ -17,3 +92,199 @@ features:
       usable RAM and Linux apple-dcp initialized it without display or memory errors.
       This row covers handoff and probe.
     state: partial
+  gpu:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/2866
+    kernel: 207f9a9673d4
+    note: '27.2 sys / 27.2 stub: G17D B1 (64/80 binned cores, linux#4656) Borealis
+      Vulkan 1.4 + Zink GL (KHR-GL33.info.renderer PASS), dEQP-VK.api.smoke 8/8 PASS,
+      60 s render.heavy 879.36 Gpix/s, 0 GPU/MMU faults'
+    state: working
+  gpu-neural:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: Borealis exposes VK_KHR_cooperative_matrix (rev 2)
+      and VK_NV_cooperative_matrix2 (rev 1); dEQP-VK cooperative_matrix 7/7 executed
+      PASS (3 NS for shader64BitIndexing), 0 fail'
+    state: working
+  gpu-rt-mesh:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: Borealis exposes VK_KHR_ray_query (rev 1) and VK_EXT_mesh_shader
+      (rev 1); dEQP-VK.ray_query 10/10 PASS and dEQP-VK.mesh_shader 10/10 PASS, 0
+      GPU faults'
+    state: working
+  headphones:
+    aura: 1.0.0b19-c0aaf316
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/2890
+    kernel: 88b412ca5f4a
+    note: '27.2 stub: AppleJ775D sound card registers via AOP RTKit mailbox with Headphone
+      Jack and Headset Mic Jack controls (0 AOP errors); physical plug detect and
+      playback untested (headless lab)'
+    state: partial
+  jpeg:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551
+    kernel: 85e255df9d40
+    note: '27.0/27.2 stub: hardware JPEG encode verified on both engines (/dev/video10,
+      /dev/video13, HWREV 0x110010, byte-identical output matching libjpeg-turbo PSNR);
+      hardware JPEG decode untested'
+    state: partial
+  nvme:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: APPLE SSD AP1024Z (/dev/nvme0n1, 931.8 GiB) online
+      as root device with discard/TRIM enabled (discard_max_bytes=2199023255040)'
+    state: working
+  nvram:
+    aura: 1.0.0b19-c0aaf316
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/3099
+    kernel: e3fffa1dc951
+    note: '27.2 stub: GD25UF64E boot NOR /dev/mtd2 (nvram window [0x700000, 0x7c0000),
+      12 banks); aurora-bless --next write, read-back, and clear verified'
+    state: working
+  perf-pmu:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: apple_t6050_pmu registered; perf stat -e cycles,instructions
+      returns live hardware counter values'
+    state: working
+  prores:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: apple-prores (48d000000.prores) probes and exposes
+      /dev/video11 and /dev/video12; hardware encode/decode workloads untested'
+    state: partial
+  reboot:
+    aura: 1.0.0b19-f13056d9
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/3029
+    kernel: ef99c025131c
+    note: '27.2 stub: apple_wdt WD2 simple-reconfig (/dev/watchdog0) verified: WDT_IOCTL_PASS,
+      live 8 s expiry self-reset, and apple_wdt_restart() cold-reset (with aura#491)'
+    state: working
+  scaler:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4732#issuecomment-7454667600
+    kernel: 8ea27212acca
+    note: '27.2 sys / 27.2 stub: both MSR23 scaler/CSC engines (/dev/video17, /dev/video18)
+      passed 18/18 live V4L2 M2M jobs (NV12/P010/NV24/GREY/AR24 crop/compose/scaling,
+      0 faults)'
+    state: working
+  smc:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: macsmc_hwmon (board temps + dual fans ~1000 RPM),
+      macsmc_soc_die temp, and macsmc-rtc (/dev/rtc0, wakealarm=yes) active'
+    state: working
+  sme:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: SME / SME2 / SME2p1 feature flags exposed in /proc/cpuinfo'
+    state: working
+  stub-272:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/2866
+    kernel: 207f9a9673d4
+    note: '27.2 sys / 27.2 stub (26B123): boots Linux 7.3.0 with G17D B1 GPU, media
+      engines, N1 Wi-Fi/BT, and 10 GbE active'
+    state: working
+  usb:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: USB-C xHCI controllers (usb3/usb4) active with live
+      USB-C device enumeration; USB4/Thunderbolt peripherals untested in lab'
+    state: partial
+  usb-a:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: rear USB-A xHCI controllers (usb1/usb2) active with
+      USB keyboard and wireless receiver enumerated'
+    state: working
+  usb-pd:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log
+    kernel: bcbb6346cc04
+    note: '27.2 sys / 27.2 stub: 5 SN201202x/TPS6598x Type-C controllers (/sys/class/typec/port0..4
+      + source_psy hwmon) active with partner detection on port0 and port2; PD power
+      sourcing under load untested'
+    state: partial
+  video:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551
+    kernel: 690e8cc4b8b7
+    note: '27.0/27.2 stub: dual AVD decoders (/dev/video14, /dev/video16, separate
+      bus_info in linux#2881); conformance md5 check: H.264 72/72, HEVC 142/143, VP9
+      201/176'
+    state: working
+  video-enc:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/2882
+    kernel: b839ee8fcf17
+    note: '27.0/27.2 stub: Apple AVE (/dev/video15, firmware 26A428) H.264 (300 frames
+      720p NV12, PSNR 37.29 dB) and HEVC (PSNR 37.50 dB) hardware encode verified'
+    state: working
+  wifi:
+    aura: 1.0.0b19-7bf44a63
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/2884
+    kernel: 9f5f6b766b08
+    note: '27.0/27.2 stub: apple_centauri_t6050 probes wlan0 (2.4/5/6 GHz channels),
+      full scans and live WPA3/SAE join with IPv6 traffic verified'
+    state: working
+  wifi-6ghz:
+    aura: 1.0.0b19-7bf44a63
+    by: funkzy
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/2884
+    kernel: 9f5f6b766b08
+    note: '27.0/27.2 stub: 59 6 GHz channels enabled; nontransmitted 6 GHz multiple-BSSID
+      scan (13-16 BSSes) and live WPA3/SAE join at 6135 MHz (1.02 s, 5/5 IPv6 probes)'
+    state: working

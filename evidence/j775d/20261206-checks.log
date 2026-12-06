@@ -1,0 +1,87 @@
+# J775D (Mac Studio M5 Ultra, T6050) live checks, 2026-12-06
+# Kernel: 7.3.0-m5u-main-2866b-gbcbb6346cc04-dirty (aurora-silicon/linux@main bcbb6346cc04 + merged #2866 + #3989)
+# Stage 2: aura 1.0.0b19-56-g90b2157a (aurora-silicon/aura@main 90b2157a)
+# Mesa: Borealis 26.3.0-devel (git-6afd37b570), 27.2 system firmware / 27.2 OS stub
+# Headless ALARM root (no SELinux, no external monitor attached)
+
+### boot
+release=7.3.0-m5u-main-2866b-gbcbb6346cc04-dirty failed_units=0 oops=0
+os_fw_version=27.2 system_fw_version=27.2 stage2=1.0.0b19-56-g90b2157a
+note: current main still requires PR #3989 (disabled ps_auss) and arm64.nomte on J775D; headless lab (no monitor attached)
+
+### cpu-info
+Architecture:                            aarch64
+CPU(s):                                  30
+On-line CPU(s) list:                     0-29
+Vendor ID:                               Apple
+Core(s) per socket:                      20 (M-cores: 4x 5M clusters, 300-4380 MHz)
+Core(s) per socket:                      10 (P-cores: 2x 5P clusters, 300-4608 MHz)
+policy0:  cpus=0 1 2 3 4      min=300000 max=4380000 gov=schedutil
+policy5:  cpus=5 6 7 8 9      min=300000 max=4380000 gov=schedutil
+policy10: cpus=10 11 12 13 14 min=300000 max=4608000 gov=schedutil
+policy15: cpus=15 16 17 18 19 min=300000 max=4380000 gov=schedutil
+policy20: cpus=20 21 22 23 24 min=300000 max=4380000 gov=schedutil
+policy25: cpus=25 26 27 28 29 min=300000 max=4608000 gov=schedutil
+
+### cpuidle
+driver=apple_idle governor=menu
+cpu0/state0:  name=WFI usage=48      time=6994
+cpu0/state1:  name=WFI usage=1106268 -> 1106351 (+83 over 2 s)
+cpu10/state0: name=WFI usage=22      time=8552
+cpu10/state1: name=WFI usage=642359  -> 642361  (+2 over 2 s)
+
+### smc
+macsmc_hwmon: temps=23500 23500 23500 23500 23500 23140  fans=998 1000
+macsmc_soc_die: temps=34937
+rtc0: name=macsmc-rtc wakealarm=yes
+
+### nvme
+NAME      MODEL               SIZE ROTA
+nvme0n1   APPLE SSD AP1024Z 931.8G    0
+discard_max_bytes=2199023255040
+
+### nvram
+mtd2: 000c0000 00001000 "nvram" (/dev/mtd2, GD25UF64E, aurora-bless --next verified in linux#3099)
+
+### sme
+Features: sme smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 sme2 sme2p1 smei16i32 smebi32i32 smeb16b16 smef16f16
+
+### perf-pmu
+devices: apple_t6050_pmu breakpoint software
+perf stat -e cycles,instructions -- true: 784710 cycles, 971492 instructions (0.000924 s)
+
+### ethernet
+end0: state=up speed=10000Mb/s duplex=full (r8169, PCIe Gen4 16 GT/s)
+
+### bluetooth
+btcentauri_t6050: hci0 Manufacturer=0x004c Version=0x11 Powered=yes PowerState=on
+5 s scan: bt_devices_seen=20 (addresses/names redacted), 0 driver errors
+
+### usb-pd
+/sys/class/typec: port0 (partner connected), port1, port2 (partner connected), port3, port4
+hwmon: tps6598x_source_psy_1_06, tps6598x_source_psy_1_08, tps6598x_source_psy_1_0a, tps6598x_source_psy_2_0a, tps6598x_source_psy_2_0c
+
+### usb-a / usb-c
+usb1 (Linux Foundation 2.0 root hub), usb2 (Linux Foundation 3.0 root hub): 1-1 USB Keyboard, 1-2 USB Receiver
+usb3 (Linux Foundation 2.0 root hub), usb4 (Linux Foundation 3.0 root hub): 3-1 USB-C Composite Device
+
+### media-nodes
+Apple JPEG encoder: /dev/video10 (2281000000.jpeg), /dev/video13 (2281060000.jpeg)
+Apple ProRes encoder: /dev/video11, /dev/video12 (48d000000.prores)
+Apple AVE video encoder: /dev/video15 (2283100000.video-encod)
+Apple AVD video decoder: /dev/video14 + /dev/media0 (2309080000.avd), /dev/video16 + /dev/media1 (6309080000.avd)
+Apple scaler/CSC: /dev/video17 (2285000000.scaler), /dev/video18 (23a1000000.scaler)
+
+### reboot-watchdog
+/dev/watchdog, /dev/watchdog0 (apple_wdt WD2 simple-reconfig, expiry + restart verified in linux#3029)
+
+### gpu / gpu-rt-mesh / gpu-neural
+deviceName        = Apple M5 Ultra (G17D B1)
+driverName        = Borealis
+apiVersion        = 1.4.363
+extensions        = VK_KHR_ray_query (rev 1), VK_EXT_mesh_shader (rev 1), VK_KHR_cooperative_matrix (rev 2), VK_NV_cooperative_matrix2 (rev 1)
+dEQP-VK.api.smoke.*                                      : 8/8 PASS, 0 FAIL
+dEQP-VK.ray_query.* (first 10 vk-default cases)          : 10/10 PASS, 0 FAIL
+dEQP-VK.mesh_shader.* (first 10 vk-default cases)        : 10/10 PASS, 0 FAIL
+dEQP-VK.compute.cooperative_matrix* (first 10 cases)     : 7/7 executed PASS (3 NS: shader64BitIndexing), 0 FAIL
+KHR-GL33.info.renderer (Zink on Borealis, surfaceless)   : 1/1 PASS ("zink Vulkan 1.4(Apple M5 Ultra (G17D B1))")
