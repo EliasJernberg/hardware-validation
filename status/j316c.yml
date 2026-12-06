@@ -307,9 +307,13 @@ features:
     aura: 1.0.0b19
     by: JoeKL
     date: '2026-12-06'
-    note: 21 efivars incl. Boot0000-3/BootOrder present; aurora-bless needs root;
-      no macOS round trip run yet
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'aurora-bless 0.4.4 --next --set-boot Macintosh HD: persistent target stayed
+      Aurora, macOS 27.2 (26B123) booted natively once, a restart from macOS came
+      back to Aurora 7.3.0-55 unattended; persistent and next both Aurora afterwards,
+      efivars 22 -> 21, grub saved_entry unchanged'
+    state: working
   perf-pmu:
     aura: 1.0.0b19
     by: JoeKL

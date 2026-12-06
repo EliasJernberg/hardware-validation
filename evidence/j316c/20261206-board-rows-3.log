@@ -614,3 +614,43 @@ PM: suspend entry (s2idle)
 apple_aop 293c00000.aop: RTKit: syslog message: udioPDMNodeBase.cpp:150: PDMDev<pdm0> wake notification. Prev AP state 0
 PM: suspend exit
 RESULT wake-on-lan working: WoWLAN magic-packet trigger enabled on phy0 (brcmfmac BCM4387), PCI wakeup enabled on 0000:01:00.0; control s2idle of 12 s without packets slept the full 12 s (wall 13.1 s, rtc1 wake); test s2idle with a 150 s rtc1 fallback woke after 26.7 s, 4 s after the first magic packet was due, pm_wakeup_irq=173 = brcmf_pcie_intr; suspend_stats success 4 -> 6, 0 failures
+
+### nvram (one-shot bless round trip through macOS; grubenv machine-id redacted)
+# nvram one-shot round trip 2026-12-06 23:22:41 CET, kernel 7.3.0-55.fc44.aurora.aarch64 (pin f5f6446c), aura 1.0.0b19, aurora-bless 0.4.4-neo.2, stub 13.5, system firmware 27.2
+=== PRE-FLIGHT ===
+running=7.3.0-55.fc44.aurora.aarch64
+grubenv: saved_entry=<machine-id>-7.3.0-55.fc44.aurora.aarch64
+grubenv: menu_auto_hide=1
+grubenv: boot_indeterminate=0
+grubenv: boot_success=1
+selinux=Enforcing failed_units=1
+efivars=22
+volumes:
+   1) Macintosh HD
+  *2) Aurora Fedora Remix
+pre_persistent=Aurora Fedora Remix
+pre_next=Aurora Fedora Remix
+=== ONE-SHOT BLESS ===
+sudo aurora-bless --next --set-boot "Macintosh HD" --yes
+  Will set volume Macintosh HD as the boot target for next boot only
+post_bless_persistent=Aurora Fedora Remix
+post_bless_next=Macintosh HD
+efivars=22
+sudoers drop-in removed 23:23:22
+=== POST-RETURN LINUX VERIFICATION 2026-12-06 23:28:01 CET ===
+running=7.3.0-55.fc44.aurora.aarch64 boot=2026-12-06 23:26:52
+grubenv: saved_entry=<machine-id>-7.3.0-55.fc44.aurora.aarch64
+grubenv: menu_auto_hide=1
+grubenv: boot_indeterminate=0
+grubenv: boot_success=0
+selinux=Enforcing failed_units=1
+efivars=21
+previous boots (last -x):
+  reboot   system boot  7.3.0-55.fc44.a* Sun Dec  6 23:26   still running
+  reboot   system boot  7.3.0-55.fc44.a* Sun Dec  6 16:36 - 23:24  (06:47)
+  reboot   system boot  7.3.0-53.fc44.a* Sun Dec  6 14:32 - 15:32  (00:59)
+macOS side (user report, pasted below if given):
+post_persistent=Aurora Fedora Remix   (sudo aurora-bless --get-boot, run by the user in a terminal at 23:31)
+post_next=Aurora Fedora Remix   (sudo aurora-bless --get-boot --next)
+macOS side (user report): macOS 27.2, build 26B123, native boot via the one-shot target, then a normal restart from macOS
+RESULT nvram working: one-shot bless (aurora-bless 0.4.4 --next --set-boot "Macintosh HD") kept the persistent target on Aurora and set next=Macintosh HD; the Mac booted macOS 27.2 (26B123) natively, a restart from macOS came back to Aurora on 7.3.0-55 without intervention (down 23:24, up 23:26:52), persistent and next both read Aurora Fedora Remix afterwards, efivars 22 -> 21 (the next-boot variable consumed), grub saved_entry unchanged
