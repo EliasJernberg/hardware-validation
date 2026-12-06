@@ -1,0 +1,725 @@
+========================================================================
+J773g Automated Hardware Validation Sweep — linux@main 6bd9159642f6 + mesa@aurora-wip 3537e239207 + aura 1.0.0b19 (27.2 stub)
+========================================================================
+========================================================================
+KERNEL SOURCE
+========================================================================
+head 6bd9159642f62b708fd221c9ea02ff0e86a1e8bc
+tree a5c797af30f1304e207c506244ea01f7fd77d39e
+parent 69cf4a72c82f801a48bdc72937fc1332c3be0ef1 75ab6b33b963321af90998887059739cdd508113
+release 7.3.0-j773g-main-6bd91596+
+kernel_build_id bfdf78aef30003b53b877da135dece203f1258b7
+aurora_build_id 30da10b780ee3bdaf6a3ee639c562cb89687bca0
+aurora_sha256 fb0d954d7ccaee7cd21c4eca5d3ad8c553268ccfe4ec0bbb9ae0a6b45e11ec9c
+========================================================================
+MESA SOURCE
+========================================================================
+head 3537e2392076bbfbfcdba3406f73922d65277d10
+tree a4aab58bbb3b03fc92313fa16508dc5fb0953ffe
+parent 3b4bb8ea1e6b052edffb5b2671623b2078c44137 2694f953fe45e9bd30cf9553279ffe77e2cd2473
+========================================================================
+PASS 1: CORE PLATFORM, GPU, RT, WIFI, BT, SEP, SMC, USB-PD, CPU, POWER-PROFILES, PMU, SME, NVRAM, NVME, ANE, AVD/AV1
+========================================================================
+HOST Apple Mac mini (M4, 2024) kernel=7.3.0-j773g-main-6bd91596+ stage2=1.0.0b19-g06c581d1 osfw=27.2 sysfw=27.2 boot=a7b71cdf-3b47-4e10-af99-f5ea4354a690 date=2026-12-06T07:32:07Z taint=4
+CMDLINE root=UUID=... rw rootflags=... aurora.rootuuid=... aurora.rootflags=... aurora.esp=... user4k=on loglevel=7 panic=10 systemd.show_status=auto console=tty0 console=ttyDC0 log_buf_len=4M ignore_loglevel no_console_suspend pd_ignore_unused
+### boot
+system=starting failed_units=0
+c2    0 root        -     719 manager-early -    no -
+c5  962 plasmalogin seat0 796 greeter       tty1 no -
+c6  962 plasmalogin -     832 manager-early -    no -
+c8 1000 dj          -     856 manager       -    no -
+grub_next_entry=empty
+dmesg_err_count=17
+[    3.169508] brcmfmac 0000:01:00.0: brcmf_pcie_setup: Dongle setup failed
+[    3.377225] hci_bcm4377 0000:01:00.1: Unable to load firmware; tried 'brcm/brcmbt4388c2-apple,sakhalin-a.bin' and 'brcm/brcmbt4388c2-apple,sakhalin.bin'
+[    3.377450] hci_bcm4377 0000:01:00.1: Failed to load firmware
+[    3.377451] hci_bcm4377 0000:01:00.1: error -ENOENT: firmware boot handshake failed
+[    3.377455] hci_bcm4377 0000:01:00.1: probe with driver hci_bcm4377 failed with error -2
+[    8.329337] apple-mesa spi1.0: error -ENODEV: sep sensor: power unavailable
+[    8.400373] apple_sep 3aa600000.sep: matching unavailable this boot: cold-match preparation, SCRD credential, Catacomb restore, or identity proof did not complete; template state is unproven
+[    8.400379] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+[    8.920151] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+[    9.968164] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+[   12.056165] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+[   16.224160] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+[   26.596197] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+[   27.128157] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+[   28.176155] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+[   30.264157] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+[   34.433137] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+### stub-272
+asahi,iboot1-version=mBoot-20457.41.3
+asahi,iboot2-version=mBoot-20457.41.3
+asahi,m1n1-stage2-version=1.0.0b19-g06c581d1
+asahi,os-fw-version=27.2
+asahi,system-fw-version=27.2
+### ext-display + hdmi-out
+card1-DP-1 status=disconnected enabled=disabled monitor= '' modes=[]
+card1-DP-2 status=disconnected enabled=disabled monitor= '' modes=[]
+card1-DP-3 status=connected enabled=enabled monitor=SAM 'Odyssey G81SF' modes=['3840x2160', '3840x2160', '3840x2160', '3840x2160']
+card1-HDMI-A-1 status=disconnected enabled=disabled monitor= '' modes=[]
+### display-audio + speakers + headphones
+--- no soundcards ---
+* speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)
+     Loaded: loaded (/usr/lib/systemd/system/speakerguardd-v2.service; disabled; preset: disabled)
+    Drop-In: /usr/lib/systemd/system/speakerguardd-v2.service.d
+             `-50-aurora-speaker-upgrade.conf
+     Active: activating (condition) since Sun 2026-12-06 02:32:06 EST; 888ms ago
+        Job: 183
+ Invocation: edf6cf68691647fd82a29b15686616f0
+       Docs: https://github.com/aurora-silicon/speakerguardd/tree/v2
+  Cntrl PID: 825 (speakerguardd-g)
+      Tasks: 1 (limit: 14267)
+     Memory: 12.1M (peak: 18M)
+        CPU: 55ms
+[    0.029846] Advanced Linux Sound Architecture Driver Initialized.
+[    0.175589]   No soundcards found.
+[    3.411121] cs42l84 4-004b: Cirrus Logic CS42L84, Revision: 36
+### gpu (mesa@aurora-wip 3537e239 overlay)
+head 3537e2392076bbfbfcdba3406f73922d65277d10
+tree a4aab58bbb3b03fc92313fa16508dc5fb0953ffe
+parent 3b4bb8ea1e6b052edffb5b2671623b2078c44137 2694f953fe45e9bd30cf9553279ffe77e2cd2473
+      1127:	calling init: /root/hv-main-6bd91596/mesa/libvulkan_asahi.so
+	apiVersion         = 1.4.363
+	driverVersion      = 26.2.99
+	deviceName         = Apple M4 (G16G B0)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel, Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+      1135:	calling init: /root/hv-main-6bd91596/mesa/libgbm.so.1
+      1135:	calling init: /root/hv-main-6bd91596/mesa/libgallium-26.3.0-devel.so
+      1135:	calling init: /root/hv-main-6bd91596/mesa/libEGL_mesa.so.0
+      1135:	calling init: /root/hv-main-6bd91596/mesa/gbm/dri_gbm.so
+GBM platform:
+gpubench render.light vk rc=0 gl rc=0
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":100,"runs":2,"run_ms":200,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":149.6691,"p5":144.1844,"p95":155.1538,"n":2,"samples":[155.7632,143.575]},"latency_us":{"unit":"us","better":"lower","median":129.113,"p5":120.5198,"p95":163.713,"n":2677},"submit_cpu_us":{"unit":"us","better":"lower","median":8.684,"p5":8.042,"p95":9.9204,"n":2677},"record_cpu_us":{"unit":"us","better":"lower","median":1.792,"p5":1.709,"p95":2.459,"n":2677},"gpu_us":{"unit":"us","better":"lower","median":11.458,"p5":10.375,"p95":12.416,"n":4517},"gpu_gap_us":{"unit":"us","better":"lower","median":114.208,"p5":107.25,"p95":169.7,"n":4517},"us_per_submit_timed":{"unit":"us","better":"lower","median":132.9787,"p5":131.7189,"p95":133.8605,"n":3,"samples":[131.5789,133.9585,132.9787]}},"counts":{"submits":2677},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"executor":{"api":"gl","renderer":"Apple M4 (G16G B0)","vendor":"Mesa","version":"4.6 (Core Profile) Mesa 26.3.0-devel","suite_sha":"ae90a40","loader_driver_override":"","compute":true,"timer_queries":true,"fma":true,"timer_bits":64},"warmup_ms":300,"runs":1,"run_ms":300,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":131.9842,"p5":131.9842,"p95":131.9842,"n":1,"samples":[131.9842]},"latency_us":{"unit":"us","better":"lower","median":125.404,"p5":115.3626,"p95":172.557,"n":2273},"submit_cpu_us":{"unit":"us","better":"lower","median":12.125,"p5":11.226,"p95":20.9088,"n":2273},"record_cpu_us":{"unit":"us","better":"lower","median":0.25,"p5":0.208,"p95":0.791,"n":2273},"gpu_us":{"unit":"us","better":"lower","median":75.327,"p5":69.8742,"p95":90.1442,"n":6505},"gpu_gap_us":{"unit":"us","better":"lower","median":57.218,"p5":54.792,"p95":78.6284,"n":6505},"us_per_submit_timed":{"unit":"us","better":"lower","median":138.9532,"p5":137.3521,"p95":138.9532,"n":3,"samples":[138.9532,137.1742,138.9532]}},"counts":{"submits":2273},"status":"ok","primary":"us_per_submit"}
+gpubench-stress-vk 15s rc=0
+[17/17] rq.stress       4 s ...
+{"schema":"gpubench-stress/1","lane":"stress","test":"rq.stress","status":"pass","dangerous":false,"budget_s":4,"wall_s":4.006,"iterations":679,"checks":88997888,"errors":0,"reason":null,"metrics":{"max_iteration_ms":12.1421,"refits":509,"rebuilds":170,"mrays_checked":88.9979}}
+[17/17] rq.stress       PASS  4.0 s, 679 iterations, 88997888 checks
+gpubench-stress-vk: 16 passed, 0 failed, 1 skipped in 62 s -> exit 0
+{"schema":"gpubench-stress-summary/1","passed":16,"failed":0,"skipped":1,"kernel_log_unread":0,"wall_s":62.4839,"exit_code":0}
+### gpu-rt-mesh
+ext: VK_KHR_acceleration_structure VK_KHR_ray_query VK_KHR_ray_tracing_pipeline 
+	rayQuery = true
+	rayTracingPipeline                                    = true
+gpubench rt.rays rc=0
+device: Apple M4 (G16G B0) (Mesa 26.3.0-devel, Borealis, derived from Honeykrisp)
+{"schema":"gpubench-result/1","lane":"rt","test":"rt.rays","params":{"kind":"coherent","rays":262144,"preset":"medium","mesh-tris":20000,"meshes":10,"instances":256,"water-tris":32768,"seed":1234,"tmax":400,"alpha":true},"mode":"queue","depth":1,"status":"ok","warmup_ms":200,"runs":3,"run_ms":250,"primary":"mrays_s","metrics":{"us_per_submit":{"unit":"us","better":"lower","median":438,"p5":434.1,"p95":439,"n":3,"samples":[433.6,439.1,438]},"mrays_s":{"unit":"Mray/s","better":"higher","median":598.6,"p5":597.1,"p95":603.9,"n":3,"samples":[604.5,596.9,598.6]},"latency_us":{"unit":"us","better":"lower","median":428.2,"p5":407.6,"p95":484.6,"n":1718},"record_cpu_us":{"unit":"us","better":"lower","median":3.791,"p5":2.792,"p95":4.083,"n":1718},"submit_cpu_us":{"unit":"us","better":"lower","median":27.39,"p5":18.79,"p95":32.52,"n":1718},"gpu_us":{"unit":"us","better":"lower","median":189.5,"p5":187.4,"p95":192.4,"n":1713},"gpu_gap_us":{"unit":"us","better":"lower","median":240.7,"p5":220.8,"p95":299.2,"n":1712},"us_per_submit_timed":{"unit":"us","better":"lower","median":440.1,"p5":434.9,"p95":440.4,"n":3,"samples":[440.4,434.3,440.1]},"mrays_s_gpu":{"unit":"Mray/s","better":"higher","median":1383.04,"p5":1362.37,"p95":1398.85,"n":1713}},"counts":{"submits":1718,"submits_timed":1713},"info":{"api":"vulkan","device":"Apple M4 (G16G B0)","driver":"Mesa 26.3.0-devel, Borealis, derived from Honeykrisp","scene_unique_tris":231820,"scene_instanced_tris":5128474,"scene_instances":272,"scene_build_gpu_ms":7.091},"elapsed_s":1.909}
+Test case 'dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid_extra_input'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid_mesh_first'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid_mesh_first_extra_input'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.optimized_lib.task_only_shader_triangle'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.depth_only_points'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.depth_only_points_position_components'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.depth_only_triangles'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.depth_only_triangles_position_components'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_extra_input'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_mesh_first'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_mesh_first_extra_input'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_extra_input'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_mesh_first'..
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_mesh_first_extra_input'..
+  Passed:        0/67 (0.0%)
+  Failed:        0/67 (0.0%)
+  Not supported: 67/67 (100.0%)
+  Warnings:      0/67 (0.0%)
+  Passed:        0/0 (0.0%)
+  Failed:        0/0 (0.0%)
+  Not supported: 0/0 (0.0%)
+  Warnings:      0/0 (0.0%)
+health: failed 0 errno 0 degraded 0
+classes: render_failed 0 render_errno 0 compute_failed 0 compute_errno 0
+recovery_receipts: affected_full 0 aborted 0
+jobs 555567 job_cmds 711196 job_max 64 early 106891 recoveries 0 hang_kills 0 clustered 0
+new gpu fault lines: 0
+### wifi + wifi-6ghz + bluetooth (vendorfw tmpfs)
+wifi iface=wld0
+Interface wld0
+	ifindex 3
+	wdev 0x100000001
+	addr XX:XX:XX:XX:XX:XX
+	ssid [masked]
+	type managed
+	wiphy 1
+	channel 157 (5785 MHz), width: 80 MHz, center1: 5775 MHz
+	txpower 31.00 dBm
+6GHz enabled: 59 disabled: 0
+country CA: DFS-FCC
+country 99: DFS-UNSET
+scan BSS total: 0
+0
+scan bands: 2.4GHz=0 5GHz=0 6GHz=0
+Controller XX:XX:XX:XX:XX:XX (public)
+	Name: alarm
+	Powered: yes
+	Discovering: no
+bluetooth devices seen in 8 s scan: 7
+### sep
+[   28.176155] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+[   28.180206] apple_sep 3aa600000.sep: sensor: late attach bring-up attempt 3 of 5 failed; starting again in 2000 ms
+[   30.264157] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+[   30.268204] apple_sep 3aa600000.sep: sensor: late attach bring-up attempt 4 of 5 failed; starting again in 4000 ms
+[   34.433137] apple_sep 3aa600000.sep: sensor: the power cycle failed; not registering the sensor
+[   34.434636] apple_sep 3aa600000.sep: sensor: authenticated attach incomplete after the late retry; capture unavailable until an enrol or verify brings the sensor up
+hwrng current=apple-sep available=apple-sep none
+hwrng read=64 bytes, distinct byte values in 4 KiB=257
+Joined session keyring: 136808676
+trusted key add: 534024874
+sealed blob bytes=226
+trusted source=
+### smc
+apple_pmp (6 inputs): PMP aggregate die hotspot=50000; Ta000m=46750; Te000m=47000; Te001m=45000; Tp000m=49500; Tp001m=; 
+apple_pmp_power (4 inputs): P CPU rail (PP0b)=26000; E CPU rail (PPbb)=2000; GPU rail (PP1b)=0; CPU/GPU rail sum=28000; 
+macsmc_hwmon (22 inputs): AC Input Current=430; Fan=999; AC Input Voltage=12647; Total System Power=5187936; AC Input Power=5444259; SoC die Tp0D=45614; SoC die Tp0V=45452; SoC die Tp0Y=45174; SoC die Tp0b=45214; SoC die Tp0e=45282; SoC die Tp1B=48378; SoC die Tp1F=
+macsmc_soc_die (1 inputs): 
+fans: 999 
+N: Name="Apple SMC power/lid events"
+rtc0=macsmc-rtc macsmc-rtc wakealarm=no
+rtc1=apple-pmu-rtc 388714000.spmi:pmic@0:rtc wakealarm=yes
+### usb-pd
+port0 dev=1-0c label='USB-C Back Middle' dr=host [device] pr=[source] sink opmode=usb_power_delivery partner=yes pd_rev=0.0
+port1 dev=1-0a label='USB-C Back Left' dr=host [device] pr=[source] sink opmode=usb_power_delivery partner=yes pd_rev=0.0
+port2 dev=1-08 label='USB-C Back Right' dr=[host] device pr=[source] sink opmode=usb_power_delivery partner=yes pd_rev=0.0
+### cpu-info
+Architecture:                            aarch64
+CPU(s):                                  10
+On-line CPU(s) list:                     0-9
+Vendor ID:                               Apple
+Model name:                              -
+CPU(s) scaling MHz:                      76%
+CPU max MHz:                             2892.0000
+CPU min MHz:                             900.0000
+Model name:                              -
+CPU(s) scaling MHz:                      20%
+CPU max MHz:                             4464.0000
+CPU min MHz:                             912.0000
+policy0 cpus=0 7 8 9 max=4464000 min=912000 gov=schedutil
+policy1 cpus=1 2 3 4 5 6 max=2892000 min=900000 gov=schedutil
+### cpufreq
+policy0 cpu0 idle=912000 busy=4464000 max=4464000 after=912000 pct=100%
+policy1 cpu1 idle=2172000 busy=2892000 max=2892000 after=1860000 pct=100%
+### power-profiles
+choices=low-power balanced performance orig=balanced
+  profile=balanced idle=Total System Power=5358mW 
+    policy0 cpu0 cur=4464000 smax=4464000 Total System Power=15236mW 
+    policy1 cpu1 cur=2892000 smax=2892000 Total System Power=6895mW 
+  profile=low-power idle=Total System Power=5259mW 
+    policy0 cpu0 cur=2088000 smax=2088000 Total System Power=7266mW 
+    policy1 cpu1 cur=2172000 smax=2172000 Total System Power=6357mW 
+  profile=performance idle=Total System Power=5407mW 
+    policy0 cpu0 cur=4464000 smax=4464000 Total System Power=15265mW 
+    policy1 cpu1 cur=2892000 smax=2892000 Total System Power=7075mW 
+  profile=balanced idle=Total System Power=5370mW 
+    policy0 cpu0 cur=4464000 smax=4464000 Total System Power=15158mW 
+    policy1 cpu1 cur=2892000 smax=2892000 Total System Power=6891mW 
+restored=balanced
+### cpuidle
+driver=apple_idle governor=menu
+cpu0 WFI:+0x/0.0% WFI:+30x/99.4%
+cpu1 WFI:+0x/0.0% WFI:+462x/99.1%
+cpu2 WFI:+0x/0.0% WFI:+331x/99.1%
+cpu3 WFI:+0x/0.0% WFI:+234x/99.3%
+cpu4 WFI:+0x/0.0% WFI:+265x/99.4%
+cpu5 WFI:+1x/0.0% WFI:+233x/100.6%
+cpu6 WFI:+0x/0.0% WFI:+180x/97.7%
+cpu7 WFI:+0x/0.0% WFI:+23x/101.1%
+cpu8 WFI:+0x/0.0% WFI:+59x/98.8%
+cpu9 WFI:+2x/0.0% WFI:+168x/99.8%
+### perf-pmu
+apple_t8132_pmu breakpoint kprobe software tracepoint uprobe 
+cpu0: cycles=2091346692 instructions=12307604078
+cpu1: cycles=1442774315 instructions=5328143660
+### sme
+sme sme2 smeb16f32 smebi32i32 smef16f32 smef32f32 smef64f64 smei16i32 smei16i64 smei8i32 
+sme_default_vector_length=64
+SMSTART/RDSVL/SMSTOP executed, streaming vector length = 64 bytes
+### nvram
+/dev/mtd0 /dev/mtd0ro /dev/mtd1 /dev/mtd1ro /dev/mtd2 /dev/mtd2ro  /dev/mtd: by-name 
+dev:    size   erasesize  name
+mtd0: 00004000 00004000 "aura_stage2.log"
+mtd1: 00070000 00004000 "adt"
+mtd2: 00100000 00001000 "nvram"
+asahi-nvram read: 37 variables
+
+### nvme
+nvme0n1 APPLE SSD AP0512Z 465.9G nvme
+discard_max_bytes=2199023255040
+256 MiB fsync write 1959 MB/s, cold read 1348 MB/s, sha MATCH
+/: 25.4 GiB (27237097472 bytes) trimmed
+new nvme error lines: 0
+### ane
+total 0
+drwxr-xr-x  2 root root       60 Dec  6 02:31 .
+drwxr-xr-x 21 root root     3880 Dec  6 02:31 ..
+crw-rw-rw-  1 root render 261, 0 Dec  6 02:31 accel0
+[    2.930884] ane_t6021 500000000.ane: H16 startup ack 3 0
+[    2.931089] ane_t6021 500000000.ane: H16 CONFIG_GET tick 16e3600 0
+[    2.931603] ane_t6021 500000000.ane: H16 startup ack 22 0
+[    2.933074] ane_t6021 500000000.ane: H16 startup SHAREDMALLOC allocations/early polls held 5 0
+[    2.941360] [drm] Initialized ane 3.2.0 for 500000000.ane on minor 0
+[    2.942704] ane_t6021 500000000.ane: [drm] H16 accel node ready (ABI 3, programs switch within one firmware boot)
+[    2.943080] ane_t6021 500000000.ane: H16 stage 5 program window 10019300000..101192fffff, CLPC input attached
+[    2.943480] ane_t6021 500000000.ane: H16 stage program complete; held until reboot
+[    5.443646] ane_t6021 500000000.ane: H16 ANE: powered down
+[    5.446955] ane_t6021 500000000.ane: H16 ANE: idle: parked until the next request
+### media nodes
+video10=apple-jpeg video11=apple-jpeg-dec video12=apple-jpeg video13=apple-jpeg-dec video14=avd video15=apple-ave video16=apple-scaler 
+### video + av1 (VA-API via libva-v4l2-request-avd)
+vainfo: VA-API version: 1.24 (libva 2.24.0)
+vainfo: Driver version: v4l2-request (omarchy-m1-video 1.3.r11)
+vainfo: Supported profile and entrypoints
+      VAProfileH264ConstrainedBaseline:	VAEntrypointVLD
+      VAProfileH264Main               :	VAEntrypointVLD
+      VAProfileH264High               :	VAEntrypointVLD
+      VAProfileHEVCMain               :	VAEntrypointVLD
+      VAProfileHEVCMain10             :	VAEntrypointVLD
+      VAProfileVP9Profile0            :	VAEntrypointVLD
+      VAProfileVP9Profile2            :	VAEntrypointVLD
+      VAProfileAV1Profile0            :	VAEntrypointVLD
+h264: rc=0 frames=60 hw_md5=f70f06250322 ref_md5=f70f06250322 BIT-EXACT
+hevc: rc=0 frames=60 hw_md5=02210dc16c87 ref_md5=02210dc16c87 BIT-EXACT
+vp9: rc=0 frames=60 hw_md5=415e9237f4e1 ref_md5=415e9237f4e1 BIT-EXACT
+av1: rc=0 frames=60 hw_md5=2c158ccfac4e ref_md5=2c158ccfac4e BIT-EXACT
+### video-enc (AVE via ffmpeg v4l2m2m)
+ave_node=/dev/video15 mctf_node=none
+========================================================================
+PASS 2: AVE ENCODE, JPEG, PRORES, SCALER, ANE, USB, ETHERNET, NFC, 3x DEEP-SLEEP, WAKE-ON-LAN
+========================================================================
+HOST Apple Mac mini (M4, 2024) kernel=7.3.0-j773g-main-6bd91596+ stage2=1.0.0b19-g06c581d1 osfw=27.2 boot=d7d117a5-3502-4bf2-b63f-7923c47edcbb date=2026-12-06T08:01:29Z taint=4
+### jpeg (apple-jpeg enc + apple-jpeg-dec dec)
+jpeg_enc=/dev/video10 jpeg_dec=/dev/video11
+jpeg HW enc (/dev/video10) rc=0 FAIL  EOS EVENT < 
+jpeg HW dec (/dev/video11) rc=0 bytes=460800 psnr_vs_sw=average:27.963708
+### prores
+dec=none enc=none
+[    2.272023] apple-prores 281000000.video-codec: no apple/prores-t8132-init.bin and no built-in rows, engine not used
+ls: cannot access '/lib/firmware/apple/*prores*': No such file or directory
+### scaler (apple-scaler M2M)
+scaler_node=/dev/video16
+scaler 640x360->320x180 NV12 5f rc=0 bytes=518400 expect=432000 psnr_vs_lanczos=average:7.972607
+### ane (H16 validation)
+modprobe: FATAL: Module ane_h16_validation not found in directory /lib/modules/7.3.0-j773g-main-6bd91596+
+[    2.467022] ane_t6021 500000000.ane: H16 requests channels/IPC-minus-one 8 c440
+[    2.479739] ane_t6021 500000000.ane: H16 requests heap/mode f00000 0
+[    2.481702] ane_t6021 500000000.ane: H16 table validated 100003d0000 8
+[    2.483940] ane_t6021 500000000.ane: H16 scratch 3 cleared 0 0
+[    2.483986] ane_t6021 500000000.ane: H16 SHAREDMALLOC bytes 10000 tag 004c4f47 DVA 10001300000
+[    2.484489] ane_t6021 500000000.ane: H16 SHAREDMALLOC bytes 4000 tag 43434d44 DVA 10001310000
+[    2.485368] ane_t6021 500000000.ane: H16 SHAREDMALLOC bytes 18000 tag 00525043 DVA 10001314000
+[    2.499290] ane_t6021 500000000.ane: H16 SHAREDMALLOC bytes c000 tag 4d495343 DVA 1000132c000
+[    2.502399] ane_t6021 500000000.ane: H16 SHAREDMALLOC bytes 28000 tag 44505444 DVA 10001338000
+[    2.503321] ane_t6021 500000000.ane: H16 startup ack 4 0
+[    2.503425] ane_t6021 500000000.ane: H16 startup ack 0 0
+[    2.503526] ane_t6021 500000000.ane: H16 startup ack 3 0
+[    2.503529] ane_t6021 500000000.ane: H16 CONFIG_GET tick 16e3600 0
+[    2.503627] ane_t6021 500000000.ane: H16 startup ack 22 0
+[    2.503631] ane_t6021 500000000.ane: H16 startup SHAREDMALLOC allocations/early polls held 5 0
+[    2.504838] ane_t6021 500000000.ane: [drm] H16 accel node ready (ABI 3, programs switch within one firmware boot)
+[    2.505542] ane_t6021 500000000.ane: H16 stage 5 program window 10019300000..101192fffff, CLPC input attached
+[    2.505885] ane_t6021 500000000.ane: H16 stage program complete; held until reboot
+[    4.846242] ane_t6021 500000000.ane: H16 ANE: powered down
+[    4.849942] ane_t6021 500000000.ane: H16 ANE: idle: parked until the next request
+### usb + usb4-pcie + hdmi-cec + ethernet + nfc
+no thunderbolt devices
+-[0000:00]-+-00.0-[01]--+-00.0  Broadcom Inc. and subsidiaries BCM4388 802.11ax Dual Band Wireless LAN Controller
+           |            \-00.1  Broadcom Inc. and subsidiaries BCM4388 Bluetooth Controller
+           \-02.0-[02]----00.0  Broadcom Inc. and subsidiaries NetXtreme BCM57762 Gigabit Ethernet PCIe
+no cec device
+lo               UNKNOWN        XX:XX:XX:XX:XX:XX <LOOPBACK,UP,LOWER_UP> 
+end0             UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+	Speed: 1000Mb/s
+	Duplex: Full
+	Supports Wake-on: g
+	Wake-on: g
+	Link detected: yes
+3 packets transmitted, 3 received, 0% packet loss, time 2046ms
+rtt min/avg/max/mdev = 0.256/0.272/0.282/0.011 ms
+no /sys/class/nfc
+[    2.322378] apple-stockholm 2-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+### wifi ping + 6ghz scan dump (vendorfw tmpfs)
+wifi iface=wld0
+Not connected.
+wifi gw=none
+scan-dump bands: 2.4GHz=0 5GHz=0 6GHz=0
+### crypto-aes (apple-sio AES via AF_ALG)
+name=cbc(aes) driver=cbc-aes-apple-sio prio=150 selftest=passed
+name=ctr(aes) driver=ctr-aes-apple-sio prio=150 selftest=passed
+name=ecb(aes) driver=ecb-aes-apple-sio prio=150 selftest=passed
+AF_ALG cbc-aes-apple-sio key=128: [Errno 2] No such file or directory
+AF_ALG cbc-aes-apple-sio key=256: [Errno 2] No such file or directory
+AF_ALG ctr-aes-apple-sio key=128: [Errno 2] No such file or directory
+AF_ALG ctr-aes-apple-sio key=256: [Errno 2] No such file or directory
+AF_ALG ecb-aes-apple-sio key=128: [Errno 2] No such file or directory
+AF_ALG ecb-aes-apple-sio key=256: [Errno 2] No such file or directory
+### video-enc (AVE direct v4l2-ctl H.264 + HEVC, 10 frames)
+ave_node=/dev/video15 mctf_node=none
+AVE H264 rc=0 bytes=95233 info=h264,640,360,10 psnr=average:51.427169
+AVE HEVC rc=0 bytes=110093 info=hevc,640,360,10 psnr=average:56.231810
+### new kernel warnings/errors during pass2
+PASS2_DONE
+========================================================================
+PASS 2: DEEP-SLEEP CYCLE 1
+========================================================================
+=== POST-SLEEP CHECK cycle=deep-1 ===
+boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb want=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+DP-3 status=connected enabled=enabled
+health: failed 0 errno 0 degraded 0
+classes: render_failed 0 render_errno 0 compute_failed 0 compute_errno 0
+recovery_receipts: affected_full 0 aborted 0
+jobs 210 job_cmds 210 job_max 1 early 0 recoveries 0 hang_kills 0 clustered 0
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":1,"run_ms":100,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":128.3697,"p5":128.3697,"p95":128.3697,"n":1,"samples":[128.3697]},"latency_us":{"unit":"us","better":"lower","median":120.987,"p5":114.6304,"p95":166.0077,"n":779},"submit_cpu_us":{"unit":"us","better":"lower","median":8.75,"p5":8.3307,"p95":23.4406,"n":779},"record_cpu_us":{"unit":"us","better":"lower","median":1.833,"p5":1.75,"p95":3.3941,"n":779},"gpu_us":{"unit":"us","better":"lower","median":11.375,"p5":10.25,"p95":12.083,"n":2324},"gpu_gap_us":{"unit":"us","better":"lower","median":110.5,"p5":106.1312,"p95":168.166,"n":2324},"us_per_submit_timed":{"unit":"us","better":"lower","median":128.041,"p5":128.041,"p95":130.9143,"n":3,"samples":[128.041,131.2336,128.041]}},"counts":{"submits":779},"status":"ok","primary":"us_per_submit"}
+post-sleep nvme 8MiB sha1=899a1d9d518fd8f4 sha2=899a1d9d518fd8f4 MATCH
+PM: suspend entry (deep)
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.bin failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin-WLMT-a.txt failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.txcap_blob failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.sig failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.clm_blob failed with error -2
+apple-dcp 48ae00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00005dde (PCLK=59400000
+ieee80211 phy1: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it
+apple-sleep 380700000.sleep-controller: wake source: NUB.SPMI0.SW3
+apple-sleep 380700000.sleep-controller: PMGR: 8 words on at the commit were off at the wake: 0x1a8 0x1b0 0x1d0 0x238 0x490 0x4c8 0x558 0xc00
+apple-sleep 380700000.sleep-controller: AON PMGR: 1 words on at the commit were off at the wake: 0xa0
+macsmc 38c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0xf written=0xf00200f actual=0xf0023ff error=0
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 24 on target 0:3
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+aurora-g16 302600000.gpu: GPU domain after the wake: 0x1f0023ff (floor 0, saved 0x1f0023ff)
+PM: suspend exit
+apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+========================================================================
+PASS 2: DEEP-SLEEP CYCLE 2
+========================================================================
+=== POST-SLEEP CHECK cycle=deep-2 ===
+boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb want=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+DP-3 status=connected enabled=enabled
+health: failed 0 errno 0 degraded 0
+classes: render_failed 0 render_errno 0 compute_failed 0 compute_errno 0
+recovery_receipts: affected_full 0 aborted 0
+jobs 4034 job_cmds 4034 job_max 1 early 0 recoveries 0 hang_kills 0 clustered 0
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":1,"run_ms":100,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":127.551,"p5":127.551,"p95":127.551,"n":1,"samples":[127.551]},"latency_us":{"unit":"us","better":"lower","median":119.737,"p5":114.6448,"p95":157.755,"n":784},"submit_cpu_us":{"unit":"us","better":"lower","median":8.392,"p5":7.875,"p95":11.8233,"n":784},"record_cpu_us":{"unit":"us","better":"lower","median":1.75,"p5":1.667,"p95":2.4724,"n":784},"gpu_us":{"unit":"us","better":"lower","median":11.209,"p5":10.125,"p95":12.208,"n":2326},"gpu_gap_us":{"unit":"us","better":"lower","median":109.792,"p5":105.4582,"p95":167.8963,"n":2326},"us_per_submit_timed":{"unit":"us","better":"lower","median":128.041,"p5":128.041,"p95":130.6051,"n":3,"samples":[128.041,130.8901,128.041]}},"counts":{"submits":784},"status":"ok","primary":"us_per_submit"}
+post-sleep nvme 8MiB sha1=6807d8a81def0f4d sha2=6807d8a81def0f4d MATCH
+PM: suspend entry (deep)
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin-WLMT-a.txt failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.bin failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.txcap_blob failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.clm_blob failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.sig failed with error -2
+apple-dcp 48ae00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00005dde (PCLK=59400000
+apple-sleep 380700000.sleep-controller: wake source: NUB.SPMI0.SW3
+apple-sleep 380700000.sleep-controller: PMGR: 8 words on at the commit were off at the wake: 0x1a8 0x1b0 0x1d0 0x238 0x490 0x4c8 0x558 0xc00
+apple-sleep 380700000.sleep-controller: AON PMGR: 1 words on at the commit were off at the wake: 0xa0
+macsmc 38c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0xf written=0xf00200f actual=0xf0023ff error=0
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 24 on target 0:3
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+aurora-g16 302600000.gpu: GPU domain after the wake: 0x1f0023ff (floor 0, saved 0x1f0023ff)
+PM: suspend exit
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+========================================================================
+PASS 2: DEEP-SLEEP CYCLE 3
+========================================================================
+=== POST-SLEEP CHECK cycle=deep-3 ===
+boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb want=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+DP-3 status=connected enabled=enabled
+health: failed 0 errno 0 degraded 0
+classes: render_failed 0 render_errno 0 compute_failed 0 compute_errno 0
+recovery_receipts: affected_full 0 aborted 0
+jobs 7863 job_cmds 7863 job_max 1 early 0 recoveries 0 hang_kills 0 clustered 0
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":1,"run_ms":100,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":132.2751,"p5":132.2751,"p95":132.2751,"n":1,"samples":[132.2751]},"latency_us":{"unit":"us","better":"lower","median":121.82,"p5":115.7163,"p95":165.8067,"n":756},"submit_cpu_us":{"unit":"us","better":"lower","median":8.708,"p5":7.917,"p95":14.2428,"n":756},"record_cpu_us":{"unit":"us","better":"lower","median":1.792,"p5":1.709,"p95":3.375,"n":756},"gpu_us":{"unit":"us","better":"lower","median":11.042,"p5":10.208,"p95":12.042,"n":2325},"gpu_gap_us":{"unit":"us","better":"lower","median":111.167,"p5":106.792,"p95":169.742,"n":2325},"us_per_submit_timed":{"unit":"us","better":"lower","median":129.0323,"p5":128.5845,"p95":129.4835,"n":3,"samples":[129.0323,128.5347,129.5337]}},"counts":{"submits":756},"status":"ok","primary":"us_per_submit"}
+post-sleep nvme 8MiB sha1=8019d86570cdb809 sha2=8019d86570cdb809 MATCH
+PM: suspend entry (deep)
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin-WLMT-a.txt failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.bin failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.txcap_blob failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.sig failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.clm_blob failed with error -2
+apple-dcp 48ae00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00005dde (PCLK=59400000
+apple-sleep 380700000.sleep-controller: wake source: NUB.SPMI0.SW3
+apple-sleep 380700000.sleep-controller: PMGR: 8 words on at the commit were off at the wake: 0x1a8 0x1b0 0x1d0 0x238 0x490 0x4c8 0x558 0xc00
+apple-sleep 380700000.sleep-controller: AON PMGR: 1 words on at the commit were off at the wake: 0xa0
+macsmc 38c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0xf written=0xf00200f actual=0xf0023ff error=0
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 24 on target 0:3
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+aurora-g16 302600000.gpu: GPU domain after the wake: 0x1f0023ff (floor 0, saved 0x1f0023ff)
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+PM: suspend exit
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+========================================================================
+PASS 2: WAKE-ON-LAN OVER S2IDLE
+========================================================================
+=== POST-SLEEP CHECK cycle=wol-s2idle ===
+boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb want=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+DP-3 status=connected enabled=enabled
+health: failed 0 errno 0 degraded 0
+classes: render_failed 0 render_errno 0 compute_failed 0 compute_errno 0
+recovery_receipts: affected_full 0 aborted 0
+jobs 11686 job_cmds 11686 job_max 1 early 0 recoveries 0 hang_kills 0 clustered 0
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":1,"run_ms":100,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":133.8688,"p5":133.8688,"p95":133.8688,"n":1,"samples":[133.8688]},"latency_us":{"unit":"us","better":"lower","median":123.663,"p5":117.7836,"p95":165.0157,"n":747},"submit_cpu_us":{"unit":"us","better":"lower","median":9.244,"p5":8.18,"p95":11.0767,"n":747},"record_cpu_us":{"unit":"us","better":"lower","median":1.832,"p5":1.747,"p95":2.556,"n":747},"gpu_us":{"unit":"us","better":"lower","median":11.375,"p5":10.2912,"p95":12.167,"n":2266},"gpu_gap_us":{"unit":"us","better":"lower","median":110.875,"p5":105.6352,"p95":170.063,"n":2266},"us_per_submit_timed":{"unit":"us","better":"lower","median":132.2751,"p5":131.961,"p95":132.9084,"n":3,"samples":[131.9261,132.2751,132.9787]}},"counts":{"submits":747},"status":"ok","primary":"us_per_submit"}
+post-sleep nvme 8MiB sha1=5ce791b425034684 sha2=5ce791b425034684 MATCH
+PM: suspend entry (s2idle)
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.sig failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.clm_blob failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin-WLMT-a.txt failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.bin failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.txcap_blob failed with error -2
+apple-dcp 48ae00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:343: Trigger mode set for display wake
+apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+PM: suspend exit
+========================================================================
+PASS 2: BOOT/SLEEP/WOL TIMING
+========================================================================
+target m4 before: boot_id=58c715d8-cee3-42ef-b54d-7461e55b8ca7
+== m4 via m5-linux (USB-C Left-front)
+route: aurora-j714s port=1-0a label='USB-C Left-front' partner=0x74223068 nodes='command regs replug ' tuxvdmtool=/usr/local/bin/tuxvdmtool
+2026-12-06T08:01:28Z booted 7.3.0-j773g-main-6bd91596+ (d7d117a5-3502-4bf2-b63f-7923c47edcbb)
+target m4 before: boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+== m4 via m5-linux (USB-C Left-front)
+route: aurora-j714s port=1-0a label='USB-C Left-front' partner=0x74223068 nodes='command regs replug ' tuxvdmtool=/usr/local/bin/tuxvdmtool
+target m4 before: boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+== m4 via m5-linux (USB-C Left-front)
+route: aurora-j714s port=1-0a label='USB-C Left-front' partner=0x74223068 nodes='command regs replug ' tuxvdmtool=/usr/local/bin/tuxvdmtool
+SLEEP_STARTED
+2026-12-06T08:02:12Z deep cycle 1 woke same boot 7.3.0-j773g-main-6bd91596+ (d7d117a5-3502-4bf2-b63f-7923c47edcbb)
+=== POST-SLEEP CHECK cycle=deep-1 ===
+boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb want=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+DP-3 status=connected enabled=enabled
+health: failed 0 errno 0 degraded 0
+classes: render_failed 0 render_errno 0 compute_failed 0 compute_errno 0
+recovery_receipts: affected_full 0 aborted 0
+jobs 210 job_cmds 210 job_max 1 early 0 recoveries 0 hang_kills 0 clustered 0
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":1,"run_ms":100,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":128.3697,"p5":128.3697,"p95":128.3697,"n":1,"samples":[128.3697]},"latency_us":{"unit":"us","better":"lower","median":120.987,"p5":114.6304,"p95":166.0077,"n":779},"submit_cpu_us":{"unit":"us","better":"lower","median":8.75,"p5":8.3307,"p95":23.4406,"n":779},"record_cpu_us":{"unit":"us","better":"lower","median":1.833,"p5":1.75,"p95":3.3941,"n":779},"gpu_us":{"unit":"us","better":"lower","median":11.375,"p5":10.25,"p95":12.083,"n":2324},"gpu_gap_us":{"unit":"us","better":"lower","median":110.5,"p5":106.1312,"p95":168.166,"n":2324},"us_per_submit_timed":{"unit":"us","better":"lower","median":128.041,"p5":128.041,"p95":130.9143,"n":3,"samples":[128.041,131.2336,128.041]}},"counts":{"submits":779},"status":"ok","primary":"us_per_submit"}
+post-sleep nvme 8MiB sha1=899a1d9d518fd8f4 sha2=899a1d9d518fd8f4 MATCH
+PM: suspend entry (deep)
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.bin failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin-WLMT-a.txt failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.txcap_blob failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.sig failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.clm_blob failed with error -2
+apple-dcp 48ae00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00005dde (PCLK=59400000
+ieee80211 phy1: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it
+apple-sleep 380700000.sleep-controller: wake source: NUB.SPMI0.SW3
+apple-sleep 380700000.sleep-controller: PMGR: 8 words on at the commit were off at the wake: 0x1a8 0x1b0 0x1d0 0x238 0x490 0x4c8 0x558 0xc00
+apple-sleep 380700000.sleep-controller: AON PMGR: 1 words on at the commit were off at the wake: 0xa0
+macsmc 38c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0xf written=0xf00200f actual=0xf0023ff error=0
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 24 on target 0:3
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+aurora-g16 302600000.gpu: GPU domain after the wake: 0x1f0023ff (floor 0, saved 0x1f0023ff)
+PM: suspend exit
+apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+target m4 before: boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+== m4 via m5-linux (USB-C Left-front)
+route: aurora-j714s port=1-0a label='USB-C Left-front' partner=0x74223068 nodes='command regs replug ' tuxvdmtool=/usr/local/bin/tuxvdmtool
+SLEEP_STARTED
+2026-12-06T08:02:44Z deep cycle 2 woke same boot 7.3.0-j773g-main-6bd91596+ (d7d117a5-3502-4bf2-b63f-7923c47edcbb)
+=== POST-SLEEP CHECK cycle=deep-2 ===
+boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb want=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+DP-3 status=connected enabled=enabled
+health: failed 0 errno 0 degraded 0
+classes: render_failed 0 render_errno 0 compute_failed 0 compute_errno 0
+recovery_receipts: affected_full 0 aborted 0
+jobs 4034 job_cmds 4034 job_max 1 early 0 recoveries 0 hang_kills 0 clustered 0
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":1,"run_ms":100,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":127.551,"p5":127.551,"p95":127.551,"n":1,"samples":[127.551]},"latency_us":{"unit":"us","better":"lower","median":119.737,"p5":114.6448,"p95":157.755,"n":784},"submit_cpu_us":{"unit":"us","better":"lower","median":8.392,"p5":7.875,"p95":11.8233,"n":784},"record_cpu_us":{"unit":"us","better":"lower","median":1.75,"p5":1.667,"p95":2.4724,"n":784},"gpu_us":{"unit":"us","better":"lower","median":11.209,"p5":10.125,"p95":12.208,"n":2326},"gpu_gap_us":{"unit":"us","better":"lower","median":109.792,"p5":105.4582,"p95":167.8963,"n":2326},"us_per_submit_timed":{"unit":"us","better":"lower","median":128.041,"p5":128.041,"p95":130.6051,"n":3,"samples":[128.041,130.8901,128.041]}},"counts":{"submits":784},"status":"ok","primary":"us_per_submit"}
+post-sleep nvme 8MiB sha1=6807d8a81def0f4d sha2=6807d8a81def0f4d MATCH
+PM: suspend entry (deep)
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin-WLMT-a.txt failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.bin failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.txcap_blob failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.clm_blob failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.sig failed with error -2
+apple-dcp 48ae00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00005dde (PCLK=59400000
+apple-sleep 380700000.sleep-controller: wake source: NUB.SPMI0.SW3
+apple-sleep 380700000.sleep-controller: PMGR: 8 words on at the commit were off at the wake: 0x1a8 0x1b0 0x1d0 0x238 0x490 0x4c8 0x558 0xc00
+apple-sleep 380700000.sleep-controller: AON PMGR: 1 words on at the commit were off at the wake: 0xa0
+macsmc 38c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0xf written=0xf00200f actual=0xf0023ff error=0
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 24 on target 0:3
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+aurora-g16 302600000.gpu: GPU domain after the wake: 0x1f0023ff (floor 0, saved 0x1f0023ff)
+PM: suspend exit
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+target m4 before: boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+== m4 via m5-linux (USB-C Left-front)
+route: aurora-j714s port=1-0a label='USB-C Left-front' partner=0x74223068 nodes='command regs replug ' tuxvdmtool=/usr/local/bin/tuxvdmtool
+SLEEP_STARTED
+2026-12-06T08:03:20Z deep cycle 3 woke same boot 7.3.0-j773g-main-6bd91596+ (d7d117a5-3502-4bf2-b63f-7923c47edcbb)
+=== POST-SLEEP CHECK cycle=deep-3 ===
+boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb want=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+DP-3 status=connected enabled=enabled
+health: failed 0 errno 0 degraded 0
+classes: render_failed 0 render_errno 0 compute_failed 0 compute_errno 0
+recovery_receipts: affected_full 0 aborted 0
+jobs 7863 job_cmds 7863 job_max 1 early 0 recoveries 0 hang_kills 0 clustered 0
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":1,"run_ms":100,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":132.2751,"p5":132.2751,"p95":132.2751,"n":1,"samples":[132.2751]},"latency_us":{"unit":"us","better":"lower","median":121.82,"p5":115.7163,"p95":165.8067,"n":756},"submit_cpu_us":{"unit":"us","better":"lower","median":8.708,"p5":7.917,"p95":14.2428,"n":756},"record_cpu_us":{"unit":"us","better":"lower","median":1.792,"p5":1.709,"p95":3.375,"n":756},"gpu_us":{"unit":"us","better":"lower","median":11.042,"p5":10.208,"p95":12.042,"n":2325},"gpu_gap_us":{"unit":"us","better":"lower","median":111.167,"p5":106.792,"p95":169.742,"n":2325},"us_per_submit_timed":{"unit":"us","better":"lower","median":129.0323,"p5":128.5845,"p95":129.4835,"n":3,"samples":[129.0323,128.5347,129.5337]}},"counts":{"submits":756},"status":"ok","primary":"us_per_submit"}
+post-sleep nvme 8MiB sha1=8019d86570cdb809 sha2=8019d86570cdb809 MATCH
+PM: suspend entry (deep)
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin-WLMT-a.txt failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.bin failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.txcap_blob failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.sig failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.clm_blob failed with error -2
+apple-dcp 48ae00000.dcp: RTKit: syslog message: DPTXController.cpp:3511: AppleDCPDPTXController::handleInterrupt(): FIFO error interrupt COMMON_INT_STA_3=0x00000010 M_VID_MON=0x00005dde (PCLK=59400000
+apple-sleep 380700000.sleep-controller: wake source: NUB.SPMI0.SW3
+apple-sleep 380700000.sleep-controller: PMGR: 8 words on at the commit were off at the wake: 0x1a8 0x1b0 0x1d0 0x238 0x490 0x4c8 0x558 0xc00
+apple-sleep 380700000.sleep-controller: AON PMGR: 1 words on at the commit were off at the wake: 0xa0
+macsmc 38c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0xf written=0xf00200f actual=0xf0023ff error=0
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 22 on target 0:3
+apple-dcp 48ae00000.dcp: DPTXPort: firmware reports link fault 24 on target 0:3
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+aurora-g16 302600000.gpu: GPU domain after the wake: 0x1f0023ff (floor 0, saved 0x1f0023ff)
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+PM: suspend exit
+apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:12083: ERROR: Modeset done, but pipe not enabled: fSoftPowerState=1, fDisplayPowerState=0, fHardPowerState=1
+apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+target m4 before: boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+== m4 via m5-linux (USB-C Left-front)
+route: aurora-j714s port=1-0a label='USB-C Left-front' partner=0x74223068 nodes='command regs replug ' tuxvdmtool=/usr/local/bin/tuxvdmtool
+WOL_SLEEP_STARTED
+WOL_PACKET_SENT
+2026-12-06T08:03:41Z wol woke in 5.30s same_boot=yes (d7d117a5-3502-4bf2-b63f-7923c47edcbb)
+=== POST-SLEEP CHECK cycle=wol-s2idle ===
+boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb want=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+DP-3 status=connected enabled=enabled
+health: failed 0 errno 0 degraded 0
+classes: render_failed 0 render_errno 0 compute_failed 0 compute_errno 0
+recovery_receipts: affected_full 0 aborted 0
+jobs 11686 job_cmds 11686 job_max 1 early 0 recoveries 0 hang_kills 0 clustered 0
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":1,"run_ms":100,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":133.8688,"p5":133.8688,"p95":133.8688,"n":1,"samples":[133.8688]},"latency_us":{"unit":"us","better":"lower","median":123.663,"p5":117.7836,"p95":165.0157,"n":747},"submit_cpu_us":{"unit":"us","better":"lower","median":9.244,"p5":8.18,"p95":11.0767,"n":747},"record_cpu_us":{"unit":"us","better":"lower","median":1.832,"p5":1.747,"p95":2.556,"n":747},"gpu_us":{"unit":"us","better":"lower","median":11.375,"p5":10.2912,"p95":12.167,"n":2266},"gpu_gap_us":{"unit":"us","better":"lower","median":110.875,"p5":105.6352,"p95":170.063,"n":2266},"us_per_submit_timed":{"unit":"us","better":"lower","median":132.2751,"p5":131.961,"p95":132.9084,"n":3,"samples":[131.9261,132.2751,132.9787]}},"counts":{"submits":747},"status":"ok","primary":"us_per_submit"}
+post-sleep nvme 8MiB sha1=5ce791b425034684 sha2=5ce791b425034684 MATCH
+PM: suspend entry (s2idle)
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.sig failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.clm_blob failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin-WLMT-a.txt failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.bin failed with error -2
+(NULL device *): Direct firmware load for brcm/brcmfmac4388c2-pcie.apple,sakhalin.txcap_blob failed with error -2
+apple-dcp 48ae00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:343: Trigger mode set for display wake
+apple-dcp 48ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00002d8)
+PM: suspend exit
+2026-12-06T08:03:44Z ALL PASS2 + SLEEP + WOL PHASES PASSED; returning to stock
+target m4 before: boot_id=d7d117a5-3502-4bf2-b63f-7923c47edcbb
+== m4 via m5-linux (USB-C Left-front)
+route: aurora-j714s port=1-0a label='USB-C Left-front' partner=0x74223068 nodes='command regs replug ' tuxvdmtool=/usr/local/bin/tuxvdmtool
+2026-12-06T08:04:35Z booted 7.3.0-j773g-w4248 (0530002c-fb4b-4842-b527-cd0adfc064b7)
+========================================================================
+PASS 3: CRYPTO-AES DM-CRYPT, JPEG, SCALER, WIFI PING, GEEKBENCH 6 CPU + VULKAN
+========================================================================
+HOST Apple Mac mini (M4, 2024) kernel=7.3.0-j773g-main-6bd91596+ stage2=1.0.0b19-g06c581d1 osfw=27.2 boot=3b68685e-5370-4b9b-b808-4de991831569 date=2026-12-06T08:07:37Z taint=4
+### crypto-aes (dm-crypt apple-sio vs aes-ce + AF_ALG)
+name=cbc(aes) driver=cbc-aes-apple-sio prio=150 selftest=passed
+name=ctr(aes) driver=ctr-aes-apple-sio prio=150 selftest=passed
+name=ecb(aes) driver=ecb-aes-apple-sio prio=150 selftest=passed
+dm-crypt cbc(aes) key=128 8MiB: cbc-aes-apple-sio ct=5e8a9b063809 vs cbc-aes-ce ct=5e8a9b063809 BIT-EXACT; decrypt=OK
+dm-crypt cbc(aes) key=256 8MiB: cbc-aes-apple-sio ct=2f7375c8e060 vs cbc-aes-ce ct=2f7375c8e060 BIT-EXACT; decrypt=OK
+dm-crypt ctr(aes) key=128 8MiB: ctr-aes-apple-sio ct=6fa2776ea31a vs ctr-aes-ce ct=6fa2776ea31a BIT-EXACT; decrypt=OK
+dm-crypt ctr(aes) key=256 8MiB: ctr-aes-apple-sio ct=fe03149f5042 vs ctr-aes-ce ct=fe03149f5042 BIT-EXACT; decrypt=OK
+### jpeg (apple-jpeg enc + apple-jpeg-dec dec with stride-aware check)
+jpeg_enc=/dev/video10 jpeg_dec=/dev/video11
+Option frames:v (set the number of frames to output) cannot be applied to input url /root/hv-main-6bd91596/bsync-kit/t.nv12 -- you are trying to apply an input option to an output file or vice versa. Move this option before the file it belongs to.
+Error parsing options for input file /root/hv-main-6bd91596/bsync-kit/t.nv12.
+Error opening input files: Invalid argument
+	Width/Height      : 640/384
+	Pixel Format      : 'JPEG' (JFIF JPEG)
+	   Bytes per Line : 0
+	   Size Image     : 6324224
+	Width/Height      : 640/384
+	Pixel Format      : 'NV12' (Y/UV 4:2:0)
+	   Bytes per Line : 640
+	   Size Image     : 368640
+jpeg HW enc (/dev/video10) rc=0 bytes=5049 mjpeg,640,384 psnr=
+jpeg HW dec (/dev/video11) 640x480 rc=0 bytes=460800 psnr_vs_sw=average:27.964454
+### scaler (apple-scaler M2M, 64-byte aligned 640x360 -> 384x192)
+scaler_node=/dev/video16
+	Width/Height      : 384/192
+	Pixel Format      : 'NV12' (Y/UV 4:2:0)
+	   Bytes per Line : 384
+	   Size Image     : 110592
+	Width/Height      : 640/360
+	Pixel Format      : 'NV12' (Y/UV 4:2:0)
+	   Bytes per Line : 640
+	   Size Image     : 345600
+scaler 640x360->384x192 NV12 5f rc=0 bytes=552960 expect=552960 psnr_vs_lanczos=average:41.066443
+### wifi online + ping + 6ghz check (for Geekbench upload too)
+wifi iface=wld0
+Connected to XX:XX:XX:XX:XX:XX (on wld0)
+	SSID: [masked]
+	freq: 5785.0
+	RX: 2942 bytes (22 packets)
+	TX: 2123 bytes (22 packets)
+	signal: -51 dBm
+	rx bitrate: 585.0 MBit/s
+	tx bitrate: 866.7 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 2
+	bss flags: 
+	dtim period: 1
+	beacon int: 100
+3: wld0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname wlp1s0f0
+    altname wlxXXXXXXXXXXXX
+    inet 10.0.0.219/24 brd 10.0.0.255 scope global dynamic noprefixroute wld0
+wifi gw=10.0.0.1
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 3.396/8.532/11.703/3.664 ms
+### bench-cpu (Geekbench 6.7.1 AArch64, Balanced)
+/root/hv-main-6bd91596/run-hv-pass3.sh: line 135: /sys/class/platform-profile/apple-clpc/profile: No such file or directory
+gb6 cpu rc=0
+  https://browser.geekbench.com/v6/cpu/19564319
+### bench-gpu (Geekbench 6.7.1 Vulkan, mesa@aurora-wip 3537e239 overlay)
+gb6 gpu vulkan rc=0
+  Device Name                   Apple M4 (G16G B0)
+  https://browser.geekbench.com/v6/compute/7006193
+health: failed 0 errno 0 degraded 0
+classes: render_failed 0 render_errno 0 compute_failed 0 compute_errno 0
+recovery_receipts: affected_full 0 aborted 0
+jobs 6157 job_cmds 6857 job_max 64 early 0 recoveries 0 hang_kills 0 clustered 0
+### new kernel warnings/errors during pass3
+PASS3_DONE
+========================================================================
+PASS 3: STOCK RETURN
+========================================================================
+target m4 before: boot_id=0530002c-fb4b-4842-b527-cd0adfc064b7
+== m4 via m5-linux (USB-C Left-front)
+route: aurora-j714s port=1-0a label='USB-C Left-front' partner=0x74223068 nodes='command regs replug ' tuxvdmtool=/usr/local/bin/tuxvdmtool
+2026-12-06T08:07:36Z booted 7.3.0-j773g-main-6bd91596+ (3b68685e-5370-4b9b-b808-4de991831569)
+2026-12-06T08:12:55Z PASS3 COMPLETED; returning to stock
+target m4 before: boot_id=3b68685e-5370-4b9b-b808-4de991831569
+== m4 via m5-linux (USB-C Left-front)
+route: aurora-j714s port=1-0a label='USB-C Left-front' partner=0x74223068 nodes='command regs replug ' tuxvdmtool=/usr/local/bin/tuxvdmtool
+2026-12-06T08:13:47Z booted 7.3.0-j773g-w4248 (1d2b9075-72e1-4654-bf37-53b2ad25113a)
