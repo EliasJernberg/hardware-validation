@@ -144,12 +144,11 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-deep.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f13e38dc-deep-desktop.log
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
-    note: Published Edge f60af8d4 boot 7798103a completed the first PMU RTC1 deep
-      wake with SIO runtime-suspended, firmware count 0 to 1 and same-boot SIO AES
-      parity. Right DWC3 genpd_prepare -110 stopped the repeat. USB4 returned after
+    kernel: f13e38dc28df90b2e2a99468fdd7acd94990e415
+    note: Published Edge f13e38dc completed one firmware-confirmed PMU RTC1 deep wake.
+      Right DWC3 genpd_prepare -110 blocked the second attempt. USB4 returned after
       both attempts.
     state: partial
   display:
