@@ -440,12 +440,13 @@ features:
     aura: 1.0.0b19
     by: MAC-J473
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-wifi-6ghz.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-wifi-6ghz-join.log
     issue: https://github.com/aurora-silicon/linux/issues/4673
     kernel: f5f6446c0265
-    note: Stub 27.2. BCM4388 fw 23.10.1042 (ccode US/110) advertises the 6 GHz channels
-      and scans 2.4/5 GHz normally, but finds no 6 GHz BSS from the lab AP (hostapd
-      mt7925u, ch 5 5975 MHz, HE20, WPA3-SAE) in two runs, so the join fails. J616s
-      (same BCM4388 and kernel, next to the mini) joined the same AP. Firmware/CLM
-      6 GHz discovery vs range is open in linux#4673.
-    state: partial
+    note: 'Stub 27.2. BCM4388 joins the lab 6 GHz AP (hostapd mt7925u, ch 5 5975 MHz,
+      HE20, WPA3-SAE H2E, PMF): stock boot state + LPI AP = HE-MCS 9 NSS 2, -40 dBm,
+      20/20 pings; VLP AP with country AU = HE-MCS 8, 20/20. Regulatory note (not
+      a driver bug): an Ethernet-only mini keeps firmware country US/110, where VLP
+      6 GHz APs are hidden (0/4 passive scans under US/CA, found under AU/GB/DE/JP/KR/NZ).
+      linux#4673.'
+    state: working
