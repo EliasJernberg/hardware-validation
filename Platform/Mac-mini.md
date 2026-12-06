@@ -12,11 +12,11 @@
 | Multiple external displays at Apple's maximum count (2 / 3 / 4 / 5 / 8 at once) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | HDMI port: native output (mode set, hot-plug) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | HDMI 8K 60 Hz / 4K 240 Hz / VRR (48 Gbps HDMI 2.1) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log) | ⬜ | ⬜ | ⬜ |
 | GPU full clocks + GL/Vulkan | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-edge-c12061903-76e60a8c.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-gpu-rt-mesh.log) | ⬜ | ⬜ | ⬜ |
 | GPU Neural Accelerators (per-core matrix units, compute) | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
-| Speakers (speakerguardd v2) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-speakers-sgv2.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Speakers (speakerguardd v2) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-speakers-sgv2.log) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4155) | ⬜ | ⬜ | ⬜ |
 | Headphone jack | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4678) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | High-impedance headphones (auto 1.25 / 3 V RMS output) | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wi-Fi | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/f0582530f62170490974d510930638ae223d6040/evidence/j473/20261205-stock-wifi-usb.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
@@ -41,13 +41,13 @@
 | Boot NVRAM: set startup disk, reboot to macOS / recovery | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-boot-nvram.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | Neural Engine | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-ane-hdmi-audio.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
-| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4523#issuecomment-7441485183) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
+| Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4523#issuecomment-7441485183) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log) | ⬜ | ⬜ | ⬜ |
 | AV1 hardware decode (M3 / A18 Pro and later) | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-media-parity.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4105) | ⬜ | ⬜ | ⬜ |
 | JPEG encode + decode (hardware) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-jpeg-decode-stock.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
-| ProRes encode + decode (hardware) | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-prores.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| ProRes encode + decode (hardware) | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-prores.log) | ⬜ | [❌](https://github.com/aurora-silicon/aurora-installer/issues/349) | ⬜ | ⬜ | ⬜ |
 | Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
-| USB-C data, USB4/Thunderbolt | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/f0582530f62170490974d510930638ae223d6040/evidence/j473/20261205-stock-wifi-usb.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| USB-C data, USB4/Thunderbolt | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/f0582530f62170490974d510930638ae223d6040/evidence/j473/20261205-stock-wifi-usb.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/2683) | ⬜ | ⬜ | ⬜ |
 | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -62,13 +62,16 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558809) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19564319) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006139) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006193) | ⬜ | ⬜ | ⬜ |
 
-66 of 339 applicable cells working (3 not applicable).
+67 of 339 applicable cells working (3 not applicable).
 
 ## Not working / partial
 
 - ⚠️ **j473** Headphone jack: plays and detects, but mono, no auto-switch, inline buttons dead (#4678) (https://github.com/aurora-silicon/linux/issues/4678)
 - ⚠️ **j473** Power profiles (low power / balanced / performance, macOS-like budgets): Stub 27.2. CPU leg works (Power Saver lowers E/P ceilings to 2004000/1968000 kHz). GPU leg: linux#4762 (merged 4eef05b9) makes G14 fw 27.2 obey the CLPC GPU cap (dev row: 12 W target -> ceiling S8->S1, GPU ~3-4 W -> 1.1 W, restored on Balanced), but on the mini SMC PHPC reads 0 mW and the ADT Low Power target is 30 W, so the cap never engages (source-equivalent kernel 1013e5ae: level 0, no regression, soak 0 fail). Needs a power-policy decision (routed to ORCH5). (https://github.com/aurora-silicon/linux/issues/4383)
 - ❌ **j473** Deep sleep (SoC off) + wake: Stub 27.2. Prior diagnostic one-shot at 866a4a28 (1675a623 plus PMU trace notes, deep enabled in its own DTB) reaches the end of the commit, never wakes, and resets on WD2. Saved nightly continues to use s2idle. (https://github.com/aurora-silicon/linux/issues/4226)
+- ❌ **j773g** Speakers (speakerguardd v2): Internal SN012776 speaker amp (i2c3 codec@38) is disabled in DT pending sound card and speakerguardd v2 protection profile (linux#4155) (https://github.com/aurora-silicon/linux/issues/4155)
 - ⚠️ **j773g** Boot NVRAM: set startup disk, reboot to macOS / recovery: /dev/mtd2 nvram present, asahi-nvram read returns 37 variables; startup-disk write and reboot to macOS/recovery not exercised (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log)
 - ⚠️ **j773g** Video encode (AVE: H.264/HEVC) + MCTF pre-filter: direct V4L2 on /dev/video15 (apple-ave): H.264 10/10 frames 51.43 dB PSNR, HEVC 10/10 frames 56.23 dB PSNR, 0 AVE errors; no MCTF node on T8132 (#4105) (https://github.com/aurora-silicon/linux/issues/4105)
+- ❌ **j773g** ProRes encode + decode (hardware): apple-prores 281000000.video-codec: no apple/prores-t8132-init.bin and no built-in rows, engine not used (#349) (https://github.com/aurora-silicon/aurora-installer/issues/349)
+- ⚠️ **j773g** USB-C data, USB4/Thunderbolt: Rear USB-C/USB4 ports (port0..2 active partners, xHCI usb1..8 incl. 10 Gb/s SS root hubs) and front USB2 hub (05ac:800b, 480 Mb/s) work pre- and post-deep-sleep; front USB3 SuperSpeed (05ac:800c) pending linux#2683 (https://github.com/aurora-silicon/linux/pull/2683)
 

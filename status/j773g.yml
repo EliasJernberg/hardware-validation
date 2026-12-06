@@ -102,6 +102,17 @@ features:
       wake source NUB.SPMI0.SW3, PMGR + AON PMGR off at wake): same boot, DP-3 connected/enabled,
       gpubench-vk PASS (0 faults), 8 MiB NVMe flush+readback MATCH after every cycle'
     state: working
+  display-audio:
+    aura: 1.0.0b19-g06c581d1
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log
+    kernel: 5b572f4c6a52
+    note: 'linux@main 5b572f4c6a52 (#4763): card 8 Apple HDMI (plughw:8,0) and card
+      9 Apple USB-C DisplayPort (plughw:9,0) both pass 2ch and 6ch 48 kHz playback
+      pre-sleep and post-deep-sleep (suspend_stats 1/0); HDMI/DP Jack, ELD, and Playback
+      Channel Map controls exposed'
+    state: working
   ethernet:
     aura: 1.0.0b19
     by: DjDeveloperr
@@ -202,6 +213,16 @@ features:
       4464/2892 MHz (15.2 W), low-power caps P/E to 2088/2172 MHz (7.3 W), performance
       4464/2892 MHz (15.3 W), balanced restored'
     state: working
+  prores:
+    aura: 1.0.0b19-g06c581d1
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log
+    issue: https://github.com/aurora-silicon/aurora-installer/issues/349
+    kernel: 5b572f4c6a52
+    note: 'apple-prores 281000000.video-codec: no apple/prores-t8132-init.bin and
+      no built-in rows, engine not used (#349)'
+    state: broken
   reboot:
     aura: 1.0.0b19
     by: DjDeveloperr
@@ -258,6 +279,16 @@ features:
     note: 'SMSTART/RDSVL/SMSTOP executed in user process: streaming vector length
       64 B; hwcaps sme sme2 smef32f32 smef64f64 smei8i32 ...'
     state: working
+  speakers:
+    aura: 1.0.0b19-g06c581d1
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log
+    issue: https://github.com/aurora-silicon/linux/issues/4155
+    kernel: 5b572f4c6a52
+    note: Internal SN012776 speaker amp (i2c3 codec@38) is disabled in DT pending
+      sound card and speakerguardd v2 protection profile (linux#4155)
+    state: broken
   stub-272:
     aura: 1.0.0b19
     by: DjDeveloperr
@@ -266,6 +297,17 @@ features:
     kernel: 6bd9159642f6
     note: os-fw-version=27.2, system-fw-version=27.2, iboot=mBoot-20457.41.3, stage2=1.0.0b19-g06c581d1
     state: working
+  usb:
+    aura: 1.0.0b19-g06c581d1
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log
+    issue: https://github.com/aurora-silicon/linux/pull/2683
+    kernel: 5b572f4c6a52
+    note: Rear USB-C/USB4 ports (port0..2 active partners, xHCI usb1..8 incl. 10 Gb/s
+      SS root hubs) and front USB2 hub (05ac:800b, 480 Mb/s) work pre- and post-deep-sleep;
+      front USB3 SuperSpeed (05ac:800c) pending linux#2683
+    state: partial
   usb-pd:
     aura: 1.0.0b19
     by: DjDeveloperr
@@ -276,13 +318,14 @@ features:
       power_role=source, partner=yes; desktop has no sink role
     state: working
   video:
-    aura: 1.0.0b19
+    aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log
+    kernel: 5b572f4c6a52
     note: 'VA-API libva-v4l2-request-avd on /dev/video14 (avd): H.264, HEVC, and VP9
-      60/60 frames each BIT-EXACT vs software reference, 0 AVD/DART errors'
+      60/60 frames BIT-EXACT vs sw ref; linux@main 5b572f4c6a52 (#4772) also advertises
+      AX12 (Apple Interchange 8-bit 4:2:0) zero-copy capture format alongside NV12'
     state: working
   video-enc:
     aura: 1.0.0b19

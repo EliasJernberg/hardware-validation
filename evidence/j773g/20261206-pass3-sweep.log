@@ -1,0 +1,69 @@
+# J773g (Mac mini M4, T8132 / G16G B0) Pass 3 hardware validation sweep
+# Date: 2026-12-06
+# Kernel: linux@main 5b572f4c6a52 (7.3.0-j773g-w4248-j773g-pass3+, boot_id=d868f8cd-46c7-4f71-93ad-b161da29777b)
+# Firmware: 27.2 stub (mBoot-20457.41.3, aura 1.0.0b19-g06c581d1)
+
+## 1. display-audio (linux#4763 on main 5b572f4c6a52)
+$ aplay -l
+card 8: HDMI [Apple HDMI], device 0: Apple HDMI [Apple HDMI]
+card 9: USBC [Apple USB-C DisplayPort], device 0: Apple USB-C DisplayPort [Apple USB-C DisplayPort]
+
+$ amixer -c 8 controls && amixer -c 9 controls
+numid=3,iface=CARD,name='HDMI/DP Jack'
+numid=2,iface=PCM,name='ELD'
+numid=1,iface=PCM,name='Playback Channel Map'
+(present on both card 8 and card 9)
+
+Pre-sleep playback (48 kHz S16_LE, 1 s /dev/zero):
+- plughw:8,0 2ch: PASS
+- plughw:8,0 6ch: PASS
+- plughw:9,0 2ch: PASS
+- plughw:9,0 6ch: PASS
+
+Deep sleep cycle (rtcwake -d /dev/rtc1 -m mem -s 8):
+- suspend_stats: success=1 fail=0
+- boot_id unchanged: d868f8cd-46c7-4f71-93ad-b161da29777b
+- DP-3: connected (3840x2160), 0 failed units
+
+Post-deep-sleep playback (48 kHz S16_LE, 1 s /dev/zero):
+- plughw:8,0 2ch: POST_SLEEP_PASS
+- plughw:8,0 6ch: POST_SLEEP_PASS
+- plughw:9,0 2ch: POST_SLEEP_PASS
+- plughw:9,0 6ch: POST_SLEEP_PASS
+
+## 2. video (AVD Interchange linux#4772 on main 5b572f4c6a52)
+$ v4l2-ctl --list-devices
+avd (platform:3a1080000.video-decode): /dev/video14, /dev/media0
+$ v4l2-ctl -d /dev/video14 --list-formats-out
+[0]: 'S265' (HEVC Parsed Slice Data, compressed)
+[1]: 'S264' (H.264 Parsed Slice Data, compressed)
+[2]: 'VP9F' (VP9 Frame, compressed)
+[3]: 'AV1F' (AV1 Frame, compressed)
+$ v4l2-ctl -d /dev/video14 --list-formats
+[0]: 'NV12' (Y/UV 4:2:0)
+[1]: 'AX12' (Apple Interchange 8-bit 4:2:0)
+
+## 3. prores (aurora-installer#349)
+$ dmesg | grep -i prores
+[    2.420276] apple-prores 281000000.video-codec: no apple/prores-t8132-init.bin and no built-in rows, engine not used
+
+## 4. usb (rear Type-C/USB4 + front USB2 working; front USB3 SuperSpeed pending linux#2683)
+$ /sys/class/typec/port*
+port0: data_role=[host] power_role=[source] partner_vid=0xd54005ac
+port1: data_role=[host] power_role=[source] partner_vid=0x546005e3
+port2: data_role=[host] power_role=[source] partner_vid=0xd54005ac
+$ /sys/bus/usb/devices/*
+2-1          05ac:800b speed=480   prod=USB2 Hub
+5-1          05e3:0f01 speed=12    prod=Billboard Device
+usb1,2,5,6   1d6b:0002 speed=480   prod=xHCI Host Controller
+usb3,4,7,8   1d6b:0003 speed=10000 prod=xHCI Host Controller
+
+## 5. speakers (internal SN012776 disabled in DT, tracked in linux#4155)
+DT: /proc/device-tree/soc/i2c@3ad01c000/codec@38 (ti,sn012776) status=disabled
+No internal speaker ALSA card or speakerguardd v2 protection profile yet.
+
+## 6. gpu-rt-mesh (mesa#1913 head 1b87082b87a, libvulkan_asahi.so sha256 44f78012...)
+- dEQP-VK.ray_query.builtin.*: 516/516 PASS (100.0%, 0 FAIL — all 43/43 .vert. PASS)
+- dEQP-VK.ray_query.watertightness.*: 36/36 PASS (100.0%, 0 FAIL — all 3/3 .vert. PASS)
+- dEQP-VK.mesh_shader.ext.smoke.*: 61/67 PASS (0 FAIL, 6 NotSupported)
+- GPU faults delta: 0
