@@ -216,20 +216,21 @@ features:
   kbd-backlight:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    kernel: cff875630c61+4056+4057
-    note: 0/64/255/128 written and read back, aurora-kbd-light active; light not looked
-      at
-    state: partial
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-main-board-upgrades.log
+    kernel: 25b0cbf66e10
+    note: kbd_backlight (max 255) round-trip 128->255->0->128 restored, aurora-kbd-light.service
+      active (visual not checked)
+    state: working
   magsafe:
-    aura: aura:main 1.0.0b19-40-g2cf23900
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
-    kernel: linux:main e715eccf8cdd
-    note: port0 (1-06) MagSafe 3 negotiates USB PD sink and charges battery (macsmc-ac
-      online); charge LED color not visually inspected
-    state: partial
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-main-board-upgrades.log
+    kernel: 25b0cbf66e10
+    note: MagSafe 3 PD 2.0 sink on port0 (tps6598x 1-06, usb_type=C [PD] online=1),
+      macsmc-ac online (36.3 W), macsmc-battery Full 100%
+    state: working
   mic-lid-disconnect:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
@@ -380,14 +381,15 @@ features:
       sleep
     state: working
   smc:
-    aura: 1.0.0b19-40-g2cf23900
+    aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
-    kernel: e715eccf8cdd
-    note: 22 sensors, AC, RTC read, both fans spun naturally under load (0 -> 4365/4671
-      rpm); physical lid and power button events need hands
-    state: partial
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-main-board-upgrades.log
+    kernel: 25b0cbf66e10
+    note: macsmc_hwmon (10 temps, 4 power rails, 2 voltages, AC current, Fan 1/2),
+      macsmc_soc_die, macsmc_battery, macsmc_ac, macsmc-rtc wakealarm round-trip,
+      SMC power/lid input present
+    state: working
   speakers:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
@@ -438,13 +440,14 @@ features:
       + s2idle cycles
     state: working
   usb-pd:
-    aura: aura:main 1.0.0b19-40-g2cf23900
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
-    kernel: linux:main e715eccf8cdd
-    note: All 4 TPS6598x SPMI ports bound with PD/source-psy/macsmc-ac online; multi-port
-      hot-plug charging and downstream sourcing need hands
-    state: partial
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-main-board-upgrades.log
+    kernel: 25b0cbf66e10
+    note: port0 (1-06 MagSafe) and port2 (1-0c) PD sink, port1 (1-0a) PD source (online=1,
+      usb_type=C [PD]), port3 (2-08) 3.0A Type-C active
+    state: working
   usb4-pcie:
     aura: aura:main 1.0.0b19-40-g2cf23900
     date: '2026-12-04'
