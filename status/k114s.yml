@@ -250,16 +250,13 @@ features:
     state: untested
   hdr:
     aura: 1.0.0b19
-    by: MAC-K114S
+    by: RyanTheTide
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-msi-tunnel-hdr.log
-    issue: https://github.com/aurora-silicon/linux/issues/4471
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Internal OLED HDR passed the saved same-desktop control. MSI at tunneled
-      2560x1440 280 Hz clipped highlights and shifted colors despite 10-bit full-range
-      BT.2020 RGB PQ. Saved awake SDR control had a Good DP-6 link and active CRTC
-      with no HDR metadata, while DP2X admission still returned -ENODEV. Candidate
-      HDR and native DP controls remain open. https://github.com/aurora-silicon/linux/pull/4475#issuecomment-7438939158
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-ext-hdr.log
+    issue: https://github.com/aurora-silicon/linux/issues/4682
+    kernel: f5f6446c0265
+    note: 'internal OLED HDR OK; external HDR washed out on direct DP too (fw-27 HDR
+      path, #4682)'
     state: partial
   headphones:
     by: RyanTheTide
