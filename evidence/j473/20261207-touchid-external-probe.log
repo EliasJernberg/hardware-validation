@@ -20,7 +20,7 @@
 	BREDR.Paired: yes
 	BREDR.Connected: no
 == connect
-[[0;93mCHG[0m] BREDR 20:91:DF:E8:31:22 Connected: yes
+[[0;93mCHG[0m] BREDR [bt-addr redacted] Connected: yes
 Connection successful
 	Connected: yes
 	BREDR.Connected: yes
