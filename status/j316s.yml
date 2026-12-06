@@ -59,9 +59,9 @@ features:
     state: working
   cam-privacy-led:
     by: RyanTheTide
-    date: '2026-12-05'
-    note: no LED class device; needs eyes on the indicator during a capture (linux#4111
-      tracks the DT wiring)
+    date: '2026-12-06'
+    note: indicator is drawn on the internal panel, which is physically broken on
+      the lab unit; needs another J316s
     state: untested
   camera:
     aura: 1.0.0b19
