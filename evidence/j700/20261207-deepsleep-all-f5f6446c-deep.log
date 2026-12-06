@@ -1,0 +1,51 @@
+# Neo (J700) deep sleep (mem), saved production default, lane DEEPSLEEP-ALL 2026-12-07
+Linux neo 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
+BOOT_IMAGE=(hd0,gpt9)/vmlinuz-7.3.0-f5f6446c0265-47515862135.1-aurora-edge root=UUID=33697d9e-a7ef-4df5-b1eb-dfd15a37c666 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 apple_sep.os_uuid_hi=3704630288864726517 apple_sep.os_uuid_lo=12820586854495012454
+
+RESULT c1 PASS rc=0 slept_s=19.993 wake_latency_s=.37458 fw='boot object resumes 0 -> 1' suspend_devices_s=0.136 resume_devices_s=0.135 kern_err_lines=0
+devices back c1: identical
+RESULT c2 PASS rc=0 slept_s=19.910 wake_latency_s=.38065 fw='boot object resumes 1 -> 2' suspend_devices_s=0.110 resume_devices_s=0.143 kern_err_lines=0
+devices back c2: identical
+RESULT c3 PASS rc=0 slept_s=19.900 wake_latency_s=.37439 fw='boot object resumes 2 -> 3' suspend_devices_s=0.111 resume_devices_s=0.136 kern_err_lines=0
+devices back c3: identical
+RESULT drain PASS rc=0 slept_s=119.87 wake_latency_s=.37593 fw='boot object resumes 3 -> 4' suspend_devices_s=0.105 resume_devices_s=0.135 kern_err_lines=0
+DRAIN q0=-129483 q1=-130334 dq=851 v_uV=4396000/4396000 window_s=122.92 mean_W_if_uAh=0.11 pd_source_online='none'
+devices back post: DIFF
+
+awake control 00:33 (panel off PowerSaveMode 3, force-discharge 60 s): dq=4391 uAh-units dt=60.0 s dq/s=73.15 mean current_now=260666 uA (ratio 3.56 => charge_counter is uAh)
+voltage_now=4397000 uV => 1.146 W; SMC Total System Power=1.165 W, PBat=1.181 W (macsmc_hwmon)
+deep 120 s window: dq=851 uAh over 122.92 s => 24.9 mA => 0.110 W whole window; minus ~3 s awake @1.15 W => ~0.084 W asleep
+
+## firmware resume lines
+[ 4643.601062] neo kernel: PM: suspend entry (deep)
+[ 4643.987711] neo kernel: apple-sleep 300700000.sleep-controller: back from sleep, boot object resumes 3 -> 4
+[ 4643.988450] neo kernel: macsmc 30c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+[ 4643.991537] neo kernel: PM: suspend exit
+[ 4585.983018] neo kernel: PM: suspend entry (deep)
+[ 4586.411410] neo kernel: apple-sleep 300700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+[ 4586.411672] neo kernel: macsmc 30c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+[ 4586.413800] neo kernel: PM: suspend exit
+[ 4598.507216] neo kernel: PM: suspend entry (deep)
+[ 4598.989699] neo kernel: apple-sleep 300700000.sleep-controller: back from sleep, boot object resumes 1 -> 2
+[ 4598.990263] neo kernel: macsmc 30c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+[ 4598.999649] neo kernel: PM: suspend exit
+[ 4611.081240] neo kernel: PM: suspend entry (deep)
+[ 4611.476296] neo kernel: apple-sleep 300700000.sleep-controller: back from sleep, boot object resumes 2 -> 3
+[ 4611.477139] neo kernel: macsmc 30c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+[ 4611.481659] neo kernel: PM: suspend exit
+
+## device snapshot before
+boot_id 08f0d334-ade5-4602-b4aa-c85b8c39ccc3
+mem_sleep s2idle [deep]
+drm card1-DP-1 disconnected disabled
+drm card1-eDP-1 connected disabled
+usb_devices 3
+link lo UNKNOWN
+link neo-wifi0 UP
+wifi neo-wifi0 Connected to d2:21:f9:43:59:ed (on neo-wifi0)
+bt hci0 
+input 5
+sound_cards 3
+failed_units 0
+selinux Enforcing
+suspend_stats success=0 fail=0 last_failed_dev=
