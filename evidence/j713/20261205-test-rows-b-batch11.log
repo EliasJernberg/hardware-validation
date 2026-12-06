@@ -1,5 +1,5 @@
 === BATCH11 TARGETED VERIFICATION (#4517 #4495 #4422) ===
-host=2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel=7.3.0-trb-b11 boot_id=716a8b14-5e98-4145-a685-1940b58b0f02
+host=[host redacted] kernel=7.3.0-trb-b11 boot_id=716a8b14-5e98-4145-a685-1940b58b0f02
 trial=aura/trbtry.bin
 model=Apple MacBook Air (13-inch, M4, 2025)
 selinux=Enforcing failed_units=0
