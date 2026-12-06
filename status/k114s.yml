@@ -571,8 +571,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-touchid.log
     issue: https://github.com/aurora-silicon/linux/issues/4684
     kernel: f5f6446c0265
-    note: enclave matches but fprintd gets verify-unknown-error (#4684)
-    state: partial
+    note: 'GNOME lock screen unlocked with Touch ID (Ryan); a CLI verify error is
+      tracked in #4684'
+    state: working
   touchid-lid-disable:
     aura: 1.0.0b19
     by: RyanTheTide
