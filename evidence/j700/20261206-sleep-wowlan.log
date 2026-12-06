@@ -1,0 +1,18 @@
+j700 MacBook Neo, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, mem_sleep=deep, default cmdline
+1) rtcwake -d rtc0 (apple-pmu-rtc) -m mem -s 20: entry 11:27:23.158, exit 11:27:43.998 (alarm wake)
+2) iw wowlan enable magic-packet disconnect; rtcwake -d rtc0 -m mem -s 120 as fallback; magic packet (UDP 9, unicast+broadcast) from the buildbox at 11:28:46.499 -> wake 11:28:47.39, SMC wake record 'wifibt' (fallback alarm not reached)
+suspend_stats: success=2 fail=0
+
+Dec 06 11:26:23.584645 neo sudo[3639]:     root : PWD=/root ; USER=root ; COMMAND=/usr/sbin/sh -c 'nohup sh -c "sleep 2; rtcwake -d rtc1 -m mem -s 20 > /var/tmp/rtcwake.log 2>&1" >/dev/null 2>&1 &'
+Dec 06 11:27:21.127691 neo sudo[3837]:     root : PWD=/root ; USER=root ; COMMAND=/usr/sbin/sh -c 'nohup sh -c "sleep 2; rtcwake -d rtc0 -m mem -s 20 > /var/tmp/rtcwake.log 2>&1" >/dev/null 2>&1 &'
+Dec 06 11:27:23.158377 neo kernel: PM: suspend entry (deep)
+Dec 06 11:27:43.971646 neo kernel: apple-sleep 300700000.sleep-controller: wake source: NUB.SPMI0.SW3
+Dec 06 11:27:43.972083 neo kernel: macsmc 30c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+Dec 06 11:27:43.998490 neo kernel: PM: suspend exit
+Dec 06 11:28:19.489024 neo sudo[4303]:     root : PWD=/root ; USER=root ; COMMAND=/usr/sbin/sh -c 'nohup sh -c "sleep 2; rtcwake -d rtc0 -m mem -s 120 > /var/tmp/rtcwake2.log 2>&1" >/dev/null 2>&1 &'
+Dec 06 11:28:21.524604 neo kernel: PM: suspend entry (deep)
+Dec 06 11:28:47.388499 neo kernel: apple-sleep 300700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 06 11:28:47.388723 neo kernel: macsmc 30c600000.smc: wake record: MBSE 0x10050, MBSW 00 00 80 00 00 00 00 00: wifibt
+Dec 06 11:28:47.404359 neo kernel: PM: suspend exit
+rtcwake: wakeup from "mem" using rtc0 at Sun Dec  6 00:27:43 2026
+rtcwake: wakeup from "mem" using rtc0 at Sun Dec  6 00:30:22 2026
