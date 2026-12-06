@@ -340,17 +340,16 @@ features:
       deref raises SIGSEGV (SEGV_MTESERR)'
     state: working
   nfc:
-    aura: 1.0.0b19
-    by: MAC-K114S
+    aura: dev-413fbc9daf36
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4112#issuecomment-7438696822
-    issue: https://github.com/aurora-silicon/linux/issues/4112
-    kernel: 1675a62307d2
-    note: 'K114S macOS I/O Registry enumerates Stockholm at aop-spmi0 address 0x09.
-      Saved Linux SPMI controller disabled, NFC child absent, no driver binding and
-      no NCI device. Published corrective f5f6446c DTB with #4486 still lacks the
-      child. T6050 DT enablement tracked in #4112.'
-    state: broken
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-mac-k114s-nfc-4710.log
+    issue: https://github.com/aurora-silicon/linux/pull/4710
+    kernel: f5f6446c0265+4710-dtb
+    note: 'Stub 27.2. With linux#4710''s T6050 DT (DT-only one-shot on the saved kernel),
+      Stockholm binds at aop-spmi0 follower 0x09 (3-09) and reads back its NCI identity:
+      NCI 1.0, manufacturer 0x04, firmware 41010160, parked off; data-ready IRQ fired.
+      Saved DT: parent disabled, no NFC. Needs #4710 merged + released.'
+    state: working
   notch:
     aura: 1.0.0b19
     by: RyanTheTide
