@@ -189,9 +189,17 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
     kernel: 1675a623
     note: 'cs42l84 jack: insertion detected and WirePlumber switches the default sink
-      to the Headphones port (journal, 7.3.0-53 and 7.3.0-54); playback through the
-      jack in daily use by the tester; level/impedance switch not measured'
+      to the Headphones port (journal, 7.3.0-53 and 7.3.0-54); 80 ohm headphones played
+      in two sessions on 2026-12-05 (tester); at unplug WirePlumber logs an asahi-jack-switch.lua
+      ''table index is nil'' error without audible effect; level/impedance switch
+      not measurable (no readout)'
     state: working
+  headphones-hiz:
+    date: '2026-12-06'
+    note: 80 ohm headphones work (headphones row) but sit below the >150 ohm threshold
+      of the 3 V RMS mode; the cs42l84 driver exposes no impedance or level readout,
+      so this needs a >150 ohm headphone plus a level measurement
+    state: untested
   input:
     aura: 1.0.0b19
     by: JoeKL
