@@ -1,0 +1,9 @@
+K114s refresh row on released EDGE aurora-edge-20261206-0400 (7.3.0-758681358af7), aura dev-413fbc9daf36 one-shot, default cmdline, 2026-12-06 18:5x (MAC-K114S)
+HOOK kernel=7.3.0-758681358af7-47593287744.1-aurora-edge boot_id=c366e0fd-7b4c-4925-a8e0-838a091ef157 up=303.50
+== display modes
+card1-eDP-1 connected vrr_capable=
+eDP modes 6 refresh [47.95, 48.0, 50.0, 59.94, 60.0, 120.0] vrr_capable 1
+crtc 53 VRR_ENABLED 1 mode 3024x1986
+crtc 72 VRR_ENABLED 0 mode 2560x1440
+HOOK END
+Control, saved f5f6446c (18:07): eDP modes 1 refresh [120.0] vrr_capable 1
