@@ -4,9 +4,12 @@ features:
     aura: 1.0.0b19
     by: JoeKL
     date: '2026-12-06'
-    note: ane driver bound to 285c04000.ane (apple,t6000-ane), /dev/accel0 present;
-      no inference tool on this system
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: ane 1.0.0 bound to 285c04000.ane (apple,t6000-ane), /dev/accel/accel0 with
+      uaccess ACL, ane_stats 0 jobs, wedged 0, no kernel errors; device level only,
+      no inference run (no userspace stack installed), same basis as the j316s row
+    state: working
   battery:
     aura: 1.0.0b19
     by: JoeKL
@@ -123,8 +126,12 @@ features:
     aura: 1.0.0b19
     by: JoeKL
     date: '2026-12-06'
-    note: 'T6001 deep sleep is pending in linux PR #4305; not tried on this kernel'
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    issue: https://github.com/aurora-silicon/linux/pull/4305
+    kernel: f5f6446c
+    note: 'pinned kernel offers only s2idle on T6001 (mem_sleep has no deep); T6001
+      deep sleep pending in linux PR #4305, not attempted'
+    state: broken
   display:
     aura: 1.0.0b19
     by: JoeKL
@@ -178,9 +185,12 @@ features:
     aura: 1.0.0b19
     by: JoeKL
     date: '2026-12-06'
-    note: eDP-1 has no HDR_OUTPUT_METADATA, Colorspace or max bpc property (only the
-      external connectors have them), KDE reports HDR incapable (DCP logs EDR headroom
-      16); not exercised
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: eDP-1 has no HDR_OUTPUT_METADATA, Colorspace or max bpc property (external
+      connectors have them), KDE reports HDR and wide gamut incapable, DCP logs EDR
+      headroom 16; the XDR panel cannot be driven in HDR from Linux today, bring-up
+      issue candidate
     state: untested
   headphones:
     aura: 1.0.0b19
@@ -238,6 +248,16 @@ features:
       -18.4 dBFS over 4.4 s; LP path not exposed as a source. One 3.2 s capture started
       from the SUSPENDED source came back all zeros (not reproduced)
     state: working
+  nfc:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'apple-stockholm binds the apple,t6000-stockholm-spmi node (spmi-5, 0x0c):
+      NCI 1.0 controller, manufacturer 0x04, firmware ba0102b2, 5 RF interfaces, parked
+      off; probe level, same basis as the j316s row'
+    state: working
   notch:
     aura: 1.0.0b19
     by: JoeKL
@@ -284,6 +304,18 @@ features:
       ceiling, which lands on the 1980 MHz OPP (0.61x of 3228): 3.0M vs 4.9M loop
       iters/s for a 100 % thread; balanced and performance both uncapped with the
       same clocks (aurora-performance has no frequency floor). Measured on 7.3.0-53'
+    state: working
+  prores:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'both engines (311000000/489000000.video-codec, V4L2 M2M MPLANE, apple-prores):
+      1080p NV16 -> ProRes 422 icpf frames 258-304 KB, decoded back at 75.7-80.0 dB
+      PSNR(Y); all 6 profiles and 4:2:2/4:4:4 8/16-bit inputs accepted; 0.67 ms per
+      encode, 1.6 ms per decode engine time; caveats: decoder OUTPUT sizeimage defaults
+      to 4096 (app must set it), MMAP read-back uncached ~190 MB/s, no 4:2:0 input'
     state: working
   reboot:
     aura: 1.0.0b19
@@ -444,9 +476,13 @@ features:
     aura: 1.0.0b19
     by: JoeKL
     date: '2026-12-06'
-    note: eDP-1 exposes vrr_capable=1 (DRM property); KDE VRR policy is Never and
-      adaptive sync was not exercised
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: eDP-1 vrr_capable=1 and drm/apple carries VRR state, but KWin 6.8.2 never
+      raises VRR_ENABLED on the CRTC under policy Always or Automatic (fullscreen
+      ffplay at 48 fps, windowed vkcube, idle desktop); no DCP crash, no kernel message;
+      adaptive sync not exercised from the desktop (cf. linux#4405 on J616s)
+    state: partial
   wifi:
     aura: 1.0.0b19
     by: JoeKL
