@@ -1,0 +1,15 @@
+# j700 scaler row on published EDGE 078b889f (lane NEO-GREEN via FLEET-CADENCE trial hook)
+== 2026-12-06T11:13:05+11:00 7.3.0-078b889fe0b2-47571115415.1-aurora-edge
+video0=apple-isp video10=avd video11=apple-scaler video12=apple-prores video13=apple-jpeg video14=apple-prores-decode video15=apple-jpeg-dec video16=apple-jpeg video17=apple-jpeg-dec video18=apple-ave video19=apple-ave-mctf 
+  video4linux2:  v4l2convert: V4L2 Video Converter
+libva-v4l2request: detected 1 Request API decoder
+v4l2convert 640x360 -> 320x180: rc=0 opened=/dev/video11 (apple-scaler) bytes=6220800 expect=5184000
+v4l2convert 640x360 -> 1280x720: rc=0 opened=/dev/video11 (apple-scaler) bytes=82944000 expect=82944000
+v4l2convert 640x360 -> 1920x1080: rc=0 opened=/dev/video11 (apple-scaler) bytes=186624000 expect=186624000
+Apple scaler/CSC (platform:291000000.scaler):
+	/dev/video11
+
+apple-scaler caps: Video Memory-to-Memory Multiplanar Streaming Extended Pix Format
+apple-ave-mctf caps: Video Memory-to-Memory Multiplanar Streaming Extended Pix Format
+Dec 06 11:12:32 neo kernel: ane_t6021 400000000.ane: H17 ANE: DARTs off before ANE_SYS: streams were 0x0 0x0 0x0, PMGR 0x23ff
+RESULT done
