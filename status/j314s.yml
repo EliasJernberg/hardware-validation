@@ -1,0 +1,11 @@
+# Status for j314s. Edit with tools/hv set; history: git log -p status/j314s.yml
+features:
+  ext-display:
+    by: Ante042
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/pull/3571
+    kernel: b38b8a0fa4443ef2b158324cd0bd9b91f79b94df
+    note: Author test of USB-C DisplayPort disconnect. Three disconnects had zero
+      kernel warnings and a stable typec_displayport reference count. Concurrent bind
+      and alternate-mode activation and post-s2idle display are outside this row.
+    state: partial
