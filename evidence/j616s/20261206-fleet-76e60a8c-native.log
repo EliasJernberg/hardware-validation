@@ -1,0 +1,95 @@
+# J616s Fleet native comparison on 2026-12-06
+Linux head 76e60a8cca04. Hosted build https://github.com/aurora-silicon/linux/actions/runs/47617577596.
+Full Fleet one-shot c12061903-76e60a8c with development Aura and trial Mesa.
+Fleet Cadence ran the paired measurements. The production selector remained on the saved kernel.
+Earlier published Edge JPEG comparison with production Aura: 20261206-mac-j616s-edge-f60af8d4-media.log.
+
+## Saved and trial identity
+tag=base host=mbp kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge boot_id=33004286 up=404s date=2026-12-06 19:07:21
+tag=trial host=mbp kernel=7.3.0-76e60a8cca04-47617577596.1-aurora-edge boot_id=6f3563be up=244s date=2026-12-06 19:14:22
+stage2=1.0.0b19 trial=none
+stage2=dev-2cac96b1d4d7 trial=m1n1/edgetry.bin
+
+## JPEG engines
+kernel=7.3.0-76e60a8cca04-47617577596.1-aurora-edge aura=dev-2cac96b1d4d7 trial=m1n1/edgetry.bin
+engine=487000000 node=/dev/video14 output=JPEG
+engine=487060000 node=/dev/video18 output=JPEG
+engine=487000000 input=420-640x480-q90
+fmt NV12 coded 640x480 visible 640x480 bpl 640 size 460800 payload 460800 flags 0x4009 first 0.549 ms
+engine=487000000 input=420-641x481-q90
+fmt NV12 coded 656x496 visible 641x481 bpl 656 size 488064 payload 488064 flags 0x4009 first 0.525 ms
+engine=487000000 input=422-642x482-q90
+fmt NV16 coded 656x488 visible 642x482 bpl 656 size 640256 payload 640256 flags 0x4009 first 0.595 ms
+engine=487060000 input=420-640x480-q90
+fmt NV12 coded 640x480 visible 640x480 bpl 640 size 460800 payload 460800 flags 0x4009 first 0.496 ms
+engine=487060000 input=420-641x481-q90
+fmt NV12 coded 656x496 visible 641x481 bpl 656 size 488064 payload 488064 flags 0x4009 first 0.561 ms
+engine=487060000 input=422-642x482-q90
+fmt NV16 coded 656x488 visible 642x482 bpl 656 size 640256 payload 640256 flags 0x4009 first 0.588 ms
+new_jpeg_or_dart_errors=0
+engine=487000000 input=420-640x480-q90 640x480 420: Y psnr 65.65 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.73 max 1 gt4 0
+engine=487000000 input=420-641x481-q90 641x481 420: Y psnr 65.63 max 1 gt4 0 Cb psnr 65.78 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+engine=487000000 input=422-642x482-q90 642x482 422: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.75 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+engine=487060000 input=420-640x480-q90 640x480 420: Y psnr 65.65 max 1 gt4 0 Cb psnr 65.89 max 1 gt4 0 Cr psnr 65.73 max 1 gt4 0
+engine=487060000 input=420-641x481-q90 641x481 420: Y psnr 65.63 max 1 gt4 0 Cb psnr 65.78 max 1 gt4 0 Cr psnr 65.68 max 1 gt4 0
+engine=487060000 input=422-642x482-q90 642x482 422: Y psnr 65.62 max 1 gt4 0 Cb psnr 65.75 max 1 gt4 0 Cr psnr 65.75 max 1 gt4 0
+PASS both JPEG engines, 6/6 pixel comparisons within one level
+
+## GPU rendering and throughput
+base
+GPU-SMOKE PASS glmark2=23311 renderer=Apple M4 Pro (G16S B1)
+GPU-SMOKE PASS glmark2=23210 renderer=Apple M4 Pro (G16S B1)
+GPU-SMOKE PASS glmark2=23239 renderer=Apple M4 Pro (G16S B1)
+MESA-SMOKE PASS 2/2 (aurora-wip overlay)
+trial
+GPU-SMOKE PASS glmark2=21199 renderer=Apple M4 Pro (G16S B1)
+GPU-SMOKE PASS glmark2=21266 renderer=Apple M4 Pro (G16S B1)
+GPU-SMOKE PASS glmark2=21015 renderer=Apple M4 Pro (G16S B1)
+MESA-SMOKE PASS 2/2 (aurora-wip overlay)
+glmark2 base=[23311 23210 23239 ] trial=[21199 21266 21015 ]
+2026-12-06 19:16:08 j616s VERDICT PASS (not promoted: PROMOTE=0) glmark2 23239->21199
+Median glmark2 23239 -> 21199 (-8.78%). Both GPU APIs still render.
+The comparison changes Linux and Aura; the performance bisect is tracked by Fleet Cadence.
+
+## Suspend to idle
+base
+start 19:08:12 rtc=rtc1 (apple-pmu-rtc) mem_sleep=s2idle [deep] boot_id=33004286
+rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep=
+  k: Dec 06 19:08:12 mbp kernel: PM: suspend entry (s2idle)
+SLEEP PASS
+trial
+start 19:15:12 rtc=rtc1 (apple-pmu-rtc) mem_sleep=s2idle [deep] boot_id=6f3563be
+rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep=
+  k: Dec 06 19:15:12 mbp kernel: PM: suspend entry (s2idle)
+SLEEP PASS
+saved
+FEAT wifi_state=connected
+FEAT wifi_ping=ok
+FEAT usb_hosts=2
+FEAT gpu_render_driver=aurora,
+FEAT vulkan_device=Apple M4 Pro (G16S B1)
+FEAT oops=0
+trial before s2idle
+FEAT wifi_state=connected
+FEAT wifi_ping=ok
+FEAT usb_hosts=0
+FEAT gpu_render_driver=aurora,
+FEAT vulkan_device=Apple M4 Pro (G16S B1)
+FEAT oops=0
+trial after s2idle
+FEAT wifi_state=connected
+FEAT wifi_ping=ok
+FEAT usb_hosts=2
+FEAT gpu_render_driver=aurora,
+FEAT vulkan_device=Apple M4 Pro (G16S B1)
+FEAT oops=0
+The cut exercised freeze (s2idle) using rtc1. The trial USB bus count returned from zero to two by the post-wake check.
+
+## Fleet Cadence saved return
+2026-12-06 19:16:10 j616s restore: production reboot
+2026-12-06 19:16:50 j616s back after 40 s boot_id=6ca90041
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge stage2=1.0.0b19 trial=none
+boot_success=1
+next_entry=
+selinux=Enforcing failed=0
+marker=none
