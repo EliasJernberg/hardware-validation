@@ -289,14 +289,13 @@ features:
       over 3 s)
     state: working
   nfc:
-    aura: 1.0.0b19
+    aura: dev-413fbc9daf36
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/71c56d78e5966a6503862d46879dac0063a1ecf3/evidence/j413/20261206-mac-j413-nfc-4628.log
-    kernel: f5f6446c0265
-    note: 'Stockholm SPMI 3-0c: NCI 1.0, manufacturer 0x04, firmware ba0102b2, 5 RF
-      interfaces, with the main DT containing linux#4628 (758681358af7 J413 DTB, guarded
-      DTB-only one-shot). Stock f5f6446c DT parks it (no SPMI IRQ) until the next
-      EDGE with #4628.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/6b0d8b34226a9c12a1bae1edf9f801ef04481ce6/evidence/j413/20261206-mac-j413-nfc-edge-0400.log
+    kernel: 758681358af7
+    note: 'Released Linux Edge aurora-edge-20261206-0400 (contains linux#4628): Stockholm
+      SPMI 3-0c NCI 1.0, manufacturer 0x04, firmware ba0102b2, 5 RF interfaces. Saved
+      default f5f6446c still parks it until the fleet promotes this Edge.'
     state: working
   notch:
     aura: 1.0.0b19
