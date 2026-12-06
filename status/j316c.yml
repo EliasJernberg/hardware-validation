@@ -14,11 +14,12 @@ features:
     aura: 1.0.0b19
     by: JoeKL
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
-    kernel: 1675a623
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
     note: 'bq40z651: status/capacity/cycles/energy readable (525 cycles, 83.2 of 99.1
-      Wh design), charge_control_end_threshold + charge_behaviour exposed; the limit
-      write needs root and was not exercised'
+      Wh design), charge_control_end_threshold accepts 80 and reads back (restored
+      to 100), charge_behaviour auto/inhibit-charge/force-discharge/auto-discharge
+      exposed'
     state: working
   bench-cpu:
     aura: 1.0.0b19
@@ -238,6 +239,19 @@ features:
     kernel: 1675a623
     note: kbd_backlight 255 and 0 taken via UPower, restored (visual not checked)
     state: working
+  mic-lid-disconnect:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    issue: https://github.com/aurora-silicon/speakerguardd/pull/353
+    kernel: f5f6446c
+    note: kernel side follows the lid switch (aop-audio-lid, ALSA Internal Mic Jack
+      on -> off -> on), but with the packaged speakerguardd-v2 0.69 the session keeps
+      sgv2.mic.j316 as default source and capture continues while closed; session-side
+      disconnect is speakerguardd#353 (merged 2026-12-06, not yet packaged); fake
+      SW_LID, real lid not closed in this run
+    state: partial
   mics:
     aura: 1.0.0b19
     by: JoeKL
@@ -428,6 +442,17 @@ features:
     note: 1 finger enrolled, aurora-sep-ready restores it at boot; lock-screen unlock
       by finger (kscreenlocker + SEP biometry match in the journal) and sudo through
       pam_fprintd (audit res=success)
+    state: working
+  touchid-lid-disable:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'fake SW_LID via uinput under a handle-lid-switch inhibit: with LidClosed=true
+      fprintd lists no device (rc=1), on reopen the sensor returns as a new fprintd
+      device and lists the enrolled finger; aurora-touchid-rearm 1-6; the real lid
+      was not closed in this run'
     state: working
   usb:
     aura: 1.0.0b19

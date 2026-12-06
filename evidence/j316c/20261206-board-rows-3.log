@@ -374,3 +374,52 @@ RESULT hdr untested (evidence only): eDP-1 exposes EDID, DPMS, link-status, non-
 /sys/power/mem_sleep: [s2idle]
 /sys/power/state: freeze mem
 RESULT deep-sleep broken: the pinned kernel offers only s2idle on T6001 (mem_sleep has no 'deep'); T6001 deep sleep is pending in linux PR #4305 (on #4239/#4304), not attempted
+
+### touchid-lid-disable / mic-lid-disconnect (fake SW_LID via uinput under systemd-inhibit handle-lid-switch, script fakelid.py; run 1 22:50, run 2 22:52 CET with the ALSA jack readout)
+real lid device: Apple SMC power/lid events, handlers: Handlers=kbd event5 aop-audio-lid 
+# fake SW_LID test, run 2 with ALSA jack readout, 2026-12-06 22:52:27 CET, speakerguardd-v2 0.69 (speakerguardd#353 merged upstream 2026-12-06, not packaged)
+[22:52:27] BEFORE: LidClosed=b false fprintd_rc=0 fprintd=Device at /net/reactivated/Fprint/Device/5 | Fingerprints for user <login> on Apple secure enclave fingerprint sensor (press):
+[22:52:27] BEFORE: alsa jacks: 'Internal Mic Jack' =1 =on
+[22:52:27] BEFORE: default_source=sgv2.mic.j316 sources=sgv2.voicing.j316.monitor sgv2.mic.j316 sgv2.spatial.j316.monitor
+[22:52:27] BEFORE: capture default (sgv2.mic.j316): rc=124 frames=98304 peak=-49.6 dBFS rms=-65.7 dBFS
+[22:52:35] uinput device created: H: Handlers=event7 aop-audio-lid
+[22:52:35] OPEN_WITH_UINPUT: LidClosed=b false fprintd_rc=0 fprintd=Device at /net/reactivated/Fprint/Device/5 | Fingerprints for user <login> on Apple secure enclave fingerprint sensor (press):
+[22:52:35] OPEN_WITH_UINPUT: alsa jacks: 'Internal Mic Jack' =1 =on
+[22:52:35] OPEN_WITH_UINPUT: default_source=sgv2.mic.j316 sources=sgv2.voicing.j316.monitor sgv2.mic.j316 sgv2.spatial.j316.monitor
+[22:52:35] OPEN_WITH_UINPUT: capture default (sgv2.mic.j316): rc=124 frames=98304 peak=-48.0 dBFS rms=-61.0 dBFS
+[22:52:39] SW_LID=1 (lid closed, fake)
+[22:52:45] LID_CLOSED: LidClosed=b true fprintd_rc=1 fprintd=No devices available
+[22:52:45] LID_CLOSED: alsa jacks: 'Internal Mic Jack' =1 =off
+[22:52:45] LID_CLOSED: default_source=sgv2.mic.j316 sources=sgv2.voicing.j316.monitor sgv2.mic.j316 sgv2.spatial.j316.monitor
+[22:52:45] LID_CLOSED: capture default (sgv2.mic.j316): rc=124 frames=98304 peak=-35.8 dBFS rms=-59.2 dBFS
+[22:52:49] SW_LID=0 (lid open, fake)
+[22:52:55] LID_REOPENED: LidClosed=b false fprintd_rc=0 fprintd=Device at /net/reactivated/Fprint/Device/6 | Fingerprints for user <login> on Apple secure enclave fingerprint sensor (press):
+[22:52:55] LID_REOPENED: alsa jacks: 'Internal Mic Jack' =1 =on
+[22:52:55] LID_REOPENED: default_source=sgv2.mic.j316 sources=sgv2.voicing.j316.monitor sgv2.mic.j316 sgv2.spatial.j316.monitor
+[22:52:55] LID_REOPENED: capture default (sgv2.mic.j316): rc=124 frames=98304 peak=-35.4 dBFS rms=-61.9 dBFS
+[22:53:02] AFTER_CLEANUP: LidClosed=b false fprintd_rc=0 fprintd=Device at /net/reactivated/Fprint/Device/6 | Fingerprints for user <login> on Apple secure enclave fingerprint sensor (press):
+[22:53:02] AFTER_CLEANUP: alsa jacks: 'Internal Mic Jack' =1 =on
+[22:53:02] AFTER_CLEANUP: default_source=sgv2.mic.j316 sources=sgv2.voicing.j316.monitor sgv2.mic.j316 sgv2.spatial.j316.monitor
+[22:53:02] AFTER_CLEANUP: capture default (sgv2.mic.j316): rc=124 frames=98304 peak=-32.8 dBFS rms=-57.3 dBFS
+## journal, run 1 (logind, kernel input, wireplumber, speakerguardd only)
+# fake SW_LID test 2026-12-06 22:50:53 CET, kernel 7.3.0-55.fc44.aurora.aarch64, speakerguardd 1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc44, aurora-touchid-rearm 1-6.fc44, inhibit handle-lid-switch
+## journal 22:50:50..22:51:40 (kernel, logind, wireplumber, speakerguardd, fprintd; sudo/audit lines dropped)
+Dec 06 22:50:58 kernel: input: Fake lid switch (board row test) as /devices/virtual/input/input9
+Dec 06 22:50:58 systemd-logind[1236]: Watching system buttons on /dev/input/event7 (Fake lid switch (board row test))
+Dec 06 22:51:05 systemd-logind[1236]: Lid closed.
+Dec 06 22:51:15 systemd-logind[1236]: Lid opened.
+Dec 06 22:51:15 wireplumber[2579]: s-monitors: ALSA node alsa_input.platform-sound.RawMics disabled
+Dec 06 22:51:17 speakerguardd[25302]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 06 22:51:17 speakerguardd[25302]: engine sense binding: none
+Dec 06 22:51:17 kernel: snd-soc-macaudio sound: Speaker protection granted
+Dec 06 22:51:17 speakerguardd[25302]: protection granted
+Dec 06 22:51:17 speakerguardd[25302]: engine sense binding: not bound: the unit has no LSID companion
+Dec 06 22:51:17 speakerguardd[25302]: wake: the first 5463 frames (113.8 ms) held until the amps played; 0 frames over capacity since start
+RESULT touchid-lid-disable working: with the lid switch closed (fake SW_LID, logind LidClosed=true) fprintd reports no devices (fprintd-list rc=1); on reopen the sensor returns as a new fprintd device (/Device/5 -> /Device/6) and lists the enrolled finger again; aurora-touchid-rearm 1-6
+RESULT mic-lid-disconnect partial: kernel side follows the switch (aop-audio-lid handler attaches to the lid device, ALSA 'Internal Mic Jack' on -> off -> on), but with the packaged speakerguardd-v2 0.69 the session keeps sgv2.mic.j316 as default source and capture continues while closed (rms -59 dBFS, same as open); the session-side disconnect is speakerguardd#353 (merged 2026-12-06, not yet in the package). Fake switch only: the real lid was not closed in this run
+
+### battery charge limit write (root), restore afterwards
+before: charge_control_end_threshold=100 charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge status=Discharging capacity=88
+write 80: rc=0 readback=80 status=Discharging
+restore 100: readback=100 status=Discharging
+RESULT battery (addendum) working: charge_control_end_threshold accepts 80 and reads back, restored to 100; charge_behaviour unchanged
