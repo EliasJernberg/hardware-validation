@@ -1,0 +1,18 @@
+# J413 Stockholm NFC on released Linux Edge aurora-edge-20261206-0400 (758681358af7, contains linux#4628)
+# release: https://github.com/aurora-silicon/linux/releases/tag/aurora-edge-20261206-0400
+# boot: FLEET-CADENCE guarded cut c12061358-75868135 trial boot on the J413 (boot id 1ed423f2), Aura dev-413fbc9daf36, U-Boot 5c0d5fe1, default cmdline; read back afterwards from the J413's persistent journal (read-only)
+Dec 06 14:07:52.824457 aurora kernel: Linux version 7.3.0-758681358af7-47593287744.1-aurora-edge (aurora@github) (clang version 22.1.6 (https://github.com/llvm/llvm-project fc4aad7b5db3fff421df9a9637605b9ca5667881), LLD 22.1.6 (https://github.com/llvm/llvm-project fc4aad7b5db3fff421df9a9637605b9ca5667881)) #1796520530 SMP PREEMPT_DYNAMIC Sun, 6 Dec 2026 12:28:50 +1100
+Dec 06 14:07:52.825832 aurora kernel: DMI: SMBIOS 3.7.0 present.
+Dec 06 14:07:52.825839 aurora kernel: DMI: Apple Inc. MacBook Air (13-inch, M2)/J413, BIOS aura dev-413fbc9daf36 / U-Boot 2026.07-g5c0d5fe1a222 07/01/2026
+Dec 06 14:07:52.825846 aurora kernel: DMI: Memory slots populated: 1/1
+Dec 06 14:07:52.831608 aurora kernel: apple-pmu-rtc 23d714000.spmi:pmic@e:rtc: registered as rtc1
+Dec 06 14:07:56.482257 aurora kernel: apple-stockholm 3-0c: NCI 1.0 controller, manufacturer 0x04, firmware ba0102b2, 5 RF interfaces; parked off
+Dec 06 14:14:03.154843 j413 kernel: apple-sleep 23b700000.sleep: T8112: spmi vec=0x4->0x4 wake=0x4 ack=0x0->0x4 dcs=0x333->0x333(ok)->0x333->0x333(ok) agx=1 gfx_err=0
+Dec 06 14:14:03.155028 j413 kernel: apple-sleep 23b700000.sleep: wake source: NUB.SPMI0.SW3
+Dec 06 14:14:22.088354 aurora kernel: apple-sleep 23b700000.sleep: T8112: spmi vec=0x4->0x4 wake=0x4 ack=0x0->0x4 dcs=0x333->0x333(ok)->0x333->0x333(ok) agx=1 gfx_err=0
+Dec 06 14:14:22.088507 aurora kernel: apple-sleep 23b700000.sleep: wake source: NUB.SPMI0.SW3
+Dec 06 14:14:41.081077 aurora kernel: apple-sleep 23b700000.sleep: T8112: spmi vec=0x4->0x4 wake=0x4 ack=0x0->0x4 dcs=0x333->0x333(ok)->0x333->0x333(ok) agx=1 gfx_err=0
+Dec 06 14:14:41.081214 aurora kernel: apple-sleep 23b700000.sleep: wake source: NUB.SPMI0.SW3
+spmi_err_lines=0
+## cut verdict
+PASS (not promoted: PROMOTE=0) glmark2 3466->3487
