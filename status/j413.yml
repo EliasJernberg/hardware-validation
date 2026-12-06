@@ -282,6 +282,16 @@ features:
     note: default source effect_output.j413-mic records room ambience (-22.7 dBFS
       over 3 s)
     state: working
+  nfc:
+    aura: 1.0.0b19
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/71c56d78e5966a6503862d46879dac0063a1ecf3/evidence/j413/20261206-mac-j413-nfc-4628.log
+    kernel: f5f6446c0265
+    note: 'Stockholm SPMI 3-0c: NCI 1.0, manufacturer 0x04, firmware ba0102b2, 5 RF
+      interfaces, with the main DT containing linux#4628 (758681358af7 J413 DTB, guarded
+      DTB-only one-shot). Stock f5f6446c DT parks it (no SPMI IRQ) until the next
+      EDGE with #4628.'
+    state: working
   notch:
     aura: 1.0.0b19
     by: RyanTheTide
