@@ -191,13 +191,11 @@ features:
   headphones:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-headset-default-source.log
-    issue: https://github.com/aurora-silicon/asahi-audio/pull/57
-    kernel: 1675a62307d2
-    note: 'Sink switch works; #53 report predates aurora-audio 4.1-23 (jack switch).
-      Now a stored ''off'' card profile blocks HiFi on plug: fix asahi-audio#57 (sandbox-proven
-      on WP 0.5.19). Unplug play/pause: linux#4435. Needs a person plug row.'
+    date: '2026-12-06'
+    evidence: evidence/j615/20261206-headphones.log
+    kernel: f5f6446c0265
+    note: jack playback works; no auto-switch to headphones on plug (manual select
+      needed)
     state: partial
   headphones-hiz:
     by: RyanTheTide
