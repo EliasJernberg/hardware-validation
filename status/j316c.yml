@@ -246,12 +246,12 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
     issue: https://github.com/aurora-silicon/speakerguardd/pull/353
     kernel: f5f6446c
-    note: kernel side follows the lid switch (aop-audio-lid, ALSA Internal Mic Jack
-      on -> off -> on), but with the packaged speakerguardd-v2 0.69 the session keeps
-      sgv2.mic.j316 as default source and capture continues while closed; session-side
-      disconnect is speakerguardd#353 (merged 2026-12-06, not yet packaged); fake
-      SW_LID, real lid not closed in this run
-    state: partial
+    note: 'real lid close: ALSA Internal Mic Jack off and the default source captures
+      digital silence (peak -inf dBFS) while closed, live again on open; the PipeWire
+      node stays present while closed (session-side hiding is speakerguardd#353, merged
+      2026-12-06, not yet packaged); fake SW_LID via uinput behaves the same on the
+      jack and fprintd side'
+    state: working
   mics:
     aura: 1.0.0b19
     by: JoeKL
@@ -449,10 +449,10 @@ features:
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
     kernel: f5f6446c
-    note: 'fake SW_LID via uinput under a handle-lid-switch inhibit: with LidClosed=true
-      fprintd lists no device (rc=1), on reopen the sensor returns as a new fprintd
-      device and lists the enrolled finger; aurora-touchid-rearm 1-6; the real lid
-      was not closed in this run'
+    note: 'real lid close under a handle-lid-switch inhibit: fprintd lists no device
+      (rc=1) within 5 s of LidClosed, on open the sensor returns as a new fprintd
+      device with the enrolled finger; same with a fake SW_LID via uinput; aurora-touchid-rearm
+      1-6'
     state: working
   usb:
     aura: 1.0.0b19

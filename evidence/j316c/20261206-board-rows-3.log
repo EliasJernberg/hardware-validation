@@ -423,3 +423,48 @@ before: charge_control_end_threshold=100 charge_behaviour=[auto] inhibit-charge 
 write 80: rc=0 readback=80 status=Discharging
 restore 100: readback=100 status=Discharging
 RESULT battery (addendum) working: charge_control_end_threshold accepts 80 and reads back, restored to 100; charge_behaviour unchanged
+
+### touchid-lid-disable / mic-lid-disconnect, real lid close (script reallid.py under systemd-inhibit handle-lid-switch:sleep:idle, 23:04 CET, no external display; the user closed the lid for 19 s)
+# real lid close test 2026-12-06 23:04:19 CET, kernel 7.3.0-55.fc44.aurora.aarch64, speakerguardd-v2 0.69, aurora-touchid-rearm 1-6, inhibit handle-lid-switch:sleep:idle, no external display
+[23:04:20] BEFORE: LidClosed=b false fprintd_rc=0 fprintd=Device at /net/reactivated/Fprint/Device/7 | Fingerprints for user <login> on Apple secure enclave fingerprint sensor (press):
+[23:04:20] BEFORE: alsa jacks: 'Internal Mic Jack' =1 =on; eDP-1 dpms=On backlight=146
+[23:04:20] BEFORE: default_source=sgv2.mic.j316 sources=sgv2.voicing.j316.monitor sgv2.mic.j316 sgv2.spatial.j316.monitor
+[23:04:20] BEFORE: capture default (sgv2.mic.j316): rc=124 frames=98304 peak=-57.2 dBFS rms=-72.2 dBFS
+[23:04:24] waiting for the lid to close (up to 180 s)
+[23:04:46] lid closed (logind)
+[23:04:51] LID_CLOSED: LidClosed=b true fprintd_rc=1 fprintd=No devices available
+[23:04:51] LID_CLOSED: alsa jacks: 'Internal Mic Jack' =1 =off; eDP-1 dpms=On backlight=146
+[23:04:51] LID_CLOSED: default_source=sgv2.mic.j316 sources=sgv2.voicing.j316.monitor sgv2.mic.j316 sgv2.spatial.j316.monitor
+[23:04:51] LID_CLOSED: capture default (sgv2.mic.j316): rc=124 frames=98304 peak=-inf dBFS rms=-inf dBFS
+[23:04:59] LID_CLOSED_2: LidClosed=b true fprintd_rc=1 fprintd=No devices available
+[23:04:59] LID_CLOSED_2: alsa jacks: 'Internal Mic Jack' =1 =off; eDP-1 dpms=On backlight=146
+[23:04:59] LID_CLOSED_2: default_source=sgv2.mic.j316 sources=sgv2.voicing.j316.monitor sgv2.mic.j316 sgv2.spatial.j316.monitor
+[23:04:59] LID_CLOSED_2: capture default (sgv2.mic.j316): rc=124 frames=98304 peak=-inf dBFS rms=-inf dBFS
+[23:05:04] sound played rc=0 
+[23:05:04] waiting for the lid to open (up to 240 s)
+[23:05:05] lid opened (logind)
+[23:05:10] LID_REOPENED: LidClosed=b false fprintd_rc=0 fprintd=Device at /net/reactivated/Fprint/Device/8 | Fingerprints for user <login> on Apple secure enclave fingerprint sensor (press):
+[23:05:10] LID_REOPENED: alsa jacks: 'Internal Mic Jack' =1 =on; eDP-1 dpms=On backlight=131
+[23:05:10] LID_REOPENED: default_source=sgv2.mic.j316 sources=sgv2.voicing.j316.monitor sgv2.mic.j316 sgv2.spatial.j316.monitor
+[23:05:10] LID_REOPENED: capture default (sgv2.mic.j316): rc=124 frames=98304 peak=-56.2 dBFS rms=-72.7 dBFS
+[23:05:20] LID_REOPENED_2: LidClosed=b false fprintd_rc=0 fprintd=Device at /net/reactivated/Fprint/Device/8 | Fingerprints for user <login> on Apple secure enclave fingerprint sensor (press):
+[23:05:20] LID_REOPENED_2: alsa jacks: 'Internal Mic Jack' =1 =on; eDP-1 dpms=On backlight=125
+[23:05:20] LID_REOPENED_2: default_source=sgv2.mic.j316 sources=sgv2.voicing.j316.monitor sgv2.mic.j316 sgv2.spatial.j316.monitor
+[23:05:20] LID_REOPENED_2: capture default (sgv2.mic.j316): rc=124 frames=98304 peak=-34.3 dBFS rms=-51.8 dBFS
+exit=0
+## journal 23:04:40..23:05:15 (logind, kernel, wireplumber, speakerguardd)
+Dec 06 23:04:46 systemd-logind[1236]: Lid closed.
+Dec 06 23:05:03 speakerguardd[25302]: engine sense binding: none
+Dec 06 23:05:03 speakerguardd[25302]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 06 23:05:03 speakerguardd[25302]: protection granted
+Dec 06 23:05:03 kernel: snd-soc-macaudio sound: Speaker protection granted
+Dec 06 23:05:03 speakerguardd[25302]: engine sense binding: not bound: the unit has no LSID companion
+Dec 06 23:05:03 speakerguardd[25302]: wake: the first 4951 frames (103.1 ms) held until the amps played; 0 frames over capacity since start
+Dec 06 23:05:05 systemd-logind[1236]: Lid opened.
+Dec 06 23:05:05 wireplumber[2579]: s-monitors: ALSA node alsa_input.platform-sound.RawMics disabled
+Dec 06 23:05:09 speakerguardd[25302]: nothing plays: protection released, granted again when a stream starts
+Dec 06 23:05:09 kernel: snd-soc-macaudio sound: Speaker protection withdrawn: released by the owner
+Dec 06 23:05:10 speakerguardd[25302]: protection ready: every check holds; the protect stage idles until a stream starts
+Dec 06 23:05:10 speakerguardd[25302]: sense binding withdrawn
+RESULT (real lid) touchid-lid-disable working: lid closed -> fprintd 'No devices available' (rc=1) within 5 s; lid opened -> sensor back as a new fprintd device with the enrolled finger within 5 s
+RESULT (real lid) mic-lid-disconnect working: lid closed -> ALSA 'Internal Mic Jack' off and the default source sgv2.mic.j316 captures digital silence (peak -inf dBFS, two 4 s captures); lid opened -> jack on, capture live again (-72.7 then -51.8 dBFS rms with room noise). The PipeWire node itself stays present while closed (session-side hiding is speakerguardd#353, merged 2026-12-06, not yet packaged). Speaker playback (paplay complete.oga) worked with the lid closed: speakerguardd granted protection, amps played. eDP-1 stayed on under the inhibit
