@@ -1,0 +1,62 @@
+# 20261207-j473-touchid-external: Magic Keyboard with Touch ID on the J473 (Mac mini M2)
+
+- What: is the Touch ID sensor of a Magic Keyboard with Touch ID usable on Linux on the J473?
+- How: read-only probe on the saved default 7.3.0-f5f6446c0265 + Aura b19 (probe.log, fprintd.log; script work/swarm/MAC-J473/touchid-ext/ro.sh).
+  Keyboard = Magic Keyboard with Touch ID and Numeric Keypad (Bluetooth modalias v004Cp029F), paired; connected from bluetoothctl.
+- Result: keyboard connects and types (hid-apple, event4); SEP is up with its stac endpoint; but no fingerprint device exists:
+  fprintd is skipped by its ExecCondition (aurora-sep-sensor-present = built-in sensor only), so fprintd-list cannot find a device.
+  No driver path for the keyboard's trusted-accessory sensor (pairing/session with the SEP) = linux#4426 (open).
+- State: broken (tracked by https://github.com/aurora-silicon/linux/issues/4426). No finger was needed for this result.
+- Used by: MAC-J473, hardware-validation j473 touchid-external. Tainted: no.
+
+--- probe.log
+== uname
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+== bt info
+	Name: Ryan's Magic Keyboard
+	Paired: yes
+	Connected: no
+	Modalias: bluetooth:v004Cp029Fd0206
+	BREDR.Paired: yes
+	BREDR.Connected: no
+== connect
+[[0;93mCHG[0m] BREDR 20:91:DF:E8:31:22 Connected: yes
+Connection successful
+	Connected: yes
+	BREDR.Connected: yes
+== hid
+HID_ID=0005:0000004C:0000029F HID_NAME=Ryan's Magic Keyboard  driver=apple
+== input
+N: Name="Ryan's Magic Keyboard"
+H: Handlers=sysrq kbd leds event4 
+== fprintd
+Impossible to get devices: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+== fprint devices via dbus
+Call failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+== sep stac
+Dec 06 22:22:02 m2-mm kernel: mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+Dec 06 22:22:15 m2-mm kernel: apple_sep 25e400000.sep: ready in 3119 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+--- fprintd.log
+○ fprintd.service - Fingerprint Authentication Daemon
+     Loaded: loaded (/usr/lib/systemd/system/fprintd.service; static)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+             /usr/lib/systemd/system/fprintd.service.d
+             └─50-aurora-sep-no-timeout.conf, 50-libfprint-aurora-touchid.conf, aurora-sep.conf
+     Active: inactive (dead) (Result: exec-condition) since Sun 2026-12-06 23:23:29 UTC; 3s ago
+ Invocation: cb03f2d2ec60477398a1c1bc53cc382f
+  Condition: start condition unmet at Sun 2026-12-06 23:23:29 UTC; 3s ago
+       Docs: man:fprintd(1)
+    Process: 15221 ExecCondition=/usr/libexec/aurora-sep-sensor-present (code=exited, status=1/FAILURE)
+   Mem peak: 10.5M
+Dec 06 23:23:29 m2-mm systemd[1]: fprintd.service: Skipped due to 'exec-condition'.
+Dec 06 23:23:29 m2-mm systemd[1]: Condition check resulted in fprintd.service - Fingerprint Authentication Daemon being skipped.
+Dec 06 23:23:29 m2-mm systemd[1]: Starting fprintd.service - Fingerprint Authentication Daemon...
+Dec 06 23:23:29 m2-mm systemd[1]: fprintd.service: Skipped due to 'exec-condition'.
+Dec 06 23:23:29 m2-mm systemd[1]: Condition check resulted in fprintd.service - Fingerprint Authentication Daemon being skipped.
+Dec 06 23:23:29 m2-mm systemd[1]: Starting fprintd.service - Fingerprint Authentication Daemon...
+Dec 06 23:23:29 m2-mm systemd[1]: fprintd.service: Skipped due to 'exec-condition'.
+Dec 06 23:23:29 m2-mm systemd[1]: Condition check resulted in fprintd.service - Fingerprint Authentication Daemon being skipped.
+/usr/lib/systemd/system/fprintd.service
+fprintd-1.94.5-99.fc45.aurora4.aarch64
+libfprint-1.94.100-1.fc45.aurora13.aarch64

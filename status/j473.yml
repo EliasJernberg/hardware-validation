@@ -348,13 +348,16 @@ features:
       the Acer is on HDMI. Needs a TB dock with DP out or a TB monitor (hands)'
     state: untested
   touchid-external:
+    aura: 1.0.0b19
     by: MAC-J473
-    date: '2026-12-05'
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-touchid-external-probe.log
     issue: https://github.com/aurora-silicon/linux/issues/4426
-    note: Magic Keyboard fingerprint verification requires the trusted-accessory pairing/session
-      driver plus a connected keyboard and an enrolled finger. The merged Touch ID
-      key power mapping does not qualify this cell.
-    state: untested
+    kernel: f5f6446c0265
+    note: 'Magic Keyboard with Touch ID (029F) pairs, connects and types; no fingerprint
+      device: fprintd only covers the built-in sensor, the keyboard''s trusted-accessory
+      path (SEP stac pairing/session) is missing (linux#4426).'
+    state: broken
   usb:
     aura: 1.0.0b19
     by: MAC-J473
