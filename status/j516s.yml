@@ -158,11 +158,11 @@ features:
     by: DjDeveloperr
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-gpu-rt-mesh-g15s.log
-    kernel: 8f8b9d52bf3d
+    kernel: 31504ba0af72
     note: 'Vulkan RT/ray-query (516/516 dEQP-VK.ray_query.builtin.*) and VK_EXT_mesh_shader
       (linux#4745 + mesa#1877, zero probe env var) both PASS on G15S B1: 5997/5997
       supported dEQP-VK.mesh_shader.* PASS plus 2-client concurrent mesh stress (114/114
-      + 61/61), 0 GPU faults'
+      + 61/61), 0 GPU faults. Tested Mesa candidate b07c0840f142.'
     state: working
   hdmi-cec:
     aura: 1.0.0b17-g683a128b
