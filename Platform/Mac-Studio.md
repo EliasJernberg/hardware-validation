@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|---|---|
 | Boot to desktop (default cmdline) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448) | ⬜ |
 | On the 27.2 stub (stub + system firmware upgraded) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| External display (USB-C/TB/HDMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3682#issuecomment-7326725139) | ⬜ |
+| External display (USB-C/TB/HDMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3682#issuecomment-7326725139) | [⚠️](https://github.com/aurora-silicon/aura/pull/471#issuecomment-7454668147) |
 | Multiple external displays at Apple's maximum count (2 / 3 / 4 / 5 / 8 at once) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | HDMI port: native output (mode set, hot-plug) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3682#issuecomment-7326725139) | ⬜ |
 | HDMI 8K 60 Hz / 4K 240 Hz / VRR (48 Gbps HDMI 2.1) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -55,7 +55,7 @@
 | USB-A ports | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | ⬜ |
 | HDMI-CEC (/dev/cec0) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | SDXC card reader | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Wired Ethernet (1 / 2.5 / 10 GbE) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | ⬜ |
+| Wired Ethernet (1 / 2.5 / 10 GbE) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/aura/pull/361#issuecomment-7454667871) |
 | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware AES crypto engine (apple-aes) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -63,5 +63,9 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558526) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003351) | ⬜ |
 
-33 of 403 applicable cells working (0 not applicable).
+34 of 403 applicable cells working (0 not applicable).
+
+## Not working / partial
+
+- ⚠️ **j775d** External display (USB-C/TB/HDMI): Exact Stage 2 author trial on a headless J775D. dcpext0 handed off outside usable RAM and Linux apple-dcp initialized it without display or memory errors. This row covers handoff and probe. (https://github.com/aurora-silicon/aura/pull/471#issuecomment-7454668147)
 
