@@ -143,13 +143,14 @@ features:
   deep-sleep:
     aura: 1.0.0b19
     by: MAC-J616S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f13e38dc-deep-desktop.log
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/pull/4686#issuecomment-7467371106
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: f13e38dc28df90b2e2a99468fdd7acd94990e415
-    note: Published Edge f13e38dc completed one firmware-confirmed PMU RTC1 deep wake.
-      Right DWC3 genpd_prepare -110 blocked the second attempt. USB4 returned after
-      both attempts.
+    kernel: f13e38dc28df
+    note: 'Released Edge f13e38dc: one PMU RTC deep wake, then right DWC3 genpd_prepare
+      -110 blocks the 2nd. Fix linux#4686 (exact d3e94515) PASSES 3/3 deep cycles
+      on J616s with 0 DWC3 errors, SIO DMA + display + Wi-Fi + GPU ok after; flips
+      to working once a release carries #4686'
     state: partial
   display:
     date: '2026-12-07'
