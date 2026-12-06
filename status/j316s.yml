@@ -60,8 +60,8 @@ features:
   cam-privacy-led:
     by: RyanTheTide
     date: '2026-12-06'
-    note: indicator is drawn on the internal panel, which is physically broken on
-      the lab unit; needs another J316s
+    note: 'needs the internal panel: this lab unit''s panel is physically broken (everything
+      else on it is testable); test on another J316s'
     state: untested
   camera:
     aura: 1.0.0b19
