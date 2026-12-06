@@ -168,9 +168,9 @@ features:
     state: untested
   hdr:
     by: RyanTheTide
-    date: '2026-12-05'
-    note: this lab unit is headless (no working internal panel); needs a J316s with
-      a working panel
+    date: '2026-12-06'
+    note: 'needs the internal panel: this lab unit''s panel is physically broken (everything
+      else on it is testable); test on another J316s'
     state: untested
   headphones:
     by: RyanTheTide
