@@ -571,17 +571,11 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/4735#issuecomment-7455329522
-    issue: https://github.com/aurora-silicon/linux/issues/4105
-    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
-    note: 'H.264/HEVC encode works on published Edge f60af8d4 (8d5b413a). MCTF: stock
-      exposes 0 nodes; with #4735 (T6040 layout qualified) boot 1be7bd2b registers
-      the MCTF node and filters 30/30 1080p frames at 30.71 dB PSNR-Y vs clean (input
-      25.50), luma frames 2-29 identical to the Neo. Partial until #4735 ships. Fedora
-      #662 J700/J616s resource-overlay trials exercised GNOME Shell DMABuf and memfd
-      H.264 High on F45. Both decoded cleanly with monotonic PTS and DTS. Installed
-      RPM verification remains pending. https://github.com/aurora-silicon/fedora-aurora/pull/662'
-    state: partial
+    evidence: evidence/j616s/20261207-video-enc-mctf-edge-5afe919c.log
+    kernel: 7.3.0-5afe919c8cc7-47676140564.1-aurora-edge
+    note: 'H.264/HEVC encode + AVE MCTF denoise: stock Edge 5afe919c registers apple-ave-mctf,
+      30f 1080p 83 fps, output bit-identical to Neo (30.71 dB vs clean); #4735'
+    state: working
   vrr:
     aura: 1.0.0b19
     date: '2026-12-05'
