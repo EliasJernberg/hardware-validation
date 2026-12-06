@@ -1,0 +1,53 @@
+# J473 Stockholm NFC rows (2026-12-06, MAC-J473)
+
+What: does apple-stockholm bind the Mac mini (M2, J473) NFC controller. Linux PR aurora-silicon/linux#4659.
+How: guarded one-shots via work/fleet-cadence/bin/edge.sh (LANE=MAC-J473): released Edge kernel
+7.3.0-078b889fe0b2-47571115415.1-aurora-edge + live Aura b19 + U-Boot 5c0d5fe1, kit kits/test/20261206-j473-nfc.
+- j473-nfc/  : stock 078b889f DTB (compose picked t8112-j473-fw27.dtb ee3bdc83) -> node "apple,t8112-spmi-nfc", driver unbound.
+- j473-nfc2/ : DTB from 078b889f + 9fa2424a (bfd74b6d) -> driver matches, probe: "unexpected follower ID 0x18" (-ENODEV).
+- next: kernel built from the PR head (cloud-build) for the full row.
+Both trials restored to saved f5f6446c (next_entry empty, boot_success=1, Enforcing, aura-try absent, boot.bin 235ed86f).
+Used by: MAC-J473 board cell j473/nfc, linux#4659. Tainted: no (our own Linux logs; ADT facts are register/IRQ numbers).
+- j473-nfchead/ (17:06-17:13): kernel 7.3.0+ built from the PR head f85a227b (cloud-build run 47598844549, fleet config),
+  DTB bfd74b6d: apple-stockholm BINDS to 3-08 (follower ID + IRQ base accepted), then "identity read failed (-110); parked off";
+  no /sys/class/nfc. 0 kernel errors at -p err, GPU smoke 3/3, 0 failed units. Restored to saved f5f6446c (verified).
+- kunit-uml.log: apple-stockholm KUnit 10/10 at f85a227b.
+
+== j473-nfc/nfc-row.txt
+7.3.0-078b889fe0b2-47571115415.1-aurora-edge
+m1n1/edgetry.bin
+apple,t8112-spmi-nfc apple,spmi-nfc 
+/lib/modules/7.3.0-078b889fe0b2-47571115415.1-aurora-edge/kernel/drivers/nfc/apple-stockholm.ko
+ls: cannot access '/sys/bus/spmi/devices/3-08/driver': No such file or directory
+ls: cannot access '/sys/class/nfc': No such file or directory
+ERRS
+-- No entries --
+Enforcing
+
+== j473-nfc2/nfc-row.txt
+7.3.0-078b889fe0b2-47571115415.1-aurora-edge
+m1n1/edgetry.bin
+apple,t8112-stockholm-spmi apple,stockholm-spmi 
+/lib/modules/7.3.0-078b889fe0b2-47571115415.1-aurora-edge/kernel/drivers/nfc/apple-stockholm.ko
+apple_stockholm        65536  0
+kunit                 114688  13 i2c_pasemi_core,phy_apple_atc,apple_stockholm,spi_apple,snd_soc_cs42l84,appledrm,apple_avd,of_kunit_helpers,apple_sep,drm_kunit_helpers,phy_apple_t6040_usb2,apple_ave,apple_ave_dma
+ls: cannot access '/sys/bus/spmi/devices/3-08/driver': No such file or directory
+ls: cannot access '/sys/class/nfc': No such file or directory
+Dec 06 02:27:38 m2-mm kernel: apple-stockholm 3-08: error -ENODEV: unexpected follower ID 0x18
+ERRS
+Dec 06 02:27:38 m2-mm kernel: apple-stockholm 3-08: error -ENODEV: unexpected follower ID 0x18
+Enforcing
+
+== j473-nfchead/nfc-row.txt
+7.3.0+
+m1n1/edgetry.bin
+apple,t8112-stockholm-spmi apple,stockholm-spmi 
+/lib/modules/7.3.0+/kernel/drivers/nfc/apple-stockholm.ko
+apple_stockholm        65536  0
+kunit                 114688  13 i2c_pasemi_core,phy_apple_atc,apple_stockholm,spi_apple,snd_soc_cs42l84,appledrm,apple_avd,of_kunit_helpers,apple_sep,drm_kunit_helpers,phy_apple_t6040_usb2,apple_ave,apple_ave_dma
+lrwxrwxrwx. 1 root root 0 Dec  6 06:07 /sys/bus/spmi/devices/3-08/driver -> ../../../../../../bus/spmi/drivers/apple-stockholm
+ls: cannot access '/sys/class/nfc': No such file or directory
+Dec 06 06:07:45 m2-mm kernel: apple-stockholm 3-08: identity read failed (-110); parked off
+ERRS
+-- No entries --
+Enforcing
