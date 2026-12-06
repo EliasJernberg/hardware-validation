@@ -314,6 +314,17 @@ features:
       (apple-scaler) 30f EOS, s2idle + deep sleep RTC0 wake + post-sleep GPU PASS,
       0 GPU faults, clean stock return.'
     state: working
+  secure-boot:
+    aura: 21e72729
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/aura/pull/710
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: f5f6446c
+    note: 'Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE:
+      unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module,
+      kexec, /dev/mem refused. Enforcing Stage 1 enrolment, release keys, installer
+      option, read-only root still open.'
+    state: partial
   sensors-aop:
     aura: 1.0.0b19
     by: NEO-GREEN
