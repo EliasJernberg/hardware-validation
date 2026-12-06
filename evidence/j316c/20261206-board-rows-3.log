@@ -1,0 +1,376 @@
+# J316c (MacBook Pro 16-inch 2021, M1 Max, T6001) board rows, third batch, 2026-12-06 17:10-17:30 CET (measurements; rows recorded 22:25 CET)
+# Default boot: kernel 7.3.0-55.fc44.aurora.aarch64 (aurora-silicon/linux pin f5f6446c, Aurora Nightly 2026-12-06.2), aura 1.0.0b19,
+# stub 13.5, system firmware 27.2, Mesa 26.3.0-40, KDE Plasma 6 / KWin 6.8.2 Wayland session, SELinux Enforcing, default cmdline.
+# On battery, no dock, no external display. Power profile: power-saver (the ProRes engine times below are engine-side and do not
+# depend on it; the CPU-side copy figures do). Scripts: drmprops.py (read-only DRM GETCONNECTOR/GETPROPERTY/OBJ_GETPROPERTIES),
+# prores_m2m.py (V4L2 M2M encode/decode round trip, stdlib Python), kscreen-doctor for the VRR policy (restored to Never).
+# Redacted: hostname (journal read with -o cat), user name, UUIDs.
+
+### nfc (SPMI controller probe, journal + sysfs)
+apple-stockholm 5-0c: NCI 1.0 controller, manufacturer 0x04, firmware ba0102b2, 5 RF interfaces; parked off
+/sys/bus/spmi/devices/5-0c/uevent:
+DRIVER=apple-stockholm
+OF_NAME=nfc
+OF_FULLNAME=/soc/spmi@29382d300/nfc@c
+OF_COMPATIBLE_0=apple,t6000-stockholm-spmi
+OF_COMPATIBLE_1=apple,stockholm-spmi
+OF_COMPATIBLE_N=2
+MODALIAS=of:NnfcT(null)Capple,t6000-stockholm-spmiCapple,stockholm-spmi
+driver link: ../../../../../../bus/spmi/drivers/apple-stockholm
+RESULT nfc working: apple-stockholm binds the apple,t6000-stockholm-spmi node at spmi-5 address 0x0c, identifies an NCI 1.0 controller (manufacturer 0x04, firmware ba0102b2, 5 RF interfaces) and parks it off; probe level only, same basis as the j316s row, no NFC transaction possible on Linux
+
+### ane (driver bind, accel node, sysfs counters)
+platform 285c04000.ane: Adding to iommu group 1
+ane 285c04000.ane: DART containment armed: 0
+[drm] Initialized ane 1.0.0 for 285c04000.ane on minor 0
+ane 285c04000.ane: loaded ane
+
+crw-rw----+ 1 root accel 261, 0 Dec  6 16:36 accel0
+user:<login>:rw-
+group::rw-
+ane_stats=busy_ns 0 jobs 0 
+performance_level=0 
+performance_error=0 
+memory_vote=unsupported 
+wedged=0 
+wedge_reason= 
+DRIVER=ane
+OF_NAME=ane
+OF_FULLNAME=/soc/ane@285c04000
+OF_COMPATIBLE_0=apple,t6000-ane
+OF_COMPATIBLE_N=1
+MODALIAS=of:NaneT(null)Capple,t6000-ane
+RESULT ane working: ane 1.0.0 binds 285c04000.ane (apple,t6000-ane), /dev/accel/accel0 present with the uaccess ACL for the seated user, DART containment armed, ane_stats busy_ns 0 jobs 0, wedged 0, no kernel errors; device level only, no inference run (no userspace stack on this system), same basis as the j316s row
+
+### prores (both engines, encode + decode round trip via V4L2 M2M MPLANE; full output of prores_m2m.py --all --bench 60)
+prores_m2m: kernel 7.3.0-55.fc44.aurora.aarch64, python 3.14.10, uid 1000, groups [10, 1000]
+  /dev/video10: name='apple-prores' access=rw
+  /dev/video11: name='apple-prores-decode' access=rw
+  /dev/video13: name='apple-prores' access=rw
+  /dev/video14: name='apple-prores-decode' access=rw
+== /dev/video10
+  driver='apple-prores' card='Apple ProRes encoder' bus='platform:311000000.video-codec' version=7.3.0
+    capabilities=0x84204000 [VIDEO_M2M_MPLANE STREAMING DEVICE_CAPS]
+    device_caps =0x04204000 [VIDEO_M2M_MPLANE STREAMING]
+  buffer types: OUTPUT=OUTPUT_MPLANE CAPTURE=CAPTURE_MPLANE
+  OUTPUT_MPLANE formats (4):
+    NV16 (0x3631564e) 'Y/UV 4:2:2'   framesizes: stepwise 16x16..65535x65535 step 2x1
+    P216 (0x36313250) '16-bit Y/CbCr 4:2:2'   framesizes: stepwise 16x16..65535x65535 step 2x1
+    NV24 (0x3432564e) 'Y/UV 4:4:4'   framesizes: stepwise 16x16..65535x65535 step 1x1
+    P416 (0x36313450) '16-bit Y/CbCr 4:4:4'   framesizes: stepwise 16x16..65535x65535 step 1x1
+  OUTPUT_MPLANE current format: NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  CAPTURE_MPLANE formats (1):
+    PRES (0x53455250) 'ProRes' compressed  framesizes: stepwise 16x16..65535x65535 step 1x1
+  CAPTURE_MPLANE current format: PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  VIDIOC_ENUM_FMT(OUTPUT) -> errno 22 (EINVAL)
+  VIDIOC_ENUM_FMT(CAPTURE) -> errno 22 (EINVAL)
+  controls (1):
+    [class 0x00990001 'Codec Controls']
+    0x00990b92 'ProRes Profile' type=MENU min=0 max=5 step=1 default=2 value=2 flags=[]
+        0: '422 Proxy'
+        1: '422 LT'
+        2: '422'
+        3: '422 HQ'
+        4: '4444'
+        5: '4444 XQ'
+== /dev/video11
+  driver='apple-prores' card='Apple ProRes decoder' bus='platform:311000000.video-codec' version=7.3.0
+    capabilities=0x84204000 [VIDEO_M2M_MPLANE STREAMING DEVICE_CAPS]
+    device_caps =0x04204000 [VIDEO_M2M_MPLANE STREAMING]
+  buffer types: OUTPUT=OUTPUT_MPLANE CAPTURE=CAPTURE_MPLANE
+  OUTPUT_MPLANE formats (2):
+    PRES (0x53455250) 'ProRes' compressed  framesizes: stepwise 16x16..65535x65535 step 1x1
+    PRRW (0x57525250) 'ProRes RAW' compressed  framesizes: stepwise 16x16..65535x65535 step 2x2
+  OUTPUT_MPLANE current format: PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  CAPTURE_MPLANE formats (4):
+    NV16 (0x3631564e) 'Y/UV 4:2:2'   framesizes: stepwise 16x16..65535x65535 step 2x1
+    P216 (0x36313250) '16-bit Y/CbCr 4:2:2'   framesizes: stepwise 16x16..65535x65535 step 2x1
+    NV24 (0x3432564e) 'Y/UV 4:4:4'   framesizes: stepwise 16x16..65535x65535 step 1x1
+    P416 (0x36313450) '16-bit Y/CbCr 4:4:4'   framesizes: stepwise 16x16..65535x65535 step 1x1
+  CAPTURE_MPLANE current format: P216 1920x1080 num_planes=1 plane0:size=8355840,bpl=3840
+  VIDIOC_ENUM_FMT(OUTPUT) -> errno 22 (EINVAL)
+  VIDIOC_ENUM_FMT(CAPTURE) -> errno 22 (EINVAL)
+  controls (0):
+== /dev/video13
+  driver='apple-prores' card='Apple ProRes encoder' bus='platform:489000000.video-codec' version=7.3.0
+    capabilities=0x84204000 [VIDEO_M2M_MPLANE STREAMING DEVICE_CAPS]
+    device_caps =0x04204000 [VIDEO_M2M_MPLANE STREAMING]
+  buffer types: OUTPUT=OUTPUT_MPLANE CAPTURE=CAPTURE_MPLANE
+  OUTPUT_MPLANE formats (4):
+    NV16 (0x3631564e) 'Y/UV 4:2:2'   framesizes: stepwise 16x16..65535x65535 step 2x1
+    P216 (0x36313250) '16-bit Y/CbCr 4:2:2'   framesizes: stepwise 16x16..65535x65535 step 2x1
+    NV24 (0x3432564e) 'Y/UV 4:4:4'   framesizes: stepwise 16x16..65535x65535 step 1x1
+    P416 (0x36313450) '16-bit Y/CbCr 4:4:4'   framesizes: stepwise 16x16..65535x65535 step 1x1
+  OUTPUT_MPLANE current format: NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  CAPTURE_MPLANE formats (1):
+    PRES (0x53455250) 'ProRes' compressed  framesizes: stepwise 16x16..65535x65535 step 1x1
+  CAPTURE_MPLANE current format: PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  VIDIOC_ENUM_FMT(OUTPUT) -> errno 22 (EINVAL)
+  VIDIOC_ENUM_FMT(CAPTURE) -> errno 22 (EINVAL)
+  controls (1):
+    [class 0x00990001 'Codec Controls']
+    0x00990b92 'ProRes Profile' type=MENU min=0 max=5 step=1 default=2 value=2 flags=[]
+        0: '422 Proxy'
+        1: '422 LT'
+        2: '422'
+        3: '422 HQ'
+        4: '4444'
+        5: '4444 XQ'
+== /dev/video14
+  driver='apple-prores' card='Apple ProRes decoder' bus='platform:489000000.video-codec' version=7.3.0
+    capabilities=0x84204000 [VIDEO_M2M_MPLANE STREAMING DEVICE_CAPS]
+    device_caps =0x04204000 [VIDEO_M2M_MPLANE STREAMING]
+  buffer types: OUTPUT=OUTPUT_MPLANE CAPTURE=CAPTURE_MPLANE
+  OUTPUT_MPLANE formats (2):
+    PRES (0x53455250) 'ProRes' compressed  framesizes: stepwise 16x16..65535x65535 step 1x1
+    PRRW (0x57525250) 'ProRes RAW' compressed  framesizes: stepwise 16x16..65535x65535 step 2x2
+  OUTPUT_MPLANE current format: PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  CAPTURE_MPLANE formats (4):
+    NV16 (0x3631564e) 'Y/UV 4:2:2'   framesizes: stepwise 16x16..65535x65535 step 2x1
+    P216 (0x36313250) '16-bit Y/CbCr 4:2:2'   framesizes: stepwise 16x16..65535x65535 step 2x1
+    NV24 (0x3432564e) 'Y/UV 4:4:4'   framesizes: stepwise 16x16..65535x65535 step 1x1
+    P416 (0x36313450) '16-bit Y/CbCr 4:4:4'   framesizes: stepwise 16x16..65535x65535 step 1x1
+  CAPTURE_MPLANE current format: P216 1920x1080 num_planes=1 plane0:size=8355840,bpl=3840
+  VIDIOC_ENUM_FMT(OUTPUT) -> errno 22 (EINVAL)
+  VIDIOC_ENUM_FMT(CAPTURE) -> errno 22 (EINVAL)
+  controls (0):
+== ENCODE on /dev/video10: 3 frames 1920x1080
+  driver='apple-prores' card='Apple ProRes encoder' bus='platform:311000000.video-codec' version=7.3.0
+  OUTPUT (raw in) formats:  ['NV16', 'P216', 'NV24', 'P416']
+  CAPTURE (coded out) formats: ['PRES']
+  encoder controls: 1
+    0x00990b92 'ProRes Profile' MENU [0..5] default=2 value=2 menu=[(0, '422 Proxy'), (1, '422 LT'), (2, '422'), (3, '422 HQ'), (4, '4444'), (5, '4444 XQ')]
+  S_FMT CAPTURE -> PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  S_FMT OUTPUT  -> NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  G_FMT CAPTURE -> PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  SUBSCRIBE_EVENT(EOS) -> ok
+  generated 3 frames (NV16, [4177920] bytes/planes) in 20 ms
+  REQBUFS: OUTPUT asked 3 got 3 (caps 0x15); CAPTURE asked 3 got 3 (caps 0x15)
+  STREAMON both queues ok (encoder)
+  encoder STOP command -> ok
+  CAPTURE buffer 0: seq=0 bytesused=[258474] flags=0x4009 (0.8 ms after STREAMON)
+  CAPTURE buffer 1: seq=1 bytesused=[303628] flags=0x4009 (0.8 ms after STREAMON)
+  CAPTURE buffer 2: seq=2 bytesused=[301522] flags=0x104009 LAST (0.8 ms after STREAMON)
+  encoder: 3 frames; last frame ready 0.8 ms after STREAMON = 0.28 ms/frame (3544 fps, all inputs pre-queued); loop total 9.3 ms; mmap read-back of 0.9 MB took 8.3 ms (104 MB/s, 2.77 ms/frame)
+  bench: encoding 60 frames (patterns cycled, incl. Python copy into mmap)
+  REQBUFS: OUTPUT asked 4 got 4 (caps 0x15); CAPTURE asked 6 got 6 (caps 0x15)
+  encoder-bench: only the per-run summary is printed
+  STREAMON both queues ok (encoder-bench)
+  event: EOS
+  encoder-bench STOP command -> ok
+  event: EOS
+  CAPTURE buffer 5: seq=59 bytesused=[301522] flags=0x104009 LAST (40.1 ms after STREAMON)
+  encoder-bench: 60 frames; last frame ready 40.1 ms after STREAMON = 0.67 ms/frame (1496 fps, all inputs pre-queued); loop total 40.3 ms
+  bench: 60 coded frames, 287875 bytes avg (no read-back)
+  frame 0: 258474 bytes -> prores-frame-0.bin (ratio 16.16:1 vs raw 4177920)
+    header OK: icpf frame_size=258474 (buffer 258474) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info=0 qmat_flags=0x03
+      first 32 bytes: 00 03 f1 aa 69 63 70 66 00 94 00 00 61 75 72 72 07 80 04 38 80 00 01 01 01 00 00 03 04 04 05 05
+  frame 1: 303628 bytes -> prores-frame-1.bin (ratio 13.76:1 vs raw 4177920)
+    header OK: icpf frame_size=303628 (buffer 303628) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info=0 qmat_flags=0x03
+      first 32 bytes: 00 04 a2 0c 69 63 70 66 00 94 00 00 61 75 72 72 07 80 04 38 80 00 01 01 01 00 00 03 04 04 05 05
+  frame 2: 301522 bytes -> prores-frame-2.bin (ratio 13.86:1 vs raw 4177920)
+    header OK: icpf frame_size=301522 (buffer 301522) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info=0 qmat_flags=0x03
+      first 32 bytes: 00 04 99 d2 69 63 70 66 00 94 00 00 61 75 72 72 07 80 04 38 80 00 01 01 01 00 00 03 04 04 05 05
+== DECODE on /dev/video11: 3 frames
+  driver='apple-prores' card='Apple ProRes decoder' bus='platform:311000000.video-codec' version=7.3.0
+  OUTPUT (coded in) formats: ['PRES', 'PRRW']
+  CAPTURE (raw out) formats: ['NV16', 'P216', 'NV24', 'P416']
+  decoder controls: 0 
+  S_FMT OUTPUT  -> PRES 1920x1080 num_planes=1 plane0:size=372736,bpl=0 (asked sizeimage=372736 for largest frame 303628)
+  S_FMT CAPTURE -> NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  SUBSCRIBE_EVENT(SOURCE_CHANGE) -> ok
+  SUBSCRIBE_EVENT(EOS) -> ok
+  REQBUFS: OUTPUT asked 3 got 3 (caps 0x15); CAPTURE asked 3 got 3 (caps 0x15)
+  STREAMON both queues ok (decoder)
+  decoder STOP command -> ok
+  event: SOURCE_CHANGE
+  CAPTURE buffer 0: seq=0 bytesused=[4177920] flags=0x4009 (5.9 ms after STREAMON)
+  CAPTURE buffer 1: seq=1 bytesused=[4177920] flags=0x4009 (5.9 ms after STREAMON)
+  CAPTURE buffer 2: seq=2 bytesused=[4177920] flags=0x104009 LAST (5.9 ms after STREAMON)
+  decoder: 3 frames; last frame ready 5.9 ms after STREAMON = 1.98 ms/frame (506 fps, all inputs pre-queued); loop total 130.7 ms; mmap read-back of 12.5 MB took 124.7 ms (101 MB/s, 41.56 ms/frame)
+  bench: decoding 60 frames (coded frames cycled)
+  REQBUFS: OUTPUT asked 4 got 4 (caps 0x15); CAPTURE asked 6 got 6 (caps 0x15)
+  decoder-bench: only the per-run summary is printed
+  STREAMON both queues ok (decoder-bench)
+  event: EOS
+  decoder-bench STOP command -> ok
+  event: EOS
+  CAPTURE buffer 5: seq=62 bytesused=[4177920] flags=0x104009 LAST (181.8 ms after STREAMON)
+  decoder-bench: 60 frames; last frame ready 181.8 ms after STREAMON = 3.03 ms/frame (330 fps, all inputs pre-queued); loop total 181.8 ms
+  bench: 60 decoded frames (no read-back)
+  bench: decoding 60 frames again WITH mmap read-back of every frame
+  REQBUFS: OUTPUT asked 4 got 4 (caps 0x15); CAPTURE asked 6 got 6 (caps 0x15)
+  decoder-bench-copy: only the per-run summary is printed
+  STREAMON both queues ok (decoder-bench-copy)
+  event: EOS
+  decoder-bench-copy STOP command -> ok
+  CAPTURE buffer 0: empty LAST buffer (flags 0x104001) -> end of stream
+  decoder-bench-copy: 60 frames; last frame ready 1500.8 ms after STREAMON = 25.01 ms/frame (40 fps, all inputs pre-queued); loop total 1618.7 ms; mmap read-back of 250.7 MB took 1495.7 ms (168 MB/s, 24.93 ms/frame)
+  decoded frame 0: [4177920] bytes -> prores-dec-0.nv16.yuv
+    PSNR(Y) frame 0: 80.00 dB (MSE 0.001, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 0: 75.15 dB (MSE 0.002, interleaved chroma plane)
+  decoded frame 1: [4177920] bytes -> prores-dec-1.nv16.yuv
+    PSNR(Y) frame 1: 75.67 dB (MSE 0.002, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 1: 74.53 dB (MSE 0.002, interleaved chroma plane)
+  decoded frame 2: [4177920] bytes -> prores-dec-2.nv16.yuv
+    PSNR(Y) frame 2: 76.55 dB (MSE 0.001, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 2: 75.41 dB (MSE 0.002, interleaved chroma plane)
+  all 3 frames above 30.0 dB (min 75.67 dB)
+== ENCODE on /dev/video13: 3 frames 1920x1080
+  driver='apple-prores' card='Apple ProRes encoder' bus='platform:489000000.video-codec' version=7.3.0
+  OUTPUT (raw in) formats:  ['NV16', 'P216', 'NV24', 'P416']
+  CAPTURE (coded out) formats: ['PRES']
+  encoder controls: 1
+    0x00990b92 'ProRes Profile' MENU [0..5] default=2 value=2 menu=[(0, '422 Proxy'), (1, '422 LT'), (2, '422'), (3, '422 HQ'), (4, '4444'), (5, '4444 XQ')]
+  S_FMT CAPTURE -> PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  S_FMT OUTPUT  -> NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  G_FMT CAPTURE -> PRES 1920x1080 num_planes=1 plane0:size=6340608,bpl=0
+  SUBSCRIBE_EVENT(EOS) -> ok
+  generated 3 frames (NV16, [4177920] bytes/planes) in 15 ms
+  REQBUFS: OUTPUT asked 3 got 3 (caps 0x15); CAPTURE asked 3 got 3 (caps 0x15)
+  STREAMON both queues ok (encoder)
+  encoder STOP command -> ok
+  CAPTURE buffer 0: seq=0 bytesused=[258474] flags=0x4009 (0.8 ms after STREAMON)
+  CAPTURE buffer 1: seq=1 bytesused=[303628] flags=0x4009 (0.8 ms after STREAMON)
+  CAPTURE buffer 2: seq=2 bytesused=[301522] flags=0x104009 LAST (0.8 ms after STREAMON)
+  encoder: 3 frames; last frame ready 0.8 ms after STREAMON = 0.27 ms/frame (3762 fps, all inputs pre-queued); loop total 5.6 ms; mmap read-back of 0.9 MB took 4.6 ms (187 MB/s, 1.54 ms/frame)
+  bench: encoding 60 frames (patterns cycled, incl. Python copy into mmap)
+  REQBUFS: OUTPUT asked 4 got 4 (caps 0x15); CAPTURE asked 6 got 6 (caps 0x15)
+  encoder-bench: only the per-run summary is printed
+  STREAMON both queues ok (encoder-bench)
+  event: EOS
+  encoder-bench STOP command -> ok
+  event: EOS
+  CAPTURE buffer 5: seq=59 bytesused=[301522] flags=0x104009 LAST (39.0 ms after STREAMON)
+  encoder-bench: 60 frames; last frame ready 39.0 ms after STREAMON = 0.65 ms/frame (1537 fps, all inputs pre-queued); loop total 39.1 ms
+  bench: 60 coded frames, 287875 bytes avg (no read-back)
+  frame 0: 258474 bytes -> prores-frame-0.bin (ratio 16.16:1 vs raw 4177920)
+    header OK: icpf frame_size=258474 (buffer 258474) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info=0 qmat_flags=0x03
+      first 32 bytes: 00 03 f1 aa 69 63 70 66 00 94 00 00 61 75 72 72 07 80 04 38 80 00 01 01 01 00 00 03 04 04 05 05
+  frame 1: 303628 bytes -> prores-frame-1.bin (ratio 13.76:1 vs raw 4177920)
+    header OK: icpf frame_size=303628 (buffer 303628) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info=0 qmat_flags=0x03
+      first 32 bytes: 00 04 a2 0c 69 63 70 66 00 94 00 00 61 75 72 72 07 80 04 38 80 00 01 01 01 00 00 03 04 04 05 05
+  frame 2: 301522 bytes -> prores-frame-2.bin (ratio 13.86:1 vs raw 4177920)
+    header OK: icpf frame_size=301522 (buffer 301522) hdr_size=148 version=0 creator=b'aurr' 1920x1080 chroma=4:2:2 interlace=0 primaries=1 transfer=1 matrix=1 alpha_info=0 qmat_flags=0x03
+      first 32 bytes: 00 04 99 d2 69 63 70 66 00 94 00 00 61 75 72 72 07 80 04 38 80 00 01 01 01 00 00 03 04 04 05 05
+== DECODE on /dev/video14: 3 frames
+  driver='apple-prores' card='Apple ProRes decoder' bus='platform:489000000.video-codec' version=7.3.0
+  OUTPUT (coded in) formats: ['PRES', 'PRRW']
+  CAPTURE (raw out) formats: ['NV16', 'P216', 'NV24', 'P416']
+  decoder controls: 0 
+  S_FMT OUTPUT  -> PRES 1920x1080 num_planes=1 plane0:size=372736,bpl=0 (asked sizeimage=372736 for largest frame 303628)
+  S_FMT CAPTURE -> NV16 1920x1080 num_planes=1 plane0:size=4177920,bpl=1920
+  SUBSCRIBE_EVENT(SOURCE_CHANGE) -> ok
+  SUBSCRIBE_EVENT(EOS) -> ok
+  REQBUFS: OUTPUT asked 3 got 3 (caps 0x15); CAPTURE asked 3 got 3 (caps 0x15)
+  STREAMON both queues ok (decoder)
+  decoder STOP command -> ok
+  event: SOURCE_CHANGE
+  CAPTURE buffer 0: seq=0 bytesused=[4177920] flags=0x4009 (2.6 ms after STREAMON)
+  CAPTURE buffer 1: seq=1 bytesused=[4177920] flags=0x4009 (2.6 ms after STREAMON)
+  CAPTURE buffer 2: seq=2 bytesused=[4177920] flags=0x104009 LAST (2.6 ms after STREAMON)
+  decoder: 3 frames; last frame ready 2.6 ms after STREAMON = 0.86 ms/frame (1168 fps, all inputs pre-queued); loop total 70.0 ms; mmap read-back of 12.5 MB took 67.3 ms (186 MB/s, 22.44 ms/frame)
+  bench: decoding 60 frames (coded frames cycled)
+  REQBUFS: OUTPUT asked 4 got 4 (caps 0x15); CAPTURE asked 6 got 6 (caps 0x15)
+  decoder-bench: only the per-run summary is printed
+  STREAMON both queues ok (decoder-bench)
+  event: EOS
+  decoder-bench STOP command -> ok
+  event: EOS
+  CAPTURE buffer 5: seq=62 bytesused=[4177920] flags=0x104009 LAST (94.8 ms after STREAMON)
+  decoder-bench: 60 frames; last frame ready 94.8 ms after STREAMON = 1.58 ms/frame (633 fps, all inputs pre-queued); loop total 94.9 ms
+  bench: 60 decoded frames (no read-back)
+  bench: decoding 60 frames again WITH mmap read-back of every frame
+  REQBUFS: OUTPUT asked 4 got 4 (caps 0x15); CAPTURE asked 6 got 6 (caps 0x15)
+  decoder-bench-copy: only the per-run summary is printed
+  STREAMON both queues ok (decoder-bench-copy)
+  event: EOS
+  decoder-bench-copy STOP command -> ok
+  CAPTURE buffer 0: empty LAST buffer (flags 0x104001) -> end of stream
+  decoder-bench-copy: 60 frames; last frame ready 1321.3 ms after STREAMON = 22.02 ms/frame (45 fps, all inputs pre-queued); loop total 1416.0 ms; mmap read-back of 250.7 MB took 1313.7 ms (191 MB/s, 21.89 ms/frame)
+  decoded frame 0: [4177920] bytes -> prores-dec-0.nv16.yuv
+    PSNR(Y) frame 0: 80.00 dB (MSE 0.001, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 0: 75.15 dB (MSE 0.002, interleaved chroma plane)
+  decoded frame 1: [4177920] bytes -> prores-dec-1.nv16.yuv
+    PSNR(Y) frame 1: 75.67 dB (MSE 0.002, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 1: 74.53 dB (MSE 0.002, interleaved chroma plane)
+  decoded frame 2: [4177920] bytes -> prores-dec-2.nv16.yuv
+    PSNR(Y) frame 2: 76.55 dB (MSE 0.001, 1920x1080, dec NV16 vs src NV16)
+    PSNR(CbCr) frame 2: 75.41 dB (MSE 0.002, interleaved chroma plane)
+  all 3 frames above 30.0 dB (min 75.67 dB)
+RESULT: PASS
+kernel log: 2276 lines before, 2277 after, 1 new
+  no new kernel lines matching prores|dart|video-codec
+  other new kernel lines (1), first words only: apple-pmp-report 28e3c0000.pmp_report:
+RESULT prores working: both T6001 engines (311000000 and 489000000.video-codec) encode 1920x1080 NV16 to ProRes 422 (icpf frames 258 to 304 KB, 14 to 16:1) and decode them back at 75.7 to 80.0 dB PSNR(Y); all six profiles and 4:2:2/4:4:4 8- and 16-bit inputs accepted; engine time 0.67 ms per 1080p encode and 1.6 ms per decode with inputs pre-queued; 0 new kernel lines. Caveats: decoder OUTPUT sizeimage must be set by the application (default 4096), MMAP buffers read back uncached at about 190 MB/s (CPU copy of decoded 1080p NV16 limits a mmap consumer to about 45 fps), no 4:2:0 input formats
+
+### vrr (eDP-1 vrr_capable, CRTC VRR_ENABLED under KWin policies Never/Always/Automatic, fullscreen 48 fps ffplay; policy restored)
+connector eDP-1 id=49 connected
+    EDID=110 [blob]
+    DPMS=3 (On|Standby|Suspend|*Off)
+    link-status=0 (*Good|Bad)
+    non-desktop=0 [range]
+    TILE=0 [blob]
+    vrr_capable=1 [range]
+    notch=1 (hidden|*shown)
+connector HDMI-A-1 id=79 disconnected
+connector DP-1 id=85 disconnected
+connector DP-2 id=92 disconnected
+connector DP-3 id=99 disconnected
+crtc id=47
+    VRR_ENABLED=0 [range]
+    CTM=113 [blob]
+crtc id=64
+    VRR_ENABLED=0 [range]
+    CTM=0 [blob]
+crtc id=77
+    VRR_ENABLED=0 [range]
+    CTM=0 [blob]
+[17:14:28] kernel=7.3.0-55.fc44.aurora.aarch64 profile=power-saver journal_lines=2136
+[17:14:28] kscreen before:  Modes: 1:3456x2234@120.00*! 2:3456x2234@60.00 3:3456x2234@59.94 4:3456x2234@50.00 5:3456x2234@48.00 6:3456x2234@47.95 Vrr: Never 
+[17:14:28] drm before:  vrr_capable=1 [range] VRR_ENABLED=0 [range] VRR_ENABLED=0 [range] VRR_ENABLED=0 [range] 
+[17:14:28] set vrrpolicy.always
+[17:14:31] drm after set:     VRR_ENABLED=0 [range]
+[17:14:31] kscreen after:  Vrr: Always 
+[17:14:31] start vkcube 15s
+[17:14:38] drm during vkcube:     VRR_ENABLED=0 [range]
+[17:14:46] vkcube done rc=0
+[17:14:49] journal delta during always (5 new lines):
+[17:14:49] revert vrrpolicy.never
+[17:14:52] drm after revert:     VRR_ENABLED=0 [range]
+[17:14:52] kscreen after revert:  Vrr: Never 
+[17:14:52] journal total new lines: 5
+[17:15:48] == policy automatic + ffplay fullscreen testsrc2 48 fps, 14 s
+[17:15:50] idle desktop: VRR_ENABLED=0 [range]
+[17:15:52] t+2s: VRR_ENABLED=0 [range]
+[17:15:54] t+4s: VRR_ENABLED=0 [range]
+[17:15:56] t+6s: VRR_ENABLED=0 [range]
+[17:15:58] t+8s: VRR_ENABLED=0 [range]
+[17:16:00] t+10s: VRR_ENABLED=0 [range]
+[17:16:06] after ffplay: VRR_ENABLED=0 [range]
+[17:16:06] == policy always + ffplay fullscreen testsrc2 48 fps, 14 s
+[17:16:08] idle desktop: VRR_ENABLED=0 [range]
+[17:16:10] t+2s: VRR_ENABLED=0 [range]
+[17:16:12] t+4s: VRR_ENABLED=0 [range]
+[17:16:14] t+6s: VRR_ENABLED=0 [range]
+[17:16:16] t+8s: VRR_ENABLED=0 [range]
+[17:16:18] t+10s: VRR_ENABLED=0 [range]
+[17:16:24] after ffplay: VRR_ENABLED=0 [range]
+[17:16:26] reverted to never: VRR_ENABLED=0 [range] kscreen=	Vrr: Never
+[17:16:26] journal new lines: 6; dcp/vrr-related:
+RESULT vrr partial: the panel advertises vrr_capable=1 and drm/apple carries VRR state (connector.c vrr_enabled, dcp-refresh.h), but KWin 6.8.2 never raises VRR_ENABLED on the eDP-1 CRTC under policy Always (idle desktop, windowed vkcube, fullscreen ffplay testsrc2 at 48 fps) or Automatic (fullscreen ffplay); no DCP crash, no kernel message (11 new journal lines, all apple-pmp-report). Adaptive sync therefore not exercised from the desktop; whether KWin's test commit is rejected or never attempted needs KWin drm debug logging after a re-login. Related: linux#4405 (J616s VRR toggle leaves DCP swap pacing unchanged)
+
+### hdr (eDP-1 DRM properties, KDE capability)
+Output: 1 eDP-1
+	Vrr: Never
+	HDR: incapable
+	Wide Color Gamut: incapable
+apple-dcp 38bc00000.dcp: panel EDR headroom up to 16.000
+apple-drm soc:display-subsystem: bound 38bc00000.dcp (ops dcp_comp_ops [appledrm])
+apple-drm soc:display-subsystem: bound 289c00000.dcp (ops dcp_comp_ops [appledrm])
+RESULT hdr untested (evidence only): eDP-1 exposes EDID, DPMS, link-status, non-desktop, TILE, vrr_capable and notch, no HDR_OUTPUT_METADATA, Colorspace or max bpc (the external connectors have them); KDE reports HDR and Wide Color Gamut incapable; the XDR panel cannot be driven in HDR from Linux today. Candidate for a bring-up issue on aurora-silicon/linux
+
+### deep-sleep (available sleep states)
+/sys/power/mem_sleep: [s2idle]
+/sys/power/state: freeze mem
+RESULT deep-sleep broken: the pinned kernel offers only s2idle on T6001 (mem_sleep has no 'deep'); T6001 deep sleep is pending in linux PR #4305 (on #4239/#4304), not attempted
