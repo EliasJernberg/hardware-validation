@@ -6,3 +6,4 @@ Raw O_DIRECT reads: 2 GiB from offset 0 at 86.3 MB/s; 512 MiB at 47 GiB offset a
 Write/verify: 256 MiB random file written to the vfat partition (O_DIRECT + fsync) at 24.1 MB/s, caches dropped, read back: sha256 MATCH; file deleted
 Errors: no mmc0 CRC/timeout or mmcblk0 I/O errors in dmesg
 Note: a cheap 2018 8 GB card fails at the same 205 MHz on m1pro (linux#4809); this card is fine at 205 MHz.
+Destructive pass (Ryan OK to format), 2026-12-07 09:0x: wiped, new GPT + ext4 (59.7 GiB); 8 x 512 MiB random files (4 GiB) written at 25 MB/s, unmounted, caches dropped, remounted read-only, all 8 sha256 MATCH (0/8 bad), read+verify 32 MB/s (sha-bound); no mmc0/mmcblk0 errors.
