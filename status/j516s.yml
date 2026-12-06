@@ -225,6 +225,18 @@ features:
     note: port0 (1-06) MagSafe 3 negotiates USB PD sink and charges battery (macsmc-ac
       online); charge LED color not visually inspected
     state: partial
+  mic-lid-disconnect:
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-mic-lid-353-30876bef.log
+    kernel: f3822
+    note: 'Verified with speakerguardd#353 (merged 30876bef / 750aeaa9) and uinput
+      SW_LID (3 close/open cycles under handle-lid-switch inhibit): ALSA Internal
+      Mic Jack flipped on/off/on, sgv2.mic.j516 left PipeWire graph on close and returned
+      as default source on open, and post-reopen 48 kHz mono capture recovered cleanly
+      (141312 frames, nonzero 136953/141312).'
+    state: working
   mics:
     aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
@@ -261,13 +273,15 @@ features:
       MB/s, cold read 1.7 GB/s, bit-exact sha256 verified across committed deep sleep'
     state: working
   nvram:
-    aura: aura:main 1.0.0b19-40-g2cf23900
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
-    kernel: linux:main e715eccf8cdd
-    note: mtd nvram/adt/firmware/aura logs present and asahi-nvram read returns 33
-      variables; write and reboot-to-macOS not exercised remotely
-    state: partial
+    aura: 1.0.0b17-g683a128b
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-nvram-roundtrip.log
+    kernel: f3822
+    note: asahi-nvram (aurora-nvram 0.4.4.aurora5-1) read 33 vars, verified system:boot-volume
+      readable, and passed write/read/delete round-trip on system:aurora-j516s-test=ok
+      (VariableNotFound after delete).
+    state: working
   perf-pmu:
     aura: aura:main 1.0.0b19-40-g2cf23900
     date: '2026-12-04'
@@ -420,11 +434,10 @@ features:
     kernel: linux:main e715eccf8cdd
     note: '40 Gbps USB4 tunnel + PCIe dock/NVMe enclosure (nvme1n1) 588 MB/s direct
       read with 0 DART/PCIe errors; cleanly quiesced and re-enumerated across deep
-      sleep. Separate candidate trial on Linux #4367 at
-      17ad8bc2a17cc5abb765b72eef81d05aa77fa9f3 with Aura 1.0.0b19-40-g2cf23900:
-      USB4 dock and NVMe worked after one s2idle and two deep wakes. Idle ATC and
-      display crossbars stayed suspended, ATC KUnit passed 38/38, and stock
-      7.3.0-f3822 was restored. https://github.com/aurora-silicon/linux/pull/4367#pullrequestreview-6201335523'
+      sleep. Separate candidate trial on Linux #4367 at 17ad8bc2a17cc5abb765b72eef81d05aa77fa9f3
+      with Aura 1.0.0b19-40-g2cf23900: USB4 dock and NVMe worked after one s2idle
+      and two deep wakes. Idle ATC and display crossbars stayed suspended, ATC KUnit
+      passed 38/38, and stock 7.3.0-f3822 was restored. https://github.com/aurora-silicon/linux/pull/4367#pullrequestreview-6201335523'
     state: working
   video:
     aura: 1.0.0b17-g683a128b

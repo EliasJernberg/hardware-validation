@@ -1,0 +1,24 @@
+# j516s speakerguardd#353 mic-lid-disconnect at merged 30876bef (head 750aeaa9)
+date: 2026-12-06T02:07:31-05:00
+uname: Linux alarm 7.3.0-f3822 #2 SMP PREEMPT_DYNAMIC Thu Dec  3 04:44:16 EST 2026 aarch64 GNU/Linux
+stage2: 1.0.0b17-g683a128b
+pkg: speakerguardd-v2 1.0.0alpha.2-20 pipewire 1:1.6.10-1.6 wireplumber 0.5.19-1 
+
+chain_conf: sgv2-mic-j516.chain.conf
+[02:07:39] initial-open: jack=: values=on sgv2_mic_sources=['sgv2.mic.j516'] default=sgv2.mic.j516
+[02:07:42] cycle1-closed: jack=: values=off sgv2_mic_sources=[] default=alsa_input.platform-sound.HiFi__Headset__source
+[02:07:45] cycle1-open: jack=: values=on sgv2_mic_sources=['sgv2.mic.j516'] default=sgv2.mic.j516
+[02:07:48] cycle2-closed: jack=: values=off sgv2_mic_sources=[] default=alsa_input.platform-sound.HiFi__Headset__source
+[02:07:51] cycle2-open: jack=: values=on sgv2_mic_sources=['sgv2.mic.j516'] default=sgv2.mic.j516
+[02:07:54] cycle3-closed: jack=: values=off sgv2_mic_sources=[] default=alsa_input.platform-sound.HiFi__Headset__source
+[02:07:57] cycle3-open: jack=: values=on sgv2_mic_sources=['sgv2.mic.j516'] default=sgv2.mic.j516
+=== CAPTURE RECOVERY CHECK AFTER LID RE-OPEN ===
+capture: frames=141312 rate=48000 ch=1 peak=228 rms=49.4 nonzero=136953/141312
+=== PIPEWIRE JOURNAL ===
+Dec 06 02:07:36 alarm pipewire[30293]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 06 02:07:39 alarm pipewire[30293]: speakerguardd-session: mic: Internal Mic Jack off: the microphone is off
+Dec 06 02:07:42 alarm pipewire[30293]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 06 02:07:45 alarm pipewire[30293]: speakerguardd-session: mic: Internal Mic Jack off: the microphone is off
+Dec 06 02:07:48 alarm pipewire[30293]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 06 02:07:51 alarm pipewire[30293]: speakerguardd-session: mic: Internal Mic Jack off: the microphone is off
+Dec 06 02:07:54 alarm pipewire[30293]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on

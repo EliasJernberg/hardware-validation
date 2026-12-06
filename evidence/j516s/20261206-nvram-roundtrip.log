@@ -1,0 +1,16 @@
+# j516s Boot NVRAM (asahi-nvram) read/write/delete round-trip
+date: 2026-12-06T02:07:41-05:00
+uname: Linux alarm 7.3.0-f3822 #2 SMP PREEMPT_DYNAMIC Thu Dec  3 04:44:16 EST 2026 aarch64 GNU/Linux
+stage2: 1.0.0b17-g683a128b
+pkg: aurora-nvram 0.4.4.aurora5-1
+tool: aurora-nvram 0.2.5-aurora.1
+=== TOTAL VARS READ ===
+33
+=== WRITE TEST VARIABLE ===
+=== READ BACK ===
+system:aurora-j516s-test=ok
+=== DELETE TEST VARIABLE ===
+=== READ AFTER DELETE (expect VariableNotFound) ===
+VariableNotFound
+=== READ EXISTING BOOT VAR (boot-volume) ===
+system:boot-volume readable: OK
