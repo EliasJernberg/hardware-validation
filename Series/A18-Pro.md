@@ -6,7 +6,7 @@
 
 | Feature | MacBook Neo<br>`j700` T8140 |
 |---|---|
-| Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12070705-5afe919c.log) |
+| Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/aura/pull/453#issuecomment-7465298383) |
 | On the 27.2 stub (stub + system firmware upgraded) | [⚠️](https://github.com/aurora-silicon/aurora-installer/pull/238) |
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12070705-5afe919c.log) |
 | External display (USB-C/TB/HDMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-ext-display.log) |
