@@ -300,12 +300,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-default-f5f6446c-reverify.log
-    kernel: f5f6446c0265
-    note: 'DEFAULT f5f6446c (has #4374) + aurora-power-budget 0.1.13-10: Power Saver
-      -> low-power, CPU ceilings 2172/2004 MHz, CLPC GPU cap 5000 -> 1250 mW, terrain
-      962 -> 534 FPS, Balanced restores 964 FPS. Sustained-load thermal fix linux#4431
-      merged (J615 post-merge row PASS, peak 91 C) and lands with the next promotion'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-edge0900-thermal-cold-ac.log
+    kernel: 76e60a8cca04
+    note: 'Power Saver works on the default f5f6446c (GPU cap 5000 -> 1250 mW, 962
+      -> 534 FPS; 12-06 re-verify). Sustained-load thermal (#4431) verified on the
+      RELEASED EDGE aurora-edge-20261206-0900 (76e60a8c): cold start (40-45 C), 8T+GPU
+      240 s on AC, GPU held at S1 (cooling state 7, 214/269 samples), peak 88 C, 0
+      aborts. Default f5f6446c still predates #4431 until promotion'
     state: working
   prores:
     aura: 1.0.0b19
