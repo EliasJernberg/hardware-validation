@@ -1,5 +1,15 @@
 # Status for j804. Edit with tools/hv set; history: git log -p status/j804.yml
 features:
+  battery:
+    aura: faaeed1
+    by: stefanodvx
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/pull/4837
+    kernel: 487b21fda2f40dc091dfeb842658a4d7550482ea
+    note: Exact author trial. SMC mains and battery supplied live voltage, temperature,
+      power and full-charge readings. Unplugged discharge and USB-C PD charge limits
+      were outside this trial.
+    state: partial
   input:
     by: stefanodvx
     date: '2026-12-06'
