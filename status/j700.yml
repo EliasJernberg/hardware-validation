@@ -118,7 +118,7 @@ features:
     aura: 1.0.0b19
     by: DEEPSLEEP-ALL
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/b94623071d6e2ec86b3558f84123dd9325b62dc4/evidence/j700/20261207-deepsleep-all-f5f6446c-deep.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/a0e10e32911608e386f5bc6ad647024814d0617f/evidence/j700/20261207-deepsleep-all-f5f6446c-deep.log
     kernel: f5f6446c0265
     note: 'Saved production default f5f6446c / Aura b19, default cmdline: 4/4 PMU
       RTC deep cycles (3x20 s + 120 s), firmware-confirmed resumes 0->4, same boot,
