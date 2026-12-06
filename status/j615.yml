@@ -179,15 +179,17 @@ features:
     state: partial
   gpu:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-m3-beat-combo.log
-    kernel: 042eb5f0
+    by: TEST-ROWS-A
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/pull/4434#issuecomment-7452577670
+    kernel: f5f6446c0265
     note: '12-05 combined one-shot (main d0684a06 + linux#4425 MERGED f28f4e2b + #4423
       + #4034) with Mesa 26.3.0-39: gpubench 1.086x macOS Metal geomean on 109 rows
       (1.123x on 189), was 0.711x on edge 1675a623 + Mesa -32; floor-bound rows back
       to parity (compute.heavy bw 1.03x). Remaining <1: render.heavy fill 0.69 (mesa#1686
       merged), queries (mesa#1685 merged), rt refit 1M 0.66. Saved default is still
-      edge 1675a623 until the next EDGE slot carries #4425.'
+      edge 1675a623 until the next EDGE slot carries #4425. 12-06: GLES31 compute+sync
+      299/299 on EDGE f5f6446c and on linux#4434 7134d3ef, 0 faults.'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
