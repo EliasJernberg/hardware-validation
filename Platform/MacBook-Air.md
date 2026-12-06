@@ -63,12 +63,12 @@
 | Keyboard backlight | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377347276) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | Camera privacy indicator LED | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4201) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-camera-led.log) | [❌](https://github.com/aurora-silicon/linux/issues/4111) | ⬜ | ⬜ | ⬜ |
 | Hardware AES crypto engine (apple-aes) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4182) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4374-exact-head-rows.log) | [❌](https://github.com/aurora-silicon/hardware-validation/issues/4) | ⬜ | ⬜ | ⬜ |
-| NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4112) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4112) | ⬜ | ⬜ | ⬜ |
+| NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/71c56d78e5966a6503862d46879dac0063a1ecf3/evidence/j413/20261206-mac-j413-nfc-4628.log) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4112) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4112) | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/f672b07ccfc1edd6aef4a3df178725460595196f/evidence/j413/20261205-m2-cpu-perf-cpu-x.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558960) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19559389) | [✅](https://browser.geekbench.com/v6/cpu/19558853) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003583) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [✅](https://browser.geekbench.com/v6/compute/7003804) | [✅](https://browser.geekbench.com/v6/compute/7003575) | ⬜ | ⬜ | ⬜ |
 
-143 of 498 applicable cells working (0 not applicable).
+144 of 498 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
