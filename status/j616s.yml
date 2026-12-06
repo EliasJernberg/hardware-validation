@@ -88,11 +88,11 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/3930#issuecomment-7444313279
-    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
-    note: Native /dev/video0 streamed 12/12 1920×1080 NV12 frames. Same-stream NVM
-      colour shading preparation preceded tuning upload. 19×17 8-bit per-module LSC
-      and zero scoped ISP errors. Attended image comparison pending.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-isp-ave.log
+    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
+    note: Published Edge f60af8d4 boot 8d5b413a on firmware 26.6.2 captured 12/12
+      1080p NV12 frames, with lens-shading preparation before tuning upload and zero
+      scoped ISP errors.
     state: working
   center-stage:
     aura: 1.0.0b19
