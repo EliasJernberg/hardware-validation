@@ -1,0 +1,35 @@
+J773g (Mac mini M4, T8132, Apple M4 G16G B0) Vulkan Mesh Shaders & Ray Tracing Verification
+Date: 2026-12-06T09:22:00Z
+Host: minihw (10.55.0.5)
+Aura: 1.0.0b19-g06c581d1
+Kernel: 7.3.0-j773g-w4248-j773g-main-8ea27212 (linux@main 8ea27212accad8fd9540ef3ee5fd88ba41fb1059, includes #4745)
+Boot ID: e22a7bb8-e5fa-4db3-a8d5-534525954bdc
+Mesa: mesa@aurora-wip c779f51a8b6833ac51f4125d9dd5729b8877f5ee (includes #1877, zero probe env var)
+Artifact libvulkan_asahi.so SHA-256: 5d7dc8d2b212a77cbea0927bd1b99972976bb28c5fd301305788285de8d19545
+
+=== VULKANINFO CAPABILITIES ===
+deviceName = Apple M4 (G16G B0)
+VK_EXT_mesh_shader : extension revision 1 (taskShader = true, meshShader = true)
+VK_KHR_acceleration_structure : extension revision 13
+VK_KHR_ray_query : extension revision 1
+
+=== DEQP-VK MESH SHADER SUITES (VK-CTS 1.4.7.1) ===
+dEQP-VK.mesh_shader.ext.smoke.*:                 61/67 PASS, 0 FAIL (6 not supported)
+dEQP-VK.mesh_shader.ext.smoke.* (2 concurrent VMs):
+  VM 1: 61/67 PASS, 0 FAIL (rc=0)
+  VM 2: 61/67 PASS, 0 FAIL (rc=0)
+dEQP-VK.mesh_shader.ext.misc.*:                  114/114 PASS, 0 FAIL
+dEQP-VK.mesh_shader.ext.properties.*:            24/30 PASS, 0 FAIL (6 not supported)
+dEQP-VK.mesh_shader.ext.provoking_vertex.*:      8/8 PASS, 0 FAIL
+dEQP-VK.mesh_shader.ext.conditional_rendering.*: 792/792 PASS, 0 FAIL
+dEQP-VK.mesh_shader.ext.synchronization.*:       81/81 PASS, 0 FAIL
+dEQP-VK.mesh_shader.ext.api.*:                   557/557 PASS, 0 FAIL
+dEQP-VK.mesh_shader.ext.query.*:                 24680/24680 PASS, 0 FAIL
+Total mesh_shader.ext: 26317 PASS, 0 FAIL
+
+=== DEQP-VK RAY QUERY ===
+dEQP-VK.ray_query.builtin.*: 475/516 PASS (100% PASS on comp/frag/geom/tesc/tese; 41/41 .vert. cases fail - tracked separately)
+dEQP-VK.ray_query.watertightness.*: 33/36 PASS (3/3 .vert. cases fail)
+
+=== KERNEL LOG ===
+0 GPU faults, 0 hangs, 0 errors.

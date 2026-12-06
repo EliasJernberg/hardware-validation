@@ -130,16 +130,17 @@ features:
       PASS, gpubench-stress-vk 16/16 PASS (555,567 jobs, 0 faults, health 0/0/0)'
     state: working
   gpu-rt-mesh:
-    aura: 1.0.0b19
+    aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: 'Mesa 3537e239207: VK_KHR_ray_query + VK_KHR_acceleration_structure + VK_KHR_ray_tracing_pipeline
-      working (gpubench rt.rays 598.6 Mrays/s / 1383.0 Mrays/s GPU, rq.stress 89.0M
-      rays 0 errors); VK_EXT_mesh_shader not yet exposed on G16G (kernel g16/params.rs
-      omits DRM_ASAHI_FEATURE_RENDER_MESH_OUTPUT)'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-gpu-rt-mesh.log
+    kernel: 8ea27212acca
+    note: 'linux@main 8ea27212acca (#4745) + mesa@aurora-wip c779f51a8b6 (#1877):
+      VK_EXT_mesh_shader (taskShader+meshShader) 26317/26317 PASS across 8 dEQP suites
+      incl. 24680/24680 query + 2 concurrent VMs; VK_KHR_ray_query + AS working (475/516
+      builtin PASS on comp/frag/geom/tesc/tese; 41 .vert. cases fail, tracked); 0
+      GPU faults.'
+    state: working
   input:
     by: DjDeveloperr
     date: '2026-12-06'
