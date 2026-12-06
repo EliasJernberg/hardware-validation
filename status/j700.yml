@@ -195,8 +195,8 @@ features:
     state: working
   mic-lid-disconnect:
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/speakerguardd/pull/353#issuecomment-7448843288
-    issue: https://github.com/aurora-silicon/speakerguardd/issues/352
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-mic-lid-353.log
+    issue: https://github.com/aurora-silicon/speakerguardd/pull/353
     note: 'Fix merged: speakerguardd#353 (main 30876bef, 12-06): the SGv2 mic leaves
       the graph when Internal Mic Jack goes off (lid closed) and returns as the default
       input on open; exact-head J700 row PASS (fake SW_LID, packaged units). Working
