@@ -201,8 +201,9 @@ features:
     note: 'speakerguardd#353 merged (30876bef, exact head 750aeaa9): the SGv2 mic
       follows Internal Mic Jack, so with the lid closed it leaves the graph and Settings,
       and returns as the default input on open. Exact-head J700 row PASS (lid via
-      uinput SW_LID). Kernel cut already worked (closed capture = silence). Reaches
-      installs with the next speakerguardd-v2 distro pin.'
+      uinput SW_LID). Kernel cut already worked (closed capture = silence). Pinned
+      in Fedora by fedora-aurora#653 (3bcdab9b); reaches installs with the next signed
+      publish.'
     state: working
   mics:
     aura: 1.0.0b19
