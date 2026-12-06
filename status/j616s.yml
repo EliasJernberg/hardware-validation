@@ -217,9 +217,10 @@ features:
     by: RyanTheTide
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-hdmi.log
+    issue: https://github.com/aurora-silicon/linux/issues/4703
     kernel: f5f6446c0265
-    note: 'Samsung S90F over native HDMI: 4K picture, HDR offered (Ryan)'
-    state: working
+    note: 'Samsung S90F: 4K picture works; HDR over HDMI rejected (-EINVAL, #4703)'
+    state: partial
   hdr:
     aura: 1.0.0b19
     date: '2026-12-05'
