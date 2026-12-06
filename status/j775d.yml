@@ -1,5 +1,13 @@
 # Status for j775d. Edit with tools/hv set; history: git log -p status/j775d.yml
 features:
+  ethernet:
+    aura: af255cf49f3f1452839f48374397b7dc27a8840d
+    by: DRAFT-USERSPACE
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/aura/pull/361#issuecomment-7454667871
+    note: Exact Stage 2 author trial on J775D. Port 2 identified the Ethernet class,
+      r8169 bound, and end0 linked at 10 Gbps full duplex with SSH and 4/4 ICMP replies.
+    state: working
   ext-display:
     aura: 3211ddad7c5249ef30dd974120687f6a5f57158f
     by: DRAFT-USERSPACE
