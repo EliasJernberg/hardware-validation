@@ -499,6 +499,15 @@ features:
       predates nightly 1675a623; a re-test needs an encode quality row (the 12-05
       sweep encoded fine, rc 0, but its PSNR harness was not trustworthy)'
     state: partial
+  wake-on-lan:
+    aura: 1.0.0b19
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/41a374c1bac4012a3cbfb65c590e36eedbc2ae44/evidence/j615/20261207-wake-on-lan.log
+    issue: https://github.com/aurora-silicon/linux/issues/4653
+    kernel: f5f6446c0265
+    note: 'WoWLAN magic packet wakes from s2idle (brcmf_pcie_intr); default deep sleeps
+      without WoWLAN (brcmfmac: wakes only from suspend-to-idle), RTC woke it'
+    state: partial
   wifi:
     date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-edge-c12070705-5afe919c.log
