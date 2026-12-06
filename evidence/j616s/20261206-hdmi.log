@@ -1,0 +1,4 @@
+j616s M4 Pro, kernel 7.3.0-f5f6446c0265, 2026-12-06 17:2x, Samsung S90F TV on the native HDMI port
+HDMI-A-1 connected, modes up to 4096x2160; active 3840x2160 @ 60 Hz on crtc-2 after the displays woke (GNOME had blanked them after the reboot)
+Ryan: picture on the TV; highest refresh rates offered and HDR supported (confirmed in GNOME Displays)
+HDMI audio sink alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink present
