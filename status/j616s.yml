@@ -154,13 +154,14 @@ features:
     state: working
   display-audio:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-hdmi.log
+    evidence: https://github.com/aurora-silicon/linux/issues/4702#issuecomment-7453335393
     issue: https://github.com/aurora-silicon/linux/issues/4702
     kernel: f5f6446c0265
-    note: HDMI audio sink appears (named S90F) but the DMA config times out (-62)
-      and nothing plays (#4702)
+    note: 'Native Samsung S90F HDMI: direct Apple HDMI PCM stayed OPEN and aplay failed
+      hw_params. SIO runtime-resume reported RTKit endpoint discovery -62 before DCP
+      dmaengine_slave_config -62. Published #4521 replay pending.'
     state: broken
   ext-display:
     aura: 1.0.0b18
