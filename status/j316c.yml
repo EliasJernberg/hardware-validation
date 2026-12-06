@@ -188,11 +188,13 @@ features:
     by: JoeKL
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    issue: https://github.com/aurora-silicon/linux/issues/4155
     kernel: f5f6446c
-    note: eDP-1 has no HDR_OUTPUT_METADATA, Colorspace or max bpc property (external
-      connectors have them), KDE reports HDR and wide gamut incapable, DCP logs EDR
-      headroom 16; the XDR panel cannot be driven in HDR from Linux today, bring-up
-      issue candidate
+    note: 'eDP-1 has no HDR_OUTPUT_METADATA, Colorspace or max bpc property and KDE
+      reports HDR incapable: drm/apple attaches internal-panel HDR only with the 26.6-desktop
+      or 27 firmware interface (dcp_panel_edr), and this Mac''s DCP runs the 13.5
+      stub; the driver reads an EDR headroom of 16 from the ADT; no HDR commit possible
+      until the 27.2 stub (linux#4155)'
     state: untested
   headphones:
     aura: 1.0.0b19
