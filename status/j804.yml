@@ -26,8 +26,10 @@ features:
     date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/linux/pull/4832
     kernel: 9137c8e5c637355c58bc3e8a38e68b9f7e1e57a8
-    note: Author trial at the exact Linux head. SMC reboot handler registered and
-      rebooted cleanly to macOS. Poweroff and watchdog were outside this trial.
+    note: 'Author trial at the exact Linux head. SMC reboot handler registered and
+      rebooted cleanly to macOS. Poweroff and watchdog were outside this trial. The
+      Linux #4840 exact c75b9f0bf3bb RTC alias trial also rebooted cleanly via SMC.
+      https://github.com/aurora-silicon/linux/pull/4840'
     state: partial
   s2idle:
     aura: faaeed1
