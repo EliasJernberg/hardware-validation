@@ -423,12 +423,15 @@ features:
   touchid-internal:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
-    date: '2026-12-05'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
     issue: https://github.com/aurora-silicon/hardware-validation/issues/3
     kernel: e7015fb2d11e
-    note: fprintd device present and SEP arms after first password on the recorded
+    note: 'fprintd device present and SEP arms after first password on the recorded
       build. Finger enrollment and verification on the Dec 5 nightly are pending.
+      Separate Linux #2802 combined-kernel probe at fd2472c2b98c reached SEP ready,
+      took sensor power from the DT node and exposed /dev/sep-bio. No finger match
+      was run in that trial. https://github.com/aurora-silicon/linux/pull/2802#issuecomment-7441261115'
     state: partial
   touchid-lid-disable:
     aura: 1.0.0b19
