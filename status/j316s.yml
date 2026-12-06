@@ -180,15 +180,12 @@ features:
     state: untested
   input:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4506#issuecomment-7437825172
-    kernel: 1675a62307d2
-    note: 'this lab unit is headless (no working internal panel / keyboard access);
-      needs hands on a Mac with a working panel. Separate Linux #4506 exact module
-      4893047b loaded on saved EDGE. Apple SPI Trackpad and MTP haptics initialized,
-      all 22 parameters were present and there were zero kernel warnings. No physical
-      palm or finger click was exercised.'
-    state: untested
+    by: RyanTheTide
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-input.log
+    kernel: f5f6446c0265
+    note: keyboard + trackpad (Ryan)
+    state: working
   jpeg:
     aura: dev-470e4c9eee8e
     date: '2026-12-06'
