@@ -153,12 +153,15 @@ features:
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: ray query, acceleration structure, RT pipeline, mesh + task shaders exposed;
-      gpubench rt.rays 409 Mrays/s, 0 GPU faults (mesh not exercised)
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-gpu-rt-mesh.log
+    kernel: 7.3.0-41.fc44.aurora.aarch64
+    note: 'VK_EXT_mesh_shader (taskShader, meshShader, multiviewMeshShader, meshShaderQueries)
+      + RT pipeline + ray query + AS build on mesa@aurora-wip da804e06cddc (G17P B1):
+      9/9 mesh_shader.ext.smoke (monolithic + optimized_lib, task+mesh), 4/4 AS builds
+      (GPU+CPU triangles/AABBs/update), 3/3 RT trace_rays, 3/3 ray_query, 7/7 gpubench-vk
+      ok, 0 GPU faults'
     state: working
   headphones:
     aura: 1.0.0b19
