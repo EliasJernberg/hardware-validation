@@ -383,12 +383,13 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-nightly-d4fdb3a0-smoke.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-platform.log
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: d4fdb3a0070e0c92de2653ac320fd25222bb1380
-    note: Published rolling Nightly boot fed3a61d completed 2/2 PMU RTC1 s2idle wakes
-      with USB4 present through 20 seconds, zero scoped right DWC3/SIO errors and
-      zero right root hubs enumerated. The intermittent right-port case remains partial.
+    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
+    note: Published Edge f60af8d4 boot 998e3c4c completed 2/2 PMU RTC1 s2idle wakes
+      with zero failures and USB4 present through 20 seconds. Right DWC3/SIO errors
+      were zero and right root-hub count stayed zero. The intermittent right-port
+      case remains partial.
     state: partial
   scaler:
     aura: 1.0.0b19
