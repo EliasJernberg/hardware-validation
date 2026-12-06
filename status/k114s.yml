@@ -459,12 +459,14 @@ features:
       v4l2convert (34.3 dB vs lanczos); #4104 fix confirmed'
     state: working
   sdcard:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-06'
-    note: '12-06: only a flaky SD08G card on hand: detected on insert, negotiates
-      SDR104, reads fail on J616s/K114s/J316s alike (card suspected, linux#4700);
-      re-test with a known-good card'
-    state: untested
+    date: '2026-12-07'
+    evidence: evidence/k114s/20261207-sdcard.log
+    kernel: f5f6446c0265
+    note: 'Samsung 64 GB SDXC hot-plug, SDR104 205 MHz: 86-98 MB/s read, 24 MB/s write,
+      256 MiB write/readback sha match, no errors'
+    state: working
   sensors-aop:
     aura: 1.0.0b19
     by: MAC-K114S
