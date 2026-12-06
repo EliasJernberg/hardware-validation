@@ -443,11 +443,11 @@ features:
       v4l2convert (34.3 dB vs lanczos); #4104 fix confirmed'
     state: working
   sdcard:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-ports.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. sdhci-pci mmc0 bound, no card inserted.
+    by: RyanTheTide
+    date: '2026-12-06'
+    note: '12-06: only a flaky SD08G card on hand: detected on insert, negotiates
+      SDR104, reads fail on J616s/K114s/J316s alike (card suspected, linux#4700);
+      re-test with a known-good card'
     state: untested
   sensors-aop:
     aura: 1.0.0b19
