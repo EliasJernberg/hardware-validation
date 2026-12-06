@@ -1,0 +1,3 @@
+# J615 Linux #3522 compatibility-tool refusal
+
+The [exact-head J615 report](https://github.com/aurora-silicon/linux/pull/3522#issuecomment-7360000827) exercised `--check` and `--status` from `13db76b0f08edffe8d821da4b386baa62aba1046` on the M3 MacBook Air (T8122), Aurora Fedora Remix 45 and `7.3.0-aurora-edge`. The installed EFI loader is GRUB. The checker refused to arm the Limine one-shot, and status reported a normal boot without a one-shot variable. The operator reported no installation or change to the machine. This records the clean refusal and leaves the 26.x Limine boot behavior untested.
