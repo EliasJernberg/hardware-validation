@@ -1,0 +1,77 @@
+j615 (M3 MacBook Air) headphone jack re-plug root cause, 2026-12-07 AUDIOJACK-ALL, kernel 7.3.0-f5f6446c0265 EDGE, aurora-audio 4.1-22, wireplumber 0.5.19
+Ryan's 12-06 plug session (WirePlumber journal, UTC): first plug switched, unplug crashed the jack-switch hook, later plugs did not switch:
+  2026-12-06T12:01:52+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:52+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:52+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:52+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:52+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:53+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:53+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:55+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:56+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:56+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:56+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:56+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:56+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:57+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:58+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:59+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:01:59+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:02:00+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:02:00+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:02:00+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:02:01+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:02:01+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:02:01+00:00 m3-mba gsd-media-keys[1941]: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+  2026-12-06T12:02:05+00:00 m3-mba wireplumber[2829]: s-default-nodes: <WpNode:240:0xaaabba03e580> jack plugged: default.configured.audio.sink = alsa_output.platform-sound.HiFi__Headphones__sink
+  2026-12-06T12:02:05+00:00 m3-mba wireplumber[2829]: s-default-nodes: <WpNode:215:0xaaabba000350> jack plugged: default.configured.audio.source = alsa_input.platform-sound.HiFi__Headset__source
+  2026-12-06T12:04:05+00:00 m3-mba wireplumber[2829]: wp-properties: wp_properties_get: assertion 'self != NULL' failed
+  2026-12-06T12:04:05+00:00 m3-mba wireplumber[2829]: wplua: [string "asahi-jack-switch.lua"]:103: table index is nil
+  2026-12-06T12:04:05+00:00 m3-mba wireplumber[2829]: wp-properties: wp_properties_get: assertion 'self != NULL' failed
+  2026-12-06T12:04:05+00:00 m3-mba wireplumber[2829]: wplua: [string "asahi-jack-switch.lua"]:103: table index is nil
+
+Silent repro (nothing plugged, muted, card profile off->HiFi->off save:false x2), 4.1-22:
+   └─ Streams:
+  
+  Video
+   ├─ Devices:
+  --
+   └─ Streams:
+  
+  Settings
+   └─ Default Configured Devices:
+  [before-4.1-22] dev=89 HiFi=1 off=0 amixer:   : values=off
+  [before-4.1-22] cycle 1 HiFi nodes: 3
+  [before-4.1-22] cycle 1 off  nodes: 1
+  [before-4.1-22] cycle 2 HiFi nodes: 3
+  [before-4.1-22] cycle 2 off  nodes: 1
+  [before-4.1-22] WP journal since 2026-12-06 12:54:17:
+  2026-12-06T12:54:19+00:00 m3-mba wireplumber[2843]: wp-properties: wp_properties_get: assertion 'self != NULL' failed
+  2026-12-06T12:54:19+00:00 m3-mba wireplumber[2843]: wplua: [string "asahi-jack-switch.lua"]:103: table index is nil
+                                                              [string "asahi-jack-switch.lua"]:103: in function <[string "asahi-jack-switch.lua"]:102>
+  2026-12-06T12:54:19+00:00 m3-mba wireplumber[2843]: wp-properties: wp_properties_get: assertion 'self != NULL' failed
+  2026-12-06T12:54:19+00:00 m3-mba wireplumber[2843]: wplua: [string "asahi-jack-switch.lua"]:103: table index is nil
+                                                              [string "asahi-jack-switch.lua"]:103: in function <[string "asahi-jack-switch.lua"]:102>
+  2026-12-06T12:54:23+00:00 m3-mba wireplumber[2843]: wp-properties: wp_properties_get: assertion 'self != NULL' failed
+  2026-12-06T12:54:23+00:00 m3-mba wireplumber[2843]: wplua: [string "asahi-jack-switch.lua"]:103: table index is nil
+                                                              [string "asahi-jack-switch.lua"]:103: in function <[string "asahi-jack-switch.lua"]:102>
+  2026-12-06T12:54:23+00:00 m3-mba wireplumber[2843]: wp-properties: wp_properties_get: assertion 'self != NULL' failed
+  2026-12-06T12:54:23+00:00 m3-mba wireplumber[2843]: wplua: [string "asahi-jack-switch.lua"]:103: table index is nil
+                                                              [string "asahi-jack-switch.lua"]:103: in function <[string "asahi-jack-switch.lua"]:102>
+  alsa_card.platform-sound=HiFi
+
+Same with asahi-audio#57 (d99f45c) files as a temporary user override:
+  sgv2 lines before=10 after=10
+    * node.name = "sgv2.voicing.j615"
+  Volume: 0.00 [MUTED]
+  1
+  [after-d99f45c] dev=90 HiFi=1 off=0 amixer:   : values=off
+  [after-d99f45c] cycle 1 HiFi nodes: 3
+  [after-d99f45c] cycle 1 off  nodes: 1
+  [after-d99f45c] cycle 2 HiFi nodes: 3
+  [after-d99f45c] cycle 2 off  nodes: 1
+  [after-d99f45c] WP journal since 2026-12-06 12:54:48:
+    (no jack-switch errors)
+  alsa_card.platform-sound=HiFi
+
+Fix: https://github.com/aurora-silicon/fedora-aurora/pull/661 (aurora-audio 4.1-23 = backport of https://github.com/aurora-silicon/asahi-audio/pull/57). Re-plug row with the package needs hands (MORNING).
