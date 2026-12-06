@@ -189,10 +189,13 @@ features:
       525 at once)'
     state: working
   display-audio:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: needs an external monitor with speakers attached and a listen or capture
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-ext-display.log
+    kernel: f5f6446c0265
+    note: DP audio to the MSI captured on its line out (+21 dB tone)
+    state: working
   egpu:
     date: '2026-12-06'
     note: 'nouveau #3519 + #4015 merged (in saved f5f6446c); GTX 1080 EG02 worked
