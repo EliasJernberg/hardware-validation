@@ -10,3 +10,7 @@
 - **DTB compile-diff (`dtb-diff.log`)**: `t6040-j616s.dtb`, `t8140-j700.dtb`, `t8132-j713.dtb`, `t8142-j704.dtb`, and `t8142-j813.dtb` byte-identical to base; `t6041-j575c.dtb` and `t8122-j615.dtb` compiled cleanly with expected diffs.
 - **`j700` (A18 Pro `T8140`)**: PASS (`j700-probe.log`, `aura-try m1n1/trbtry.bin 50a3a5ce`, `t8140-j700.dtb 822e93b891e81f0c`, `boot_id=b7dd17be-c534-468d-b123-71aedcf2c9cf`, `card1-DP-1` + `card1-eDP-1` enabled, `SELINUX=Enforcing`, `FAILED_UNITS=0`, `BAD_DMESG_COUNT=0`, clean restore `MARKER=none`).
 - **`j616s` (M4 Pro `T6040`)**: PASS (`j616s-probe.log`, `aura-try m1n1/trbtry.bin b5a6d6f5`, `t6040-j616s.dtb 7305c04914d9a298`, `boot_id=ec6cc85d-b03d-4673-9132-9f28039bd6dd`, `card2-eDP-1` enabled, `SELINUX=Enforcing`, `FAILED_UNITS=0`, `BAD_DMESG_COUNT=0`, clean restore `MARKER=none`).
+
+## Coverage scope
+
+The booted J700 and J616s DTBs are byte-identical to base. These boot results cover preservation on those two models. The run did not exercise changed display or MTP wiring on an affected board.
