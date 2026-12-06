@@ -172,7 +172,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-ext-display.log
     issue: https://github.com/aurora-silicon/linux/issues/4682
     kernel: f5f6446c0265
-    note: MSI 2560x1440 @ 240 Hz HDR (BT2020 12 bpc) shows; HDR too dark (#4682)
+    note: 'MSI 2560x1440 @ 240 Hz HDR shows; HDR over-exposed (#4682, same as K114s
+      #4475: native DP too, not tunnel-specific)'
     state: partial
   gpu:
     aura: 1.0.0b19
