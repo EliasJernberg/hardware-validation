@@ -548,12 +548,12 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4415#issuecomment-7444313288
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-isp-ave.log
     issue: https://github.com/aurora-silicon/linux/issues/4105
-    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
-    note: Stock H.264 and HEVC empty CAPTURE LAST both bytesused=0 ts=0.000000 field=1
-      stale_flags=0 and zero scoped AVE errors. Native MCTF node and output still
-      unresolved.
+    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
+    note: Published Edge f60af8d4 boot 8d5b413a returned empty LAST buffers for H.264
+      and HEVC with timestamp zero, field 1, zero stale flags and zero scoped AVE
+      errors. The live DT and V4L2 inventories have no MCTF node.
     state: partial
   vrr:
     aura: 1.0.0b19
