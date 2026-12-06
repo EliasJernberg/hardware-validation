@@ -4,11 +4,11 @@ features:
     aura: faaeed1
     by: stefanodvx
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/4837
-    kernel: 487b21fda2f40dc091dfeb842658a4d7550482ea
-    note: Exact author trial. SMC mains and battery supplied live voltage, temperature,
-      power and full-charge readings. Unplugged discharge and USB-C PD charge limits
-      were outside this trial.
+    evidence: https://github.com/aurora-silicon/linux/pull/4837#issuecomment-7458673076
+    kernel: 384c2f54a6e00ad32122c1a8f524047d1a42bf1f
+    note: Exact capability-property replacement trial. macsmc-ac and macsmc-battery
+      published live power, voltage, charge and temperature. Unplugged discharge and
+      USB-C PD charge limits remain outside the trial.
     state: partial
   input:
     by: stefanodvx
