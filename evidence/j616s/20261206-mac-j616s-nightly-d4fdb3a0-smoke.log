@@ -1,0 +1,9 @@
+2026-12-06 11:17 AEDT. J616s MacBook Pro 16-inch M4 Pro.
+Published rolling Nightly 7.3.0-aurora-nightly, source d4fdb3a0070e0c92de2653ac320fd25222bb1380, Aura 1.0.0b19.
+Exact signed artifact 15959649109 from official run 47576784079 matched all nine published assets. Trial boot fed3a61d-cb8c-4dd7-8be5-696f5d3cd7b2 used both matching J616s DTBs and the saved default command line. SELinux Enforcing, GDM and SpeakerGuard v2 active, no failed units.
+
+The internal eDP panel reported connected at 3456x2234, with three Apple DCP bindings. Wi-Fi wld0 associated and the gateway answered 2/2 packets with 0% loss. The Vulkan render.light fixture at queue depth 4 passed 3/3 sweeps.
+The stock V4L2 stateless H.264, HEVC, VP9 and AV1 paths each decoded 60/60 frames byte-for-byte against the reference. AVD/IOMMU errors in scope were zero. The temporary decode fixture was removed and verified absent.
+Apple PMU RTC1 s2idle completed 2/2 wakes in the same boot with zero failures and two kernel suspend exits. USB4 peer 0-1 remained present before entry, after each wake and through the 20-second observation. Scoped right DWC3/SIO errors were zero and right DWC3 root-hub count stayed zero. The intermittent right-port case remains partial under #4155.
+
+The saved kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge returned with Aura 1.0.0b19 on boot ae314e16-23bb-4760-9bc8-415b7c12757a. Both original Stage 2 hashes and the saved GRUB entry matched, next entry empty, trial files absent, GDM, SpeakerGuard v2 and USB4 present. SELinux Enforcing, zero failed units, five zero Btrfs counters, keyboard 0 and Mutter mode 3. Released J616s at 11:19:43.
