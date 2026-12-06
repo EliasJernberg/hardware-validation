@@ -1,0 +1,136 @@
+# J473 6 GHz discovery root cause (linux#4673), 2026-12-06, MAC-J473-6G
+
+What: why the Mac mini M2 (J473, BCM4388C0 board apple,miyake, fw 23.10.1042.0.41.51.242 FWID 875a2d8a) saw no
+6 GHz BSS from the buildbox fixture (Aurora6G-Test, mt7925u hostapd 2.12, op_class 131 ch 5 = 5975 MHz, HE20, SAE).
+All on the saved default 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, no reboot, lock MAC-J473-6G. Tainted: no
+(own scans and measurements).
+
+Result (root cause): the AP advertises VLP (HE 6 GHz Operation "Regulatory Info: 2" = Very Low Power AP; hostapd's
+default he_6ghz_reg_pwr_type). The J473 firmware runs with its default country US/110 because nothing sets a regulatory
+domain on that Mac (cfg80211 global 00, Wi-Fi unused, Ethernet only). Under US (and CA) the J473 firmware hides VLP
+6 GHz BSSes: passive 5975 MHz scans 0/4 (US, CA) vs 2-4/4 (AU, GB, DE, JP, KR; NZ 1/4) - ccode-sweep.txt. With the same
+AP switched to LPI (he_6ghz_reg_pwr_type=0) the US-country J473 finds it 4/4 (ccode-sweep-lpi-ap.txt) and joins.
+Consistent with US/Canada VLP rules being limited to portable devices (the Mac mini is a fixed device). Not a kernel bug.
+Ruled out: range (same dongle on 5180 MHz heard at -30/-31 dBm, bandswap-*.txt; 6 GHz BSS at -34..-41 dBm once
+visible); firmware build (hostomel/J616s .bin+.sig loaded on J473 via firmware_class.path: still 0, fwswap-hostomel.txt);
+escan chanspec encoding (6 GHz chanspecs 0x50xx valid, per_chan_info VALID_HW|SW, PSC on ch5/21, not passive; 0.2 s
+passive dwell on 5975 is real).
+Secondary: active full scans (iw/NetworkManager) on the J473 rarely catch this 6 GHz-only AP (no FILS discovery /
+unsolicited probe responses: mt7925u lacks both ext features); the AP never logged a probe request from the J473
+(ap-ctrl-events*.raw). Passive 5975 scans hit reliably (au-visibility-loop.txt, iw-vs-nm-AU.txt). NM still found it.
+
+Join rows (row.sh, NetworkManager SAE, 20 pings to 192.168.66.1, profile deleted):
+- join-row-vlp-fixture-AU.txt: ORIGINAL fixture + J473 `iw reg set AU`: 5975 MHz, -40 dBm, TX HE-MCS 8 NSS 2, 20/20 0% loss.
+- join-row-lpi-fixture-stock-boot-state.txt: LPI fixture variant + J473 in boot state (US/00): 5975 MHz, -40 dBm,
+  TX HE-MCS 9 NSS 2, 20/20 0% loss.
+- join-row-lpi-fixture-stock-country.txt: LPI + AU (country was still AU): joined, HE-MCS 8, 20/20.
+- join-row-regdom-AU.txt (VLP+AU) and join-row-lpi-fixture-stock-US.txt failed: the first during a window where even passive
+  scans missed; the second is invalid (an earlier `iw reg set 00` user hint had disabled the 6 GHz channels; fixed by
+  reloading cfg80211+brcmfmac).
+Fixture loans (logged in work/swarm/lanes/MAC-J473.md): 5 GHz band-swap 14:47-14:49, LPI variants 14:57, 15:08, 15:11,
+15:14, 15:17; each restored with the identical original hostapd command line (scripts in work/swarm/MAC-J473/wifi6g/probe/).
+Used by: hardware-validation j473/wifi-6ghz, linux#4673, MAC-J473.
+
+== join-row-lpi-fixture-stock-boot-state.txt
+fw country: 5553 reg: country 00: DFS-UNSET
+04:17:21 full rc=0 hit=0 | passive rc=0 hit=1
+04:17:27 full rc=0 hit=0 | passive rc=0 hit=0
+04:17:29 full rc=240 hit=0 | passive rc=0 hit=0
+04:17:31 full rc=240 hit=0 | passive rc=0 hit=0
+if=wld0 2026-12-06T04:17:33Z 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+end0:connected:Wired connection 1
+thunderbolt0:connected:Wired connection 2
+lo:connected (externally):lo
+wld0:disconnected:
+global
+country 00: DFS-UNSET
+	(755 - 928 @ 2), (N/A, 20), (N/A), PASSIVE-SCAN
+	(2402 - 2472 @ 40), (N/A, 20), (N/A)
+channels=103
+			* 5955.0 MHz [1] (30.0 dBm)
+			* 5975.0 MHz [5] (30.0 dBm)
+Aurora6G-Test        5     5975 MHz  100     WPA3      
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/20)
+--- link (up rc=0)
+Connected to xx:xx:xx:xx:xx:xx (on wld0)
+	SSID: Aurora6G-Test
+	freq: 5975.0
+	RX: 1308 bytes (4 packets)
+	TX: 1299 bytes (10 packets)
+	signal: -40 dBm
+	rx bitrate: 286.7 MBit/s
+	tx bitrate: 216.6 MBit/s HE-MCS 9 HE-NSS 2 HE-GI 1 HE-DCM 0
+	bss flags: 
+	dtim period: 2
+	beacon int: 100
+--- addr
+    inet 192.168.66.90/24 brd 192.168.66.255 scope global dynamic noprefixroute wld0
+--- ping
+20 packets transmitted, 20 received, 0% packet loss, time 5719ms
+rtt min/avg/max/mdev = 1.892/25.068/290.833/61.097 ms
+--- restore
+Connection 'Aurora6G-Test' (88226340-ed06-45f1-9835-f16b71a1569a) successfully deleted.
+end0:connected:Wired connection 1
+thunderbolt0:connected:Wired connection 2
+lo:connected (externally):lo
+wld0:disconnected:
+done 2026-12-06T04:17:56Z
+end fw country: 4155 reg: country 00: DFS-UNSET
+
+== join-row-vlp-fixture-AU.txt
+fw country: 4155 reg: country AU: DFS-ETSI
+04:10:20 full rc=240 hit=0 | passive rc=0 hit=0
+04:10:25 full rc=0 hit=0 | passive rc=0 hit=1
+04:10:27 full rc=240 hit=0 | passive rc=0 hit=0
+04:10:29 full rc=240 hit=0 | passive rc=0 hit=0
+if=wld0 2026-12-06T04:10:31Z 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+end0:connected:Wired connection 1
+thunderbolt0:connected:Wired connection 2
+lo:connected (externally):lo
+wld0:disconnected:
+global
+country AU: DFS-ETSI
+	(915 - 928 @ 8), (N/A, 30), (N/A)
+	(2400 - 2483 @ 40), (N/A, 36), (N/A)
+channels=103
+			* 5955.0 MHz [1] (30.0 dBm)
+			* 5975.0 MHz [5] (30.0 dBm)
+Aurora6G-Test        5     5975 MHz  100     WPA3      
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/16)
+--- link (up rc=0)
+Connected to xx:xx:xx:xx:xx:xx (on wld0)
+	SSID: Aurora6G-Test
+	freq: 5975.0
+	RX: 1308 bytes (4 packets)
+	TX: 1237 bytes (9 packets)
+	signal: -40 dBm
+	rx bitrate: 286.7 MBit/s
+	tx bitrate: 195.0 MBit/s HE-MCS 8 HE-NSS 2 HE-GI 1 HE-DCM 0
+	bss flags: 
+	dtim period: 2
+	beacon int: 100
+--- addr
+    inet 192.168.66.90/24 brd 192.168.66.255 scope global dynamic noprefixroute wld0
+--- ping
+20 packets transmitted, 20 received, 0% packet loss, time 5716ms
+rtt min/avg/max/mdev = 1.637/23.653/277.411/58.365 ms
+--- restore
+Connection 'Aurora6G-Test' (979426c8-6c98-4cae-978d-8d67ed2b51f9) successfully deleted.
+end0:connected:Wired connection 1
+thunderbolt0:connected:Wired connection 2
+lo:connected (externally):lo
+wld0:disconnected:
+done 2026-12-06T04:10:56Z
+end fw country: 5553 reg: country 00: DFS-UNSET
+
+== ccode-sweep.txt
+03:54:50 reg=AU fwcountry=4155006e0000000041550000 hits=3/4 phy: 5975.0 MHz [5] (30.0 dBm)
+03:54:58 reg=US fwcountry=5553006e0000000055530000 hits=0/4 phy: 5975.0 MHz [5] (30.0 dBm)
+03:55:06 reg=GB fwcountry=4742006e0000000047420000 hits=2/4 phy: 5975.0 MHz [5] (30.0 dBm)
+03:55:15 reg=DE fwcountry=4445006e0000000044450000 hits=3/4 phy: 5975.0 MHz [5] (30.0 dBm)
+03:55:24 reg=JP fwcountry=4a50006e000000004a500000 hits=4/4 phy: 5975.0 MHz [5] (30.0 dBm)
+03:55:33 reg=CA fwcountry=4341006e0000000043410000 hits=0/4 phy: 5975.0 MHz [5] (30.0 dBm)
+03:55:41 reg=NZ fwcountry=4e5a006e000000004e5a0000 hits=1/4 phy: 5975.0 MHz [5] (30.0 dBm)
+03:55:50 reg=KR fwcountry=4b52006e000000004b520000 hits=4/4 phy: 5975.0 MHz [5] (30.0 dBm)
+03:55:59 reg=AU fwcountry=4155006e0000000041550000 hits=4/4 phy: 5975.0 MHz [5] (30.0 dBm)
+restored country hex: 5553006e0000000055530000 reg=country 00: DFS-UNSET
