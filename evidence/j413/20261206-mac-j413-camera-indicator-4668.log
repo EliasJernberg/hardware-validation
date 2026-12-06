@@ -1,0 +1,197 @@
+# 20261206-j413-camera-indicator-4668: software camera indicator on J413 (M2 Air 13", T8112) with linux#4668
+
+- What: linux#4668 (head 8d5f9dedf897, DT only) gives the J413 internal DCP apple,iomfb-surfaces = <1 1 0 0> plus apple,camera-indicator-surface = <3>, and gives the ISP apple,camera-indicator. Does the 48x48 indicator plane show during a camera stream, and only then, under GNOME and under a wlroots compositor (sway)?
+- How: MAC-J413 guarded DTB-only one-shots (fleet-cadence edge.sh NOKERN=1, trial-guard plus a 30 min dead-man; Stage 1, LocalPolicy, boot volume and saved default untouched). Kernel 7.3.0-f5f6446c0265 unchanged (contains dcp-indicator.c / #4448), live Aura 1.0.0b19, U-Boot 5c0d5fe1, the f5f6446c DTB set with only t8112-j413.dtb (be47729e...) and t8112-j413-fw27.dtb (10b603ac...) from kits/test/20261206-j413-camera-indicator-dtb. Probe camind-probe2.sh records every distinct plane-2 state in /sys/kernel/debug/dri/1/state (about 2.6 ms per sample) around `v4l2-ctl -d /dev/video0 --stream-mmap --stream-count=90 --stream-to=/dev/null`. sway 1.12 runs as user `user` in a logind session on tty4 with GDM stopped (sway-start.sh).
+- Result (run j413-camind4668d is the reference; b and c repeat the GNOME row):
+  - GNOME (gdm/gnome-shell owns plane-0): plane-2 is off before; crtc=crtc-0 at 48x48+2500+12 from +988 ms to +4170 ms (1216/1602 samples) during the 90-frame capture; off after close.
+  - sway (sway owns plane-0): off before; on from +987 ms to +4169 ms (1199/1582 samples); off after.
+  - The indicator fb is kernel-internal, so debugfs prints fb=0 even while it is attached. Run j413-camind4668 (the first run) flagged it as never on because that probe required fb != 0. That was a probe bug.
+  - No "camera indicator" warnings. ISP: "best-effort software camera indicator via the DCP". Trial: GPU smoke 3/3 PASS (glmark2 3423/3494/3464), DCP 2/2, Wi-Fi OK, 0 failed units.
+- Physical visibility on the panel was not checked (no eyes on the Mac). This row shows the software display state only.
+- Restored: plain reboot to the saved default each time; boot_success=1, next_entry empty, Enforcing, 0 failed, boot.bin 415a82e5, gdm active. sway and v4l-utils stay installed on the J413.
+- Used by: MAC-J413, linux#4668, linux#4111, hardware-validation j413 cam-privacy-led. Tainted: no.
+## gnome probe (run d)
+card=/sys/kernel/debug/dri/1
+crtc0: enable=1 active=1 
+BEFORE: crtc=(null) fb=0 crtc-pos=0x0+0+0 
+  +2ms crtc=(null) fb=0 crtc-pos=0x0+0+0 
+  +988ms crtc=crtc-0 fb=0 crtc-pos=48x48+2500+12 
+  +4170ms crtc=(null) fb=0 crtc-pos=48x48+2500+12 
+DURING: samples=1602 plane2_on=1216 cap_rc=0 dur_ms=4184 frames=90
+AFTER: crtc=(null) fb=0 crtc-pos=48x48+2500+12 
+[  309.346050] j413 kernel: apple-isp 22a000000.isp: ch 0: loaded sensor tuning 'apple/isp_1922_02XX.dat' (0xad40 bytes)
+[  309.350746] j413 kernel: apple-isp 22a000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
+## sway probe (run d)
+card=/sys/kernel/debug/dri/1
+crtc0: enable=1 active=1 
+BEFORE: crtc=(null) fb=0 crtc-pos=48x48+2500+12 
+  +2ms crtc=(null) fb=0 crtc-pos=48x48+2500+12 
+  +987ms crtc=crtc-0 fb=0 crtc-pos=48x48+2500+12 
+  +4169ms crtc=(null) fb=0 crtc-pos=48x48+2500+12 
+DURING: samples=1582 plane2_on=1199 cap_rc=0 dur_ms=4182 frames=90
+AFTER: crtc=(null) fb=0 crtc-pos=48x48+2500+12 
+[  332.632216] j413 kernel: apple-isp 22a000000.isp: ch 0: loaded sensor tuning 'apple/isp_1922_02XX.dat' (0xad40 bytes)
+## sway start
+Running as unit: swayrow1.service; invocation ID: 28abacc448a64478a1b553e378ec9417
+SWAY-UP swayrow1
+00:00:00.002 [INFO] [sway/main.c:338] Starting sway version 1.12
+00:00:00.005 [INFO] [wlr] [libseat] [libseat/libseat.c:73] Seat opened with backend 'logind'
+00:00:00.994 [INFO] [wlr] [render/gles2/renderer.c:542] Supported GLES2 extensions: GL_EXT_blend_minmax GL_EXT_multi_draw_arrays GL_EXT_texture_filter_anisotropic GL_EXT_texture_compression_s3tc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_format_BGRA8888 GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth24 GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_mapbuffer GL_OES_rgb8_rgba8 GL_OES_standard_derivatives GL_OES_stencil8 GL_OES_texture_3D GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_vertex_half_float GL_EXT_draw_instanced GL_EXT_texture_sRGB_decode GL_OES_EGL_image GL_OES_depth_texture GL_OES_packed_depth_stencil GL_EXT_texture_type_2_10_10_10_REV GL_NV_conditional_render GL_OES_get_program_binary GL_APPLE_texture_max_level GL_EXT_discard_framebuffer GL_EXT_read_format_bgra GL_EXT_texture_storage GL_NV_pack_subimage GL_NV_texture_barrier GL_EXT_frag_depth GL_NV_fbo_color_attachments GL_OES_EGL_image_external GL_OES_EGL_sync GL_OES_vertex_array_object GL_OES_viewport_array GL_ANGLE_pack_reverse_row_order GL_ANGLE_texture_compression_dxt3 GL_ANGLE_texture_compression_dxt5 GL_EXT_occlusion_query_boolean GL_EXT_robustness GL_EXT_sRGB GL_EXT_shader_texture_lod GL_EXT_texture_rg GL_EXT_unpack_subimage GL_NV_draw_buffers GL_NV_read_buffer GL_NV_read_depth GL_NV_read_depth_stencil GL_NV_read_stencil GL_APPLE_sync GL_EXT_draw_buffers GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_shadow_samplers GL_KHR_debug GL_KHR_robustness GL_KHR_texture_compression_astc_hdr GL_KHR_texture_compression_astc_ldr GL_NV_generate_mipmap_sRGB GL_NV_pixel_buffer_object GL_OES_depth_texture_cube_map GL_OES_required_internalformat GL_OES_surfaceless_context GL_EXT_color_buffer_float GL_EXT_debug_label GL_EXT_sRGB_write_control GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shader_group_vote GL_EXT_shader_implicit_conversions GL_EXT_shader_integer_mix GL_EXT_tessellation_point_size GL_EXT_tessellation_shader GL_ANDROID_extension_pack_es31a GL_EXT_base_instance GL_EXT_compressed_ETC1_RGB8_sub_texture GL_EXT_copy_image GL_EXT_draw_buffers_indexed GL_EXT_draw_elements_base_vertex GL_EXT_gpu_shader5 GL_EXT_multi_draw_indirect GL_EXT_polygon_offset_clamp GL_EXT_primitive_bounding_box GL_EXT_render_snorm GL_EXT_shader_io_blocks GL_EXT_texture_border_clamp GL_EXT_texture_buffer GL_EXT_texture_cube_map_array GL_EXT_texture_norm16 GL_EXT_texture_view GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_KHR_context_flush_control GL_KHR_robust_buffer_access_behavior GL_NV_image_formats GL_NV_shader_noperspective_interpolation GL_OES_copy_image GL_OES_draw_buffers_indexed GL_OES_draw_elements_base_vertex GL_OES_gpu_shader5 GL_OES_primitive_bounding_box GL_OES_sample_shading GL_OES_sample_variables GL_OES_shader_io_blocks GL_OES_shader_multisample_interpolation GL_OES_tessellation_point_size GL_OES_tessellation_shader GL_OES_texture_border_clamp GL_OES_texture_buffer GL_OES_texture_cube_map_array GL_OES_texture_stencil8 GL_OES_texture_storage_multisample_2d_array GL_OES_texture_view GL_EXT_blend_func_extended GL_EXT_buffer_storage GL_EXT_float_blend GL_EXT_geometry_point_size GL_EXT_geometry_shader GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_KHR_no_error GL_KHR_texture_compression_astc_sliced_3d GL_OES_EGL_image_external_essl3 GL_OES_geometry_point_size GL_OES_geometry_shader GL_OES_shader_image_atomic GL_EXT_clear_texture GL_EXT_clip_cull_distance GL_EXT_conservative_depth GL_EXT_disjoint_timer_query GL_EXT_texture_compression_s3tc_srgb GL_MESA_shader_integer_functions GL_EXT_clip_control GL_EXT_color_buffer_half_float GL_EXT_texture_compression_bptc GL_EXT_texture_mirror_clamp_to_edge GL_KHR_parallel_shader_compile GL_EXT_EGL_image_storage GL_EXT_shader_framebuffer_fetch_non_coherent GL_EXT_texture_shadow_lod GL_MESA_framebuffer_flip_y GL_EXT_depth_clamp GL_EXT_texture_query_lod GL_KHR_shader_subgroup GL_MESA_sampler_objects GL_EXT_EGL_image_storage_compression GL_EXT_texture_storage_compression GL_MESA_bgra 
+		allocated by = sway
+## run.log
+dtb apple/t6000-j314s.dtb f4b6a44bf42073a9 (136298) replaces live f4b6a44bf42073a9 (136298) apple,j314s
+dtb apple/t6000-j316s.dtb f49f72004f08b0bb (136306) replaces live f49f72004f08b0bb (136306) apple,j316s
+dtb apple/t6001-j314c.dtb cd71877fbe27fc2b (144671) replaces live cd71877fbe27fc2b (144671) apple,j314c
+dtb apple/t6001-j316c.dtb 1ec97111f6edcf4b (144679) replaces live 1ec97111f6edcf4b (144679) apple,j316c
+dtb apple/t6001-j375c.dtb f4108f3b27b2025f (134887) replaces live f4108f3b27b2025f (134887) apple,j375c
+dtb apple/t6002-j375d.dtb dac5f092dfed925a (222863) replaces live dac5f092dfed925a (222863) apple,j375d
+dtb apple/t6020-j414s.dtb ac8dd1539de1aee2 (135928) replaces live ac8dd1539de1aee2 (135928) apple,j414s
+dtb apple/t6020-j416s.dtb cca995b049e23895 (135775) replaces live cca995b049e23895 (135775) apple,j416s
+dtb apple/t6020-j474s.dtb 29516ffc500336b6 (126863) replaces live 29516ffc500336b6 (126863) apple,j474s
+dtb apple/t6021-j414c.dtb 96cfc1917f18521a (159757) replaces live 96cfc1917f18521a (159757) apple,j414c
+dtb apple/t6021-j416c.dtb 93e700f56bcbf311 (159684) replaces live 93e700f56bcbf311 (159684) apple,j416c
+dtb apple/t6021-j475c.dtb 821b34434c83f684 (144647) replaces live 821b34434c83f684 (144647) apple,j475c
+dtb apple/t6022-j180d.dtb 2393d2b115cf505d (246696) replaces live 2393d2b115cf505d (246696) apple,j180d
+dtb apple/t6022-j475d.dtb 542a3c9f89369248 (237427) replaces live 542a3c9f89369248 (237427) apple,j475d
+dtb apple/t6030-j514s.dtb f84944b9b5d751c9 (120938) replaces live f84944b9b5d751c9 (120938) apple,j514s
+dtb apple/t6030-j516s.dtb ac70f13843a45570 (122673) replaces live ac70f13843a45570 (122673) apple,j516s
+dtb apple/t6031-j514c.dtb c680df5fe49bf3fd (136007) replaces live c680df5fe49bf3fd (136007) apple,j514c
+dtb apple/t6031-j516c.dtb 40a93cbe8870a86b (137888) replaces live 40a93cbe8870a86b (137888) apple,j516c
+dtb apple/t6032-j575d.dtb 1bc3e0b717c1dc0d (187349) replaces live 1bc3e0b717c1dc0d (187349) apple,j575d
+dtb apple/t6034-j514m.dtb ff5c854e7e801496 (135767) replaces live ff5c854e7e801496 (135767) apple,j514m
+dtb apple/t6034-j516m.dtb be201888a98ebd73 (135767) replaces live be201888a98ebd73 (135767) apple,j516m
+dtb apple/t6040-j614s.dtb f744211dc0f625db (201176) replaces live f744211dc0f625db (201176) apple,j614s
+dtb apple/t6040-j616s-tether.dtb 83ded9a56e414fc5 (200196) replaces live 83ded9a56e414fc5 (200196) apple,j616s
+dtb apple/t6040-j616s.dtb 1fbf7345183fa25d (200116) replaces live 1fbf7345183fa25d (200116) apple,j616s
+dtb apple/t6040-j773s.dtb 20c562a213f83e4a (157833) replaces live 20c562a213f83e4a (157833) apple,j773s
+dtb apple/t6041-j575c.dtb 8b0ace4cb3c795f0 (166176) replaces live 8b0ace4cb3c795f0 (166176) apple,j575c
+dtb apple/t6041-j614c.dtb e48034607091855c (165965) replaces live e48034607091855c (165965) apple,j614c
+dtb apple/t6041-j616c.dtb 82ff0e6ae68d3c45 (166508) replaces live 82ff0e6ae68d3c45 (166508) apple,j616c
+dtb apple/t6050-j714c.dtb 980f4e53d49e8dc5 (181299) replaces live 980f4e53d49e8dc5 (181299) apple,j714c
+dtb apple/t6050-j714s.dtb 37d8b60ccb33e4d3 (258053) replaces live 37d8b60ccb33e4d3 (258053) apple,j714s
+dtb apple/t6050-j716c.dtb efdd17df567773d9 (214499) replaces live efdd17df567773d9 (214499) apple,j716c
+dtb apple/t6050-j716s.dtb f29e8148d350ebbd (141632) replaces live f29e8148d350ebbd (141632) apple,j716s
+dtb apple/t6050-j775c.dtb 63ae1daf81c0b419 (130509) replaces live 63ae1daf81c0b419 (130509) apple,j775c
+dtb apple/t6050-j775d.dtb d8b9b2e963ff6ea0 (143957) replaces live d8b9b2e963ff6ea0 (143957) apple,j775d
+dtb apple/t6050-j873s.dtb 1710d643733b56c2 (125240) replaces live 1710d643733b56c2 (125240) apple,j873s
+dtb apple/t6050-k114c.dtb 3cf02270b9593c6e (143590) replaces live 3cf02270b9593c6e (143590) apple,k114c
+dtb apple/t6050-k114s.dtb e73474a746225755 (183565) replaces live e73474a746225755 (183565) apple,k114s
+dtb apple/t6050-k116c.dtb 81685638b201ea81 (142669) replaces live 81685638b201ea81 (142669) apple,k116c
+dtb apple/t6050-k116s.dtb 37942e27a320ebf4 (253112) replaces live 37942e27a320ebf4 (253112) apple,k116s
+dtb apple/t8103-j274.dtb 96b4e4b660055fe1 (94732) replaces live 96b4e4b660055fe1 (94732) apple,j274
+dtb apple/t8103-j293.dtb 141d3124a88f7d42 (98730) replaces live 141d3124a88f7d42 (98730) apple,j293
+dtb apple/t8103-j313.dtb 3974bacc6f4de23e (97359) replaces live 3974bacc6f4de23e (97359) apple,j313
+dtb apple/t8103-j456.dtb 62656d43a69552c3 (96143) replaces live 62656d43a69552c3 (96143) apple,j456
+dtb apple/t8103-j457.dtb a12c08bfa4e188ae (95723) replaces live a12c08bfa4e188ae (95723) apple,j457
+  variant pick t8112-j413-fw27.dtb (diff 3 vs 6)
+dtb apple/t8112-j413-fw27.dtb 10b603acd91b32fd (107739) replaces live 43eea4db69209386 (107477) apple,j413
+  variant pick t8112-j413.dtb (diff 3 vs 6)
+dtb apple/t8112-j413.dtb be47729eed2a7dc5 (107624) replaces live 894c5e9f2be3a29d (107362) apple,j413
+dtb apple/t8112-j415-fw27.dtb bb91e79445d7579b (98712) replaces live bb91e79445d7579b (98712) apple,j415
+dtb apple/t8112-j415.dtb b4be1fec27804ebe (98628) replaces live b4be1fec27804ebe (98628) apple,j415
+dtb apple/t8112-j473.dtb a5c85960acd18e3e (100281) replaces live a5c85960acd18e3e (100281) apple,j473
+dtb apple/t8112-j473.dtb a5c85960acd18e3e (100281) replaces live a5c85960acd18e3e (100281) apple,j473
+dtb apple/t8112-j493-fw27.dtb 524eb74894561a9e (98392) replaces live 524eb74894561a9e (98392) apple,j493
+dtb apple/t8112-j493.dtb c78551f18ffe9b56 (98308) replaces live c78551f18ffe9b56 (98308) apple,j493
+dtb apple/t8122-j433.dtb 347f0d45a229a023 (93974) replaces live 347f0d45a229a023 (93974) apple,j433
+dtb apple/t8122-j434.dtb 5b6ff5d1356eece2 (94002) replaces live 5b6ff5d1356eece2 (94002) apple,j434
+dtb apple/t8122-j504.dtb 89ca1307f540da47 (97034) replaces live 89ca1307f540da47 (97034) apple,j504
+dtb apple/t8122-j613-25g83.dtb 0b91b3bba3fb1583 (101403) replaces live 0b91b3bba3fb1583 (101403) apple,j613
+dtb apple/t8122-j613.dtb a02d50cf8cffcf74 (101042) replaces live a02d50cf8cffcf74 (101042) apple,j613
+dtb apple/t8122-j615-25g83.dtb e3274e20deb21bd3 (101806) replaces live e3274e20deb21bd3 (101806) apple,j615
+dtb apple/t8122-j615.dtb 7ed539d56c8ae019 (101527) replaces live 7ed539d56c8ae019 (101527) apple,j615
+dtb apple/t8132-j604.dtb ecd695b9d58a8831 (127432) replaces live ecd695b9d58a8831 (127432) apple,j604
+dtb apple/t8132-j623.dtb d61f6bd2695a121c (91494) replaces live d61f6bd2695a121c (91494) apple,j623
+dtb apple/t8132-j624.dtb 6bbef1729a761e32 (95850) replaces live 6bbef1729a761e32 (95850) apple,j624
+dtb apple/t8132-j713.dtb 22cbaccaa001e58d (114295) replaces live 22cbaccaa001e58d (114295) apple,j713
+dtb apple/t8132-j715.dtb 3c25b87132026b6c (113704) replaces live 3c25b87132026b6c (113704) apple,j715
+dtb apple/t8132-j773g.dtb 00fffecb695b08ce (98485) replaces live 00fffecb695b08ce (98485) apple,j773g
+dtb apple/t8140-j700.dtb b8d313f5cda1359d (112311) replaces live b8d313f5cda1359d (112311) apple,j700
+dtb apple/t8142-j704.dtb 9411a0348a7f2e1a (76167) replaces live 9411a0348a7f2e1a (76167) apple,j704
+dtb apple/t8142-j813.dtb dd358854dc6f8d80 (95389) replaces live dd358854dc6f8d80 (95389) apple,j813
+dtb apple/t8142-j815.dtb 626d44b9c1692038 (84595) replaces live 626d44b9c1692038 (84595) apple,j815
+dtb apple/t8152-j804.dtb b7931692f4e443ec (17772) replaces live b7931692f4e443ec (17772) apple,j804
+dtb apple/t8152-j833ct.dtb 132848a206ab9c1a (17768) replaces live 132848a206ab9c1a (17768) apple,j833ct
+dtb apple/t8152-j873g.dtb c3f82c0cea07bcb8 (85727) replaces live c3f82c0cea07bcb8 (85727) apple,j873g
+live 415a82e520878af47f7144d0d24c65ca216318a9d97701a73c13d2055eadadcc aura_part 1.0.0b19 (3899392 bytes) live_uboot U-Boot 2026.07-g5c0d5fe1a222
+new_aura 73ee7ade90465ddc66690cc96d4241335e546eb07e9c1792ebf5331c8a663eeb 1.0.0b19 (3899392 bytes)
+new_uboot 34df061ce229c79a U-Boot 2026.07-g5c0d5fe1a222 gz 405053 trailer b''
+candidate 877802b87daea478b5c53d79feb7507cc07500f3d16d7c3db073f08258281642 (13837839 bytes)
+GUARD ON
+ARMED: armed m1n1/edgetry.bin | edgetry.bin 877802b8; m1n1/boot.bin unchanged 415a82e5
+DEADMAN-ARMED 7.3.0-f5f6446c0265-47515862135.1-aurora-edge 30 min (next boot only)
+2026-12-06 14:50:20 j413 trial 877802b8 kern=7.3.0-f5f6446c0265-47515862135.1-aurora-edge: reboot
+2026-12-06 14:51:01 j413 back after 41 s boot_id=f755049b
+trial confirmed for this boot (m1n1/edgetry.bin)
+extended: reboot in 45 min
+2026-12-06 14:51:42 j413 ON THE TRIAL m1n1/edgetry.bin kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+2026-12-06 14:54:44 j413 trial info: 43 feats, stage2=1.0.0b19 failed_units=[] connectors_connected=1 dcp_bound=2/2 handoff_errors=0 wifi_state=connected wifi_ping=ok typec_ports=3 ane_accel=accel0, 
+2026-12-06 14:55:21 j413 trial gpu: GPU-SMOKE PASS glmark2=3423 renderer=Apple M2 (G14G B0) GPU-SMOKE PASS glmark2=3494 renderer=Apple M2 (G14G B0) GPU-SMOKE PASS glmark2=3464 renderer=Apple M2 (G14G B0) 
+2026-12-06 14:55:21 j413 trial s2idle: SKIPPED (indicator row)
+2026-12-06 14:55:22 j413 trial rows done; diff vs AURA-B18-ROWS baseline:
+> FEAT stage2=1.0.0b19
+> FEAT trial=m1n1/edgetry.bin
+> FEAT mesa=package mesa-vulkan-drivers is not installed
+> FEAT enforce=Enforcing
+> FEAT failed_units=[]
+> FEAT system=running
+> FEAT aurora_sep=active/success
+> FEAT conn.eDP-1=connected/enabled/2560x1664
+> FEAT connectors_connected=1
+> FEAT drm_drivers=apple-drm,aurora,
+> FEAT dcp_bound=2/2
+> FEAT backlight=apple-panel-bl,
+> FEAT simpledrm_active=0
+> FEAT handoff_errors=0
+> FEAT gdm=active
+> FEAT gnome_shell_running=yes
+> FEAT gnome_shell_cpu=0
+> FEAT input_keyboard="Apple MTP keyboard";
+> FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";
+> FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+> FEAT wifi_state=connected
+> FEAT wifi_driver=brcmfmac
+> FEAT wifi_ping=ok
+> FEAT bt=1
+> FEAT typec_ports=3
+> FEAT typec_partners=1
+> FEAT usb_hosts=0
+> FEAT usb_devices_nonroot=0
+> FEAT tb_domains=0
+> FEAT gpu_render_driver=aurora,
+> FEAT vulkan_device=Apple M2 (G14G B0)
+> FEAT gpu_kernel_errors=0
+> FEAT ane_accel=accel0,
+> FEAT ane_kernel_errors=0
+> FEAT video_nodes=10
+> FEAT sound_cards=4
+> FEAT sgv2=speakerguardd-v2-seat.path,speakerguardd-v2.service,
+> FEAT speakersafetyd=inactive
+> FEAT hwmon=12
+> FEAT cpus_online=0-7
+> FEAT kerr_count=2
+> FEAT oops=0
+> FEAT dart_faults=0
+CLEAN: marker none m1n1/boot.bin 415a82e5
+GUARD OFF
+dead-man timer off for this boot
+disarmed
+2026-12-06 14:56:23 j413 restore: production reboot
+2026-12-06 14:57:04 j413 back after 41 s boot_id=ad6eb306
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge stage2=1.0.0b19 trial=none
+saved_entry=94373803a51445d0ac819938bea1778a-7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+boot_success=1
+next_entry=
+selinux=Enforcing failed=0
+marker=none
+img=m1n1/boot.bin=415a82e520878af4
+## final
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+1.0.0b19
+boot_success=1
+next_entry=
+Enforcing
+0
+notry
+415a82e520878af4
+active
