@@ -1,0 +1,5 @@
+j316s M1 Pro, kernel 7.3.0-f5f6446c0265, 2026-12-06 16:1x
+new lab account user (wheel) created by ORCH5 at Ryan's request; password re-arm via PAM system-auth -> Success (apple_sep: lockout record loaded after the first password: Restored)
+fprintd-enroll right-index-finger user -> enroll-completed (9 stages)
+fprintd-verify -> verify-match (Ryan touched)
+note: the post-boot re-arm is per account (ryan's fingers still need ryan's password)
