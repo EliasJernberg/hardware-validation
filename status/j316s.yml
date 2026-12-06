@@ -116,8 +116,8 @@ features:
   display:
     by: RyanTheTide
     date: '2026-12-06'
-    note: lab unit's internal panel is physically broken (hardware damage, not a driver
-      result); needs another J316s
+    note: 'needs the internal panel: this lab unit''s panel is physically broken (everything
+      else on it is testable); test on another J316s'
     state: untested
   display-audio:
     aura: 1.0.0b19
