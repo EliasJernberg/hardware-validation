@@ -200,10 +200,13 @@ features:
     note: /dev/cec0 registered (apple-dcp adapter); needs an HDMI-CEC TV
     state: untested
   hdmi-hfr:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: needs an HDMI 2.1 48 Gbps monitor (8K60 / 4K240) on the HDMI port
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-hdmi.log
+    kernel: f5f6446c0265
+    note: TV's highest refresh rates offered in GNOME Displays (Ryan)
+    state: working
   hdmi-out:
     aura: 1.0.0b19
     by: RyanTheTide
