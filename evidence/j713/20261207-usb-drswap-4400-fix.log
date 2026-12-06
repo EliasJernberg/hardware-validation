@@ -1,0 +1,133 @@
+# J713 (MacBook Air 13-inch M4, T8132) USB-C DR_SWAP (#4400) capture and DT fix verification
+# Date: 2026-12-07
+
+========================================================================
+PART 1: BEFORE FIX (saved default 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+Dual-role partner J413 port1 (0-0038) <-> J713 port2 (1-0a, apple,t8132-sn201202x)
+Proves SWDF stays stuck in CMD1 (0x53574446) for >2 min and wedges PR_SWAP (-EBUSY).
+========================================================================
+=== 0. J413 BEFORE ===
+J413 port0 (0-003a): data=[device] pwr=[sink] op=default
+J413 port1 (0-0038): data=[host] device pwr=[source] sink op=usb_power_delivery
+J413 port2 (0-003f): data=host [device] pwr=source [sink] op=default
+J713 UNAME= 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+J713 port0 (1-08): data=[device] pwr=[sink] op=usb_power_delivery partner=True
+J713 port1 (1-0c): data=host [device] pwr=source [sink] op=default partner=False
+J713 port2 (1-0a): data=host [device] pwr=source [sink] op=usb_power_delivery partner=True
+
+=== SWAP 1-0a (/sys/class/typec/port2) -> host ===
+BEFORE data_role=host [device] power_role=source [sink] {'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': '0db60010', 'PWR': '5f0e', 'DATA_ST': '91000090'}
++  1.004s {'MODE': 'APP /41505020', 'CMD1': 'SWDF/53574446', 'DATA1': '0000000000000000', 'STATUS': '0db60010', 'PWR': '5f0e', 'DATA_ST': '91000090'} write: errno 16 Device or resource busy
+WRITE {'rc': 'errno 16 Device or resource busy', 'dt': 1.002}
+AFTER data_role=host [device] power_role=source [sink] {'MODE': 'APP /41505020', 'CMD1': 'SWDF/53574446', 'DATA1': '0000000000000000', 'STATUS': '0db60010', 'PWR': '5f0e', 'DATA_ST': '91000090'}
+=== J713 DMESG TIPD/DWC3/XHCI ===
+[    0.046004] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.052485] /soc/dcp@48ae00000/typec-routes/route@1: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@a/connector
+[    0.052488] /soc/spmi@388908000/usb-pd@a/connector: Fixed dependency cycle(s) with /soc/dcp@48ae00000/typec-routes/route@1
+[    0.052491] /soc/dcp@286e00000/typec-routes/route@1: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@a/connector
+[    0.052493] /soc/spmi@388908000/usb-pd@a/connector: Fixed dependency cycle(s) with /soc/dcp@286e00000/typec-routes/route@1
+[    0.052508] /soc/dcp@48ae00000/typec-routes/route@0: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@c/connector
+[    0.052511] /soc/spmi@388908000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/dcp@48ae00000/typec-routes/route@0
+[    0.052513] /soc/dcp@286e00000/typec-routes/route@0: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@c/connector
+[    0.052516] /soc/spmi@388908000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/dcp@286e00000/typec-routes/route@0
+[    0.137081] watchdog: NMI not fully supported
+[    0.137082] watchdog: Hard watchdog permanently disabled
+[    0.515422] systemd[1]: Using hardware watchdog /dev/watchdog0: 'Apple SoC Watchdog', version 0.
+[    0.515434] systemd[1]: Watchdog running with a hardware timeout of 1min.
+[    2.240355] aurora-g16 302600000.gpu: G16: 27.2 host block published, scratch 0xcba2d7dc
+[    3.067535] systemd[1]: Using hardware watchdog /dev/watchdog0: 'Apple SoC Watchdog', version 0.
+[    3.067549] systemd[1]: Watchdog running with a hardware timeout of 1min.
+[    3.126341] dwc3-apple 40a280000.usb: No USB3 device PHY: gadget at high speed
+[    3.126351] phy-apple-atc 40aa90000.phy: USB device role: no SuperSpeed device mode, using USB2
+[    3.454323] systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    3.454387] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    4.975348] ane_t6021 500000000.ane: H16 DAPF records matching 0 5
+[    4.975479] ane_t6021 500000000.ane: H16 DAPF records matching 0 5
+[    4.986548] ane_t6021 500000000.ane: H16 scratch 3 cleared 0 0
+[   10.627754] apple_sep 3aa600000.sep: sbio: identity count 0 before the cold-match preparation
+[   10.655419] apple_sep 3aa600000.sep: scrd: cold-match credential established true (1 live)
+[   10.655425] apple_sep 3aa600000.sep: sbio: pre-restore special unlock true, SCRD match context true
+[   10.661597] apple_sep 3aa600000.sep: sbio: cold-match preparation true, component restore true
+[   10.675694] apple_sep 3aa600000.sep: scrd: cold-match credential established true (2 live)
+[   10.857825] apple_sep 3aa600000.sep: sbio: protected unlock for user 1000: set=enabled, effective=enabled, admits an unlock match true
+[   10.873340] apple_sep 3aa600000.sep: scrd: cold-match credential established true (3 live)
+=== J413 AFTER ===
+J413 port0 (0-003a): data=[device] pwr=[sink] op=default
+J413 port1 (0-0038): data=[host] device pwr=[source] sink op=usb_power_delivery
+J413 port2 (0-003f): data=host [device] pwr=source [sink] op=default
+[ 3209.619520] xhci-hcd xhci-hcd.8.auto: remove, state 4
+[ 3209.622246] xhci-hcd xhci-hcd.8.auto: USB bus 1 deregistered
+[ 3209.630804] xhci-hcd xhci-hcd.8.auto: xHCI Host Controller
+[ 3209.630892] xhci-hcd xhci-hcd.8.auto: new USB bus registered, assigned bus number 1
+[ 3209.631088] xhci-hcd xhci-hcd.8.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+[ 3209.631106] xhci-hcd xhci-hcd.8.auto: irq 127, io mem 0x382280000
+[ 3209.631231] xhci-hcd xhci-hcd.8.auto: xHCI Host Controller
+[ 3209.631275] xhci-hcd xhci-hcd.8.auto: new USB bus registered, assigned bus number 2
+[ 3209.631802] xhci-hcd xhci-hcd.8.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[ 3209.631875] usb usb1: Product: xHCI Host Controller
+[ 3209.631877] usb usb1: Manufacturer: Linux 7.3.0-f5f6446c0265-47515862135.1-aurora-edge xhci-hcd
+[ 3209.631879] usb usb1: SerialNumber: xhci-hcd.8.auto
+[ 3209.632412] usb usb2: Product: xHCI Host Controller
+[ 3209.632414] usb usb2: Manufacturer: Linux 7.3.0-f5f6446c0265-47515862135.1-aurora-edge xhci-hcd
+[ 3209.632416] usb usb2: SerialNumber: xhci-hcd.8.auto
+LATER 1-0a MODE=41505020 (b'APP ')
+LATER 1-0a CMD1=53574446 (b'SWDF')
+LATER 1-0a DATA1=0000000000000000 (b'\x00\x00\x00\x00\x00\x00\x00\x00')
+LATER 1-0a STATUS=0db60010 (b'\r\xb6\x00\x10')
+LATER 1-0a PWR=5f0e (b'_\x0e')
+LATER 1-0a DATA_ST=91000090 (b'\x91\x00\x00\x90')
+data_role: host [device]
+power_role: source [sink]
+PR_SWAP: errno 16 Device or resource busy
+total 0
+drwxr-xr-x. 2 root root 0 Dec  6 22:20 .
+drwxr-xr-x. 5 root root 0 Dec  6 22:20 ..
+-rw-------. 1 root root 0 Dec  6 22:20 command
+-r--------. 1 root root 0 Dec  6 22:20 regs
+--w-------. 1 root root 0 Dec  6 22:20 replug
+
+========================================================================
+PART 2: AFTER FIX (commit 27e84f0665ff, t8132-j713.dtb bb6a5238038a706c,
+kernel 7.3.0-5afe919c8cc7-47676140564.1-aurora-edge, Aura dev-fd476e2940db,
+Stage 2 candidate 9e879e147abd, default cmdline, SELinux Enforcing)
+Proves immediate -EOPNOTSUPP (0.02 ms), CMD1=00000000, LOCK(0000) OK, s2idle PASS.
+========================================================================
+=== SYSTEM ===
+UNAME: 7.3.0-5afe919c8cc7-47676140564.1-aurora-edge
+CMDLINE: BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-5afe919c8cc7-47676140564.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60
+TAINTED: 4
+
+=== DT PROPERTIES ===
+/proc/device-tree/soc/spmi@388908000/usb-pd@8: compat=apple,t8132-sn201202x,apple,sn201202x apple,no-data-role-swap=False
+/proc/device-tree/soc/spmi@388908000/usb-pd@a: compat=apple,t8132-sn201202x,apple,sn201202x apple,no-data-role-swap=True
+/proc/device-tree/soc/spmi@388908000/usb-pd@c: compat=apple,t8132-sn201202x,apple,sn201202x apple,no-data-role-swap=True
+
+=== PORTS (BEFORE) ===
+port0 (1-08): data=[device] pwr=[sink] op=usb_power_delivery partner=True regs={'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': '8d968c10', 'PWR': '0f0f', 'DATA_ST': '00000000'}
+port1 (1-0a): data=[host] device pwr=[source] sink op=usb_power_delivery partner=True regs={'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': 'ed828210', 'PWR': '0d0f', 'DATA_ST': '11000090'}
+port2 (1-0c): data=host [device] pwr=source [sink] op=default partner=False regs={'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': '00000010', 'PWR': '0000', 'DATA_ST': '00000000'}
+
+=== DR_SWAP TESTS (unbuffered os.write) ===
+DR_SWAP 1-0a (port1) -> host: errno 95 Operation not supported (0.02 ms) CMD1=00000000 STATUS=ed828210
+DR_SWAP 1-0a (port1) -> device: errno 95 Operation not supported (0.02 ms) CMD1=00000000 STATUS=ed828210
+DR_SWAP 1-0c (port2) -> host: errno 95 Operation not supported (0.02 ms) CMD1=00000000 STATUS=00000010
+DR_SWAP 1-0c (port2) -> device: errno 95 Operation not supported (0.02 ms) CMD1=00000000 STATUS=00000010
+
+=== POST-DR_SWAP MAILBOX HEALTH TEST (LOCK 0000 on 1-0a & 1-0c, non-disruptive to partner) ===
+LOCK(0000) 1-0a: ok (21.24 ms) resp=0000000000000000 CMD1=00000000 STATUS=ed828210
+LOCK(0000) 1-0c: ok (15.19 ms) resp=0000000000000000 CMD1=00000000 STATUS=00000010
+
+=== S2IDLE TEST (PMU RTC) ===
+PMU RTC: rtc1
+RTCWAKE rc: 0 rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sun Dec  6 22:44:52 2026 
+
+=== PORTS (POST-S2IDLE) ===
+port0 (1-08): data=[device] pwr=[sink] op=usb_power_delivery partner=True regs={'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': '8d968c10', 'PWR': '0f0f', 'DATA_ST': '00000000'}
+port1 (1-0a): data=[host] device pwr=[source] sink op=usb_power_delivery partner=True regs={'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': 'ed828210', 'PWR': '0d0f', 'DATA_ST': '11000090'}
+port2 (1-0c): data=host [device] pwr=source [sink] op=default partner=False regs={'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': '00000010', 'PWR': '0000', 'DATA_ST': '00000000'}
+
+=== DMESG CHECK ===
+BAD_COUNT=0
+TIPD_LINES=0
+TAINTED_POST: 4
