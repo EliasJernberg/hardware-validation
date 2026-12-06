@@ -57,7 +57,7 @@
 | Wired Ethernet (1 / 2.5 / 10 GbE) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Hardware AES crypto engine (apple-aes) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/4659) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-m2-cpu-perf-memory-163655.txt) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558809) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003649) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -69,5 +69,6 @@
 - ⚠️ **j473** Headphone jack: plays and detects, but mono, no auto-switch, inline buttons dead (#4678) (https://github.com/aurora-silicon/linux/issues/4678)
 - ⚠️ **j473** Power profiles (low power / balanced / performance, macOS-like budgets): Stub 27.2. Signed Fedora ppd .aurora1 and power-budget -10: all three desktop profiles reach apple-clpc; Power Saver lowers E/P ceilings to 2004000/1968000 kHz. GPU PP1b 2160p fill medians: Balanced 8.654 W, Power Saver 8.650 W, Balanced 8.699 W. T8112 GPU cap absent from DT. Balanced restored. (https://github.com/aurora-silicon/linux/issues/4383)
 - ❌ **j473** Deep sleep (SoC off) + wake: Stub 27.2. Prior diagnostic one-shot at 866a4a28 (1675a623 plus PMU trace notes, deep enabled in its own DTB) reaches the end of the commit, never wakes, and resets on WD2. Saved nightly continues to use s2idle. (https://github.com/aurora-silicon/linux/issues/4226)
+- ⚠️ **j473** NFC (Stockholm, Apple Pay controller on SPMI): Stub 27.2. Live ADT: Stockholm (nfccModel 0xd2) at USID 8 on aop-spmi1, IRQs 176-182, VEN gP0f. Saved/Edge kernels: node uses the driver-less apple,spmi-nfc binding (unbound). linux#4659 head f85a227b one-shot: apple-stockholm binds 3-08 (follower ID 0x18 = 0x10|USID, IRQ base accepted), but the NCI identity read times out (-110) and VEN is parked off; no nfc device yet. (https://github.com/aurora-silicon/linux/pull/4659)
 - ❌ **j773g** Deep sleep (SoC off) + wake: refused on main: no ANS PCIe windows (#4007), no display-power on dcpext0/1 (https://github.com/aurora-silicon/linux/pull/4007)
 
