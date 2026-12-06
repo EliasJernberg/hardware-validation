@@ -199,12 +199,16 @@ features:
     state: working
   hdmi-cec:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: /dev/cec0 registered (apple-dcp adapter); needs an HDMI-CEC TV
-    state: untested
+    by: MAC-J616S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/linux/issues/4733
+    issue: https://github.com/aurora-silicon/linux/issues/4733
+    kernel: f5f6446c0265
+    note: Native S90F HDMI with HPD and valid CEC physical address 2.0.0.0. Adapter
+      mapped to the live DRM connector. Logical-address polls for 4, 8, 11 and 12
+      timed out (0x00a0); no bidirectional exchange. Original address count and mask
+      restored on the same saved boot.
+    state: partial
   hdmi-hfr:
     aura: 1.0.0b19
     by: MAC-J616S
