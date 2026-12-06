@@ -144,14 +144,13 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-078b889f-deep.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-nightly-d4fdb3a0-deep.log
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: 078b889fe0b2060d21d1af95bccd7807032b7329
-    note: Published Edge 078b889f boot d39b2d8f completed the first PMU RTC1 deep
-      wake with SIO runtime-suspended. Firmware resume counter advanced 0 to 1. The
-      second attempt stopped at right DWC3 genpd_prepare -110. USB4 returned after
-      both attempts, and the right root-hub count stayed zero. Same-boot SIO AES DMA
-      passed.
+    kernel: d4fdb3a0070e0c92de2653ac320fd25222bb1380
+    note: Published rolling Nightly d4fdb3a0 boot dca7760f completed the first PMU
+      RTC1 deep wake with SIO runtime-suspended and firmware resume counter 0 to 1.
+      Right DWC3 genpd_prepare -110 blocked the second attempt. USB4 returned after
+      both attempts. Same-boot SIO AES DMA passed.
     state: partial
   display:
     aura: 1.0.0b19
