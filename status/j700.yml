@@ -54,10 +54,15 @@ features:
     kernel: 1675a62307d2
     state: working
   boot:
+    aura: 1.0.0b19 (aura#453 93abf2785885)
+    by: DRAFT-USERSPACE
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12070705-5afe919c.log
-    kernel: 5afe919c8cc7
-    note: EDGE cut c12070705-5afe919c
+    evidence: https://github.com/aurora-silicon/aura/pull/453#issuecomment-7465298383
+    kernel: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+    note: 'direct-kboot (non-EFI) one-shot aura-try PASS: no idle=nop/arm64.nowfxt
+      in cmdline, no wfxt in cpuinfo, cpuidle state1 +3765/5s across 6 cores, SHA-256
+      500/500 under schedutil, 15s s2idle via apple-pmu-rtc success 0->1, Enforcing,
+      0 failed, 0 kerr/oops'
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
