@@ -232,12 +232,11 @@ features:
   magsafe:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'MagSafe port (TPS 1-08) has no partner: the Air charges from the TBT5 dock
-      on USB-C Left-back. Needs the MagSafe cable (hands) for charge + LED'
-    state: untested
+    date: '2026-12-06'
+    evidence: evidence/j615/20261206-magsafe.log
+    kernel: f5f6446c0265
+    note: MagSafe detected (psy 1-08), unplug/replug tracked, powers the machine (Ryan)
+    state: working
   mic-lid-disconnect:
     by: RyanTheTide
     date: '2026-12-05'
