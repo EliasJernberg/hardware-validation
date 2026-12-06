@@ -43,7 +43,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | SMC battery + charging (incl. charge limit) (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700) | `battery` | 1/6 | 1/7 | 4/9 | 2/7 | 2/11 | 0/1 | 1/1 |  |
 | MagSafe 3 charging + charge LED (amber/green) (only j316s, j314s, j314c, j316c, j413, j415, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804) | `magsafe` | 1/4 | 1/6 | 0/9 | 2/7 | 0/11 | 0/1 |  |  |
 | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | `usb-pd` | 1/11 | 2/12 | 1/12 | 2/12 | 1/14 | 0/3 | 1/1 |  |
-| Power profiles (low power / balanced / performance, macOS-like budgets) | `power-profiles` | 2/11 | 0/12 | 2/12 | 2/12 | 3/14 | 0/3 | 1/1 |  |
+| Power profiles (low power / balanced / performance, macOS-like budgets) | `power-profiles` | 2/11 | 0/12 | 3/12 | 2/12 | 3/14 | 0/3 | 1/1 |  |
 | CPU frequency scaling (all clusters reach max, idle down) | `cpufreq` | 2/11 | 2/12 | 4/12 | 2/12 | 3/14 | 0/3 | 1/1 |  |
 | CPU idle states (deep idle, residency) | `cpuidle` | 1/11 | 2/12 | 4/12 | 2/12 | 2/14 | 0/3 | 1/1 |  |
 | CPU performance counters (perf on every core type) | `perf-pmu` | 1/11 | 2/12 | 3/12 | 1/12 | 3/14 | 0/3 | 1/1 |  |
@@ -58,7 +58,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | `video` | 1/11 | 2/12 | 3/12 | 2/12 | 3/14 | 0/3 | 1/1 |  |
 | AV1 hardware decode (M3 / A18 Pro and later) (only j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `av1` |  |  | 4/12 | 2/12 | 3/14 | 0/3 | 1/1 |  |
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | `video-enc` | 1/11 | 2/12 | 1/12 | 0/12 | 2/14 | 0/3 | 1/1 |  |
-| JPEG encode + decode (hardware) | `jpeg` | 1/11 | 2/12 | 0/12 | 2/12 | 1/14 | 0/3 | 1/1 |  |
+| JPEG encode + decode (hardware) | `jpeg` | 1/11 | 2/12 | 1/12 | 2/12 | 1/14 | 0/3 | 1/1 |  |
 | ProRes encode + decode (hardware) (only j316s, j314s, j314c, j316c, j375c, j375d, j413, j473, j415, j493, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `prores` | 1/6 | 2/12 | 3/12 | 1/12 | 2/14 | 0/3 | 1/1 |  |
 | Hardware scaler / colour converter (M2M) | `scaler` | 1/11 | 2/12 | 4/12 | 2/12 | 3/14 | 0/3 | 1/1 |  |
 | USB-C data, USB4/Thunderbolt | `usb` | 1/11 | 1/12 | 2/12 | 1/12 | 3/14 | 0/3 | 1/1 |  |
