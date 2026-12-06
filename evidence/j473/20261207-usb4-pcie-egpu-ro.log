@@ -1,0 +1,45 @@
+j473 (M2 mini) usb4-pcie, read-only, 2026-12-07 00:33 AEDT, by MAC-J473, saved default 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, aura 1.0.0b19. EG02 (Intel TBT5 router) + GTX 1080 hot-plugged by Ryan 23:15; no reboot.
+== 2026-12-06T13:33:46Z 7.3.0-f5f6446c0265-47515862135.1-aurora-edge 1.0.0b19
+== thunderbolt devices
+0-0: Apple Inc. iOS gen=4 authorized=1 rx=/ tx=/
+0-1: Linux mbp gen= authorized= rx=20.0 Gb/s/2 tx=20.0 Gb/s/2
+1-0: Apple Inc. iOS gen=4 authorized=1 rx=/ tx=/
+1-1: Intel TBT5 gen=4 authorized=1 rx=20.0 Gb/s/2 tx=20.0 Gb/s/2
+== pci tree
+-[0000:00]-+-00.0-[01]--+-00.0  Broadcom Inc. and subsidiaries BCM4388 802.11ax Dual Band Wireless LAN Controller
+           |            \-00.1  Broadcom Inc. and subsidiaries BCM4388 Bluetooth Controller
+           +-01.0-[02]----00.0  ASMedia Technology Inc. ASM2142/ASM3142 USB 3.1 Host Controller
+           \-02.0-[03]----00.0  Broadcom Inc. and subsidiaries NetXtreme BCM57762 Gigabit Ethernet PCIe
+-[0001:00]---00.0-[01-06]----00.0-[02-06]--+-00.0-[03]--+-00.0  NVIDIA Corporation GP104 [GeForce GTX 1080]
+                                           |            \-00.1  NVIDIA Corporation GP104 High Definition Audio Controller
+                                           +-01.0-[04]--
+                                           +-02.0-[05]--
+                                           \-03.0-[06]--
+== gpu pci
+0001:03:00.0 VGA compatible controller [0300]: NVIDIA Corporation GP104 [GeForce GTX 1080] [10de:1b80] (rev a1)
+	Subsystem: NVIDIA Corporation Device [10de:119e]
+	Kernel driver in use: nouveau
+	Kernel modules: nouveau
+0001:03:00.1 Audio device [0403]: NVIDIA Corporation GP104 High Definition Audio Controller [10de:10f0] (rev a1)
+	Subsystem: NVIDIA Corporation Device [10de:119e]
+	Kernel driver in use: snd_hda_intel
+	Kernel modules: snd_hda_intel
+0001:03:00.0 link: 2.5 GT/s PCIe x4
+== drm connectors
+card1-HDMI-A-1 driver=apple-drm enabled=disabled mode=1920x1080
+card2-DP-4 driver=nouveau enabled=enabled mode=2560x1440
+card2-HDMI-A-2 driver=nouveau enabled=enabled mode=1920x1080
+== vulkan
+	apiVersion         = 1.3.363
+	deviceName         = NVIDIA GeForce GTX 1080 (NVK GP104)
+	driverName         = NVK
+	apiVersion         = 1.4.363
+	deviceName         = Apple M2 (G14G B0)
+	driverName         = Borealis
+== kernel errors (nouveau/thunderbolt/pci)
+2
+Dec 06 12:15:10 m2-mm kernel: pcieport 0001:02:00.0: of_irq_parse_pci: failed with rc=-22
+Dec 06 12:15:10 m2-mm kernel: nouveau 0001:03:00.0: of_irq_parse_pci: failed with rc=-22
+== state
+Enforcing
+0
