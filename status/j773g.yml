@@ -48,13 +48,13 @@ features:
       8 s scan sees 7 devices; pairing not exercised'
     state: working
   boot:
-    aura: 1.0.0b19
+    aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: 27.2 stub (mBoot-20457.41.3); linux@main 6bd9159642f6 boots to plasmalogin
-      seat0 Wayland session, 0 failed units
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log
+    kernel: 5afe919c8cc7
+    note: 27.2 stub (mBoot-20457.41.3); linux@main 5afe919c8cc7 boots cleanly with
+      matching 1.5 MiB initramfs, DP-3 connected/enabled, 60s HW watchdog armed
     state: working
   cpu-info:
     aura: 1.0.0b19
@@ -66,13 +66,14 @@ features:
       MHz, E policy1 (1-6) 900-2892 MHz'
     state: working
   cpufreq:
-    aura: 1.0.0b19
+    aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: every cluster reaches 100% of cpuinfo_max under 1-core load and idles down
-      (P policy0 912-4464 MHz, E policy1 900-2892 MHz)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log
+    kernel: 5afe919c8cc7
+    note: 'linux@main 5afe919c8cc7 (incl. #4880): both P (0,7-9) and E (1-6) clusters
+      run lazy DVFS + idle parking pre- and post-deep-sleep (parks 1032 P / 191 E,
+      failed 0 enabled 1)'
     state: working
   cpuidle:
     aura: 1.0.0b19
@@ -93,14 +94,14 @@ features:
       BIT-EXACT vs CPU aes-ce, decrypt roundtrip OK; ecb/cbc/ctr selftests passed'
     state: working
   deep-sleep:
-    aura: 1.0.0b19
+    aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: '3/3 consecutive SoC-off deep-sleep cycles (rtcwake -d rtc1 -m mem -s 20,
-      wake source NUB.SPMI0.SW3, PMGR + AON PMGR off at wake): same boot, DP-3 connected/enabled,
-      gpubench-vk PASS (0 faults), 8 MiB NVMe flush+readback MATCH after every cycle'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log
+    kernel: 5afe919c8cc7
+    note: 'SoC-off deep sleep (rtcwake -d rtc1 -m mem -s 10) on linux@main 5afe919c8cc7:
+      same boot, suspend_stats 2/0, GPU FW back in 5775 us, DP-3 connected/enabled,
+      cpufreq idle parking active post-wake'
     state: working
   display-audio:
     aura: 1.0.0b19-g06c581d1
@@ -218,12 +219,13 @@ features:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-prores-avd.log
-    kernel: 5b572f4c6a52
-    note: 'apple-prores 281000000.video-codec (id 0x40008) with local /usr/lib/firmware/apple/prores-t8132-init.bin
-      (2560 B, APRI v1): 7/7 HW encode (/dev/video15: 1080p p0-p3 1955-2334 FPS, p4-p5
-      1600-1666 FPS, 4K p3 554.3 FPS) + 7/7 HW decode (/dev/video16: 65.45-75.02 dB
-      PSNR vs sw), 0 ProRes/DART errors'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log
+    kernel: 5afe919c8cc7
+    note: apple-prores 281000000.video-codec (id 0x40008) cold-boot auto-binds local
+      /usr/lib/firmware/apple/prores-t8132-init.bin (2560 B, APRI v1) on linux@main
+      5afe919c8cc7; 7/7 HW encode (1080p p0-p3 1955-2334 FPS, p4-p5 1600-1666 FPS,
+      4K p3 554.3 FPS) + 7/7 HW decode (65.45-75.02 dB PSNR vs sw), 0 ProRes/DART
+      errors
     state: working
   reboot:
     aura: 1.0.0b19
@@ -235,13 +237,13 @@ features:
       armed and verified (1 min timeout); power-off not exercised
     state: working
   s2idle:
-    aura: 1.0.0b19
+    aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: s2idle entry + wake (WoL magic packet) on linux@main 6bd9159642f6, DP-3
-      + GPU + NVMe healthy
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log
+    kernel: 5afe919c8cc7
+    note: s2idle entry + rtc1 wake (rtcwake -d rtc1 -m freeze -s 8) on linux@main
+      5afe919c8cc7, suspend_stats 1/0, DP-3 + USB + cpufreq parking healthy
     state: working
   scaler:
     aura: 1.0.0b19
@@ -323,11 +325,10 @@ features:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log
-    kernel: 5b572f4c6a52
-    note: 'VA-API libva-v4l2-request-avd on /dev/video14 (avd): H.264, HEVC, and VP9
-      60/60 frames BIT-EXACT vs sw ref; linux@main 5b572f4c6a52 (#4772) also advertises
-      AX12 (Apple Interchange 8-bit 4:2:0) zero-copy capture format alongside NV12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log
+    kernel: 5afe919c8cc7
+    note: 'VA-API libva-v4l2-request-avd (/dev/video12 avd): H.264, HEVC, and VP9
+      60/60 frames (20,736,000 B NV12) BIT-EXACT vs FFmpeg sw ref; 0 AVD/DART errors'
     state: working
   video-enc:
     aura: 1.0.0b19

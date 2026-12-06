@@ -1,0 +1,35 @@
+# J773g (Apple M4 Mac mini, T8132 / G16G B0) — Pass 8 Kernel + Media Verification
+Date: 2026-12-06
+Host: minihw (10.55.0.5, Mac mini J773g, Apple M4 T8132)
+Kernel: linux@main 5afe919c8cc7d (+ linux#2683 232eea4c2f2e trial, 7.3.0-j773g-pass8+)
+Aura: 1.0.0b19-g06c581d1
+Boot ID: d5a60688-0c72-40c6-933f-205d2a375603
+By: DjDeveloperr
+
+## 1. Boot & Watchdog
+- linux@main 5afe919c8cc7d boots cleanly with matching 1.5 MiB initramfs, DP-3 connected/enabled, RuntimeWatchdogSec=60s armed on /dev/watchdog0.
+
+## 2. cpufreq (linux#4880 merged in 5afe919c8cc7d)
+- /sys/kernel/debug/apple-cpufreq/park active on both clusters pre- and post-deep-sleep:
+  - Pre-sleep:       cpus 0,7-9 parks 889->898 restores 658->665 failed 0 enabled 1; cpus 1-6 parks 138 restores 138 failed 0 enabled 1
+  - Post-deep-sleep: cpus 0,7-9 parks 1022->1032 restores 777->784 failed 0 enabled 1; cpus 1-6 parks 186->191 restores 186->191 failed 0 enabled 1
+
+## 3. Guarded s2idle & SoC-off deep sleep (rtcwake -d rtc1)
+- rtcwake -d rtc1 -m freeze -s 8: suspend_stats success=1 fail=0
+- rtcwake -d rtc1 -m mem -s 10:   suspend_stats success=2 fail=0, same boot_id d5a60688-0c72-40c6-933f-205d2a375603, GPU firmware back in 5775 us, DP-3 connected/enabled, zero DART/xHCI/ATC errors.
+
+## 4. Apple ProRes cold-boot auto-bind + 7/7 HW encode/decode
+- Cold-boot dmesg on 5afe919c8cc7d:
+  [    2.397204] apple-prores 281000000.video-codec: initialization rows from apple/prores-t8132-init.bin
+  [    2.402073] apple-prores 281000000.video-codec: ProRes codec, id 0x40008
+  video10: apple-prores, video11: apple-prores-decode
+- Full 7/7 HW encode + 7/7 HW decode receipt in 20261206-pass8-prores-avd.log (1080p p0-p3 1955-2334 FPS, p4-p5 1600-1666 FPS, 4K p3 554.3 FPS, PSNR 65.45-75.02 dB, 0 errors).
+
+## 5. AVD VA-API Bit-Exact Decode
+- H.264, HEVC, VP9 (640x360 @ 30fps, 60 frames, NV12 20,736,000 B): 3/3 BIT-EXACT vs FFmpeg sw ref (receipt in 20261206-pass8-prores-avd.log).
+
+## 6. linux#2683 (232eea4c2f2e) Front USB3 SuperSpeed Plus (05ac:800c)
+- Pre-sleep:       1-1 05ac:800b 480M (usb 2.10), 2-1 05ac:800c 10000M (usb 3.20, USB3 Gen2 Hub)
+- Post-s2idle:     1-1 05ac:800b 480M, 2-1 05ac:800c 10000M
+- Post-deep-sleep: 5-1 05ac:800b 480M, 6-1 05ac:800c 10000M (SuperSpeed Plus Gen 2x1 re-linked cleanly on ATC2 after cold reset)
+- Receipt posted: https://github.com/aurora-silicon/linux/pull/2683#issuecomment-7461647462
