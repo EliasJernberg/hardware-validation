@@ -154,13 +154,16 @@ features:
       2990/5850 -> 2960/5780 fps, copy.bw 52.01/61.74 -> 51.00/61.74 GB/s)'
     state: working
   gpu-rt-mesh:
-    aura: aura:main 1.0.0b19-40-g2cf23900
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
-    kernel: linux:main e715eccf8cdd
-    note: Vulkan RT/ray-query works on G15S B1 (516/516 dEQP-VK.ray_query.builtin.*
-      PASS, 0 faults); VK_EXT_mesh_shader not yet exposed on G15S
-    state: partial
+    aura: 1.0.0b19-g03d16c39
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-gpu-rt-mesh-g15s.log
+    kernel: 8f8b9d52bf3d
+    note: 'Vulkan RT/ray-query (516/516 dEQP-VK.ray_query.builtin.*) and VK_EXT_mesh_shader
+      (linux#4745 + mesa#1877, zero probe env var) both PASS on G15S B1: 5997/5997
+      supported dEQP-VK.mesh_shader.* PASS plus 2-client concurrent mesh stress (114/114
+      + 61/61), 0 GPU faults'
+    state: working
   hdmi-cec:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
@@ -482,6 +485,18 @@ features:
     note: 'row by the M3 lead: true 4.167 ms pacing 24-120 Hz, VRR_ENABLED 0 and 1,
       no mode set, no DCP crash'
     state: working
+  wake-on-lan:
+    aura: 1.0.0b19-g03d16c39
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-wowlan.log
+    issue: https://github.com/aurora-silicon/linux/issues/4653
+    kernel: 254154c4fbe5
+    note: WoWLAN magic packet wakes J516s 2/2 from s2idle via brcmf_pcie_intr (+2.81s/+2.77s,
+      same boot & association, 14-19s before 60s macsmc-rtc fallback; control woke
+      on rtc0); default mem_sleep=deep refuses WoWLAN and powers down the Broadcom
+      link (linux#4653)
+    state: partial
   wifi:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr

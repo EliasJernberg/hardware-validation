@@ -1,0 +1,88 @@
+J516s (MacBook Pro 16-inch M3 Pro, T6030, G15S B1) VK_EXT_mesh_shader verification
+Date: 2026-12-06T08:17:05Z
+Kernel: 7.3.0-m3-dchid-m3-widen (boot_id=29c7bf6e-72b3-48e4-82d9-115079942744)
+Linux base: 254154c4fbe5 + g16 DRM_ASAHI_RENDER_MESH_OUTPUT (31504ba0af72)
+Mesa candidate: feat/g15-gen1-mesh-shader (b07c0840f142, zero probe env var)
+=== GPU FAULT PRE ===
+12
+=== VULKANINFO MESH SHADER ===
+	deviceName        = Apple M3 Pro (G15S B1)
+	maxMeshOutputVertices                 = 256
+	maxMeshOutputPrimitives               = 256
+	VK_EXT_mesh_shader                            : extension revision 1
+	taskShader                             = true
+	meshShader                             = true
+	multiviewMeshShader                    = true
+	meshShaderQueries                      = true
+=== DEQP MESH SHADER SUITES ===
+--- dEQP-VK.mesh_shader.ext.smoke.* ---
+Test run totals:
+  Passed:        61/67 (91.0%)
+  Failed:        0/67 (0.0%)
+  Not supported: 6/67 (9.0%)
+  Warnings:      0/67 (0.0%)
+--- dEQP-VK.mesh_shader.ext.misc.* ---
+Test run totals:
+  Passed:        114/114 (100.0%)
+  Failed:        0/114 (0.0%)
+  Not supported: 0/114 (0.0%)
+  Warnings:      0/114 (0.0%)
+--- dEQP-VK.mesh_shader.ext.properties.* ---
+Test run totals:
+  Passed:        24/30 (80.0%)
+  Failed:        0/30 (0.0%)
+  Not supported: 6/30 (20.0%)
+  Warnings:      0/30 (0.0%)
+--- dEQP-VK.mesh_shader.ext.provoking_vertex.* ---
+Test run totals:
+  Passed:        8/8 (100.0%)
+  Failed:        0/8 (0.0%)
+  Not supported: 0/8 (0.0%)
+  Warnings:      0/8 (0.0%)
+--- dEQP-VK.mesh_shader.ext.conditional_rendering.* ---
+Test run totals:
+  Passed:        792/792 (100.0%)
+  Failed:        0/792 (0.0%)
+  Not supported: 0/792 (0.0%)
+  Warnings:      0/792 (0.0%)
+--- dEQP-VK.mesh_shader.ext.synchronization.* ---
+Test run totals:
+  Passed:        81/81 (100.0%)
+  Failed:        0/81 (0.0%)
+  Not supported: 0/81 (0.0%)
+  Warnings:      0/81 (0.0%)
+--- dEQP-VK.mesh_shader.ext.api.* ---
+Test run totals:
+  Passed:        557/557 (100.0%)
+  Failed:        0/557 (0.0%)
+  Not supported: 0/557 (0.0%)
+  Warnings:      0/557 (0.0%)
+--- dEQP-VK.mesh_shader.ext.builtin.* ---
+Test run totals:
+  Passed:        28/37 (75.7%)
+  Failed:        0/37 (0.0%)
+  Not supported: 9/37 (24.3%)
+  Warnings:      0/37 (0.0%)
+--- dEQP-VK.mesh_shader.ext.pipeline.* ---
+Test run totals:
+  Passed:        12/12 (100.0%)
+  Failed:        0/12 (0.0%)
+  Not supported: 0/12 (0.0%)
+  Warnings:      0/12 (0.0%)
+--- dEQP-VK.mesh_shader.ext.query.all_queries.triangles.* ---
+Test run totals:
+  Passed:        4320/4320 (100.0%)
+  Failed:        0/4320 (0.0%)
+  Not supported: 0/4320 (0.0%)
+  Warnings:      0/4320 (0.0%)
+=== 2-CLIENT CONCURRENT MESH STRESS ===
+client1 (misc.*) rc=0:
+Test run totals:
+  Passed:        114/114 (100.0%)
+  Failed:        0/114 (0.0%)
+client2 (smoke.*) rc=0:
+Test run totals:
+  Passed:        61/67 (91.0%)
+  Failed:        0/67 (0.0%)
+=== GPU FAULT POST ===
+12

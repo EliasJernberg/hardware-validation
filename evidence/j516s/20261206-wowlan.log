@@ -1,0 +1,27 @@
+J516s M3 Pro 16-inch (T6030, Mac15,7), Wake on WLAN (s2idle + deep)
+Kernel: 7.3.0-m3-dchid-m3-widen (linux@main 254154c4fbe58 + g16 mesh + t6030-j516s supports-clkreq)
+Aura: 1.0.0b19-g03d16c39 (DTB: t6030-j516s-widen.dtb, mem_sleep=s2idle [deep])
+Wi-Fi: Broadcom BCM4388 (0000:01:00.0, wld0, MAC 60:3e:5f:55:b9:b2, AP 10:5a:95:34:77:b3, SSID Welcome 89, 5785 MHz)
+Policy: WoWLAN enabled (`iw phy0 wowlan show` -> `wake up on magic packet`), `/sys/bus/pci/devices/0000:01:00.0/power/wakeup=enabled`
+Boot ID: a9735cec-fbbb-40b2-ae43-7808d7e8bf2c (all 5 cycles on the same boot and AP association)
+
+Matrix (fallback RTC: rtc0 macsmc-rtc, IRQ 85; Wi-Fi MSI: brcmf_pcie_intr, IRQ 177):
+1) deep control (rtcwake -d rtc0 -m mem -s 20):
+   - Entry: 2026-12-06T08:34:04Z, Exit: 2026-12-06T08:34:25Z (alarm wake)
+   - Wake source: NUB.SPMI0.SW3 (SMC wake record MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00)
+   - Kernel log: `ieee80211 phy0: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it`
+   - Deep sleep stops PCIe port 0 and powers down the Wi-Fi link (same as J413 linux#4653).
+2) deep arm 2 (rtcwake -d rtc0 -m mem -s 60):
+   - Entry: 2026-12-06T08:34:53Z, Exit: 2026-12-06T08:35:54Z (alarm wake, NUB.SPMI0.SW3)
+   - Both internal PCIe links recovered cleanly with L1.1+ intact and zero AER/UESta errors.
+3) s2idle control (rtcwake -d rtc0 -m freeze -s 15, no packet):
+   - Entry: 2026-12-06T08:36:57Z, Exit: 2026-12-06T08:37:14Z (alarm wake, macsmc-rtc IRQ 85: 0 -> 1)
+4) s2idle magic-1 (rtcwake -d rtc0 -m freeze -s 60, RTC fallback 08:38:31Z):
+   - Unicast UDP:9 magic packet sent 2026-12-06T08:38:14.848Z -> SSH back +2.81s (08:38:17.65Z, ~14s before RTC fallback)
+   - macsmc-rtc IRQ 85 unchanged at 1; wake via in-band PCIe MSI (brcmf_pcie_intr, 0000:01:00.0 wakeup source)
+5) s2idle magic-2 (rtcwake -d rtc0 -m freeze -s 60, RTC fallback 08:39:20Z):
+   - Unicast UDP:9 magic packet sent 2026-12-06T08:38:58.253Z -> SSH back +2.77s (08:39:01.026Z, ~19s before RTC fallback)
+   - macsmc-rtc IRQ 85 unchanged at 1; 0000:01:00.0 wakeup_sources active_count=6 event_count=6 last_change=216677
+
+suspend_stats: success=5 fail=0 (failed_freeze=0 failed_prepare=0 failed_suspend=0 failed_resume=0)
+Result: PARTIAL (WoWLAN magic packet reliably wakes J516s 2/2 from s2idle via brcmf_pcie_intr on the same boot/association, while default mem_sleep=deep refuses WoWLAN and powers off the Broadcom link; tracked in aurora-silicon/linux#4653).
