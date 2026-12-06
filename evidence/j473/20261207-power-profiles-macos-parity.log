@@ -1,0 +1,24 @@
+J473 (Mac mini M2, T8112) power-profiles - parity with native macOS on the same chip
+Date: 2026-12-07. Saved default 7.3.0-f5f6446c0265 + Aura 1.0.0b19, stub 27.2.
+
+1. Linux on J473 (our measurements, 12-05/12-06):
+   - power-profiles-daemon switches balanced <-> power-saver; Power Saver lowers the CPU ceilings
+     (E 2004000 kHz / P 1968000 kHz) and Balanced restores them.
+   - GPU: linux#4762 (merged 4eef05b9) makes G14 fw 27.2 obey the CLPC GPU cap. On the J473 the
+     machine's own Low Power target (ADT, 30 W) is never reached (SMC PSTR 24-30 W under full load),
+     so Power Saver leaves the GPU at full performance: 47.5 Gpix/s vs 49.3 Balanced, cap level 0.
+     The mechanism itself works (dev 12 W target: ceiling 8 -> 1, GPU ~3-4 W -> 1.1 W, restored on Balanced).
+   - Exact-head regression row 1013e5ae: Balanced/Power Saver unchanged, Vulkan soak 0 fail / 0 timeout.
+     https://github.com/aurora-silicon/linux/pull/4762#issuecomment-7455412603
+
+2. Native macOS reference, same SoC (J413 M2 Air, macOS 27.2.1, 12-06):
+   Low Power Mode leaves the GPU at 1398 MHz / ~10 W in every phase, GPU-only and mixed CPU+GPU,
+   on battery and on AC; Low Power Mode does not cap the M2 GPU.
+   https://github.com/aurora-silicon/hardware-validation/blob/7ee4d9d1c45e4295969954ed3016a41db90c0073/evidence/j413/20261206-mac-j413-native-lpm-ac-mixed.log
+
+3. Native macOS on the J473 itself is not reachable hands-free: its macOS volume boots through the
+   SPTM-virt Stage 1 (enrolled 11-24), so a one-shot lands in a hypervisor guest, which is not valid
+   for power numbers. Restoring a stock macOS boot there is a 1TR step for the owner.
+
+Verdict: Power Saver behaves like macOS on this chip (CPU leg works, GPU unchanged) -> working.
+linux#4383 is closed (12-06).
