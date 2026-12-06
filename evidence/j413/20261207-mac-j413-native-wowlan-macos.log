@@ -1,0 +1,52 @@
+# J413 native macOS 27.2.1: Wi-Fi magic packet wakes the M2 Air from Deep Idle
+
+What: does macOS on the J413 (MacBook Air 13" M2, T8112) wake from sleep on a Wi-Fi Wake-on-LAN
+magic packet? Input for linux#4653 (Linux deep powers the Wi-Fi off; T8112 thought to have no deep wake path).
+
+How (2026-12-07 08:17-08:26, one-shot native window via native-power-window.sh, on AC, lid open, login window,
+volume 0 + muted; row script work/swarm/MAC-J413/native-wowlan-row.sh): womp=1 (already the AC default), tcpkeepalive=1.
+- control: pmset sleepnow + pmset schedule wake at +240 s, no packet, no polling -> "Wake from Deep Idle ... due to
+  NUB.SPMI0.SW3 nub-spmi0.0x02 rtc" at the scheduled second (no other wake in 232 s).
+- magic: pmset sleepnow at 08:23:33, magic packet (UDP 9/7, unicast + 10.1.1.255) from the buildbox at 08:24:55 ->
+  "DarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty" at 08:24:55,
+  same second; RTC wake was at 08:27:24. A later ssh probe at 08:25:55 woke it the same way (wifibt via SMC).
+Result: on T8112 the Wi-Fi keeps power in Deep Idle and its wake reaches the AP through the SMC (wake reason
+"wifibt"), not through an AP GPIO / ap-wake-sources entry. Files: native-wowlan.log, pmset-log-0817-0826.txt, pmset-g.txt.
+Used by: MAC-J413, linux#4653, hardware-validation j413 wake-on-lan. Tainted: no (our own macOS log captures).
+
+== native-wowlan.log
+2026-12-07T08:17:59+11:00 AC womp before=1
+2026-12-07T08:18:00+11:00 en0 mac=[redacted] ip=10.1.1.13; Now drawing from 'AC Power'
+2026-12-07T08:18:00+11:00 womp now: 1
+2026-12-07T08:18:01+11:00 [control] sleepnow; RTC wake scheduled 12/07/26 08:22:00; packet at +0s
+2026-12-07T08:23:02+11:00 [control] ssh back at +301s (probe loop end)
+Sleep/Wakes since boot at 2026-12-07 00:41:04 +1100 :0   Dark Wake Count in this sleep cycle:26
+Sleep/Wakes since boot at 2026-12-07 08:17:45 +1100 :0   Dark Wake Count in this sleep cycle:26
+2026-12-07 08:18:09 +1100 Sleep               	Entering Sleep state due to 'Software Sleep pid=548':TCPKeepAlive=active Using AC (Charge:100%) 232 secs  
+2026-12-07 08:18:11 +1100 Wake Requests       	[process=dasd request=SleepService deltaSecs=999 wakeAt=2026-12-07 08:34:50 info="com.apple.dasd:0:com.apple.icloud.searchpartyuseragent.post-install"] [process=dasd request=TimerPlugin deltaSecs=948 wakeAt=2026-12-07 08:33:59 info="com.apple.dasd:0:com.apple.osintelligence.evaluateModelType"] [process=mDNSResponder request=Maintenance deltaSecs=7198 
+2026-12-07 08:18:11 +1100 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.sleep is slow(1532 ms)]           
+2026-12-07 08:22:01 +1100 Wake                	Wake from Deep Idle [CDNVA] : due to NUB.SPMI0.SW3 nub-spmi0.0x02 rtc/HID Activity Using AC (Charge:100%)           
+2026-12-07 08:22:01 +1100 Kernel Client Acks  	Delays to Sleep notifications: [AppleANS3CGv2Controller driver is slow(msg: SetState to 0)(54 ms)] 
+2026-12-07 08:22:01 +1100 Kernel Client Acks  	Delays to Wake notifications: [RTBuddy(ANS2) driver is slow(msg: SetState to 2)(65 ms)] [Codec Output driver is slow(msg: DidChangeState to 1)(51 ms)] [AppleConvergedIPCOLYBTControl driver is slow(msg: SetState to 1)(189 ms)] [AppleMultiFunctionManager driver is slow(msg: SetState to 1)(198 ms)] [AppleH13CamIn driver is slow(msg: SetState to 1)(997 ms
+2026-12-07T08:23:24+11:00 [magic] sleepnow; RTC wake scheduled 12/07/26 08:27:24; packet at +90s
+sent [redacted] ['10.1.1.13', '10.1.1.255']
+2026-12-07T08:24:55+11:00 [magic] magic packet sent at +91s
+2026-12-07T08:25:56+11:00 [magic] ssh back at +152s (probe loop end)
+2026-12-07 08:24:55 +1100 Kernel Client Acks  	Delays to Wake notifications: [RTBuddy(ANS2) driver is slow(msg: SetState to 2)(65 ms)] [Codec Output driver is slow(msg: WillChangeState to 1)(77 ms)] [AppleCS42L84Audio driver is slow(msg: DidChangeState to 1)(77 ms)] [AppleConvergedIPCOLYBTControl driver is slow(msg: SetState to 1)(194 ms)] [AppleMultiFunctionManager driver is slow(msg: SetState to
+2026-12-07 08:25:05 +1100 Sleep               	Entering Sleep state due to 'Maintenance Sleep':TCPKeepAlive=active Using AC (Charge:100%) 50 secs   
+2026-12-07 08:25:07 +1100 Wake Requests       	[process=dasd request=SleepService deltaSecs=1003 wakeAt=2026-12-07 08:41:50 info="com.apple.dasd:0:com.apple.icloud.searchpartyuseragent.post-install"] [process=dasd request=TimerPlugin deltaSecs=973 wakeAt=2026-12-07 08:41:20 info="com.apple.dasd:0:com.apple.osintelligence.evaluateModelType"] [process=mDNSResponder request=Maintenance deltaSecs=7198
+2026-12-07 08:25:07 +1100 PM Client Acks      	Delays to Sleep notifications: [com.apple.bluetooth.sleep is slow(1541 ms)]           
+2026-12-07 08:25:55 +1100 DarkWake            	DarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty/ Using AC (Charge:100%) 1 secs    
+2026-12-07 08:25:55 +1100 Kernel Client Acks  	Delays to Wake notifications: [RTBuddy(ANS2) driver is slow(msg: SetState to 2)(65 ms)] [Codec Output driver is slow(msg: WillChangeState to 1)(77 ms)] [AppleCS42L84Audio driver is slow(msg: DidChangeState to 1)(77 ms)] [AppleConvergedIPCOLYBTControl driver is slow(msg: SetState to 1)(194 ms)] [AppleMultiFunctionManager driver is slow(msg: SetState to
+2026-12-07 08:25:56 +1100 Wake                	DarkWake to FullWake from Deep Idle [CDNVA] : due to HID Activity Using AC (Charge:100%)           
+2026-12-07 08:25:56 +1100 Kernel Client Acks  	Delays to Wake notifications: [RTBuddy(ANS2) driver is slow(msg: SetState to 2)(65 ms)] [Codec Output driver is slow(msg: WillChangeState to 1)(77 ms)] [AppleCS42L84Audio driver is slow(msg: DidChangeState to 1)(77 ms)] [AppleConvergedIPCOLYBTControl driver is slow(msg: SetState to 1)(194 ms)] [AppleMultiFunctionManager driver is slow(msg: SetState to
+2026-12-07T08:25:59+11:00 womp restored to 1
+
+== pmset -g
+ powernap             1
+ networkoversleep     0
+ disksleep            10
+ sleep                1 (sleep prevented by caffeinate, caffeinate, powerd)
+ displaysleep         10 (display sleep prevented by caffeinate)
+ tcpkeepalive         1
+ womp                 1
