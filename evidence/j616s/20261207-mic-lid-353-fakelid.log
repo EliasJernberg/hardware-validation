@@ -1,0 +1,42 @@
+# j616s mic-lid-disconnect row (lane FLEET-NOHANDS): merged speakerguardd#353 files (30876bef, session sha ae5da241) overlaid on packaged 0.69, fake SW_LID via uinput under systemd-inhibit handle-lid-switch; packaged files restored after (rpm -V clean)
+# method: kits/test/20261207-fleet-nohands/mic-lid-row.sh
+== 2026-12-07T00:10:38+11:00 mbp 7.3.0-f5f6446c0265-47515862135.1-aurora-edge speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64 user=user card=0(AppleJ616HPAI)
+gen.py: OK
+speakerguardd-provision: OK
+speakerguardd-session: OK
+overlay sha: ae5da241b146ce0a
+Warning: The unit file, source configuration file or drop-ins of speakerguardd-v2-provision.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+Warning: The unit file, source configuration file or drop-ins of speakerguardd-v2-seat.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+Warning: The unit file, source configuration file or drop-ins of speakerguardd-v2.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+active active inactive
+sgv2-mic-j616.chain.conf
+speakerguardd-selfcheck: verify: pass (j616s, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+Dec 07 00:10:54 mbp speakerguardd[4200]: protection granted
+[00:11:01] 353 lid open: card=0(AppleJ616HPAI) jack=values=on nodes=['sgv2.mic.j616', 'sgv2.mic.j616.in', 'sgv2.mic.raw.j616'] default=sgv2.mic.j616 chain=2
+[00:11:05] open capture sgv2.mic.raw.j616: frames=190464 ch=2 peak=-61.8 dBFS rms=-77.0 dBFS chpeak=[-62.2,-61.8] nonzero=366520
+[00:11:09] open capture sgv2.mic.j616: frames=190464 ch=2 peak=-36.5 dBFS rms=-49.6 dBFS chpeak=[-36.5,-36.5] nonzero=377794
+00:11:10 lid closed
+[00:11:17] 353 lid CLOSED (fake): card=0(AppleJ616HPAI) jack=values=off nodes=['sgv2.mic.raw.j616'] default= chain=1
+[00:11:21] closed capture sgv2.mic.raw.j616: frames=190464 ch=2 peak=-61.8 dBFS rms=-77.1 dBFS chpeak=[-65.1,-61.8] nonzero=366517
+00:11:26 lid open
+[00:11:34] 353 lid open again: card=0(AppleJ616HPAI) jack=values=on nodes=['sgv2.mic.j616', 'sgv2.mic.j616.in', 'sgv2.mic.raw.j616'] default=sgv2.mic.j616 chain=2
+[00:11:38] reopen capture sgv2.mic.raw.j616: frames=189440 ch=2 peak=-63.1 dBFS rms=-77.4 dBFS chpeak=[-63.1,-63.2] nonzero=364475
+[00:11:42] reopen capture sgv2.mic.j616: frames=190464 ch=2 peak=-36.8 dBFS rms=-49.6 dBFS chpeak=[-36.8,-36.8] nonzero=377722
+Dec 07 00:10:39 mbp pipewire[4086]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 07 00:11:10 mbp pipewire[4086]: speakerguardd-session: mic: Internal Mic Jack off: the microphone is off
+Dec 07 00:11:27 mbp pipewire[4086]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 07 00:11:09 mbp kernel: input: orch5 fake lid as /devices/virtual/input/input14
+== RESTORE
+Warning: The unit file, source configuration file or drop-ins of speakerguardd-v2-provision.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+Warning: The unit file, source configuration file or drop-ins of speakerguardd-v2-seat.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+Job for wireplumber.service canceled.
+Job for pipewire-pulse.service canceled.
+Job for pipewire.service canceled.
+Warning: The unit file, source configuration file or drop-ins of speakerguardd-v2.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+active active inactive
+speakerguardd-selfcheck: verify: pass (j616s, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+Dec 07 00:12:42 mbp speakerguardd[4984]: protection granted
+rpm -V clean
+[00:12:49] restored: card=0(AppleJ616HPAI) jack=values=on nodes=['sgv2.mic.j616', 'sgv2.mic.j616.in', 'sgv2.mic.raw.j616'] default=sgv2.mic.j616 chain=0

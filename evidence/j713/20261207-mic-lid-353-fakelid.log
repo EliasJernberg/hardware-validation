@@ -1,0 +1,33 @@
+# j713 mic-lid-disconnect row (lane FLEET-NOHANDS): merged speakerguardd#353 files (30876bef, session sha ae5da241) overlaid on packaged 0.69, fake SW_LID via uinput under systemd-inhibit handle-lid-switch; packaged files restored after (rpm -V clean)
+# method: kits/test/20261207-fleet-nohands/mic-lid-row.sh
+== 2026-12-06T13:04:24+00:00 j713 7.3.0-f5f6446c0265-47515862135.1-aurora-edge speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64 user=user card=0(AppleJ713HPAI)
+gen.py: OK
+speakerguardd-provision: OK
+speakerguardd-session: OK
+overlay sha: ae5da241b146ce0a
+active active inactive
+sgv2-mic-j713.chain.conf
+speakerguardd-selfcheck: verify: pass (j713, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+Dec 06 13:04:40 j713 speakerguardd[9927]: protection granted
+[13:04:46] 353 lid open: card=0(AppleJ713HPAI) jack=values=on nodes=['sgv2.mic.j713', 'sgv2.mic.j713.in', 'sgv2.mic.raw.j713'] default=sgv2.mic.j713 chain=2
+[13:04:51] open capture sgv2.mic.raw.j713: frames=190464 ch=2 peak=-58.0 dBFS rms=-70.8 dBFS chpeak=[-58.0,-58.3] nonzero=366521
+[13:04:55] open capture sgv2.mic.j713: frames=190464 ch=2 peak=-35.0 dBFS rms=-47.0 dBFS chpeak=[-35.0,-35.0] nonzero=376956
+13:04:56 lid closed
+[13:05:03] 353 lid CLOSED (fake): card=0(AppleJ713HPAI) jack=values=off nodes=['sgv2.mic.raw.j713'] default= chain=1
+[13:05:07] closed capture sgv2.mic.raw.j713: frames=190464 ch=2 peak=-57.6 dBFS rms=-70.5 dBFS chpeak=[-57.6,-57.7] nonzero=366522
+13:05:12 lid open
+[13:05:19] 353 lid open again: card=0(AppleJ713HPAI) jack=values=on nodes=['sgv2.mic.j713', 'sgv2.mic.j713.in', 'sgv2.mic.raw.j713'] default=sgv2.mic.j713 chain=2
+[13:05:23] reopen capture sgv2.mic.raw.j713: frames=190464 ch=2 peak=-58.9 dBFS rms=-70.9 dBFS chpeak=[-58.9,-58.9] nonzero=366522
+[13:05:28] reopen capture sgv2.mic.j713: frames=190464 ch=2 peak=-35.0 dBFS rms=-46.9 dBFS chpeak=[-35.0,-35.0] nonzero=377896
+Dec 06 13:04:25 j713 pipewire[9810]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 06 13:04:56 j713 pipewire[9810]: speakerguardd-session: mic: Internal Mic Jack off: the microphone is off
+Dec 06 13:05:12 j713 pipewire[9810]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 06 13:04:55 j713 kernel: input: orch5 fake lid as /devices/virtual/input/input13
+== RESTORE
+active active inactive
+speakerguardd-selfcheck: verify: pass (j713, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+Dec 06 13:05:44 j713 speakerguardd[10512]: protection granted
+rpm -V clean
+[13:05:50] restored: card=0(AppleJ713HPAI) jack=values=on nodes=['sgv2.mic.j713', 'sgv2.mic.j713.in', 'sgv2.mic.raw.j713'] default=sgv2.mic.j713 chain=0

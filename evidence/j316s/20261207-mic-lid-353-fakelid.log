@@ -1,0 +1,40 @@
+# j316s mic-lid-disconnect row (lane FLEET-NOHANDS): merged speakerguardd#353 files (30876bef, session sha ae5da241) overlaid on packaged 0.69, fake SW_LID via uinput under systemd-inhibit handle-lid-switch; packaged files restored after (rpm -V clean)
+# method: kits/test/20261207-fleet-nohands/mic-lid-row.sh
+== 2026-12-07T00:07:11+11:00 j316s 7.3.0-f5f6446c0265-47515862135.1-aurora-edge speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64 user=ryan card=0(AppleJ316HPAI)
+gen.py: OK
+speakerguardd-provision: OK
+speakerguardd-session: OK
+overlay sha: ae5da241b146ce0a
+active active inactive
+sgv2-mic-j316.chain.conf
+speakerguardd-selfcheck: verify: refused (j316s, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+Dec 07 00:07:31 j316s speakerguardd[7554]: protection granted
+[00:07:35] 353 lid open: card=0(AppleJ316HPAI) jack=values=on nodes=['sgv2.mic.j316', 'sgv2.mic.j316.in', 'sgv2.mic.raw.j316'] default=sgv2.mic.j316 chain=2
+[00:07:40] open capture sgv2.mic.raw.j316: frames=190464 ch=2 peak=-63.3 dBFS rms=-75.0 dBFS chpeak=[-63.5,-63.3] nonzero=380920
+[00:07:44] open capture sgv2.mic.j316: frames=189440 ch=2 peak=-39.0 dBFS rms=-50.6 dBFS chpeak=[-39.0,-39.0] nonzero=375690
+00:07:45 lid closed
+[00:07:52] 353 lid CLOSED (fake): card=0(AppleJ316HPAI) jack=values=off nodes=['sgv2.mic.raw.j316'] default= chain=1
+[00:07:56] closed capture sgv2.mic.raw.j316: frames=189440 ch=2 peak=-65.8 dBFS rms=-78.3 dBFS chpeak=[-65.8,-65.9] nonzero=378872
+00:08:01 lid open
+[00:08:08] 353 lid open again: card=0(AppleJ316HPAI) jack=values=on nodes=['sgv2.mic.j316', 'sgv2.mic.j316.in', 'sgv2.mic.raw.j316'] default=sgv2.mic.j316 chain=2
+[00:08:13] reopen capture sgv2.mic.raw.j316: frames=189440 ch=2 peak=-65.6 dBFS rms=-77.6 dBFS chpeak=[-65.6,-65.7] nonzero=378874
+[00:08:17] reopen capture sgv2.mic.j316: frames=189440 ch=2 peak=-39.0 dBFS rms=-49.6 dBFS chpeak=[-39.0,-39.0] nonzero=374976
+Dec 07 00:07:12 j316s pipewire[7420]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 07 00:07:45 j316s pipewire[7420]: speakerguardd-session: mic: Internal Mic Jack off: the microphone is off
+Dec 07 00:08:01 j316s pipewire[7420]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+== RESTORE
+active active inactive
+speakerguardd-selfcheck: verify: pass (j316s, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+Dec 07 00:08:34 j316s speakerguardd[8240]: protection granted
+rpm -V clean
+[00:08:41] restored: card=0(AppleJ316HPAI) jack=values=on nodes=['sgv2.mic.j316', 'sgv2.mic.j316.in', 'sgv2.mic.raw.j316'] default=sgv2.mic.j316 chain=0
+
+# note: the first 'verify: refused' above came right after a gdm restart; re-check with the same overlay passed twice:
+== overlay 30876bef, try 1
+speakerguardd-selfcheck: verify: pass (j316s, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+== overlay, try 2 (no restart)
+speakerguardd-selfcheck: verify: pass (j316s, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+== RESTORE
+speakerguardd-selfcheck: verify: pass (j316s, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
