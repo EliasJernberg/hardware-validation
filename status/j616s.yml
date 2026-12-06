@@ -582,10 +582,11 @@ features:
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 32 6 GHz channels enabled in iw list; no 6 GHz AP in range of the lab (needs
-      a Wi-Fi 6E/7 AP on 6 GHz)
-    state: untested
+    by: MAC-J616S
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-wifi-6ghz.log
+    kernel: f5f6446c0265
+    note: Signed saved J616s associated on channel 5 at 5975 MHz over WPA3-SAE, passed
+      20/20 gateway pings bound to wld0 and restored the original 5745 MHz profile
+      on the same boot.
+    state: working
