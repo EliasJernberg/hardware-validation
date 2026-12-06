@@ -1,0 +1,39 @@
+# J713 deep sleep measured row, DEEPSLEEP-ALL j713-f5f6-0817 (saved f5f6446c, default cmdline, no reboot)
+Linux 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
+cmdline: BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-f5f6446c0265-47515862135.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60
+
+21:17:42 deeprow j713-f5f6-0817 kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge rtc=rtc1 bat=/sys/class/power_supply/macsmc-battery cycles=3 sleep=20 drain=120
+RESULT c1 PASS rc=0 slept_s=19.999 wake_latency_s=.60959 fw='boot object resumes 2 -> 3' suspend_devices_s=0.140 resume_devices_s=0.092 kern_err_lines=0
+devices back c1: identical
+RESULT c2 PASS rc=0 slept_s=20.485 wake_latency_s=.61425 fw='boot object resumes 3 -> 4' suspend_devices_s=0.146 resume_devices_s=0.092 kern_err_lines=0
+devices back c2: identical
+RESULT c3 PASS rc=0 slept_s=19.864 wake_latency_s=.60881 fw='boot object resumes 4 -> 5' suspend_devices_s=0.118 resume_devices_s=0.094 kern_err_lines=0
+devices back c3: identical
+RESULT drain PASS rc=0 slept_s=119.85 wake_latency_s=.60871 fw='boot object resumes 5 -> 6' suspend_devices_s=0.166 resume_devices_s=0.089 kern_err_lines=0
+DRAIN q0=-357 q1=-1371 dq=1014 v_uV=13194000/13178000 window_s=122.91 mean_W_if_uAh=0.392 pd_source_online='tps6598x-source-psy-1-08 '
+devices back post: identical
+VERDICT pass=4/4 boot_id_same=yes
+
+## awake control (force-discharge 60 s, then auto)
+fd: AC Input Power = 224532
+fd: Total System Power = 12028053
+q0=-4807 q1=-19589 dq60=14782 cur_uA=-903000/-912000 v_uV=12945000
+auto: AC Input Power = 224532
+auto: Total System Power = 12028053
+[auto] inhibit-charge force-discharge auto-discharge
+0
+
+## rails on auto (uW)
+2582436 AC Input Power
+2518138 Total System Power
+772402 3.8 V Rail Power
+18000 CPU/GPU rail sum (budgeted)
+12000 P CPU rail (PP0b)
+6000 E CPU rail (PPbb)
+0 GPU rail (PP1b)
+
+2582436 AC Input Power
+2518138 Total System Power
+772402 3.8 V Rail Power
+18000 CPU/GPU rail sum (budgeted)
+0
