@@ -1,0 +1,19 @@
+# k114s native HDMI out on the saved default, read-only (MAC-K114S, 2026-12-07T00:35:06+11:00)
+# no reboot, no modeset; sink = whatever Ryan connected at 22:54-22:57 (ORCH5: Samsung TV)
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+aura-1.0.0~b17-2.fc44.aarch64
+status=connected enabled=disabled
+edid_bytes=0 modes=0
+Dec 06 22:41:14 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_fixed_hdmi_reconnect: DP2HDMI HPD connected:0
+Dec 06 22:54:57 k114s kernel: apple-dcp 2b2e00000.dcp: DP2HDMI HPD irq, connected:1
+Dec 06 22:54:58 k114s kernel: apple-dcp 2b2e00000.dcp: DP2HDMI HPD irq, 500ms debounce: connected:1
+Dec 06 22:54:58 k114s kernel: apple-dcp 2b2e00000.dcp: HDMI: forwarding converter service requests (HBR3 link)
+Dec 06 22:54:59 k114s kernel: apple-dcp 2b2e00000.dcp: rejecting 1226929 byte property transfer
+Dec 06 22:56:40 k114s kernel: apple-dcp 2b2e00000.dcp: DP2HDMI HPD irq, connected:0
+Dec 06 22:56:43 k114s kernel: apple-dcp 2b2e00000.dcp: DP2HDMI HPD irq, connected:1
+Dec 06 22:56:44 k114s kernel: apple-dcp 2b2e00000.dcp: DP2HDMI HPD irq, 500ms debounce: connected:1
+Dec 06 22:56:44 k114s kernel: apple-dcp 2b2e00000.dcp: rejecting 1154305 byte property transfer
+Dec 06 22:57:21 k114s kernel: apple-dcp 2b2e00000.dcp: DP2HDMI HPD irq, connected:0
+Dec 06 22:57:26 k114s kernel: apple-dcp 2b2e00000.dcp: DP2HDMI HPD irq, connected:1
+Dec 06 22:57:27 k114s kernel: apple-dcp 2b2e00000.dcp: DP2HDMI HPD irq, 500ms debounce: connected:1
+Dec 06 22:57:28 k114s kernel: apple-dcp 2b2e00000.dcp: rejecting 1154305 byte property transfer
