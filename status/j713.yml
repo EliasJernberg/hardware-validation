@@ -127,15 +127,13 @@ features:
     state: working
   crypto-aes:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/hardware-validation/issues/4
-    kernel: 1675a62307d2
-    note: 'Stub 27.2. No Apple skcipher registered on this saved nightly. Linux #4347
-      merged as 93596d5574dd. Verify on the first released default containing that
-      commit.'
-    state: broken
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-default-f5f6446c-aes-pmu-prores.log
+    kernel: f5f6446c0265
+    note: 'DEFAULT f5f6446c: apple-sio AES rev 5, cbc/ctr/ecb selftests passed; dm-crypt
+      pinned to cbc/ctr-aes-apple-sio gives ciphertext identical to the CPU CE path,
+      32 MiB round trip MATCH (engine ~6-9 MB/s; CPU driver keeps priority 300)'
+    state: working
   deep-sleep:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -310,14 +308,12 @@ features:
     state: working
   perf-pmu:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/linux/issues/4368
-    kernel: 1675a62307d2
-    note: no CPU PMU registered on T8132; perf_event_open cycles/instructions ENOENT
-      on P and E cores
-    state: broken
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-default-f5f6446c-aes-pmu-prores.log
+    kernel: f5f6446c0265
+    note: 'DEFAULT f5f6446c: apple_t8132_pmu, 8 counters; perf stat cycles/instructions/branch-misses
+      system-wide and on both core types (MIDR 0x531/0x521), perf record samples'
+    state: working
   power-profiles:
     aura: 1.0.0b19
     date: '2026-12-05'
@@ -329,14 +325,14 @@ features:
     state: working
   prores:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-mac-j713-default.log
-    issue: https://github.com/aurora-silicon/aurora-installer/issues/349
-    kernel: 1675a62307d2
-    note: Stub 27.2. Live codec node enabled and stock module installed, but the existing
-      installation lacks apple/prores-t8132-init.bin. The kernel declines the engine.
-    state: broken
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-default-f5f6446c-aes-pmu-prores.log
+    kernel: f5f6446c0265
+    note: 'DEFAULT f5f6446c after aurora-firmware-refresh 20261205-1 (adds prores-t8132-init.bin
+      to vendorfw) + reboot: V4L2 decode 7/7 (p0-p5 1080p + 4K p3, 63.3-63.5 dB, hashes
+      = K114s), encode 7/7 sw_err 0, ffmpeg prores_v4l2m2m exact vs V4L2, GStreamer
+      dec/enc PASS (needs the Aurora repo ffmpeg/gst builds)'
+    state: working
   reboot:
     aura: 1.0.0b19
     by: RyanTheTide
