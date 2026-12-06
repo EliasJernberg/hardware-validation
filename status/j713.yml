@@ -221,14 +221,18 @@ features:
     state: working
   jpeg:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
-    issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: 1675a62307d2
-    note: hardware JPEG encode (v4l2jpegenc) rc 0, valid 640x360 MJPEG; both apple-jpeg
-      nodes are encoders, no hardware decode (linux#4101)
-    state: partial
+    by: NEO-GREEN
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-jpeg-decode-stock.log
+    issue: https://github.com/aurora-silicon/linux/issues/4465
+    kernel: f5f6446c0265
+    note: 'Stock signed EDGE f5f6446c (linux#4160, T8132 binds the T6041 decode variant),
+      no module swap, no reboot: both T8132 apple-jpeg-dec engines decode the 21-file
+      baseline matrix 21/21 (4:2:0/4:2:2/4:4:4/gray, odd sizes, 4K, restart markers),
+      max plane error 1 vs ffmpeg; encode->decode round trip OK; GStreamer v4l2jpegdec
+      1080p 572 fps / 4K 150 fps; progressive, 4:1:1 and truncated inputs refused.
+      4:2:2 with vertical sampling 2 (ff422) refused = linux#4465 gap.'
+    state: working
   kbd-backlight:
     aura: 1.0.0b19
     by: RyanTheTide
