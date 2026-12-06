@@ -27,6 +27,7 @@
 | Touch ID on an external Magic Keyboard with Touch ID | ⬜ |
 | Touch ID disabled while the lid is closed (clamshell; re-enabled on open) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-touchid.log) |
 | Secure Enclave: mailbox, secure storage, TRNG | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
+| Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | [⚠️](https://github.com/aurora-silicon/aurora-platform/issues/57) |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | SMC battery + charging (incl. charge limit) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
@@ -56,9 +57,10 @@
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19558775) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7005476) |
 
-46 of 49 applicable cells working (0 not applicable).
+46 of 50 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
 - ⚠️ **j700** On the 27.2 stub (stub + system firmware upgraded): stub + system fw 26.6.2; revive pending (DFU host role fix) (https://github.com/aurora-silicon/aurora-installer/pull/238)
+- ⚠️ **j700** Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused): Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE: unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module, kexec, /dev/mem refused. Enforcing Stage 1 enrolment, release keys, installer option, read-only root still open. (https://github.com/aurora-silicon/aurora-platform/issues/57)
 
