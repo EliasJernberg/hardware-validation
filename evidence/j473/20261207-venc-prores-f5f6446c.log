@@ -1,0 +1,18 @@
+Date: 2026-12-07
+Board: j473 (Mac mini M2, T8112)
+Kernel: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (saved default EDGE, default cmdline, Enforcing)
+Aura: 1.0.0b19
+Userspace: ffmpeg-free-9.0.2-4.fc45.aurora1.aarch64, gstreamer1-plugins-good-1.28.9-1.fc45.aurora1.aarch64
+V4L2 nodes: video14 apple-ave, video15 apple-prores, video16 apple-prores-decode
+
+AVE V4L2 encode sweep (buildbox ffmpeg verified):
+  - ff-h264-1080.mp4 (ffmpeg h264_v4l2m2m): 60/60f H.264 Main 1080p yuv420p, decode_errors=0
+  - ff-hevc-1080.mp4 (ffmpeg hevc_v4l2m2m): 60/60f HEVC Main 1080p yuv420p, decode_errors=0
+  - gst-h264-base-1080.mp4 (v4l2h264enc): 60/60f H.264 1080p yuv420p, decode_errors=0
+  - gst-h264-high-4k.mp4 (v4l2h264enc): 10/10f H.264 2160p yuv420p, decode_errors=0
+  - gst-hevc-main-1080.mp4 (v4l2h265enc): 60/60f HEVC Main 1080p yuv420p (only pre-fedora-aurora#665 mp4mux B-frame DTS clamp warnings)
+  - gst-hevc-main-4k.mp4 (v4l2h265enc): 10/10f HEVC Main 2160p yuv420p
+
+ProRes V4L2 encode sweep (buildbox ffmpeg verified):
+  - ff-prores-hq-1080.mov (ffmpeg prores_v4l2m2m HQ): 30/30f ProRes HQ 1080p yuv422p10le, decode_errors=0
+  - gst-prores-1080.mov (GStreamer v4l2proresenc Proxy): 30/30f ProRes Proxy 1080p yuv422p10le, decode_errors=0
