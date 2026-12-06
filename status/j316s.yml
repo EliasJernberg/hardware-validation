@@ -28,19 +28,22 @@ features:
   bench-gpu:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://browser.geekbench.com/v6/compute/7003570
-    kernel: 1675a62307d2
-    note: 'GB 6.7.1 Vulkan (https://browser.geekbench.com/v6/compute/7003558 ; all-6
-      Mesa PRs https://browser.geekbench.com/v6/compute/7003424, Metal ref 70738)
-      + OpenCL PASS 8/8 workloads (rusticl 16 CU 1296 MHz, mesa-aurora-libOpenCL 1:26.3.0-39.fc45.aurora,
-      default env, 0 GPU faults: https://browser.geekbench.com/v6/compute/7003570
-      ; log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-bt-nfc-opencl.log;
-      stub 13.5). Default Mesa Vulkan 50,488 (https://browser.geekbench.com/v6/compute/7003717)
-      vs same-Mac macOS 26.2 Metal 70,023 (https://browser.geekbench.com/v6/compute/7003794)
-      = 0.71x; lowest Face Detection 0.28x, Particle Physics 0.43x, Gaussian Blur
-      0.50x; Stereo Matching 3.5x faster than Metal. Depth-1 gpubench parks the GPU
-      at pstate 1 where macOS holds P6 (DVFS floor work in lane M1-BACKPORT)'
+    date: '2026-12-06'
+    evidence: https://browser.geekbench.com/v6/compute/7005722
+    kernel: f5f6446c0265
+    note: 'GB 6.7.1 Vulkan, same session on saved EDGE f5f6446c0265 (2026-12-06):
+      default mesa-aurora 26.3.0-39 46,952 / 43,820 (https://browser.geekbench.com/v6/compute/7005719
+      , https://browser.geekbench.com/v6/compute/7005732); next-pin candidate aurora-wip
+      b861cf91 overlay 51,108 / 50,383 (https://browser.geekbench.com/v6/compute/7005722
+      , https://browser.geekbench.com/v6/compute/7005728) = +11.8 % (Face +31 %, Feature
+      Matching +48 %, Background Blur +18 %), compute CTS 221/225 0 failed, 0 GPU
+      faults. Same-Mac macOS Metal 70,738 => 0.72x with the candidate (0.64x default);
+      lowest Face Detection 0.36x, Gaussian Blur 0.45x, Particle Physics 0.44x; Stereo
+      Matching 3.2x faster than Metal. OpenCL PASS 8/8 workloads (rusticl 16 CU 1296
+      MHz, mesa-aurora-libOpenCL 1:26.3.0-39.fc45.aurora, 0 GPU faults: https://browser.geekbench.com/v6/compute/7003570).
+      Depth-1 gpubench parks the GPU at pstate 1 where macOS holds P6 (fw 13.5 host-side
+      request path unknown; lane M1-BACKPORT). GPU idle-off delay (2 ms vs held powered)
+      has no GB6 effect.'
     state: working
   bluetooth:
     aura: 1.0.0b19
