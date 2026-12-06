@@ -3,3 +3,4 @@ HDMI-A-1 connected, modes up to 4096x2160; active 3840x2160 @ 60 Hz on crtc-2 af
 Ryan: picture on the TV; highest refresh rates offered and HDR supported (confirmed in GNOME Displays)
 HDMI audio sink alsa_output.platform-audio-controller-1.HiFi__HDMI1__sink present
 HDMI audio (17:2x): sink "HDMI Output [S90F]" present; dcp-dp-audio dmaengine_slave_config -62 at boot; PCM state OPEN, hw_ptr 0; pw-play never drains (rc 124); no sound (linux#4702)
+mode set via Mutter (17:2x): 3840x2160 @ 120 Hz SDR applied and scanned out (kernel mode 3840x2160 120); HDR (color-mode BT.2100) at 120 and 60 Hz rejected by the atomic commit (-EINVAL), connector colorspace stays Default (linux#4703)
