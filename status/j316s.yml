@@ -334,12 +334,11 @@ features:
       inf dB (stub 13.5)'
     state: working
   sdcard:
-    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: GL9755 SD host bound (mmc0); needs a card inserted
+    date: '2026-12-06'
+    note: '12-06: only a flaky SD08G card on hand: detected on insert, negotiates
+      SDR104, reads fail on J616s/K114s/J316s alike (card suspected, linux#4700);
+      re-test with a known-good card'
     state: untested
   sensors-aop:
     aura: 1.0.0b19
