@@ -1,0 +1,185 @@
+=== J700 E2E MAIN+MESA START 2026-12-06T08:29:42Z ===
+Linux aurora 7.3.0-j700-main-9105d01f #1 SMP PREEMPT_DYNAMIC Sun Dec  6 06:09:43 UTC 2026 aarch64 GNU/Linux
+777419db-27ea-45ca-8bdc-493fb001c2ba
+s2idle [deep]
+SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+Memory protection checking:     actual (secure)
+Max kernel policy version:      35
+=== 1. BUILT-IN & MODULE KUNIT SUITES ===
+--- loading apple_soc_edac-test ---
+=== 2. HARDWARE & SUBSYSTEM PROBES (BOOT/DISPLAY/AUDIO/CAMERA/WIFI/BT/SEP/SMC/USB/NVME/ANE/NFC/ALS) ===
+total 0
+drwxr-xr-x.  2 root root     0 Dec  6 03:29 .
+drwxr-xr-x. 79 root root     0 Dec  6 03:29 ..
+lrwxrwxrwx.  1 root root     0 Dec  6 03:29 card1 -> ../../devices/platform/soc/482600000.gpu/drm/card1
+lrwxrwxrwx.  1 root root     0 Dec  6 03:29 card2 -> ../../devices/platform/display-subsystem/drm/card2
+lrwxrwxrwx.  1 root root     0 Dec  6 03:29 card2-DP-1 -> ../../devices/platform/display-subsystem/drm/card2/card2-DP-1
+lrwxrwxrwx.  1 root root     0 Dec  6 03:29 card2-eDP-1 -> ../../devices/platform/display-subsystem/drm/card2/card2-eDP-1
+lrwxrwxrwx.  1 root root     0 Dec  6 03:29 renderD128 -> ../../devices/platform/soc/482600000.gpu/drm/renderD128
+-r--r--r--.  1 root root 16384 Dec  6 03:29 version
+drm card2-DP-1: disconnected
+drm card2-eDP-1: connected
+ 0 [AppleJ700AOP   ]: t8140-aop-audio - MacBook Neo J700 AOP
+                      MacBook Neo J700 AOP Audio
+ 1 [AppleJ700      ]: macaudio - MacBook Neo J700
+                      MacBook Neo J700
+ 8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+video0: apple-isp
+video10: apple-scaler
+video11: apple-prores
+video12: apple-prores-decode
+video13: apple-jpeg
+video14: apple-jpeg-dec
+video15: apple-ave
+video16: apple-ave-mctf
+video17: apple-jpeg
+video18: apple-jpeg-dec
+video19: avd
+total 0
+drwxr-xr-x.  2 root root       60 Dec  6 03:29 .
+drwxr-xr-x. 20 root root     4900 Dec  6 03:29 ..
+crw-rw-rw-.  1 root render 261, 0 Dec  6 03:29 accel0
+apple-sep
+64
+psy macsmc-ac: type=Mains status= cap= online=1
+psy macsmc-battery: type=Battery status=Full cap=100 online=
+psy tps6598x-source-psy-1-0a: type=USB status= cap= online=1
+psy tps6598x-source-psy-1-0c: type=USB status= cap= online=1
+cpus_online=0-5
+policy0: cur=4044000 max=4044000 gov=schedutil
+policy1: cur=2424000 max=2424000 gov=schedutil
+            119308      instructions:u                                                        
+
+       0.000578834 seconds time elapsed
+
+       0.000626000 seconds user
+       0.000000000 seconds sys
+
+
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wld0             UP             10.0.0.252/24 2607:fea8:5742:5800::1c4/128 2607:fea8:5742:5800:dd55:b114:f2d6:f596/64 fe80::2d2d:aaa:1a43:b4ae/64 
+0: phy0: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+1: hci0: Bluetooth
+	Soft blocked: no
+	Hard blocked: no
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 2109:2122 VIA Labs, Inc. USB2.0 Hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+typec port0: data=host [device] power=source [sink] partner=no
+typec port0-partner: data= power= partner=no
+typec port1: data=host [device] power=source [sink] partner=no
+typec port1-partner: data= power= partner=no
+no nfc class
+iio iio:device0: aop-sensors-als lux=0.755964
+=== 3. MESA@AURORA-WIP VULKAN + MESH SHADER + RT + RAY QUERY ===
+head 3537e2392076bbfbfcdba3406f73922d65277d10
+tree a4aab58bbb3b03fc92313fa16508dc5fb0953ffe
+parent 3b4bb8ea1e6b052edffb5b2671623b2078c44137 2694f953fe45e9bd30cf9553279ffe77e2cd2473
+6aa14568ff2959e2731132ffc0d1ac5fee529bc7071b0f7a73eb89d407679c98  /var/tmp/neo-fence-boot-TANEGWG4/payload/mesa/libvulkan_asahi.so
+	apiVersion         = 1.4.363
+	deviceName         = Apple A18 Pro (G17P B1)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel, Borealis, derived from Honeykrisp
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":3,"run_ms":80,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":143.1127,"p5":126.8113,"p95":159.1805,"n":3,"samples":[160.9658,125,143.1127]},"latency_us":{"unit":"us","better":"lower","median":108.32,"p5":77.6153,"p95":215.3835,"n":1696},"submit_cpu_us":{"unit":"us","better":"lower","median":9.967,"p5":8.346,"p95":28.4202,"n":1696},"record_cpu_us":{"unit":"us","better":"lower","median":2.333,"p5":1.917,"p95":13.1892,"n":1696},"gpu_us":{"unit":"us","better":"lower","median":9,"p5":8.333,"p95":9.75,"n":1793},"gpu_gap_us":{"unit":"us","better":"lower","median":123.5,"p5":71.8336,"p95":156.1166,"n":1793},"us_per_submit_timed":{"unit":"us","better":"lower","median":130.0813,"p5":124.1192,"p95":148.8572,"n":3,"samples":[123.4568,130.0813,150.9434]}},"counts":{"submits":1696},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":50,"runs":3,"run_ms":80,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":44.3951,"p5":44.0435,"p95":44.6855,"n":3,"samples":[44.0044,44.3951,44.7177]},"latency_us":{"unit":"us","better":"lower","median":155.713,"p5":131.302,"p95":178.2966,"n":5409},"submit_cpu_us":{"unit":"us","better":"lower","median":12.292,"p5":7.75,"p95":25.708,"n":5409},"record_cpu_us":{"unit":"us","better":"lower","median":3.541,"p5":1.875,"p95":13.958,"n":5409},"gpu_us":{"unit":"us","better":"lower","median":7.25,"p5":5.583,"p95":8.167,"n":5159},"gpu_gap_us":{"unit":"us","better":"lower","median":2.875,"p5":0.75,"p95":87.4622,"n":5159},"us_per_submit_timed":{"unit":"us","better":"lower","median":46.4576,"p5":46.3607,"p95":46.7264,"n":3,"samples":[46.4576,46.3499,46.7563]}},"counts":{"submits":5409},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":3,"run_ms":80,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":754.717,"p5":748.3689,"p95":761.186,"n":3,"samples":[747.6636,761.9048,754.717]},"latency_us":{"unit":"us","better":"lower","median":674.6355,"p5":663.3725,"p95":715.3771,"n":318},"submit_cpu_us":{"unit":"us","better":"lower","median":14.708,"p5":9.142,"p95":15.7821,"n":318},"record_cpu_us":{"unit":"us","better":"lower","median":3.6875,"p5":2.375,"p95":4.6,"n":318},"gpu_us":{"unit":"us","better":"lower","median":552.875,"p5":552.166,"p95":571.9393,"n":344},"gpu_gap_us":{"unit":"us","better":"lower","median":124.084,"p5":74.3402,"p95":196.0206,"n":344},"us_per_submit_timed":{"unit":"us","better":"lower","median":689.6552,"p5":674.0075,"p95":729.516,"n":3,"samples":[689.6552,672.2689,733.945]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":43.9603,"p5":43.5871,"p95":44.3336,"n":3,"samples":[44.375,43.5456,43.9603]}},"counts":{"submits":318},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":3,"run_ms":80,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":114.4492,"p5":110.8924,"p95":121.8744,"n":3,"samples":[114.4492,122.6994,110.4972]},"latency_us":{"unit":"us","better":"lower","median":94.444,"p5":85.7957,"p95":130.6371,"n":2075},"submit_cpu_us":{"unit":"us","better":"lower","median":6.721,"p5":6.187,"p95":15.2441,"n":2075},"record_cpu_us":{"unit":"us","better":"lower","median":0.917,"p5":0.726,"p95":3.094,"n":2075},"gpu_us":{"unit":"us","better":"lower","median":2.416,"p5":1.792,"p95":2.459,"n":2217},"gpu_gap_us":{"unit":"us","better":"lower","median":106.459,"p5":95.0746,"p95":126.5586,"n":2217},"us_per_submit_timed":{"unit":"us","better":"lower","median":111.7318,"p5":100.5032,"p95":114.7703,"n":3,"samples":[115.1079,111.7318,99.2556]}},"counts":{"submits":2075},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.light","params":{},"mode":"queue","depth":4,"warmup_ms":50,"runs":3,"run_ms":80,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":22.4782,"p5":22.4046,"p95":22.4896,"n":3,"samples":[22.4909,22.4782,22.3964]},"latency_us":{"unit":"us","better":"lower","median":88.545,"p5":76.322,"p95":99.943,"n":10688},"submit_cpu_us":{"unit":"us","better":"lower","median":8.059,"p5":4.202,"p95":11.78,"n":10688},"record_cpu_us":{"unit":"us","better":"lower","median":0.955,"p5":0.573,"p95":1.604,"n":10688},"gpu_us":{"unit":"us","better":"lower","median":1.958,"p5":1.792,"p95":2.458,"n":10680},"gpu_gap_us":{"unit":"us","better":"lower","median":5.625,"p5":2.958,"p95":44.75,"n":10680},"us_per_submit_timed":{"unit":"us","better":"lower","median":22.4656,"p5":22.4372,"p95":22.5111,"n":3,"samples":[22.5162,22.4341,22.4656]}},"counts":{"submits":10688},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.heavy","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":3,"run_ms":80,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1176.4706,"p5":1161.1253,"p95":1403.3613,"n":3,"samples":[1176.4706,1159.4203,1428.5714]},"latency_us":{"unit":"us","better":"lower","median":1165.072,"p5":1157.6932,"p95":1771.7138,"n":193},"submit_cpu_us":{"unit":"us","better":"lower","median":10.198,"p5":9.5962,"p95":33.2914,"n":193},"record_cpu_us":{"unit":"us","better":"lower","median":1.834,"p5":1.681,"p95":9.3274,"n":193},"gpu_us":{"unit":"us","better":"lower","median":1154.292,"p5":1154.041,"p95":1426.0622,"n":166},"gpu_gap_us":{"unit":"us","better":"lower","median":184.8335,"p5":134.5528,"p95":1471.3333,"n":166},"us_per_submit_timed":{"unit":"us","better":"lower","median":1481.4815,"p5":1368.4871,"p95":1506.6387,"n":3,"samples":[1509.434,1355.9322,1481.4815]},"gflops":{"unit":"GFLOP/s","better":"higher","median":1825.3611,"p5":1535.4508,"p95":1849.5203,"n":3,"samples":[1825.3611,1852.2046,1503.2386]}},"counts":{"submits":193},"status":"ok","primary":"us_per_submit"}
+--- CTS dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_shader_triangle ---
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+--- CTS dEQP-VK.mesh_shader.ext.smoke.monolithic.task_and_mesh_shader_triangle ---
+  Passed:        0/0 (0.0%)
+  Failed:        0/0 (0.0%)
+  Not supported: 0/0 (0.0%)
+--- CTS dEQP-VK.ray_tracing_pipeline.acceleration_structures.create_geometry.triangles_gpu_built ---
+  Passed:        0/0 (0.0%)
+  Failed:        0/0 (0.0%)
+  Not supported: 0/0 (0.0%)
+--- CTS dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.1_1_1 ---
+  Passed:        0/0 (0.0%)
+  Failed:        0/0 (0.0%)
+  Not supported: 0/0 (0.0%)
+--- CTS dEQP-VK.ray_query.builtin.flow.comp.triangles ---
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+--- CTS dEQP-VK.ray_query.builtin.flow.frag.triangles ---
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+=== 4. HW SCALER (GSTREAMER v4l2convert -> apple-scaler) ===
+libva-v4l2request: detected 1 Request API decoder
+Setting pipeline to PAUSED ...
+Pipeline is PREROLLING ...
+Pipeline is PREROLLED ...
+Setting pipeline to PLAYING ...
+Redistribute latency...
+New clock: GstSystemClock
+Got EOS from element "pipeline0".
+Execution ended after 0:00:00.032129708
+Setting pipeline to NULL ...
+Freeing pipeline ...
+=== 5. S2IDLE + DEEP SLEEP (RTC0 WAKE) ===
+rtcwake: wakeup from "freeze" using /dev/rtc0 at Sun Dec  6 08:29:58 2026
+s2idle_ok boot_id=777419db-27ea-45ca-8bdc-493fb001c2ba
+rtcwake: wakeup from "mem" using /dev/rtc0 at Sun Dec  6 08:30:14 2026
+deep_sleep_ok boot_id=777419db-27ea-45ca-8bdc-493fb001c2ba
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":2,"run_ms":80,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":151.6994,"p5":124.5924,"p95":178.8063,"n":2,"samples":[181.8182,121.5805]},"latency_us":{"unit":"us","better":"lower","median":121.867,"p5":73.1277,"p95":224.6163,"n":1098},"submit_cpu_us":{"unit":"us","better":"lower","median":8.67,"p5":7.066,"p95":36.6507,"n":1098},"record_cpu_us":{"unit":"us","better":"lower","median":2.75,"p5":2.101,"p95":19.8134,"n":1098},"gpu_us":{"unit":"us","better":"lower","median":9,"p5":8.167,"p95":9.5,"n":1947},"gpu_gap_us":{"unit":"us","better":"lower","median":130.125,"p5":76.7213,"p95":144.8,"n":1947},"us_per_submit_timed":{"unit":"us","better":"lower","median":123.2666,"p5":123.0959,"p95":123.4378,"n":3,"samples":[123.0769,123.2666,123.4568]}},"counts":{"submits":1098},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.heavy","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":2,"run_ms":80,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1185.2502,"p5":1177.3486,"p95":1193.1519,"n":2,"samples":[1194.0299,1176.4706]},"latency_us":{"unit":"us","better":"lower","median":1169.616,"p5":1160.0593,"p95":1220.4811,"n":135},"submit_cpu_us":{"unit":"us","better":"lower","median":10.77,"p5":10.3013,"p95":11.9284,"n":135},"record_cpu_us":{"unit":"us","better":"lower","median":1.337,"p5":1.261,"p95":1.414,"n":135},"gpu_us":{"unit":"us","better":"lower","median":1154.167,"p5":1153.9583,"p95":1154.458,"n":206},"gpu_gap_us":{"unit":"us","better":"lower","median":118.375,"p5":116.2193,"p95":131.9062,"n":206},"us_per_submit_timed":{"unit":"us","better":"lower","median":1159.4203,"p5":1159.4203,"p95":1174.7656,"n":3,"samples":[1159.4203,1176.4706,1159.4203]},"gflops":{"unit":"GFLOP/s","better":"higher","median":1811.9393,"p5":1799.8597,"p95":1824.0189,"n":2,"samples":[1798.5176,1825.3611]}},"counts":{"submits":135},"status":"ok","primary":"us_per_submit"}
+=== 6. KFAULTS & KERNEL ERRORS ===
+kfaults: window 1362 kernel lines; pattern A 12, driver warnings B 0; GPU-side 0, excluded 1, other 11
+      1 excluded: aurora 482600000.gpu: G17: crash logs from the firmware data segment
+      1 other:     ok 1 ave_dma_faults_registry_test
+      1 other:     ok 1 ave_dma_session_fault_propagation_test
+      1 other:     ok 1 ave_mctf_dma_fault_pair_test
+      1 other:     ok 2 ave_dma_irq_counts_faults_test
+      1 other: apple_sep 282600000.sep: sks: snapshot identity bound to recovered and designated bag; generated lookup false
+      1 other: ave-dma-test ave_dma_irq_counts_faults_test.ave-dma-test: DMA fault: status 80000004 info 00000000 00000000 00000000 address 00000000 info 00000000 00000000 00000000
+      1 other: ave-dma-test ave_dma_irq_counts_faults_test.ave-dma-test: DMA fault: status 80000008 info 00000000 00000000 00000000 address 00000000 info 00000000 00000000 00000000
+      1 other: ave-dma-test ave_dma_irq_counts_faults_test.ave-dma-test: DMA fault: status 80000040 info 00000000 00000000 00000000 address 00000000 info 00000000 00000000 00000000
+      2 other: ave-sess-dma0 ave_dma_session_fault_propagation_test.ave-sess-dma0: frame 0: auxiliary DMA fault
+      1 other: raid6: using neon recovery algorithm
+kerr_count=29
+ave-dma-test ave_dma_irq_counts_faults_test.ave-dma-test: DMA fault: status 80000004 info 00000000 00000000 00000000 address 00000000 info 00000000 00000000 00000000
+ave-dma-test ave_dma_irq_counts_faults_test.ave-dma-test: DMA fault: status 80000040 info 00000000 00000000 00000000 address 00000000 info 00000000 00000000 00000000
+ave-dma-test ave_dma_irq_counts_faults_test.ave-dma-test: DMA fault: status 80000008 info 00000000 00000000 00000000 address 00000000 info 00000000 00000000 00000000
+apple-ave-test ave_6070_smalloc.apple-ave-test: no shared memory for the firmware (131072 bytes): -12
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test: CPU DART filter is unavailable; not starting the coprocessor
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test: CPU DART filter at 0x0000000267044000 does not admit the firmware's TEXT (0x800a20000-0x800b33fff); not starting the coprocessor
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test: CPU DART filter at 0x0000000267044000 does not admit the firmware's TEXT (0x800a20000-0x800b33fff); not starting the coprocessor
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test: CPU DART filter at 0x0000000267044000 does not admit the firmware's DATA (0x0-0x0); not starting the coprocessor
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test:   filter  0: ctrl 0x11 0x800a20000-0x800b33fff
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test: CPU DART filter at 0x0000000267044000 does not admit the firmware's DATA (0x114000-0x23bfff); not starting the coprocessor
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test:   filter  0: ctrl 0x11 0x800a20000-0x800b33ffc
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test:   filter  1: ctrl 0x33 0xf00000000-0xfffffffff
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test: CPU DART filter at 0x0000000267044000 does not admit the firmware's DATA (0xffffffffffffefff-0xffffffffffffefff); not starting the coprocessor
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test:   filter  0: ctrl 0x11 0x800a20000-0x800b33ffc
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test:   filter  1: ctrl 0x33 0xf00000000-0xfffffffff
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test: CPU DART filter at 0x0000000267044000 does not admit the firmware's DATA (0xf00114000-0xf0023bfff); not starting the coprocessor
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test:   filter  0: ctrl 0x11 0x800a20000-0x800b33fff
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test: CPU DART filter at 0x0000000267044000 does not admit the firmware's DATA (0xf00114000-0xf0023bfff); not starting the coprocessor
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test:   filter  0: ctrl 0x11 0x800a20000-0x800b33ffc
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test:   filter  1: ctrl 0x30 0xf00000000-0xfffffffff
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test: CPU DART filter at 0x0000000267044000 does not admit the firmware's TEXT (0x800a20000-0x800b33fff); not starting the coprocessor
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test:   filter  0: ctrl 0x0 0x800a20000-0x800b33ffc
+apple-ave-dapf-test ave_t8103_cpu_dart_filter.apple-ave-dapf-test:   filter  1: ctrl 0x33 0xf00000000-0xfffffffff
+apple_sep 282600000.sep: matching unavailable this boot: cold-match preparation, SCRD credential, Catacomb restore, or identity proof did not complete; template state is unproven
+apple_sep 282600000.sep: sensor: the power cycle failed; not registering the sensor
+apple_sep 282600000.sep: sensor: the power cycle failed; not registering the sensor
+apple_sep 282600000.sep: sensor: the power cycle failed; not registering the sensor
+apple_sep 282600000.sep: sensor: the power cycle failed; not registering the sensor
+apple_sep 282600000.sep: sensor: the power cycle failed; not registering the sensor
+=== J700 E2E MAIN+MESA DONE rc=0 2026-12-06T08:30:15Z ===

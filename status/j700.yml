@@ -54,10 +54,16 @@ features:
     kernel: 1675a62307d2
     state: working
   boot:
+    aura: 1.0.0b18-g16648d69
+    by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-edge-c12061358-75868135.log
-    kernel: 758681358af7
-    note: EDGE cut c12061358-75868135
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-main-9105d01f-mesa-3537e239-e2e.log
+    kernel: 9105d01fffff
+    note: 'Guarded J700 e2e PASS on linux@main 9105d01fffffe + mesa@aurora-wip 3537e2392076
+      (Borealis G17P B1): SELinux Enforcing, 0 failed units, eDP-1/AOP/macaudio/ISP/AVD/AVE/ProRes/JPEG/scaler/ANE/SEP/SMC/Wi-Fi/BT/USB/ALS
+      all bound, gpubench-vk + mesh_shader/ray_query CTS PASS, GStreamer v4l2convert
+      (apple-scaler) 30f EOS, s2idle + deep sleep RTC0 wake + post-sleep GPU PASS,
+      0 GPU faults, clean stock return.'
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
@@ -113,18 +119,28 @@ features:
       ciphertext bit-exact vs aes-ce, decrypt round trip OK'
     state: working
   deep-sleep:
-    aura: 1.0.0b19
-    by: RyanTheTide
+    aura: 1.0.0b18-g16648d69
+    by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-sleep-wowlan.log
-    kernel: f5f6446c0265
-    note: s2r deep, RTC wake (rtc0 = PMU on the Neo) and Wi-Fi wake, 2/2 resumed
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-main-9105d01f-mesa-3537e239-e2e.log
+    kernel: 9105d01fffff
+    note: 'Guarded J700 e2e PASS on linux@main 9105d01fffffe + mesa@aurora-wip 3537e2392076
+      (Borealis G17P B1): SELinux Enforcing, 0 failed units, eDP-1/AOP/macaudio/ISP/AVD/AVE/ProRes/JPEG/scaler/ANE/SEP/SMC/Wi-Fi/BT/USB/ALS
+      all bound, gpubench-vk + mesh_shader/ray_query CTS PASS, GStreamer v4l2convert
+      (apple-scaler) 30f EOS, s2idle + deep sleep RTC0 wake + post-sleep GPU PASS,
+      0 GPU faults, clean stock return.'
     state: working
   display:
+    aura: 1.0.0b18-g16648d69
+    by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-edge-c12061358-75868135.log
-    kernel: 758681358af7
-    note: EDGE cut c12061358-75868135
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-main-9105d01f-mesa-3537e239-e2e.log
+    kernel: 9105d01fffff
+    note: 'Guarded J700 e2e PASS on linux@main 9105d01fffffe + mesa@aurora-wip 3537e2392076
+      (Borealis G17P B1): SELinux Enforcing, 0 failed units, eDP-1/AOP/macaudio/ISP/AVD/AVE/ProRes/JPEG/scaler/ANE/SEP/SMC/Wi-Fi/BT/USB/ALS
+      all bound, gpubench-vk + mesh_shader/ray_query CTS PASS, GStreamer v4l2convert
+      (apple-scaler) 30f EOS, s2idle + deep sleep RTC0 wake + post-sleep GPU PASS,
+      0 GPU faults, clean stock return.'
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -146,10 +162,16 @@ features:
       one external display (Ryan confirmed on the panel)'
     state: working
   gpu:
+    aura: 1.0.0b18-g16648d69
+    by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-edge-c12061358-75868135.log
-    kernel: 758681358af7
-    note: EDGE cut c12061358-75868135
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-main-9105d01f-mesa-3537e239-e2e.log
+    kernel: 9105d01fffff
+    note: 'Guarded J700 e2e PASS on linux@main 9105d01fffffe + mesa@aurora-wip 3537e2392076
+      (Borealis G17P B1): SELinux Enforcing, 0 failed units, eDP-1/AOP/macaudio/ISP/AVD/AVE/ProRes/JPEG/scaler/ANE/SEP/SMC/Wi-Fi/BT/USB/ALS
+      all bound, gpubench-vk + mesh_shader/ray_query CTS PASS, GStreamer v4l2convert
+      (apple-scaler) 30f EOS, s2idle + deep sleep RTC0 wake + post-sleep GPU PASS,
+      0 GPU faults, clean stock return.'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
@@ -285,23 +307,28 @@ features:
       exercised
     state: working
   s2idle:
+    aura: 1.0.0b18-g16648d69
+    by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-edge-c12061358-75868135.log
-    kernel: 758681358af7
-    note: EDGE cut c12061358-75868135
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-main-9105d01f-mesa-3537e239-e2e.log
+    kernel: 9105d01fffff
+    note: 'Guarded J700 e2e PASS on linux@main 9105d01fffffe + mesa@aurora-wip 3537e2392076
+      (Borealis G17P B1): SELinux Enforcing, 0 failed units, eDP-1/AOP/macaudio/ISP/AVD/AVE/ProRes/JPEG/scaler/ANE/SEP/SMC/Wi-Fi/BT/USB/ALS
+      all bound, gpubench-vk + mesh_shader/ray_query CTS PASS, GStreamer v4l2convert
+      (apple-scaler) 30f EOS, s2idle + deep sleep RTC0 wake + post-sleep GPU PASS,
+      0 GPU faults, clean stock return.'
     state: working
   scaler:
-    aura: dev-be655e8e3eb9
-    by: NEO-GREEN
+    aura: 1.0.0b18-g16648d69
+    by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-scaler-v4l2convert.log
-    issue: https://github.com/aurora-silicon/linux/issues/4318
-    kernel: 078b889fe0b2
-    note: 'Published rolling EDGE 078b889f (linux#4508) with the fleet cut''s Stage
-      2 candidate (aura dev-be655e8e): plain GStreamer v4l2convert opens apple-scaler
-      (not apple-ave-mctf) and scales 640x360 -> 320x180/1280x720/1920x1080, rc 0,
-      all 60 frames. The Neo''s saved boot f5f6446c predates #4508; it gets the fix
-      with the next fleet promotion.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-main-9105d01f-mesa-3537e239-e2e.log
+    kernel: 9105d01fffff
+    note: 'Guarded J700 e2e PASS on linux@main 9105d01fffffe + mesa@aurora-wip 3537e2392076
+      (Borealis G17P B1): SELinux Enforcing, 0 failed units, eDP-1/AOP/macaudio/ISP/AVD/AVE/ProRes/JPEG/scaler/ANE/SEP/SMC/Wi-Fi/BT/USB/ALS
+      all bound, gpubench-vk + mesh_shader/ray_query CTS PASS, GStreamer v4l2convert
+      (apple-scaler) 30f EOS, s2idle + deep sleep RTC0 wake + post-sleep GPU PASS,
+      0 GPU faults, clean stock return.'
     state: working
   sensors-aop:
     aura: 1.0.0b19
@@ -416,10 +443,16 @@ features:
       wifibt); left disabled by default
     state: working
   wifi:
+    aura: 1.0.0b18-g16648d69
+    by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-edge-c12061358-75868135.log
-    kernel: 758681358af7
-    note: EDGE cut c12061358-75868135
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-main-9105d01f-mesa-3537e239-e2e.log
+    kernel: 9105d01fffff
+    note: 'Guarded J700 e2e PASS on linux@main 9105d01fffffe + mesa@aurora-wip 3537e2392076
+      (Borealis G17P B1): SELinux Enforcing, 0 failed units, eDP-1/AOP/macaudio/ISP/AVD/AVE/ProRes/JPEG/scaler/ANE/SEP/SMC/Wi-Fi/BT/USB/ALS
+      all bound, gpubench-vk + mesh_shader/ray_query CTS PASS, GStreamer v4l2convert
+      (apple-scaler) 30f EOS, s2idle + deep sleep RTC0 wake + post-sleep GPU PASS,
+      0 GPU faults, clean stock return.'
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
