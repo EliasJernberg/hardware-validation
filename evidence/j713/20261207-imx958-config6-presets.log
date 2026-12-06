@@ -1,0 +1,602 @@
+=== 0. SYSTEM / KERNEL / DT ===
+DATE=2026-12-06T21:38:52+00:00
+UNAME=7.3.0-5afe919c8cc7-47676140564.1-aurora-edge
+BOOT_ID=782138e5-9999-45ca-a949-3185da1b3cb2
+CMDLINE=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-5afe919c8cc7-47676140564.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60
+STAGE2=dev-fd476e2940db
+TRIAL=aura/edgetry.bin
+SELINUX=Enforcing
+FAILED_UNITS=0
+TAINTED=516
+=== 1. DMESG BAD / WARNINGS (PRE-SLEEP) ===
+BAD_PRE=4
+  [    0.121544] WARNING: drivers/of/base.c:125 at of_bus_n_addr_cells+0xb4/0x108, CPU#8: swapper/0/1
+  [    0.121552] Modules linked in:
+  [    0.121556] CPU: 8 UID: 0 PID: 1 Comm: swapper/0 Tainted: G S                  7.3.0-5afe919c8cc7-47676140564.1-aurora-edge #1796576234 PREEMPT(lazy) 
+  [    0.121559] Tainted: [S]=CPU_OUT_OF_SPEC
+  [    0.121560] Hardware name: Apple Inc. MacBook Air (13-inch, M4)/J713, BIOS aura dev-fd476e2940db / U-Boot 2026.07-g5c0d5fe1a222 07/01/2026
+  [    0.121561] pstate: 61000009 (nZCv daif -PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+  [    0.121563] pc : of_bus_n_addr_cells+0xb4/0x108
+  [    0.121565] lr : of_bus_n_addr_cells+0xb4/0x108
+  [    0.121567] sp : ffff8000800b6fe0
+  [    0.121568] x29: ffff8000800b6ff0 x28: ffffffffff628f50 x27: ffff01005c18e848
+  [    0.121570] x26: ffffffffff628f40 x25: ffff00fc99df8c00 x24: ffffab3d04f13000
+  [    0.121572] x23: ffffab3d03041ad0 x22: ffffab3d031427bf x21: ffffab3d030cbb3d
+  [    0.121573] x20: ffff01005c18db20 x19: 0000000000000001 x18: 0000000000000045
+  [    0.121575] x17: 0000000000000001 x16: ffffab3d04b6d000 x15: 0000000000008000
+  [    0.121577] x14: 0000000000000000 x13: 3030303030656130 x12: 0000000000000003
+  [    0.121578] x11: 0000000000000001 x10: ffffffffffffdfff x9 : 5d99db00ddd23800
+  [    0.121580] x8 : 5d99db00ddd23800 x7 : 7365726464612327 x6 : 20676e697373694d
+  [    0.121582] x5 : ffffab3d0507505f x4 : 0000000000000000 x3 : ffff8000800b6d08
+  [    0.121584] x2 : ffff8000800b6d10 x1 : 3fffffffffffdfff x0 : 000000000000002e
+  [    0.121585] Call trace:
+  [    0.121589]  of_bus_n_addr_cells+0xb4/0x108 (P)
+  [    0.121592]  of_dma_region_cells+0xb0/0x118
+  [    0.121595]  of_iommu_get_resv_regions+0x19c/0x338
+  [    0.121599]  iommu_dma_get_resv_regions+0x70/0x88
+  [    0.121600]  apple_dart_get_resv_regions+0xd4/0xcd0
+  [    0.121603]  iommu_create_device_fw_mappings+0x8c/0x2f0
+  [    0.121607]  iommu_setup_default_domain+0x3a4/0x6f0
+  [    0.121610]  iommu_device_register+0x148/0x230
+  [    0.121612]  apple_dart_probe+0x2374/0x2588
+  [    0.121615]  platform_probe+0x64/0xb0
+  [    0.121618]  really_probe+0x15c/0x450
+  [    0.121620]  __driver_probe_device+0xd8/0x188
+  [    0.121623]  driver_probe_device+0x44/0x1b8
+  [    0.121624]  __driver_attach+0xb8/0x240
+  [    0.121628]  bus_for_each_dev+0xf4/0x158
+  [    0.121630]  driver_attach+0x2c/0x40
+  [    0.121634]  bus_add_driver+0x168/0x2d8
+  [    0.121636]  driver_register+0x70/0x110
+  [    0.121638]  __platform_driver_register+0x2c/0x40
+  [    0.121640]  apple_dart_driver_init+0x2c/0x40
+  [    0.121645]  do_one_initcall+0xe8/0x438
+  [    0.121710] WARNING: drivers/of/base.c:152 at of_bus_n_size_cells+0xb4/0x108, CPU#8: swapper/0/1
+  [    0.121713] Modules linked in:
+  [    0.121714] CPU: 8 UID: 0 PID: 1 Comm: swapper/0 Tainted: G S      W           7.3.0-5afe919c8cc7-47676140564.1-aurora-edge #1796576234 PREEMPT(lazy) 
+  [    0.121716] Tainted: [S]=CPU_OUT_OF_SPEC, [W]=WARN
+  [    0.121717] Hardware name: Apple Inc. MacBook Air (13-inch, M4)/J713, BIOS aura dev-fd476e2940db / U-Boot 2026.07-g5c0d5fe1a222 07/01/2026
+  [    0.121718] pstate: 61000009 (nZCv daif -PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+  [    0.121719] pc : of_bus_n_size_cells+0xb4/0x108
+  [    0.121721] lr : of_bus_n_size_cells+0xb4/0x108
+  [    0.121723] sp : ffff8000800b6fe0
+  [    0.121723] x29: ffff8000800b6ff0 x28: ffffffffff628f50 x27: ffff01005c18e848
+  [    0.121725] x26: ffffffffff628f40 x25: ffff00fc99df8c00 x24: ffffab3d04f13000
+  [    0.121727] x23: ffffab3d03142712 x22: ffffab3d031427bf x21: ffffab3d0315f015
+  [    0.121728] x20: ffff01005c18db20 x19: 0000000000000001 x18: 0000000000000045
+  [    0.121730] x17: 0000000000000001 x16: ffffab3d04b6d000 x15: 0000000000008000
+  [    0.121731] x14: 0000000000000000 x13: 3030303030656130 x12: 0000000000000003
+  [    0.121733] x11: 0000000000000001 x10: ffffffffffffdfff x9 : 5d99db00ddd23800
+  [    0.121734] x8 : 5d99db00ddd23800 x7 : 632d657a69732327 x6 : 20676e697373694d
+  [    0.121736] x5 : ffffab3d0507505c x4 : 0000000000000000 x3 : ffff8000800b6d08
+  [    0.121737] x2 : ffff8000800b6d10 x1 : 3fffffffffffdfff x0 : 000000000000002b
+  [    0.121739] Call trace:
+  [    0.121739]  of_bus_n_size_cells+0xb4/0x108 (P)
+  [    0.121741]  of_dma_region_cells+0xbc/0x118
+  [    0.121743]  of_iommu_get_resv_regions+0x19c/0x338
+  [    0.121746]  iommu_dma_get_resv_regions+0x70/0x88
+  [    0.121747]  apple_dart_get_resv_regions+0xd4/0xcd0
+  [    0.121749]  iommu_create_device_fw_mappings+0x8c/0x2f0
+  [    0.121752]  iommu_setup_default_domain+0x3a4/0x6f0
+  [    0.121755]  iommu_device_register+0x148/0x230
+  [    0.121757]  apple_dart_probe+0x2374/0x2588
+  [    0.121760]  platform_probe+0x64/0xb0
+  [    0.121762]  really_probe+0x15c/0x450
+  [    0.121763]  __driver_probe_device+0xd8/0x188
+  [    0.121767]  driver_probe_device+0x44/0x1b8
+  [    0.121768]  __driver_attach+0xb8/0x240
+  [    0.121771]  bus_for_each_dev+0xf4/0x158
+  [    0.121774]  driver_attach+0x2c/0x40
+  [    0.121777]  bus_add_driver+0x168/0x2d8
+  [    0.121780]  driver_register+0x70/0x110
+  [    0.121781]  __platform_driver_register+0x2c/0x40
+  [    0.121783]  apple_dart_driver_init+0x2c/0x40
+  [    0.121786]  do_one_initcall+0xe8/0x438
+=== 2. NFC / STOCKHOLM (#4112 / #4486) ===
+[    4.347943] apple-stockholm 2-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+NFCDT: /proc/device-tree/soc/spmi@390914000/nfc@9 status=okay
+/var/lib/aurora-test/fedge/edge-verify-batch.sh: line 31: /proc/device-tree/soc/spmi@390914000/nfc@9/status: No such file or directory
+total 0
+drwxr-xr-x. 2 root root     0 Dec  6 21:34 .
+drwxr-xr-x. 6 root root     0 Dec  6 21:34 ..
+lrwxrwxrwx. 1 root root     0 Dec  6 21:38 2-09 -> ../../../../devices/platform/soc/390914000.spmi/spmi-2/2-09
+--w-------. 1 root root 16384 Dec  6 21:38 bind
+lrwxrwxrwx. 1 root root     0 Dec  6 21:34 module -> ../../../../module/apple_stockholm
+--w-------. 1 root root 16384 Dec  6 21:38 uevent
+--w-------. 1 root root 16384 Dec  6 21:38 unbind
+=== 3. DCP HANDOFF (#2621) & CAMERA INDICATOR ===
+[    0.000000] OF: reserved mem: 0x00000103fff70000..0x00000103fff73fff (16 KiB) nomap non-reusable uat-handoff
+[    0.050137] t8132-platform-handoff: supplied 0 platform nodes, 1 PMGR policy properties
+[    2.117035] apple-dcp 30ae00000.dcp: Detected display with notch of 64 pixel (shown)
+[    2.117372] apple-dcp 30ae00000.dcp: panel ADT: parsed, panel node absent, dimensions 290x189 mm
+[    2.118566] apple-dcp 30ae00000.dcp: no boot framebuffer
+[    2.118752] apple-dcp 30ae00000.dcp: RTKit: Initializing (protocol version 12)
+[    2.118863] apple-dcp 30ae00000.dcp: shmem_setup: iova: 100066b5000 -> pa: 103e1b19000 -> iomem: ffff800088d61000
+[    2.118882] apple-dcp 30ae00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff800088d78000
+[    2.120003] apple-dcp 30ae00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff800088d80000
+[    2.120092] apple-dcp 30ae00000.dcp: shmem_setup: iova: 100066d0000 -> pa: 103e1b34000 -> iomem: ffff800083e18000
+[    2.120743] apple-dcp 286e00000.dcp: DCP index:1 dptx target phy: 0 dptx die: 0
+[    2.121264] apple-dcp 286e00000.dcp: no boot framebuffer
+[    2.121456] apple-dcp 286e00000.dcp: RTKit: Initializing (protocol version 12)
+[    2.121549] apple-dcp 286e00000.dcp: shmem_setup: iova: 100066b5000 -> pa: 103e17ed000 -> iomem: ffff800088dc1000
+[    2.121569] apple-dcp 286e00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff800083e24000
+[    2.122407] apple-dcp 286e00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff800088db0000
+[    2.122488] apple-dcp 286e00000.dcp: shmem_setup: iova: 100066d0000 -> pa: 103e1808000 -> iomem: ffff800088e00000
+[    2.123703] apple-dcp 48ae00000.dcp: DCP index:2 dptx target phy: 0 dptx die: 0
+[    2.124028] apple-dcp 48ae00000.dcp: no boot framebuffer
+[    2.124214] apple-dcp 48ae00000.dcp: RTKit: Initializing (protocol version 12)
+[    2.124306] apple-dcp 48ae00000.dcp: shmem_setup: iova: 100066b5000 -> pa: 103e04c1000 -> iomem: ffff800088e61000
+[    2.124324] apple-dcp 48ae00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff800088e44000
+[    2.125205] apple-dcp 48ae00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff800088e4c000
+[    2.125291] apple-dcp 48ae00000.dcp: shmem_setup: iova: 100066d0000 -> pa: 103e04dc000 -> iomem: ffff800088e78000
+[    2.128382] apple-dcp 286e00000.dcp: firmware 27: DPTX controller on 0x24, ports on 0x2a (advertised)
+[    2.128392] apple-dcp 48ae00000.dcp: firmware 27: DPTX controller on 0x24, ports on 0x2a (advertised)
+[    2.129019] apple-dcp 30ae00000.dcp: RTKit: syslog message: ap_link.c:301: shared memory dva: 0x10fffe00000 0xffffffff000d7000
+[    2.129057] apple-dcp 30ae00000.dcp: RTKit: syslog message: ap_link.c:278: ap_link: IOMFB: DCP heap size: 0x1030000 [iBoot:0x1030000] [LinkService:0x0]
+[    2.129365] apple-dcp 286e00000.dcp: AFK[ep:20]: new service powerlog-service on channel 1
+[    2.129375] apple-dcp 48ae00000.dcp: AFK[ep:20]: new service powerlog-service on channel 1
+=== 4. V4L2 CAMERA & DESK VIEW ===
+Apple ProRes encoder (platform:281000000.video-codec):
+	/dev/video10
+	/dev/video11
+
+avd (platform:3a1080000.video-decode):
+	/dev/video16
+	/dev/media0
+
+Apple JPEG encoder (platform:3a5000000.jpeg):
+	/dev/video12
+	/dev/video13
+
+Apple JPEG encoder (platform:3a5060000.jpeg):
+	/dev/video14
+	/dev/video15
+
+Apple AVE video encoder (platform:421100000.video-encode):
+	/dev/video18
+
+MacBook Air Camera (platform:48c000000.isp):
+	/dev/video0
+	/dev/media1
+
+Desk View Camera (platform:48c000000.isp:desk):
+	/dev/video1
+
+Apple scaler/CSC (platform:505000000.scaler):
+	/dev/video17
+ISP_VDEV: /dev/video0 card='MacBook Air Camera' bus='platform:48c000000.isp'
+ISP_VDEV: /dev/video1 card='Desk View Camera' bus='platform:48c000000.isp:desk'
+--- MAIN_DEV=/dev/video0 FORMATS ---
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1920x1080
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 640x480
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1280x720
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1760x1328
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1328x1760
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1552x1552
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1080x1920
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1280x960
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 960x1280
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+--- MAIN_DEV STREAM ALL ADVERTISED MODES ---
+  STREAM /dev/video0 NV12 1920x1080 cnt=15 rc=0 (	Width/Height      : 1920/1080 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=<<<<<<<<<<<<<<< 
+  STREAM /dev/video0 NV12 640x480 cnt=15 rc=0 (	Width/Height      : 640/480 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=<<<<<<<<<<<<<<< 
+  STREAM /dev/video0 NV12 1280x720 cnt=15 rc=0 (	Width/Height      : 1280/720 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=<<<<<<<<<<<<<<< 
+  STREAM /dev/video0 NV12 1760x1328 cnt=15 rc=0 (	Width/Height      : 1760/1328 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=<<<<<<<<<<<<<<< 
+  STREAM /dev/video0 NV12 1328x1760 cnt=15 rc=0 (	Width/Height      : 1328/1760 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=<<<<<<<<<<<<<<< 
+  STREAM /dev/video0 NV12 1552x1552 cnt=15 rc=0 (	Width/Height      : 1552/1552 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=<<<<<<<<<<<<<<< 
+  STREAM /dev/video0 NV12 1080x1920 cnt=15 rc=0 (	Width/Height      : 1080/1920 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=<<<<<<<<<<<<<<< 
+  STREAM /dev/video0 NV12 1280x960 cnt=15 rc=0 (	Width/Height      : 1280/960 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=<<<<<<<<<<<<<<< 
+  STREAM /dev/video0 NV12 960x1280 cnt=15 rc=0 (	Width/Height      : 960/1280 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=<<<<<<<<<<<<<<< 
+--- DESK_DEV=/dev/video1 FORMATS ---
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1920x1440
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+--- DESK_DEV STREAM ---
+  STREAM /dev/video1 NV12 1920x1440 cnt=30 rc=0 (	Width/Height      : 1920/1440 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< 
+--- MUTUAL EXCLUSION & POST-DESK MAIN STREAM ---
+  MUTEX main-while-desk rc=0 out=		VIDIOC_STREAMON returned -1 (Device or resource busy) 
+  STREAM /dev/video0 NV12 1920x1080 cnt=15 rc=0 (	Width/Height      : 1920/1080 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=<<<<<<<<<<<<<<< 
+--- ISP DMESG ERRORS ---
+[    2.236966] aurora-g16 302600000.gpu: mapped firmware crash storage 0x10001f54000/0x8000
+[  268.330480] apple-isp 48c000000.isp: ch 0: sensor 0x958, 13 configs, platform 0x17, setfile apple/isp_2224_01XX.dat
+[  268.330916] apple-isp 48c000000.isp: ch 0: per-module LSC 19x17 (8-bit)
+[  268.609659] apple-isp 48c000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
+=== 5. PIODMA DMATEST (#3345 / #4518) ===
+total 0
+drwxr-xr-x.  2 root root 0 Dec  6 21:34 .
+drwxr-xr-x. 80 root root 0 Dec  6 21:34 ..
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma0chan0 -> ../../devices/platform/soc/393300000.dma-controller/dma/dma0chan0
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma0chan1 -> ../../devices/platform/soc/393300000.dma-controller/dma/dma0chan1
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma0chan2 -> ../../devices/platform/soc/393300000.dma-controller/dma/dma0chan2
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma0chan3 -> ../../devices/platform/soc/393300000.dma-controller/dma/dma0chan3
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma0chan4 -> ../../devices/platform/soc/393300000.dma-controller/dma/dma0chan4
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma0chan5 -> ../../devices/platform/soc/393300000.dma-controller/dma/dma0chan5
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma0chan6 -> ../../devices/platform/soc/393300000.dma-controller/dma/dma0chan6
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma0chan7 -> ../../devices/platform/soc/393300000.dma-controller/dma/dma0chan7
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma0chan8 -> ../../devices/platform/soc/393300000.dma-controller/dma/dma0chan8
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan0 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan0
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan1 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan1
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan10 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan10
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan11 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan11
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan12 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan12
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan2 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan2
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan3 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan3
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan4 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan4
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan5 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan5
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan6 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan6
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan7 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan7
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan8 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan8
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma1chan9 -> ../../devices/platform/soc/393800000.dma-controller/dma/dma1chan9
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan0 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan0
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan1 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan1
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan10 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan10
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan100 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan100
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan101 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan101
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan102 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan102
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan103 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan103
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan104 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan104
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan105 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan105
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan106 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan106
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan107 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan107
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan108 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan108
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan109 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan109
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan11 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan11
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan110 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan110
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan111 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan111
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan112 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan112
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan113 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan113
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan114 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan114
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan115 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan115
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan116 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan116
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan117 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan117
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan118 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan118
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan119 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan119
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan12 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan12
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan120 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan120
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan121 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan121
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan122 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan122
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan123 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan123
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan124 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan124
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan125 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan125
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan126 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan126
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan127 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan127
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan13 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan13
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan14 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan14
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan15 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan15
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan16 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan16
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan17 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan17
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan18 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan18
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan19 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan19
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan2 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan2
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan20 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan20
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan21 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan21
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan22 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan22
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan23 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan23
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan24 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan24
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan25 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan25
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan26 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan26
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan27 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan27
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan28 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan28
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan29 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan29
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan3 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan3
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan30 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan30
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan31 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan31
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan32 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan32
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan33 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan33
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan34 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan34
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan35 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan35
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan36 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan36
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan37 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan37
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan38 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan38
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan39 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan39
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan4 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan4
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan40 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan40
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan41 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan41
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan42 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan42
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan43 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan43
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan44 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan44
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan45 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan45
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan46 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan46
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan47 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan47
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan48 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan48
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan49 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan49
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan5 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan5
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan50 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan50
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan51 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan51
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan52 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan52
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan53 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan53
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan54 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan54
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan55 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan55
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan56 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan56
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan57 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan57
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan58 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan58
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan59 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan59
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan6 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan6
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan60 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan60
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan61 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan61
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan62 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan62
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan63 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan63
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan64 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan64
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan65 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan65
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan66 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan66
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan67 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan67
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan68 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan68
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan69 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan69
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan7 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan7
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan70 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan70
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan71 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan71
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan72 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan72
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan73 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan73
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan74 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan74
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan75 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan75
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan76 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan76
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan77 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan77
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan78 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan78
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan79 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan79
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan8 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan8
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan80 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan80
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan81 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan81
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan82 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan82
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan83 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan83
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan84 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan84
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan85 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan85
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan86 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan86
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan87 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan87
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan88 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan88
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan89 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan89
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan9 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan9
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan90 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan90
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan91 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan91
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan92 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan92
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan93 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan93
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan94 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan94
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan95 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan95
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan96 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan96
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan97 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan97
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan98 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan98
+lrwxrwxrwx.  1 root root 0 Dec  6 21:34 dma2chan99 -> ../../devices/platform/soc/3ade00000.dma-controller/dma/dma2chan99
+[    2.117471] platform 30ae00000.dcp:piodma: Adding to iommu group 24
+[    2.117795] platform 30ae00000.dcp:piodma: Invalid iommu-addresses translation
+[    2.118256] platform 30ae00000.dcp:piodma: Invalid iommu-addresses translation
+[    2.120966] platform 286e00000.dcp:piodma: Adding to iommu group 25
+[    2.123797] platform 48ae00000.dcp:piodma: Adding to iommu group 26
+dmatest module not built in this kernel
+=== 6. S2IDLE + POST-S2IDLE PCI RESCAN (#3755 / #4569) ===
+PMU_RTC=rtc1
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Sun Dec  6 21:39:18 2026
+S2IDLE rc=0 success 0->1
+WIFI_PRE_RESCAN: wld0:connected
+DEV_RESCAN_RC=1
+GLOBAL_RESCAN_RC=0
+WIFI_POST_RESCAN: wld0:connected
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 3.738/8.914/12.423/3.736 ms
+[    4.234223] usbcore: registered new interface driver brcmfmac
+[    4.235649] brcmfmac 0000:01:00.0: enabling device (0000 -> 0002)
+[    4.248670] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac4388c2-pcie for chip BCM4388/6
+[    5.662245] brcmfmac 0000:01:00.0: Using 41-bit DMA addresses
+[    5.670446] brcmfmac 0000:01:00.0: using bidirectional receive DMA
+[    5.830273] brcmfmac: brcmf_c_process_txcap_blob: TxCap blob found, loading
+[    5.833184] brcmfmac: brcmf_c_process_cal_blob: Calibration blob provided by platform, loading
+[    5.854666] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4388/6 wl0: Aug 26 2026 05:28:29 version 23.10.1042.0.41.51.242 FWID 01-ba1b359c
+[    6.327454] brcmfmac 0000:01:00.0 wld0: renamed from wlan0
+[   11.156703] brcmfmac: brcmf_cfg80211_update_country: country AU set in firmware (AU rev 0)
+[  286.682460] pcieport 0000:00:00.0: userspace rescan is disabled by the host bridge
+=== 7. DMESG BAD / WARNINGS (POST) ===
+BAD_POST=4
+  [    0.121544] WARNING: drivers/of/base.c:125 at of_bus_n_addr_cells+0xb4/0x108, CPU#8: swapper/0/1
+  [    0.121552] Modules linked in:
+  [    0.121556] CPU: 8 UID: 0 PID: 1 Comm: swapper/0 Tainted: G S                  7.3.0-5afe919c8cc7-47676140564.1-aurora-edge #1796576234 PREEMPT(lazy) 
+  [    0.121559] Tainted: [S]=CPU_OUT_OF_SPEC
+  [    0.121560] Hardware name: Apple Inc. MacBook Air (13-inch, M4)/J713, BIOS aura dev-fd476e2940db / U-Boot 2026.07-g5c0d5fe1a222 07/01/2026
+  [    0.121561] pstate: 61000009 (nZCv daif -PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+  [    0.121563] pc : of_bus_n_addr_cells+0xb4/0x108
+  [    0.121565] lr : of_bus_n_addr_cells+0xb4/0x108
+  [    0.121567] sp : ffff8000800b6fe0
+  [    0.121568] x29: ffff8000800b6ff0 x28: ffffffffff628f50 x27: ffff01005c18e848
+  [    0.121570] x26: ffffffffff628f40 x25: ffff00fc99df8c00 x24: ffffab3d04f13000
+  [    0.121572] x23: ffffab3d03041ad0 x22: ffffab3d031427bf x21: ffffab3d030cbb3d
+  [    0.121573] x20: ffff01005c18db20 x19: 0000000000000001 x18: 0000000000000045
+  [    0.121575] x17: 0000000000000001 x16: ffffab3d04b6d000 x15: 0000000000008000
+  [    0.121577] x14: 0000000000000000 x13: 3030303030656130 x12: 0000000000000003
+  [    0.121578] x11: 0000000000000001 x10: ffffffffffffdfff x9 : 5d99db00ddd23800
+  [    0.121580] x8 : 5d99db00ddd23800 x7 : 7365726464612327 x6 : 20676e697373694d
+  [    0.121582] x5 : ffffab3d0507505f x4 : 0000000000000000 x3 : ffff8000800b6d08
+  [    0.121584] x2 : ffff8000800b6d10 x1 : 3fffffffffffdfff x0 : 000000000000002e
+  [    0.121585] Call trace:
+  [    0.121589]  of_bus_n_addr_cells+0xb4/0x108 (P)
+  [    0.121592]  of_dma_region_cells+0xb0/0x118
+  [    0.121595]  of_iommu_get_resv_regions+0x19c/0x338
+  [    0.121599]  iommu_dma_get_resv_regions+0x70/0x88
+  [    0.121600]  apple_dart_get_resv_regions+0xd4/0xcd0
+  [    0.121603]  iommu_create_device_fw_mappings+0x8c/0x2f0
+  [    0.121607]  iommu_setup_default_domain+0x3a4/0x6f0
+  [    0.121610]  iommu_device_register+0x148/0x230
+  [    0.121612]  apple_dart_probe+0x2374/0x2588
+  [    0.121615]  platform_probe+0x64/0xb0
+  [    0.121618]  really_probe+0x15c/0x450
+  [    0.121620]  __driver_probe_device+0xd8/0x188
+  [    0.121623]  driver_probe_device+0x44/0x1b8
+  [    0.121624]  __driver_attach+0xb8/0x240
+  [    0.121628]  bus_for_each_dev+0xf4/0x158
+  [    0.121630]  driver_attach+0x2c/0x40
+  [    0.121634]  bus_add_driver+0x168/0x2d8
+  [    0.121636]  driver_register+0x70/0x110
+  [    0.121638]  __platform_driver_register+0x2c/0x40
+  [    0.121640]  apple_dart_driver_init+0x2c/0x40
+  [    0.121645]  do_one_initcall+0xe8/0x438
+  [    0.121710] WARNING: drivers/of/base.c:152 at of_bus_n_size_cells+0xb4/0x108, CPU#8: swapper/0/1
+  [    0.121713] Modules linked in:
+  [    0.121714] CPU: 8 UID: 0 PID: 1 Comm: swapper/0 Tainted: G S      W           7.3.0-5afe919c8cc7-47676140564.1-aurora-edge #1796576234 PREEMPT(lazy) 
+  [    0.121716] Tainted: [S]=CPU_OUT_OF_SPEC, [W]=WARN
+  [    0.121717] Hardware name: Apple Inc. MacBook Air (13-inch, M4)/J713, BIOS aura dev-fd476e2940db / U-Boot 2026.07-g5c0d5fe1a222 07/01/2026
+  [    0.121718] pstate: 61000009 (nZCv daif -PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+  [    0.121719] pc : of_bus_n_size_cells+0xb4/0x108
+  [    0.121721] lr : of_bus_n_size_cells+0xb4/0x108
+  [    0.121723] sp : ffff8000800b6fe0
+  [    0.121723] x29: ffff8000800b6ff0 x28: ffffffffff628f50 x27: ffff01005c18e848
+  [    0.121725] x26: ffffffffff628f40 x25: ffff00fc99df8c00 x24: ffffab3d04f13000
+  [    0.121727] x23: ffffab3d03142712 x22: ffffab3d031427bf x21: ffffab3d0315f015
+  [    0.121728] x20: ffff01005c18db20 x19: 0000000000000001 x18: 0000000000000045
+  [    0.121730] x17: 0000000000000001 x16: ffffab3d04b6d000 x15: 0000000000008000
+  [    0.121731] x14: 0000000000000000 x13: 3030303030656130 x12: 0000000000000003
+  [    0.121733] x11: 0000000000000001 x10: ffffffffffffdfff x9 : 5d99db00ddd23800
+  [    0.121734] x8 : 5d99db00ddd23800 x7 : 632d657a69732327 x6 : 20676e697373694d
+  [    0.121736] x5 : ffffab3d0507505c x4 : 0000000000000000 x3 : ffff8000800b6d08
+  [    0.121737] x2 : ffff8000800b6d10 x1 : 3fffffffffffdfff x0 : 000000000000002b
+  [    0.121739] Call trace:
+  [    0.121739]  of_bus_n_size_cells+0xb4/0x108 (P)
+  [    0.121741]  of_dma_region_cells+0xbc/0x118
+  [    0.121743]  of_iommu_get_resv_regions+0x19c/0x338
+  [    0.121746]  iommu_dma_get_resv_regions+0x70/0x88
+  [    0.121747]  apple_dart_get_resv_regions+0xd4/0xcd0
+  [    0.121749]  iommu_create_device_fw_mappings+0x8c/0x2f0
+  [    0.121752]  iommu_setup_default_domain+0x3a4/0x6f0
+  [    0.121755]  iommu_device_register+0x148/0x230
+  [    0.121757]  apple_dart_probe+0x2374/0x2588
+  [    0.121760]  platform_probe+0x64/0xb0
+  [    0.121762]  really_probe+0x15c/0x450
+  [    0.121763]  __driver_probe_device+0xd8/0x188
+  [    0.121767]  driver_probe_device+0x44/0x1b8
+  [    0.121768]  __driver_attach+0xb8/0x240
+  [    0.121771]  bus_for_each_dev+0xf4/0x158
+  [    0.121774]  driver_attach+0x2c/0x40
+  [    0.121777]  bus_add_driver+0x168/0x2d8
+  [    0.121780]  driver_register+0x70/0x110
+  [    0.121781]  __platform_driver_register+0x2c/0x40
+  [    0.121783]  apple_dart_driver_init+0x2c/0x40
+  [    0.121786]  do_one_initcall+0xe8/0x438
+ALL_DONE
+
+=== POST-WAKE 2688x2688 & FORMAT CHECK ===
+=== POST-WAKE LIST FORMATS ===
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1920x1080
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 640x480
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1280x720
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1760x1328
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1328x1760
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1552x1552
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1080x1920
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1280x960
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 960x1280
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 2688x2688
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+=== TEST 2688x2688 NV12 + P010 ===
+  STREAM NV12 2688x2688 rc=0 (	Width/Height      : 2688/2688 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=<<<<<<<<<<<<<<< 
+  STREAM P010 1920x1080 rc=0 (	Width/Height      : 2688/2688 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=The pixelformat 'P010' is invalid <<<<<<<<<<<<<<< 
+  STREAM P010 1280x720 rc=0 (	Width/Height      : 2688/2688 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=The pixelformat 'P010' is invalid <<<<<<<<<<<<<<< 
+  STREAM P010 1552x1552 rc=0 (	Width/Height      : 2688/2688 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=The pixelformat 'P010' is invalid <<<<<<<<<<<<<<< 
+  STREAM P010 2688x2688 rc=0 (	Width/Height      : 2688/2688 	Pixel Format      : 'NV12' (Y/UV 4:2:0) ) out=The pixelformat 'P010' is invalid <<<<<<<<<<<<<<< 
+=== ISP DMESG ===
+[  268.330480] apple-isp 48c000000.isp: ch 0: sensor 0x958, 13 configs, platform 0x17, setfile apple/isp_2224_01XX.dat
+[  268.330916] apple-isp 48c000000.isp: ch 0: per-module LSC 19x17 (8-bit)
+[  268.609659] apple-isp 48c000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
