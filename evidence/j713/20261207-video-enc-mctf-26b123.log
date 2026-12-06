@@ -1,0 +1,128 @@
+# j713 video-enc: H.264/HEVC encode + AVE MCTF (26B123 layout, linux#4954 merged at 9deaf9378692)
+# Exact-head b8aefef5204b apple-ave.ko on published Edge 7.3.0-5afe919c8cc7-47676140564.1-aurora-edge
+# Guarded one-shot, own J713 DTBs (DART SID 0 + SID 15), Aura 1.0.0b19, default cmdline; restored to saved f5f6446c
+
+host=j713 model=Apple MacBook Air (13-inch, M4, 2025) compat=apple,j713 apple,t8132 apple,arm-platform 
+boot_id=a6b94e97-f4a4-4774-b73a-2ebeae52e1b8 kernel=7.3.0-5afe919c8cc7-47676140564.1-aurora-edge stage2=1.0.0b19
+trial=aura/trbtry.bin
+cmdline=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-5afe919c8cc7-47676140564.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60
+== AVE probe lines
+[    4.821115] aurora kernel: apple-ave 421100000.video-encoder: firmware build 26B123 (TEXT 0x154000 CRC 99fc929a, DATA 0x12c000)
+== AVE DT nodes + iommus (phandle, stream pairs)
+AVE_NODE /proc/device-tree/soc/video-encoder@421100000 compat=apple,t8132-ave apple,ave  iommus= 000000c7 00000000 000000c7 0000000f
+ 000000c8 00000000 000000c8 0000000f
+== video nodes
+NODE /dev/video0 apple-isp 48c000000.isp
+NODE /dev/video1 Desk View Camera 48c000000.isp
+NODE /dev/video10 apple-prores 281000000.video-codec
+NODE /dev/video11 apple-prores-decode 281000000.video-codec
+NODE /dev/video12 apple-jpeg 3a5000000.jpeg
+NODE /dev/video13 apple-jpeg-dec 3a5000000.jpeg
+NODE /dev/video14 apple-jpeg 3a5060000.jpeg
+NODE /dev/video15 apple-jpeg-dec 3a5060000.jpeg
+NODE /dev/video16 avd 3a1080000.video-decoder
+NODE /dev/video17 apple-scaler 505000000.scaler
+NODE /dev/video18 apple-ave 421100000.video-encoder
+CONTROL_MCTF_NODES=0
+== swap: stock  -> apple-ave.ko  vermagic '7.3.0-5afe919c8cc7-47676140564.1-aurora-edge SMP preempt mod_unload aarch64'
+[    4.821115] aurora kernel: apple-ave 421100000.video-encoder: firmware build 26B123 (TEXT 0x154000 CRC 99fc929a, DATA 0x12c000)
+[   74.096147] j713 kernel: apple-ave 421100000.video-encoder: firmware build 26B123 (TEXT 0x154000 CRC 99fc929a, DATA 0x12c000)
+[   74.097264] j713 kernel: apple-ave 421100000.video-encoder: MCTF filter at video19
+PATCHED_MCTF_NODES=1
+RUN default rc=0 ms=530 bytes=93312000 sha=3a2b099d6fd91b5c
+  | frame   9: seq   9 bytes 3297280 latency  16.54 ms  diff sd in 19.30 out  9.24  square in 82 out 82
+  | frame  10: seq  10 bytes 3297280 latency  10.54 ms  diff sd in 19.11 out  8.42  square in 86 out 86
+  | frame  11: seq  11 bytes 3297280 latency  13.01 ms  diff sd in 19.13 out  8.62  square in 90 out 90
+  | frame  12: seq  12 bytes 3297280 latency  14.56 ms  diff sd in 19.21 out  8.55  square in 92 out 93
+  | frame  13: seq  13 bytes 3297280 latency  14.47 ms  diff sd in 19.05 out  8.43  square in 97 out 97
+  | frame  14: seq  14 bytes 3297280 latency  14.46 ms  diff sd in 19.27 out  8.52  square in 98 out 99
+  | frame  15: seq  15 bytes 3297280 latency  15.15 ms  diff sd in 19.16 out  8.49  square in 96 out 97
+  | frame  16: seq  16 bytes 3297280 latency  14.44 ms  diff sd in 19.12 out  8.44  square in 94 out 92
+  | frame  17: seq  17 bytes 3297280 latency  14.49 ms  diff sd in 19.13 out  8.34  square in 90 out 90
+  | frame  18: seq  18 bytes 3297280 latency  15.34 ms  diff sd in 19.19 out  8.61  square in 91 out 91
+  | frame  19: seq  19 bytes 3297280 latency  14.70 ms  diff sd in 19.10 out  8.30  square in 88 out 88
+  | frame  20: seq  20 bytes 3297280 latency  14.51 ms  diff sd in 19.15 out  8.47  square in 85 out 86
+  | frame  21: seq  21 bytes 3297280 latency  14.72 ms  diff sd in 19.22 out  8.50  square in 84 out 86
+  | frame  22: seq  22 bytes 3297280 latency  14.49 ms  diff sd in 19.14 out  8.57  square in 86 out 87
+  | frame  23: seq  23 bytes 3297280 latency  14.50 ms  diff sd in 19.06 out  8.58  square in 86 out 87
+  | frame  24: seq  24 bytes 3297280 latency  14.58 ms  diff sd in 19.26 out  8.70  square in 85 out 86
+  | frame  25: seq  25 bytes 3297280 latency  14.53 ms  diff sd in 19.10 out  8.29  square in 88 out 87
+  | frame  26: seq  26 bytes 3297280 latency  14.64 ms  diff sd in 19.12 out  8.76  square in 97 out 97
+  | frame  27: seq  27 bytes 3297280 latency  14.46 ms  diff sd in 19.18 out  8.72  square in 117 out 117
+  | frame  28: seq  28 bytes 3297280 latency  15.26 ms  diff sd in 19.07 out  8.68  square in 134 out 134
+  | frame  29: seq  29 bytes 3297280 latency  14.58 ms  diff sd in 19.10 out  8.49  square in 154 out 153
+  | ---
+  | 30 frames in 0.47 s (64.0 fps); latency median 14.58 ms, p90 21.48 ms, max 36.01 ms
+  | static-region frame-to-frame luma diff sd (frames 6..): input 19.14 output 8.55 (output/input 0.45)
+  | timestamps copied: yes; blank outputs: 0; outputs identical to input in the region: 1
+RUN default2 rc=0 ms=680 bytes=93312000 sha=3a2b099d6fd91b5c
+  | frame   9: seq   9 bytes 3297280 latency  15.36 ms  diff sd in 19.30 out  9.24  square in 82 out 82
+  | frame  10: seq  10 bytes 3297280 latency  11.24 ms  diff sd in 19.11 out  8.42  square in 86 out 86
+  | frame  11: seq  11 bytes 3297280 latency  12.52 ms  diff sd in 19.13 out  8.62  square in 90 out 90
+  | frame  12: seq  12 bytes 3297280 latency  14.92 ms  diff sd in 19.21 out  8.55  square in 92 out 93
+  | frame  13: seq  13 bytes 3297280 latency  14.93 ms  diff sd in 19.05 out  8.43  square in 97 out 97
+  | frame  14: seq  14 bytes 3297280 latency  14.84 ms  diff sd in 19.27 out  8.52  square in 98 out 99
+  | frame  15: seq  15 bytes 3297280 latency  14.65 ms  diff sd in 19.16 out  8.49  square in 96 out 97
+  | frame  16: seq  16 bytes 3297280 latency  14.73 ms  diff sd in 19.12 out  8.44  square in 94 out 92
+  | frame  17: seq  17 bytes 3297280 latency  14.58 ms  diff sd in 19.13 out  8.34  square in 90 out 90
+  | frame  18: seq  18 bytes 3297280 latency  14.74 ms  diff sd in 19.19 out  8.61  square in 91 out 91
+  | frame  19: seq  19 bytes 3297280 latency  14.78 ms  diff sd in 19.10 out  8.30  square in 88 out 88
+  | frame  20: seq  20 bytes 3297280 latency  15.23 ms  diff sd in 19.15 out  8.47  square in 85 out 86
+  | frame  21: seq  21 bytes 3297280 latency  14.95 ms  diff sd in 19.22 out  8.50  square in 84 out 86
+  | frame  22: seq  22 bytes 3297280 latency  14.52 ms  diff sd in 19.14 out  8.57  square in 86 out 87
+  | frame  23: seq  23 bytes 3297280 latency  14.57 ms  diff sd in 19.06 out  8.58  square in 86 out 87
+  | frame  24: seq  24 bytes 3297280 latency  15.37 ms  diff sd in 19.26 out  8.70  square in 85 out 86
+  | frame  25: seq  25 bytes 3297280 latency  14.97 ms  diff sd in 19.10 out  8.29  square in 88 out 87
+  | frame  26: seq  26 bytes 3297280 latency  14.72 ms  diff sd in 19.12 out  8.76  square in 97 out 97
+  | frame  27: seq  27 bytes 3297280 latency  14.67 ms  diff sd in 19.18 out  8.72  square in 117 out 117
+  | frame  28: seq  28 bytes 3297280 latency  14.57 ms  diff sd in 19.07 out  8.68  square in 134 out 134
+  | frame  29: seq  29 bytes 3297280 latency  15.39 ms  diff sd in 19.10 out  8.49  square in 154 out 153
+  | ---
+  | 30 frames in 0.49 s (60.8 fps); latency median 14.93 ms, p90 24.75 ms, max 39.84 ms
+  | static-region frame-to-frame luma diff sd (frames 6..): input 19.14 output 8.55 (output/input 0.45)
+  | timestamps copied: yes; blank outputs: 0; outputs identical to input in the region: 1
+RUN l31 rc=0 ms=657 bytes=93312000 sha=202e1d643d9672d2
+  | frame   9: seq   9 bytes 3297280 latency  11.59 ms  diff sd in 19.30 out 19.30  square in 82 out 82
+  | frame  10: seq  10 bytes 3297280 latency  12.56 ms  diff sd in 19.11 out 19.11  square in 86 out 86
+  | frame  11: seq  11 bytes 3297280 latency  14.68 ms  diff sd in 19.13 out 19.13  square in 90 out 90
+  | frame  12: seq  12 bytes 3297280 latency  14.61 ms  diff sd in 19.21 out 19.21  square in 92 out 92
+  | frame  13: seq  13 bytes 3297280 latency  14.77 ms  diff sd in 19.05 out 19.05  square in 97 out 97
+  | frame  14: seq  14 bytes 3297280 latency  14.52 ms  diff sd in 19.27 out 19.27  square in 98 out 98
+  | frame  15: seq  15 bytes 3297280 latency  14.71 ms  diff sd in 19.16 out 19.16  square in 96 out 96
+  | frame  16: seq  16 bytes 3297280 latency  14.52 ms  diff sd in 19.12 out 19.12  square in 94 out 94
+  | frame  17: seq  17 bytes 3297280 latency  14.45 ms  diff sd in 19.13 out 19.13  square in 90 out 90
+  | frame  18: seq  18 bytes 3297280 latency  14.42 ms  diff sd in 19.19 out 19.19  square in 91 out 91
+  | frame  19: seq  19 bytes 3297280 latency  14.46 ms  diff sd in 19.10 out 19.10  square in 88 out 88
+  | frame  20: seq  20 bytes 3297280 latency  14.44 ms  diff sd in 19.15 out 19.15  square in 85 out 85
+  | frame  21: seq  21 bytes 3297280 latency  14.44 ms  diff sd in 19.22 out 19.22  square in 84 out 84
+  | frame  22: seq  22 bytes 3297280 latency  14.35 ms  diff sd in 19.14 out 19.14  square in 86 out 86
+  | frame  23: seq  23 bytes 3297280 latency  14.36 ms  diff sd in 19.06 out 19.06  square in 86 out 86
+  | frame  24: seq  24 bytes 3297280 latency  15.12 ms  diff sd in 19.26 out 19.26  square in 85 out 85
+  | frame  25: seq  25 bytes 3297280 latency  14.60 ms  diff sd in 19.10 out 19.10  square in 88 out 88
+  | frame  26: seq  26 bytes 3297280 latency  14.42 ms  diff sd in 19.12 out 19.12  square in 97 out 97
+  | frame  27: seq  27 bytes 3297280 latency  15.13 ms  diff sd in 19.18 out 19.18  square in 117 out 117
+  | frame  28: seq  28 bytes 3297280 latency  14.47 ms  diff sd in 19.07 out 19.07  square in 134 out 134
+  | frame  29: seq  29 bytes 3297280 latency  14.50 ms  diff sd in 19.10 out 19.10  square in 154 out 154
+  | ---
+  | 30 frames in 0.49 s (61.8 fps); latency median 14.60 ms, p90 22.63 ms, max 42.90 ms
+  | static-region frame-to-frame luma diff sd (frames 6..): input 19.14 output 19.14 (output/input 1.00)
+  | timestamps copied: yes; blank outputs: 0; outputs identical to input in the region: 1
+== kernel log since the row (AVE/DART/IOMMU/scaler)
+SCOPED_WARN_ERR=0
+== restore stock apple-ave
+RESTORED_STOCK srcversion=
+ROW_DONE rc=0
+
+== PSNR comparison vs clean source and Neo T8140 reference
+clean 30 noisy 30 neo 30 frames
+noisy input vs clean: PSNR-Y 25.499439 dB
+Neo output vs clean:  PSNR-Y 30.713461 dB
+out-default.nv12 frames=30 sha=3a2b099d6fd91b5c
+  identical_to_neo=0/30 identical_to_input=1/30
+  PSNR-Y [2..] vs clean 30.713461 dB, vs Neo output inf dB, vs input 28.763077 dB
+out-default2.nv12 frames=30 sha=3a2b099d6fd91b5c
+  identical_to_neo=0/30 identical_to_input=1/30
+  PSNR-Y [2..] vs clean 30.713461 dB, vs Neo output inf dB, vs input 28.763077 dB
+out-l31.nv12 frames=30 sha=202e1d643d9672d2
+  identical_to_neo=0/30 identical_to_input=1/30
+  PSNR-Y [2..] vs clean 25.499623 dB, vs Neo output 28.763299 dB, vs input 74.927018 dB
