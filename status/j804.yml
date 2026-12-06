@@ -37,5 +37,8 @@ features:
     kernel: 487b21fda2f40dc091dfeb842658a4d7550482ea
     note: 'Exact author trial. Awake SW_LID and KEY_POWER worked, then 2/2 s2idle
       wakes passed with one power-button wake and one lid-open wake. The separate
-      RTC-alarm result was 4/4 at Linux #4832 9137c8e5: https://github.com/aurora-silicon/linux/pull/4832'
+      RTC-alarm result was 4/4 at Linux #4832 9137c8e5: https://github.com/aurora-silicon/linux/pull/4832
+      At Linux #4840 c75b9f0bf3bb the writable SMC RTC is rtc0 and the PMU alarm is
+      rtc1. Two explicit rtc1 alarm wakes passed; default rtc0 is for clock writes.
+      https://github.com/aurora-silicon/linux/pull/4840'
     state: partial
