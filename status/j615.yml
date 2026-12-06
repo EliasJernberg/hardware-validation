@@ -121,14 +121,16 @@ features:
       to the CPU path, round trip MATCH (engine ~9-18 MB/s; CPU driver keeps priority)'
     state: working
   deep-sleep:
-    aura: 1.0.0b19-23-gdfe97a4b
-    by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7377621066
-    kernel: dbfe45ac89b6
-    note: 'tips: default deep (#3760/#4076) 3/3 + s2idle on main dbfe45ac + aura main
-      with #659; aura #639 without #659 cold-boots on wake (aura#659 A/B). 12-05 BOARD-SYNC:
-      receipt predates nightly 1675a623; a re-test needs a short deep sleep row'
+    aura: 1.0.0b19
+    by: DEEPSLEEP-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/9863cab5a74bea9b336ed64904527fadd21fb74f/evidence/j615/20261207-deepsleep-all-f5f6446c-deep.log
+    kernel: f5f6446c0265
+    note: 'Saved production default f5f6446c / Aura b19, default cmdline: 4/4 PMU
+      RTC (rtc1 by name) deep cycles (3x20 s + 120 s), firmware-confirmed resumes
+      0->1->2->3->4, same boot, wake 1.18-1.19 s after the alarm, suspend devices
+      0.7 s / resume devices 0.43 s, devices identical after each cycle, 0 kernel
+      errors. Sleep power not measurable on this cabling (port0 sources PD power).'
     state: working
   display:
     date: '2026-12-06'
