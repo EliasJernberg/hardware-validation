@@ -1,0 +1,35 @@
+=== J700 Pass 19 E2E Receipt: linux@main fb973d7754c19 + mesa@aurora-wip 9a6982bcf52 ===
+Board: MacBook Neo (J700, Apple T8140 / G17P B1)
+Trial kernel: 7.3.0-j700-pass19-main (linux@main fb973d7754c19, kernel sha256 778882bc0f36, aurora.ko sha256 b6758934121d)
+Stage 2: Aura 1.0.0b18-g16648d69 + rebuilt t8140-j700.dtb (USE_TRIAL_DTB=1)
+Mesa overlay: mesa@aurora-wip 9a6982bcf52
+  libvulkan_asahi.so sha256: edb9c713c6fad457b81b5e15f49ac064ec878e4c62dd91c3e4825b58b616d688
+  libgallium-26.3.0-devel.so sha256: 031f1394a93f3c99406bf41002417f532af8a67a0a2df17411e143a974d2efca
+
+1. Live ADT /sys/firmware/apple/adt (/arm-io/aon-ptd ptd_data_table, 192 B, 16 entries):
+   Entries: YD1L, XE1L, WF1L, XEMS, ETMS, Rn0e, Rn0g, 0n0l, 2n0l, Rn0p, Rn0s, XEXE, ETSO, 2TSO, 3TSO, XESO.
+   Result: Neither "IFtb" (battery) nor "2PCR" (pkg thermal budget) exists on J700; apple-aon-ptd-hwmon does not apply.
+
+2. CLPC apple,low-power-smc-notice (linux#4955):
+   Pre-sleep:  balanced -> low-power (P-cluster 4044 -> 3144 MHz, zETM records 0 -> 1) -> balanced (4044 MHz, zETM 1 -> 2), update errors: 0.
+   Post-s2idle: low-power (3144 MHz, zETM 3) -> balanced (4044 MHz, zETM 4), update errors: 0.
+
+3. ANE H17 F2H channel interrupts (linux#4945):
+   Pre-sleep:  40/40 add128 128/128 exact (max 0 ulp), p50 102.0 us / mean 104.4 us, ane-h17 IRQ delta +64 (0 -> 64).
+   Post-s2idle: 40/40 add128 128/128 exact (max 0 ulp), p50 119.7 us / mean 128.4 us, ane-h17 IRQ delta +71 (66 -> 137).
+
+4. Audio:
+   card0 (AOP), card1 (AppleJ700 [MacBook Neo J700], cs42l83 + max98360a), card8 (USBC) bound.
+
+5. GPU Vulkan + Gallium (linux#4908, #4924; mesa#1983, #1987, #1992, #1993):
+   - SPARSE_STRICT_PROBE=PASS (sparseResidencyNonResidentStrict=1, soft-fault strict sparse residency)
+   - g17_memcg_probe PASS: SUBMIT_LOOP 3x1000 @ 9281.4 / 9466.8 / 9971.6 submits/s
+   - Hard-IRQ mailbox fast path (#4908): irq/79-482600000.mailbox-recv thread wakeups +0 (vcsw 10 -> 10, ivcsw 0)
+   - mesh_spill_probe wg=256 PASS (center_rgba=(64,128,191,255))
+   - dEQP-VK (mesh_shader, indexed_draw, compute, ssbo, ray_query, sparse_resources, sync): 255/261 Passed, 0 Failed, 6 Not supported
+   - Gallium GLES3 (libgallium-26.3.0-devel.so 031f1394a93f, LD_DEBUG verified): dEQP-GLES3.functional.draw.draw_elements.triangles.* 4/4 Passed, 0 Failed
+
+6. s2idle RTC wake & post-resume:
+   rtcwake -d /dev/rtc0 -m mem -s 10 PASS; kwin_wayland active post-resume; post-resume mesh_spill_probe wg=128 PASS; post-resume ANE + CLPC PASS.
+   Kernel dmesg check: 0 warnings / BUGs / GPU faults / SMC errors.
+   Clean stock restore verified: 7.3.0-41.fc44.aurora.aarch64 (boot_id fbd23a50-974e-4f0c-916c-cce17ef3b661).
