@@ -1,0 +1,3 @@
+k114s M5 Pro, kernel 7.3.0-f5f6446c0265, fw 27, 2026-12-06 16:5x
+MSI MPG 325CQRXF direct on USB-C DP (no tunnel) 2560x1440@280 + second external 1920x1080@180 + internal 3024x1986@120 (after a PowerSaveMode re-modeset, linux#4696)
+Ryan: HDR on both externals washed out (linux#4682); same MSI on J316s fw 13.5 correct
