@@ -1,0 +1,10 @@
+HOST=mbp MODEL=Apple MacBook Pro (16-inch, M4 Pro) UNAME=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+BOOT_ID=ec6cc85d-b03d-4673-9132-9f28039bd6dd TRIAL=m1n1/trbtry.bin
+SELINUX=Enforcing FAILED_UNITS=0
+DRM=card2-DP-1 status=disconnected enabled=disabled
+DRM=card2-DP-2 status=disconnected enabled=disabled
+DRM=card2-DP-3 status=disconnected enabled=disabled
+DRM=card2-eDP-1 status=connected enabled=enabled
+DRM=card2-HDMI-A-1 status=disconnected enabled=disabled
+DRM=card2-USB-1 status=disconnected enabled=disabled
+BAD_DMESG_COUNT=0
