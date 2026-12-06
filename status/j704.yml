@@ -107,6 +107,7 @@ features:
     aura: 1.0.0b19
     by: wyr1028
     date: '2026-12-06'
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/76d518c/findings/15-ff41-rtc-alarm-wake.md
     issue: https://github.com/aurora-silicon/linux/issues/4531
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: >-
@@ -117,7 +118,9 @@ features:
       kernel/DTB, with the merged #4365 PMU RTC nodes added, completed three
       deep suspend/resume cycles: one manual power-button wake and two
       rtcwake alarm wakes (8 s and 15 s) that returned in the alarm second
-      with wake source NUB.SPMI0.SW3; suspend_stats reached success 7, fail 0.
+      with wake source NUB.SPMI0.SW3; the two alarm runs advanced suspend_stats
+      success from 5 to 6 to 7, with fail 0. The starting count includes
+      earlier suspend cycles in the same boot, including early MTP wakes.
       While the trackpad was in active use an MTP.DOCK.CHANNELS.AP0.IRQ wake
       could arrive before the alarm. The release DTB has no sleep node, so
       mem_sleep stays s2idle.
@@ -129,6 +132,20 @@ features:
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/backlight.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     state: working
+  ext-display:
+    aura: 1.0.0b19
+    by: wyr1028
+    date: '2026-12-06'
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/945c80b/evidence/display-20261206/README.txt
+    issue: https://github.com/aurora-silicon/linux/issues/4774
+    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    note: >-
+      USB-C to DisplayPort drives an HKC IG27Q at 2560x1440 120/144 Hz,
+      but window dragging is visibly choppy. At 120 Hz the drag capture's
+      submission interval was median 16.352 ms, P95 33.675 ms; callback
+      timing is not an independent physical scanout measurement. KWin uses
+      the M5 GPU. Native HDMI and multiple external displays remain untested.
+    state: partial
   gpu:
     aura: 1.0.0b19
     by: wyr1028
