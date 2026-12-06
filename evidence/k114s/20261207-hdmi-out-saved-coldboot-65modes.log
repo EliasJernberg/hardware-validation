@@ -1,0 +1,15 @@
+# k114s native HDMI on saved default, read-only, after the 09:36 cold boot (MAC-K114S, 2026-12-07T09:44:47+11:00); sink = Samsung TV
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+aura-1.0.0~b17-2.fc44.aarch64
+1.0.0b19
+status=connected enabled=enabled modes=65
+rejecting_count=0
+1024x768 1152x864 1280x1024 1280x720 1280x800 1440x900 1600x900 1680x1050 1920x1080 2560x1080 2560x1440 3840x1080 3840x1600 3840x2160 4096x2160 640x480 720x480 720x576 800x600 
+Dec 07 09:36:21 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 07 09:36:21 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_fixed_hdmi_reconnect: DP2HDMI HPD connected:1
+Dec 07 09:36:22 k114s kernel: apple-dcp 2b2e00000.dcp: HDMI: forwarding converter service requests (HBR3 link)
+Dec 07 09:36:29 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:65
+Dec 07 09:36:29 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:65
+Dec 07 09:36:29 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_poweron: DP2HDMI HPD connected:1
+Dec 07 09:36:29 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_poweron() starting
+Dec 07 09:36:29 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_set_power_state_req returned, 9996 ms remaining
