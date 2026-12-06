@@ -193,7 +193,7 @@ Unit speakerguardd.service could not be found.
              └─3745 /usr/libexec/speakerguardd-v2/speakerguardd --card AppleJ514 --pcm 1 --uid 1000 --params /var/lib/speakerguardd/params.bin
 
 déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: crossover declared to the kernel: true
-déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: j514s: card 1 (AppleJ514), speaker PCM 1 "Secondary" (1 substreams), blob 0x16460108 at 11890 mV full scale
+déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: j514s: card 1 (AppleJ514), speaker PCM 1 "Secondary" (1 substreams), blob 0x16460108 at <redacted> full scale
 déc. 06 13:14:18 <host> speakerguardd[3745]: engine sense binding: none
 déc. 06 13:14:18 <host> speakerguardd[3745]: sense binding offered: the engine's sense input is the one the self-check proved
 déc. 06 13:14:18 <host> speakerguardd[3745]: protection ready: every check holds; the protect stage idles until a stream starts
@@ -211,7 +211,7 @@ déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: self-check: j514s w
 déc. 06 13:13:38 localhost.localdomain systemd[1]: Started speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity).
 déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: V/I sense initialized: 12 switches enabled and read back
 déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: crossover declared to the kernel: true
-déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: j514s: card 1 (AppleJ514), speaker PCM 1 "Secondary" (1 substreams), blob 0x16460108 at 11890 mV full scale
+déc. 06 13:13:38 localhost.localdomain speakerguardd[3745]: j514s: card 1 (AppleJ514), speaker PCM 1 "Secondary" (1 substreams), blob 0x16460108 at <redacted> full scale
 déc. 06 13:14:18 <host> speakerguardd[3745]: engine sense binding: none
 déc. 06 13:14:18 <host> speakerguardd[3745]: sense binding offered: the engine's sense input is the one the self-check proved
 déc. 06 13:14:18 <host> speakerguardd[3745]: protection ready: every check holds; the protect stage idles until a stream starts

@@ -293,10 +293,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261205-speaker-upgrade.log
     kernel: f5f6446c0265
     note: aurora-speaker-upgrade --check and full upgrade PASS (AID28, macOS 26B123
-      byte-identical to 25G83, 6 ch / 12 sense, 11890 mV full scale, voicing diff
-      +0.010/-0.102 dB, 5 silent pilot starts 0 xruns); speakerguardd-v2 1.0.0~alpha.2-5
-      supervising AppleJ514 PCM 1 (sgv2.voicing.j514 default sink); tester confirmed
-      speakers audibly working.
+      byte-identical to 25G83, 6 ch / 12 sense, voicing diff +0.010/-0.102 dB, 5 silent
+      pilot starts 0 xruns); speakerguardd-v2 1.0.0~alpha.2-5 supervising AppleJ514
+      PCM 1 (sgv2.voicing.j514 default sink); tester confirmed speakers audibly working.
     state: working
   stub-272:
     aura: 1.0.0b19-gb226aae1

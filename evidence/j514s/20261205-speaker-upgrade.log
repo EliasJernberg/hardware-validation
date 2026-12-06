@@ -42,7 +42,7 @@ aurora-speaker-upgrade: 26 MiB fetched from Apple
 aurora-speaker-upgrade: tuning AID28 from macOS 26B123 (UniversalMac_27.2_26B123_Restore.ipsw)
 aurora-speaker-upgrade: stored in /var/lib/aurora-speaker-upgrade/bundle (root only)
 speakerguardd-provision: compiling AID28 (macOS 26B123) for j514s on 7.3.0-9-aurora (no blob)
-speakerguardd-provision: wrote /var/lib/speakerguardd/params.bin (130960 bytes): Spp3, 6 channels, 12 sense, 48000 Hz, board j514s, full scale 11890 mV, unit calibration in use
+speakerguardd-provision: wrote /var/lib/speakerguardd/params.bin (130960 bytes): Spp3, 6 channels, 12 sense, 48000 Hz, board j514s, full scale <redacted>, unit calibration in use
 speakerguardd-provision: warning[macos-build-unvalidated] manifest: macOS 26B123 is not a validated build (25G83); re-run the differential rig
 speakerguardd-provision: provisioned j514s: blob 31025cb35a50 (compiled), seat user <user> (seat0), /etc/speakerguardd/speakerguardd.conf
 speakerguardd-provision: microphone: compiling for j514s from macOS 26B123 (no blob)
