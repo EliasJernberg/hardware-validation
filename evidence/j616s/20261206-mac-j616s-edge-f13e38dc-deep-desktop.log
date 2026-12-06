@@ -1,0 +1,11 @@
+2026-12-06 13:36–13:40 AEDT. J616s MacBook Pro 16-inch M4 Pro.
+Published signed Edge 7.3.0-f13e38dc28df-47580445899.1-aurora-edge, source f13e38dc28df90b2e2a99468fdd7acd94990e415, Aura 1.0.0b19.
+Official run 47580445899 passed all 12 smoke shards, aggregate smoke and Publish. All nine public asset hashes and sizes matched exact archive 15963264545. Verified the archive digest, internal payload hashes, both J616s DTBs and SIO, AVE and ATC module signatures.
+Trial boot 1600833d-29df-48b4-97c6-81c11579aa5e used the matching plain and tether J616s DTBs and the saved default command line. NVMe FUA and flush_interval were zero. SpeakerGuard v2 was active.
+
+The first PMU RTC1 deep wake completed with SIO runtime-suspended and the Apple sleep firmware resume counter advanced from 0 to 1. Right DWC3 392280000.usb returned -110 during USB host recovery about 0.444 s after suspend exit. USB4 peer 0-1 re-enumerated at +5.722 s and was present at the 20 s sample.
+The second attempt also began with SIO runtime-suspended and ended in right DWC3 genpd_prepare -110 before firmware commit. USB4 re-enumerated at +6.262 s and was present at the 20 s sample. Right root-hub count remained zero. Totals were two attempts, one deep resume, and two cycles with right DWC3 errors. The runner stopped before attempt three. Repeated deep sleep remains partial under Linux issue 4155.
+Same-boot Apple SIO AES-CBC-128 and CPU AES both decrypted the 64 KiB test input correctly and produced byte-identical ciphertext, SHA-256 04f0db3cef34fabb29d3b60ff36bb33383004bf8adbd40d5eeecf200db0e175f. No scoped SIO/AES/DART fault appeared and the loop, mapping and test-loaded module were cleaned up.
+After the deep attempts, internal eDP reported 3456x2234 with three Apple DCP bindings. The wld0 gateway returned 2/2 packets. All three native Vulkan render.light sweeps passed at queue depth four, at 38.658, 38.527 and 39.284 microseconds per submission median.
+
+Restored signed saved Nightly .2 7.3.0-f5f6446c0265-47515862135.1-aurora-edge with Aura 1.0.0b19, boot f56d1442-172d-4729-9c63-ee61aa7dd785. Both Stage 2 hashes and saved GRUB matched, next entry empty, trial files removed, USB4, GDM and SpeakerGuard v2 present, SELinux Enforcing, zero failed units and five zero Btrfs device counters. Keyboard at zero and Mutter mode 3. Owner lease released at 13:40:40.
