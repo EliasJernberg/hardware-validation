@@ -1,0 +1,78 @@
+# 20261206-j413-ncm-rerun: J413 <-> J713 USB-C NCM rerun (linux#4416)
+
+- What: USB-C data over the J413 (port2, 0-0038) <-> J713 (port2, 1-0a) tether, both on saved f5f6446c, default cmdline, no reboot.
+- How: work/swarm/MAC-J413/usb-ncm-row.sh (configfs cdc_ncm gadget, isolated netns per side, 10 ICMP, LOWER_UP/ARP/RX-TX counters, role/route/saved-boot restore check). Locks j413+m2+j713 (MAC-J413-USB).
+- forward (J413 = host on 382280000.usb, J713 = gadget on 40a280000.usb): enumerated 1d6b:0104 cdc_ncm at 480M immediately, 10/10 ICMP, rtt 1.76/1.95/3.47 ms, ARP REACHABLE both sides, RESTORE PASS.
+- reverse (J413 = gadget): not run. The tether had negotiated J413 host / J713 device, and DR_SWAP failed from both ends: J413 port2 `data_role` write returned EPERM and the J713 write timed out. Roles unchanged. Device mode on the J413 passed on 12-05 at linux#4455 (merged 2026-12-05, in f5f6446c): 3/3 ICMP plus a 256 KiB TCP SHA match.
+- Used by: MAC-J413, linux#4416, hardware-validation j413 usb. Tainted: no.
+## forward.out
+UDC 40a280000.usb state=not attached function=none
+gadget up max_speed=super-speed-plus (default, not overridden)
+bound 40a280000.usb
+udc 40a280000.usb state=configured speed=high-speed ifname=usb0
+elapsed=0s state=configured speed=high-speed
+NCM_IFACE usb0
+ENUMERATED elapsed=0s 1-1 1d6b:0104 driver=cdc_ncm speed=480M
+NCM_IFACE enu1
+NCM before
+3: usb0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+    link/ether 9e:6d:5a:ec:fc:c1 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast           
+           477       3      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+           240       2      0       0       0       0 
+3: usb0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    inet 192.0.2.2/30 scope global usb0
+       valid_lft forever preferred_lft forever
+NCM before
+3: enu1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+    link/ether ba:9f:b5:ef:2c:a2 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast           
+           224       3      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+           519       3      0       0       0       0 
+    altname enxba9fb5ef2ca2
+3: enu1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enxba9fb5ef2ca2
+    inet 192.0.2.1/30 scope global enu1
+       valid_lft forever preferred_lft forever
+PING 192.0.2.2 (192.0.2.2) from 192.0.2.1 enu1: 56(84) bytes of data.
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=3.47 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=1.78 ms
+64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=1.80 ms
+64 bytes from 192.0.2.2: icmp_seq=4 ttl=64 time=1.79 ms
+64 bytes from 192.0.2.2: icmp_seq=5 ttl=64 time=1.79 ms
+64 bytes from 192.0.2.2: icmp_seq=6 ttl=64 time=1.80 ms
+64 bytes from 192.0.2.2: icmp_seq=7 ttl=64 time=1.76 ms
+64 bytes from 192.0.2.2: icmp_seq=8 ttl=64 time=1.77 ms
+64 bytes from 192.0.2.2: icmp_seq=9 ttl=64 time=1.78 ms
+64 bytes from 192.0.2.2: icmp_seq=10 ttl=64 time=1.78 ms
+
+--- 192.0.2.2 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9017ms
+rtt min/avg/max/mdev = 1.764/1.952/3.467/0.505 ms
+NCM after
+3: usb0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+    link/ether 9e:6d:5a:ec:fc:c1 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast           
+          1785      21      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+          2196      18      0       0       0       0 
+3: usb0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    inet 192.0.2.2/30 scope global usb0
+       valid_lft forever preferred_lft forever
+192.0.2.1 lladdr ba:9f:b5:ef:2c:a2 REACHABLE 
+NCM after
+3: enu1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+    link/ether ba:9f:b5:ef:2c:a2 brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast           
+          1384      19      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+          2079      21      0       0       0       0 
+    altname enxba9fb5ef2ca2
+3: enu1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enxba9fb5ef2ca2
+    inet 192.0.2.1/30 scope global enu1
+       valid_lft forever preferred_lft forever
+192.0.2.2 lladdr 9e:6d:5a:ec:fc:c1 REACHABLE 
+RESTORE PASS: original interfaces, default routes, roles and saved boots match; gadget absent
