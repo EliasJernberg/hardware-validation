@@ -448,14 +448,13 @@ features:
     state: working
   usb:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-usb2-ncm.log
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/6850d975476eb653d0ad8d24ca5d605c2a297166/evidence/j413/20261206-mac-j413-usb-ncm-forward.log
     issue: https://github.com/aurora-silicon/linux/issues/4416
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. J413 USB2 device role NCM enumerates through J713 at 480 Mb/s,
-      but isolated IPv4 returned 0/10 responses. Stock USB host and USB4 fixture work
-      is pending. Roles and saved boots verified after fixture cleanup.
+    kernel: f5f6446c0265
+    note: 'USB-C host role: J713 NCM gadget enumerates at 480M, 10/10 ICMP (saved
+      f5f6446c). Device role passed at linux#4455 (merged, 3/3 ICMP + TCP SHA); reverse
+      rerun blocked by DR_SWAP (EPERM/timeout). USB4/TB data still needs a TB device.'
     state: partial
   usb-pd:
     aura: 1.0.0b19
