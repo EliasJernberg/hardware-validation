@@ -244,10 +244,17 @@ features:
       Full; LED colour not checked'
     state: working
   mic-lid-disconnect:
-    by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: close and reopen the lid during a mic capture'
-    state: untested
+    by: FLEET-NOHANDS
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-mic-lid-353-fakelid.log
+    issue: https://github.com/aurora-silicon/speakerguardd/pull/353
+    kernel: f5f6446c0265
+    note: 'Lid closed (uinput SW_LID, no hands): Internal Mic Jack on->off->on; with
+      merged speakerguardd#353 (30876bef) the processed J413 mic leaves the graph
+      and the default source, and returns as default on open (capture -35.7/-35.5
+      dBFS peak before/after). Physical hardware cut not exercised. Installed 0.69
+      lacks #353 until the next signed publish (fedora-aurora#653).'
+    state: working
   mics:
     aura: 1.0.0b19
     by: RyanTheTide

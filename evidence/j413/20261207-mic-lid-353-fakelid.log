@@ -1,0 +1,34 @@
+# j413 mic-lid-disconnect row (lane FLEET-NOHANDS), merged speakerguardd#353 files (30876bef) overlaid on packaged 0.69, fake SW_LID via uinput
+# method: kits/test/20261207-fleet-nohands/mic-lid-row.sh (NEO-GREEN J700 method); temp GDM autologin (J413 boots to the greeter), restored after
+== 2026-12-06T23:59:54+11:00 j413 7.3.0-f5f6446c0265-47515862135.1-aurora-edge speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64 user=user card=0(AppleJ413HPAI)
+gen.py: OK
+speakerguardd-provision: OK
+speakerguardd-session: OK
+overlay sha: ae5da241b146ce0a
+active active inactive
+sgv2-mic-j413.chain.conf
+speakerguardd-selfcheck: verify: pass (j413, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+Dec 07 00:00:12 j413 speakerguardd[10965]: protection granted
+[00:00:18] 353 lid open: card=0(AppleJ413HPAI) jack=values=on nodes=['sgv2.mic.j413', 'sgv2.mic.j413.in', 'sgv2.mic.raw.j413'] default=sgv2.mic.j413 chain=2
+[00:00:23] open capture sgv2.mic.raw.j413: frames=190464 ch=2 peak=-57.3 dBFS rms=-70.1 dBFS chpeak=[-57.3,-57.6] nonzero=379770
+[00:00:27] open capture sgv2.mic.j413: frames=189440 ch=2 peak=-35.7 dBFS rms=-47.3 dBFS chpeak=[-35.7,-35.7] nonzero=374902
+00:00:28 lid closed
+[00:00:35] 353 lid CLOSED (fake): card=0(AppleJ413HPAI) jack=values=off nodes=['sgv2.mic.raw.j413'] default= chain=1
+[00:00:39] closed capture sgv2.mic.raw.j413: frames=189440 ch=2 peak=-59.6 dBFS rms=-70.9 dBFS chpeak=[-59.6,-59.7] nonzero=377652
+00:00:44 lid open
+[00:00:51] 353 lid open again: card=0(AppleJ413HPAI) jack=values=on nodes=['sgv2.mic.j413', 'sgv2.mic.j413.in', 'sgv2.mic.raw.j413'] default=sgv2.mic.j413 chain=2
+[00:00:56] reopen capture sgv2.mic.raw.j413: frames=189440 ch=2 peak=-57.0 dBFS rms=-70.2 dBFS chpeak=[-57.0,-57.2] nonzero=377735
+[00:01:00] reopen capture sgv2.mic.j413: frames=189440 ch=2 peak=-35.5 dBFS rms=-47.0 dBFS chpeak=[-35.5,-35.5] nonzero=374906
+Dec 06 23:58:19 j413 pipewire[9781]: speakerguardd-session: mic: Internal Mic Jack off: the microphone is off
+Dec 06 23:58:35 j413 pipewire[9781]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 06 23:59:55 j413 pipewire[10839]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 07 00:00:28 j413 pipewire[10839]: speakerguardd-session: mic: Internal Mic Jack off: the microphone is off
+Dec 07 00:00:44 j413 pipewire[10839]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+== RESTORE
+active active inactive
+speakerguardd-selfcheck: verify: pass (j413, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+Dec 07 00:01:18 j413 speakerguardd[11604]: protection granted
+rpm -V clean
+[00:01:25] restored: card=0(AppleJ413HPAI) jack=values=on nodes=['sgv2.mic.j413', 'sgv2.mic.j413.in', 'sgv2.mic.raw.j413'] default=sgv2.mic.j413 chain=0

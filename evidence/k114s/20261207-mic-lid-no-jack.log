@@ -1,0 +1,12 @@
+# k114s: no Internal Mic Jack on the T8152 AOP card (lane FLEET-NOHANDS); tracked in linux#4829
+2026-12-07T00:03:00+11:00
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc44.aarch64
+card0 AppleK114HPAI driver=snd_soc_t8152_aop_audio internal_mic_jack=0
+card1 AppleK114 driver=snd-soc-macaudio internal_mic_jack=0
+card10 USBC_1 driver=dcp-dp-audio internal_mic_jack=0
+card8 HDMI driver=dcp-dp-audio internal_mic_jack=0
+card9 USBC driver=dcp-dp-audio internal_mic_jack=0
+apple,k114s apple,t6050 apple,arm-platform 
+N: Name="Apple SMC power/lid events"
+B: EV=23

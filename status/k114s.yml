@@ -318,10 +318,15 @@ features:
     note: MagSafe 3 PD contract on tipd 1-08, AC online (battery full)
     state: working
   mic-lid-disconnect:
-    by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: close and reopen the lid during a mic capture'
-    state: untested
+    by: FLEET-NOHANDS
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-mic-lid-no-jack.log
+    issue: https://github.com/aurora-silicon/linux/issues/4829
+    kernel: f5f6446c0265
+    note: 't8152-aop-audio (T6050) never attaches the lid follower: AppleK114HPAI
+      has no Internal Mic Jack, so the mics stay offered with the lid closed; no SGv2
+      mic graph on K114s either.'
+    state: broken
   mics:
     aura: 1.0.0b19
     date: '2026-12-05'
