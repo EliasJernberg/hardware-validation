@@ -185,10 +185,10 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-811de2e9.log
-    kernel: 7.3.0-811de2e944fa-47559819002.1-aurora-edge
-    note: Published 811de2e944fa boot 4c2cc3a0 passed all three Vulkan render.light
-      sweeps. Median submission latency 37.191–37.822 microseconds.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-nightly-d4fdb3a0-smoke.log
+    kernel: d4fdb3a0070e0c92de2653ac320fd25222bb1380
+    note: Published rolling Nightly boot fed3a61d passed 3/3 native Vulkan render.light
+      sweeps at queue depth 4.
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
