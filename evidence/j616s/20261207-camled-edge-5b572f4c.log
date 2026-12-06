@@ -1,0 +1,15 @@
+# camera privacy indicator row (kits/test/20261206-camled-all/camled-row.sh): A panel on 90 frames; C1-C3 back-to-back 15-frame streams; B stream started with the panel off (DPMS), panel woken at 3 s. Indicator = kernel-owned DCP plane (crtc-pos 48x48+X+12) sampled every 25 ms from DRM debugfs. first_lit_ms < first_frame_ms = lit before userspace got a frame. J616s guarded one-shot of released EDGE aurora-edge-20261206-1200 (linux 5b572f4c + aura dev-faaeed17), kernel DTB in the trial Stage 2; restored to saved f5f6446c after (next_entry empty, Enforcing, 0 failed).
+kernel=7.3.0-5b572f4c6a52-47637966662.1-aurora-edge model=Apple MacBook Pro (16-inch, M4 Pro) trial=m1n1/edgetry.bin
+DT isp=isp@580000000 -> dcp@402e00000 surface=3
+panel=card2-eDP-1 debugfs=/sys/kernel/debug/dri/2/state
+A panel dpms=On
+A frames=90/90 rc=0 dur_ms=4047 samples=143 lit=134 first_frame_ms=539 first_lit_ms=274 frame_before_lit=0  after=off
+C1 frames=15/15 rc=0 dur_ms=838 samples=29 lit=27 first_frame_ms=302 first_lit_ms=35 frame_before_lit=0  after=off
+C2 frames=15/15 rc=0 dur_ms=836 samples=29 lit=27 first_frame_ms=300 first_lit_ms=35 frame_before_lit=0  after=off
+C3 frames=15/15 rc=0 dur_ms=838 samples=29 lit=27 first_frame_ms=300 first_lit_ms=35 frame_before_lit=0  after=off
+B panel dpms=Off before stream
+B frames=240/240 rc=0 dur_ms=9858 samples=335 lit=233 first_frame_ms=314 first_lit_ms=3298 frame_before_lit=1 woke_ms=3071 lit_after_wake=1 after=off
+B panel dpms=On after wake
+panel restored dpms=Off (found Off)
+--- kernel log since row start (indicator/isp/dcp warnings)
+[  291.589046] mbp kernel: apple-isp 580000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it

@@ -1,0 +1,17 @@
+# camera privacy indicator row (kits/test/20261206-camled-all/camled-row.sh): A panel on 90 frames; C1-C3 back-to-back 15-frame streams; B stream started with the panel off (DPMS), panel woken at 3 s. Indicator = kernel-owned DCP plane (crtc-pos 48x48+X+12) sampled every 25 ms from DRM debugfs. first_lit_ms < first_frame_ms = lit before userspace got a frame. K114s saved default f5f6446c, no reboot (FREEZE respected).
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge model=Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026) trial=none
+DT isp=isp@580000000 -> dcp@48ae00000 surface=3
+panel=card1-eDP-1 debugfs=/sys/kernel/debug/dri/1/state
+A panel dpms=On
+A frames=90/90 rc=0 dur_ms=6324 samples=232 lit=208 first_frame_ms=1159 first_lit_ms=626 frame_before_lit=0  after=off
+C1 frames=15/15 rc=0 dur_ms=1486 samples=54 lit=41 first_frame_ms=812 first_lit_ms=308 frame_before_lit=0  after=off
+C2 frames=15/15 rc=0 dur_ms=1525 samples=55 lit=41 first_frame_ms=847 first_lit_ms=314 frame_before_lit=0  after=off
+C3 frames=15/15 rc=0 dur_ms=1495 samples=54 lit=41 first_frame_ms=817 first_lit_ms=311 frame_before_lit=0  after=off
+B panel dpms=Off before stream
+B frames=240/240 rc=0 dur_ms=15047 samples=550 lit=440 first_frame_ms=838 first_lit_ms=3088 frame_before_lit=1 woke_ms=3047 lit_after_wake=1 after=off
+B panel dpms=On after wake
+panel restored dpms=Off (found Off)
+--- kernel log since row start (indicator/isp/dcp warnings)
+[ 4642.079137] k114s kernel: apple-isp 580000000.isp: ch 0: sensor 0x958, 13 configs, platform 0xba, setfile apple/isp_2226_01XX.dat
+[ 4642.080113] k114s kernel: apple-isp 580000000.isp: ch 0: per-module LSC 19x17 (8-bit)
+[ 4642.410054] k114s kernel: apple-isp 580000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
