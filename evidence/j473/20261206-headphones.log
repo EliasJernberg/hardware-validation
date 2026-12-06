@@ -1,0 +1,3 @@
+j473 M2 mini, kernel f5f6446c0265, Apple EarPods, 2026-12-06 15:18-15:24 AEDT
+plug detected (Headphones port available), playback works but MONO (L-only and R-only clips in both ears); default output stayed HDMI; inline buttons produce no input events
+linux#4678
