@@ -16,7 +16,7 @@
 | Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log) |
 | Headphone jack | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log) |
 | Microphones (HQ default, LP hidden) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
-| Mic hardware disconnect on lid close (capture recovers on open) | [⚠️](https://github.com/aurora-silicon/speakerguardd/issues/352) |
+| Mic hardware disconnect on lid close (capture recovers on open) | [⚠️](https://github.com/aurora-silicon/speakerguardd/pull/353) |
 | Camera | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | Wi-Fi | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017) |
 | Wi-Fi 6 GHz band (Wi-Fi 6E / 7) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-wifi-6ghz.log) |
@@ -60,5 +60,5 @@
 ## Not working / partial
 
 - ⚠️ **j700** On the 27.2 stub (stub + system firmware upgraded): stub + system fw 26.6.2; revive pending (DFU host role fix) (https://github.com/aurora-silicon/aurora-installer/pull/238)
-- ⚠️ **j700** Mic hardware disconnect on lid close (capture recovers on open): hardware cut works (jack follows lid, closed capture = silence); mic still listed in settings while closed (speakerguardd#352) (https://github.com/aurora-silicon/speakerguardd/issues/352)
+- ⚠️ **j700** Mic hardware disconnect on lid close (capture recovers on open): Fix in speakerguardd#353 (65133acd, CI green): with it the SGv2 mic leaves the graph when Internal Mic Jack goes off (lid closed) and returns as the default input on open; J700 row PASS (fake SW_LID). Working once #353 is merged and pinned in the distro. (https://github.com/aurora-silicon/speakerguardd/pull/353)
 
