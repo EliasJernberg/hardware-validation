@@ -1,0 +1,7 @@
+j615 (M3 MacBook Air) MagSafe, 2026-12-06 23:3x, Ryan hands-on
+kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+before: macsmc-ac online=1, MagSafe input tps6598x-source-psy-1-08 online=1, battery Full 100%
+watch (j615 clock): 12:04:04 ac=1 p08=1 p0c=1 w=6W
+watch (j615 clock): 12:04:28 ac=1 p08=0 p0c=1 w=2W
+watch (j615 clock): 12:04:30 ac=1 p08=1 p0c=1 w=3W
+MagSafe unplug drops psy-1-08 and input power 6 W -> 2 W (USB-C tether keeps ac online); replug restores it within 2 s.
