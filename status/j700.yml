@@ -1,13 +1,14 @@
 # Status for j700. Edit with tools/hv set; history: git log -p status/j700.yml
 features:
   ane:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log
-    kernel: 1675a62307d2
-    note: 'H17 ANE (/dev/accel/accel0): add64 10/10 runs 4096/4096 exact (max 0 ulp),
-      p50 112.1 us / mean 154.3 us, clean idle power-down'
+    aura: 1.0.0b18-g16648d69
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-pass19-main-fb973d77-mesa-9a6982bc-e2e.log
+    kernel: fb973d7754c19
+    note: 'H17 ANE (/dev/accel/accel0) with F2H channel interrupts (linux#4945, linux@main
+      fb973d7754c19): 40/40 add128 128/128 exact (max 0 ulp), p50 102.0 us pre-sleep
+      (+64 IRQs) and 40/40 exact p50 119.7 us post-s2idle (+71 IRQs), 0 errors'
     state: working
   av1:
     aura: 1.0.0b19
@@ -262,18 +263,16 @@ features:
       cluster'
     state: working
   power-profiles:
-    aura: 1.0.0b19
-    by: NEO-GREEN
+    aura: 1.0.0b18-g16648d69
+    by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-power-profiles.log
-    issue: https://github.com/aurora-silicon/fedora-aurora/issues/631
-    kernel: f5f6446c0265
-    note: 'Published Testing userland (aurora-power-budget 0.1.13-11, tuned-ppd 2.28):
-      GNOME/tuned-ppd D-Bus Power Saver -> apple-clpc low-power, P-cluster ceiling
-      4044 -> 3144 MHz (loaded 1T P core 3144 vs 3756 MHz); Balanced and Performance
-      -> 4044 MHz (no High Power mode on J700). E cluster 2424 MHz in all. Power Saver
-      has no GPU leg yet (t8140 CLPC lacks apple,low-power-mw/low-power-gpu-cap; follow-up
-      like #4383).'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-pass19-main-fb973d77-mesa-9a6982bc-e2e.log
+    kernel: fb973d7754c19
+    note: 'CLPC power profiles + SMC low-power notice zETM (linux#4955, linux@main
+      fb973d7754c19): balanced <-> low-power switches P-cluster ceiling 4044 <-> 3144
+      MHz with zETM records 0->1->2 pre-sleep and 3->4 post-s2idle (update errors:
+      0). Live ADT /arm-io/aon-ptd ptd_data_table lacks IFtb/2PCR (no apple-aon-ptd-hwmon
+      on J700).'
     state: working
   prores:
     aura: 1.0.0b19
