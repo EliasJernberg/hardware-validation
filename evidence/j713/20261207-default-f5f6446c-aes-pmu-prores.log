@@ -1,0 +1,176 @@
+# J713 (MacBook Air 13" M4, T8132) saved DEFAULT 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, aura b19, Stage 2 2e2a7221, default cmdline
+# MAC-J713 2026-12-06 12:51-13:00 UTC; plain reboot on the saved entry at 12:54 UTC (vendorfw refresh). No trial kernel.
+
+## crypto-aes: /proc/crypto + dm-crypt pinned per driver (capi:<driver>-plain64), 32 MiB random, ciphertext vs CPU CE path
+driver       : ctr-aes-apple-sio
+priority     : 150
+selftest     : passed
+internal     : no
+driver       : cbc-aes-apple-sio
+priority     : 150
+selftest     : passed
+internal     : no
+driver       : ecb-aes-apple-sio
+priority     : 150
+selftest     : passed
+internal     : no
+[    1.663798] apple-sio 3ade00000.dma-controller: SIO protocol v10
+[    1.739886] apple-sio-aes-crypto 3ad00c000.crypto: AES engine rev 5 ready (readiness 0x00023f80, 42-bit DMA, ECB/CBC/CTR, priority 150)
+CRYPT cbc-aes-apple-sio table=capi:cbc-aes-apple-sio-plain64 write_s=5.541583330 roundtrip=MATCH cipher_sha=9c6fdf10f4ada13b sio_irq_delta=0 users=2
+CRYPT cbc-aes-ce table=capi:cbc-aes-ce-plain64 write_s=.245276816 roundtrip=MATCH cipher_sha=9c6fdf10f4ada13b sio_irq_delta=0 users=2
+CRYPT ctr-aes-apple-sio table=capi:ctr-aes-apple-sio-plain64 write_s=3.404502457 roundtrip=MATCH cipher_sha=7821bf019ddac2ba sio_irq_delta=0 users=2
+CRYPT ctr-aes-ce table=capi:ctr-aes-ce-plain64 write_s=.132675622 roundtrip=MATCH cipher_sha=7821bf019ddac2ba sio_irq_delta=0 users=2
+(ecb has no IV mode in the dm-crypt capi spec; ecb covered by the in-kernel selftest above)
+
+## perf-pmu
+perf version 7.3.7-300.fc45.aarch64
+
+legacy hardware:
+  branch-instructions
+       [Retired branch instructions [This event is an alias of branches].
+        Unit: apple_t8132_pmu]
+  branch-misses
+       [Mispredicted branch instructions. Unit: apple_t8132_pmu]
+  branches
+       [Retired branch instructions [This event is an alias of
+        branch-instructions]. Unit: apple_t8132_pmu]
+  cpu-cycles
+       [Total cycles. Be wary of what happens during CPU frequency scaling
+ Performance counter stats for 'system wide':
+     3,511,231,513      cycles                                                                
+    12,481,646,750      instructions                                                          
+        30,258,330      branch-misses                                                         
+       1.001319405 seconds time elapsed
+cpu0 midr 0x00000000611f0531
+804309334,,cycles,218907384,100.00,,
+5119326346,,instructions,218907384,100.00,,
+cpu6 midr 0x00000000611f0521
+1169216446,,cycles,409184253,100.00,,
+5121048815,,instructions,409184253,100.00,,
+    25.11%  python3  libpython3.15.so.1.0   [.] _Py_Dealloc
+    16.71%  python3  libpython3.15.so.1.0   [.] _PyLong_FromMedium.lto_priv.0
+    16.61%  python3  libpython3.15.so.1.0   [.] long_dealloc.lto_priv.0
+
+## prores: aurora-firmware-refresh 20261205-1 -> vendorfw/apple/prores-t8132-init.bin added to the ESP cpio, plain reboot
+[6/6] Removing aurora-wifi-firmware-0:0 100% |  20.0   B/s |  17.0   B |  00m01s
+Warning: Pending offline transaction has been invalidated.
+To reschedule, run: dnf5daemon-server
+aurora-firmware-refresh-20261205-1.fc45.noarch
+usage: refresh.py [-h] [--check]
+
+Add firmware from the installer archive without replacing live files.
+
+options:
+  -h, --help  show this help message and exit
+  --check     verify the result without writing it
+== check
+Would add 1 firmware files and keep 660.
+aurora-wifi-firmware-0.3-6.20261205git28e555818bb2.fc45.noarch
+amd-gpu-firmware-20261019-1.fc45.noarch
+amd-ucode-firmware-20261019-1.fc45.noarch
+atheros-firmware-20261019-1.fc45.noarch
+aurora-firmware-44-4.fc45.noarch
+aurora-firmware-refresh-20261205-1.fc45.noarch
+aurora-vendor-firmware-20250713-3.fc45.noarch
+aurora-wifi-firmware-0.3-6.20261205git28e555818bb2.fc45.noarch
+brcmfmac-firmware-20261019-1.fc45.noarch
+cirrus-audio-firmware-20261019-1.fc45.noarch
+intel-audio-firmware-20261019-1.fc45.noarch
+Added 1 firmware files and kept 660.
+sha256sum: /lib/firmware/apple/prores-t8132-init.bin: No such file or directory
+apple_prores           98304  0
+v4l2_mem2mem           65536  5 apple_jpeg,apple_avd,apple_scaler,apple_prores,apple_ave
+videobuf2_v4l2         65536  7 apple_jpeg,apple_avd,apple_scaler,apple_prores,apple_ave,v4l2_mem2mem,apple_isp
+videodev              442368  8 apple_jpeg,videobuf2_v4l2,apple_avd,apple_scaler,apple_prores,apple_ave,v4l2_mem2mem,apple_isp
+videobuf2_dma_contig    65536  5 apple_jpeg,apple_avd,apple_scaler,apple_prores,apple_ave
+videobuf2_common      114688  11 apple_jpeg,videobuf2_dma_contig,videobuf2_v4l2,apple_avd,apple_scaler,videobuf2_dma_sg,apple_prores,apple_ave,v4l2_mem2mem,apple_isp,videobuf2_memops
+/lib/modules/7.3.0-f5f6446c0265-47515862135.1-aurora-edge/kernel/drivers/media/platform/apple/prores/apple-prores.ko
+
+total 10660
+firmware:       apple/prores-t6041-init.bin
+firmware:       apple/prores-t6050-init.bin
+firmware:       apple/prores-t8132-init.bin
+firmware:       apple/prores-t8142-init.bin
+
+
+total 80
+total 128460
+vendorfw/apple/prores-t8132-init.bin
+/usr/bin/aurora-firmware-refresh
+/usr/lib/aurora-firmware-refresh
+/usr/lib/aurora-firmware-refresh/asahi_firmware
+/usr/lib/aurora-firmware-refresh/asahi_firmware/__init__.py
+/usr/lib/aurora-firmware-refresh/asahi_firmware/adt.py
+/usr/lib/aurora-firmware-refresh/asahi_firmware/aea_ro.py
+/usr/lib/aurora-firmware-refresh/asahi_firmware/als.py
+/usr/lib/aurora-firmware-refresh/asahi_firmware/apfs_ro.py
+/usr/lib/aurora-firmware-refresh/asahi_firmware/archive.py
+/usr/lib/aurora-firmware-refresh/asahi_firmware/asmedia.py
+ 12:56:00 up 1 min,  2 users,  load average: 1.00, 0.36, 0.13
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+saved_entry=ff2dc8b6098d48e3bee7933f68d3f4c4-7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+boot_success=0
+next_entry=
+Enforcing
+starting
+-rw-r--r--. 1 root root  2560 Dec  6 12:54 prores-t8132-init.bin
+0b549fc48c5e6ae1
+[    4.239024] apple-prores 281000000.video-codec: initialization rows from apple/prores-t8132-init.bin
+[    4.239287] apple-prores 281000000.video-codec: ProRes codec, id 0x40008
+video0 apple-isp
+video10 apple-prores
+video11 apple-prores-decode
+video12 avd
+video13 apple-scaler
+video14 apple-jpeg
+video15 apple-jpeg-dec
+video16 apple-ave
+video17 apple-jpeg
+video18 apple-jpeg-dec
+
+## prores row (kits/test/20261202-prores-all/run-prores.sh) after dnf upgrade to ffmpeg-free 9.0.2-4.fc45.aurora2 + gstreamer1-plugins-good 1.28.9-1.fc45.aurora1 from the Aurora repo
+=== HOST ===
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+apple,j713 apple,t8132 apple,arm-platform 
+ffmpeg-free-9.0.2-4.fc45.aurora2.aarch64
+gstreamer1-plugins-good-1.28.9-1.fc45.aurora1.aarch64
+gstreamer1-plugins-good-gtk-1.28.9-1.fc45.aurora1.aarch64
+gstreamer1-plugins-good-qt6-1.28.9-1.fc45.aurora1.aarch64
+no /lib/firmware/apple/prores*
+[    0.004379] CPU features: detected: RCpc load-acquire (LDAPR)
+[    4.239024] apple-prores 281000000.video-codec: initialization rows from apple/prores-t8132-init.bin
+[    4.239287] apple-prores 281000000.video-codec: ProRes codec, id 0x40008
+ENC_DEV=/dev/video10 DEC_DEV=/dev/video11
+=== V4L2 DECODE (prores-dec vs SW ffmpeg) ===
+V4L2_DEC	1080-p0	nv16	hw8=458597d10702b74e0f8ad9e88884aff4	hw16=7117119385eda1e9cfa2b74893da7cc9	vs_sw=psnr10=63.46dB,maxd=4	fps 536.0
+V4L2_DEC	1080-p1	nv16	hw8=5528ac40c10ba8ecfed0102a3b2c6146	hw16=7b73443cb288cdc3f34ac2bf2d14fed6	vs_sw=psnr10=63.33dB,maxd=4	fps 420.0
+V4L2_DEC	1080-p2	nv16	hw8=2471ee550e687e9d1b179e1884b46bfb	hw16=a73719b4deaf8cdc0b3e4ab8b0be7495	vs_sw=psnr10=63.31dB,maxd=4	fps 348.8
+V4L2_DEC	1080-p3	nv16	hw8=3f1ad93ed24ed8ff163eefdf329563ad	hw16=f5d90660dd830fc21f6e487c6b1bddd5	vs_sw=psnr10=63.30dB,maxd=4	fps 329.5
+V4L2_DEC	4k-p3	nv16	hw8=23b7b37580c6969d6cbb6ef20f45d8a2	hw16=132cfa452c089a0f30dd85f436c23e0a	vs_sw=psnr10=63.41dB,maxd=4	fps 126.8
+V4L2_DEC	1080-p4	nv24	hw8=6b78ca9ec6eb8d15f53b703de534fbd1	hw16=4fe0340b68426f811f92d6e607cca631	vs_sw=psnr10=63.53dB,maxd=2	fps 375.8
+V4L2_DEC	1080-p5	nv24	hw8=b14223cec6f7078ff00a9cc3c2c584a5	hw16=981ffc13d3cbd237825ef4dd0ed2260d	vs_sw=psnr10=63.51dB,maxd=2	fps 272.6
+=== V4L2 ENCODE (prores-enc -> SW ffmpeg decode check) ===
+V4L2_ENC	p0	nv16	size=1085531	sw_err=0	average:33.838529	fps 2748.4
+V4L2_ENC	p1	nv16	size=2427285	sw_err=0	average:36.986226	fps 1923.6
+V4L2_ENC	p2	nv16	size=3535929	sw_err=0	average:38.218473	fps 2229.4
+V4L2_ENC	p3	nv16	size=5342099	sw_err=0	average:38.981901	fps 1703.6
+V4L2_ENC	p4	nv24	size=7970293	sw_err=0	average:40.179622	fps 1203.9
+V4L2_ENC	p5	nv24	size=12478912	sw_err=0	average:40.276330	fps 1074.8
+V4L2_ENC	4k-p3	nv16	size=14398521	sw_err=0	fps 469.6
+=== FFMPEG prores_v4l2m2m ===
+ DEVIL. prores               Apple ProRes (iCodec Pro) (decoders: prores prores_v4l2m2m) (encoders: prores prores_aw prores_ks prores_ks_vulkan prores_v4l2m2m)
+ D.VIL. prores_raw           Apple ProRes RAW
+FFMPEG_DEC	1080-p0	p216	EXACT_VS_V4L2	ff=7117119385eda1e9cfa2b74893da7cc9	v4l=7117119385eda1e9cfa2b74893da7cc9
+FFMPEG_DEC	1080-p3	p216	EXACT_VS_V4L2	ff=f5d90660dd830fc21f6e487c6b1bddd5	v4l=f5d90660dd830fc21f6e487c6b1bddd5
+FFMPEG_DEC	1080-p4	p416	EXACT_VS_V4L2	ff=4fe0340b68426f811f92d6e607cca631	v4l=4fe0340b68426f811f92d6e607cca631
+FFMPEG_DEC	4k-p3	p216	EXACT_VS_V4L2	ff=132cfa452c089a0f30dd85f436c23e0a	v4l=132cfa452c089a0f30dd85f436c23e0a
+FFMPEG_ENC	p0	size=1086296	sw_err=0	probe=apco,bt709,bt709,bt709
+FFMPEG_ENC	p3	size=5342868	sw_err=0	probe=apch,bt709,bt709,bt709
+FFMPEG_ENC	p4	size=7971062	sw_err=0	probe=ap4h,bt709,bt709,bt709
+=== GSTREAMER v4l2proresdec / v4l2proresenc ===
+GST_DEC_PLUGIN=PRESENT
+GST_ENC_PLUGIN=PRESENT
+GST_DEC	PASS	size=33177600	md5=3f1ad93ed24ed8ff163eefdf329563ad
+GST_ENC	PASS	size=1086397	sw_err=0
+DONE_PRORES_ROW
+prores rc=0
