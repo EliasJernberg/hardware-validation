@@ -343,12 +343,14 @@ features:
       inf dB (stub 13.5)'
     state: working
   sdcard:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-06'
-    note: '12-06: only a flaky SD08G card on hand: detected on insert, negotiates
-      SDR104, reads fail on J616s/K114s/J316s alike (card suspected, linux#4700);
-      re-test with a known-good card'
-    state: untested
+    date: '2026-12-07'
+    evidence: evidence/j316s/20261207-sdcard.log
+    kernel: f5f6446c0265
+    note: 'Samsung 64 GB SDXC hot-plug, SDR104 205 MHz: 90 MB/s read, 23 MB/s write,
+      2 GiB write/readback sha match; cheap 8 GB card fails at 205 MHz (#4809)'
+    state: working
   sensors-aop:
     aura: 1.0.0b19
     by: RyanTheTide
