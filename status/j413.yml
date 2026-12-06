@@ -106,9 +106,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/760e6dd50de7c86aadc986057b64a47def154844/evidence/j413/20261206-mac-j413-camera-indicator-4668.log
     issue: https://github.com/aurora-silicon/linux/issues/4111
     kernel: f5f6446c0265
-    note: 'Software indicator verified with the linux#4668 head DT (DTB-only one-shot):
-      48x48 plane on during a 90-frame capture, off before/after, under GNOME and
-      sway. Pending: #4668 merge + a physical look at the panel.'
+    note: 'Software indicator works with linux#4668 (MERGED 25da4e39): 48x48 plane
+      on during a 90-frame capture, off before/after, under GNOME and sway (exact-head
+      DTB one-shot). Remaining: a release carrying #4668 on the saved default + a
+      physical look at the panel.'
     state: partial
   camera:
     aura: dev-be655e8e3eb9
