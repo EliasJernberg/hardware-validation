@@ -487,18 +487,16 @@ features:
       YUVs, 60 frames each
     state: working
   video-enc:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-hevc-enc.log
-    issue: https://github.com/aurora-silicon/linux/issues/4105
-    kernel: 933f8226
-    note: 'HEVC Main 1080p 37.25 dB / Main10 35.10 dB / 2160p 34.28 dB, H.264 34.26
-      dB (VBR 4 Mbit/s defaults, parity with other Macs), all frames, byte-identical
-      reruns; no MCTF node on T8122 27.2 (no layout, #4105). 12-05 BOARD-SYNC: receipt
-      predates nightly 1675a623; a re-test needs an encode quality row (the 12-05
-      sweep encoded fine, rc 0, but its PSNR harness was not trustworthy)'
-    state: partial
+    aura: 1.0.0b19
+    by: MCTF-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-video-enc-mctf-26b123.log
+    kernel: 9deaf9378692
+    note: 'H.264/HEVC encode + AVE MCTF 26B123 (#4954 merged 9deaf9378692, exact-head
+      b8aefef5204b on Edge 5afe919c): apple-ave-mctf /dev/video19, 30f 1080p 60.2-66.7
+      fps, PSNR-Y 30.588256 dB vs clean (+5.09 dB), repeat byte-identical, l31 74.99
+      dB passthrough, 0 stream-15/MCTF faults; 27.2 stub'
+    state: working
   wake-on-lan:
     aura: 1.0.0b19
     date: '2026-12-07'
