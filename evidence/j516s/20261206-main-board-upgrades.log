@@ -1,0 +1,58 @@
+J516s (Mac15,7, Apple M3 Pro T6030) linux@main board validation receipt
+Date: 2026-12-06
+Kernel: 7.3.0-m3-avd-ix-m3-main (linux@main 25b0cbf66e10)
+Aura: 1.0.0b17-g683a128b
+Mesa: aurora-wip 7b36a526bf (Mesa 26.3.0-devel, Borealis, Vulkan 1.4.363)
+
+=== uname -a ===
+Linux alarm 7.3.0-m3-avd-ix-m3-main #6 SMP PREEMPT Sun Dec  6 04:33:49 EST 2026 aarch64 GNU/Linux
+
+=== kbd-backlight ===
+/sys/class/leds/kbd_backlight/max_brightness: 255
+brightness write/readback round-trip: 128 -> 255 -> 0 -> 128 (restored)
+aurora-kbd-light.service: active
+(visual not checked)
+
+=== magsafe & usb-pd ===
+/sys/class/typec/port0 (tps6598x 1-06, MagSafe 3):
+  power_role=[sink] data_role=[device] power_operation_mode=usb_power_delivery usb_power_delivery_revision=2.0
+  partner: port0-partner pd=yes
+/sys/class/typec/port1 (tps6598x 1-0a):
+  power_role=[source] sink data_role=[host] device power_operation_mode=usb_power_delivery usb_power_delivery_revision=2.0
+  partner: port1-partner pd=yes
+/sys/class/typec/port2 (tps6598x 1-0c):
+  power_role=source [sink] data_role=[host] device power_operation_mode=usb_power_delivery usb_power_delivery_revision=2.0
+  partner: port2-partner pd=yes
+/sys/class/typec/port3 (tps6598x 2-08):
+  power_role=source [sink] data_role=host [device] power_operation_mode=3.0A usb_power_delivery_revision=2.0
+  partner: port3-partner pd=no
+
+/sys/class/power_supply:
+  macsmc-ac: type=Mains online=1 power_now=36257789
+  macsmc-battery: type=Battery status=Full capacity=100 voltage_now=12873000 current_now=0 power_now=0
+  tps6598x-source-psy-1-06: type=USB usb_type=C [PD] online=1
+  tps6598x-source-psy-1-0a: type=USB usb_type=C [PD] online=1
+  tps6598x-source-psy-1-0c: type=USB usb_type=C [PD] online=0
+  tps6598x-source-psy-2-08: type=USB usb_type=[C] PD online=1
+
+=== smc ===
+hwmon0 (macsmc_battery): temp1_input=28100, power1_input=0
+hwmon1 (macsmc_ac): power1_input=36257789
+hwmon4 (macsmc_hwmon):
+  curr1_label=AC Input Current
+  in0_label=Charger Input Voltage, in1_label=Battery Voltage
+  power1=Total System Power (36257789 uW), power2=AC Input Power (34622875 uW),
+  power3=3.8 V Rail Power, power4=Heatpipe Power (24976848 uW)
+  fan1 (Fan 1): min=1350 max=5349, fan2 (Fan 2): min=1458 max=5777 (both spun naturally under load in prior receipt: 0 -> 4365/4671 rpm)
+  10 temp sensors: NAND Flash (31566), Battery Hotspot (28099), Charge Regulator (35198),
+  WiFi/BT Module (36671), SoC die Tf14/Tf18/Tf19/Tf1A/Tf24/Tf25 (35781..55766 mC)
+hwmon5 (macsmc_soc_die): temp1_input=55766
+rtc0 (macsmc-rtc): 2026-12-06 10:05:36 UTC; wakealarm write/read/clear round-trip verified (1796550704 -> 0)
+input: Apple SMC power/lid events present (event3)
+
+=== linux@main media & GPU sanity ===
+avd (platform:30b080000.avd) /dev/video10:
+  [0]: 'NV12' (Y/UV 4:2:0)
+  [1]: 'AX12' (Apple Interchange 8-bit 4:2:0) (linux#4761 landed)
+Apple JPEG encoder (299000000.jpeg, 299008000.jpeg): /dev/video11..14
+FaceTime HD Camera (2c8000000.isp): /dev/video0
