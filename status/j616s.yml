@@ -486,10 +486,13 @@ features:
     note: needs a TB5 (80 Gb/s) peer; today's USB4 link is 2x20 Gb/s to the J473
     state: untested
   touchid-internal:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: a finger to enroll + verify (fprintd)'
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-touchid.log
+    kernel: f5f6446c0265
+    note: verify-match after the post-boot password re-arm (Ryan touched)
+    state: working
   touchid-lid-disable:
     aura: 1.0.0b19
     by: RyanTheTide
