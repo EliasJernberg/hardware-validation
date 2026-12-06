@@ -203,15 +203,15 @@ features:
     aura: 1.0.0b19
     by: MAC-J473
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-nfc-stockholm.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-nfc-stockholm-identity.log
     issue: https://github.com/aurora-silicon/linux/pull/4659
-    kernel: f85a227b03d4
-    note: 'Stub 27.2. Live ADT: Stockholm (nfccModel 0xd2) at USID 8 on aop-spmi1,
-      IRQs 176-182, VEN gP0f. Saved/Edge kernels: node uses the driver-less apple,spmi-nfc
-      binding (unbound). linux#4659 head f85a227b one-shot: apple-stockholm binds
-      3-08 (follower ID 0x18 = 0x10|USID, IRQ base accepted), but the NCI identity
-      read times out (-110) and VEN is parked off; no nfc device yet.'
-    state: partial
+    kernel: 47bbf28fef7c
+    note: 'Stub 27.2. Stockholm (ADT nfccModel 0xd2, USID 8 on aop-spmi1, VEN gP0f,
+      RX-ready on AOP GPIO 38) on linux#4659 exact head 47bbf28f, guarded one-shot:
+      apple-stockholm binds 3-08 at boot and reads the NCI identity: NCI 1.0, manufacturer
+      0x04, firmware 880102d2, 5 RF interfaces; parked off. 0 kernel errors, GPU smoke
+      3/3. Saved EDGE f5f6446c lacks it until #4659 lands.'
+    state: working
   nvme:
     aura: 1.0.0b19
     by: RyanTheTide
