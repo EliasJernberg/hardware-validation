@@ -1,0 +1,182 @@
+# 20261206-j413-nfc-4628: Stockholm NFC on J413 (M2 Air 13", T8112) with linux#4628
+
+- What: does the apple-stockholm driver read the NCI identity on the J413 once the T8112 AOP SPMI controller has its AIC interrupt (linux#4628, merged b4953cef)?
+- Stock (saved default f5f6446c, Aura b19): `apple-stockholm 3-0c: follower 0x1c present, no interrupt path; parked off` (NFC-VERDICT parked-no-irq).
+- How: MAC-J413 guarded DTB-only one-shot (fleet-cadence edge.sh NOKERN=1: trial-guard + 30 min dead-man; Stage 1/LocalPolicy/boot volume/saved default untouched). Candidate = live Aura 1.0.0b19 + U-Boot 5c0d5fe1 + the f5f6446c DTB set with only t8112-j413.dtb / t8112-j413-fw27.dtb replaced by linux 758681358af7 builds (sha256 f9bfa0cd... / 457871ed..., identical to the #4628 exact-head DTBs). Kernel unchanged: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, default cmdline. Read-only hook work/swarm/MAC-J413/nfc-hook.sh.
+- Result (nfc-hook.txt): spmi@24a8d4000 interrupts = AIC 0x165, nfc@c bound to apple-stockholm, `apple-stockholm 3-0c: NCI 1.0 controller, manufacturer 0x04, firmware ba0102b2, 5 RF interfaces; parked off`, follower IRQ 176 (event 166) counted 2, 0 SPMI errors. NFC-VERDICT working.
+- Regression rows on the trial boot: GPU smoke 3/3 PASS (glmark2 3567/3537/3288), s2idle PASS (21 s), DCP 2/2, Wi-Fi connected/ping, 0 oops, 0 DART faults; kernel errors = 2 known DCP AFK init-props lines.
+- Restored: plain reboot to saved default, boot_success=1, next_entry empty, Enforcing, 0 failed, marker none, boot.bin 415a82e5 unchanged.
+- Used by: MAC-J413, hardware-validation j413 nfc, linux#4112. Tainted: no.
+## nfc-hook (trial boot)
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge stage2=1.0.0b19 trial=m1n1/edgetry.bin
+spmi@23d714000 interrupts=000000000000018000000004 interrupt-controller=yes
+spmi@23d794000 interrupts= interrupt-controller=no
+spmi@24a894000 interrupts=000000000000016100000004 interrupt-controller=yes
+spmi@24a8d4000 interrupts=000000000000016500000004 interrupt-controller=yes
+dtnode /proc/device-tree/soc/spmi@24a8d4000/nfc@c compatible=apple,t8112-stockholm-spmi apple,stockholm-spmi  interrupt-names=event0 event1 event2 error event4 host-wake data-ready 
+0-0e 1-0e 2-0e 3-0c spmi-0 spmi-1 spmi-2 spmi-3 
+bound 0-0e -> apple-spmi-nvmem
+bound 1-0e -> apple-spmi-nvmem
+bound 3-0c -> apple-stockholm
+apple-stockholm 3-0c: NCI 1.0 controller, manufacturer 0x04, firmware ba0102b2, 5 RF interfaces; parked off
+  73:          0          1          0          0          0          0          0          0  apple_spmi                2 Edge      23d714000.spmi:pmic@e:rtc
+ 176:          0          0          0          0          1          0          0          1  apple_spmi              166 Edge      3-0c
+ 177:          0          0          0          0          0          0          0          0  apple_spmi              163 Edge      3-0c
+spmi_err_lines=0
+NFC-VERDICT working
+## run.log
+dtb apple/t6000-j314s.dtb f4b6a44bf42073a9 (136298) replaces live f4b6a44bf42073a9 (136298) apple,j314s
+dtb apple/t6000-j316s.dtb f49f72004f08b0bb (136306) replaces live f49f72004f08b0bb (136306) apple,j316s
+dtb apple/t6001-j314c.dtb cd71877fbe27fc2b (144671) replaces live cd71877fbe27fc2b (144671) apple,j314c
+dtb apple/t6001-j316c.dtb 1ec97111f6edcf4b (144679) replaces live 1ec97111f6edcf4b (144679) apple,j316c
+dtb apple/t6001-j375c.dtb f4108f3b27b2025f (134887) replaces live f4108f3b27b2025f (134887) apple,j375c
+dtb apple/t6002-j375d.dtb dac5f092dfed925a (222863) replaces live dac5f092dfed925a (222863) apple,j375d
+dtb apple/t6020-j414s.dtb ac8dd1539de1aee2 (135928) replaces live ac8dd1539de1aee2 (135928) apple,j414s
+dtb apple/t6020-j416s.dtb cca995b049e23895 (135775) replaces live cca995b049e23895 (135775) apple,j416s
+dtb apple/t6020-j474s.dtb 29516ffc500336b6 (126863) replaces live 29516ffc500336b6 (126863) apple,j474s
+dtb apple/t6021-j414c.dtb 96cfc1917f18521a (159757) replaces live 96cfc1917f18521a (159757) apple,j414c
+dtb apple/t6021-j416c.dtb 93e700f56bcbf311 (159684) replaces live 93e700f56bcbf311 (159684) apple,j416c
+dtb apple/t6021-j475c.dtb 821b34434c83f684 (144647) replaces live 821b34434c83f684 (144647) apple,j475c
+dtb apple/t6022-j180d.dtb 2393d2b115cf505d (246696) replaces live 2393d2b115cf505d (246696) apple,j180d
+dtb apple/t6022-j475d.dtb 542a3c9f89369248 (237427) replaces live 542a3c9f89369248 (237427) apple,j475d
+dtb apple/t6030-j514s.dtb f84944b9b5d751c9 (120938) replaces live f84944b9b5d751c9 (120938) apple,j514s
+dtb apple/t6030-j516s.dtb ac70f13843a45570 (122673) replaces live ac70f13843a45570 (122673) apple,j516s
+dtb apple/t6031-j514c.dtb c680df5fe49bf3fd (136007) replaces live c680df5fe49bf3fd (136007) apple,j514c
+dtb apple/t6031-j516c.dtb 40a93cbe8870a86b (137888) replaces live 40a93cbe8870a86b (137888) apple,j516c
+dtb apple/t6032-j575d.dtb 1bc3e0b717c1dc0d (187349) replaces live 1bc3e0b717c1dc0d (187349) apple,j575d
+dtb apple/t6034-j514m.dtb ff5c854e7e801496 (135767) replaces live ff5c854e7e801496 (135767) apple,j514m
+dtb apple/t6034-j516m.dtb be201888a98ebd73 (135767) replaces live be201888a98ebd73 (135767) apple,j516m
+dtb apple/t6040-j614s.dtb f744211dc0f625db (201176) replaces live f744211dc0f625db (201176) apple,j614s
+dtb apple/t6040-j616s-tether.dtb 83ded9a56e414fc5 (200196) replaces live 83ded9a56e414fc5 (200196) apple,j616s
+dtb apple/t6040-j616s.dtb 1fbf7345183fa25d (200116) replaces live 1fbf7345183fa25d (200116) apple,j616s
+dtb apple/t6040-j773s.dtb 20c562a213f83e4a (157833) replaces live 20c562a213f83e4a (157833) apple,j773s
+dtb apple/t6041-j575c.dtb 8b0ace4cb3c795f0 (166176) replaces live 8b0ace4cb3c795f0 (166176) apple,j575c
+dtb apple/t6041-j614c.dtb e48034607091855c (165965) replaces live e48034607091855c (165965) apple,j614c
+dtb apple/t6041-j616c.dtb 82ff0e6ae68d3c45 (166508) replaces live 82ff0e6ae68d3c45 (166508) apple,j616c
+dtb apple/t6050-j714c.dtb 980f4e53d49e8dc5 (181299) replaces live 980f4e53d49e8dc5 (181299) apple,j714c
+dtb apple/t6050-j714s.dtb 37d8b60ccb33e4d3 (258053) replaces live 37d8b60ccb33e4d3 (258053) apple,j714s
+dtb apple/t6050-j716c.dtb efdd17df567773d9 (214499) replaces live efdd17df567773d9 (214499) apple,j716c
+dtb apple/t6050-j716s.dtb f29e8148d350ebbd (141632) replaces live f29e8148d350ebbd (141632) apple,j716s
+dtb apple/t6050-j775c.dtb 63ae1daf81c0b419 (130509) replaces live 63ae1daf81c0b419 (130509) apple,j775c
+dtb apple/t6050-j775d.dtb d8b9b2e963ff6ea0 (143957) replaces live d8b9b2e963ff6ea0 (143957) apple,j775d
+dtb apple/t6050-j873s.dtb 1710d643733b56c2 (125240) replaces live 1710d643733b56c2 (125240) apple,j873s
+dtb apple/t6050-k114c.dtb 3cf02270b9593c6e (143590) replaces live 3cf02270b9593c6e (143590) apple,k114c
+dtb apple/t6050-k114s.dtb e73474a746225755 (183565) replaces live e73474a746225755 (183565) apple,k114s
+dtb apple/t6050-k116c.dtb 81685638b201ea81 (142669) replaces live 81685638b201ea81 (142669) apple,k116c
+dtb apple/t6050-k116s.dtb 37942e27a320ebf4 (253112) replaces live 37942e27a320ebf4 (253112) apple,k116s
+dtb apple/t8103-j274.dtb 96b4e4b660055fe1 (94732) replaces live 96b4e4b660055fe1 (94732) apple,j274
+dtb apple/t8103-j293.dtb 141d3124a88f7d42 (98730) replaces live 141d3124a88f7d42 (98730) apple,j293
+dtb apple/t8103-j313.dtb 3974bacc6f4de23e (97359) replaces live 3974bacc6f4de23e (97359) apple,j313
+dtb apple/t8103-j456.dtb 62656d43a69552c3 (96143) replaces live 62656d43a69552c3 (96143) apple,j456
+dtb apple/t8103-j457.dtb a12c08bfa4e188ae (95723) replaces live a12c08bfa4e188ae (95723) apple,j457
+  variant pick t8112-j413-fw27.dtb (diff 1 vs 4)
+dtb apple/t8112-j413-fw27.dtb 457871edd7b2c0bc (107653) replaces live 43eea4db69209386 (107477) apple,j413
+  variant pick t8112-j413.dtb (diff 1 vs 4)
+dtb apple/t8112-j413.dtb f9bfa0cdeb2ad618 (107538) replaces live 894c5e9f2be3a29d (107362) apple,j413
+dtb apple/t8112-j415-fw27.dtb bb91e79445d7579b (98712) replaces live bb91e79445d7579b (98712) apple,j415
+dtb apple/t8112-j415.dtb b4be1fec27804ebe (98628) replaces live b4be1fec27804ebe (98628) apple,j415
+dtb apple/t8112-j473.dtb a5c85960acd18e3e (100281) replaces live a5c85960acd18e3e (100281) apple,j473
+dtb apple/t8112-j473.dtb a5c85960acd18e3e (100281) replaces live a5c85960acd18e3e (100281) apple,j473
+dtb apple/t8112-j493-fw27.dtb 524eb74894561a9e (98392) replaces live 524eb74894561a9e (98392) apple,j493
+dtb apple/t8112-j493.dtb c78551f18ffe9b56 (98308) replaces live c78551f18ffe9b56 (98308) apple,j493
+dtb apple/t8122-j433.dtb 347f0d45a229a023 (93974) replaces live 347f0d45a229a023 (93974) apple,j433
+dtb apple/t8122-j434.dtb 5b6ff5d1356eece2 (94002) replaces live 5b6ff5d1356eece2 (94002) apple,j434
+dtb apple/t8122-j504.dtb 89ca1307f540da47 (97034) replaces live 89ca1307f540da47 (97034) apple,j504
+dtb apple/t8122-j613-25g83.dtb 0b91b3bba3fb1583 (101403) replaces live 0b91b3bba3fb1583 (101403) apple,j613
+dtb apple/t8122-j613.dtb a02d50cf8cffcf74 (101042) replaces live a02d50cf8cffcf74 (101042) apple,j613
+dtb apple/t8122-j615-25g83.dtb e3274e20deb21bd3 (101806) replaces live e3274e20deb21bd3 (101806) apple,j615
+dtb apple/t8122-j615.dtb 7ed539d56c8ae019 (101527) replaces live 7ed539d56c8ae019 (101527) apple,j615
+dtb apple/t8132-j604.dtb ecd695b9d58a8831 (127432) replaces live ecd695b9d58a8831 (127432) apple,j604
+dtb apple/t8132-j623.dtb d61f6bd2695a121c (91494) replaces live d61f6bd2695a121c (91494) apple,j623
+dtb apple/t8132-j624.dtb 6bbef1729a761e32 (95850) replaces live 6bbef1729a761e32 (95850) apple,j624
+dtb apple/t8132-j713.dtb 22cbaccaa001e58d (114295) replaces live 22cbaccaa001e58d (114295) apple,j713
+dtb apple/t8132-j715.dtb 3c25b87132026b6c (113704) replaces live 3c25b87132026b6c (113704) apple,j715
+dtb apple/t8132-j773g.dtb 00fffecb695b08ce (98485) replaces live 00fffecb695b08ce (98485) apple,j773g
+dtb apple/t8140-j700.dtb b8d313f5cda1359d (112311) replaces live b8d313f5cda1359d (112311) apple,j700
+dtb apple/t8142-j704.dtb 9411a0348a7f2e1a (76167) replaces live 9411a0348a7f2e1a (76167) apple,j704
+dtb apple/t8142-j813.dtb dd358854dc6f8d80 (95389) replaces live dd358854dc6f8d80 (95389) apple,j813
+dtb apple/t8142-j815.dtb 626d44b9c1692038 (84595) replaces live 626d44b9c1692038 (84595) apple,j815
+dtb apple/t8152-j804.dtb b7931692f4e443ec (17772) replaces live b7931692f4e443ec (17772) apple,j804
+dtb apple/t8152-j833ct.dtb 132848a206ab9c1a (17768) replaces live 132848a206ab9c1a (17768) apple,j833ct
+dtb apple/t8152-j873g.dtb c3f82c0cea07bcb8 (85727) replaces live c3f82c0cea07bcb8 (85727) apple,j873g
+live 415a82e520878af47f7144d0d24c65ca216318a9d97701a73c13d2055eadadcc aura_part 1.0.0b19 (3899392 bytes) live_uboot U-Boot 2026.07-g5c0d5fe1a222
+new_aura 73ee7ade90465ddc66690cc96d4241335e546eb07e9c1792ebf5331c8a663eeb 1.0.0b19 (3899392 bytes)
+new_uboot 34df061ce229c79a U-Boot 2026.07-g5c0d5fe1a222 gz 405053 trailer b''
+candidate 16719d200be1a4434c5299ad341c6a37c21cf665b88a864c07832f647ec0824d (13837667 bytes)
+GUARD ON
+ARMED: armed m1n1/edgetry.bin | edgetry.bin 16719d20; m1n1/boot.bin unchanged 415a82e5
+DEADMAN-ARMED 7.3.0-f5f6446c0265-47515862135.1-aurora-edge 30 min (next boot only)
+2026-12-06 13:53:56 j413 trial 16719d20 kern=7.3.0-f5f6446c0265-47515862135.1-aurora-edge: reboot
+2026-12-06 13:54:36 j413 back after 40 s boot_id=c6cad5bf
+trial confirmed for this boot (m1n1/edgetry.bin)
+extended: reboot in 45 min
+2026-12-06 13:55:17 j413 ON THE TRIAL m1n1/edgetry.bin kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+2026-12-06 13:58:19 j413 trial info: 43 feats, stage2=1.0.0b19 failed_units=[] connectors_connected=1 dcp_bound=2/2 handoff_errors=0 wifi_state=connected wifi_ping=ok typec_ports=3 ane_accel=accel0, 
+2026-12-06 13:58:57 j413 trial gpu: GPU-SMOKE PASS glmark2=3567 renderer=Apple M2 (G14G B0) GPU-SMOKE PASS glmark2=3537 renderer=Apple M2 (G14G B0) GPU-SMOKE PASS glmark2=3288 renderer=Apple M2 (G14G B0) 
+2026-12-06 13:59:43 j413 trial s2idle: rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep= SLEEP PASS 
+2026-12-06 13:59:49 j413 trial post-s2idle: connectors_connected=1 dcp_bound=2/2 wifi_state=connected wifi_ping=ok kerr_count=2 oops=0 
+2026-12-06 13:59:49 j413 trial rows done; diff vs AURA-B18-ROWS baseline:
+> FEAT stage2=1.0.0b19
+> FEAT trial=m1n1/edgetry.bin
+> FEAT mesa=package mesa-vulkan-drivers is not installed
+> FEAT enforce=Enforcing
+> FEAT failed_units=[]
+> FEAT system=running
+> FEAT aurora_sep=active/success
+> FEAT conn.eDP-1=connected/enabled/2560x1664
+> FEAT connectors_connected=1
+> FEAT drm_drivers=apple-drm,aurora,
+> FEAT dcp_bound=2/2
+> FEAT backlight=apple-panel-bl,
+> FEAT simpledrm_active=0
+> FEAT handoff_errors=0
+> FEAT gdm=active
+> FEAT gnome_shell_running=yes
+> FEAT gnome_shell_cpu=0
+> FEAT input_keyboard="Apple MTP keyboard";
+> FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";
+> FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+> FEAT wifi_state=connected
+> FEAT wifi_driver=brcmfmac
+> FEAT wifi_ping=ok
+> FEAT bt=1
+> FEAT typec_ports=3
+> FEAT typec_partners=1
+> FEAT usb_hosts=0
+> FEAT usb_devices_nonroot=0
+> FEAT tb_domains=0
+> FEAT gpu_render_driver=aurora,
+> FEAT vulkan_device=Apple M2 (G14G B0)
+> FEAT gpu_kernel_errors=0
+> FEAT ane_accel=accel0,
+> FEAT ane_kernel_errors=0
+> FEAT video_nodes=10
+> FEAT sound_cards=4
+> FEAT sgv2=speakerguardd-v2-seat.path,speakerguardd-v2.service,
+> FEAT speakersafetyd=inactive
+> FEAT hwmon=12
+> FEAT cpus_online=0-7
+> FEAT kerr_count=2
+> FEAT oops=0
+> FEAT dart_faults=0
+CLEAN: marker none m1n1/boot.bin 415a82e5
+GUARD OFF
+dead-man timer off for this boot
+disarmed
+2026-12-06 13:59:51 j413 restore: production reboot
+2026-12-06 14:00:32 j413 back after 41 s boot_id=ba7eaa26
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge stage2=1.0.0b19 trial=none
+saved_entry=94373803a51445d0ac819938bea1778a-7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+boot_success=1
+next_entry=
+selinux=Enforcing failed=0
+marker=none
+img=m1n1/boot.bin=415a82e520878af4
+## final state
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+1.0.0b19
+boot_success=1
+next_entry=
+Enforcing
+0
+notry
