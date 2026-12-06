@@ -63,16 +63,10 @@ features:
     note: controller powered, 8 s scan sees 26 devices; pairing not exercised
     state: working
   boot:
-    aura: 1.0.0b19
-    by: MAC-K114S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/releases/tag/aurora-nightly-20261206.2
-    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
-    note: Corrective Nightly .2 matches all nine Edge asset digests and the eight
-      checksums of the guarded K114S kit. Exact one-shot paired with release Aura
-      b19 and K114S DTB e73474a746225755 booted with normal cmdline, Enforcing, GDM
-      active, zero failed units. Native NVMe and camera tests passed. https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7438496542
-      https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7438496796
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
@@ -154,18 +148,11 @@ features:
       deep suspend can start.
     state: broken
   display:
-    aura: 1.0.0b19
-    by: MAC-K114S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4507#issuecomment-7439491621
-    issue: https://github.com/aurora-silicon/linux/issues/4453
-    kernel: 9be14ecafcc72d65f863934d519871b3ae4bd7a7
-    note: 'Exact #4507 isolated hosted arm with DCP 27.2.0: eDP-1 active AR30 under
-      GDM at PowerSaveMode=0. Legacy and IN_FORMATS omit XR24/XB24/XR30 and retain
-      AR24/AB24/AR30. Apple fb0 registered during boot; live GDM had dummy VT only.
-      Prior batch9 observed AR24. Saved release remains affected; J473 matched awake
-      retest and release/default retest remain pending.'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
+    state: working
   display-audio:
     aura: 1.0.0b19
     by: MAC-K114S
@@ -444,17 +431,11 @@ features:
       120 Hz fixed and awaits release with #4059.'
     state: partial
   s2idle:
-    aura: dev-470e4c9eee8e
-    by: MAC-K114S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4447#issuecomment-7438431580
-    issue: https://github.com/aurora-silicon/linux/issues/4447
-    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
-    note: 'Corrective one-shot PMU RTC passed in 23 s, success +1 and fail +0, same
-      boot ID. Earlier Edge 43600d85 implementation passed once and reset on repeat
-      with the same image. Saved baseline skipped sleep on the corrective cut. Intermittent-reset
-      resolution remains open, and post-wake gateway failed under #4487.'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
+    state: working
   scaler:
     aura: 1.0.0b19
     by: RyanTheTide

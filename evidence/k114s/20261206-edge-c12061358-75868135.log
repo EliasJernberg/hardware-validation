@@ -1,0 +1,51 @@
+EDGE cut c12061358-75868135 on k114s (trial boot): FAIL wifi_ping:ok->fail
+kernel 7.3.0-758681358af7-47593287744.1-aurora-edge linux 758681358af7cbec672a84264f80cb5c6bd07ad9
+aura aura.bin b352d90e8112c67b (#dev-413fbc9daf36)
+uname: kernel=7.3.0-758681358af7-47593287744.1-aurora-edge
+FEAT stage2=dev-413fbc9daf36
+FEAT trial=m1n1/edgetry.bin
+FEAT mesa=package mesa-vulkan-drivers is not installed
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+FEAT conn.DP-2=connected/enabled/1920x1080
+FEAT conn.eDP-1=connected/enabled/3024x1986
+FEAT conn.HDMI-A-2=connected/enabled/1920x1080
+FEAT connectors_connected=3
+FEAT drm_drivers=apple-drm,aurora,nouveau,
+FEAT dcp_bound=5/5
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";"Apple MTP touch screen";
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+FEAT wifi_state=connected
+FEAT wifi_driver=apple_centauri_t6050
+FEAT wifi_ping=fail
+FEAT bt=1
+FEAT typec_ports=4
+FEAT typec_partners=3
+FEAT usb_devices_nonroot=11
+FEAT tb_domains=1
+FEAT gpu_render_driver=aurora,nouveau,
+FEAT vulkan_device=
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=9
+FEAT sound_cards=6
+FEAT sgv2=speakerguardd-v2-seat.path,
+FEAT speakersafetyd=inactive
+FEAT hwmon=15
+FEAT cpus_online=0-17
+FEAT kerr_count=7
+FEAT oops=0
+FEAT dart_faults=0
+glmark2 (3 short off-screen runs): 
+rtcwake_rc=0 wall=22s success_delta=1 fail_delta=0 last_hw_sleep=
+SLEEP PASS

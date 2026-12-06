@@ -87,18 +87,10 @@ features:
       on hardware. The stock module was restored. https://github.com/aurora-silicon/linux/pull/4414#issuecomment-7432906718'
     state: working
   boot:
-    aura: dev-90b2157ae49d
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-published-edge-43600d85.log
-    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
-    note: 'Saved Fedora 45 Dec 5 nightly and stock cmdline verified. Published EDGE
-      4315aae3 also booted with matching DTBs and Aura b19, then saved boot_success=1,
-      no next entry, Enforcing and 0 failed. EDGE receipt https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-public-edge.log.
-      Prior evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-boot-recheck.log.
-      Released Linux Edge 43600d85f386 booted twice with development Aura dev-90b2157ae49d,
-      stub 27.2 and verified default cmdline. Non-promoting camera replay restored
-      production 1675a623/b19 with boot_success=1 and no next entry.'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
@@ -178,15 +170,10 @@ features:
       Saved production 1675a623/b19 restored.'
     state: working
   display:
-    aura: 1.0.0b18-g16648d69
-    by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'eDP-1 2560x1664 enabled; backlight set/readback/restore OK. 12-05 BOARD-SYNC:
-      receipt predates nightly 1675a623; a re-test needs a backlight check from a
-      logged-in session (12-05 at the GDM greeter, sysfs brightness 262 reverted to
-      525 at once)'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -214,23 +201,10 @@ features:
     note: MSI 2560x1440 @ 280 Hz HDR shows; HDR over-exposed (#4682)
     state: partial
   gpu:
-    aura: dev-90b2157ae49d
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-published-edge-43600d85.log
-    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
-    note: 'Borealis G14G B0 (fw 27.2): default Mesa 36623c0a4a + aurora-wip e6a50dbbb870
-      + mesa#1655/#1668/#1670 gpubench VK/GL, border/minLod cache, GB6 Vulkan, and
-      stress PASS, 0 GPU faults Historical same-J413 Geekbench 6.7.1 pair: native
-      macOS 26.6.2 Metal 42081 (https://browser.geekbench.com/v6/compute/6987929),
-      fleet85 Vulkan 17940 (https://browser.geekbench.com/v6/compute/6987894). Mesa
-      #1655 403e249f feature diff on 5998f9a1: corrected guard-chain A/B reports unchanged
-      FAST-16 instruction count and 221 compute CTS passes, zero failures and four
-      unsupported. See https://github.com/aurora-silicon/mesa/pull/1655#issuecomment-7433391705
-      Prior evidence: https://github.com/aurora-silicon/mesa/pull/1670. Released Edge
-      43600d85f386 plus development Aura dev-90b2157ae49d passed all three glmark2
-      samples on G14G B0 (3597, 3550, 3412), zero GPU errors. First fleet trial also
-      passed 3/3.'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   headphones:
     by: RyanTheTide
@@ -384,16 +358,10 @@ features:
       and next_entry empty. Power-off was not exercised.
     state: working
   s2idle:
-    aura: dev-90b2157ae49d
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-published-edge-43600d85.log
-    kernel: 43600d85f38649ddb648d8b4163da0f4d629f173
-    note: 'boot 0 of 1675a623: 2 s2idle + 3 deep entries, 5 exits (journal) Prior
-      evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log.
-      The released 43600d85f386 kernel with development Aura dev-90b2157ae49d passed
-      the standard PMU RTC s2idle row on both guarded boots. Replay resumed on the
-      same boot after 22 s with one successful suspend and zero failures.'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   scaler:
     aura: 1.0.0b19
@@ -538,10 +506,8 @@ features:
       Wi-Fi off (D3hot->D0 inaccessible), no wake
     state: partial
   wifi:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: BCM4387 wld0 associated at 5745 MHz, ping to the buildbox 0 % loss
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working

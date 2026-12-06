@@ -52,10 +52,10 @@ features:
     kernel: 078b889fe0b2
     state: working
   boot:
-    aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-078b889f.log
-    kernel: 078b889fe0b2
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -143,10 +143,10 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-078b889f.log
-    kernel: 078b889fe0b2
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   hdmi-cec:
     aura: 1.0.0b19
@@ -317,10 +317,10 @@ features:
       else on it is testable); test on another J316s'
     state: untested
   s2idle:
-    aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-078b889f.log
-    kernel: 078b889fe0b2
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   scaler:
     aura: 1.0.0b19
@@ -469,8 +469,8 @@ features:
       1->3, fail=0'
     state: working
   wifi:
-    aura: 1.0.0b19
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-078b889f.log
-    kernel: 078b889fe0b2
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working

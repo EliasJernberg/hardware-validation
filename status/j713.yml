@@ -66,13 +66,10 @@ features:
       in fixture. Original bonds restored.
     state: working
   boot:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: default 1675a623 boots to the GNOME Wayland session, 0 failed units, next_entry
-      empty, Enforcing
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
@@ -149,13 +146,10 @@ features:
       clean, same boot_id, Wi-Fi back, Enforcing, 0 failed units'
     state: working
   display:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: eDP-1 connected and enabled at its native mode; apple-panel-bl write 250/500
-      taken and restored
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -178,23 +172,10 @@ features:
       #4475: native DP too, not tunnel-specific)'
     state: partial
   gpu:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-signed-mesa-vulkan.log
-    kernel: 1675a62307d2
-    note: 'Stub 27.2; signed Mesa -39. GPUBench ae90a40 standard Vulkan 111/111, native
-      Apple G16G B0, no GPU fault lines. Earlier evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-gpu-perf-m3m4.log.
-      Separate #4462 userspace GEM residency selftest 3fbe65de5a72 on saved kernel
-      1675a62307d2: baseline and candidate each 2 pass, zero fail, 10 skip. Saved
-      kernel lacks the GEM residency capability. https://github.com/aurora-silicon/linux/pull/4462#issuecomment-7434961119.
-      Mesa #1699 dc0de563abcc on F45 with saved kernel 1675a62307d2: Vulkan render
-      and compute CRC checks and GL/EGL FBO pixels passed, zero GPU/DART faults. M5
-      HMUL A/B remains open. See https://github.com/aurora-silicon/mesa/pull/1699#issuecomment-7436008078
-      Mesa #1711 exact overlay 5e704683: Vulkan render and compute CRCs and GLES FBO
-      pixel passed on G16G, with zero GPU/DART errors. Non-G18G regression. https://github.com/aurora-silicon/mesa/pull/1711#issuecomment-7437433012
-      Mesa #1706 exact overlay 2fae9225 on the saved kernel: Vulkan render and compute
-      CRCs and GLES FBO pixel passed on G16G, with zero GPU/DART errors. Non-G18G
-      regression. https://github.com/aurora-silicon/mesa/pull/1706#issuecomment-7436936914'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
@@ -360,12 +341,10 @@ features:
       power-off not exercised
     state: working
   s2idle:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: s2idle entry + exit logged on boots -11 and -10 of 1675a623 (journal)
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   scaler:
     aura: 1.0.0b19
@@ -500,12 +479,10 @@ features:
       node on T8132 (linux#4105)
     state: partial
   wifi:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: BCM4388 wld0 associated at 5745 MHz, ping to the buildbox 0 % loss
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

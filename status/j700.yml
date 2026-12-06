@@ -54,10 +54,10 @@ features:
     kernel: 1675a62307d2
     state: working
   boot:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017
-    kernel: 1675a62307d2
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
@@ -121,13 +121,10 @@ features:
     note: s2r deep, RTC wake (rtc0 = PMU on the Neo) and Wi-Fi wake, 2/2 resumed
     state: working
   display:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: eDP-1 connected and enabled at its native mode; apple-panel-bl write 262/525
-      taken and restored
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -149,13 +146,10 @@ features:
       one external display (Ryan confirmed on the panel)'
     state: working
   gpu:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'Borealis G17P B1 (Mesa d4ad4a4dce): gpubench render.light Vulkan + GL (zink)
-      ran, 0 GPU faults'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
@@ -287,14 +281,10 @@ features:
       exercised
     state: working
   s2idle:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/2712#issuecomment-7433030734
-    kernel: 03a571ef
-    note: 'Saved EDGE 1675a62307d2 s2idle entry and exit verified (evidence/j700/20261205-board-sync.log).
-      Separate one-shot candidate 03a571ef included Linux #2712 at b6887f88249f. Three
-      15-second RTC s2idle cycles stopped and restarted display firmware, with panel
-      and backlight restored and no DCP crash. Saved default restored.'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   scaler:
     aura: dev-be655e8e3eb9
@@ -422,10 +412,10 @@ features:
       wifibt); left disabled by default
     state: working
   wifi:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017
-    kernel: 1675a62307d2
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

@@ -63,14 +63,10 @@ features:
     note: controller powered, 8 s scan sees 25 devices; pairing not exercised
     state: working
   boot:
-    aura: 1.0.0b19
-    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f13e38dc-deep-desktop.log
-    kernel: f13e38dc28df90b2e2a99468fdd7acd94990e415
-    note: Signed published Edge f13e38dc trial 1600833d booted on the saved command
-      line. Signed saved Nightly .2 returned on f56d1442 with the original selector
-      and Stage 2 hashes.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
@@ -151,13 +147,10 @@ features:
       both attempts.
     state: partial
   display:
-    aura: 1.0.0b19
-    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f13e38dc-deep-desktop.log
-    kernel: f13e38dc28df90b2e2a99468fdd7acd94990e415
-    note: Published Edge f13e38dc boot 1600833d reported connected internal eDP at
-      3456x2234 and three Apple DCP bindings after the deep attempts.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   display-audio:
     by: RyanTheTide
@@ -180,13 +173,10 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    aura: 1.0.0b19
-    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f13e38dc-deep-desktop.log
-    kernel: f13e38dc28df90b2e2a99468fdd7acd94990e415
-    note: Published Edge f13e38dc boot 1600833d passed all three native Vulkan render.light
-      sweeps at queue depth four after the deep attempts.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
@@ -377,17 +367,11 @@ features:
       needs a modeset row across the rates'
     state: working
   s2idle:
-    aura: 1.0.0b19
-    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-platform.log
-    issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
-    note: Published Edge f60af8d4 boot 998e3c4c completed 2/2 PMU RTC1 s2idle wakes
-      with zero failures and USB4 present through 20 seconds. Right DWC3/SIO errors
-      were zero and right root-hub count stayed zero. The intermittent right-port
-      case remains partial.
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
+    state: working
   scaler:
     aura: 1.0.0b19
     by: MAC-J616S
@@ -574,13 +558,10 @@ features:
       on the same boot and association. Signed saved return verified.'
     state: working
   wifi:
-    aura: 1.0.0b19
-    by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f13e38dc-deep-desktop.log
-    kernel: f13e38dc28df90b2e2a99468fdd7acd94990e415
-    note: Published Edge f13e38dc boot 1600833d associated wld0 and reached the Wi-Fi
-      gateway 2/2 after the deep attempts.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12061358-75868135.log
+    kernel: 758681358af7
+    note: EDGE cut c12061358-75868135
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
