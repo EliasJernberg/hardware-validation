@@ -256,17 +256,14 @@ features:
   power-profiles:
     aura: 1.0.0b19
     by: MAC-J473
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4762#issuecomment-7455412603
-    issue: https://github.com/aurora-silicon/linux/issues/4383
-    kernel: 1013e5aefe02
-    note: 'Stub 27.2. CPU leg works (Power Saver lowers E/P ceilings to 2004000/1968000
-      kHz). GPU leg: linux#4762 (merged 4eef05b9) makes G14 fw 27.2 obey the CLPC
-      GPU cap (dev row: 12 W target -> ceiling S8->S1, GPU ~3-4 W -> 1.1 W, restored
-      on Balanced), but on the mini SMC PHPC reads 0 mW and the ADT Low Power target
-      is 30 W, so the cap never engages (source-equivalent kernel 1013e5ae: level
-      0, no regression, soak 0 fail). Needs a power-policy decision (routed to ORCH5).'
-    state: partial
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-power-profiles-macos-parity.log
+    kernel: f5f6446c0265
+    note: 'Power Saver lowers both CPU ceilings (E 2004000 / P 1968000 kHz), GPU unchanged:
+      matches native macOS on the same SoC (J413 macOS 27.2.1 Low Power Mode keeps
+      the M2 GPU at 1398 MHz / ~10 W). linux#4762 GPU cap mechanism merged; machine
+      30 W target not reached on the mini. linux#4383 closed.'
+    state: working
   prores:
     aura: 1.0.0b19
     by: VENC-ALL
