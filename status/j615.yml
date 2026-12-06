@@ -59,15 +59,10 @@ features:
     note: controller powered, 8 s scan sees 26 devices; pairing not exercised
     state: working
   boot:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-post-rebuild-sweep.log
-    kernel: 1675a62307d2
-    note: rebuilt root (J615-REBUILD 12-05 20:43 after the nvme-apple FLUSH data-loss
-      incident, NVME-DATALOSS) boots the default 1675a623 to the GNOME Wayland session,
-      0 failed units, Enforcing; hardware H.264 decode output md5 identical to the
-      pre-incident sweep
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-edge-c12061903-76e60a8c.log
+    kernel: 76e60a8cca04
+    note: EDGE cut c12061903-76e60a8c
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -136,12 +131,10 @@ features:
       receipt predates nightly 1675a623; a re-test needs a short deep sleep row'
     state: working
   display:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: eDP-1 2880x1864; apple-panel-bl write 250/500 taken and restored
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-edge-c12061903-76e60a8c.log
+    kernel: 76e60a8cca04
+    note: EDGE cut c12061903-76e60a8c
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -178,18 +171,10 @@ features:
       attached'
     state: partial
   gpu:
-    aura: 1.0.0b19
-    by: TEST-ROWS-A
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4434#issuecomment-7452577670
-    kernel: f5f6446c0265
-    note: '12-05 combined one-shot (main d0684a06 + linux#4425 MERGED f28f4e2b + #4423
-      + #4034) with Mesa 26.3.0-39: gpubench 1.086x macOS Metal geomean on 109 rows
-      (1.123x on 189), was 0.711x on edge 1675a623 + Mesa -32; floor-bound rows back
-      to parity (compute.heavy bw 1.03x). Remaining <1: render.heavy fill 0.69 (mesa#1686
-      merged), queries (mesa#1685 merged), rt refit 1M 0.66. Saved default is still
-      edge 1675a623 until the next EDGE slot carries #4425. 12-06: GLES31 compute+sync
-      299/299 on EDGE f5f6446c and on linux#4434 7134d3ef, 0 faults.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-edge-c12061903-76e60a8c.log
+    kernel: 76e60a8cca04
+    note: EDGE cut c12061903-76e60a8c
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
@@ -345,13 +330,10 @@ features:
       boot 72 s later; the Mac also came back on 1675a623 from a one-shot at 02:16'
     state: working
   s2idle:
-    aura: 1.0.0b18
-    by: RyanTheTide
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366416766
-    kernel: d1ae4f29
-    note: 'main d1ae4f29 + own DTB trial checklist PASS. 12-05 BOARD-SYNC: receipt
-      predates nightly 1675a623; a re-test needs a short s2idle row'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-edge-c12061903-76e60a8c.log
+    kernel: 76e60a8cca04
+    note: EDGE cut c12061903-76e60a8c
     state: working
   scaler:
     aura: 1.0.0b19
@@ -493,13 +475,10 @@ features:
       sweep encoded fine, rc 0, but its PSNR harness was not trustworthy)'
     state: partial
   wifi:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: BCM4388 wld0, VHT 40 MHz 400 Mbit/s, associated at 5745 MHz, ping to the
-      buildbox 0 % loss
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-edge-c12061903-76e60a8c.log
+    kernel: 76e60a8cca04
+    note: EDGE cut c12061903-76e60a8c
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

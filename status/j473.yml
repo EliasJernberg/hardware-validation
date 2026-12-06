@@ -48,13 +48,10 @@ features:
       removed and original pairings preserved.
     state: working
   boot:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: default 1675a623 boots to the GNOME Wayland session, 0 failed units, next_entry
-      empty, Enforcing
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-edge-c12061903-76e60a8c.log
+    kernel: 76e60a8cca04
+    note: EDGE cut c12061903-76e60a8c
     state: working
   cpu-info:
     aura: 1.0.0b19
@@ -146,16 +143,10 @@ features:
       disconnected. A second active display is required for the two-sink row.
     state: untested
   gpu:
-    aura: 1.0.0b19
-    by: TEST-ROWS-A
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4434#issuecomment-7444150108
-    kernel: 7134d3ef817f
-    note: 'GL/Vulkan desktop, gpubench, CTS rows as before (Borealis G14G B0, fw 27.2,
-      Mesa 26.3.0-devel). GLES31 compute.* + synchronization.* as one list: 299/299
-      with linux#4434 (merged a565dbaa, fixes #3851; exact head 7134d3ef one-shot),
-      was 17/299 on EDGE f5f6446c (empty compute stream EINVAL). Default EDGE gets
-      the fix at the next cut after a565dbaa. Evidence traces/gpu/20261205-test-rows-a-4434.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-edge-c12061903-76e60a8c.log
+    kernel: 76e60a8cca04
+    note: EDGE cut c12061903-76e60a8c
     state: working
   hdmi-cec:
     aura: 1.0.0b19
@@ -283,12 +274,10 @@ features:
       not exercised
     state: working
   s2idle:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: s2idle entry + exit logged on boots -5 and -4 of 1675a623 (journal)
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-edge-c12061903-76e60a8c.log
+    kernel: 76e60a8cca04
+    note: EDGE cut c12061903-76e60a8c
     state: working
   scaler:
     aura: 1.0.0b19
