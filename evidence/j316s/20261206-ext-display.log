@@ -1,0 +1,4 @@
+j316s M1 Pro, kernel 7.3.0-f5f6446c0265, pre-27 DCP firmware (no "firmware 27" in the kernel log), MSI over USB-C DP, 2026-12-06 16:0x
+DP-1 2560x1440 @ 280 Hz, colorspace BT2020_RGB, max_requested_bpc 12 (HDR on)
+Ryan: picture correct, HDR looks fine (unlike J713/J413/K114s on fw 27, linux#4682)
+(display was dark at first: night timer still enabled on this Mac, disabled 16:0x)
