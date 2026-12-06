@@ -1,0 +1,7 @@
+2026-12-06 13:53 AEDT. J616s MacBook Pro 16-inch M4 Pro.
+Signed saved kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, source f5f6446c0265, Aura 1.0.0b19. Boot 756051ca-1232-403c-8305-68a828eda21e throughout. Saved selector verified and next entry empty.
+
+Buildbox MT7925 USB AP Aurora6G-Test reported ENABLED, channel 5 (5975 MHz) on the existing indoor profile. The J616s wld0 scan found the fixture on 5975 MHz. A transient local test process armed a NetworkManager checkpoint and associated with the verified AP BSSID using the fixture's WPA3-SAE and required management frame protection, with no default-route change from the fixture profile.
+
+The link reported 5975.0 MHz, RX 206.4 Mbit/s and TX 195.0 Mbit/s HE-MCS 8, HE-NSS 2. ICMP bound to wld0 reached the fixture gateway 192.168.66.1 on 20/20 requests with 0% loss.
+The test removed its temporary profile and credential file, restored the original profile and closed the checkpoint. Separate SSH readback confirmed the original 5745 MHz association and the same saved boot ID. No reboot and lease released.
