@@ -388,12 +388,11 @@ features:
   touchid-internal:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
-    kernel: 1675a62307d2
-    note: fprintd device present, SEP arms after the first password; enroll/verify
-      needs a finger
-    state: partial
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-touchid.log
+    kernel: f5f6446c0265
+    note: enroll + verify-match after the post-boot password re-arm (Ryan touched)
+    state: working
   touchid-lid-disable:
     aura: 1.0.0b19
     by: RyanTheTide
