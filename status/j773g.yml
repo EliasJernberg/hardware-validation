@@ -337,12 +337,13 @@ features:
     aura: 1.0.0b19
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    issue: https://github.com/aurora-silicon/linux/issues/4105
-    kernel: 6bd9159642f6
-    note: 'direct V4L2 on /dev/video15 (apple-ave): H.264 10/10 frames 51.43 dB PSNR,
-      HEVC 10/10 frames 56.23 dB PSNR, 0 AVE errors; no MCTF node on T8132 (#4105)'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-video-enc-mctf-26b123.log
+    kernel: 9deaf9378692
+    note: 'apple-ave 26B123 (CRC 99fc929a, linux#4954 merged at 9deaf9378692): H.264/HEVC
+      1080p 60f encode/decode OK + MCTF filter at /dev/video19 (75.8 fps, +6.88 dB
+      PSNR-Y, 0.44x diff sd, byte-identical repeat & post-deep-sleep, l31 passthrough
+      79.59 dB, 0 AVE/DART faults)'
+    state: working
   wake-on-lan:
     aura: 1.0.0b19
     by: DjDeveloperr
