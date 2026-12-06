@@ -1,0 +1,4 @@
+j616s (M4 Pro) tb-display-tunnel evidence summary, compiled 2026-12-07 by FLEET-NOHANDS from traces/boot/20261203-nightly-trio/j616s-c3265 (+ j616s-3265)
+- Setup: MSI over the Thunderbolt dock's DP passthrough = DCP output routed through the TB DP tunnel (dpin0); kernel 7.3.0-mrpc3265 = main 89ec99a0 + linux#3265 (merged 2026-12-04, d2a4949f).
+- 11/11 reboots with DPMS off come back lit. No-hands software replug: relocked at 307.4 s, USB4 PCIe tunnel back at 309.5 s, "display routed to Thunderbolt DP tunnel dpin0" at 311.2 s (~9.4 s total); DP audio service closes in 56 ms on unplug; 0 refcount/UAF/WARNING/BUG/Oops lines in the boot.
+- Not shown: the monitor's analog audio level (line-in at the noise floor; cable/monitor setting). Receipt: https://github.com/aurora-silicon/linux/pull/3265#issuecomment-7397227636

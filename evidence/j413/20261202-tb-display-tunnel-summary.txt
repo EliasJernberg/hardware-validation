@@ -1,0 +1,5 @@
+j413 (M2 Air) tb-display-tunnel evidence summary, compiled 2026-12-07 by FLEET-NOHANDS from traces/display/20261202-j413-pr3893, -pr3897, -pr3897-ryan
+- Setup: MSI MPG 325CQRXF on the EG02's USB-C/DP passthrough = DCP display output routed through the Thunderbolt DP tunnel (external DCP, card1-DP-2), saved 7.3.0-aurora-fleet94 plus one-shot appledrm builds of linux#3893 (eb0caad6) and linux#3897 (a308110a).
+- Stock fleet94: the tunnel lights the monitor but EDID reads 0 bytes (DCPDP2XService admission failed -19): no name, no HDR.
+- With #3897: DCPDP2XService admitted, EDID 384 bytes, GNOME names the monitor, 2560x1440 @ 280 Hz with DSC, HDR (bt2100) and VRR exposed; 5/5 DPMS cycles and 5/5 tunnel disconnect/reconnect (#3893) PASS.
+- Both PRs merged 2026-12-02 (5b22d796, c4a7eab0) and are in the default EDGE kernel since; a re-row on f5f6446c is owed (EG02 is on the J473 tonight).

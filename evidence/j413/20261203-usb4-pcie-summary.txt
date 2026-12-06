@@ -1,0 +1,5 @@
+j413 (M2 Air) usb4-pcie evidence summary, compiled 2026-12-07 by FLEET-NOHANDS from traces/gpu/20261203-mac-rows-egpu (+ 20261202-j413-egpu-3625, 20261129-j413-egpu)
+- Setup: AOOSTAR EG02 (Intel JHL9480 TB5 hub) + RX 7900 XTX (1002:744c) on the J413's USB-C port, saved default 7.3.0-aurora-fleet94, default cmdline.
+- PCIe tunnel: USB4 link 40 Gb/s (2x20), GPU enumerated behind the hub at PCIe 16 GT/s x16, BAR 256M (small BAR, same on every host); amdgpu binds.
+- Use: GDM greeter drives both eGPU outputs (DP-4 2560x1440, HDMI-A-1 1920x1080); headless glmark2-gbm offscreen on the AMD render node and vkmark --winsys headless on RADV run (A2-fleet94-headless.log).
+- Known: intermittent amdgpu "gfx ring test -110" at init, also on the base kernel (GPU-side, not the tunnel).

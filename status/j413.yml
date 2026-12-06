@@ -412,14 +412,14 @@ features:
     note: stub 27.2, system fw 27.2
     state: working
   tb-display-tunnel:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync-readonly.log
-    kernel: 1675a62307d2
-    note: no USB4/TB device attached (no thunderbolt devices; dpin crossbars idle).
-      Needs a TB dock with DP out or a TB monitor on a USB-C port (hands)
-    state: untested
+    by: FLEET-NOHANDS
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261202-tb-display-tunnel-summary.txt
+    kernel: fleet94
+    note: 'DCP output through the EG02 TB DP tunnel: MSI 2560x1440@280 DSC, EDID/HDR/VRR
+      with linux#3897, 5/5 tunnel replug with #3893 (both merged 12-02, in EDGE).
+      Stock fleet94 lit but 0 B EDID. Re-row on EDGE f5f6446c owed.'
+    state: working
   touchid-internal:
     aura: 1.0.0b18-g16648d69
     by: RyanTheTide
@@ -465,10 +465,15 @@ features:
       source, partner PD)
     state: working
   usb4-pcie:
-    by: RyanTheTide
-    date: '2026-12-05'
-    note: no USB4/TB PCIe device attached; needs a TB dock/NVMe enclosure (hands)
-    state: untested
+    by: FLEET-NOHANDS
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261203-usb4-pcie-summary.txt
+    kernel: fleet94
+    note: 'PCIe over USB4 (40 Gb/s): EG02 + RX 7900 XTX at 16 GT/s x16 on the saved
+      fleet94 default 12-03; amdgpu binds, greeter drives both eGPU outputs, headless
+      GL/VK run. Intermittent amdgpu gfx ring -110 at init (GPU side, also on base).
+      Re-row on EDGE f5f6446c owed.'
+    state: working
   video:
     aura: 1.0.0b19
     by: RyanTheTide

@@ -485,25 +485,24 @@ features:
       owns the stub-format correction and successful 27.2 boot is outstanding.
     state: partial
   tb-display-tunnel:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-readonly.log
-    kernel: 1675a62307d2
-    note: 'no TB/USB4 display path attached: the only USB4 peer is the J473 (XDomain).
-      Last pass on this Mac: 12-03, TB5 dock DP passthrough to a monitor (dpin0 tunnel,
-      replug 9.4 s) on main 89ec99a + linux#3265, 181 commits older than 1675a623;
-      that dock is on the J615 now. Needs the dock + a DP monitor moved back here
-      (hands)'
-    state: untested
+    by: FLEET-NOHANDS
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-tb-display-tunnel-summary.txt
+    kernel: 89ec99a0
+    note: 'DCP output through the dock''s TB DP tunnel (dpin0) on main 89ec99a0 +
+      linux#3265 (merged 12-04): 11/11 DPMS-off reboots lit, no-hands replug back
+      in ~9.4 s, clean boot (0 WARN/BUG). Monitor audio level not shown.'
+    state: working
   tb5:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: needs a TB5 (80 Gb/s) peer; today's USB4 link is 2x20 Gb/s to the J473
-    state: untested
+    by: FLEET-NOHANDS
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261128-egpu-summary.txt
+    issue: https://github.com/aurora-silicon/linux/issues/4479
+    kernel: 844781f1
+    note: 'Intel TBT5 EG02 negotiated USB4 Gen4 80 Gb/s symmetric (1-1 rx=40.0 Gb/s
+      x2, Gen4 training complete, plug2-boot.txt); 120 Gb/s Bandwidth Boost not shown
+      (same basis as k114s, #4479).'
+    state: partial
   touchid-internal:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -544,14 +543,15 @@ features:
       PD to a device (power_role source, partner PD)
     state: working
   usb4-pcie:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: USB4 XDomain networking to the J473 at 2x20 Gb/s works; no USB4/TB PCIe
-      device attached; needs a TB dock/NVMe enclosure (hands)
-    state: untested
+    by: FLEET-NOHANDS
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261128-egpu-summary.txt
+    kernel: 844781f1
+    note: 'PCIe over TB5 (2x40 Gb/s Gen4): EG02 + RX 7900 XTX enumerated and bound
+      on a one-shot of main 844781f1 + #2069/#3512/#2301 (all merged by 12-01); SDMA
+      48.2/49.6 Gb/s, vkmark 20954, s2idle 3/3. GTX 1080 runs on the same port 12-04
+      (traces/gpu/20261203-pascal-pm). Re-row on EDGE f5f6446c owed.'
+    state: working
   video:
     aura: 1.0.0b19
     by: MAC-J616S

@@ -464,10 +464,16 @@ features:
       usb_power_delivery, psy online); source role not exercised
     state: working
   usb4-pcie:
-    by: RyanTheTide
-    date: '2026-12-05'
-    note: no USB4/TB PCIe device attached; needs a TB dock/NVMe enclosure (hands)
-    state: untested
+    by: FLEET-NOHANDS
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261201-egpu-summary.txt
+    kernel: fleet85
+    note: 'PCIe over USB4 (TB4 40 Gb/s 2x20): EG02 + RX 7900 XTX enumerated at 16
+      GT/s x4 behind the JHL9480 hub on the default fleet85 kernel 12-01; amdgpu binds,
+      SDMA 23.75 Gb/s, glmark2 16925 / vkmark 18674, 4 h soak 63 runs 0 faults, s2idle
+      PASS. GNOME on the eGPU heads tracked under egpu. Re-row on EDGE f5f6446c owed
+      (EG02 on the J473 tonight).'
+    state: working
   video:
     aura: 1.0.0b19
     by: RyanTheTide
