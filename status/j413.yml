@@ -200,10 +200,14 @@ features:
       Needs the EG02 moved from the J616s for a default-kernel row (MORNING batch).'
     state: untested
   ext-display:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: no external monitor attached at sweep time; needs a USB-C/TB monitor (hands)
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-ext-display.log
+    issue: https://github.com/aurora-silicon/linux/issues/4682
+    kernel: f5f6446c0265
+    note: MSI 2560x1440 @ 280 Hz HDR shows; HDR over-exposed (#4682)
+    state: partial
   gpu:
     aura: dev-90b2157ae49d
     by: RyanTheTide
