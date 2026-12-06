@@ -1,0 +1,24 @@
+# j700 speakerguardd#353 lid-mic row at exact head 750aeaa9 (lane NEO-GREEN)
+ae5da241b146ce0a
+== 2026-12-06T12:00:26+11:00 7.3.0-f5f6446c0265-47515862135.1-aurora-edge speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc45.aarch64
+active active inactive
+sgv2-mic-j700.chain.conf
+1
+speakerguardd-selfcheck: verify: pass (j700, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 2 microphones at 48000 Hz, blob version 2, plugin health 0
+Dec 06 12:00:42 neo speakerguardd[15379]: protection granted
+[12:00:48] PR353 lid open: jack=values=on nodes=['sgv2.mic.j700', 'sgv2.mic.j700.in', 'sgv2.mic.raw.j700'] default=sgv2.mic.j700 chain=2
+12:00:49 lid closed
+[12:00:57] PR353 lid CLOSED (fake): jack=values=off nodes=['sgv2.mic.raw.j700'] default= chain=1
+12:01:03 lid open
+[12:01:09] PR353 lid open again: jack=values=on nodes=['sgv2.mic.j700', 'sgv2.mic.j700.in', 'sgv2.mic.raw.j700'] default=sgv2.mic.j700 chain=2
+Dec 06 12:00:28 neo pipewire[15323]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 06 12:00:49 neo pipewire[15323]: speakerguardd-session: mic: Internal Mic Jack off: the microphone is off
+Dec 06 12:01:03 neo pipewire[15323]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+== RESTORE
+active active inactive
+speakerguardd-selfcheck: verify: pass (j700, 7.3.0-f5f6446c0265-47515862135.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 2 microphones at 48000 Hz, blob version 2, plugin health 0
+Dec 06 12:01:25 neo speakerguardd[16117]: protection granted
+rpm -V clean
+[12:01:31] restored: jack=values=on nodes=['sgv2.mic.j700', 'sgv2.mic.j700.in', 'sgv2.mic.raw.j700'] default=sgv2.mic.j700 chain=0
