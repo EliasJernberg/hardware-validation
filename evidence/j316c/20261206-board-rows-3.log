@@ -468,3 +468,104 @@ Dec 06 23:05:10 speakerguardd[25302]: protection ready: every check holds; the p
 Dec 06 23:05:10 speakerguardd[25302]: sense binding withdrawn
 RESULT (real lid) touchid-lid-disable working: lid closed -> fprintd 'No devices available' (rc=1) within 5 s; lid opened -> sensor back as a new fprintd device with the enrolled finger within 5 s
 RESULT (real lid) mic-lid-disconnect working: lid closed -> ALSA 'Internal Mic Jack' off and the default source sgv2.mic.j316 captures digital silence (peak -inf dBFS, two 4 s captures); lid opened -> jack on, capture live again (-72.7 then -51.8 dBFS rms with room noise). The PipeWire node itself stays present while closed (session-side hiding is speakerguardd#353, merged 2026-12-06, not yet packaged). Speaker playback (paplay complete.oga) worked with the lid closed: speakerguardd granted protection, amps played. eDP-1 stayed on under the inhibit
+
+### magsafe (MagSafe 3 charger, LED colours reported by the user; charge limit used to stop charging, restored)
+# magsafe + usb-pd 2026-12-06 23:07:48 CET, kernel 7.3.0-55.fc44.aurora.aarch64; user reports: MagSafe 3 charger attached, LED amber
+## power_supply
+macsmc-ac: type=Mains online=1 status= usb_type= voltage_now= current_now= power_now=66853332 capacity=
+macsmc-battery: type=Battery online= status=Charging usb_type= voltage_now=12657000 current_now=4496000 power_now=56905000 capacity=85
+tps6598x-source-psy-0-0038: type=USB online=0 status= usb_type=[C] PD voltage_now= current_now= power_now= capacity=
+tps6598x-source-psy-0-003a: type=USB online=1 status= usb_type=C [PD] voltage_now= current_now= power_now= capacity=
+tps6598x-source-psy-0-003b: type=USB online=0 status= usb_type=[C] PD voltage_now= current_now= power_now= capacity=
+tps6598x-source-psy-0-003f: type=USB online=0 status= usb_type=[C] PD voltage_now= current_now= power_now= capacity=
+## macsmc-ac uevent
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=macsmc-ac
+POWER_SUPPLY_TYPE=Mains
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_POWER_NOW=66853332
+POWER_SUPPLY_INPUT_POWER_LIMIT=139720000
+POWER_SUPPLY_TYPE=Mains
+## battery charge data
+charge_now=5970000
+charge_full=7397000
+charge_full_design=8694000
+voltage_now=12657000
+current_now=4496000
+power_now=56905000
+time_to_full_now=4800
+charge_control_end_threshold=100
+charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+## typec ports
+port0: data_role=[device] power_role=[sink] power_operation_mode=usb_power_delivery partner=1
+port0-partner: data_role= power_role= power_operation_mode= partner=0
+port1: data_role=host [device] power_role=source [sink] power_operation_mode=default partner=0
+port2: data_role=host [device] power_role=source [sink] power_operation_mode=default partner=0
+port3: data_role=host [device] power_role=source [sink] power_operation_mode=default partner=0
+## upower
+ state: charging
+ energy-rate: 25.793 W
+ time to full: 2.2 hours
+ percentage: 80.5462%
+## journal (last 3 min, smc/charger/tps/typec)
+macsmc 290400000.smc: RTKit: syslog message: apComms.cpp:354: SMC HID Event: 03 00 01
+macsmc 290400000.smc: RTKit: syslog message: aceElec.cpp:1162: 	Elec: Elec Cause 0x0
+macsmc 290400000.smc: RTKit: syslog message: aceElec.cpp:1162: 	Elec: Elec Cause 0x200000
+macsmc 290400000.smc: RTKit: syslog message: aceElec.cpp:1162: 	Elec: Elec Cause 0x88000
+macsmc 290400000.smc: RTKit: syslog message: aceElec.cpp:1162: 	Elec: Elec Cause 0x0
+macsmc 290400000.smc: RTKit: syslog message: aceElec.cpp:1162: 	Elec: Elec Cause 0x200000
+macsmc 290400000.smc: RTKit: syslog message: aceElec.cpp:1162: 	Elec: Elec Cause 0x80
+macsmc 290400000.smc: RTKit: syslog message: aceElec.cpp:1162: 	Elec: Elec Cause 0x8020
+macsmc 290400000.smc: RTKit: syslog message: aceElec.cpp:1162: 	Elec: Elec Cause 0x0
+macsmc 290400000.smc: RTKit: syslog message: aceElec.cpp:1162: 	Elec: Elec Cause 0x0
+macsmc 290400000.smc: RTKit: syslog message: aceElec.cpp:1162: 	Elec: Elec Cause 0x80
+macsmc 290400000.smc: RTKit: syslog message: aceCommon.cpp:4364: Notf: A3 uvdmDone
+## LED colour test: set charge_control_end_threshold to the current capacity so charging stops (user watches the MagSafe LED), 23:08:08
+before: threshold=100 status=Charging capacity=85 current_now=3895000
+after 5 s: threshold=80 status=Not charging capacity=85 current_now=0 ac_power_now=6947134
+user reports 23:09:15: LED green while charging is held off
+restored: threshold=100 status=Charging capacity=85 current_now=4288000 ac_power_now=75256141
+RESULT magsafe working: MagSafe 3 charger on the magnetic port: macsmc-ac online, input power limit 139.72 W (140 W adapter), 66.9 W drawn while the battery charged at 56.9 W / 4.50 A (85 %, 80 min to full); the adapter negotiates as a USB-PD source on tps6598x port 0 (power_role sink, usb_power_delivery); LED amber while charging and green within seconds once charging was held off via charge_control_end_threshold=80 (restored to 100, charging resumed)
+
+### usb-pd (the same 140 W adapter with its USB-C cable on each of the three USB-C ports; pdsnap.sh)
+## USB-C charger on the rear left port (user); MagSafe cable detached 23:12:18
+macsmc-ac: online=1 power_now=53971736 input_limit=89200000
+battery: status=Charging capacity=85 current_now=3099000 power_now=39333000
+tps6598x-source-psy-0-0038: online=1 usb_type=C [PD]
+tps6598x-source-psy-0-003a: online=0 usb_type=[C] PD
+tps6598x-source-psy-0-003b: online=0 usb_type=[C] PD
+tps6598x-source-psy-0-003f: online=0 usb_type=[C] PD
+port0: power_role=[sink] data_role=[device] mode=default 
+port1: power_role=source [sink] data_role=host [device] mode=usb_power_delivery partner pd_rev=0.0 caps=
+port2: power_role=source [sink] data_role=host [device] mode=default 
+port3: power_role=source [sink] data_role=host [device] mode=default 
+journal (last 90 s):
+macsmc 290400000.smc: RTKit: syslog message: aceCommon.cpp:4364: Notf: A0 uvdmDone
+## USB-C charger on the front left port (user) 23:13:41
+macsmc-ac: online=1 power_now=45421337 input_limit=89200000
+battery: status=Charging capacity=85 current_now=2982000 power_now=37826000
+tps6598x-source-psy-0-0038: online=0 usb_type=[C] PD
+tps6598x-source-psy-0-003a: online=0 usb_type=[C] PD
+tps6598x-source-psy-0-003b: online=0 usb_type=[C] PD
+tps6598x-source-psy-0-003f: online=1 usb_type=C [PD]
+port0: power_role=[sink] data_role=[device] mode=default 
+port1: power_role=source [sink] data_role=host [device] mode=default 
+port2: power_role=source [sink] data_role=host [device] mode=usb_power_delivery partner pd_rev=0.0 caps=
+port3: power_role=source [sink] data_role=host [device] mode=default 
+journal (last 90 s):
+macsmc 290400000.smc: RTKit: syslog message: aceCommon.cpp:4364: Notf: A1 uvdmDone
+## USB-C charger on the right port (user) 23:14:16
+macsmc-ac: online=1 power_now=44463943 input_limit=89200000
+battery: status=Charging capacity=85 current_now=2905000 power_now=36817000
+tps6598x-source-psy-0-0038: online=0 usb_type=[C] PD
+tps6598x-source-psy-0-003a: online=0 usb_type=[C] PD
+tps6598x-source-psy-0-003b: online=1 usb_type=C [PD]
+tps6598x-source-psy-0-003f: online=0 usb_type=[C] PD
+port0: power_role=[sink] data_role=[device] mode=default 
+port1: power_role=source [sink] data_role=host [device] mode=default 
+port2: power_role=source [sink] data_role=host [device] mode=default 
+port3: power_role=source [sink] data_role=host [device] mode=usb_power_delivery partner pd_rev=0.0 caps=
+journal (last 90 s):
+macsmc 290400000.smc: RTKit: syslog message: aceCommon.cpp:4364: Notf: A1 uvdmDone
+macsmc 290400000.smc: RTKit: syslog message: aceCommon.cpp:4364: Notf: A2 uvdmDone
+RESULT usb-pd working: all three USB-C ports charge the Mac over USB Power Delivery: rear left = tps6598x 0-0038 / typec port1, front left = 0-003f / port2, right = 0-003b / port3, each in power_operation_mode usb_power_delivery with the SMC input limit at 89.2 W (the MagSafe path allows 139.7 W), battery charging at 37 to 39 W / 2.9 to 3.1 A at 85 %; every port also advertises the source power role for devices (the dock and its USB devices were powered and enumerated on 2026-12-05, usb row); PD source capabilities are not exposed under /sys/class/typec on this kernel

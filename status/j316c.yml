@@ -239,6 +239,17 @@ features:
     kernel: 1675a623
     note: kbd_backlight 255 and 0 taken via UPower, restored (visual not checked)
     state: working
+  magsafe:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: '140 W MagSafe 3 adapter: macsmc-ac online, input power limit 139.72 W,
+      66.9 W drawn while charging at 56.9 W / 4.5 A (85 %, 80 min to full), negotiated
+      as a USB-PD source on tps6598x port 0; LED amber while charging, green within
+      seconds once charging was held off via charge_control_end_threshold (restored)'
+    state: working
   mic-lid-disconnect:
     aura: 1.0.0b19
     by: JoeKL
@@ -463,6 +474,18 @@ features:
     note: 'Dell WD22TB4: USB2 hub and USB3.1 Gen2 hub enumerate on the host xHCI,
       the dock''s functions follow (journal of the 7.3.0-54 boot); USB4/PCIe tunnelling
       in the usb4-pcie row'
+    state: working
+  usb-pd:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'same adapter over USB-C on each port (rear left 0-0038/port1, front left
+      0-003f/port2, right 0-003b/port3): usb_power_delivery mode, SMC input limit
+      89.2 W (MagSafe path 139.7 W), charging at 37-39 W; ports advertise the source
+      role, the dock and its devices were powered on 2026-12-05; PD source capabilities
+      not exposed in sysfs'
     state: working
   usb4-pcie:
     aura: 1.0.0b19
