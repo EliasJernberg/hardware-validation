@@ -66,12 +66,12 @@ features:
   camera:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
-    kernel: 1675a62307d2
-    note: apple-isp delivers 1920x1080 NV12 frames; image dark (headless Mac, lid
-      closed)
-    state: partial
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-camera.log
+    kernel: f5f6446c0265
+    note: 1080p NV12 stream with auto exposure; earlier 'dark' was lid closed / AE
+      warm-up
+    state: working
   cpu-info:
     aura: 1.0.0b19
     date: '2026-12-06'
