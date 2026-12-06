@@ -1,0 +1,166 @@
+=== HOST & ARTIFACT IDENTITY ===
+Linux aurora 7.3.0-41.fc44.aurora.aarch64 #1 SMP PREEMPT_DYNAMIC Mon Nov 16 16:49:34 UTC 2026 aarch64 GNU/Linux
+66a18df5-43de-4da8-846d-c36c370bacf3
+2457c29aa003e73700cc397b9c73dbc8df6223cb1ed344cd84e7221bad71b843  /usr/lib64/libvulkan_asahi.so
+728e6a2c29de7e18d3f12a95599d22c7693863c1bc0bc1d0064ad220d4624a4b  /tmp/mesa-wip-da804e06/libvulkan_asahi_wip.so
+readelf: Warning: Gap in build notes detected from 0x16a49 to 0x4e3bff
+readelf: Warning: Gap in build notes detected from 0xf42d to 0x4e3ddf
+File: /usr/lib64/libvulkan_asahi.so
+    Build ID: f3e6e4be1aa9aaf91c58bc3557e89f0ef6675050
+File: /tmp/mesa-wip-da804e06/libvulkan_asahi_wip.so
+    Build ID: 5f593cc261844f1f631e2ea63d278b40e6866800
+ldd -r mesa@aurora-wip da804e06: CLEAN
+START_TS=1796540527 (2026-12-06T07:02:07Z)
+=== ICD LOAD PROOF: mesa@aurora-wip da804e06cddc ===
+	apiVersion         = 1.4.363
+	driverVersion      = 26.2.99
+	deviceName         = Apple A18 Pro (G17P B1)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel, Borealis, derived from Honeykrisp
+     13504:	calling init: /tmp/mesa-wip-da804e06/libvulkan_asahi_wip.so
+     13504:	calling fini: /tmp/mesa-wip-da804e06/libvulkan_asahi_wip.so [0]
+=== MESH + RT CAPABILITIES (mesa@aurora-wip da804e06cddc) ===
+	VK_EXT_mesh_shader                            : extension revision 1
+	VK_KHR_acceleration_structure                 : extension revision 13
+	VK_KHR_ray_query                              : extension revision 1
+	VK_KHR_ray_tracing_pipeline                   : extension revision 1
+	taskShader                             = true
+	meshShader                             = true
+	multiviewMeshShader                    = true
+	meshShaderQueries                      = true
+	rayQuery = true
+	rayTracingPipeline                                    = true
+=== DEQP-VK MESH SHADER (mesa@aurora-wip da804e06cddc) ===
+--- [wip] dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_shader_triangle ---
+Test case 'dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_shader_triangle'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_shader_triangle_rasterization_disabled ---
+Test case 'dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_shader_triangle_rasterization_disabled'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_task_shader_triangle ---
+Test case 'dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_task_shader_triangle'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.mesh_shader.ext.smoke.monolithic.task_only_shader_triangle ---
+Test case 'dEQP-VK.mesh_shader.ext.smoke.monolithic.task_only_shader_triangle'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.mesh_shader.ext.smoke.monolithic.partial_usage ---
+Test case 'dEQP-VK.mesh_shader.ext.smoke.monolithic.partial_usage'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.mesh_shader.ext.smoke.monolithic.fullscreen_gradient ---
+Test case 'dEQP-VK.mesh_shader.ext.smoke.monolithic.fullscreen_gradient'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.mesh_shader.ext.smoke.monolithic.depth_only_triangles ---
+Test case 'dEQP-VK.mesh_shader.ext.smoke.monolithic.depth_only_triangles'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.mesh_shader.ext.smoke.optimized_lib.mesh_task_shader_triangle ---
+Test case 'dEQP-VK.mesh_shader.ext.smoke.optimized_lib.mesh_task_shader_triangle'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid ---
+Test case 'dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+=== DEQP-VK RT + BVH + RAY_QUERY (mesa@aurora-wip da804e06cddc) ===
+--- [wip] dEQP-VK.ray_tracing_pipeline.acceleration_structures.flags.traditional_structures.gpu_built.triangles.identical_instances.nopadding.0_0_0_0 ---
+Test case 'dEQP-VK.ray_tracing_pipeline.acceleration_structures.flags.traditional_structures.gpu_built.triangles.identical_instances.nopadding.0_0_0_0'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.ray_tracing_pipeline.acceleration_structures.flags.traditional_structures.gpu_built.triangles.identical_instances.nopadding.0_update_0_0 ---
+Test case 'dEQP-VK.ray_tracing_pipeline.acceleration_structures.flags.traditional_structures.gpu_built.triangles.identical_instances.nopadding.0_update_0_0'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.ray_tracing_pipeline.acceleration_structures.flags.traditional_structures.gpu_built.aabbs.identical_instances.nopadding.0_0_0_0 ---
+Test case 'dEQP-VK.ray_tracing_pipeline.acceleration_structures.flags.traditional_structures.gpu_built.aabbs.identical_instances.nopadding.0_0_0_0'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.ray_tracing_pipeline.acceleration_structures.flags.traditional_structures.cpu_built.triangles.identical_instances.nopadding.0_0_0_0 ---
+Test case 'dEQP-VK.ray_tracing_pipeline.acceleration_structures.flags.traditional_structures.cpu_built.triangles.identical_instances.nopadding.0_0_0_0'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.direct.11_13_5 ---
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.direct.11_13_5'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_cpu.11_1_1 ---
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_cpu.11_1_1'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.ray_tracing_pipeline.misc.recursiveTraces_tri_4 ---
+Test case 'dEQP-VK.ray_tracing_pipeline.misc.recursiveTraces_tri_4'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.ray_query.builtin.flow.comp.triangles ---
+Test case 'dEQP-VK.ray_query.builtin.flow.comp.triangles'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.ray_query.builtin.flow.comp.aabbs ---
+Test case 'dEQP-VK.ray_query.builtin.flow.comp.aabbs'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+--- [wip] dEQP-VK.ray_query.builtin.flow.frag.triangles ---
+Test case 'dEQP-VK.ray_query.builtin.flow.frag.triangles'..
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+=== GPUBENCH-VK (mesa@aurora-wip da804e06cddc) ===
+--- [wip] render.light depths=1,4 ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":3,"run_ms":50,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":105.042,"p5":104.8438,"p95":105.042,"n":3,"samples":[105.042,105.042,104.8218]},"latency_us":{"unit":"us","better":"lower","median":78.511,"p5":74.369,"p95":146.6712,"n":1429},"submit_cpu_us":{"unit":"us","better":"lower","median":11,"p5":10.416,"p95":17.5738,"n":1429},"record_cpu_us":{"unit":"us","better":"lower","median":1.917,"p5":1.834,"p95":3.542,"n":1429},"gpu_us":{"unit":"us","better":"lower","median":8.709,"p5":8.292,"p95":9.458,"n":1434},"gpu_gap_us":{"unit":"us","better":"lower","median":73.5625,"p5":68.333,"p95":133.0062,"n":1434},"us_per_submit_timed":{"unit":"us","better":"lower","median":104.1667,"p5":103.7777,"p95":105.7556,"n":3,"samples":[104.1667,103.7344,105.9322]}},"counts":{"submits":1429},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":50,"runs":3,"run_ms":50,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":33.761,"p5":33.6791,"p95":33.8021,"n":3,"samples":[33.761,33.8066,33.67]},"latency_us":{"unit":"us","better":"lower","median":131.296,"p5":120.7874,"p95":142.9172,"n":4445},"submit_cpu_us":{"unit":"us","better":"lower","median":14.166,"p5":9.875,"p95":19.351,"n":4445},"record_cpu_us":{"unit":"us","better":"lower","median":3,"p5":2.166,"p95":3.959,"n":4445},"gpu_us":{"unit":"us","better":"lower","median":7.25,"p5":5.667,"p95":9.291,"n":4436},"gpu_gap_us":{"unit":"us","better":"lower","median":35.1045,"p5":0.583,"p95":55.292,"n":4436},"us_per_submit_timed":{"unit":"us","better":"lower","median":33.7838,"p5":33.7838,"p95":33.8662,"n":3,"samples":[33.7838,33.7838,33.8753]}},"counts":{"submits":4445},"status":"ok","primary":"us_per_submit"}
+--- [wip] render.heavy depths=1 ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.heavy","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":3,"run_ms":50,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":684.9315,"p5":684.9315,"p95":693.4932,"n":3,"samples":[684.9315,694.4444,684.9315]},"latency_us":{"unit":"us","better":"lower","median":674.8025,"p5":662.762,"p95":738.8969,"n":218},"submit_cpu_us":{"unit":"us","better":"lower","median":17.5715,"p5":10.9515,"p95":40.8271,"n":218},"record_cpu_us":{"unit":"us","better":"lower","median":4.417,"p5":2.334,"p95":12.267,"n":218},"gpu_us":{"unit":"us","better":"lower","median":552.875,"p5":552.125,"p95":553.9294,"n":218},"gpu_gap_us":{"unit":"us","better":"lower","median":125.0415,"p5":113.4688,"p95":199.4161,"n":218},"us_per_submit_timed":{"unit":"us","better":"lower","median":684.9315,"p5":684.9315,"p95":693.4932,"n":3,"samples":[694.4444,684.9315,684.9315]},"gpix_s":{"unit":"Gpix/s","better":"higher","median":48.4393,"p5":47.8421,"p95":48.4393,"n":3,"samples":[48.4393,47.7757,48.4393]}},"counts":{"submits":218},"status":"ok","primary":"us_per_submit"}
+--- [wip] compute.light depths=1,4 ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.light","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":3,"run_ms":50,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":102.8807,"p5":102.6905,"p95":103.0716,"n":3,"samples":[102.6694,102.8807,103.0928]},"latency_us":{"unit":"us","better":"lower","median":101.5325,"p5":90.594,"p95":122.9595,"n":1458},"submit_cpu_us":{"unit":"us","better":"lower","median":12.3335,"p5":7.875,"p95":13.1001,"n":1458},"record_cpu_us":{"unit":"us","better":"lower","median":1.5,"p5":0.833,"p95":1.685,"n":1458},"gpu_us":{"unit":"us","better":"lower","median":1.791,"p5":1.75,"p95":1.792,"n":1454},"gpu_gap_us":{"unit":"us","better":"lower","median":103.208,"p5":90.4017,"p95":121.5437,"n":1454},"us_per_submit_timed":{"unit":"us","better":"lower","median":103.0928,"p5":102.9019,"p95":103.477,"n":3,"samples":[103.5197,103.0928,102.8807]}},"counts":{"submits":1458},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.light","params":{},"mode":"queue","depth":4,"warmup_ms":50,"runs":3,"run_ms":50,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":20.4918,"p5":20.1505,"p95":20.6904,"n":3,"samples":[20.7125,20.4918,20.1126]},"latency_us":{"unit":"us","better":"lower","median":78.803,"p5":68.5339,"p95":95.053,"n":7340},"submit_cpu_us":{"unit":"us","better":"lower","median":9.459,"p5":5.25,"p95":13.583,"n":7340},"record_cpu_us":{"unit":"us","better":"lower","median":0.917,"p5":0.583,"p95":1.541,"n":7340},"gpu_us":{"unit":"us","better":"lower","median":1.791,"p5":1.75,"p95":1.792,"n":7438},"gpu_gap_us":{"unit":"us","better":"lower","median":26.0205,"p5":2.708,"p95":33.833,"n":7438},"us_per_submit_timed":{"unit":"us","better":"lower","median":19.9521,"p5":19.9306,"p95":20.5672,"n":3,"samples":[20.6356,19.9283,19.9521]}},"counts":{"submits":7340},"status":"ok","primary":"us_per_submit"}
+--- [wip] compute.heavy depths=1 ---
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.heavy","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":3,"run_ms":50,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1351.3514,"p5":1351.3514,"p95":1351.3514,"n":3,"samples":[1351.3514,1351.3514,1351.3514]},"latency_us":{"unit":"us","better":"lower","median":1346.314,"p5":1341.1885,"p95":1355.7185,"n":111},"submit_cpu_us":{"unit":"us","better":"lower","median":41.643,"p5":40.5675,"p95":45.1515,"n":111},"record_cpu_us":{"unit":"us","better":"lower","median":7.542,"p5":7,"p95":8.021,"n":111},"gpu_us":{"unit":"us","better":"lower","median":1154.25,"p5":1154.042,"p95":1154.5625,"n":111},"gpu_gap_us":{"unit":"us","better":"lower","median":201.166,"p5":196.354,"p95":214.771,"n":111},"us_per_submit_timed":{"unit":"us","better":"lower","median":1351.3514,"p5":1351.3514,"p95":1351.3514,"n":3,"samples":[1351.3514,1351.3514,1351.3514]},"gflops":{"unit":"GFLOP/s","better":"higher","median":1589.1379,"p5":1589.1379,"p95":1589.1379,"n":3,"samples":[1589.1379,1589.1379,1589.1379]}},"counts":{"submits":111},"status":"ok","primary":"us_per_submit"}
+--- [wip] mem.buffer depths=1 ---
+{"schema":"gpubench-result/1","lane":"suite","test":"mem.buffer","params":{},"mode":"queue","depth":1,"warmup_ms":50,"runs":3,"run_ms":50,"metrics":{"alloc_us":{"unit":"us","better":"lower","median":0.083,"p5":0.042,"p95":0.125,"n":7474},"map_us":{"unit":"us","better":"lower","median":0.625,"p5":0.583,"p95":0.75,"n":7474},"touch_us":{"unit":"us","better":"lower","median":17.209,"p5":16.833,"p95":22.582,"n":7474},"unmap_us":{"unit":"us","better":"lower","median":0.875,"p5":0.833,"p95":1.209,"n":7474},"free_us":{"unit":"us","better":"lower","median":0.042,"p5":0.041,"p95":0.084,"n":7474},"cycle_us":{"unit":"us","better":"lower","median":114.55,"p5":102.3055,"p95":137.545,"n":1304}},"status":"ok","primary":"cycle_us"}
+=== KFAULTS DELTA ===
+kfaults: window 0 kernel lines; pattern A 0, driver warnings B 0; GPU-side 0, excluded 0, other 0
+=== CLEANUP & STOCK-AFTER ===
+STAGE_REMOVED=ok
+2457c29aa003e73700cc397b9c73dbc8df6223cb1ed344cd84e7221bad71b843  /usr/lib64/libvulkan_asahi.so
