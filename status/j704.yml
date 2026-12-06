@@ -109,11 +109,13 @@ features:
     date: '2026-12-06'
     issue: https://github.com/aurora-silicon/linux/issues/4531
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Any tree that carries sleep-controller@380700000 makes apple-sleep probe
-      and offer deep, but the MTP coprocessor then crashes at 0.9 s, the login screen
-      has no input and the SMC forces a shutdown. Same on a local pin+#3736 build
-      and with apple,sleep-late-notice removed. The release DTB has no sleep node,
-      so mem_sleep stays s2idle.
+    note: >-
+      On the tested release kernel with a #3791 sleep DTB, apple-sleep probes
+      and offers deep, but MTP crashes at 0.9 s, the login screen has no input,
+      and SMC forces shutdown. The local pin+#3736 build and a DTB variant without
+      apple,sleep-late-notice failed similarly. A newer ff4104ce635 + #3791
+      kernel/DTB boots with MTP intact, but deep suspend/resume is untested.
+      The release DTB has no sleep node, so mem_sleep stays s2idle.
     state: broken
   display:
     aura: 1.0.0b19
