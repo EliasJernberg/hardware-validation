@@ -193,11 +193,12 @@ features:
     aura: 1.0.0b19
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-nvram-roundtrip.log
     kernel: 6bd9159642f6
-    note: /dev/mtd2 nvram present, asahi-nvram read returns 37 variables; startup-disk
-      write and reboot to macOS/recovery not exercised
-    state: partial
+    note: asahi-nvram (aurora-nvram 0.4.4.aurora5-1) on /dev/mtd2 read 37 vars, verified
+      system:boot-volume readable, and passed write/readback/delete round-trip on
+      system:aurora-j773g-test=ok (VariableNotFound after delete)
+    state: working
   perf-pmu:
     aura: 1.0.0b19
     by: DjDeveloperr
