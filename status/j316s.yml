@@ -244,13 +244,10 @@ features:
       Stock module restored with no SPMI/NFC/kernel errors.'
     state: working
   notch:
-    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: this lab unit is headless (no working internal panel); apple,notch-height
-      0x10 in the DT, eDP lists no modes
+    date: '2026-12-06'
+    note: 'needs the internal panel: this lab unit''s panel is physically broken (everything
+      else on it is testable); test on another J316s'
     state: untested
   nvme:
     aura: 1.0.0b19
