@@ -10,3 +10,14 @@ features:
       Desktop gestures and host-driven Force Click worked. Teardown was outside this
       trial.
     state: working
+  s2idle:
+    aura: faaeed1
+    by: stefanodvx
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/pull/4832
+    kernel: 9137c8e5c637355c58bc3e8a38e68b9f7e1e57a8
+    note: Author trial at the exact Linux head with a J804 GPU patch on the Stage
+      2 stack. PMU RTC and SMC RTC agreed to the second. All four PMU RTC alarm s2idle
+      cycles woke and the IRQ count rose by four. Lid and power-button wake remain
+      untested.
+    state: partial
