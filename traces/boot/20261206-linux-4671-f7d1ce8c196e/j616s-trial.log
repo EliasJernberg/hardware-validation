@@ -1,0 +1,34 @@
+=== TRIAL PROBE j616s linux#4671 (f7d1ce8c196e) ===
+KERNEL=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+BOOT_ID=f440ce8c-b885-40e2-a761-8c856f8d3fd0
+TRIAL=m1n1/trbtry.bin
+STAGE2=1.0.0b19
+SELINUX=Enforcing
+FAILED_UNITS=0
+=== DT DCP sleep-host-stop CHECK ===
+=== WIFI / DRM / ANE / TYPEC ===
+wld0:wifi:connected
+thunderbolt0:ethernet:connected
+lo:loopback:connected (externally)
+/dev/accel/:
+total 0
+drwxr-xr-x.  2 root root      60 Dec  6 14:49 .
+drwxr-xr-x. 20 root root    5040 Dec  6 14:49 ..
+crw-rw----+  1 root accel 261, 0 Dec  6 14:49 accel0
+
+/dev/dri/:
+total 0
+drwxr-xr-x.  3 root root        120 Dec  6 14:49 .
+drwxr-xr-x. 20 root root       5040 Dec  6 14:49 ..
+drwxr-xr-x.  2 root root        100 Dec  6 14:49 by-path
+crw-rw----+  1 root video  226,   1 Dec  6 14:49 card1
+crw-rw----+  1 root video  226,   2 Dec  6 14:49 card2
+crw-rw-rw-.  1 root render 226, 128 Dec  6 14:51 renderD128
+TYPEC_PORTS=6
+=== BOREALIS SMOKE ===
+=== KERNEL FAULTS BEFORE S2IDLE ===
+FAULT_COUNT_PRE=0
+=== S2IDLE CHECK (rtc1) ===
+rtcwake: wakeup from "freeze" using rtc1 at Sun Dec  6 03:51:12 2026
+S2IDLE: success=0->1 fail=0->0 boot_id_same=yes
+FAULT_COUNT_POST=0
