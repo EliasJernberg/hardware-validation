@@ -156,10 +156,10 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-811de2e9.log
-    kernel: 7.3.0-811de2e944fa-47559819002.1-aurora-edge
-    note: Published 811de2e944fa boot 4c2cc3a0. Internal eDP connected, native 3456×2234
-      mode advertised, three DCP bindings, GDM active.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-nightly-d4fdb3a0-smoke.log
+    kernel: d4fdb3a0070e0c92de2653ac320fd25222bb1380
+    note: Published rolling Nightly boot fed3a61d verified connected 3456x2234 eDP
+      and three bound Apple DCP devices.
     state: working
   display-audio:
     by: RyanTheTide
