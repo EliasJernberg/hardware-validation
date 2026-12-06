@@ -194,14 +194,18 @@ features:
       gap: vertical chroma factor 2 (ffmpeg''s 2x2/1x2 4:2:2) refused (#4465).'
     state: working
   mic-lid-disconnect:
+    aura: 1.0.0b19
+    by: NEO-GREEN
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-mic-lid-353.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-mic-lid-353-750aeaa9.log
     issue: https://github.com/aurora-silicon/speakerguardd/pull/353
-    note: 'Fix merged: speakerguardd#353 (main 30876bef, 12-06): the SGv2 mic leaves
-      the graph when Internal Mic Jack goes off (lid closed) and returns as the default
-      input on open; exact-head J700 row PASS (fake SW_LID, packaged units). Working
-      once the Fedora pin moves past 30876bef (pin owner: fedora-aurora#624).'
-    state: partial
+    kernel: f5f6446c0265
+    note: 'speakerguardd#353 merged (30876bef, exact head 750aeaa9): the SGv2 mic
+      follows Internal Mic Jack, so with the lid closed it leaves the graph and Settings,
+      and returns as the default input on open. Exact-head J700 row PASS (lid via
+      uinput SW_LID). Kernel cut already worked (closed capture = silence). Reaches
+      installs with the next speakerguardd-v2 distro pin.'
+    state: working
   mics:
     aura: 1.0.0b19
     by: RyanTheTide
