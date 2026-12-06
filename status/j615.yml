@@ -119,13 +119,11 @@ features:
   crypto-aes:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4374-exact-head-rows.log
-    kernel: adfd6e216e18
-    note: 'dm-crypt with the engine named explicitly (capi:cbc-aes-apple-sio-plain64
-      / ctr-aes-apple-sio): 32 MiB ciphertext byte-identical to the CPU cbc/ctr-aes-ce
-      path, read-back MATCH; engine throughput ~14 MB/s cbc, ~25 MB/s ctr (CPU ~1.1-2.5
-      GB/s, so the kernel keeps the CPU driver at priority 300 by default)'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-default-f5f6446c-reverify.log
+    kernel: f5f6446c0265
+    note: 'DEFAULT f5f6446c: dm-crypt via cbc/ctr-aes-apple-sio ciphertext identical
+      to the CPU path, round trip MATCH (engine ~9-18 MB/s; CPU driver keeps priority)'
     state: working
   deep-sleep:
     aura: 1.0.0b19-23-gdfe97a4b
@@ -232,15 +230,12 @@ features:
   jpeg:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4374-exact-head-rows.log
-    issue: https://github.com/aurora-silicon/linux/pull/4409
-    kernel: adfd6e216e18
-    note: 'hardware encode works on the default; hardware DECODE proven on T8122 (both
-      engines, 4:2:0/4:2:2/4:4:4, odd sizes, 4K, max diff 1 vs ffmpeg) and now MERGED
-      in main (linux#4160 ae83c74f + #4409 2cfb530a, 12-05). Partial only until a
-      released default kernel carries both; re-verify then'
-    state: partial
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-default-f5f6446c-reverify.log
+    kernel: f5f6446c0265
+    note: 'DEFAULT f5f6446c (has linux#4160 + #4409): stock apple-jpeg-dec on both
+      engines, every test file max abs diff 1 vs ffmpeg; hardware encode working'
+    state: working
   kbd-backlight:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -306,28 +301,23 @@ features:
   perf-pmu:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4374-exact-head-rows.log
-    issue: https://github.com/aurora-silicon/linux/issues/4368
-    kernel: adfd6e216e18
-    note: apple_t8122_pmu registers (10 counters, cpus 0-7); perf_event_open cycles+instructions
-      count on every P and E core (identical 1.77e9 instr, E ~3.8 / P ~8 IPC on a
-      busy loop). Fix = linux#4358 (merged 12-04 as 2e430d4e, in main); nightly 1675a623
-      predates it, so the default gets it with the next nightly
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-default-f5f6446c-reverify.log
+    kernel: f5f6446c0265
+    note: 'DEFAULT install now: promoted f5f6446c (has #4358): apple_t8122_pmu, cycles+instructions
+      on all 8 cores'
     state: working
   power-profiles:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-pr4431-merged-head-thermal-ac.log
-    issue: https://github.com/aurora-silicon/linux/pull/4431
-    kernel: 15cfa2b87f81
-    note: 'Power Saver GPU leg (linux#4374, merged) + sustained-load thermal fix (linux#4431,
-      merged 15cfa2b8): post-merge J615 row on AC holds the GPU at S1 (cooling state
-      7) under 8T+GPU, peak 91 C (< 95 C control), 0 aborts. Partial until a promoted
-      default carries #4431 (current default f5f6446c predates its merge?) - re-verify
-      then'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-default-f5f6446c-reverify.log
+    kernel: f5f6446c0265
+    note: 'DEFAULT f5f6446c (has #4374) + aurora-power-budget 0.1.13-10: Power Saver
+      -> low-power, CPU ceilings 2172/2004 MHz, CLPC GPU cap 5000 -> 1250 mW, terrain
+      962 -> 534 FPS, Balanced restores 964 FPS. Sustained-load thermal fix linux#4431
+      merged (J615 post-merge row PASS, peak 91 C) and lands with the next promotion'
+    state: working
   prores:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -446,14 +436,13 @@ features:
   usb:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7368022622
-    issue: https://github.com/aurora-silicon/linux/pull/4311
-    kernel: aurora-edge-933f8226
-    note: 'USB4 tbnet 8.59/7.48 Gb/s to M1 Pro; dwc3 device mode never attached with
-      data_role device (#4079): fixed by linux#4311 (merged 12-04 as 04236413), which
-      is NOT in nightly 1675a623 (19 commits behind it); re-test device mode on the
-      next nightly. USB-C host with a device needs hands. Receipt predates 1675a623'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-default-f5f6446c-reverify.log
+    kernel: f5f6446c0265
+    note: 'DEFAULT f5f6446c (has #4311): dwc3 DEVICE mode works: NCM gadget on 702280000.usb
+      configured at high-speed in 2 s with the M1 Pro as host; USB4 tbnet 8.59/7.48
+      Gb/s (12-03). Still to run: USB-C host mode with a USB device plugged into J615
+      (hands)'
     state: partial
   usb-pd:
     aura: 1.0.0b19
