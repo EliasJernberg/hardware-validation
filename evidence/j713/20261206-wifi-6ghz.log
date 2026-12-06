@@ -1,0 +1,12 @@
+j713 M4 Air, kernel 7.3.0-f5f6446c0265, 2026-12-06 06:00Z
+AP: buildbox mt7925u hostapd, AU, 6 GHz ch 5 (5975 MHz), 802.11ax 20 MHz, WPA3-SAE (H2E), PMF required
+first attempt missed the BSS with a 5 s scan; a 10-12 s scan finds it (6 GHz passive scan time)
+	SSID: Aurora6G-Test
+	freq: 5975.0
+	signal: -40 dBm
+	rx bitrate: 286.7 MBit/s
+	tx bitrate: 154.8 MBit/s HE-MCS 6 HE-NSS 2 HE-GI 0 HE-DCM 0
+    inet 192.168.66.51/24 brd 192.168.66.255 scope global dynamic noprefixroute wld0
+20 packets transmitted, 20 received, 0% packet loss, time 5719ms
+done 2026-12-06T06:00:52Z
+
