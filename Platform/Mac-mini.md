@@ -13,7 +13,7 @@
 | HDMI port: native output (mode set, hot-plug) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | HDMI 8K 60 Hz / 4K 240 Hz / VRR (48 Gbps HDMI 2.1) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log) | ⬜ | ⬜ | ⬜ |
-| GPU full clocks + GL/Vulkan | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-edge-c12062302-5b572f4c.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
+| GPU full clocks + GL/Vulkan | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-edge-c12062302-5b572f4c.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass10-mesa-df060d82.log) | ⬜ | ⬜ | ⬜ |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log) | ⬜ | ⬜ | ⬜ |
 | GPU Neural Accelerators (per-core matrix units, compute) | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
 | Speakers (speakerguardd v2) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-speakers-sgv2.log) | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4155) | ⬜ | ⬜ | ⬜ |
