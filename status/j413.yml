@@ -43,34 +43,16 @@ features:
   bench-gpu:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://browser.geekbench.com/v6/compute/7003583
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub and system firmware 27.2. Default saved Fedora 45 kernel and cmdline
-      with signed Mesa 1:26.3.0-39.fc45.aurora (d1c183b2c3), no overrides. Geekbench
-      6.7.1 on Apple M2 completed all 8/8 Vulkan and 8/8 OpenCL workloads; OpenCL
-      https://browser.geekbench.com/v6/compute/7003581. Stock OpenCL smoke verified
-      2,097,152 values; 0 GPU faults or SELinux AVCs. Firmware 27.2 rendering baseline
-      with Borealis f91845658e1a and the default cmdline passed all 16 gpubench CRC
-      checks with zero GPU faults. At render.light depth 4 on CPU 4, submit CPU was
-      25.8 / 25.3 µs and the GPU gap was 221.8 / 155.8 µs. Follow-up: https://github.com/aurora-silicon/linux/issues/4390.
-      Historical same-J413 Geekbench 6.7.1 pair: native macOS 26.6.2 Metal 42081 (https://browser.geekbench.com/v6/compute/6987929),
-      fleet85 Vulkan 17940 (https://browser.geekbench.com/v6/compute/6987894). Matched
-      kernel control d0684a0604a0 with its own DTBs and the saved command line repeated
-      16/16 CRC checks with zero GPU faults. Triangle submit CPU 24.7 / 25.0 µs, inter-render
-      GPU gap 241.8 / 223.1 µs. https://github.com/aurora-silicon/linux/issues/4390#issuecomment-7432418132
-      Separate guarded 3de706a2bb5f fragment driver trial with the same d0684a06 Image
-      and DTBs: repeated 16/16 verified gpubench rows, no GPU faults or AVCs. Geometry
-      1080p median of run medians 1027.0 to 550.7 µs (1.86×); GPU gap 261.2/267.8
-      to -24.2/-15.2 µs. CTS 69 Pass, 24 NotSupported, zero failures. Saved boot restored.
-      https://github.com/aurora-silicon/linux/pull/4399#issuecomment-7432790556 Independent
-      signed 1dfc2777a114 submit trial advertised and registered the VM-status mirror,
-      16/16 gpubench CRCs, 69 CTS Pass and 24 NotSupported, zero GPU faults/AVCs.
-      Triangle submit CPU 24.7/25.0 to 23.4/24.5 µs on the same Image and DTBs, a
-      small change over two runs. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7433102786
-      Repeated matched submit profile: 24.790 to 23.729 µs median triangle submit
-      CPU, GET_PARAMS 14917/11891 to 4/11445 per SUBMIT with all four before the first
-      submit, 16/16 CRCs and zero faults on each arm. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7433545869'
+    date: '2026-12-06'
+    evidence: https://browser.geekbench.com/v6/compute/7006228
+    kernel: f5f6446c0265
+    note: 'GB 6.7.1 Vulkan on saved EDGE f5f6446c0265, Mesa overlays (nothing installed),
+      2026-12-06, same Mac as the native macOS 26.6.2 Metal record 42,081 (https://browser.geekbench.com/v6/compute/6987929):
+      aurora-wip 3537e239 36,468 / 36,662 (0.87x) -> mesa#1861 787942078a27 39,919
+      / 40,526 (0.95-0.96x of Metal). Face 9.7k -> 18.9k (Metal 32.0k), Background
+      Blur 12.0k -> 16.7k (Metal 17.7k); Horizon, Edge, Feature, Stereo >= Metal;
+      Particle 0.45x and Gaussian 0.66x remain. Runs 7006220, 7006222, 7006225, 7006228.
+      traces/gpu/20261206-agx2-gb6 (M2-BEAT-METAL).'
     state: working
   bluetooth:
     aura: 1.0.0b19
