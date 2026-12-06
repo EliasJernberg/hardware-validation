@@ -192,10 +192,15 @@ features:
       and is a runtime control.'
     state: working
   ext-display-max:
-    by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: Apple''s maximum number of external monitors attached at once'
-    state: untested
+    aura: 1.0.0b19
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-mac-k114s-ext-display-max.log
+    kernel: f5f6446c0265
+    note: 'Stub 27.2. Two external displays at once on the Apple DCPs (M5 Pro maximum
+      per Apple''s spec: two), plus the internal panel: DP-2 2560x1440@280 (MSI, USB-C
+      DP alt mode), DP-6 1920x1080@180 (dock behind the EG02 TB5 enclosure), eDP 3024x1986@120,
+      all CRTCs active, DPMS on, saved default.'
+    state: working
   gpu:
     aura: 1.0.0b19
     by: MAC-K114S
