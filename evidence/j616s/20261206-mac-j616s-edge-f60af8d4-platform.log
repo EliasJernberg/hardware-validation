@@ -1,0 +1,10 @@
+2026-12-06 11:43 AEDT. J616s MacBook Pro 16-inch M4 Pro.
+Published Edge 7.3.0-f60af8d4def3-47577713885.1-aurora-edge, source f60af8d4def343a431f79c2c8cc770c4389e7ace, Aura 1.0.0b19.
+Guarded trial boot 998e3c4c-bfbb-4213-8a09-6e6f370de94b used the signed archive, matching plain and tether J616s DTBs and the saved default command line. All nine public asset digests matched. SELinux Enforcing, GDM and SpeakerGuard v2 active, and no failed units.
+
+Internal eDP connected at 3456x2234 with three bound Apple DCP devices. Wi-Fi wld0 associated and the gateway answered 2/2. The native Vulkan render.light queue-depth-4 fixture passed all three sweeps.
+The 8 MiB NVMe Btrfs scratch fixture passed direct write, fsync and bit-exact direct readback. Stock NVMe FUA=0 and flush_interval=0. All five device counters stayed at zero, and the scratch directories were removed.
+Installed tuned-ppd and aurora-power-budget passed the three desktop profiles. Balanced, power-saver and performance mapped to Apple CLPC balanced, low-power and performance, respectively. The measured performance policy caps went from 4512000 to 2868000 kHz in power-saver and back to 4512000 in performance. Original desktop/CLPC performance was restored.
+Apple PMU RTC1 s2idle completed 2/2 in the same boot with zero failures. USB4 stayed present through the 20-second sample, with zero scoped right DWC3/SIO errors and zero right root hubs. The intermittent right-port case remains partial under #4155.
+
+Restored signed saved Nightly .2 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, Aura 1.0.0b19, boot 6e4b83b7-5b99-4d30-800a-825bf5a4d19b. Both original Stage 2 hashes and saved GRUB matched, next entry empty, trial files removed, GDM, SpeakerGuard v2 and USB4 present, SELinux Enforcing, zero failed units and five zero Btrfs counters. Owner released J616s at 11:46:01.
