@@ -3,3 +3,4 @@ new lab account user (wheel) created by ORCH5 at Ryan's request; password re-arm
 fprintd-enroll right-index-finger user -> enroll-completed (9 stages)
 fprintd-verify -> verify-match (Ryan touched)
 note: the post-boot re-arm is per account (ryan's fingers still need ryan's password)
+16:2x multi-user: Ryan unlocked the lab account 'user' with its right index, then switched to his account 'ryan' (password login) and unlocked it with its own left index (enrolled 10-17). Two accounts, separate per-user SEP keybags/templates, each armed by its own password after boot: PASS.
