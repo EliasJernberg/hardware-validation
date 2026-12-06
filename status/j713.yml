@@ -281,15 +281,17 @@ features:
     note: default source sgv2.mic.j713 records room ambience (-21.7 dBFS over 3 s)
     state: working
   nfc:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4486#issuecomment-7437211994
-    issue: https://github.com/aurora-silicon/linux/issues/4112
-    kernel: 7197d62fda20
-    note: 'Includes Linux #4486 at 518549ffc316. Stockholm 2-09 identified as NCI
-      1.0 and parked off, reporting zero RF interfaces. Two RTC s2idle cycles passed
-      and the saved boot was restored. No RF transaction was demonstrated.'
-    state: partial
+    aura: dev-fd476e2940db
+    by: MAC-J713
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/800ec80c972daf913ec88ecfe9ffac1a146e74b2/evidence/j713/20261207-edge-5afe919c-nfc-deskview-pcirescan.log
+    kernel: 5afe919c8cc7
+    note: 'Released EDGE aurora-edge-20261206-2000 (one-shot, default cmdline): apple-stockholm
+      binds SPMI 2-09 and reads NCI identity (NCI 1.0, manufacturer 0x04, firmware
+      41010160, 0 RF interfaces; parked off; 0 RF interfaces is expected for stockholm_model96
+      SE-only Macs per #4112), 0 SPMI errors, s2idle PASS. Saved default f5f6446c
+      predates #4486 until EDGE promotes.'
+    state: working
   notch:
     aura: 1.0.0b19
     by: RyanTheTide
