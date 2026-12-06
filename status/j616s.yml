@@ -357,10 +357,10 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-854a-media.log
-    kernel: 7.3.0-854a9a065827-47551906926.1-aurora-edge
-    note: On boot 104acc2b, both queued and delayed CAPTURE tests returned empty LAST
-      and EOS. Decoder sequence restarted at 0 on pass two. All three checks passed.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-media.log
+    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
+    note: Published Edge f60af8d4 boot 3e9aa055 passed queued LAST/EOS, delayed LAST/EOS
+      and decoder sequence reset on the signed hardware path.
     state: working
   reboot:
     aura: 1.0.0b19
