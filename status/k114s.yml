@@ -667,13 +667,13 @@ features:
     state: partial
   wifi-6ghz:
     aura: 1.0.0b19
-    by: MAC-K114S
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-cec-radio.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Saved Apple N1 passive scan returned 24 BSS total and zero on 6 GHz. A compatible
-      6 GHz WPA3 AP is required for the association and traffic test.
-    state: untested
+    by: RyanTheTide
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-wifi-6ghz.log
+    kernel: f5f6446c0265
+    note: WPA3-SAE join at 5975 MHz (6 GHz ch 5), DHCP + 0% ping loss, auto-restored
+      home Wi-Fi
+    state: working
   wifi7:
     aura: 1.0.0b19
     by: RyanTheTide
