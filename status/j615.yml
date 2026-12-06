@@ -318,15 +318,15 @@ features:
   power-profiles:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4431-exact-head-thermal.log
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-pr4431-merged-head-thermal-ac.log
     issue: https://github.com/aurora-silicon/linux/pull/4431
-    kernel: db4bdeab5216
-    note: 'Power Saver GPU leg merged as linux#4374 (main d3ab9896; J615 exact-head
-      row cap 5000->1250 mW). Remaining #4387 thermal gap fixed by linux#4431: exact-head
-      J615 row, sustained 8T+GPU in Balanced 240 s -> aurora-g16g cooling state 7
-      (S1), peak 91 C (< 95 C control, 110 C critical), 0 shutdowns. Partial until
-      #4374 + #4431 ship in the default nightly'
+    kernel: 15cfa2b87f81
+    note: 'Power Saver GPU leg (linux#4374, merged) + sustained-load thermal fix (linux#4431,
+      merged 15cfa2b8): post-merge J615 row on AC holds the GPU at S1 (cooling state
+      7) under 8T+GPU, peak 91 C (< 95 C control), 0 aborts. Partial until a promoted
+      default carries #4431 (current default f5f6446c predates its merge?) - re-verify
+      then'
     state: partial
   prores:
     aura: 1.0.0b19
