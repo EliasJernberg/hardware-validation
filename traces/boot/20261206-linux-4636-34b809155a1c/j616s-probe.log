@@ -1,0 +1,43 @@
+HOST=mbp MODEL=Apple MacBook Pro (16-inch, M4 Pro) UNAME=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+BOOT_ID=6f569a53-564f-40b2-87f0-1abe638787d7 TRIAL=m1n1/trbtry.bin
+SELINUX=Enforcing FAILED_UNITS=0
+IOMMU 281020000.iommu driver=apple-dart
+IOMMU 283080000.iommu driver=apple-dart
+IOMMU 2830a0000.iommu driver=apple-dart
+IOMMU 301020000.iommu driver=apple-dart
+IOMMU 381a80000.iommu driver=apple-dart
+IOMMU 382f00000.iommu driver=apple-dart
+IOMMU 382f80000.iommu driver=apple-dart
+IOMMU 38af00000.iommu driver=apple-dart
+IOMMU 38af80000.iommu driver=apple-dart
+IOMMU 392f00000.iommu driver=apple-dart
+IOMMU 392f80000.iommu driver=apple-dart
+IOMMU 3a2300000.iommu driver=apple-dart
+IOMMU 3a2340000.iommu driver=apple-dart
+IOMMU 402300000.iommu driver=apple-dart
+IOMMU 402340000.iommu driver=apple-dart
+IOMMU 404c80000.iommu driver=apple-dart
+IOMMU 410000000.iommu driver=apple-dart
+IOMMU 411000000.iommu driver=apple-dart
+IOMMU 429060000.iommu driver=apple-dart
+IOMMU 485800000.iommu driver=apple-dart
+IOMMU 485820000.iommu driver=apple-dart
+IOMMU 485840000.iommu driver=apple-dart
+IOMMU 487020000.iommu driver=apple-dart
+IOMMU 487080000.iommu driver=apple-dart
+IOMMU 500300000.iommu driver=apple-dart
+IOMMU 510f00000.iommu driver=apple-dart
+IOMMU 514800000.iommu driver=apple-dart
+IOMMU 521260000.iommu driver=apple-dart
+IOMMU 5828c0000.iommu driver=apple-dart
+IOMMU 5828e0000.iommu driver=apple-dart
+IOMMU 582900000.iommu driver=apple-dart
+IOMMU 602300000.iommu driver=apple-dart
+IOMMU 602340000.iommu driver=apple-dart
+DRM=card2-DP-1 status=disconnected enabled=disabled
+DRM=card2-DP-2 status=disconnected enabled=disabled
+DRM=card2-DP-3 status=disconnected enabled=disabled
+DRM=card2-eDP-1 status=connected enabled=enabled
+DRM=card2-HDMI-A-1 status=disconnected enabled=disabled
+DRM=card2-USB-1 status=disconnected enabled=disabled
+BAD_DMESG_COUNT=0

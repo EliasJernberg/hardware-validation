@@ -1,0 +1,6 @@
+HOST=neo MODEL=Apple MacBook Neo UNAME=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+BOOT_ID=c790d450-3eb2-4c09-baa0-3d05b9ba551a TRIAL=m1n1/trbtry.bin
+SELINUX=Enforcing FAILED_UNITS=0
+DRM=card1-DP-1 status=connected enabled=enabled
+DRM=card1-eDP-1 status=connected enabled=enabled
+BAD_DMESG_COUNT=0
