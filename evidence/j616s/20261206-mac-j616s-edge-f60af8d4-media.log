@@ -1,0 +1,12 @@
+2026-12-06 11:33 AEDT. J616s MacBook Pro 16-inch M4 Pro.
+Published signed Edge 7.3.0-f60af8d4def3-47577713885.1-aurora-edge, source f60af8d4def343a431f79c2c8cc770c4389e7ace, Aura 1.0.0b19.
+Official run 47577713885 and artifact 15960253662. All nine public asset digests and sizes matched. Guarded boot 3e9aa055-7649-4d60-9d8c-91bd4745f16a used matching plain and tether J616s DTBs and the saved default command line.
+
+ProRes hardware passed queued and delayed empty LAST/EOS and decoder restart at sequence zero, three cases with zero failures.
+H16G ANE matched 16/16 class results. Five host-execute samples had p50 0.240 ms. No scoped ANE, DART or AVC messages followed the test start.
+The Apple scaler completed two NV12 1920x1080 to 1280x720 frames. The Lanczos reference comparison was 45.713 dB and both scaler jobs recorded zero new journal messages.
+Both JPEG engines decoded three input formats each, including odd visible dimensions. All six comparisons were within one pixel level with zero scoped JPEG/DART errors.
+Stock H.264, HEVC, VP9 and AV1 stateless hardware decode passed 60/60 byte-exact frames each and zero scoped AVD/IOMMU errors. The temporary decode fixture was verified absent after cleanup.
+Stockholm bound at SPMI 7-09, identified as NCI 1.0 with controller firmware 41010160, reported zero RF interfaces, and parked off.
+
+The guarded runner returned to signed saved Nightly .2 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, Aura 1.0.0b19, boot 8d36fa78-f33f-440c-98c7-c2fa9b730f6b. Both Stage 2 hashes and saved GRUB matched, next entry empty, trial staging removed, GDM, SpeakerGuard v2 and USB4 present, SELinux Enforcing, zero failed units and five zero Btrfs counters. Owner released at 11:34:53.
