@@ -506,6 +506,17 @@ features:
       x2, Gen4 training complete, plug2-boot.txt); 120 Gb/s Bandwidth Boost not shown
       (same basis as k114s, #4479).'
     state: partial
+  touchid-external:
+    aura: 1.0.0b19
+    by: MAC-J616S
+    date: '2026-12-07'
+    evidence: evidence/j616s/20261207-touchid-external.log
+    issue: https://github.com/aurora-silicon/linux/issues/4426
+    kernel: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+    note: 'Magic Keyboard with Touch ID pairs over Bluetooth and types, but Linux
+      has no driver for its SEP trusted-accessory fingerprint path: fprintd lists
+      only the internal sensor; enrol/verify on the keyboard impossible (linux#4426)'
+    state: broken
   touchid-internal:
     aura: 1.0.0b19
     by: RyanTheTide
