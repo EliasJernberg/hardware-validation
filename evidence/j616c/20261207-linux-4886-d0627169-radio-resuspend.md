@@ -1,0 +1,3 @@
+# J616c Linux #4886 radio suspend and dark-wake validation
+
+The [author's J616c report](https://github.com/aurora-silicon/linux/pull/4886) identifies Linux `d062716967f677d353a02337e34d634e5a17090a` on a 40-core M4 Max (T6041) with macOS 27.2 firmware. Consecutive lid-close deep suspend/resume and dark-wake cycles passed. Wi-Fi reprobing and Bluetooth firmware boot were deferred during dark wakes, then both radios recovered on full wake. The report verifies the early-abort reset unblock in a host fixture and does not give a separate J616c early-abort hardware result. Earlier J413 hardware results precede this revision.
