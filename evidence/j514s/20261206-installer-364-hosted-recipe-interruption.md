@@ -5,3 +5,5 @@ A hosted macOS arm64 VM ran the AuroraFirmware extraction APIs from installer `d
 This is a hosted transport result for the J514s recipe. The run did not install on a physical J514s or exercise the installer UI and disk workflow.
 
 [Contributor result](https://github.com/aurora-silicon/aurora-installer/pull/364#issuecomment-7450187288) · [Hosted harness run](https://github.com/aurora-silicon/aurora-installer/actions/runs/47598352622)
+
+A second hosted harness run from the same installer head also passed clean fetches of the J713 recipe (15 ranges, 68 files) and J316s recipe (10 ranges, 86 files) with matching digests and zero retries. Neither additional recipe ran through an interrupted transfer or a physical install. [Additional recipe results](https://github.com/aurora-silicon/aurora-installer/pull/364#issuecomment-7450351262)
