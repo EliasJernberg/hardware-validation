@@ -1,0 +1,6 @@
+k114s (M5 Pro MacBook Pro) headphones, 2026-12-06, Ryan hands-on
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+22:53:57 k114s 7.3.0-f5f6446c0265-47515862135.1-aurora-edge waiting for headphones
+22:53:57 headphones detected on alsa_output.platform-sound.HiFi__Headphones__sink
+22:54:11 played L/R x3 on alsa_output.platform-sound.HiFi__Headphones__sink
+Ryan: left then right correct x3; volume keys work.
