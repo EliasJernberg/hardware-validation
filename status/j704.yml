@@ -114,7 +114,8 @@ features:
       and offers deep, but MTP crashes at 0.9 s, the login screen has no input,
       and SMC forces shutdown. The local pin+#3736 build and a DTB variant without
       apple,sleep-late-notice failed similarly. A newer ff4104ce635 + #3791
-      kernel/DTB boots with MTP intact, but deep suspend/resume is untested.
+      kernel/DTB completed one deep suspend/resume with manual power-button wake
+      (success 1, fail 0); RTC alarm wake remains untested.
       The release DTB has no sleep node, so mem_sleep stays s2idle.
     state: broken
   display:
