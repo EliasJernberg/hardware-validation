@@ -329,14 +329,14 @@ features:
     state: working
   prores:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-prores.log
-    kernel: 1675a62307d2
-    note: V4L2 hardware decode of all 6 profiles (422 Proxy..4444 XQ, 1080p + 4K)
-      = 63.3-63.5 dB vs ffmpeg (10-bit max diff 2-4); hardware encode of every profile
-      decodes cleanly in ffmpeg (33.8-40.3 dB vs source, 4K p3 OK); ffmpeg prores_v4l2m2m
-      bit-exact with V4L2; GStreamer v4l2proresdec/enc PASS
+    by: VENC-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-venc-prores-f5f6446c.log
+    kernel: f5f6446c0265
+    note: 'apple-prores + apple-prores-decode on saved EDGE f5f6446c: ffmpeg prores_v4l2m2m
+      HQ 1080p (30/30f yuv422p10le, 0 decode errors) and GStreamer v4l2proresenc Proxy
+      1080p (30/30f yuv422p10le, 0 decode errors). Preserves 12-05 all-6-profile decode/encode
+      PSNR baseline.'
     state: working
   reboot:
     aura: 1.0.0b19
@@ -483,15 +483,15 @@ features:
     state: working
   video-enc:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-media-parity.log
-    kernel: 1675a62307d2
-    note: 'AVE encode (GStreamer v4l2h264enc/v4l2h265enc), software-decoded on another
-      host: H.264 Baseline 1080p 34.3 dB / High 35.1 dB / 2160p 31.9 dB, HEVC Main
-      1080p 37.3 dB / 2160p 34.6 dB, Main10 1080p 35.3 dB; 0 decode errors, frame
-      counts exact (60/60, 10/10, 20/20: the 12-04 duplicate-frame count came from
-      the old ffmpeg harness). No apple-ave-mctf node on this SoC (MCTF per SoC: linux#4105)'
+    by: VENC-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-venc-prores-f5f6446c.log
+    kernel: f5f6446c0265
+    note: 'AVE T8112 on saved EDGE f5f6446c + ffmpeg-free-9.0.2-4.fc45.aurora1 / gstreamer1-plugins-good-1.28.9-1.fc45.aurora1:
+      ffmpeg h264_v4l2m2m + hevc_v4l2m2m 1080p (60/60f each, 0 errors), GStreamer
+      v4l2h264enc 1080p+4K (60/60f & 10/10f, 0 errors), v4l2h265enc 1080p+4K (60/60f
+      & 10/10f; B-frame mp4mux DTS clamp fix pending in fedora-aurora#665). Byte-identical
+      sizes to J473; preserves 12-05 PSNR baseline.'
     state: working
   wake-on-lan:
     aura: 1.0.0b19
