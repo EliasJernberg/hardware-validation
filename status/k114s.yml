@@ -249,12 +249,16 @@ features:
     state: untested
   hdmi-out:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-display.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. HDMI-A-1 enumerated but disconnected. Acer DP-2 remains on the
-      dock; native HDMI hotplug/modeset needs a connected sink.
-    state: untested
+    by: MAC-K114S
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hdmi-out-saved-0modes.log
+    issue: https://github.com/aurora-silicon/linux/issues/4806
+    kernel: f5f6446c0265
+    note: 'Saved default: Samsung TV on native HDMI asserts HPD, but DCP''s 1.15-1.23
+      MB property dictionary is rejected by the 1 MiB H17 cap, so 0 modes. Fix branch
+      fix/dcp-h17-property-cap (046b0005) owned by HDMI-HDR-TRACE; hdmi-hfr waits
+      on it.'
+    state: broken
   hdr:
     aura: 1.0.0b19
     by: RyanTheTide
