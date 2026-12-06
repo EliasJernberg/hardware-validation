@@ -33,10 +33,9 @@ features:
     aura: faaeed1
     by: stefanodvx
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/4832
-    kernel: 9137c8e5c637355c58bc3e8a38e68b9f7e1e57a8
-    note: Author trial at the exact Linux head with a J804 GPU patch on the Stage
-      2 stack. PMU RTC and SMC RTC agreed to the second. All four PMU RTC alarm s2idle
-      cycles woke and the IRQ count rose by four. Lid and power-button wake remain
-      untested.
+    evidence: https://github.com/aurora-silicon/linux/pull/4837
+    kernel: 487b21fda2f40dc091dfeb842658a4d7550482ea
+    note: 'Exact author trial. Awake SW_LID and KEY_POWER worked, then 2/2 s2idle
+      wakes passed with one power-button wake and one lid-open wake. The separate
+      RTC-alarm result was 4/4 at Linux #4832 9137c8e5: https://github.com/aurora-silicon/linux/pull/4832'
     state: partial
