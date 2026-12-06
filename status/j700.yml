@@ -287,16 +287,17 @@ features:
       and backlight restored and no DCP crash. Saved default restored.'
     state: working
   scaler:
-    aura: 1.0.0b19
+    aura: dev-be655e8e3eb9
     by: NEO-GREEN
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-scaler-v4l2convert.log
     issue: https://github.com/aurora-silicon/linux/issues/4318
     kernel: 078b889fe0b2
-    note: 'Published rolling EDGE 078b889f (linux#4508): plain GStreamer v4l2convert
-      opens apple-scaler (not apple-ave-mctf) and scales 640x360 -> 320x180/1280x720/1920x1080,
-      rc 0, all 60 frames. The Neo''s saved boot f5f6446c predates #4508; it gets
-      the fix with the next fleet promotion.'
+    note: 'Published rolling EDGE 078b889f (linux#4508) with the fleet cut''s Stage
+      2 candidate (aura dev-be655e8e): plain GStreamer v4l2convert opens apple-scaler
+      (not apple-ave-mctf) and scales 640x360 -> 320x180/1280x720/1920x1080, rc 0,
+      all 60 frames. The Neo''s saved boot f5f6446c predates #4508; it gets the fix
+      with the next fleet promotion.'
     state: working
   sensors-aop:
     aura: 1.0.0b19
