@@ -120,10 +120,15 @@ features:
       result); needs another J316s
     state: untested
   display-audio:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: needs an external monitor with speakers attached and a listen or capture
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-ext-display.log
+    issue: https://github.com/aurora-silicon/linux/issues/4621
+    kernel: f5f6446c0265
+    note: DP audio reaches the MSI (line-out capture, +15 dB tone); generic output
+      name (#4621)
+    state: working
   ext-display:
     aura: 1.0.0b19
     by: RyanTheTide
