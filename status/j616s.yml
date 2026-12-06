@@ -69,17 +69,19 @@ features:
     note: EDGE cut c12062302-5b572f4c
     state: working
   cam-privacy-led:
-    aura: 1.0.0b19
-    by: MAC-J616S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4449#issuecomment-7440506096
+    aura: dev-faaeed17ca24
+    by: CAMLED-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/1b9aeca/evidence/j616s/20261207-camled-edge-5b572f4c.log
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: fbafeabe9f58
-    note: 'Physical privacy LED needs a witness. The separate DCP software indicator
-      bound to surface 3 with active eDP. Signed matched #4449 plus merged #4500 completed
-      180-frame capture and showed no matching indicator plane or withdrawal warning.
-      Software presentation remains unconfirmed.'
-    state: untested
+    kernel: 5b572f4c6a52
+    note: 'Released EDGE aurora-edge-20261206-1200 (one-shot): software indicator
+      on DCP surface 3 lit 35-274 ms after stream start, before the first frame, in
+      4/4 panel-on streams; off after every stream; a stream started with the panel
+      off lights it 227 ms after the panel wakes. Saved default f5f6446c lacks #4449/#4500
+      (needs the EDGE promotion). Physical LED not yet witnessed (Macs covered at
+      night).'
+    state: partial
   camera:
     aura: 1.0.0b19
     by: MAC-J616S

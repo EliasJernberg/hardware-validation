@@ -70,15 +70,15 @@ features:
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
-    by: MAC-K114S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7438496796
+    by: CAMLED-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/1b9aeca/evidence/k114s/20261207-camled-default-f5f6446c.log
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
-    note: 'Corrective signed main with merged #4448: ISP points to internal DCP surface
-      3. During 90/90 NV12 frames, the indicator plane was active for 5.54 s, present
-      in 47 of 53 samples and cleared at stream close. Physical visibility remains
-      unverified.'
+    kernel: f5f6446c0265
+    note: 'Saved default: indicator on DCP surface 3 lit 308-626 ms after stream start,
+      before the first frame (812-1159 ms), in 4/4 panel-on streams; off after every
+      stream; stream started with the panel off lights it 41 ms after wake. Remaining:
+      a visual look at the panel/LED (Mac covered at night).'
     state: partial
   camera:
     aura: 1.0.0b19

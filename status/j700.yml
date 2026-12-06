@@ -61,13 +61,15 @@ features:
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-cam-indicator.log
+    by: CAMLED-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/1b9aeca/evidence/j700/20261207-camled-default-f5f6446c.log
     issue: https://github.com/aurora-silicon/linux/issues/4651
     kernel: f5f6446c0265
-    note: software indicator (no physical LED on the Neo) shows while the camera streams;
-      oversized square, should be a small dot (#4651)
+    note: 'Software indicator (no physical LED on the Neo): lit 33-467 ms after stream
+      start and before the first frame in 4/4 panel-on streams, off after every stream;
+      a stream started with the panel off lights it 289 ms after the panel wakes.
+      Cosmetic: oversized square (#4651).'
     state: working
   camera:
     aura: 1.0.0b19
