@@ -11,6 +11,7 @@
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12070705-5afe919c.log) |
 | External display (USB-C/TB/HDMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-ext-display.log) |
 | Audio over HDMI / DisplayPort (incl. multichannel) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-display-audio.txt) |
+| HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | ⬜ |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12070705-5afe919c.log) |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-gpu-rt-mesh.log) |
 | Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log) |
@@ -41,7 +42,7 @@
 | Neural Engine | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log) |
 | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | AV1 hardware decode (M3 / A18 Pro and later) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
-| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-test-rows-b-linux4508.log) |
+| Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-venc-gnome-shell-662-rpm.log) |
 | JPEG encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-jpeg-decode-stock.log) |
 | ProRes encode + decode (hardware) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log) |
 | Hardware scaler / colour converter (M2M) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-main-9105d01f-mesa-3537e239-e2e.log) |
@@ -55,7 +56,7 @@
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19558775) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7005476) |
 
-46 of 48 applicable cells working (0 not applicable).
+46 of 49 applicable cells working (0 not applicable).
 
 ## Not working / partial
 

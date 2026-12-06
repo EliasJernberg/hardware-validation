@@ -12,6 +12,7 @@
 | Notch / Dynamic Island: desktop kept below the camera housing, full panel usable | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | External display (USB-C/TB/HDMI) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4682) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4301) | [⚠️](https://github.com/aurora-silicon/linux/issues/4682) | ⬜ | ⬜ | ⬜ |
 | Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-ext-display.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4301) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-ext-display.log) | ⬜ | ⬜ | ⬜ |
+| HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | GPU full clocks + GL/Vulkan | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-edge-c12070705-5afe919c.log) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7365858525) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-edge-c12070705-5afe919c.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-edge-c12070705-5afe919c.log) | ⬜ | ⬜ | ⬜ |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | ➖ | ➖ | ➖ | [⚠️](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1652) | [⚠️](https://github.com/aurora-silicon/mesa/issues/1652) | ⬜ | ⬜ | ⬜ |
 | GPU Neural Accelerators (per-core matrix units, compute) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
@@ -68,7 +69,7 @@
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558960) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19559389) | [✅](https://browser.geekbench.com/v6/cpu/19558853) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006228) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [✅](https://browser.geekbench.com/v6/compute/7003804) | [✅](https://browser.geekbench.com/v6/compute/7003575) | ⬜ | ⬜ | ⬜ |
 
-174 of 498 applicable cells working (0 not applicable).
+174 of 507 applicable cells working (0 not applicable).
 
 ## Not working / partial
 

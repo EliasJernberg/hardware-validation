@@ -13,6 +13,7 @@
 | HDMI port: native output (mode set, hot-plug) | ⬜ |
 | HDMI 8K 60 Hz / 4K 240 Hz / VRR (48 Gbps HDMI 2.1) | ⬜ |
 | Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ |
+| HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | ⬜ |
 | GPU full clocks + GL/Vulkan | ⬜ |
 | Speakers (speakerguardd v2) | ⬜ |
 | Headphone jack | ⬜ |
@@ -56,5 +57,5 @@
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-0 of 49 applicable cells working (0 not applicable).
+0 of 50 applicable cells working (0 not applicable).
 

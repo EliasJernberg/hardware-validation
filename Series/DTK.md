@@ -10,6 +10,7 @@
 | On the 27.2 stub (stub + system firmware upgraded) | ❓ |
 | External display (USB-C/TB/HDMI) | ❓ |
 | Audio over HDMI / DisplayPort (incl. multichannel) | ❓ |
+| HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | ❓ |
 | GPU full clocks + GL/Vulkan | ❓ |
 | Speakers (speakerguardd v2) | ❓ |
 | Headphone jack | ❓ |
