@@ -288,14 +288,16 @@ features:
     state: working
   scaler:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
+    by: NEO-GREEN
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-scaler-v4l2convert.log
     issue: https://github.com/aurora-silicon/linux/issues/4318
-    kernel: 1675a62307d2
-    note: 'EDGE re-test: hardware downscale correct (40.2 dB vs lanczos, v4l2video14convert
-      works); generic v4l2convert grabs apple-ave-mctf (linux#4318)'
-    state: partial
+    kernel: 078b889fe0b2
+    note: 'Published rolling EDGE 078b889f (linux#4508): plain GStreamer v4l2convert
+      opens apple-scaler (not apple-ave-mctf) and scales 640x360 -> 320x180/1280x720/1920x1080,
+      rc 0, all 60 frames. The Neo''s saved boot f5f6446c predates #4508; it gets
+      the fix with the next fleet promotion.'
+    state: working
   sensors-aop:
     aura: 1.0.0b19
     by: NEO-GREEN
