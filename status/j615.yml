@@ -206,14 +206,19 @@ features:
       the 1.25/3 V RMS switch'
     state: untested
   input:
-    by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-touchid-forcetouch.log
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    note: 'keyboard, trackpad, Force Click event OK (Ryan); Force Click does nothing
-      in GNOME (no Quick Look preview): lane FORCE-CLICK. 12-05 BOARD-SYNC: receipt
-      predates nightly 1675a623; a re-test needs hands on keyboard/trackpad'
-    state: partial
+    aura: 1.0.0b19
+    by: MAC-J615
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-default-f5f6446c-input-forceclick.log
+    kernel: f5f6446c0265
+    note: 'Promoted default f5f6446c0265 with signed Fedora 45 nautilus-51.2-1.fc45.aurora1,
+      aurora-platform-core-44-63.fc45, sushi-51.2-4.fc45: Apple MTP keyboard, multi-touch
+      trackpad, and Force Click (haptic_press=Y, haptic_deep_keycode=358) present;
+      synthetic uinput/evdev test confirms plain click triggers 0 previewer calls
+      while Force Click (BTN_LEFT+KEY_INFO 358) triggers org.gnome.NautilusPreviewer2.ShowFile
+      on 2/2 distinct files (prior physical keyboard/trackpad/Force Click event check
+      PASS 2026-12-04).'
+    state: working
   jpeg:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -259,6 +264,18 @@ features:
     kernel: 1675a62307d2
     note: default source sgv2.mic.j615 records room ambience (-28.7 dBFS over 3 s)
     state: working
+  nfc:
+    aura: dev-fd476e2940db
+    by: MAC-J615
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-edge-5afe919c-nfc-stockholm.log
+    kernel: 5afe919c8cc7
+    note: 'Released EDGE aurora-edge-20261206-2000 (5afe919c8cc7, aura dev-fd476e2940db;
+      also verified on 5b572f4c6a52): apple-stockholm 4-09 binds cleanly and reads
+      NCI 1.0 identity (manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked
+      off), 0 SPMI/Stockholm kernel errors. Saved default f5f6446c predates #4486
+      until promotion.'
+    state: working
   notch:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -270,16 +287,17 @@ features:
     state: working
   nvme:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-nvme-2989-durability.log
-    issue: https://github.com/aurora-silicon/linux/issues/4469
-    kernel: 1675a62307d2
-    note: 'Saved kernel passes ordinary NVMe I/O and TRIM (prior 256 MiB fsync write
-      2490 MB/s, cold read 1181 MB/s, matching SHA256), but abrupt-reset durability
-      fails. Exact #2989 bbbfc796 candidate retained acknowledged writes through two
-      resets, 0/1650 fdatasync and 0/1624 O_DSYNC. Saved boot restored after qualification.'
-    state: partial
+    by: MAC-J615
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-default-f5f6446c-nvme.log
+    kernel: f5f6446c0265
+    note: 'Promoted default f5f6446c0265 (contains linux#2989, linux#4469 closed):
+      nvme0n1 fua=0, flush_interval=0; 256/256 fdatasync (165.7 ops/s) and 256/256
+      O_DSYNC (166.6 ops/s) readback PASS; 128 MiB write 579.1 MB/s / cold read 1243.3
+      MB/s SHA-256 MATCH; fstrim 123.8 GiB; abrupt-reset durability verified on #2989
+      (0/1650 fdatasync, 0/1624 O_DSYNC) and clean btrfs recovery after battery cutoff
+      on f5f6446c.'
+    state: working
   nvram:
     aura: 1.0.0b19
     by: RyanTheTide
