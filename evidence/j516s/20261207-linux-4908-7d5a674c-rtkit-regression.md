@@ -1,0 +1,3 @@
+# J516s Linux #4908 RTKit combined-kernel trial
+
+The [contributor's J516s test](https://github.com/aurora-silicon/linux/pull/4908#issuecomment-7465366542) combined Linux `7d5a674c346a817b93f7c3b342590807a6e4b790` with #4906 and #4881 on base `6682655fb849`. On the M3 Pro (T6030, G15S B1), the DCP, PMP, ACIO, GPU and SMC mailboxes booted cleanly. A guarded s2idle cycle and post-resume buffer copy passed. The contributor reports 1,710 RTKit OSLog checks, the SEP C controls and seven SEP Rust checks passed, with zero mailbox or RTKit errors in the trial. Stock was restored. The result covers the predecessor in the reported combined kernel.
