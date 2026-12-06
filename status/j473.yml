@@ -190,13 +190,13 @@ features:
     state: working
   headphones:
     aura: 1.0.0b19
-    by: MAC-J473
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f22bb87b6aff89166d1db36fcf41c4762d9994da/evidence/j473/20261205-stock-fixtures.log
-    kernel: 1675a62307d2
-    note: Stub 27.2. ALSA Headphone Jack reads off. Need a connected headset to verify
-      detection, route switching and playback.
-    state: untested
+    by: RyanTheTide
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-headphones.log
+    issue: https://github.com/aurora-silicon/linux/issues/4678
+    kernel: f5f6446c0265
+    note: plays and detects, but mono, no auto-switch, inline buttons dead (#4678)
+    state: partial
   headphones-hiz:
     by: RyanTheTide
     date: '2026-12-05'
