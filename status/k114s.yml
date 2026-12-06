@@ -683,12 +683,12 @@ features:
     state: working
   wifi7:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-eht-control.log
-    issue: https://github.com/aurora-silicon/linux/issues/4371
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub 27.2. Saved Apple N1 associated and passed repeat gateway probe, with
-      no EHT, 320 MHz or MLO advertised. Saved kernel predates EHT parser #4282. The
-      earlier exact #4059 trial included the parser and also advertised none (evidence/k114s/20261205-mac-k114s-4059-exact.log).'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-mac-k114s-wifi7-caps.log
+    issue: https://github.com/aurora-silicon/linux/issues/4730
+    kernel: 758681358af7
+    note: 'Stub 27.2. On saved f5f6446c and EDGE 758681358af7 (with #4282 EHT parsing)
+      iw phy shows no EHT/320 MHz/MLO. The N1 firmware''s capability reply at radio
+      start has HE but no EHT element, so the driver registers none. Testing a re-read
+      after the country is set; MLO is not implemented in the driver.'
     state: broken
