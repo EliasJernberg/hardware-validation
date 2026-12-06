@@ -1,0 +1,42 @@
+# J413 deep sleep measured row, DEEPSLEEP-ALL j413-f5f6-0810 (saved f5f6446c, default cmdline, no reboot)
+Linux 2404-e80-4f74-2-bc0b-4a9c-d78d-57a6.v6.dyn.launtel.au 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
+cmdline: BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-f5f6446c0265-47515862135.1-aurora-edge root=UUID=dc792f6f-cb09-4e6c-9b99-72c8e7071928 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto user4k=on plymouth.ignore-serial-consoles rootflags=subvol=root
+
+08:10:39 deeprow j413-f5f6-0810 kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge rtc=rtc1 bat=/sys/class/power_supply/macsmc-battery cycles=3 sleep=20 drain=120
+RESULT c1 PASS rc=0 slept_s=20.969 wake_latency_s=1.3280 fw='boot object resumes 0 -> 1' suspend_devices_s=0.579 resume_devices_s=0.450 kern_err_lines=0
+devices back c1: identical
+RESULT c2 PASS rc=0 slept_s=20.557 wake_latency_s=1.0246 fw='boot object resumes 1 -> 2' suspend_devices_s=0.565 resume_devices_s=0.464 kern_err_lines=0
+devices back c2: identical
+RESULT c3 PASS rc=0 slept_s=20.869 wake_latency_s=1.0202 fw='boot object resumes 2 -> 3' suspend_devices_s=0.581 resume_devices_s=0.456 kern_err_lines=0
+devices back c3: identical
+RESULT drain PASS rc=0 slept_s=120.85 wake_latency_s=1.0244 fw='boot object resumes 3 -> 4' suspend_devices_s=0.570 resume_devices_s=0.474 kern_err_lines=0
+DRAIN q0=-799 q1=-1421 dq=622 v_uV=13116000/13083000 window_s=123.91 mean_W_if_uAh=0.237 pd_source_online='tps6598x-source-psy-0-0038 '
+devices back post: DIFF
+VERDICT pass=4/4 boot_id_same=yes
+
+## awake units control (force-discharge, 60 s)
+q0=-1583 q1=-2093 dq60=510 cur_uA=-30000/-30000 v_uV=13126000 power_now=-393000
+[auto] inhibit-charge force-discharge auto-discharge
+
+## SMC power awake (uW) + Wi-Fi after
+macsmc_hwmon power10_label PMU PP7l = 8112
+macsmc_hwmon power11_label PMU PP9b = 12035
+macsmc_hwmon power12_label Rail PR4l = 5945
+macsmc_hwmon power13_label Rail PR5b = 13109
+macsmc_hwmon power14_label Rail PRcl = 13481
+macsmc_hwmon power15_label PMU PP8l = 15601
+macsmc_hwmon power16_label PMU PPBR = 407868
+macsmc_hwmon power17_label PMU PPkl = 811
+macsmc_hwmon power18_label Rail PR8b = 34495
+macsmc_hwmon power1_label Total System Power = 486636
+macsmc_hwmon power2_label AC Input Power = 551555
+macsmc_hwmon power3_label Heatpipe Power = 602100
+macsmc_hwmon power4_label P-cluster PP0b = 36011
+macsmc_hwmon power5_label E-cluster PPbb = 13997
+macsmc_hwmon power6_label GPU PP1b = 161
+macsmc_hwmon power7_label PMU PP2b = 25461
+macsmc_hwmon power8_label PMU PP4b = 25886
+macsmc_hwmon power9_label PMU PP7b = 11762
+wld0             UP             10.1.1.230/24 2404:e80:4f74:2:bc0b:4a9c:d78d:57a6/64 fe80::d0d4:1007:b763:374e/64 
+Connected to d2:21:f9:43:59:ed (on wld0)
+	SSID: WiFiOnNeoGoBrr
