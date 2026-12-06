@@ -1,0 +1,108 @@
+# j516s refresh paced modes validation (2026-12-06)
+# Kernel: 7.3.0-m3-pr3212-j516s-4674-j516s-main (linux@main 63f3c7aac4e8)
+# Aura: 1.0.0b19-g03d16c39
+# boot_id: 482cbf18-ee8e-4cf1-b440-c7b5f305e269 taint_before=4
+=== ADVERTISED MODES (modetest -M apple -c) ===
+55	54	connected	eDP-1          	346x223		6	54
+  modes:
+	index name refresh (Hz) hdisp hss hse htot vdisp vss vse vtot
+  #0 3456x2234 120.00 3456 3464 3496 3536 2234 2352 2360 2456 1042130 flags: phsync, pvsync; type: preferred, driver
+  #1 3456x2234 60.00 3456 3464 3496 3536 2234 2352 2360 2456 521065 flags: phsync, pvsync; type: driver
+  #2 3456x2234 59.94 3456 3464 3496 3536 2234 2352 2360 2456 520544 flags: phsync, pvsync; type: driver
+  #3 3456x2234 50.00 3456 3464 3496 3536 2234 2842 2850 2946 520853 flags: phsync, pvsync; type: driver
+  #4 3456x2234 48.00 3456 3464 3496 3536 2234 2352 2360 2456 416852 flags: phsync, pvsync; type: driver
+  #5 3456x2234 47.95 3456 3464 3496 3536 2234 2352 2360 2456 416435 flags: phsync, pvsync; type: driver
+  props:
+CRTC=53
+=== STOPPING plasmalogin.service FOR ATOMIC MODESET + VBLANK PACING TEST ===
+--- Testing 3456x2234@120.00Hz ---
+freq: 121.01Hz
+freq: 120.04Hz
+freq: 120.04Hz
+freq: 120.04Hz
+freq: 120.04Hz
+freq: 120.04Hz
+freq: 120.04Hz
+--- Testing 3456x2234@60.00Hz ---
+freq: 60.47Hz
+freq: 59.77Hz
+freq: 60.02Hz
+--- Testing 3456x2234@59.94Hz ---
+freq: 60.16Hz
+freq: 60.02Hz
+freq: 60.02Hz
+--- Testing 3456x2234@50.00Hz ---
+freq: 50.25Hz
+freq: 50.01Hz
+freq: 50.01Hz
+--- Testing 3456x2234@48.00Hz ---
+freq: 48.65Hz
+freq: 47.85Hz
+freq: 48.01Hz
+--- Testing 3456x2234@47.95Hz ---
+freq: 48.14Hz
+freq: 48.01Hz
+freq: 47.85Hz
+--- Testing 3456x2234@120.00Hz ---
+freq: 120.97Hz
+freq: 120.03Hz
+freq: 120.03Hz
+freq: 120.03Hz
+freq: 120.02Hz
+freq: 120.03Hz
+freq: 120.03Hz
+=== RESTARTING plasmalogin.service ===
+active
+=== DMESG DELTA ===
+[  462.239203] J516S-REFRESH-1796541978
+[  467.323373] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3456x2234": 60 521065 3456 3464 3496 3536 2234 2352 2360 2456 0x40 0x5
+[  467.323380] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  467.323491] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[  467.323653] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3456x2234 link: 1
+[  467.323700] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:2125
+[  471.329887] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3456x2160": 120 1042130 3456 3464 3496 3536 2160 2278 2360 2456 0x48 0x5
+[  471.329902] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  471.330005] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[  471.330151] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3456x2234 link: 1
+[  471.330171] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:2125
+[  471.362276] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3456x2234": 60 520544 3456 3464 3496 3536 2234 2352 2360 2456 0x40 0x5
+[  471.362287] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  471.362394] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[  471.362550] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3456x2234 link: 1
+[  471.362586] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:2125
+[  475.371443] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3456x2160": 120 1042130 3456 3464 3496 3536 2160 2278 2360 2456 0x48 0x5
+[  475.371460] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  475.371555] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[  475.371695] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3456x2234 link: 1
+[  475.371719] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:2125
+[  475.402872] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3456x2234": 50 520853 3456 3464 3496 3536 2234 2842 2850 2946 0x40 0x5
+[  475.402882] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  475.402964] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[  475.403103] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3456x2234 link: 1
+[  475.403141] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:2125
+[  479.408693] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3456x2160": 120 1042130 3456 3464 3496 3536 2160 2278 2360 2456 0x48 0x5
+[  479.408709] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  479.408997] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[  479.409140] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3456x2234 link: 1
+[  479.409156] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:2125
+[  479.465203] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3456x2234": 48 416852 3456 3464 3496 3536 2234 2352 2360 2456 0x40 0x5
+[  479.465212] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  479.465298] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[  479.465402] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3456x2234 link: 1
+[  479.465411] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:2125
+[  483.450364] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3456x2160": 120 1042130 3456 3464 3496 3536 2160 2278 2360 2456 0x48 0x5
+[  483.450376] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  483.450482] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[  483.450601] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3456x2234 link: 1
+[  483.450635] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:2124
+[  483.481559] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3456x2234": 48 416435 3456 3464 3496 3536 2234 2352 2360 2456 0x40 0x5
+[  483.481568] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  483.481654] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[  483.481802] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3456x2234 link: 1
+[  483.481837] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:2125
+[  487.496092] apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "3456x2160": 120 1042130 3456 3464 3496 3536 2160 2278 2360 2456 0x48 0x5
+[  487.496103] apple-dcp 28ec00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+[  487.496202] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 1, timingID: 2
+[  487.496356] apple-dcp 28ec00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3456x2234 link: 1
+[  487.496375] apple-dcp 28ec00000.dcp: set_digital_out_mode finished:2125
+taint_after=4

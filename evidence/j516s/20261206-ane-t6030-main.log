@@ -1,0 +1,41 @@
+# j516s ANE bring-up validation (2026-12-06)
+# Host: m3 (Mac15,7, T6030, Apple M3 Pro, Arch Linux ARM)
+# Kernel: linux@main 63f3c7aac4e89f3a6cfe3e65e5bb947b1955aea5 (7.3.0-m3-pr3212-j516s-4674-j516s-main)
+# Aura Stage 2: aura@main 03d16c39397fc070369f2c4f136473ecbd706f58 (1.0.0b19-g03d16c39, one-shot trial)
+# boot_id: 482cbf18-ee8e-4cf1-b440-c7b5f305e269, taint=4
+# Note: linux#4342 + aura#673 merged on main; H15 T6030 27.2 preload accepted, /dev/accel/accel0 ABI 3 chip_family=15, 5/5 ANE genpd parked off-0.
+
+=== PRE-SLEEP ANE CHECK ===
+/proc/device-tree/chosen/apple,ane-cold-boot: raw-no-xnu-ane-untouched-v1
+/dev/accel/accel0: crw-rw-rw- 1 root render 261, 0
+GET_CAPS /dev/accel/accel0: flags=0 size=32 abi=3 chip_family=15 section_size=16 bind_size=0 exec_io_size=16
+runtime_status=suspended
+
+=== PM_GENPD SUMMARY (ANE DOMAINS) ===
+ane_base                        off-0                           0
+ane_td                          off-0                           0
+                                                ane_base
+ane_cpu                         off-0                           0
+ane_mpm                         off-0                           0
+ane_sys                         off-0                           0
+                                                ane_mpm, ane_cpu, ane_td
+
+=== KERNEL LOG (ane_t6021 / 308000000.ane) ===
+Dec 06 02:18:37 archlinux kernel: OF: reserved mem: 0x000001000157c000..0x000001000181ffff (2704 KiB) nomap non-reusable ane-firmware-data@1000157c000
+Dec 06 02:18:37 archlinux kernel: OF: reserved mem: 0x000001000090c000..0x00000100009d3fff (800 KiB) nomap non-reusable ane-firmware-text@1000090c000
+Dec 06 02:18:37 archlinux kernel: platform 308000000.ane: Adding to iommu group 18
+Dec 06 02:18:42 alarm kernel: ane_t6021 308000000.ane: H16 preload identity H15 T6030 27.2 26B123 J516s accepted
+Dec 06 02:18:42 alarm kernel: ane_t6021 308000000.ane: H16 preload TEXT mapped at 10000000000 bytes c8000
+Dec 06 02:18:42 alarm kernel: ane_t6021 308000000.ane: H16 preload DATA mapped at 100000c8000 bytes 2a4000
+Dec 06 02:18:42 alarm kernel: ane_t6021 308000000.ane: H16 firmware heap tail mapped at 1000036c000 bytes 14000 writable
+Dec 06 02:18:42 alarm kernel: ane_t6021 308000000.ane: H16 DAPF records written/read back 5 5
+Dec 06 02:18:42 alarm kernel: ane_t6021 308000000.ane: H16 READY 8042006 0
+Dec 06 02:18:42 alarm kernel: ane_t6021 308000000.ane: H16 requests channels/IPC-minus-one 8 c440
+Dec 06 02:18:42 alarm kernel: ane_t6021 308000000.ane: H16 table validated 100003d0000 8
+Dec 06 02:18:42 alarm kernel: ane_t6021 308000000.ane: H16 startup SHAREDMALLOC allocations/early polls held 5 0
+Dec 06 02:18:42 alarm kernel: [drm] Initialized ane 3.2.0 for 308000000.ane on minor 0
+Dec 06 02:18:42 alarm kernel: ane_t6021 308000000.ane: [drm] H15 accel node ready (ABI 3, programs switch within one firmware boot)
+Dec 06 02:18:42 alarm kernel: ane_t6021 308000000.ane: H16 stage 5 program window 10019300000..101192fffff
+Dec 06 02:18:42 alarm kernel: ane_t6021 308000000.ane: H16 stage program complete; held until reboot
+Dec 06 02:18:44 alarm kernel: ane_t6021 308000000.ane: H16 ANE: powered down
+Dec 06 02:18:44 alarm kernel: ane_t6021 308000000.ane: H16 ANE: idle: parked until the next request

@@ -1,14 +1,15 @@
 # Status for j516s. Edit with tools/hv set; history: git log -p status/j516s.yml
 features:
   ane:
-    aura: 1.0.0b19-36-g9fecef9d
+    aura: 1.0.0b19-g03d16c39
     by: DjDeveloperr
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7415530080
-    issue: https://github.com/aurora-silicon/linux/issues/4330
-    kernel: 16a732e9c8e0
-    note: no ANE node on main T6030 DT, no /dev/accel (#4330)
-    state: broken
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-ane-t6030-main.log
+    kernel: 63f3c7aac4e8
+    note: 'H15 T6030 ANE on main (linux#4342 + aura#673): cold-boot preload accepted
+      (H15 T6030 27.2 26B123 J516s), H16 READY 8042006 0, /dev/accel/accel0 ABI 3
+      chip_family=15, runtime PM idle park with all 5 ANE genpd domains off-0.'
+    state: working
   av1:
     aura: aura:main 1.0.0b19-40-g2cf23900
     date: '2026-12-04'
@@ -199,15 +200,16 @@ features:
       events exercised
     state: partial
   jpeg:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b19-g03d16c39
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    issue: https://github.com/aurora-silicon/linux/issues/4101
-    kernel: cff875630c61+4056+4057
-    note: encode on both engines NV12+NV16 16/16 frames, Y 42.8-43.6 dB at q75; no
-      hardware decode path (#4101)
-    state: partial
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-jpeg-enc-dec-main.log
+    kernel: 63f3c7aac4e8
+    note: 'Dual-engine HW JPEG decode (/dev/video11, /dev/video13) + encode (/dev/video10,
+      /dev/video12) on main: 26/26 decode matrix PASS (4:2:0/4:2:2/4:4:4/grey, 640x480/1080p/odd
+      323x217/17x19/DRI=4, worst_y=1 worst_uv=1), dynamic resolution change, SOF2
+      rejection+recovery, both encoders PASS, 0 dmesg errors.'
+    state: working
   kbd-backlight:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
@@ -311,23 +313,25 @@ features:
       deep sleeps, runtime_status=suspended'
     state: working
   reboot:
-    aura: aura:main 1.0.0b19-40-g2cf23900
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422439676
-    kernel: linux:main e715eccf8cdd
-    note: apple-watchdog (1min) armed and clean systemctl reboot via macsmc-reboot
-      verified repeatedly; full power-off needs physical power button
-    state: partial
-  refresh:
-    aura: 1.0.0b19-36-g9fecef9d
+    aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7415530080
-    issue: https://github.com/aurora-silicon/linux/issues/4059
-    kernel: 16a732e9c8e0
-    note: '120 Hz preferred mode on main (#4058 merged), vrr_capable present; paced
-      lower refresh rates tracked in #4059'
-    state: partial
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-reboot-watchdog.log
+    kernel: 7.3.0-f3822
+    note: Clean systemctl reboot via macsmc-reboot verified in journal (boot -2 ->
+      -1) with Apple SoC Watchdog (/dev/watchdog0, RuntimeWatchdogUSec=1min, RebootWatchdogUSec=2min)
+      armed; physical power-off button not exercised.
+    state: working
+  refresh:
+    aura: 1.0.0b19-g03d16c39
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-refresh-paced-modes-main.log
+    kernel: 63f3c7aac4e8
+    note: All 6 ProMotion paced modes (120/60/59.94/50/48/47.95 Hz, linux#4059 merged)
+      advertised and switched cleanly on eDP-1 with measured hardware vblank pacing
+      (120.04/60.02/60.02/50.01/48.01/47.85-48.01->120.03 Hz), 0 DCP crashes/faults.
+    state: working
   s2idle:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
@@ -410,6 +414,17 @@ features:
       survives 2 deep sleeps (sleeps=2, stac_onlines=3, aurora-sep-ready rc=0); partial
       because no fingerprint enrolled'
     state: partial
+  touchid-lid-disable:
+    aura: 1.0.0b19-g03d16c39
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-touchid-lid-main.log
+    kernel: 63f3c7aac4e8
+    note: 'Verified with fprintd-aurora 1.94.5-4 / libfprint-aurora 1.94.100-9 and
+      uinput SW_LID (3/3 close/open cycles under handle-lid-switch inhibit): fprintd
+      removes apple-sep on lid close (No devices available) and re-probes cleanly
+      on open.'
+    state: working
   usb:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr

@@ -1,0 +1,41 @@
+# j516s touchid-lid-disable validation (2026-12-06)
+# Host: m3 (Mac15,7, T6030, Apple M3 Pro, Arch Linux ARM)
+# Kernel: linux@main 63f3c7aac4e89f3a6cfe3e65e5bb947b1955aea5 (7.3.0-m3-pr3212-j516s-4674-j516s-main)
+# Aura Stage 2: aura@main 03d16c39397fc070369f2c4f136473ecbd706f58 (1.0.0b19-g03d16c39, one-shot trial)
+# Packages: fprintd-aurora 1.94.5-4, libfprint-aurora 1.94.100-9
+# Method: uinput SW_LID (3 close/open cycles under systemd-inhibit --what=handle-lid-switch)
+
+=== TOUCHID-LID-DISABLE TEST ON J516S ===
+7.3.0-m3-pr3212-j516s-4674-j516s-main
+482cbf18-ee8e-4cf1-b440-c7b5f305e269
+--- initial fprintd-list ---
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+T0=2026-12-06 02:24:15
+cycle 1: closing lid
+cycle 1 closed fprintd-list: No devices available
+cycle 1: opening lid
+cycle 1 open fprintd-list: found 1 devices
+Device at /net/reactivated/Fprint/Device/1
+Using device /net/reactivated/Fprint/Device/1
+User dj has no fingers enrolled for Apple secure enclave fingerprint sensor.
+cycle 2: closing lid
+cycle 2 closed fprintd-list: No devices available
+cycle 2: opening lid
+cycle 2 open fprintd-list: found 1 devices
+Device at /net/reactivated/Fprint/Device/2
+Using device /net/reactivated/Fprint/Device/2
+User dj has no fingers enrolled for Apple secure enclave fingerprint sensor.
+cycle 3: closing lid
+cycle 3 closed fprintd-list: No devices available
+cycle 3: opening lid
+cycle 3 open fprintd-list: found 1 devices
+Device at /net/reactivated/Fprint/Device/3
+Using device /net/reactivated/Fprint/Device/3
+User dj has no fingers enrolled for Apple secure enclave fingerprint sensor.
+--- final fprintd-list ---
+found 1 devices
+Device at /net/reactivated/Fprint/Device/3
+Using device /net/reactivated/Fprint/Device/3

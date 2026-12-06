@@ -1,0 +1,27 @@
+# j516s reboot and watchdog validation (2026-12-06)
+# Host: m3 (Mac15,7, T6030, Apple M3 Pro, Arch Linux ARM)
+# Kernel: 7.3.0-f3822 boot_id=cdfc9e4a-d045-4cde-ab51-a6f96d0ab8f8 taint=4
+=== WATCHDOG ===
+crw------- 1 root root  10, 130 Dec  6 02:31 /dev/watchdog
+crw------- 1 root root 248,   0 Dec  6 02:31 /dev/watchdog0
+/sys/class/watchdog/watchdog0: identity= state= timeout= nowayout=
+RuntimeWatchdogUSec=1min
+RebootWatchdogUSec=2min
+[    0.053194] watchdog: NMI not fully supported
+[    0.053195] watchdog: Hard watchdog permanently disabled
+[    1.406370] systemd[1]: Using hardware watchdog /dev/watchdog0: 'Apple SoC Watchdog', version 0.
+[    1.406378] systemd[1]: Watchdog running with a hardware timeout of 1min.
+[    2.312777] macsmc-reboot macsmc-reboot: Handling reboot and poweroff requests via SMC
+=== RECENT BOOTS ===
+  -7 23c11e6221e848459097a40bf06850ce Sat 2026-12-05 22:32:39 EST Sat 2026-12-05 23:19:22 EST
+  -6 0d06277a87f145e08c5f511a8ff05fe3 Sat 2026-12-05 23:19:41 EST Sat 2026-12-05 23:20:19 EST
+  -5 0c0cface9c10425fbc1cd2ac356eb100 Sat 2026-12-05 23:20:37 EST Sun 2026-12-06 00:09:45 EST
+  -4 1e5f313618244b66bd4505f1fbc14f10 Sun 2026-12-06 00:10:03 EST Sun 2026-12-06 01:30:27 EST
+  -3 0141b75c1bf54e4290a2d1f63786af5a Sun 2026-12-06 01:30:46 EST Sun 2026-12-06 01:32:20 EST
+  -2 12196b8688604c8e92d5fd616a38c8b8 Sun 2026-12-06 01:32:39 EST Sun 2026-12-06 02:18:18 EST
+  -1 482cbf18ee8e4cf1b440c7b5f305e269 Sun 2026-12-06 02:18:37 EST Sun 2026-12-06 02:27:57 EST
+   0 cdfc9e4ad0454cdeab51a6f96d0ab8f8 Sun 2026-12-06 02:30:59 EST Sun 2026-12-06 02:35:29 EST
+=== CLEAN REBOOT SHUTDOWN PROOF (boot -2 -> boot -1) ===
+Dec 06 01:32:42 alarm kernel: macsmc-reboot macsmc-reboot: Handling reboot and poweroff requests via SMC
+Dec 06 02:18:18 alarm systemd[1]: Reached target System Reboot.
+Dec 06 02:18:18 alarm systemd[1]: Shutting down.

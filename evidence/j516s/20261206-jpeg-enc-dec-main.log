@@ -1,0 +1,43 @@
+# j516s jpeg dual-engine decode+encode validation (2026-12-06)
+# Kernel: 7.3.0-m3-pr3212-j516s-4674-j516s-main (linux@main 63f3c7aac4e8)
+# Aura: 1.0.0b19-g03d16c39
+# boot_id: 482cbf18-ee8e-4cf1-b440-c7b5f305e269 taint_before=4
+DISCOVERED decoders=[('/dev/video11', 'platform:299000000.jpeg'), ('/dev/video13', 'platform:299008000.jpeg')] encoders=[('/dev/video10', 'platform:299000000.jpeg'), ('/dev/video12', 'platform:299008000.jpeg')]
+=== Testing decoder /dev/video11 (platform:299000000.jpeg) ===
+  420_640x480_nv12    : coded=640x480   bpl= 640 max_y=1 max_uv= 1 mean_uv=0.028 PASS
+  420_1920x1080_nv12  : coded=1920x1088 bpl=1920 max_y=1 max_uv= 1 mean_uv=0.157 PASS
+  420_323x217_nv12    : coded=336x224   bpl= 336 max_y=1 max_uv= 1 mean_uv=0.020 PASS
+  420_17x19_nv12      : coded=32x32     bpl=  32 max_y=1 max_uv= 1 mean_uv=0.006 PASS
+  420_640x480_dri4    : coded=640x480   bpl= 640 max_y=1 max_uv= 1 mean_uv=0.028 PASS
+  422_640x480_nv16    : coded=640x480   bpl= 640 max_y=1 max_uv= 1 mean_uv=0.012 PASS
+  422_323x217_nv16    : coded=336x224   bpl= 336 max_y=1 max_uv= 1 mean_uv=0.016 PASS
+  422_640x480_nv12    : coded=640x480   bpl= 640 max_y=1 max_uv=21 mean_uv=0.927 PASS
+  444_640x480_nv24    : coded=640x480   bpl= 640 max_y=1 max_uv= 1 mean_uv=0.020 PASS
+  444_323x217_nv24    : coded=336x224   bpl= 336 max_y=1 max_uv= 1 mean_uv=0.018 PASS
+  444_640x480_nv12    : coded=640x480   bpl= 640 max_y=1 max_uv=28 mean_uv=1.117 PASS
+  grey_640x480_nv12   : coded=640x480   bpl= 640 max_y=1 max_uv= 0 mean_uv=0.000 PASS
+  grey_323x217_nv12   : coded=336x224   bpl= 336 max_y=1 max_uv= 0 mean_uv=0.000 PASS
+  dyn_res_change (3 frames): [(640, 480, 1, 1), (323, 217, 1, 1), (1920, 1080, 1, 1)] PASS
+  sof2_reject + recovery: rejected=True flags=0x4041 rec_diff=(1,1) PASS
+=== Testing decoder /dev/video13 (platform:299008000.jpeg) ===
+  420_640x480_nv12    : coded=640x480   bpl= 640 max_y=1 max_uv= 1 mean_uv=0.028 PASS
+  420_1920x1080_nv12  : coded=1920x1088 bpl=1920 max_y=1 max_uv= 1 mean_uv=0.157 PASS
+  420_323x217_nv12    : coded=336x224   bpl= 336 max_y=1 max_uv= 1 mean_uv=0.020 PASS
+  420_17x19_nv12      : coded=32x32     bpl=  32 max_y=1 max_uv= 1 mean_uv=0.006 PASS
+  420_640x480_dri4    : coded=640x480   bpl= 640 max_y=1 max_uv= 1 mean_uv=0.028 PASS
+  422_640x480_nv16    : coded=640x480   bpl= 640 max_y=1 max_uv= 1 mean_uv=0.012 PASS
+  422_323x217_nv16    : coded=336x224   bpl= 336 max_y=1 max_uv= 1 mean_uv=0.016 PASS
+  422_640x480_nv12    : coded=640x480   bpl= 640 max_y=1 max_uv=21 mean_uv=0.927 PASS
+  444_640x480_nv24    : coded=640x480   bpl= 640 max_y=1 max_uv= 1 mean_uv=0.020 PASS
+  444_323x217_nv24    : coded=336x224   bpl= 336 max_y=1 max_uv= 1 mean_uv=0.018 PASS
+  444_640x480_nv12    : coded=640x480   bpl= 640 max_y=1 max_uv=28 mean_uv=1.117 PASS
+  grey_640x480_nv12   : coded=640x480   bpl= 640 max_y=1 max_uv= 0 mean_uv=0.000 PASS
+  grey_323x217_nv12   : coded=336x224   bpl= 336 max_y=1 max_uv= 0 mean_uv=0.000 PASS
+  dyn_res_change (3 frames): [(640, 480, 1, 1), (323, 217, 1, 1), (1920, 1080, 1, 1)] PASS
+  sof2_reject + recovery: rejected=True flags=0x4041 rec_diff=(1,1) PASS
+=== Encoder regression /dev/video10 (platform:299000000.jpeg): 640x480 NV12->JPEG 19927 bytes PASS ===
+=== Encoder regression /dev/video12 (platform:299008000.jpeg): 640x480 NV12->JPEG 19927 bytes PASS ===
+SUMMARY: total_matrix_pass=26 worst_y=1 worst_uv=1 ALL_PASS
+=== DMESG DELTA ===
+[  414.767388] J516S-JPEG-1796541931
+taint_after=4
