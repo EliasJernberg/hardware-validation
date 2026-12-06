@@ -141,15 +141,14 @@ features:
   display-audio:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4319-exact-head-rows.log
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-default-f5f6446c-dpaudio-card.log
     issue: https://github.com/aurora-silicon/linux/issues/4301
-    kernel: 4a7f43f2c807
-    note: 'DP audio over the TB dock tunnel at linux#4319 exact head 4a7f43f2 (MSI
-      jack: L 1 kHz / R 1.5 kHz at -48.7 dBFS, other channel <= -105.9, floor -110.4;
-      sink named for the monitor; same after s2idle attempt); default nightly has
-      no DP sink until #4319 merges; DP alt mode through the Plugable dock still to
-      run (hands)'
+    kernel: f5f6446c0265
+    note: Default f5f6446c registers the Apple USB-C DisplayPort ALSA card (no external
+      sink attached at check). DP audio proven over the TB dock tunnel at linux#4319
+      (MSI jack L/R tones, -48.7 dBFS, crosstalk <= -105.9). DP alt mode through the
+      Plugable dock still to run (hands, MORNING).
     state: partial
   egpu:
     aura: 1.0.0b19
