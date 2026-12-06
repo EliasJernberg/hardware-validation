@@ -60,11 +60,15 @@ features:
     kernel: 1675a62307d2
     state: working
   cam-privacy-led:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: no LED class device; needs eyes on the indicator during a capture (linux#4111
-      tracks the DT wiring)
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-cam-indicator.log
+    issue: https://github.com/aurora-silicon/linux/issues/4651
+    kernel: f5f6446c0265
+    note: software indicator (no physical LED on the Neo) shows while the camera streams;
+      oversized square, should be a small dot (#4651)
+    state: working
   camera:
     aura: 1.0.0b19
     by: RyanTheTide
