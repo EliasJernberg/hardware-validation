@@ -102,15 +102,14 @@ features:
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-mac-j413-camera-indicator-dt.log
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/760e6dd50de7c86aadc986057b64a47def154844/evidence/j413/20261206-mac-j413-camera-indicator-4668.log
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub 27.2. Both saved DTBs lack the software camera-indicator properties.
-      The current four-surface DCP route already uses the top surface. Linux #4111
-      tracks T8112 support. Visual off/on/off acceptance remains pending.'
-    state: untested
+    kernel: f5f6446c0265
+    note: 'Software indicator verified with the linux#4668 head DT (DTB-only one-shot):
+      48x48 plane on during a 90-frame capture, off before/after, under GNOME and
+      sway. Pending: #4668 merge + a physical look at the panel.'
+    state: partial
   camera:
     aura: dev-be655e8e3eb9
     date: '2026-12-06'
