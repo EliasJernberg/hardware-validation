@@ -109,10 +109,13 @@ features:
       ciphertext bit-exact vs aes-ce, decrypt round trip OK'
     state: working
   deep-sleep:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: needs a short deep sleep row (mem_sleep offers deep)
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-sleep-wowlan.log
+    kernel: f5f6446c0265
+    note: s2r deep, RTC wake (rtc0 = PMU on the Neo) and Wi-Fi wake, 2/2 resumed
+    state: working
   display:
     aura: 1.0.0b19
     by: RyanTheTide
