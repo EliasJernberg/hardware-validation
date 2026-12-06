@@ -200,10 +200,15 @@ features:
       still absent). ABBA receipt https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-mesa-query-abba.log'
     state: partial
   headphones:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: headphones plugged in (jack detect, auto-switch, playback)'
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-headphones.log
+    issue: https://github.com/aurora-silicon/alsa-ucm-conf-asahi/issues/42
+    kernel: f5f6446c0265
+    note: correct L/R once the Jack DAC is raised; headset dialog + DAC muted at 0
+      % = regression vs the 11-27 pass (#42)
+    state: partial
   headphones-hiz:
     by: RyanTheTide
     date: '2026-12-05'
