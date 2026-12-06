@@ -125,10 +125,13 @@ features:
     note: needs an external monitor with speakers attached and a listen or capture
     state: untested
   ext-display:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: no external monitor attached at sweep time; needs a USB-C/TB monitor (hands)
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-ext-display.log
+    kernel: f5f6446c0265
+    note: MSI 2560x1440 @ 280 Hz, HDR correct (Ryan)
+    state: working
   ext-display-max:
     by: RyanTheTide
     date: '2026-12-05'
