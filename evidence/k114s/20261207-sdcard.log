@@ -1,0 +1,8 @@
+k114s (M5 Pro MacBook Pro) SD card, 2026-12-07 08:5x, Ryan's card, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (default)
+Reader: Genesys GL9755 (17a0:9755). Card: Samsung EC1S5 64 GB SDXC (manfid 0x1b, oemid SM, 07/2025), hot-plugged:
+  mmc0: new UHS-I speed SDR104 SDXC card at address 59b4 ; mmcblk0: p1 p2 ; vfat partition auto-mounted by the desktop
+Bus: UHS SDR104, 4-bit, 1.8 V, actual clock 205 MHz (driver's SSC setting)
+Raw O_DIRECT reads: 2 GiB from offset 0 at 86.3 MB/s; 512 MiB at 47 GiB offset at 97.5 MB/s
+Write/verify: 256 MiB random file written to the vfat partition (O_DIRECT + fsync) at 24.1 MB/s, caches dropped, read back: sha256 MATCH; file deleted
+Errors: no mmc0 CRC/timeout or mmcblk0 I/O errors in dmesg
+Note: a cheap 2018 8 GB card fails at the same 205 MHz on m1pro (linux#4809); this card is fine at 205 MHz.
