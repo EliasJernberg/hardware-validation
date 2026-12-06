@@ -173,10 +173,13 @@ features:
       else on it is testable); test on another J316s'
     state: untested
   headphones:
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: headphones plugged in (jack detect, auto-switch, playback)'
-    state: untested
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-headphones.log
+    kernel: f5f6446c0265
+    note: plug detect + auto-switch to Headphones, correct L/R, inline buttons (Ryan)
+    state: working
   headphones-hiz:
     by: RyanTheTide
     date: '2026-12-05'
