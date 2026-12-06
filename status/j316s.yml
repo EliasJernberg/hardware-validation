@@ -54,9 +54,9 @@ features:
     state: working
   boot:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12070303-89f94ba9.log
-    kernel: 89f94ba955c3
-    note: EDGE cut c12070303-89f94ba9
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12070705-5afe919c.log
+    kernel: 5afe919c8cc7
+    note: EDGE cut c12070705-5afe919c
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -145,9 +145,9 @@ features:
     state: untested
   gpu:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12070303-89f94ba9.log
-    kernel: 89f94ba955c3
-    note: EDGE cut c12070303-89f94ba9
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12070705-5afe919c.log
+    kernel: 5afe919c8cc7
+    note: EDGE cut c12070705-5afe919c
     state: working
   hdmi-cec:
     aura: 1.0.0b19
@@ -326,9 +326,9 @@ features:
     state: untested
   s2idle:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12070303-89f94ba9.log
-    kernel: 89f94ba955c3
-    note: EDGE cut c12070303-89f94ba9
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12070705-5afe919c.log
+    kernel: 5afe919c8cc7
+    note: EDGE cut c12070705-5afe919c
     state: working
   scaler:
     aura: 1.0.0b19
@@ -483,7 +483,7 @@ features:
     state: working
   wifi:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12070303-89f94ba9.log
-    kernel: 89f94ba955c3
-    note: EDGE cut c12070303-89f94ba9
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12070705-5afe919c.log
+    kernel: 5afe919c8cc7
+    note: EDGE cut c12070705-5afe919c
     state: working
