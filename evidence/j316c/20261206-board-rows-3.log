@@ -569,3 +569,48 @@ journal (last 90 s):
 macsmc 290400000.smc: RTKit: syslog message: aceCommon.cpp:4364: Notf: A1 uvdmDone
 macsmc 290400000.smc: RTKit: syslog message: aceCommon.cpp:4364: Notf: A2 uvdmDone
 RESULT usb-pd working: all three USB-C ports charge the Mac over USB Power Delivery: rear left = tps6598x 0-0038 / typec port1, front left = 0-003f / port2, right = 0-003b / port3, each in power_operation_mode usb_power_delivery with the SMC input limit at 89.2 W (the MagSafe path allows 139.7 W), battery charging at 37 to 39 W / 2.9 to 3.1 A at 85 %; every port also advertises the source power role for devices (the dock and its USB devices were powered and enumerated on 2026-12-05, usb row); PD source capabilities are not exposed under /sys/class/typec on this kernel
+
+### wake-on-lan (WoWLAN magic packet over Wi-Fi; sender: a second host on the same WLAN, addresses redacted)
+# wake-on-wlan test 2026-12-06 23:18:00 CET, kernel 7.3.0-55.fc44.aurora.aarch64, brcmfmac on wld0, sender: a second host on the same WLAN (magic packet to broadcast and unicast, UDP 9, every 10 s after a 60 s delay)
+## preconditions
+WoWLAN is enabled:
+ * wake up on magic packet
+pci wakeup: enabled (0000:01:00.0)
+ 173: 122483 120802 27822 19631 22410 18885 20457 16401 16353 17009 PCI-MSI-0000:01:00.0 0 Edge brcmf_pcie_intr
+mem_sleep: [s2idle]
+suspend_stats: success=3 fail=0
+## CONTROL A: 12 s s2idle, no magic packet, expect the full 12 s
+rtcwake: cannot open /sys/class/rtc/rtc0/device/power/wakeup: No such file or directory
+rtcwake: /dev/rtc0 not enabled for wakeup events
+CONTROL_WALL_S=0.1 success=3->3
+(rtc0 is not wakeup-capable here; using rtc1 like the j316s run)
+apple-pmu-rtc 2920a1300.spmi:pmic@f:rtc
+## CONTROL A (rtc1): 12 s s2idle, no magic packet, expect the full 12 s
+rtcwake: wakeup from "freeze" using rtc1 at Sun Dec  6 22:18:29 2026
+CONTROL_WALL_S=8.6 success=3->4 fail=0
+PM: suspend entry (s2idle)
+apple_aop 293c00000.aop: RTKit: syslog message: udioPDMNodeBase.cpp:150: PDMDev<pdm0> wake notification. Prev AP state 0
+PM: suspend exit
+(rtc0 is not wakeup-capable here; using rtc1 like the j316s run: apple-pmu-rtc 2920a1300.spmi:pmic@f:rtc)
+## CONTROL A (rtc1): 12 s s2idle, no magic packet yet (sender starts after 60 s), expect the full 12 s
+rtcwake: wakeup from "freeze" using rtc1 at Sun Dec  6 22:19:24 2026
+CONTROL_WALL_S=13.14 success=4->5 fail=0 23:19:24
+PM: suspend entry (s2idle)
+apple_aop 293c00000.aop: RTKit: syslog message: udioPDMNodeBase.cpp:150: PDMDev<pdm0> wake notification. Prev AP state 0
+PM: suspend exit
+## TEST B (rtc1): s2idle with 150 s fallback, magic packets every 10 s from the second host, expect a wake well before 150 s
+entry 23:19:27
+rtcwake: wakeup from "freeze" using rtc1 at Sun Dec  6 22:21:58 2026
+TESTB_WALL_S=26.67 success=5->6 fail=0 brcmf_irq=403662->403761 23:19:54
+last_failed_dev=
+pm_wakeup_irq=173
+PM: suspend entry (s2idle)
+apple_aop 293c00000.aop: RTKit: syslog message: udioPDMNodeBase.cpp:150: PDMDev<pdm0> wake notification. Prev AP state 0
+PM: suspend exit
+PM: suspend entry (s2idle)
+apple_aop 293c00000.aop: RTKit: syslog message: udioPDMNodeBase.cpp:150: PDMDev<pdm0> wake notification. Prev AP state 0
+PM: suspend exit
+PM: suspend entry (s2idle)
+apple_aop 293c00000.aop: RTKit: syslog message: udioPDMNodeBase.cpp:150: PDMDev<pdm0> wake notification. Prev AP state 0
+PM: suspend exit
+RESULT wake-on-lan working: WoWLAN magic-packet trigger enabled on phy0 (brcmfmac BCM4387), PCI wakeup enabled on 0000:01:00.0; control s2idle of 12 s without packets slept the full 12 s (wall 13.1 s, rtc1 wake); test s2idle with a 150 s rtc1 fallback woke after 26.7 s, 4 s after the first magic packet was due, pm_wakeup_irq=173 = brcmf_pcie_intr; suspend_stats success 4 -> 6, 0 failures

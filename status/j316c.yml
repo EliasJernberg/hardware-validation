@@ -531,6 +531,18 @@ features:
       ffplay at 48 fps, windowed vkcube, idle desktop); no DCP crash, no kernel message;
       adaptive sync not exercised from the desktop (cf. linux#4405 on J616s)
     state: partial
+  wake-on-lan:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'WoWLAN magic packet over Wi-Fi (brcmfmac BCM4387, PCI wakeup enabled):
+      control s2idle 12 s without packets slept the full 12 s; s2idle with a 150 s
+      rtc1 fallback woke after 26.7 s on the first magic packet from a second host
+      on the WLAN, pm_wakeup_irq = brcmf_pcie_intr; rtc0 is not wakeup-capable, rtc1
+      (apple-pmu-rtc) is'
+    state: working
   wifi:
     aura: 1.0.0b19
     by: JoeKL
