@@ -565,14 +565,17 @@ features:
   video-enc:
     aura: 1.0.0b19
     by: MAC-J616S
-    date: '2026-12-06'
+    date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/linux/pull/4735#issuecomment-7455329522
     issue: https://github.com/aurora-silicon/linux/issues/4105
     kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
     note: 'H.264/HEVC encode works on published Edge f60af8d4 (8d5b413a). MCTF: stock
       exposes 0 nodes; with #4735 (T6040 layout qualified) boot 1be7bd2b registers
       the MCTF node and filters 30/30 1080p frames at 30.71 dB PSNR-Y vs clean (input
-      25.50), luma frames 2-29 identical to the Neo. Partial until #4735 ships.'
+      25.50), luma frames 2-29 identical to the Neo. Partial until #4735 ships. Fedora
+      #662 J700/J616s resource-overlay trials exercised GNOME Shell DMABuf and memfd
+      H.264 High on F45. Both decoded cleanly with monotonic PTS and DTS. Installed
+      RPM verification remains pending. https://github.com/aurora-silicon/fedora-aurora/pull/662'
     state: partial
   vrr:
     aura: 1.0.0b19
