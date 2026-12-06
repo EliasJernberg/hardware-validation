@@ -161,6 +161,16 @@ features:
     note: DP audio reaches the MSI (line-out capture); output named generically, not
       after the monitor (#4621, all DCP Macs)
     state: working
+  egpu:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-06'
+    evidence: evidence/j713/20261201-egpu-summary.txt
+    kernel: fleet85
+    note: 'RX 7900 XTX over TB4 on the default kernel 12-01: bind, KMS, 4 h soak,
+      s2idle PASS; GNOME heads fixed by 51.1 row; replug after MODE1 cycles reset
+      the Mac once'
+    state: partial
   ext-display:
     aura: 1.0.0b19
     by: RyanTheTide
