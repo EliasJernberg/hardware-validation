@@ -66,10 +66,10 @@ features:
     note: controller powered, 8 s scan sees 25 devices; pairing not exercised
     state: working
   boot:
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12062302-5b572f4c.log
-    kernel: 5b572f4c6a52
-    note: EDGE cut c12062302-5b572f4c
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-edge-c12070303-89f94ba9.log
+    kernel: 89f94ba955c3
+    note: EDGE cut c12070303-89f94ba9
     state: working
   cam-privacy-led:
     aura: dev-faaeed17ca24
@@ -152,10 +152,10 @@ features:
       both attempts.
     state: partial
   display:
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12062302-5b572f4c.log
-    kernel: 5b572f4c6a52
-    note: EDGE cut c12062302-5b572f4c
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-edge-c12070303-89f94ba9.log
+    kernel: 89f94ba955c3
+    note: EDGE cut c12070303-89f94ba9
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -193,10 +193,10 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12062302-5b572f4c.log
-    kernel: 5b572f4c6a52
-    note: EDGE cut c12062302-5b572f4c
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-edge-c12070303-89f94ba9.log
+    kernel: 89f94ba955c3
+    note: EDGE cut c12070303-89f94ba9
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
@@ -407,10 +407,10 @@ features:
       needs a modeset row across the rates'
     state: working
   s2idle:
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12062302-5b572f4c.log
-    kernel: 5b572f4c6a52
-    note: EDGE cut c12062302-5b572f4c
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-edge-c12070303-89f94ba9.log
+    kernel: 89f94ba955c3
+    note: EDGE cut c12070303-89f94ba9
     state: working
   scaler:
     aura: 1.0.0b19
@@ -603,10 +603,10 @@ features:
       on the same boot and association. Signed saved return verified.'
     state: working
   wifi:
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-edge-c12062302-5b572f4c.log
-    kernel: 5b572f4c6a52
-    note: EDGE cut c12062302-5b572f4c
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-edge-c12070303-89f94ba9.log
+    kernel: 89f94ba955c3
+    note: EDGE cut c12070303-89f94ba9
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

@@ -66,10 +66,10 @@ features:
       in fixture. Original bonds restored.
     state: working
   boot:
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12062302-5b572f4c.log
-    kernel: 5b572f4c6a52
-    note: EDGE cut c12062302-5b572f4c
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-edge-c12070303-89f94ba9.log
+    kernel: 89f94ba955c3
+    note: EDGE cut c12070303-89f94ba9
     state: working
   cam-privacy-led:
     aura: dev-faaeed17ca24
@@ -148,10 +148,10 @@ features:
       clean, same boot_id, Wi-Fi back, Enforcing, 0 failed units'
     state: working
   display:
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12062302-5b572f4c.log
-    kernel: 5b572f4c6a52
-    note: EDGE cut c12062302-5b572f4c
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-edge-c12070303-89f94ba9.log
+    kernel: 89f94ba955c3
+    note: EDGE cut c12070303-89f94ba9
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -184,10 +184,10 @@ features:
       #4475: native DP too, not tunnel-specific)'
     state: partial
   gpu:
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12062302-5b572f4c.log
-    kernel: 5b572f4c6a52
-    note: EDGE cut c12062302-5b572f4c
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-edge-c12070303-89f94ba9.log
+    kernel: 89f94ba955c3
+    note: EDGE cut c12070303-89f94ba9
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
@@ -355,10 +355,10 @@ features:
       power-off not exercised
     state: working
   s2idle:
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12062302-5b572f4c.log
-    kernel: 5b572f4c6a52
-    note: EDGE cut c12062302-5b572f4c
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-edge-c12070303-89f94ba9.log
+    kernel: 89f94ba955c3
+    note: EDGE cut c12070303-89f94ba9
     state: working
   scaler:
     aura: 1.0.0b19
@@ -499,10 +499,10 @@ features:
       node on T8132 (linux#4105)
     state: partial
   wifi:
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-edge-c12062302-5b572f4c.log
-    kernel: 5b572f4c6a52
-    note: EDGE cut c12062302-5b572f4c
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-edge-c12070303-89f94ba9.log
+    kernel: 89f94ba955c3
+    note: EDGE cut c12070303-89f94ba9
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
