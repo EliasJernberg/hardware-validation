@@ -1,0 +1,4 @@
+j700 MacBook Neo, kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+dmesg: [  608.293005] apple-isp 320000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
+camera stream: v4l2-ctl -d /dev/video0 --stream-mmap from 13:18:09 for 300 s (~28.5 fps)
+13:19: Ryan saw the green indicator top-right on the internal panel while streaming (photo kept privately); drawn as a large square, linux#4651
