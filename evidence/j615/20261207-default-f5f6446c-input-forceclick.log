@@ -1,0 +1,56 @@
+# J615 (MacBook Air 15" M3, T8122) input + Force Click Quick Look verification on promoted default f5f6446c0265
+# Signed Fedora 45 packages: nautilus-51.2-1.fc45.aurora1, aurora-platform-core-44-63.fc45, sushi-51.2-4.fc45
+# Date: 2026-12-07 (local traces: traces/boot/20261207-mac-j615-win1/{dnf-nautilus-upgrade,session-input-ports,force-click-row2}.log)
+Package                              Arch    Version               Repository        Size
+Upgrading:
+ aurora-platform                     noarch  0:44-63.fc45          aurora         2.1 KiB
+   replacing aurora-platform         noarch  0:44-58.fc45          aurora-image   2.1 KiB
+ aurora-platform-core                noarch  0:44-63.fc45          aurora        27.3 KiB
+   replacing aurora-platform-core    noarch  0:44-58.fc45          aurora-image  28.2 KiB
+ aurora-platform-selinux             noarch  0:44-63.fc45          aurora        10.2 KiB
+   replacing aurora-platform-selinux noarch  0:44-58.fc45          aurora-image  10.2 KiB
+ nautilus                            aarch64 0:51.2-1.fc45.aurora1 aurora        14.2 MiB
+   replacing nautilus                aarch64 0:51.1-2.fc45         updates       14.2 MiB
+ nautilus-extensions                 aarch64 0:51.2-1.fc45.aurora1 aurora       102.7 KiB
+   replacing nautilus-extensions     aarch64 0:51.1-2.fc45         updates      102.6 KiB
+
+Transaction Summary:
+ Upgrading:          5 packages
+ Replacing:          5 packages
+
+nautilus-51.2-1.fc45.aurora1.aarch64
+nautilus-extensions-51.2-1.fc45.aurora1.aarch64
+aurora-platform-core-44-63.fc45.noarch
+sushi-51.2-4.fc45.aarch64
+
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+nautilus-51.2-1.fc45.aurora1.aarch64
+nautilus-extensions-51.2-1.fc45.aurora1.aarch64
+aurora-platform-core-44-63.fc45.noarch
+sushi-51.2-4.fc45.aarch64
+/sys/module/hid_magicmouse/parameters/haptic_press:Y
+/sys/module/hid_magicmouse/parameters/haptic_deep_keycode:358
+=== 1. Plain click at 555,325 (must NOT call ShowFile) ===
+dbus_calls_after_plain=0
+=== 2. Force click at 555,325 (BTN_LEFT + KEY_INFO 358 held 1.2s) ===
+force click at 555,325: button down, KEY_INFO held 1.20 s, 1.61 s total
+dbus_calls_after_force1=1
+=== 3. Esc to close previewer ===
+=== 4. Force click at 725,325 (second item) ===
+force click at 725,325: button down, KEY_INFO held 1.20 s, 1.61 s total
+dbus_calls_after_force2=2
+=== Captured NautilusPreviewer2 D-Bus calls ===
+signal time=1796564485.280974 sender=org.freedesktop.DBus -> destination=:1.701 serial=4294967295 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.701"
+signal time=1796564485.281038 sender=org.freedesktop.DBus -> destination=:1.701 serial=4294967295 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.701"
+method call time=1796564491.511696 sender=:1.702 -> destination=:1.703 serial=191 path=/org/gnome/NautilusPreviewer; interface=org.gnome.NautilusPreviewer2; member=ShowFile
+   string "file:///home/user/.cache/fc-demo/a-note.txt"
+   string "wayland:=$vXKb=Rx4<YQ=>)m*bg$rPmtV,87Mm]"
+   boolean true
+   string "f41d7915-7be0-42a2-83e4-834bb0bed6b7_TIME0"
+method call time=1796564497.157315 sender=:1.702 -> destination=:1.703 serial=194 path=/org/gnome/NautilusPreviewer; interface=org.gnome.NautilusPreviewer2; member=ShowFile
+   string "file:///home/user/.cache/fc-demo/b-second.txt"
+   string "wayland:=$vXKb=Rx4<YQ=>)m*bg$rPmtV,87Mm]"
+   boolean true
+   string "14126cf9-0e44-4738-8357-72de4a51b5bc_TIME0"

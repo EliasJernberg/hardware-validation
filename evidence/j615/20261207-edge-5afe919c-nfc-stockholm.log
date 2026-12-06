@@ -1,0 +1,48 @@
+# J615 (MacBook Air 15" M3, T8122) Stockholm NFC verification on released EDGE aurora-edge-20261206-2000 (5afe919c8cc7) and aurora-edge-20261206-1200 (5b572f4c6a52)
+# Date: 2026-12-07 (local traces: traces/boot/20261207-mac-j615-win1/{boot-5afe-stockholm,boot-5b57-journal}.log)
+=== Released EDGE 7.3.0-5afe919c8cc7 (aura dev-fd476e2940db, boot -1) ===
+Dec 06 20:11:59 m3-mba kernel: Linux version 7.3.0-5afe919c8cc7-47676140564.1-aurora-edge (aurora@github) (clang version 22.1.6 (https://github.com/llvm/llvm-project fc4aad7b5db3fff421df9a9637605b9ca5667881), LLD 22.1.6 (https://github.com/llvm/llvm-project fc4aad7b5db3fff421df9a9637605b9ca5667881)) #1796576234 SMP PREEMPT_DYNAMIC Sun, 6 Dec 2026 11:57:14 -0500
+Dec 06 20:11:59 m3-mba kernel: DMI: SMBIOS 3.7.0 present.
+Dec 06 20:11:59 m3-mba kernel: DMI: Apple Inc. MacBook Air (15-inch, M3)/J615, BIOS aura dev-fd476e2940db / U-Boot 2026.07-g5c0d5fe1a222 07/01/2026
+Dec 06 20:11:59 m3-mba kernel: DMI: Memory slots populated: 1/1
+Dec 06 20:11:59 m3-mba kernel: /soc/dcp@31ac00000/typec-routes/route@0: Fixed dependency cycle(s) with /soc/spmi@2e4908000/usb-pd@c/connector
+Dec 06 20:11:59 m3-mba kernel: /soc/spmi@2e4908000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/dcp@31ac00000/typec-routes/route@0
+Dec 06 20:11:59 m3-mba kernel: /soc/cio@701ac0000: Fixed dependency cycle(s) with /soc/spmi@2e4908000/usb-pd@c/connector
+Dec 06 20:11:59 m3-mba kernel: /soc/spmi@2e4908000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/cio@701ac0000
+Dec 06 20:11:59 m3-mba kernel: /soc/usb@702280000: Fixed dependency cycle(s) with /soc/spmi@2e4908000/usb-pd@c/connector
+Dec 06 20:11:59 m3-mba kernel: /soc/phy@703000000: Fixed dependency cycle(s) with /soc/spmi@2e4908000/usb-pd@c/connector
+Dec 06 20:11:59 m3-mba kernel: /soc/spmi@2e4908000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/phy@703000000
+Dec 06 20:11:59 m3-mba kernel: /soc/spmi@2e4908000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/usb@702280000
+Dec 06 20:11:59 m3-mba kernel: /soc/dcp@31ac00000/typec-routes/route@1: Fixed dependency cycle(s) with /soc/spmi@2e4908000/usb-pd@a/connector
+Dec 06 20:11:59 m3-mba kernel: /soc/spmi@2e4908000/usb-pd@a/connector: Fixed dependency cycle(s) with /soc/dcp@31ac00000/typec-routes/route@1
+Dec 06 20:11:59 m3-mba kernel: /soc/cio@b01ac0000: Fixed dependency cycle(s) with /soc/spmi@2e4908000/usb-pd@a/connector
+Dec 06 20:11:59 m3-mba kernel: /soc/spmi@2e4908000/usb-pd@a/connector: Fixed dependency cycle(s) with /soc/cio@b01ac0000
+Dec 06 20:11:59 m3-mba kernel: /soc/usb@b02280000: Fixed dependency cycle(s) with /soc/spmi@2e4908000/usb-pd@a/connector
+Dec 06 20:11:59 m3-mba kernel: /soc/phy@b03000000: Fixed dependency cycle(s) with /soc/spmi@2e4908000/usb-pd@a/connector
+Dec 06 20:11:59 m3-mba kernel: /soc/spmi@2e4908000/usb-pd@a/connector: Fixed dependency cycle(s) with /soc/phy@b03000000
+Dec 06 20:11:59 m3-mba kernel: /soc/spmi@2e4908000/usb-pd@a/connector: Fixed dependency cycle(s) with /soc/usb@b02280000
+Dec 06 20:11:59 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: sleep data derived for this SoC, through full sleeps and wakes on this machine (apple,sleep-tested)
+Dec 06 20:11:59 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: deep sleep is the default: boot object resumes 0
+Dec 06 20:11:59 m3-mba kernel: platform 594010000.dma: Adding to iommu group 5
+Dec 06 20:11:59 m3-mba kernel: apple-pmu-rtc 2e4714000.spmi:pmic@e:rtc: registered as rtc1
+Dec 06 20:12:04 m3-mba kernel: apple-stockholm 4-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+=== spmi/stockholm/nfc kernel error count (boot -1) ===
+0
+
+=== Prior released EDGE 7.3.0-5b572f4c6a52 (aura dev-faaeed17ca24) ===
+=== Boot -3 (e8cc2150) kernel version + stockholm + piodma + sleep + dpaudio ===
+Dec 06 12:06:14 m3-mba kernel: Linux version 7.3.0-5b572f4c6a52-47637966662.1-aurora-edge (aurora@github) (clang version 22.1.6 (https://github.com/llvm/llvm-project fc4aad7b5db3fff421df9a9637605b9ca5667881), LLD 22.1.6 (https://github.com/llvm/llvm-project fc4aad7b5db3fff421df9a9637605b9ca5667881)) #1796552457 SMP PREEMPT_DYNAMIC Sun, 6 Dec 2026 05:20:57 -0500
+Dec 06 12:06:14 m3-mba kernel: DMI: Apple Inc. MacBook Air (15-inch, M3)/J615, BIOS aura dev-faaeed17ca24 / U-Boot 2026.07-g5c0d5fe1a222 07/01/2026
+Dec 06 12:06:14 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: sleep data derived for this SoC, through full sleeps and wakes on this machine (apple,sleep-tested)
+Dec 06 12:06:14 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: deep sleep is the default: boot object resumes 0
+Dec 06 12:06:14 m3-mba kernel: platform 594010000.dma: Adding to iommu group 5
+Dec 06 12:06:14 m3-mba kernel: apple-pmu-rtc 2e4714000.spmi:pmic@e:rtc: registered as rtc1
+Dec 06 12:06:15 m3-mba kernel: apple-sio 2a1c00000.dma-controller: RTKit: Initializing (protocol version 12)
+Dec 06 12:06:15 m3-mba kernel: apple-sio 2a1c00000.dma-controller: SIO protocol v10
+Dec 06 12:06:15 m3-mba kernel: platform 28ec00000.dcp:piodma: Adding to iommu group 20
+Dec 06 12:06:16 m3-mba kernel: platform 31ac00000.dcp:piodma: Adding to iommu group 22
+Dec 06 12:06:16 m3-mba kernel: apple-sio-aes-crypto 2a100c000.crypto: will run requests pump with realtime priority
+Dec 06 12:06:16 m3-mba kernel: apple-sio-aes-crypto 2a100c000.crypto: AES engine rev 5 ready (readiness 0x01023f80, 42-bit DMA, ECB/CBC/CTR, priority 150)
+Dec 06 12:06:19 m3-mba kernel: apple-stockholm 4-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+=== Boot -3 spmi/stockholm err count ===
+0

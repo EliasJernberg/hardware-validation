@@ -1,0 +1,28 @@
+# J615 (MacBook Air 15" M3, T8122) NVMe verification on promoted default f5f6446c0265 (contains linux#2989)
+# Date: 2026-12-07 (local trace: traces/boot/20261207-mac-j615-win1/nvme-row.log)
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge aura=1.0.0b19 ns=nvme0n1 model='APPLE SSD AP0256Z' fua=0 flush_interval=0 write_cache='write back'
+fdatasync: readback=256/256 block_bytes=4096 ops_per_second=165.7
+O_DSYNC: readback=256/256 block_bytes=4096 ops_per_second=166.6
+bulk_128MiB: write_mb_s=579.1 cold_read_mb_s=1243.3 sha256=b63a635ae44b2d9a MATCH
+fstrim: /: 123.8 GiB (132980674560 bytes) trimmed
+NVME_ROW_PASS
+[    0.566391] nvme-apple 30dcc0000.nvme: RTKit: syslog message: gc_search_bm.c:414: Finished rebuilding GC Search BM
+[    0.566392] nvme-apple 30dcc0000.nvme: RTKit: syslog message: cmd.c:7963: NVMe shutdown start seg->lba: 0, seg->size: 0
+[    0.566394] nvme-apple 30dcc0000.nvme: RTKit: syslog message: cmd.c:7991: seg->lba 0 saveCtx 1 took 372 ms - clog 14727797
+[    0.566719] nvme-apple 30dcc0000.nvme: RTKit: syslog message: pre_nand_eng.c:6158: enabled 1p0v 1, enabled prog-no-exec 1
+[    0.566721] nvme-apple 30dcc0000.nvme: RTKit: syslog message: pre_nand_eng.c:6158: enabled 1p0v 1, enabled prog-no-exec 1
+[    0.569668] nvme-apple 30dcc0000.nvme: RTKit: syslog message: cmd.c:6438:  boot mode normal
+[    0.570722] nvme nvme0: passthrough uses implicit buffer lengths
+[    0.572100]  nvme0n1: p1 p2 p3 p4 p5 p6 p7
+[    3.062889] EXT4-fs (nvme0n1p5): Supports (experimental) DIO atomic writes awu_min: 4096, awu_max: 4096
+[    3.068191] EXT4-fs (nvme0n1p5): mounted filesystem 98bd15b9-81f0-4021-9236-271da04ef92c r/w with ordered data mode. Quota mode: none.
+[    3.082358] EXT4-fs (nvme0n1p5): unmounting filesystem 98bd15b9-81f0-4021-9236-271da04ef92c.
+[    4.067485] BTRFS: device label AURORA_ROOT devid 1 transid 1890 /dev/nvme0n1p6 (259:6) scanned by mount (748)
+[    4.068289] BTRFS info (device nvme0n1p6): first mount of filesystem 8e752aa9-0c72-48b4-bbb6-19b39a3d9750
+[    4.068295] BTRFS info (device nvme0n1p6): using crc32c checksum algorithm
+[    4.071706] BTRFS info (device nvme0n1p6): enabling ssd optimizations
+[    4.071709] BTRFS info (device nvme0n1p6): turning on async discard
+[    4.071710] BTRFS info (device nvme0n1p6): enabling free space tree
+[    4.860979] BTRFS info (device nvme0n1p6 state M): use zstd compression, level 1
+[    5.852083] EXT4-fs (nvme0n1p5): Supports (experimental) DIO atomic writes awu_min: 4096, awu_max: 4096
+[    5.857712] EXT4-fs (nvme0n1p5): mounted filesystem 98bd15b9-81f0-4021-9236-271da04ef92c r/w with ordered data mode. Quota mode: none.
