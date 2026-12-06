@@ -259,13 +259,14 @@ features:
       and deliberate finger press remain untested. Two RTC s2idle cycles passed. https://github.com/aurora-silicon/linux/pull/4506#issuecomment-7438028228'
     state: working
   jpeg:
-    aura: 1.0.0b19
+    aura: dev-2cac96b1d4d7
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-media.log
-    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
-    note: Published Edge f60af8d4 boot 3e9aa055 decoded three cases on each JPEG engine,
-      6/6 within one pixel level and zero scoped JPEG/DART errors.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-fleet-76e60a8c-native.log
+    kernel: 7.3.0-76e60a8cca04-47617577596.1-aurora-edge
+    note: 'Fleet Cadence one-shot: both engines passed all six 4:2:0 and 4:2:2 pixel
+      comparisons within one level, no new JPEG/DART errors. Production-Aura published
+      Edge control retained in receipt.'
     state: working
   kbd-backlight:
     aura: 1.0.0b19
