@@ -25,30 +25,17 @@ features:
     state: working
   bench-gpu:
     aura: 1.0.0b19
+    by: RyanTheTide
     date: '2026-12-06'
-    evidence: https://browser.geekbench.com/v6/compute/7003649
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Stub 27.2. Stock Fedora 45 with signed Mesa 1:26.3.0-39.fc45.aurora (d1c183b2c3),
-      installed from Fedora Testing. Geekbench 6.7.1 Vulkan and Rusticl OpenCL both
-      completed 8/8 on Apple M2 G14G B0. OpenCL https://browser.geekbench.com/v6/compute/7003640
-      and both GPU smoke kernels passed, 2097152 values across 8 runs. Render overlap
-      remains a separate performance issue: https://github.com/aurora-silicon/linux/issues/4390.
-      Guarded comparison control d0684a0604a0 with its own DTB and saved command line:
-      16/16 verified gpubench CRCs, zero GPU faults or AVCs. Triangle depth 4 on CPU
-      4 submit CPU 20.1 / 24.7 µs, GPU gap 219.2 / 234.2 µs. Matched perf shows 44.24%
-      in SUBMIT and 7.27% in VM status checks. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7432849964
-      Fragment driver 3de706a2bb5f, same signed Image and default command line: 1080p
-      geometry 1.64× faster, inter-render gap 307.6/308.0 to 47.8/40.2 µs. 720p fill
-      1.57× with 227 µs of overlap. https://github.com/aurora-silicon/linux/pull/4399#issuecomment-7435541917
-      Submit driver 1dfc2777a114 enabled the verified VM-status mirror. Triangle submit
-      CPU median 22.396 to 21.584 µs (−3.6%), GET_PARAMS 14,736 over 11,841 submits
-      to four over 13,428, all four at setup. https://github.com/aurora-silicon/linux/pull/4391#issuecomment-7435582267
-      Each candidate passed 16/16 CRCs and 69/24 selected CTS with zero failures,
-      zero GPU faults or AVCs and a verified saved boot return. J473 native Metal
-      comparison awaits the attended native slot. Exact reviewed #4399 forward head
-      9ffffcacc674 on firmware 27.2 and Aura b19 passed 16/16 Borealis render CRCs
-      with both fragment capabilities and the VM-status mirror present, zero GPU faults,
-      and a verified saved return. https://github.com/aurora-silicon/linux/pull/4399#issuecomment-7440932936'
+    evidence: https://browser.geekbench.com/v6/compute/7006139
+    kernel: f5f6446c0265
+    note: 'GB 6.7.1 Vulkan on saved EDGE f5f6446c0265, Mesa overlays (nothing installed),
+      2026-12-06: aurora-wip 3537e239 42,112 / 40,068 (7006144, 7006147) -> mesa#1861
+      head 787942078a27 46,808 / 43,670 (7006139, 7006151); Face Detection 10.9k/11.3k
+      -> 20.7k/17.9k, Background Blur 14.7k/10.6k -> 18.5k/15.0k; 225 compute CTS
+      221/0/4, 0 GPU faults. No same-Mac Metal reference yet (J473 macOS 27.2 HV guest
+      resets, aura#684); J413 (8-core G14G) Metal 42,081. traces/gpu/20261206-agx2-gb6
+      (M2-BEAT-METAL).'
     state: working
   bluetooth:
     aura: 1.0.0b19
