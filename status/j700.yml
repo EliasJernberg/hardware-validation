@@ -405,6 +405,15 @@ features:
       DMA-buffer path processed 30/30 frames with zero blank outputs, timestamp copy
       and no unsafe DART entries; saved boot restored. https://github.com/aurora-silicon/linux/pull/4508#issuecomment-7438166866'
     state: working
+  wake-on-lan:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-sleep-wowlan.log
+    kernel: f5f6446c0265
+    note: WoWLAN magic packet woke the Neo from deep sleep in <1 s (SMC wake record
+      wifibt); left disabled by default
+    state: working
   wifi:
     aura: 1.0.0b19
     date: '2026-12-05'
