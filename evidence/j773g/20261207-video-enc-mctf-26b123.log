@@ -1,0 +1,66 @@
+# j773g video-enc: H.264/HEVC encode + AVE MCTF (26B123 layout, linux#4954 merged at 9deaf9378692)
+# Exact-head b8aefef5204bdd51d329ba309b50978f076e68eb full kernel + DTB + modules on J773g (M4 Mac mini, T8132)
+# Guarded kboot via m5-linux with matching 1.5 MiB initramfs, RuntimeWatchdogUSec=1min; restored to stock 7.3.0-j773g-w4248
+# PR qualification receipt: https://github.com/aurora-silicon/linux/pull/4954#issuecomment-7466863722
+
+host=j773g model=Mac16,10 compat=apple,j773g apple,t8132 apple,arm-platform
+stage2=1.0.0b19 fw=27.2 (mBoot-20457.41.3)
+
+== Stock control (7.3.0-j773g-w4248, boot_id=83d7317e-2e39-42a1-b830-226fce8ecd5d)
+apple-ave 421100000.video-encoder: firmware build 26B123 (TEXT 0x154000 CRC 99fc929a, DATA 0x12c000)
+CONTROL_MCTF_NODES=0 (Apple AVE video encoder only at /dev/video15)
+
+== Patched exact-head boot (7.3.0-j773g-w4248-j773g-pr4954, boot_id=f4dc412a-148f-4bcd-a23c-db15fcdaf32a, head=b8aefef5204bdd51d329ba309b50978f076e68eb)
+[    0.026705] iommu: Default domain type: Translated
+[    0.106250] platform 505000000.scaler: Adding to iommu group 7
+[    0.109429] platform 421100000.video-encoder: Adding to iommu group 10
+[    2.517631] apple-scaler 505000000.scaler: MSR hardware-version 20, id 0x10e0037, stale status 0x0
+[    2.522215] apple-ave 421100000.video-encoder: firmware build 26B123 (TEXT 0x154000 CRC 99fc929a, DATA 0x12c000)
+[    2.543221] apple-ave 421100000.video-encoder: MCTF filter at video19
+PATCHED_MCTF_NODES=1
+Apple AVE video encoder (platform:421100000.video-encode): /dev/video18, /dev/video19
+Apple scaler/CSC (platform:505000000.scaler): /dev/video17
+
+== Live AVE video encode (h264_v4l2m2m + hevc_v4l2m2m, 1920x1080 60f NV12)
+H.264: 1002 KiB, codec_name=h264, 1920x1080, nb_read_frames=60, H264_DECODE_OK
+HEVC:  1000 KiB, codec_name=hevc, 1920x1080, nb_read_frames=60, HEVC_DECODE_OK
+
+== Live AVE MCTF (30x 1920x1080 NV12, sigma=8.0 noisy synthetic scene via AL8V DMABUF)
+RUN default:
+  30 frames in 0.40 s (75.8 fps); latency median 13.86 ms, p90 16.18 ms, max 22.83 ms
+  static-region frame-to-frame luma diff sd (frames 6..): input 11.31 output 5.01 (output/input 0.44)
+  timestamps copied: yes; blank outputs: 0; outputs identical to input in the region: 1
+  sha256: a3f5d064853eff50dd72d4e7806a00d8ab6872161f0eccd55d4d8d452f73971b
+RUN default2 (repeatability):
+  30 frames in 0.45 s (67.4 fps); latency median 14.67 ms, p90 22.16 ms, max 39.59 ms
+  static-region frame-to-frame luma diff sd (frames 6..): input 11.31 output 5.01 (output/input 0.44)
+  timestamps copied: yes; blank outputs: 0; outputs identical to input in the region: 1
+  sha256: a3f5d064853eff50dd72d4e7806a00d8ab6872161f0eccd55d4d8d452f73971b (BYTE-IDENTICAL)
+RUN l31 (passthrough):
+  30 frames in 0.45 s (66.0 fps); latency median 15.05 ms, p90 21.16 ms, max 37.76 ms
+  static-region frame-to-frame luma diff sd (frames 6..): input 11.31 output 11.31 (output/input 1.00)
+  timestamps copied: yes; blank outputs: 0; outputs identical to input in the region: 1
+  sha256: 5d1bf7299a3c0af981241040bb650d63c2d8b681dfd1e288ce257b9aad47d1ad
+
+== PSNR-Y [2..29] via ffmpeg
+input_vs_clean:   31.37 dB (min 31.36, max 31.38)
+default_vs_clean: 38.25 dB (min 38.08, max 38.41, +6.88 dB denoising gain)
+default_vs_input: 34.18 dB (min 34.06, max 34.29)
+l31_vs_input:     79.59 dB (min 78.81, max 80.55)
+l31_vs_clean:     31.37 dB (min 31.36, max 31.38)
+
+== Real SoC-off deep sleep (rtcwake -d rtc1 -m mem -s 8) + post-wake verification
+[  110.528716] PM: suspend entry (deep)
+[  110.969478] apple-sleep 380700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+[  117.553520] PM: suspend exit
+POST suspend_stats=1/0
+POST MCTF:
+  30 frames in 0.32 s (93.3 fps); latency median 10.38 ms, p90 15.33 ms, max 26.61 ms
+  static-region frame-to-frame luma diff sd (frames 6..): input 11.31 output 5.01 (output/input 0.44)
+  sha256: a3f5d064853eff50dd72d4e7806a00d8ab6872161f0eccd55d4d8d452f73971b (BYTE-IDENTICAL to pre-sleep)
+POST H.264: POST_H264_OK (540034 B)
+POST HEVC:  POST_HEVC_OK (536300 B)
+
+== Kernel fault check & restore
+SCOPED_WARN_ERR=0 (0 AVE, MCTF, scaler, DART, or IOMMU faults/warnings)
+RESTORED_UNAME=7.3.0-j773g-w4248 (boot_id=8cc5da85-ab51-48b6-b994-74d8db883d2d)
