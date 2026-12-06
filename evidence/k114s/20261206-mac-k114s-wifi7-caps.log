@@ -1,0 +1,9 @@
+K114s Wi-Fi 7 capability check, 2026-12-06 (MAC-K114S)
+kernel 7.3.0-f5f6446c0265 (saved) and EDGE 7.3.0-758681358af7, aura 1.0.0b19, firmware channel list 2.4 GHz 13 / 5 GHz 22 / 6 GHz 32
+iw phy (EDGE 758681358af7 trial): no 'EHT' Iftypes/MAC/PHY lines, no 320 MHz, no MLO
+driver capability reply (debugfs system_caps, 570 bytes, read once at radio start before any country is set), decoded with the driver's own TLV walk:
+size=570
+@454: tag 191 length 14 element 191 len 12 bf0c76f0b113faff0000faff0020
+HE element: yes
+EHT element: NO (firmware did not report one)
+=> the firmware reports HE but no EHT capabilities element at radio start; the driver (linux#4282 EHT path) correctly registers no EHT. Next: re-read after country set (diagnostic kernel queued).
