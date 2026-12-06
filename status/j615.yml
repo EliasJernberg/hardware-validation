@@ -191,13 +191,13 @@ features:
     state: partial
   headphones:
     aura: 1.0.0b19
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-headphones-replug.log
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/661#issuecomment-7465087065
     issue: https://github.com/aurora-silicon/asahi-audio/issues/53
     kernel: f5f6446c0265
-    note: 'jack playback works; only the first plug after login switches the output:
-      the jack-switch unplug hook crashes (root cause proven silently); fix fedora-aurora#661
-      (aurora-audio 4.1-23), re-plug row owed (hands)'
+    note: jack playback works; replug unplug-hook crash fixed & merged in fedora-aurora#661
+      (cf9bf7d1b76d, aurora-audio 4.1-23 installed-RPM silent row PASS on J615 + J700);
+      physical re-plug row queued once published (hands)
     state: partial
   headphones-hiz:
     by: RyanTheTide
