@@ -9,3 +9,16 @@ features:
       kernel warnings and a stable typec_displayport reference count. Concurrent bind
       and alternate-mode activation and post-s2idle display are outside this row.
     state: partial
+  s2idle:
+    by: Ante042
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/pull/4236#issuecomment-7460258078
+    kernel: 6f12bbf00865
+    note: 'Author reports six of six alarm wakes across two fresh boots, zero WARN/BUG,
+      with HDMI and DP displays connected. This is a combined boot; the Close-in-flight
+      path was not confirmed. A separate #4528/#4529 combined build also woke six
+      of six times over two boots, with RTKit 13/13, zero WARN/BUG, and three Bluetooth
+      command timeouts on one wake. That build exercised no wakeup holder or new RTKit
+      caller. Receipts: https://github.com/aurora-silicon/linux/pull/4528#issuecomment-7460258820
+      and https://github.com/aurora-silicon/linux/pull/4529#issuecomment-7460259541'
+    state: working
