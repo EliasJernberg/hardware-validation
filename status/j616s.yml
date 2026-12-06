@@ -324,13 +324,13 @@ features:
     aura: 1.0.0b19
     by: MAC-J616S
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/aura/issues/684#issuecomment-7453525427
-    issue: https://github.com/aurora-silicon/aura/issues/684
+    evidence: https://github.com/aurora-silicon/aura/issues/684#issuecomment-7453731870
     kernel: f5f6446c0265
-    note: Stub 26.6.2. Linux selected existing Macintosh HD for a one-shot. KIS macOS
-      27.0 26A428 HV guest hht1 reached SSH at 18:06 with guest Aura 9896bb7a. Signed
-      Linux return and saved selector readback are pending.
-    state: partial
+    note: Stub 26.6.2. Linux selected existing Macintosh HD for one boot. KIS macOS
+      27.0 26A428 guest reached the desktop on Aura 9896bb7a, then returned to signed
+      f5f6446c. Default and effective next selection both reported Aurora, Enforcing,
+      zero failed units.
+    state: working
   perf-pmu:
     aura: 1.0.0b19
     by: RyanTheTide
