@@ -518,13 +518,17 @@ features:
     state: working
   wake-on-lan:
     aura: 1.0.0b19
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/41a374c1bac4012a3cbfb65c590e36eedbc2ae44/evidence/j615/20261207-wake-on-lan.log
+    by: MAC-J615
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-wowlan-deep.log
     issue: https://github.com/aurora-silicon/linux/issues/4653
-    kernel: f5f6446c0265
-    note: 'WoWLAN magic packet wakes from s2idle (brcmf_pcie_intr); default deep sleeps
-      without WoWLAN (brcmfmac: wakes only from suspend-to-idle), RTC woke it'
-    state: partial
+    kernel: 0ea1e27c412a
+    note: 'Magic packet wakes from default deep sleep (mem_sleep=[deep]) through the
+      SMC wake relay (linux#5027, merged 2df7eabc6c87): 2/2 UDP:9 wakes in ~1 s (~27-28
+      s before 45 s RTC alarm) via SMC.OutboxNotEmpty (MBSW wifibt) plus RTC-only
+      control; BCM4388 Wi-Fi firmware kept (hot resume, zero reload), hci_bcm4377
+      bootstage 2 RTI 2. Also wakes from s2idle.'
+    state: working
   wifi:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-edge-c12080044-84734bd0.log
