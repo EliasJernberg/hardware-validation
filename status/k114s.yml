@@ -84,6 +84,16 @@ features:
       90/90 NV12 camera frames, correct indicator plane lifecycle and zero failed
       units.
     state: working
+  capture-privacy-overlay:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7485752536
+    issue: https://github.com/aurora-silicon/linux/pull/5014
+    kernel: f5f6446c0265
+    note: Fedora 44 a1f4ae577b05; installed PROLED preview, live camera/raw PASS,
+      HQAI absent in the active graph and aperture calibration pending
+    state: partial
   center-stage:
     aura: 1.0.0b19
     by: CAMLED-ALL
