@@ -183,15 +183,18 @@ features:
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
-    by: RyanTheTide
+    by: MAC-J615
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-night-r2.log
-    issue: https://github.com/aurora-silicon/mesa/issues/1652
-    kernel: f5f6446c0265
-    note: 'Saved EDGE f5f6446c0265 + signed Mesa 26.3.0-39 (d1c183b2c3): exposes AS/ray_query/ray_tracing_pipeline;
-      gpubench rt.rays coherent medium 5/5 valid median 456.9 Mray/s (814.8 Mray/s
-      gpu, 2179 submits, 0 GPU faults); VK_EXT_mesh_shader absent'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-edge-84734bd0-rt-mesh.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE aurora-edge-20261207-1400 (84734bd09c79, stock J615 DTB)
+      + Borealis Mesa d963f841 (includes mesa#1877 + #1997; tracked in merged fedora-aurora#663):
+      VK_KHR_acceleration_structure, VK_KHR_ray_query, VK_KHR_ray_tracing_pipeline,
+      and VK_EXT_mesh_shader (1024 inv) all exposed; dEQP-VK.mesh_shader.ext.smoke.*
+      61/67 PASS (0 fail, 6 NotSupported), ray_query.builtin.flow.* 24/24 PASS, ray_tracing_pipeline.trace_rays_cmds.*
+      30/30 PASS, rqlane 6/6 bad=0, rt.rays coherent/incoherent rc=0, mesh_wg_probe
+      70/70 PASS (peak 128), 0 GPU errors.'
+    state: working
   hdcp:
     aura: 1.0.0b19
     by: HDCP-RELAND
