@@ -208,13 +208,13 @@ features:
     state: partial
   headphones:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-headphones.log
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/661#issuecomment-7465087065
     issue: https://github.com/aurora-silicon/alsa-ucm-conf-asahi/issues/42
     kernel: f5f6446c0265
-    note: correct L/R once the Jack DAC is raised; headset dialog + DAC muted at 0
-      % = regression vs the 11-27 pass (#42)
+    note: correct L/R once Jack DAC is raised; UCM Speaker Playback Mux=Secondary
+      fix (alsa-ucm-conf-asahi#43) merged in all 4 distros (fedora#661/alarm#592/debian#64/nixos#468);
+      physical re-plug row queued once published (hands)
     state: partial
   headphones-hiz:
     by: RyanTheTide
