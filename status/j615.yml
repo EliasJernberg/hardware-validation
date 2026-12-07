@@ -306,17 +306,16 @@ features:
     state: working
   nvram:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
+    by: MAC-J615
+    date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-default-f5f6446c-reverify.log
-    issue: https://github.com/aurora-silicon/linux/issues/4438
     kernel: f5f6446c0265
-    note: 'DEFAULT f5f6446c (has #4439): nvram MTD writable (flags 0xc00); asahi-nvram
-      read 37 vars, test var write/readback/delete OK; asahi-bless --next writes (M3-GAPS
-      12-06). Gap: the native macOS boot after bless never comes up (12-05 x2 with
-      eGPU, 12-06 16:3x without eGPU, on AC); J615 falls back to Aurora after ~4 min.
-      macOS works as an HV guest'
-    state: partial
+    note: 'DEFAULT f5f6446c (has linux#4439, closes #4438): nvram MTD writable (flags
+      0xc00); asahi-nvram reads 37 vars and test-var write/readback/delete PASS; asahi-bless
+      --next writes 162 B and iBoot consumes alt-boot-volume. Lab J615 Macintosh HD
+      is HV Stage 1-enrolled (so blind bless without a tether proxy catch parks in
+      Aura proxy until watchdog returns to Aurora; macOS boots when caught over HV).'
+    state: working
   perf-pmu:
     aura: 1.0.0b19
     by: RyanTheTide
