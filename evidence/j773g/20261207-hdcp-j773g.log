@@ -1,0 +1,51 @@
+=== J773g HDCP 2.2 Live Verification (linux@main 3c1d69075ca9) ===
+Mon Dec  7 19:16:12 UTC 2026
+Linux alarm 7.3.0-j773g-hv+ #4 SMP PREEMPT_DYNAMIC Mon Dec  7 14:03:43 EST 2026 aarch64 GNU/Linux
+988a31cf-bc70-4b75-90ca-6d1db6d1c2a5
+--- systemd failed units ---
+--- DRM connectors ---
+card1-DP-1: status=disconnected enabled=disabled dpms=On
+card1-DP-2: status=disconnected enabled=disabled dpms=On
+card1-DP-3: status=connected enabled=enabled dpms=On
+card1-HDMI-A-1: status=disconnected enabled=disabled dpms=On
+--- HDCP + SEP + DCP dmesg ---
+[    0.054666] apple-sleep 380700000.sleep-controller: deep sleep is the default: boot object resumes 0
+[    4.213172] apple-dcp 286e00000.dcp: HDCP: transmitter on SEP channel 7
+[    4.214042] apple-dcp 48ae00000.dcp: HDCP: transmitter on SEP channel 9
+[    4.230839] apple-dcp 286e00000.dcp: HDCP: started the DP device endpoint 0x27
+[    4.232321] apple-dcp 48ae00000.dcp: HDCP: started the DP device endpoint 0x27
+[    4.233408] apple-dcp 286e00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+[    4.237057] apple-dcp 48ae00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+[    5.471820] apple-dcp 48ae00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 5
+[    5.472694] apple-dcp 48ae00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 7
+[   11.432842] apple_sep 3aa600000.sep: ready in 3117 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[   38.848262] apple-dcp 48ae00000.dcp: HDCP: encrypted, type 0
+[  111.425862] apple-sleep 380700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+[  119.253433] apple-dcp 48ae00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 9
+[  119.254057] apple-dcp 48ae00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 11
+[  124.432240] apple-dcp 48ae00000.dcp: HDCP: encrypted, type 1
+[  506.925933] apple-dcp 48ae00000.dcp: HDCP: HDCP 1.x session announced, declined
+[  506.927560] apple-dcp 48ae00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 13
+[  506.928079] apple-dcp 48ae00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 15
+[  508.896244] apple-dcp 48ae00000.dcp: HDCP: encrypted, type 0
+[  511.886442] apple-dcp 48ae00000.dcp: HDCP: HDCP 1.x session announced, declined
+[  511.888058] apple-dcp 48ae00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 17
+[  511.888582] apple-dcp 48ae00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 19
+[  513.856243] apple-dcp 48ae00000.dcp: HDCP: encrypted, type 1
+[  516.835743] apple-dcp 48ae00000.dcp: HDCP: HDCP 1.x session announced, declined
+[  516.837397] apple-dcp 48ae00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 21
+[  516.837913] apple-dcp 48ae00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 23
+[  518.816237] apple-dcp 48ae00000.dcp: HDCP: encrypted, type 0
+--- SEP diag ---
+profile=T8132/J713/J715
+protocol=variant5
+attach=attached
+hwrng=registered
+trusted=ready
+xart=enabled
+endpoints=12
+endpoint_names=cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac
+sleeps=1
+--- suspend_stats ---
+/sys/power/suspend_stats/success:1
+/sys/power/suspend_stats/fail:0
