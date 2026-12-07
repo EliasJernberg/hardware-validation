@@ -333,12 +333,9 @@ features:
     state: working
   sep:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: apple_sep bound, hwrng=apple-sep (64 B reads, 257/256 byte values in 4 KiB),
-      trusted key (source applesep) sealed a 226 B blob in a session keyring
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/pull/4928#issuecomment-7469364442
+    kernel: 34d14f5b2b2d
     state: working
   smc:
     aura: 1.0.0b19
