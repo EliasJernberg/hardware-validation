@@ -1,0 +1,64 @@
+HOST=m3-mba KERNEL=7.3.0-f5f6446c0265-47515862135.1-aurora-edge DATE=2026-12-07T04:50:37+00:00
+Enforcing
+ffmpeg-free-9.0.2-4.fc45.aurora2.aarch64
+libavcodec-free-9.0.2-4.fc45.aurora2.aarch64
+gstreamer1-plugins-good-1.28.9-1.fc45.aurora1.aarch64
+=== V4L2 devices ===
+video0: apple-isp
+video10: apple-jpeg
+video11: apple-jpeg-dec
+video12: apple-jpeg
+video13: apple-jpeg-dec
+video14: avd
+video15: apple-scaler
+video16: apple-ave
+video17: apple-prores
+video18: apple-prores-decode
+=== AVE H.264 / HEVC encode sweep (ffmpeg + gst) ===
+=== ProRes encode sweep (ffmpeg + gst) ===
+=== ProRes hardware decode (gst v4l2proresdec) ===
+v4l2proresdec_decode=PASS
+=== dmesg delta (faults/errors) ===
+[ 1438.278581] apple-ave 315100000.video-encoder: DART0 before start: lock 0x0, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1438.278590] apple-ave 315100000.video-encoder: DART1 before start: lock 0x2, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1438.281056] apple-ave 315100000.video-encoder: DART0 after start: lock 0x0, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1438.281062] apple-ave 315100000.video-encoder: DART1 after start: lock 0x2, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1438.646721] apple-ave 315100000.video-encoder: DART0 before start: lock 0x0, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1438.646743] apple-ave 315100000.video-encoder: DART1 before start: lock 0x2, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1438.649228] apple-ave 315100000.video-encoder: DART0 after start: lock 0x0, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1438.649247] apple-ave 315100000.video-encoder: DART1 after start: lock 0x2, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1438.965748] apple-ave 315100000.video-encoder: DART0 before start: lock 0x0, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1438.965759] apple-ave 315100000.video-encoder: DART1 before start: lock 0x2, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1438.968199] apple-ave 315100000.video-encoder: DART0 after start: lock 0x0, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1438.968209] apple-ave 315100000.video-encoder: DART1 after start: lock 0x2, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1439.194821] apple-ave 315100000.video-encoder: DART0 before start: lock 0x0, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1439.194832] apple-ave 315100000.video-encoder: DART1 before start: lock 0x2, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1439.197293] apple-ave 315100000.video-encoder: DART0 after start: lock 0x0, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1439.197301] apple-ave 315100000.video-encoder: DART1 after start: lock 0x2, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1439.535564] apple-ave 315100000.video-encoder: DART0 before start: lock 0x0, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1439.535577] apple-ave 315100000.video-encoder: DART1 before start: lock 0x2, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1439.538023] apple-ave 315100000.video-encoder: DART0 after start: lock 0x0, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1439.538032] apple-ave 315100000.video-encoder: DART1 after start: lock 0x2, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1439.777137] apple-ave 315100000.video-encoder: DART0 before start: lock 0x0, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1439.777148] apple-ave 315100000.video-encoder: DART1 before start: lock 0x2, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1439.779623] apple-ave 315100000.video-encoder: DART0 after start: lock 0x0, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+[ 1439.779632] apple-ave 315100000.video-encoder: DART1 after start: lock 0x2, 16 streams, 1 live, 0 unsafe: 0:9/10010fb1
+total 17M
+-rw-r--r--. 1 root root 530K Dec  7 04:50 ff-h264-1080.mp4
+-rw-r--r--. 1 root root 521K Dec  7 04:50 ff-hevc-1080.mp4
+-rw-r--r--. 1 root root  11M Dec  7 04:50 ff-prores-hq-1080.mov
+-rw-r--r--. 1 root root 505K Dec  7 04:50 gst-h264-1080.mp4
+-rw-r--r--. 1 root root 297K Dec  7 04:50 gst-h264-4k.mp4
+-rw-r--r--. 1 root root 607K Dec  7 04:50 gst-hevc-1080.mp4
+-rw-r--r--. 1 root root 409K Dec  7 04:50 gst-hevc-4k.mp4
+-rw-r--r--. 1 root root 2.9M Dec  7 04:50 gst-prores-1080.mov
+HEALTH: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge Enforcing failed=0
+=== Buildbox full ffmpeg/ffprobe verification ===
+ff-h264-1080.mp4: bytes=542068 meta=[h264,Main,1920,1080,yuv420p,30] decode_errors=0
+ff-hevc-1080.mp4: bytes=533022 meta=[hevc,Main,1920,1080,yuv420p,30] decode_errors=0
+gst-h264-1080.mp4: bytes=516818 meta=[h264,Baseline,1920,1080,yuv420p,30] decode_errors=0
+gst-h264-4k.mp4: bytes=303937 meta=[h264,Baseline,3840,2160,yuv420p,15] decode_errors=0
+gst-hevc-1080.mp4: bytes=621047 meta=[hevc,Main,1920,1080,yuv420p,30] decode_errors=2
+gst-hevc-4k.mp4: bytes=418317 meta=[hevc,Main,3840,2160,yuv420p,15] decode_errors=2
+ff-prores-hq-1080.mov: bytes=11530696 meta=[prores,HQ,1920,1080,yuv422p10le,30] decode_errors=0
+gst-prores-1080.mov: bytes=2955982 meta=[prores,Proxy,1920,1080,yuv422p10le,30] decode_errors=0
