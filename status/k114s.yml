@@ -144,19 +144,18 @@ features:
       default predates #4440 and gets it at the next EDGE promotion.'
     state: working
   deep-sleep:
-    aura: 1.0.0b19
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/2cc9e0665e5151852f1603c959e5563f3e75eba3/evidence/k114s/20261207-deepsleep-all-combo4-hdmi.log
-    issue: https://github.com/aurora-silicon/linux/issues/4968
-    kernel: a3512ad64644
-    note: 'Stub 27.2. Saved default has no T6050 sleep description (linux#4708 open,
-      head 1c426ac8 with the &hpm0 fix). combo4 a3512ad64644 (has linux#4904) + #4708
-      DTB: deep refused cleanly 0/4 (no reset) because a TV on the HDMI port is never
-      released for the sleep (ext 0 ''a DPTX port still connected'' -16, linux#4968);
-      the USB-C display on ext 1 is released correctly. linux#4904''s own row: 6/6
-      deep with HDMI unplugged (RTC/lid/keyboard/trackpad). Green needs #4708 merged
-      + #4968 fixed.'
-    state: broken
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f6dc1e7394e6186d5bb71e42e01306f9b039eaa3/evidence/k114s/20261208-deep-sleep-edge-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Published EDGE aurora-edge-20261207-1400 (84734bd0, carries #4708 + #4970
+      + #4904): 5/5 PMU-RTC (rtc1) deep cycles PASS in one boot with 4K TV physically
+      attached on HDMI-A-1 (1x20 s + 3x20 s + 1x120 s; boot object resumes 0 -> 1
+      -> 2 -> 3 -> 4 -> 5, wake latency 2.31-2.32 s, boot_id same). HDMI-A-1 tears
+      down cleanly for sleep and reconnects after every wake (3840x2160@60, 52 modes,
+      VRR/HDR intact, ~7.7-8.2 s); Wi-Fi back (ping 3.5-74 ms), 0 oops/panic, SELinux
+      Enforcing.'
+    state: working
   display:
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-edge-c12061358-75868135.log
