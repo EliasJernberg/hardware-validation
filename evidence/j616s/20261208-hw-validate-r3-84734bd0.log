@@ -1,0 +1,199 @@
+=== META ===
+BOARD=j616s model=Apple MacBook Pro (16-inch, M4 Pro) kernel=7.3.0-84734bd09c79-47817180667.1-aurora-edge stage2=dev-13ecd872706b osfw=26.6.2 sysfw=27.2 boot=cb49c9f7-8213-4ea1-8c79-6f78c79f4a3e date=2026-12-07T16:06:27Z user=user
+SELINUX=Enforcing FAILED_PRE=0 NEXT=next_entry=
+=== SUBSYSTEM:DISPLAY ===
+dcp_bad_warnings=0
+apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4238: IOMFB LACS_ERROR: DCP took too long to respond to LAS stats
+apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4238: IOMFB LACS_ERROR: DCP took too long to respond to LAS stats
+apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4940: Quiescing callback
+apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:6693: [set_lts_buffer] buffer 0x10001d38000 Add_lo = 0x1d38000, Add_hi = 0x100, size 0x2900 stride 0x100
+apple-dcp 402e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:257: IOMFB: load BLM M3 IMem : size 0x8598
+apple-dcp 402e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:257: IOMFB: load BLM M3 DMem : size 0x9088
+apple-dcp 402e00000.dcp: RTKit: syslog message: MMailboxHandler.cpp:215: pcc firmware: MailBox Printf is enabled in BLM Pipe Line Init
+apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21103: handle_stage1_enable blm_en 1 ltm_en 0
+apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21103: handle_stage1_enable blm_en 1 ltm_en 1
+apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4940: Quiescing callback
+apple-dcp 402e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:6693: [set_lts_buffer] buffer 0x10001d38000 Add_lo = 0x1d38000, Add_hi = 0x100, size 0x2900 stride 0x100
+apple-dcp 402e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:257: IOMFB: load BLM M3 IMem : size 0x8598
+apple-dcp 402e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:257: IOMFB: load BLM M3 DMem : size 0x9088
+apple-dcp 402e00000.dcp: RTKit: syslog message: MMailboxHandler.cpp:215: pcc firmware: MailBox Printf is enabled in BLM Pipe Line Init
+apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21103: handle_stage1_enable blm_en 1 ltm_en 0
+apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21103: handle_stage1_enable blm_en 1 ltm_en 1
+conn=card2-DP-1 status=disconnected enabled=disabled top_modes=
+conn=card2-DP-2 status=disconnected enabled=disabled top_modes=
+conn=card2-DP-3 status=disconnected enabled=disabled top_modes=
+conn=card2-eDP-1 status=connected enabled=enabled top_modes=3456x2234 4608x2980 4608x2980 4608x2980 
+conn=card2-HDMI-A-1 status=disconnected enabled=disabled top_modes=
+conn=card2-USB-1 status=disconnected enabled=disabled top_modes=
+Monitors:
+└──Monitor eDP-1 (Built-in display)
+   ├──Current mode
+       └──Backlight:
+           ├──active ⇒  True
+           ├──min ⇒  6
+           ├──max ⇒  600
+           └──value ⇒  30
+Logical monitors:
+└──Logical monitor #1
+   ├──Scale: 2.0
+   └──Monitors: (1)
+       └──eDP-1 (Built-in display)
+--- j616s ProMotion refresh cycle ---
+refresh target=3456x2234@60.000 rc=0 actual=│ └──3456x2234@60.000
+refresh target=3456x2234@48.000 rc=0 actual=│ └──3456x2234@48.000
+refresh target=3456x2234@120.000 rc=0 actual=│ └──3456x2234@120.000
+refresh target=3456x2234@120.000+vrr rc=0 actual=│ └──3456x2234@120.000+vrr
+--- j616s HDR bt2100 toggle ---
+hdr color_mode=bt2100 rc=0 edr=na kmsg=none
+hdr color_mode=default rc=0 edr=na kmsg=none
+hdr color_mode=bt2100 rc=0 edr=na kmsg=none
+hdr color_mode=default rc=0 edr=na kmsg=none
+dcp_new_errors=22
+=== SUBSYSTEM:GPU ===
+	apiVersion         = 1.4.363
+	deviceName         = Apple M4 Pro (G16S B1)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+vk_ext: VK_EXT_mesh_shader VK_KHR_acceleration_structure VK_KHR_cooperative_matrix VK_KHR_ray_query VK_KHR_ray_tracing_pipeline 
+render.light api=None renderer=None version= us_per_submit_median=110.2536
+render.light api=gl renderer=Apple M4 Pro (G16S B1) version=4.6 (Core Profile) Mesa 26.3.0-devel (git-d1c183b2c3) us_per_submit_median=109.3377
+gpubench vk rc=0 gl rc=0
+rt.rays {'us_per_submit': 216.5, 'mrays_s': 1210.72, 'latency_us': 213.7, 'record_cpu_us': 2.416, 'submit_cpu_us': 15.86, 'gpu_us': 118.2, 'gpu_gap_us': 98.83, 'us_per_submit_timed': 218, 'mrays_s_gpu': 2218.42}
+gpubench rt.rays rc=0
+gpu_new_faults=0
+=== SUBSYSTEM:AUDIO ===
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+ 0 [AppleJ616HPAI  ]: aop_audio - MacBook Pro J616 HPAI
+                      MacBook Pro J616 High-Power Audio Interface
+ 1 [AppleJ616      ]: macaudio - MacBook Pro J616
+                      MacBook Pro J616
+ 2 [AppleJack      ]: macaudio - MacBook Pro J616 Jack
+                      MacBook Pro J616 Jack
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+ 9 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+dcid /sys/kernel/debug/asoc/MacBook Pro J616 Jack/cs42l84.1-004b/dcid: status: unplugged generation: 3 timestamp_ns: 309658335320 range: 0 gnd_sel: 0 dac_code: 0 u_code: 0 d_code: 0 delta: 0 off_trim: 0x00 gain_trim: 0x00 pd_trim: 0x00 r_pd_ohms: 0 r_parallel_ohms: 0 r_headphone_ohms: 0 dac_ctl1: 0x60 fullsc_comp: 0x00 
+dcid /sys/kernel/debug/asoc/MacBook Pro J616 Jack/cs42l84.1-004b/dcid: status: unplugged generation: 3 timestamp_ns: 309658335320 range: 0 gnd_sel: 0 dac_code: 0 u_code: 0 d_code: 0 delta: 0 off_trim: 0x00 gain_trim: 0x00 pd_trim: 0x00 r_pd_ohms: 0 r_parallel_ohms: 0 r_headphone_ohms: 0 dac_ctl1: 0x60 fullsc_comp: 0x00 
+52	sgv2.mic.j616	PipeWire	float32le 1ch 48000Hz	SUSPENDED
+default_source=sgv2.mic.j616 internal_source=sgv2.mic.j616
+internal_mic_rms=-56.7 dBFS samples=151552
+=== SUBSYSTEM:CAMERA ===
+node=/dev/video0
+apple-isp 580000000.isp: no apple/ispane-j616s.afpp (-2): no ANE endpoint, no MLVNR
+apple-isp 580000000.isp: ch 0: sensor 0x958, 13 configs, platform 0x5, setfile apple/isp_2224_01XX.dat
+apple-isp 580000000.isp: ch 0: per-module LSC 19x17 (8-bit)
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'P010' (10-bit Y/UV 4:2:0)
+		Size: Discrete 1080x1920
+		Size: Discrete 1280x720
+		Size: Discrete 1280x960
+		Size: Discrete 1328x1760
+		Size: Discrete 1552x1552
+		Size: Discrete 1760x1328
+		Size: Discrete 1920x1080
+		Size: Discrete 2688x2688
+v4l2_capture rc=0 bytes=62208000 distinct_bytes=22
+gst_capture rc=0 bytes=216760320 distinct_bytes=40
+=== SUBSYSTEM:VENC_CODEC ===
+video0=apple-isp video10=apple-jpeg video11=apple-jpeg-dec video12=apple-jpeg video13=apple-jpeg-dec video14=apple-ave video15=apple-ave-mctf video16=avd video17=apple-prores video18=apple-prores-decode video19=apple-scaler 
+apple-jpeg 487000000.jpeg: JPEG encoder, HWREV 0x100008
+apple-jpeg 487060000.jpeg: JPEG encoder, HWREV 0x100008
+apple-ave 283100000.video-codec: firmware build 25G83 (TEXT 0x14c000 CRC 68d5f9f6, DATA 0x12c000)
+apple-ave 283100000.video-codec: MCTF filter at video15
+apple-prores 301000000.video-codec: initialization rows from apple/prores-t6041-init.bin
+apple-scaler 521000000.scaler: MSR hardware-version 21, id 0x40e0037, stale status 0x0
+apple-prores 301000000.video-codec: ProRes codec, id 0x40008
+dec_h264 rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+dec_hevc rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+dec_vp9 rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+dec_av1 rc=0 frames=60 hw_md5=d018837932c7 ref_md5=d018837932c7 BIT-EXACT
+enc_h264 rc=0 bytes=668091 h264,640,360,60 psnr=average:21.526917
+enc_h265 rc=0 bytes=790301 hevc,640,360,N/A psnr=
+jpeg_enc rc=0 mjpeg,640,360 psnr=
+prores_dec rc=0 bytes=471040 psnr=average:64.021787
+prores_enc bytes=0 icpf_at=-1
+scaler rc=0 bytes=5184000 psnr=average:35.773743
+=== SUBSYSTEM:BONUS_BT_NFC_SEP_HWMON ===
+	Name: mbp
+	Powered: yes
+	Discovering: no
+bt_devices_6s=28
+nfc_sysfs=/sys/bus/spmi/drivers/apple-stockholm 
+[    4.191834] apple-stockholm 7-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+[    8.204664] apple_sep 406600000.sep: hwrng: registered after ready-phase survey (attempt 1)
+[    8.954198] apple_sep 406600000.sep: sbio: cold restore candidate ready; waiting for device-view proof
+[    9.122677] apple_sep 406600000.sep: sbio: device-view identity count Some(1), restore-ready before proof false
+[    9.125112] apple_sep 406600000.sep: sbio: restore-ready after device-view proof true
+[    9.127106] apple_sep 406600000.sep: sensor: data-ready interrupt configured
+hwrng_cur=apple-sep read=64
+hwmon macsmc_battery: temp1_input=26400 
+hwmon macsmc_ac: 
+hwmon apple_aon_ptd: 
+hwmon macsmc_hwmon: temp100_input=31811 temp101_input=32851 temp102_input=32531 temp103_input=32211 temp104_input=31412 temp105_input=30532 temp106_input=32851 temp107_input=31651 temp108_input=31731 
+=== SUBSYSTEM:HDCP ===
+card=/dev/dri/card2 kernel=7.3.0-84734bd09c79-47817180667.1-aurora-edge
+apple-dcp 602e00000.dcp: HDCP: transmitter on SEP channel 9
+apple-dcp 3a2e00000.dcp: HDCP: transmitter on SEP channel 7
+apple-dcp 402e00000.dcp: AFK[ep:2d]: new compact service disp0:dcpdptx-hdcp-interface:0 on interface 1
+apple-dcp 602e00000.dcp: AFK[ep:2d]: new compact service dispext1:dcpdptx-hdcp-interface on interface 1
+apple-dcp 602e00000.dcp: AFK[ep:2d]: new compact service dispext1:dcpdptx-hdcp-interface on interface 3
+apple-dcp 3a2e00000.dcp: AFK[ep:2d]: new compact service dispext0:dcpdptx-hdcp-interface on interface 1
+apple-dcp 3a2e00000.dcp: AFK[ep:2d]: new compact service dispext0:dcpdptx-hdcp-interface on interface 3
+apple_sep 406600000.sep: ready in 3117 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+connectors: DP-1:disconnected DP-2:disconnected DP-3:disconnected HDMI-A-1:disconnected USB-1:disconnected
+=== 03:07:02 stop gdm
+Warning: The unit file, source configuration file or drop-ins of gdm.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+eDP-1        id 55   connected    CP (no property)
+USB-1        id 75   disconnected CP Undesired type0
+HDMI-A-1     id 98   disconnected CP Undesired type0
+DP-1         id 105  disconnected CP Undesired type0
+DP-2         id 113  disconnected CP Undesired type0
+DP-3         id 121  disconnected CP Undesired type0
+DP-1: Undesired
+PROP DP-1 rc=2
+DP-2: Undesired
+PROP DP-2 rc=2
+DP-3: Undesired
+PROP DP-3 rc=2
+HDMI-A-1: Undesired
+PROP HDMI-A-1 rc=2
+USB-1: Undesired
+PROP USB-1 rc=2
+=== 03:07:09 start gdm
+Warning: The unit file, source configuration file or drop-ins of gdm.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+[    2.068091] mbp kernel: apple-dcp 602e00000.dcp: HDCP: transmitter on SEP channel 9
+[    2.070022] mbp kernel: apple-dcp 3a2e00000.dcp: HDCP: transmitter on SEP channel 7
+[    2.084610] mbp kernel: apple-dcp 402e00000.dcp: AFK[ep:2d]: new compact service disp0:dcpdptx-hdcp-interface:0 on interface 1
+[    2.084800] mbp kernel: apple-dcp 602e00000.dcp: AFK[ep:2d]: new compact service dispext1:dcpdptx-hdcp-interface on interface 1
+[    2.085964] mbp kernel: apple-dcp 602e00000.dcp: AFK[ep:2d]: new compact service dispext1:dcpdptx-hdcp-interface on interface 3
+[    2.100281] mbp kernel: apple-dcp 3a2e00000.dcp: AFK[ep:2d]: new compact service dispext0:dcpdptx-hdcp-interface on interface 1
+[    2.100366] mbp kernel: apple-dcp 3a2e00000.dcp: AFK[ep:2d]: new compact service dispext0:dcpdptx-hdcp-interface on interface 3
+[    7.780027] mbp kernel: apple_sep 406600000.sep: ready in 3117 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[  357.068036] mbp HDCP-ROW: stop gdm
+[  363.630029] mbp HDCP-ROW: start gdm
+RESULT best=none
+hdcp_row_rc=0
+=== SUBSYSTEM:SLEEP ===
+pmu_rtc=rtc1 mem_sleep=s2idle [deep]
+rtcwake: wakeup from "freeze" using rtc1 at Mon Dec  7 16:07:30 2026
+rtcwake: write error
+s2idle rc=1 dt=0s success=1->1 fail=0->1
+PM: suspend entry (s2idle)
+PM: Some devices failed to suspend, or early wake event detected
+PM: suspend exit
+rtcwake: wakeup from "mem" using rtc1 at Mon Dec  7 16:07:38 2026
+rtcwake: write error
+deep cycle=1/3 rc=1 dt=0s success=1->1 fail=1->2
+PM: suspend entry (s2idle)
+PM: Some devices failed to suspend, or early wake event detected
+PM: suspend exit
+PM: suspend entry (deep)
+PM: Some devices failed to suspend, or early wake event detected
+PM: suspend exit
+=== POST_CHECKS ===
+selinux=Enforcing failed=0 next=next_entry=
+new_dmesg_err_lines:
+R3_EDGE84734_DONE

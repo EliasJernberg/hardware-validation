@@ -11,13 +11,12 @@ features:
       (+64 IRQs) and 40/40 exact p50 119.7 us post-s2idle (+71 IRQs), 0 errors'
     state: working
   av1:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: AV1 hardware decode (v4l2slav1dec) 60/60 frames BIT-EXACT vs ffmpeg reference
-      YUV
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79: V4L2 AVD AV1 decode 60/60 frames BIT-EXACT
+      vs reference YUV'
     state: working
   battery:
     aura: 1.0.0b19
@@ -50,12 +49,12 @@ features:
       ; 0 GPU faults. Log: evidence/j700/20261206-bench-gpu.log'
     state: working
   bluetooth:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: controller powered, 8 s scan sees 24 devices
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79: Bluetooth powered, 23 devices discovered in
+      6 s scan, 0 HCI errors'
     state: working
   boot:
     date: '2026-12-08'
@@ -73,13 +72,12 @@ features:
       lit 474ms < frame 649ms), frame_before_lit=0 and after=off on every stream.'
     state: working
   camera:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'apple-isp (/dev/video0) NV12 capture: 20 frames v4l2 (62.2 MB) and 20 frames
-      gst (71.0 MB), rc 0'
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79 (#4983): apple-isp /dev/video0 V4L2 20-frame
+      + GStreamer 20-frame NV12 capture PASS (raw deleted), 0 ISP/DART faults'
     state: working
   capture-privacy-overlay:
     aura: 1.0.0b19
@@ -127,22 +125,20 @@ features:
       cbc/ctr-aes-ce, decrypt OK'
     state: working
   deep-sleep:
-    aura: 1.0.0b19
-    by: DEEPSLEEP-ALL
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/a0e10e32911608e386f5bc6ad647024814d0617f/evidence/j700/20261207-deepsleep-all-f5f6446c-deep.log
-    kernel: f5f6446c0265
-    note: 'Saved production default f5f6446c / Aura b19, default cmdline: 4/4 PMU
-      RTC deep cycles (3x20 s + 120 s), firmware-confirmed resumes 0->4, same boot,
-      wake 0.37 s after the alarm, suspend/resume devices 0.11/0.14 s, devices identical,
-      0 kernel errors. Sleep power ~0.08 W from the battery (force-discharge 120 s;
-      awake 1.15 W cross-checked against SMC Total System Power).'
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79: rtcwake -d rtc0 (apple-pmu-rtc) -m mem -s 15
+      PASS (dt=16s, success 2->3, fail 0->0, 0 oops)'
     state: working
   display:
+    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-edge-c12080044-84734bd0.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
     kernel: 84734bd09c79
-    note: EDGE cut c12080044-84734bd0
+    note: 'Released EDGE 84734bd09c79: eDP-1 2408x1506 active, dcp_bound=2/2, handoff_errors=0,
+      BAD warnings=0, 0 DCP crashes'
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -164,31 +160,31 @@ features:
       one external display (Ryan confirmed on the panel)'
     state: working
   gpu:
+    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-edge-c12080044-84734bd0.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
     kernel: 84734bd09c79
-    note: EDGE cut c12080044-84734bd0
+    note: 'Released EDGE 84734bd09c79 + Borealis Mesa 26.3.0: glmark2 19608/19608/19535
+      (Zink over Borealis A18 Pro G17P B1), gpubench-vk render.light 136.1 us/submit,
+      gpubench-gl 136.4 us/submit, 0 GPU faults'
     state: working
   gpu-rt-mesh:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: Borealis exposes VK_EXT_mesh_shader, VK_KHR_ray_query, VK_KHR_acceleration_structure,
-      VK_KHR_ray_tracing_pipeline; gpubench rt.rays 433.2 Mrays/s (553 gpu), 0 GPU
-      faults
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79 + Borealis Mesa 26.3.0: gpubench-rt-vk rt.rays
+      447.2 Mray/s (552.7 Mray/s gpu), 0 GPU faults'
     state: working
   hdcp:
-    aura: 1.0.0b19
-    by: HDCP-RELAND
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/4947#issuecomment-7471871227
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 026e9844d100
-    note: 'Trial of #4946 026e9844 + #4947 DTBs: SEP transmitter ch7, interface ep
-      0x2d, Content Protection on DP-1, boot/GPU/s2idle = baseline. Enabled not attempted:
-      no HDCP 2.2 sink cabled. Default f5f6446c predates the reland.'
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79 (#4946+#4947+#5005): SEP transmitter ch7, HDCP
+      interface ep 0x2d started, Content Protection property exposed (Undesired/type0)
+      on DP-1; no HDCP 2.2 sink attached in lab'
     state: partial
   headphones:
     aura: 1.0.0b19
@@ -208,17 +204,12 @@ features:
       in libinput (no Force Touch on MacBook Neo hardware)
     state: working
   jpeg:
-    aura: 1.0.0b19
-    by: NEO-GREEN
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-jpeg-decode-stock.log
-    issue: https://github.com/aurora-silicon/linux/issues/4465
-    kernel: f5f6446c0265
-    note: 'Hardware JPEG decode on the stock EDGE (linux#4160): both T8140 engines
-      decode 21/21 baseline JPEGs (4:2:0/4:2:2/4:4:4/grey, odd sizes, 4K, restart
-      markers) at max error 1 vs ffmpeg; HW encode->HW decode round trip OK; GStreamer
-      v4l2jpegdec (rank 257) OK; malformed/progressive/4:1:1 refused cleanly. Known
-      gap: vertical chroma factor 2 (ffmpeg''s 2x2/1x2 4:2:2) refused (#4465).'
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79: V4L2 JPEG hardware encode 640x360 mjpeg PASS
+      (rc=0)'
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b19
@@ -235,21 +226,19 @@ features:
       publish.'
     state: working
   mics:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: default source sgv2.mic.j700 records ambient audio (-55.5 dBFS over 148276
-      samples, covered room; wav deleted)
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79: internal mic silent capture RMS -55.0 dBFS
+      (148276 samples, WAV deleted)'
     state: working
   nfc:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-nfc-nvram.log
-    kernel: f5f6446c0265
-    note: apple-stockholm bound, NCI 1.0 controller identified (fw 37010160)
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79: apple-stockholm SPMI NFC driver enumerated'
     state: working
   nvme:
     aura: 1.0.0b19
@@ -310,22 +299,20 @@ features:
       Apple SoC Watchdog active (60 s)
     state: working
   s2idle:
+    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-edge-c12080044-84734bd0.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
     kernel: 84734bd09c79
-    note: EDGE cut c12080044-84734bd0
+    note: 'Released EDGE 84734bd09c79: rtcwake -d rtc0 (apple-pmu-rtc) -m freeze -s
+      10 PASS (dt=11s, success 1->2, fail 0->0, 0 oops)'
     state: working
   scaler:
-    aura: 1.0.0b18-g16648d69
-    by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-main-9105d01f-mesa-3537e239-e2e.log
-    kernel: 9105d01fffff
-    note: 'Guarded J700 e2e PASS on linux@main 9105d01fffffe + mesa@aurora-wip 3537e2392076
-      (Borealis G17P B1): SELinux Enforcing, 0 failed units, eDP-1/AOP/macaudio/ISP/AVD/AVE/ProRes/JPEG/scaler/ANE/SEP/SMC/Wi-Fi/BT/USB/ALS
-      all bound, gpubench-vk + mesh_shader/ray_query CTS PASS, GStreamer v4l2convert
-      (apple-scaler) 30f EOS, s2idle + deep sleep RTC0 wake + post-sleep GPU PASS,
-      0 GPU faults, clean stock return.'
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79: V4L2 apple-scaler 640x360->320x180 60 frames
+      PASS (PSNR 35.77 dB)'
     state: working
   secure-boot:
     aura: 21e72729
@@ -348,19 +335,20 @@ features:
       service (ADT lists only als; firmware announces only als + audio), lid via SMC
     state: working
   sep:
-    aura: 1.0.0b19
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/4928#issuecomment-7469364442
-    kernel: 34d14f5b2b2d
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79: apple_sep ready in 1451 ms (12 endpoints incl.
+      hdcp), apple-sep hwrng 64 B read OK'
     state: working
   smc:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: SMC hwmon sensors, battery temp, AC state, lid/power input device and apple-pmu-rtc
-      (wakealarm=yes) active
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79 (#4996): T8140 apple_pmp hwmon live (41.5-49.25
+      C across 5 sensors) + macsmc_hwmon + macsmc_battery active'
     state: working
   sme:
     aura: 1.0.0b19
@@ -422,26 +410,20 @@ features:
       bound
     state: working
   video:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: H.264, HEVC and VP9 hardware decode (v4l2sl*dec) 60/60 frames BIT-EXACT
-      vs ffmpeg reference YUV
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79: V4L2 AVD H.264/HEVC/VP9 decode 60/60 frames
+      BIT-EXACT vs reference YUV'
     state: working
   video-enc:
-    aura: 1.0.0b19
-    by: VENC-ALL
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-venc-gnome-shell-662-rpm.log
-    kernel: f5f6446c0265
-    note: 'AVE 1080p60 H.264 (35.63 dB) & HEVC Main (38.53 dB) + apple-ave-mctf 30/30f
-      (zero blank outputs, scaler/MCTF/scaler DMABuf path, linux#4508). GNOME Shell
-      V4L2 H.264 hardware screen recording (fedora-aurora#662, merged 9d756212): installed
-      exact CI RPM gnome-shell-51.1-1.fc45.aurora4 on saved EDGE f5f6446c (no overlay),
-      hwenc-dmabuf-h264-v4l2 recorded 212f 2408x1506 H.264 High at 4.7% gjs CPU (0.53
-      s) vs stock vp8enc 138.6% (5.65 s), 0 decode errors, monotonic PTS/DTS.'
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79: AVE V4L2 H.264 encode 60/60 frames (PSNR 21.53
+      dB) + H.265 encode (789546 B)'
     state: working
   wake-on-lan:
     aura: 1.0.0b19
