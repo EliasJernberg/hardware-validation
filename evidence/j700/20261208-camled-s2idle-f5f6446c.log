@@ -1,0 +1,15 @@
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge model=Apple MacBook Neo trial=none
+VIDEO /dev/video0 sys_name='apple-isp' 	Card type        : FaceTime HD Camera 	Bus info         : platform:320000000.isp 
+panel=card1-eDP-1 debugfs=/sys/kernel/debug/dri/1/state main=/dev/video0 desk=
+panel_awake dpms=On
+MAIN1 dev=/dev/video0 frames=60/60 rc=0 dur_ms=4016 samples=141 lit=125 first_frame_ms=654 first_lit_ms=477 frame_before_lit=0 after=off
+DESK1 skipped (no Desk View video node)
+S2IDLE rtc=rtc0 sleeping 15s (mem_sleep=s2idle via -m freeze)
+rtcwake: wakeup from "freeze" using rtc0 at Mon Dec  7 13:32:25 2026
+post_s2idle dpms=On
+POST_S2IDLE_MAIN dev=/dev/video0 frames=60/60 rc=0 dur_ms=4021 samples=142 lit=126 first_frame_ms=650 first_lit_ms=447 frame_before_lit=0 after=off
+--- kernel log since row start ---
+[ 4438.386197] neo kernel: apple-dcp 412e00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:254: bool VideoInterfaceIOAV::open_ioav_gated(): IOAVVideoInterface open failed
+[ 4438.627976] neo kernel: apple-dcp 412e00000.dcp: RTKit: syslog message: UPPipe.cpp:5150: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+[ 4446.982119] neo kernel: apple-dcp 412e00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:254: bool VideoInterfaceIOAV::open_ioav_gated(): IOAVVideoInterface open failed
+[ 4446.985379] neo kernel: apple-dcp 412e00000.dcp: RTKit: syslog message: UPPipe.cpp:5150: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)

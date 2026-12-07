@@ -1,0 +1,20 @@
+kernel=7.3.0-282befd36b20-47735097156.1-aurora-edge model=Apple MacBook Air (13-inch, M4, 2025) trial=aura/edgetry.bin
+VIDEO /dev/video0 sys_name='apple-isp' 	Card type        : MacBook Air Camera 	Bus info         : platform:48c000000.isp 	Bus info         : platform:48c000000.isp 
+VIDEO /dev/video1 sys_name='Desk View Camera' 	Card type        : Desk View Camera 	Bus info         : platform:48c000000.isp:desk 
+panel=card1-eDP-1 debugfs=/sys/kernel/debug/dri/1/state main=/dev/video0 desk=/dev/video1
+panel_awake dpms=On
+MAIN1 dev=/dev/video0 frames=60/60 rc=0 dur_ms=3655 samples=128 lit=109 first_frame_ms=778 first_lit_ms=512 frame_before_lit=0 after=off
+DESK1 dev=/dev/video1 frames=60/60 rc=0 dur_ms=3401 samples=120 lit=110 first_frame_ms=541 first_lit_ms=278 frame_before_lit=0 after=off
+MAIN2 dev=/dev/video0 frames=30/30 rc=0 dur_ms=1889 samples=66 lit=55 first_frame_ms=536 first_lit_ms=270 frame_before_lit=0 after=off
+S2IDLE rtc=rtc sleeping 15s (mem_sleep=s2idle via -m freeze)
+rtcwake: cannot open /sys/class/rtc/rtc/device/power/wakeup: No such file or directory
+rtcwake: rtc not enabled for wakeup events
+rtcwake: assuming RTC uses UTC ...
+S2IDLE rtcwake rc=1
+post_s2idle dpms=On
+POST_S2IDLE_MAIN dev=/dev/video0 frames=60/60 rc=0 dur_ms=3391 samples=119 lit=109 first_frame_ms=538 first_lit_ms=277 frame_before_lit=0 after=off
+POST_S2IDLE_DESK dev=/dev/video1 frames=30/30 rc=0 dur_ms=1884 samples=66 lit=56 first_frame_ms=533 first_lit_ms=272 frame_before_lit=0 after=off
+--- kernel log since row start ---
+[  267.004030] 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-isp 48c000000.isp: ch 0: sensor 0x958, 13 configs, platform 0x17, setfile apple/isp_2224_01XX.dat
+[  267.004894] 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-isp 48c000000.isp: ch 0: per-module LSC 19x17 (8-bit)
+[  267.265132] 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-isp 48c000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
