@@ -413,16 +413,17 @@ features:
       0 stream-15/MCTF faults; 27.2 stub'
     state: working
   wake-on-lan:
-    aura: dev-fd476e2940db
+    aura: 1.0.0b20-gc95d650e
     by: satchlj
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j613/20261206-wowlan.log
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j613/20261207-wake-on-lan.log
     issue: https://github.com/aurora-silicon/linux/issues/4653
-    kernel: 5afe919c8cc7
-    note: WoWLAN magic packet wakes from s2idle (brcmf_pcie_intr, 2/2 in +0.42s/+0.11s);
-      default deep refuses WoWLAN and powers Wi-Fi off (D3hot->D0 inaccessible), no
-      wake
-    state: partial
+    kernel: 9c40f97aba9a
+    note: 'Magic packet wakes from default deep sleep through the SMC relay (linux#4998,
+      merged 403bd959): 2/2 UDP:9 wakes in +0.90/+0.89 s via SMC.OutboxNotEmpty (wifibt),
+      plus an RTC-only control; Wi-Fi firmware kept (hot resume, no reload), Bluetooth
+      retained. Also wakes from s2idle.'
+    state: working
   wifi:
     aura: 1.0.0b18-g16648d69
     by: satchlj
