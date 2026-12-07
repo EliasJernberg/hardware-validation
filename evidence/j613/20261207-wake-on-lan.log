@@ -1,0 +1,46 @@
+# 20261207-j613-wake-on-lan: Wake-on-WLAN from deep sleep on J613 (M3 Air 13", T8122)
+
+- What: magic-packet wake from default deep sleep (`mem_sleep=[deep]`) through the SMC wake relay, with the Wi-Fi firmware kept alive across sleep.
+- Change: aurora-silicon/linux#4998 (head `9c40f97aba9a`, merged as `403bd959de38`): `t8122.dtsi` `gP0d` output template, J613 SMC wake-reason table, `apple,wake-enable = <155 208>`.
+- Board: J613 (`Mac15,12`, T8122), OS + System FW 27.2 (`26B123`).
+- Kernel: `7.3.0-wowl-ARCH+` = linux `main` `b0b76d1280c5` + `9c40f97aba9a`, with the matching `t8122-j613.dtb` staged via Stage 2. Default kernel command line.
+- Setup: `iw phy0 wowlan enable magic-packet`; Bluetooth powered on; `rtcwake -d rtc1 -m mem` as the fallback alarm. Magic packet = UDP port 9 from a second machine on the same L2 segment.
+
+## Rows
+
+| row | sleep | packet sent | woke | wake source | SMC wake record | Wi-Fi | Bluetooth |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RTC control | 30 s, no packet | - | RTC alarm at 31.68 s | `NUB.SPMI0.SW3` | empty | firmware kept, hot resume | `bootstage 2, RTI 2`, powered |
+| packet 1 | 45 s alarm | 06:28:05.748Z | 06:28:06.649Z (+0.90 s, ~25 s before alarm) | `SMC.OutboxNotEmpty` | `MBSW 00 20 ..: wifibt` | firmware kept, hot resume | `bootstage 2, RTI 2`, powered |
+| packet 2 | 45 s alarm | 06:29:22.251Z | 06:29:23.145Z (+0.89 s, ~25 s before alarm) | `SMC.OutboxNotEmpty` | `MBSW 00 20 ..: wifibt` | firmware kept, hot resume | `bootstage 2, RTI 2`, powered |
+
+Regression: 0 failed units, 0 new kernel errors, Wi-Fi reassociated without firmware reload on every wake.
+Baseline (default kernel without #4998): deep sleep powers Wi-Fi off (D3hot->D0 inaccessible) and a magic packet does not wake.
+
+## Kernel log (wake path, three sleeps)
+
+```
+[    0.000000] Linux version 7.3.0-wowl-ARCH+ (clang version 23.1.5, LLD 23.1.5) #50 SMP PREEMPT_DYNAMIC Mon Dec  7 01:17:58 EST 2026
+[    0.064491] apple-sleep 2d0700000.sleep-controller: deep sleep is the default: boot object resumes 0
+[   63.087634] PM: suspend entry (deep)
+[   64.225147] apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+[   64.225153] apple-sleep 2d0700000.sleep-controller: wake source: NUB.SPMI0.SW3
+[   64.229405] macsmc 2ec400000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+[   64.574732] hci_bcm4377 0000:01:00.1: post-sleep before reset: bootstage 2, RTI 2
+[   64.574746] brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x48b000, was 0x48b000)
+[   64.820017] PM: suspend exit
+[  111.029068] PM: suspend entry (deep)
+[  112.176958] apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 1 -> 2
+[  112.176964] apple-sleep 2d0700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+[  112.181288] macsmc 2ec400000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+[  112.521788] hci_bcm4377 0000:01:00.1: post-sleep before reset: bootstage 2, RTI 2
+[  112.521804] brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x48b000, was 0x48b000)
+[  112.764873] PM: suspend exit
+[  168.488109] PM: suspend entry (deep)
+[  169.673222] apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 2 -> 3
+[  169.673228] apple-sleep 2d0700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+[  169.677492] macsmc 2ec400000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+[  170.021483] hci_bcm4377 0000:01:00.1: post-sleep before reset: bootstage 2, RTI 2
+[  170.021497] brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x48b000, was 0x48b000)
+[  170.268852] PM: suspend exit
+```
