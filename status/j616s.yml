@@ -85,6 +85,15 @@ features:
       1080p NV12 frames, with lens-shading preparation before tuning upload and zero
       scoped ISP errors.
     state: working
+  capture-privacy-overlay:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7486639615
+    kernel: f5f6446c0265
+    note: Fedora 45 a1f4ae577b05 installed; all eight capture states in full eDP and
+      green camera bar in cropped eDP
+    state: working
   center-stage:
     by: CAMLED-ALL
     date: '2026-12-07'
