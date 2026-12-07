@@ -1,0 +1,107 @@
+=== k114s round2 2026-12-08T01:38:54+11:00 ===
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+mesa-aurora-vulkan-drivers-26.3.0-39.fc44.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-39.fc44.aurora.aarch64
+--- 1. nvram round-trip ---
+nvram_bin=/usr/sbin/aurora-nvram
+nvram_vars_count=42
+write_rc=0
+system:aurora-hv-test=ok
+read_rc=0
+del_rc=0
+VariableNotFound
+verify_del_rc=1
+--- 2. Vulkan extensions (coop-matrix, mesh, ray-query) ---
+--- 3. Locate CTS and gpubench ---
+DEQP=NONE
+GBRT=/var/lib/aurora-test/bsync-kit/bin/gpubench-rt-vk
+=== gpubench-rt-vk ===
+device: Apple M5 Pro (G17S B1) (Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp)
+{"schema":"gpubench-result/1","lane":"rt","test":"rt.rays","params":{"kind":"coherent","rays":262144,"preset":"medium","mesh-tris":20000,"meshes":10,"instances":256,"water-tris":32768,"seed":1234,"tmax":400,"alpha":true},"mode":"queue","depth":1,"status":"ok","warmup_ms":300,"runs":5,"run_ms":250,"primary":"mrays_s","metrics":{"us_per_submit":{"unit":"us","better":"lower","median":1567.51,"p5":1566.34,"p95":1569.97,"n":5,"samples":[1567.31,1567.51,1568.48,1570.34,1566.10]},"mrays_s":{"unit":"Mray/s","better":"higher","median":167.2,"p5":167,"p95":167.4,"n":5,"samples":[167.3,167.2,167.1,166.9,167.4]},"latency_us":{"unit":"us","better":"lower","median":1565.23,"p5":1525.07,"p95":1610.70,"n":800},"record_cpu_us":{"unit":"us","better":"lower","median":1.166,"p5":1.083,"p95":1.225,"n":800},"submit_cpu_us":{"unit":"us","better":"lower","median":12.71,"p5":11.47,"p95":13.5,"n":800},"gpu_us":{"unit":"us","better":"lower","median":1455.40,"p5":1432.04,"p95":1493.99,"n":480},"gpu_gap_us":{"unit":"us","better":"lower","median":111.8,"p5":85.9,"p95":130.7,"n":479},"us_per_submit_timed":{"unit":"us","better":"lower","median":1568.29,"p5":1566.81,"p95":1569.94,"n":3,"samples":[1570.13,1566.65,1568.29]},"mrays_s_gpu":{"unit":"Mray/s","better":"higher","median":180.1,"p5":175.5,"p95":183.1,"n":480}},"counts":{"submits":800,"submits_timed":480},"info":{"api":"vulkan","device":"Apple M5 Pro (G17S B1)","driver":"Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp","scene_unique_tris":231820,"scene_instanced_tris":5128474,"scene_instances":272,"scene_build_gpu_ms":13.68},"elapsed_s":2.538}
+--- 4. JPEG V4L2 devices ---
+Apple JPEG encoder (platform:2281000000.jpeg):
+	/dev/video12
+
+Apple JPEG encoder (platform:2281060000.jpeg):
+	/dev/video13
+
+Apple AVE video encoder (platform:2283100000.video-encod):
+JPEG_DEV=/dev/video12
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture Multiplanar
+
+	[0]: 'JPEG' (JFIF JPEG, compressed)
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'NV16' (Y/UV 4:2:2)
+	[2]: 'NV24' (Y/UV 4:4:4)
+	[3]: 'GREY' (8-bit Greyscale)
+JPEG_DEV=/dev/video13
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture Multiplanar
+
+	[0]: 'JPEG' (JFIF JPEG, compressed)
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'NV16' (Y/UV 4:2:2)
+	[2]: 'NV24' (Y/UV 4:4:4)
+	[3]: 'GREY' (8-bit Greyscale)
+--- 5. GPU faults + prod check ---
+gpu_faults=0
+selinux=Enforcing failed=0 next=next_entry=
+
+=== k114s CTS + JPEG 2026-12-08T01:41:27+11:00 ===
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+mesa-aurora-vulkan-drivers-26.3.0-39.fc44.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-39.fc44.aurora.aarch64
+=== CTS: dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.float16_float32.buffer.rowmajor.linear ===
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+Test case 'dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.float16_float32.buffer.rowmajor.linear'..
+  Pass (Pass)
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+=== CTS: dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.sint8_sint32.buffer.rowmajor.linear ===
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+Test case 'dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.sint8_sint32.buffer.rowmajor.linear'..
+  Pass (Pass)
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+=== CTS: dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.uint8_uint32.buffer.rowmajor.linear ===
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+Test case 'dEQP-VK.compute.pipeline.cooperative_matrix.khr_r.subgroupscope.matrixmuladd.uint8_uint32.buffer.rowmajor.linear'..
+  Pass (Pass)
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+=== CTS: dEQP-VK.mesh_shader.ext.api.draw.draw_count_1.no_indirect_args.no_count_limit.no_count_offset.no_task_shader ===
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+Test case 'dEQP-VK.mesh_shader.ext.api.draw.draw_count_1.no_indirect_args.no_count_limit.no_count_offset.no_task_shader'..
+  Pass (Pass)
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+gpu_faults_delta=0
+--- JPEG encode check ---
+=== gst v4l2jpegenc ===
+New clock: GstSystemClock
+Got EOS from element "pipeline0".
+Execution ended after 0:00:00.001330086
+Setting pipeline to NULL ...
+Freeing pipeline ...
+enc_rc=0 size=108601
+/tmp/hv-test.jpg: JPEG image data, baseline, precision 8, 640x480, components 3
+=== gst v4l2video13jpegenc ===
+New clock: GstSystemClock
+Got EOS from element "pipeline0".
+Execution ended after 0:00:00.001393081
+Setting pipeline to NULL ...
+Freeing pipeline ...
+enc_rc=0 size=108601
+/tmp/hv-test.jpg: JPEG image data, baseline, precision 8, 640x480, components 3
+selinux=Enforcing failed=0 next=next_entry=

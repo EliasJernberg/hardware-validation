@@ -206,22 +206,25 @@ features:
     state: working
   gpu-neural:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-public-edge.log
-    kernel: 4315aae31d3e25cf19a8aa3a734e81c0d2af8eba
-    note: Stub 27.2. Guarded public Edge, signed Mesa -39 native G17S INT8-to-INT32
-      cooperative-matrix CTS and Vulkan mesh draw each passed 1/1 with zero GPU faults.
-      Saved nightly FP16 and signed/unsigned INT8 3/3 remains in the prior receipt.
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-night-r2.log
+    kernel: f5f6446c0265
+    note: 'Saved EDGE f5f6446c0265 + signed Mesa 26.3.0-39 (d1c183b2c3): native G17S
+      cooperative-matrix CTS 3/3 PASS (fp16->fp32, sint8->sint32, uint8->uint32),
+      0 GPU faults'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-signed-mesa-cts.log
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-night-r2.log
     issue: https://github.com/aurora-silicon/mesa/issues/1652
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Signed Mesa -39 mesh draw CTS 1/1. Shader-based Vulkan ray query
-      5/5, median 163.0 Mray/s. Native hardware traversal and ray pipeline await the
-      distro pin.
+    kernel: f5f6446c0265
+    note: 'Saved EDGE f5f6446c0265 + signed Mesa 26.3.0-39 (d1c183b2c3): VK_EXT_mesh_shader
+      CTS draw 1/1 PASS; shader-based Vulkan ray query gpubench rt.rays coherent medium
+      5/5 valid median 167.2 Mray/s (800 submits), 0 GPU faults; HW traversal & ray
+      pipeline pending'
     state: partial
   hdcp:
     aura: 1.0.0b19
@@ -304,14 +307,14 @@ features:
     state: working
   jpeg:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-jpeg-matrix.log
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-night-r2.log
     issue: https://github.com/aurora-silicon/linux/issues/4463
-    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
-    note: Both T6050 V4L2 JPEG engines encoded 24/24 synthetic frames across three
-      resolution and sampling cases. All outputs decoded in software with expected
-      geometry and chroma sampling. Both devices expose encode queues only and no
-      hardware JPEG decoder appeared.
+    kernel: f5f6446c0265
+    note: 'Saved EDGE f5f6446c0265: both T6050 V4L2 JPEG encoders (/dev/video12 v4l2jpegenc,
+      /dev/video13 v4l2video13jpegenc) encoded 5/5 640x480 NV12 frames to valid JFIF
+      JPEG (108601 B each, rc 0); encode-only, no HW JPEG decoder'
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
@@ -391,12 +394,12 @@ features:
     state: working
   nvram:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-boot.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Same-build Linux aurora-bless selected Macintosh HD for one boot,
-      the enrolled boot path reached macOS guest SSH, and the saved Aurora default
-      booted again. Persistent startup selection and recovery were outside this row.
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-night-r2.log
+    kernel: f5f6446c0265
+    note: aurora-nvram reads 42 vars; write/read/delete/verify round trip of system:aurora-hv-test
+      PASS on saved EDGE f5f6446c0265
     state: working
   perf-pmu:
     aura: 1.0.0b19

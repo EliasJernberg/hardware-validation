@@ -249,11 +249,12 @@ features:
     state: partial
   hdr:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
-    kernel: 43600d85f386
-    note: Published Edge internal HDR completed two PQ/SDR sweeps. The requested PQ
-      1000-nit patch measured +4.005 and +4.160 lux above black.
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-night-r2.log
+    kernel: f5f6446c0265
+    note: 'Saved EDGE f5f6446c0265 (26.6.2 stub): internal eDP-1 SDR/HDR bt2100 toggle
+      2/2 PASS (output_edr 0->1->0->1->0, 0 DCP errors)'
     state: working
   headphones:
     aura: 1.0.0b19

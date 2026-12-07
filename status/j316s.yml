@@ -280,13 +280,12 @@ features:
     state: working
   nvram:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-nvram.log
-    kernel: 1675a62307d2
-    note: asahi-nvram reads 39 variables; aurora-bless --next Macintosh HD booted
-      native macOS 26.2 (25C56, MacBookPro18,1) unattended and rebooted cleanly back
-      to saved EDGE 1675a62307d2 (persistent+next both Aurora, next_entry empty, Enforcing,
-      0 failed units)
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261208-hw-validate-night-r2.log
+    kernel: f5f6446c0265
+    note: aurora-nvram reads 39 vars; write/read/delete/verify round trip of system:aurora-hv-test
+      PASS on saved EDGE f5f6446c0265
     state: working
   perf-pmu:
     aura: 1.0.0b19

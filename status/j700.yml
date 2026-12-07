@@ -31,10 +31,11 @@ features:
   bench-cpu:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://browser.geekbench.com/v6/cpu/19558775
-    kernel: 1675a62307d2
-    note: Geekbench 6.7.1 CPU PASS on AC (100%, idle); see result URL
+    date: '2026-12-08'
+    evidence: https://browser.geekbench.com/v6/cpu/19569688
+    kernel: f5f6446c0265
+    note: Geekbench 6.7.1 CPU PASS on saved EDGE f5f6446c0265 on AC (82%, rc 0); full
+      log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-night-r2.log
     state: working
   bench-gpu:
     aura: 1.0.0b19

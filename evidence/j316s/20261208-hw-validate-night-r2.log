@@ -1,0 +1,34 @@
+=== j316s round2 2026-12-08T01:39:46+11:00 ===
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+--- magsafe / power_supply ---
+macsmc-ac: type=Mains online=1 status= cap= usb_type=
+macsmc-battery: type=Battery online= status=Full cap=100 usb_type=
+tps6598x-source-psy-0-0038: type=USB online=1 status= cap= usb_type=C [PD]
+tps6598x-source-psy-0-003a: type=USB online=0 status= cap= usb_type=[C] PD
+tps6598x-source-psy-0-003b: type=USB online=0 status= cap= usb_type=[C] PD
+tps6598x-source-psy-0-003f: type=USB online=0 status= cap= usb_type=[C] PD
+total 0
+drwxr-xr-x.  2 root root     0 Dec  8 01:37 .
+drwxr-xr-x. 16 root root     0 Dec  8 01:37 ..
+lrwxrwxrwx.  1 root root     0 Dec  8 01:39 0-0038 -> ../../../../devices/platform/soc/39b040000.i2c/i2c-0/0-0038
+lrwxrwxrwx.  1 root root     0 Dec  8 01:39 0-003a -> ../../../../devices/platform/soc/39b040000.i2c/i2c-0/0-003a
+lrwxrwxrwx.  1 root root     0 Dec  8 01:39 0-003b -> ../../../../devices/platform/soc/39b040000.i2c/i2c-0/0-003b
+lrwxrwxrwx.  1 root root     0 Dec  8 01:39 0-003f -> ../../../../devices/platform/soc/39b040000.i2c/i2c-0/0-003f
+--w-------.  1 root root 16384 Dec  8 01:39 bind
+lrwxrwxrwx.  1 root root     0 Dec  8 01:37 module -> ../../../../module/tps6598x
+--w-------.  1 root root 16384 Dec  8 01:37 uevent
+--w-------.  1 root root 16384 Dec  8 01:39 unbind
+--- nvram round-trip ---
+nvram_bin=/usr/sbin/aurora-nvram
+nvram_vars_count=39
+write_rc=0
+system:aurora-hv-test=ok
+read_rc=0
+del_rc=0
+VariableNotFound
+verify_del_rc=1
+--- wowlan status ---
+WoWLAN is enabled:
+ * wake up on magic packet
+--- prod check ---
+selinux=Enforcing failed=0 next=next_entry=

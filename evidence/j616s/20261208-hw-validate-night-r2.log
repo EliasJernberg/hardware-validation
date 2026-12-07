@@ -1,0 +1,17 @@
+=== j616s HDR sweep 2026-12-08T01:41:48+11:00 ===
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+orig_bl=30 als_path=/sys/bus/iio/devices/iio:device1/in_illuminance_input cs_path=/sys/kernel/debug/dri/2/eDP-1/color_state
+wake_initial: ALS=0.000 bl=30/30 output_edr: 0 
+set_sdr_rc=0
+SDR_default: ALS=0.002 bl=30/30 output_edr: 0 
+set_hdr_rc=0
+HDR_bt2100_pass1: ALS=0.000 bl=30/30 output_edr: 1 
+set_sdr2_rc=0
+SDR_pass2: ALS=0.001 bl=30/30 output_edr: 0 
+set_hdr2_rc=0
+HDR_bt2100_pass2: ALS=0.000 bl=30/30 output_edr: 1 
+restore_sdr_rc=0
+restored_SDR: ALS=0.000 bl=30/30 output_edr: 0 
+panel_off_psm3: ALS=0.000 bl=30/30 output_edr: 0 
+dcp_err_delta=0
+selinux=Enforcing failed=0 next=next_entry=

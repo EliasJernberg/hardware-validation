@@ -1,0 +1,12 @@
+=== j615 round2 2026-12-07T14:39:49+00:00 ===
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+mesa-aurora-vulkan-drivers-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-39.fc45.aurora.aarch64
+	VK_KHR_acceleration_structure                 : extension revision 13
+	VK_KHR_ray_query                              : extension revision 1
+	VK_KHR_ray_tracing_pipeline                   : extension revision 1
+GBRT=/var/lib/aurora-test/m3-beat-gpumap/gb/build/bin/gpubench-rt-vk
+device: Apple M3 (G15G C0) (Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp)
+{"schema":"gpubench-result/1","lane":"rt","test":"rt.rays","params":{"kind":"coherent","rays":262144,"preset":"medium","mesh-tris":20000,"meshes":10,"instances":256,"water-tris":32768,"seed":1234,"tmax":400,"alpha":true},"mode":"queue","depth":1,"status":"ok","warmup_ms":300,"runs":5,"run_ms":250,"primary":"mrays_s","metrics":{"us_per_submit":{"unit":"us","better":"lower","median":573.7,"p5":572.1,"p95":576.2,"n":5,"samples":[573.7,573.4,571.8,575.1,576.4]},"mrays_s":{"unit":"Mray/s","better":"higher","median":456.9,"p5":455,"p95":458.2,"n":5,"samples":[456.9,457.2,458.5,455.8,454.8]},"latency_us":{"unit":"us","better":"lower","median":559.4,"p5":511.4,"p95":625.3,"n":2179},"record_cpu_us":{"unit":"us","better":"lower","median":7.292,"p5":2.057,"p95":12.54,"n":2179},"submit_cpu_us":{"unit":"us","better":"lower","median":38.31,"p5":11.83,"p95":54.62,"n":2179},"gpu_us":{"unit":"us","better":"lower","median":321.7,"p5":307.1,"p95":342.1,"n":1304},"gpu_gap_us":{"unit":"us","better":"lower","median":253.3,"p5":186.9,"p95":336.4,"n":1303},"us_per_submit_timed":{"unit":"us","better":"lower","median":575,"p5":574.1,"p95":578.1,"n":3,"samples":[578.4,575,574]},"mrays_s_gpu":{"unit":"Mray/s","better":"higher","median":814.8,"p5":766.3,"p95":853.7,"n":1304}},"counts":{"submits":2179,"submits_timed":1304},"info":{"api":"vulkan","device":"Apple M3 (G15G C0)","driver":"Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp","scene_unique_tris":231820,"scene_instanced_tris":5128474,"scene_instances":272,"scene_build_gpu_ms":12.35},"elapsed_s":2.361}
+gpu_faults=1
+selinux=Enforcing failed=0 next=next_entry=
