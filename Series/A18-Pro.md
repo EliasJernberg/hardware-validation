@@ -14,7 +14,7 @@
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | [⚠️](https://github.com/aurora-silicon/linux/issues/4990) |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12071102-b6c1f647.log) |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-gpu-rt-mesh.log) |
-| Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log) |
+| Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/speakerguardd/pull/184#issuecomment-7474125129) |
 | Headphone jack | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log) |
 | Microphones (HQ default, LP hidden) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log) |
 | Mic hardware disconnect on lid close (capture recovers on open) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-mic-lid-353-750aeaa9.log) |
