@@ -1,0 +1,76 @@
+== 2026-12-08T00:07:37+11:00 kernel 7.3.0-f5f6446c0265-47515862135.1-aurora-edge aura 1.0.0b19
+│  │   └──1920x1080@180.002
+│  │   └──3024x1986@120.000+vrr
+   │   └──3840x2160@60.000+vrr
+PowerSaveMode before: 3
+PowerSaveMode now: 0
+-- requested 3840x2160@100.000
+connector[113]: HDMI-A-1
+	crtc=(null)
+connector[119]: DP-1
+connector[113]: HDMI-A-1
+	crtc=(null)
+connector[119]: DP-1
+[44456.017633] apple-dcp 2b2e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[44456.020364] apple-dcp 2b2e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: // off -> on: isPlug:1 un/plug.aborted: 00 un/plug.notified:01 unplug.was_called:0
+[44456.020872] apple-dcp 2b2e00000.dcp: set_digital_out_mode finished:8235
+[44456.023262] apple-dcp 2b2e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:746: IOMFB: update_legacy_skew for depth 8 narrow: Yes
+[44456.023296] apple-dcp 2b2e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:591: IOMFB: dither, enabled: Yes legacy: Yes
+[44456.023301] apple-dcp 2b2e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:746: IOMFB: update_legacy_skew for depth 8 narrow: Yes
+-- requested 3840x2160@120.000
+   │   └──3840x2160@120.000
+connector[113]: HDMI-A-1
+	crtc=crtc-4
+connector[119]: DP-1
+connector[113]: HDMI-A-1
+	crtc=crtc-4
+connector[119]: DP-1
+crtc[111]: crtc-4
+	mode: "3840x2160": 120 1188000 3840 4016 4104 4400 2160 2168 2178 2250 0x40 0x0
+crtc[111]: crtc-4
+	mode: "3840x2160": 120 1188000 3840 4016 4104 4400 2160 2168 2178 2250 0x40 0x0
+[44457.296983] apple-dcp 2b2e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[44457.299565] apple-dcp 2b2e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: // off -> on: isPlug:1 un/plug.aborted: 00 un/plug.notified:01 unplug.was_called:0
+[44457.300052] apple-dcp 2b2e00000.dcp: set_digital_out_mode finished:8198
+[44457.302051] apple-dcp 2b2e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:746: IOMFB: update_legacy_skew for depth 8 narrow: Yes
+[44457.302060] apple-dcp 2b2e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:591: IOMFB: dither, enabled: Yes legacy: Yes
+[44457.302063] apple-dcp 2b2e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:746: IOMFB: update_legacy_skew for depth 8 narrow: Yes
+-- requested 3840x2160@120.000+vrr
+   │   └──3840x2160@120.000+vrr
+connector[113]: HDMI-A-1
+	crtc=crtc-4
+connector[119]: DP-1
+connector[113]: HDMI-A-1
+	crtc=crtc-4
+connector[119]: DP-1
+crtc[111]: crtc-4
+	mode: "3840x2160": 120 1188000 3840 4016 4104 4400 2160 2168 2178 2250 0x40 0x0
+crtc[111]: crtc-4
+	mode: "3840x2160": 120 1188000 3840 4016 4104 4400 2160 2168 2178 2250 0x40 0x0
+[44457.296983] apple-dcp 2b2e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[44457.299565] apple-dcp 2b2e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: // off -> on: isPlug:1 un/plug.aborted: 00 un/plug.notified:01 unplug.was_called:0
+[44457.300052] apple-dcp 2b2e00000.dcp: set_digital_out_mode finished:8198
+[44457.302051] apple-dcp 2b2e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:746: IOMFB: update_legacy_skew for depth 8 narrow: Yes
+[44457.302060] apple-dcp 2b2e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:591: IOMFB: dither, enabled: Yes legacy: Yes
+[44457.302063] apple-dcp 2b2e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:746: IOMFB: update_legacy_skew for depth 8 narrow: Yes
+== restore
+-- requested 3840x2160@60.000+vrr
+   │   └──3840x2160@60.000+vrr
+connector[113]: HDMI-A-1
+	crtc=crtc-4
+connector[119]: DP-1
+connector[113]: HDMI-A-1
+	crtc=crtc-4
+connector[119]: DP-1
+crtc[111]: crtc-4
+	mode: "3840x2160": 60 594000 3840 4016 4104 4400 2160 2168 2178 2250 0x48 0x0
+crtc[111]: crtc-4
+	mode: "3840x2160": 60 594000 3840 4016 4104 4400 2160 2168 2178 2250 0x48 0x0
+[44479.739113] apple-dcp 2b2e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[44479.743109] apple-dcp 2b2e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: // off -> on: isPlug:1 un/plug.aborted: 00 un/plug.notified:01 unplug.was_called:0
+[44479.743944] apple-dcp 2b2e00000.dcp: set_digital_out_mode finished:8184
+[44479.747167] apple-dcp 2b2e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:746: IOMFB: update_legacy_skew for depth 8 narrow: Yes
+[44479.747181] apple-dcp 2b2e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:591: IOMFB: dither, enabled: Yes legacy: Yes
+[44479.747184] apple-dcp 2b2e00000.dcp: RTKit: syslog message: lock_Dither_v24.cpp:746: IOMFB: update_legacy_skew for depth 8 narrow: Yes
+PowerSaveMode restored: 3
+kernel warn count: 0
