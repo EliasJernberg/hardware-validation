@@ -72,6 +72,15 @@ features:
     note: 1080p NV12 stream with auto exposure; earlier 'dark' was lid closed / AE
       warm-up
     state: working
+  capture-privacy-overlay:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7487034327
+    kernel: f5f6446c0265
+    note: Exact F45 a1f4ae577b05 installed and verified. The internal eDP connector
+      was disconnected and scanout remains to test.
+    state: untested
   cpu-info:
     aura: 1.0.0b19
     date: '2026-12-06'
