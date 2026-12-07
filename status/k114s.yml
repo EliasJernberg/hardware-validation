@@ -139,15 +139,16 @@ features:
       default predates #4440 and gets it at the next EDGE promotion.'
     state: working
   deep-sleep:
-    aura: dev-413fbc9daf36
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4708#issuecomment-7453427275
+    aura: 1.0.0b19
+    by: MAC-K114S
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-combo4-deep-refusal.log
     issue: https://github.com/aurora-silicon/linux/pull/4708
-    kernel: 758681358af7
-    note: Stub 27.2. Saved DT has no T6050 sleep description (mem_sleep [s2idle] only).
-      With linux#4708's K114s DTB on EDGE 758681358af7 the sleep controller probes
-      and deep is the default, but rtc1 deep x3 is refused cleanly by external DCP
-      302e00000 (ext 2 quiesce -16) with two externals attached; no reset.
+    kernel: a3512ad64644
+    note: 'With #4708 (+hpm0 S3) deep is offered and default; on a3512ad6 (has #4904)
+      0/3 sleeps, no reset: the fixed-HDMI DCP refuses (-16, ''a DPTX port still connected'')
+      with the TV on HDMI while the DP-2 external tears down cleanly. Fix owned by
+      DEEPSLEEP-ALL; s2idle passes.'
     state: broken
   display:
     date: '2026-12-06'
