@@ -1,0 +1,33 @@
+=== BOOT ===
+Linux k114s 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
+Enforcing
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+boot_success=1
+next_entry=
+=== DISPLAY_AND_REFRESH ===
+()
+--- available eDP-1 modes ---
+└──Monitor eDP-1 (Built-in display)
+       ├──3024x1986@120.000
+       └──3024x1986@120.000+vrr
+--- ProMotion modeset cycle (preserving DP-2 + HDMI-1) ---
+Failed to create configuration: No mode 3024x1986@60.000 available for eDP-1
+target=3024x1986@60.000 rc=1 actual=│ └──3024x1986@120.000+vrr
+Failed to create configuration: No mode 3024x1986@48.000 available for eDP-1
+target=3024x1986@48.000 rc=1 actual=│ └──3024x1986@120.000+vrr
+target=3024x1986@120.000 rc=0 actual=│ └──3024x1986@120.000
+target=3024x1986@120.000+vrr rc=0 actual=│ └──3024x1986@120.000+vrr
+--- dcp_check ---
+apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13709: virtual IOMFBStatus IOMFB::UPPipeDCP_H17GSCD::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode ch
+apple-dcp 392e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:131: IOMFB: clearing M3 reset
+apple-dcp 2b2e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13709: virtual IOMFBStatus IOMFB::UPPipeDCP_H17GSCD::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode ch
+apple-dcp 2b2e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:131: IOMFB: clearing M3 reset
+=== S2IDLE ===
+pmu_rtc=rtc1
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Mon Dec  7 15:21:29 2026
+s2idle rc=0 dt=14s success=0->1 fail=0->0
+PM: suspend entry (s2idle)
+PM: suspend devices took 0.229 seconds
+PM: suspend exit
+=== POST_CHECKS ===

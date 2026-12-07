@@ -1,0 +1,39 @@
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+inactive
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+ - #0: right-middle-finger
+ - #1: right-index-finger
+ao 1 "/net/reactivated/Fprint/Device/0"
+OF: reserved mem: 0x00000100060d4000..0x000001000667ffff (5808 KiB) map non-reusable sep-firmware
+systemd-pcrosseparator.service - TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+systemd-pcrnvdone.service - TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+apple_sep: apple_sep: SEP DART state: enabled=false, apple,dma-offset present=true, apple,dma-range present=true
+apple_sep: apple_sep: SEP DART changeset applied (offset BIT(40), range 0..4 GiB, status okay)
+platform 29e400000.sep: Adding to iommu group 24
+apple_sep: apple_sep: SEP node enabled; platform device should now exist
+apple_sep 29e400000.sep: SEP platform profile: T8122/J613
+apple_sep: xART guard level 1: 9 session records exist, 0 created by Linux; the other 9 are protected
+apple_sep 29e400000.sep: xART: APFS-resolved .gl extent (base 0x4d4000); 170 slots, 11 live records, max revision 587, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+apple_sep 29e400000.sep: trusted-keys: registering "trusted" key type backed by the SEP ref-key seal
+trusted_key: trusted_key: source 'applesep' registered
+apple_sep 29e400000.sep: attach: 7 endpoints advertised in 18 messages
+apple_sep 29e400000.sep: xART: using /chosen/apfs-preboot-uuid
+apple_sep 29e400000.sep: ready in 3121 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+apple_sep 29e400000.sep: hwrng: registered after ready-phase survey (attempt 1)
+apple-mesa spi0.0: sep sensor: CS timing 20 ns programmed in hardware
+apple-mesa spi0.0: sep sensor: power line from the device node, driven low
+apple-mesa spi0.0: sep sensor: bound, 8000000 Hz, mode 1 (CPOL=0 CPHA=1)
+apple_sep: apple_sep: sensor node present in the device tree; enabling it and its SPI bus
+apple_sep 29e400000.sep: sensor: power via the sensor node's own gpios property
+apple_sep 29e400000.sep: sbio: identity count 0 before the cold-match preparation
+apple_sep 29e400000.sep: sks: snapshot identity bound to recovered and designated bag; generated lookup false
+apple_sep 29e400000.sep: scrd: cold-match credential established true (1 live)
+apple_sep 29e400000.sep: sbio: pre-restore special unlock true, SCRD match context true
+apple_sep 29e400000.sep: sbio: master catacomb LOAD_CATACOMB answered status 0 with post-load state Some(3)
+apple_sep 29e400000.sep: sbio: restore master catacomb state Some(1) outcome Restored
+apple_sep 29e400000.sep: sbio: lock state of user 501 is 0x0015 (lockout set: biometry-lockout before-first-unlock)
+apple_sep 29e400000.sep: sbio: user 501 now has 0 enrolled identities in the enclave
+apple_sep 29e400000.sep: sbio: owner catacomb LOAD_CATACOMB answered status 0 with post-load state Some(3)
