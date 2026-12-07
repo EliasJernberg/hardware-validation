@@ -7,3 +7,7 @@ Of the supported cases, all 1,620 passed with no failures, warnings, or kernel G
 The result covers the exact PR patch on the stated base. The contributor did not provide an overlay archive or binary digest.
 
 [Contributor's exact-patch J773g result](https://github.com/aurora-silicon/mesa/pull/2058#issuecomment-7487968876)
+
+## Landing source comparison
+
+REVIEW8 reconstructed the reported J773g source tree from the stated base and patch. Its agx_spill.c blob cecada07aded87279d9c27cfeda3806740b71e9e matches the file in the landed merge 27bc0de4dd5f0d653c13b5f976aecdfd063beea2. Six other files differ between the reported test source and the landing due to intervening aurora-wip changes. The comparison verifies the spill compiler file's parity with the reported source combination.
