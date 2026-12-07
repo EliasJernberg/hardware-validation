@@ -54,9 +54,9 @@ features:
     state: working
   boot:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12071102-b6c1f647.log
-    kernel: b6c1f647b105
-    note: EDGE cut c12071102-b6c1f647
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -145,9 +145,9 @@ features:
     state: untested
   gpu:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12071102-b6c1f647.log
-    kernel: b6c1f647b105
-    note: EDGE cut c12071102-b6c1f647
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   hdcp:
     aura: 1.0.0b19
@@ -338,9 +338,9 @@ features:
     state: untested
   s2idle:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12071102-b6c1f647.log
-    kernel: b6c1f647b105
-    note: EDGE cut c12071102-b6c1f647
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   scaler:
     aura: 1.0.0b19
@@ -508,7 +508,7 @@ features:
     state: working
   wifi:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12071102-b6c1f647.log
-    kernel: b6c1f647b105
-    note: EDGE cut c12071102-b6c1f647
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working

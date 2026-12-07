@@ -56,9 +56,9 @@ features:
     state: working
   boot:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12071102-b6c1f647.log
-    kernel: b6c1f647b105
-    note: EDGE cut c12071102-b6c1f647
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
@@ -128,11 +128,10 @@ features:
       awake 1.15 W cross-checked against SMC Total System Power).'
     state: working
   display:
-    aura: 1.0.0b19
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/2465#issuecomment-7468313127
-    kernel: 2afc72460fa2
-    note: eDP-1 2408x1506 + backlight pre/post 2x s2idle on fw27 DCP (#2465)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -155,9 +154,9 @@ features:
     state: working
   gpu:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12071102-b6c1f647.log
-    kernel: b6c1f647b105
-    note: EDGE cut c12071102-b6c1f647
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
@@ -303,12 +302,10 @@ features:
       exercised
     state: working
   s2idle:
-    aura: 1.0.0b19
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/2465#issuecomment-7468313127
-    kernel: 2afc72460fa2
-    note: 2/2 10s s2idle cycles on apple-pmu rtc0, panel relight + post-sleep backlight
-      (#2465)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   scaler:
     aura: 1.0.0b18-g16648d69
@@ -459,9 +456,9 @@ features:
     state: working
   wifi:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12071102-b6c1f647.log
-    kernel: b6c1f647b105
-    note: EDGE cut c12071102-b6c1f647
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

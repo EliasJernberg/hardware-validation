@@ -50,12 +50,10 @@ features:
       the controller still powered. Pair/reconnect was outside this trial. https://github.com/aurora-silicon/linux/pull/2975#issuecomment-7438677451'
     state: working
   boot:
-    aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/2417#issuecomment-7478403317
-    kernel: 7da171be6976768ae2b9fa004789d8eed00e2ef7
-    note: 27.2 stub, GNOME and two DCPs bound under the matched DTB; HDMI at 1920x1080
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   cpu-info:
     aura: 1.0.0b19
@@ -155,9 +153,9 @@ features:
     state: untested
   gpu:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-edge-c12071102-b6c1f647.log
-    kernel: b6c1f647b105
-    note: EDGE cut c12071102-b6c1f647
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   hdcp:
     aura: 1.0.0b19
@@ -296,9 +294,9 @@ features:
     state: working
   s2idle:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-edge-c12071102-b6c1f647.log
-    kernel: b6c1f647b105
-    note: EDGE cut c12071102-b6c1f647
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   scaler:
     aura: 1.0.0b19

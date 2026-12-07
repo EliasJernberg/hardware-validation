@@ -59,12 +59,10 @@ features:
     note: controller powered, 8 s scan sees 26 devices; pairing not exercised
     state: working
   boot:
-    aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/2417#issuecomment-7478403317
-    kernel: 7da171be6976768ae2b9fa004789d8eed00e2ef7
-    note: 27.2 stub, GNOME and two DCPs bound under the matched DTB; eDP at 2880x1864
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   cam-privacy-led:
     aura: fd476e29
@@ -137,9 +135,9 @@ features:
     state: working
   display:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-edge-c12071102-b6c1f647.log
-    kernel: b6c1f647b105
-    note: EDGE cut c12071102-b6c1f647
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -176,9 +174,9 @@ features:
     state: partial
   gpu:
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-edge-c12071102-b6c1f647.log
-    kernel: b6c1f647b105
-    note: EDGE cut c12071102-b6c1f647
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
@@ -367,10 +365,10 @@ features:
       boot 72 s later; the Mac also came back on 1675a623 from a one-shot at 02:16'
     state: working
   s2idle:
-    aura: 1.0.0b19
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/4927#issuecomment-7468930511
-    kernel: a36ceba6307f
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   scaler:
     aura: 1.0.0b19
@@ -521,12 +519,10 @@ features:
       without WoWLAN (brcmfmac: wakes only from suspend-to-idle), RTC woke it'
     state: partial
   wifi:
-    aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/2417#issuecomment-7478403317
-    kernel: 7da171be6976768ae2b9fa004789d8eed00e2ef7
-    note: 27.2 stub, associated and reached Wi-Fi gateway during the matched DTB trial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-edge-c12071636-282befd3.log
+    kernel: 282befd36b20
+    note: EDGE cut c12071636-282befd3
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
