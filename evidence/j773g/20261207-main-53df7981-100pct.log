@@ -1,0 +1,79 @@
+=== J773g linux@main 53df79816e91 (100% green: USB3 + speakers + S2R) ===
+2026-12-07T02:43:16Z
+Linux alarm 7.3.0-j773g-main+ #5 SMP PREEMPT_DYNAMIC Sun Dec  6 21:39:42 EST 2026 aarch64 GNU/Linux
+boot_id=aac4b720-f182-4aaf-9347-b005bd358b68
+Image  sha256=41e2d9b5da85a46d5b52f5997e3bb9807c2106c0ea745e52e6d0533328770e0b
+DTB    sha256=7e5b5c0fe51d29438991bab11089497250be89a2bd01ccc925f18b69420df4a2
+Initrd sha256=fdd46549be4dfd6040f784c8b380317d8483554a6b7335cce2de95695a68a04e
+failed_units=0
+DP-3=connected modes=3840x2160
+--- 1. Pre-sleep USB (front USB2 05ac:800b + front USB3 10Gb/s 05ac:800c + rear Type-C) ---
+  1-1: 05ac:800b speed=480M usb=2.10 product='USB2 Hub'
+  2-1: 05ac:800c speed=10000M usb=3.20 product='USB3 Gen2 Hub'
+  3-1: 05e3:0f01 speed=12M usb=2.01 product='Billboard Device'
+  usb1: 1d6b:0002 speed=480M usb=2.00 product='xHCI Host Controller'
+  usb2: 1d6b:0003 speed=10000M usb=3.10 product='xHCI Host Controller'
+  usb3: 1d6b:0002 speed=480M usb=2.00 product='xHCI Host Controller'
+  usb4: 1d6b:0003 speed=10000M usb=3.10 product='xHCI Host Controller'
+PRE_SLEEP_FRONT_USB: 800b_480M=1 800c_10000M=1
+--- 2. Pre-sleep Internal Speaker (AppleJ773g, spk_v2_only, speakerguardd-v2 AID36) ---
+ 0 [AppleJ773g     ]: macaudio - Mac mini J773g
+                      Mac mini J773g
+ 1 [AppleJack      ]: macaudio - Mac mini J773 Jack
+                      Mac mini J773 Jack
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+ 9 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+active
+Dec 06 21:42:07 alarm systemd[1]: Starting Speaker protection supervisor (in-graph, macOS-parity)...
+Dec 06 21:42:07 alarm speakerguardd-gate[811]: speakerguardd-gate: starting: j773g (atsp) is gated for v2 and the kernel has the v2 interface on AppleJ773g: speakerguardd v2 protects the speakers
+Dec 06 21:42:08 alarm speakerguardd[889]: self-check: j773g wiring d1d62e8a0aaaef3d (derived-nosense), kernel 7.3.0-j773g-main+, params 5b85d102cd1a
+Dec 06 21:42:08 alarm speakerguardd[889]: V/I sense initialized: 2 switches enabled and read back
+Dec 06 21:42:08 alarm speakerguardd[889]: crossover declared to the kernel: true
+Dec 06 21:42:08 alarm speakerguardd[889]: j773g: card 0 (AppleJ773g), speaker PCM 1 "Secondary" (1 substreams), blob 0x9c06ba04 at 11900 mV full scale
+Dec 06 21:42:08 alarm systemd[1]: Started Speaker protection supervisor (in-graph, macOS-parity).
+numid=3,iface=MIXER,name='Speaker Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=201,step=0
+  : values=0
+  | dBscale-min=-100.50dB,step=0.50dB,mute=1
+amixer: Control sysdefault:0 element write error: Operation not permitted
+
+Playing raw data 'stdin' : Signed 24 bit Little Endian, Rate 48000 Hz, Channels 6
+aplay: pcm_write:2191: write error: Input/output error
+unowned_aplay_rc=1 (expected non-zero -EIO)
+REPREPARE_PRE_SLEEP: 2/2 PASS (0 EBUSY)
+RENEWAL_LOSS: rc=-32 dt_ms=75.1 speaker_vol=0
+OWNER_EXIT: rc=-32 dt_ms=6.0 speaker_vol=0
+active
+--- 3. s2idle + real SoC-off deep sleep ---
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using /dev/rtc1 at Mon Dec  7 02:43:29 2026
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using /dev/rtc1 at Mon Dec  7 02:43:40 2026
+--- 4. Post-deep-sleep verification (USB3 + speakers + health) ---
+boot_id_after=aac4b720-f182-4aaf-9347-b005bd358b68 same_boot=YES
+suspend_stats success=2 fail=0
+[    0.053771] apple-sleep 380700000.sleep-controller: deep sleep is the default: boot object resumes 0
+[   80.431756] apple-sleep 380700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+  1-1: 05e3:0f01 speed=12M usb=2.01 product='Billboard Device'
+  2-1: 05ac:800b speed=480M usb=2.10 product='USB2 Hub'
+  4-1: 05ac:800c speed=10000M usb=3.20 product='USB3 Gen2 Hub'
+  usb1: 1d6b:0002 speed=480M usb=2.00 product='xHCI Host Controller'
+  usb2: 1d6b:0002 speed=480M usb=2.00 product='xHCI Host Controller'
+  usb3: 1d6b:0003 speed=10000M usb=3.10 product='xHCI Host Controller'
+  usb4: 1d6b:0003 speed=10000M usb=3.10 product='xHCI Host Controller'
+POST_DEEP_FRONT_USB: 800b_480M=1 800c_10000M=1
+atc_xhci_errors=1
+speakerguardd_v2=active
+failed_units_after=0
+DP-3_after=connected
+ 0 [AppleJ773g     ]: macaudio - Mac mini J773g
+                      Mac mini J773g
+ 1 [AppleJack      ]: macaudio - Mac mini J773 Jack
+                      Mac mini J773 Jack
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+ 9 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+=== VERDICT: PASS (100% GREEN ON linux@main 53df79816e91) ===

@@ -290,12 +290,14 @@ features:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log
-    issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: 5b572f4c6a52
-    note: Internal SN012776 speaker amp (i2c3 codec@38) is disabled in DT pending
-      sound card and speakerguardd v2 protection profile (linux#4155)
-    state: broken
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-main-53df7981-100pct.log
+    kernel: 53df79816e91
+    note: 'linux@main 53df79816e91 (#4967 + #4974): internal SN012776 mono speaker
+      (AppleJ773g, spk_v2_only) fail-closed unowned (-EIO, vol=0, no legacy unlock),
+      supervised by speakerguardd-v2 AID36 (derived-nosense, 11900 mV), renewal-loss
+      (75.1 ms) and owner-exit (6.0 ms) floor amp, sense-less drop->prepare 2/2 PASS,
+      active across s2idle and deep sleep (boot object resumes 0 -> 1)'
+    state: working
   stub-272:
     aura: 1.0.0b19
     by: DjDeveloperr
@@ -308,13 +310,14 @@ features:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log
-    issue: https://github.com/aurora-silicon/linux/pull/2683
-    kernel: 5b572f4c6a52
-    note: Rear USB-C/USB4 ports (port0..2 active partners, xHCI usb1..8 incl. 10 Gb/s
-      SS root hubs) and front USB2 hub (05ac:800b, 480 Mb/s) work pre- and post-deep-sleep;
-      front USB3 SuperSpeed (05ac:800c) pending linux#2683
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-main-53df7981-100pct.log
+    kernel: 53df79816e91
+    note: 'linux@main 53df79816e91 (#2683): rear USB-C/USB4 ports (10 Gb/s SS) and
+      front USB-C on-board hub both USB2 (05ac:800b, 480M, USB 2.10) and USB3 Gen2
+      SuperSpeed Plus (05ac:800c, 10000M, USB 3.20) enumerate cleanly on cold boot
+      and re-enumerate across s2idle and deep sleep (boot object resumes 0 -> 1, 0
+      failed units)'
+    state: working
   usb-pd:
     aura: 1.0.0b19
     by: DjDeveloperr
