@@ -1,0 +1,182 @@
+=== META ===
+BOARD=j473 model=Apple Mac mini (M2, 2023) kernel=7.3.0-84734bd09c79-47817180667.1-aurora-edge stage2=dev-13ecd872706b osfw=27.2 sysfw=27.2 boot=c4297abd-6605-4c3f-af06-d5b3cedce98e date=2026-12-07T16:25:19Z user=user
+SELINUX=Enforcing FAILED_PRE=0 NEXT=next_entry=
+=== SUBSYSTEM:DISPLAY ===
+dcp_bad_warnings=0
+apple-dcp 231c00000.dcp: AFK timeout channel=3 tag=0x10 TX r/w=0x380/0x380 RX r/w=0xe00/0xe00 running=1 crashed=0
+apple-dcp 231c00000.dcp: error closing the replaced audio service on channel 3: -110
+apple-dcp 231c00000.dcp: AFK timeout channel=7 tag=0xf0 TX r/w=0xc00/0xc00 RX r/w=0x1180/0x1180 running=1 crashed=0
+apple-dcp 231c00000.dcp: error closing the replaced audio service on channel 7: -110
+conn=card1-DP-1 status=disconnected enabled=disabled top_modes=
+conn=card1-DP-2 status=disconnected enabled=disabled top_modes=
+conn=card1-HDMI-A-1 status=connected enabled=enabled top_modes=1920x1080 1920x1080 1920x1080 1920x1080 
+conn=card2-DP-3 status=disconnected enabled=disabled top_modes=
+conn=card2-DP-4 status=disconnected enabled=disabled top_modes=
+conn=card2-DP-5 status=disconnected enabled=disabled top_modes=
+conn=card2-DVI-D-1 status=disconnected enabled=disabled top_modes=
+conn=card2-HDMI-A-2 status=disconnected enabled=disabled top_modes=
+Monitors:
+└──Monitor HDMI-1 (Acer Technologies 27")
+   ├──Current mode
+       └──Backlight: None
+Logical monitors:
+└──Logical monitor #1
+   ├──Scale: 1.0
+   └──Monitors: (1)
+       └──HDMI-1 (Acer Technologies 27")
+dcp_new_errors=0
+=== SUBSYSTEM:GPU ===
+	apiVersion         = 1.4.363
+	deviceName         = Apple M2 (G14G B0)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+vk_ext: VK_KHR_acceleration_structure VK_KHR_cooperative_matrix VK_KHR_ray_query 
+render.light api=None renderer=None version= us_per_submit_median=305.3435
+render.light api=gl renderer=NV134 version=4.3 (Core Profile) Mesa 26.3.0-devel (git-d1c183b2c3) us_per_submit_median=223.8355
+gpubench vk rc=0 gl rc=0
+rt.rays {'us_per_submit': 3251.15, 'mrays_s': 80.63, 'latency_us': 3181.04, 'record_cpu_us': 8.625, 'submit_cpu_us': 37.79, 'gpu_us': 2861.83, 'gpu_gap_us': 334.3, 'us_per_submit_timed': 3234.16, 'mrays_s_gpu': 91.6}
+gpubench rt.rays rc=0
+gpu_new_faults=0
+=== SUBSYSTEM:AUDIO ===
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+ 0 [AppleJ473      ]: macaudio - Mac mini J473
+                      Mac mini J473
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+ 9 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+dcid /sys/kernel/debug/asoc/Mac mini J473/cs42l84.1-004b/dcid: status: unplugged generation: 3 timestamp_ns: 284263295662 range: 0 gnd_sel: 0 dac_code: 0 u_code: 0 d_code: 0 delta: 0 off_trim: 0x00 gain_trim: 0x00 pd_trim: 0x00 r_pd_ohms: 0 r_parallel_ohms: 0 r_headphone_ohms: 0 dac_ctl1: 0x60 fullsc_comp: 0x00 
+dcid /sys/kernel/debug/asoc/Mac mini J473/cs42l84.1-004b/dcid: status: unplugged generation: 3 timestamp_ns: 284263295662 range: 0 gnd_sel: 0 dac_code: 0 u_code: 0 d_code: 0 delta: 0 off_trim: 0x00 gain_trim: 0x00 pd_trim: 0x00 r_pd_ohms: 0 r_parallel_ohms: 0 r_headphone_ohms: 0 dac_ctl1: 0x60 fullsc_comp: 0x00 
+Simple mixer control 'Headphone',0
+Simple mixer control 'Headphone Playback Mux',0
+Simple mixer control 'Headset Mic',0
+Simple mixer control 'Jack ADC HPF',0
+Simple mixer control 'Jack ADC PGA',0
+Simple mixer control 'Jack ADC Preamp',0
+Simple mixer control 'Jack ADC WNF',0
+Simple mixer control 'Jack DAC',0
+Simple mixer control 'Jack DACA Select',0
+Simple mixer control 'Jack DACB Select',0
+80	alsa_input.platform-sound.HiFi__Headset__source	PipeWire	s32le 1ch 48000Hz	SUSPENDED
+default_source=alsa_input.platform-sound.HiFi__Headset__source internal_source=none
+  period_step  : 1
+  avail_min    : 6000
+  period_event : 0
+  start_threshold  : 24000
+  stop_threshold   : 24000
+  silence_threshold: 0
+  silence_size : 0
+  boundary     : 6755399441055744000
+  appl_ptr     : 0
+  hw_ptr       : 0
+j473_hdmi_aplay_rc=0 card=8
+=== SUBSYSTEM:CAMERA ===
+camera=NA_OR_SKIPPED
+=== SUBSYSTEM:VENC_CODEC ===
+video10=apple-jpeg video11=apple-jpeg-dec video12=apple-jpeg video13=apple-jpeg-dec video14=apple-scaler video15=apple-prores video16=apple-prores-decode video17=apple-ave video18=avd 
+apple-jpeg 265000000.jpeg: JPEG encoder, HWREV 0xe0008
+apple-jpeg 265008000.jpeg: JPEG encoder, HWREV 0xe0008
+apple-scaler 263000000.scaler: MSR hardware-version 13, id 0x10c000a, stale status 0x0
+apple-prores 27d000000.video-codec: ProRes codec, id 0x30000
+apple-ave 267100000.video-codec: firmware build 26B123 (TEXT 0x11c000 CRC 077a3444, DATA 0x128000)
+dec_h264 rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+dec_hevc rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+dec_vp9 rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+dec_av1 NA
+enc_h264 rc=0 bytes=669595 h264,640,360,60 psnr=average:21.526749
+enc_h265 rc=0 bytes=790040 hevc,640,360,N/A psnr=
+jpeg_enc rc=0 mjpeg,640,360 psnr=
+scaler rc=0 bytes=5184000 psnr=average:35.773743
+=== SUBSYSTEM:BONUS_BT_NFC_SEP_HWMON ===
+	Name: m2-mm
+	Powered: yes
+	Discovering: no
+bt_devices_6s=20
+nfc_sysfs=/sys/bus/spmi/drivers/apple-stockholm 
+[    8.359141] apple-stockholm 3-08: NCI 1.0 controller, manufacturer 0x04, firmware 880102d2, 5 RF interfaces; parked off
+[   13.225183] apple_sep 25e400000.sep: ready in 3116 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[   13.703621] apple_sep 25e400000.sep: hwrng: registered after ready-phase survey (attempt 1)
+hwrng_cur=apple-sep read=64
+hwmon macsmc_hwmon: temp10_input=32945 temp11_input=34459 temp12_input= temp13_input= temp14_input= temp15_input=39001 temp16_input=31418 temp17_input=38284 temp18_input=32474 temp19_input=40368 temp1
+hwmon macsmc_soc_die: temp1_input=39001 
+=== SUBSYSTEM:HDCP ===
+card=/dev/dri/card1 kernel=7.3.0-84734bd09c79-47817180667.1-aurora-edge
+apple-dcp 231c00000.dcp: HDCP: transmitter on SEP channel 5
+apple-dcp 271c00000.dcp: HDCP: transmitter on SEP channel 7
+apple_sep 25e400000.sep: ready in 3116 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+connectors: DP-1:disconnected DP-2:disconnected HDMI-A-1:connected
+=== 16:25:39 stop gdm
+HDMI-A-1     id 74   connected    CP Undesired type0
+DP-1         id 83   disconnected CP Undesired type0
+DP-2         id 91   disconnected CP Undesired type0
+DP-1: Undesired
+PROP DP-1 rc=2
+DP-2: Undesired
+PROP DP-2 rc=2
+HDMI-A-1: Undesired
+PROP HDMI-A-1 rc=2
+=== 16:25:45 HDMI-A-1 type0
+   0.005 s HDMI-A-1: Desired
+RESULT HDMI-A-1 type0 rc=2
+=== 16:26:15 HDMI-A-1 DPMS cycle
+ACTIVE=0 -> HDMI-A-1: Desired
+ACTIVE=1 -> HDMI-A-1: Desired
+   0.000 s after on HDMI-A-1: Desired
+RESULT HDMI-A-1 dpms rc=2
+=== 16:26:51 HDMI-A-1 type1
+   0.005 s HDMI-A-1: Desired
+RESULT HDMI-A-1 type1 rc=2
+=== 16:27:21 start gdm
+[    1.275020] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: transmitter on SEP channel 5
+[    1.276796] m2-mm kernel: apple-dcp 271c00000.dcp: HDCP: transmitter on SEP channel 7
+[    1.328630] m2-mm kernel: apple-dcp 271c00000.dcp: HDCP: started the DP device endpoint 0x27
+[    1.330007] m2-mm kernel: apple-dcp 271c00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+[    1.349008] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: started the DP device endpoint 0x27
+[    1.353017] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+[   13.225869] m2-mm kernel: apple_sep 25e400000.sep: ready in 3116 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[   13.343052] m2-mm kernel: apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 5
+[   13.344083] m2-mm kernel: apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 7
+[   13.856681] m2-mm kernel: apple-dcp 231c00000.dcp: AFK timeout channel=3 tag=0x10 TX r/w=0x380/0x380 RX r/w=0xe00/0xe00 running=1 crashed=0
+[   24.285044] m2-mm kernel: apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 9
+[   24.286066] m2-mm kernel: apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 11
+[   24.864712] m2-mm kernel: apple-dcp 231c00000.dcp: AFK timeout channel=7 tag=0xf0 TX r/w=0xc00/0xc00 RX r/w=0x1180/0x1180 running=1 crashed=0
+[  266.867886] m2-mm kernel: apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 13
+[  266.868013] m2-mm kernel: apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 15
+[  304.405040] m2-mm kernel: apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 17
+[  304.405796] m2-mm kernel: apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 19
+[  316.307017] m2-mm HDCP-ROW: stop gdm
+[  316.572053] m2-mm kernel: apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 21
+[  316.572581] m2-mm kernel: apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 23
+[  322.855035] m2-mm HDCP-ROW: HDMI-A-1 type0
+[  327.655072] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+[  332.380144] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+[  338.729053] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+[  346.677048] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+[  352.864030] m2-mm HDCP-ROW: HDMI-A-1 DPMS cycle
+[  355.941025] m2-mm kernel: apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 25
+[  355.941613] m2-mm kernel: apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 27
+[  360.063041] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+[  364.803039] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+[  371.146043] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+[  379.095044] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+[  388.014023] m2-mm HDCP-ROW: HDMI-A-1 type1
+[  391.880045] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+[  411.095065] m2-mm kernel: apple-dcp 231c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+[  418.086025] m2-mm HDCP-ROW: start gdm
+RESULT best=none
+hdcp_row_rc=0
+=== SUBSYSTEM:SLEEP ===
+pmu_rtc=rtc1 mem_sleep=[s2idle]
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Mon Dec  7 16:27:42 2026
+s2idle rc=0 dt=11s success=1->2 fail=0->0
+PM: suspend entry (s2idle)
+PM: suspend devices took 3.859 seconds
+PM: suspend exit
+deep=SKIPPED(try_deep=0)
+=== POST_CHECKS ===
+selinux=Enforcing failed=0 next=next_entry=
+new_dmesg_err_lines:
+R3_EDGE84734_DONE
