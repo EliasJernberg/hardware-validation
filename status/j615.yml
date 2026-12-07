@@ -472,14 +472,15 @@ features:
     state: working
   usb:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
+    date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-default-f5f6446c-reverify.log
+    issue: https://github.com/aurora-silicon/linux/issues/4416
     kernel: f5f6446c0265
-    note: 'DEFAULT f5f6446c (has #4311): dwc3 DEVICE mode works: NCM gadget on 702280000.usb
-      configured at high-speed in 2 s with the M1 Pro as host; USB4 tbnet 8.59/7.48
-      Gb/s (12-03). Still to run: USB-C host mode with a USB device plugged into J615
-      (hands)'
+    note: 'DEFAULT f5f6446c (has #4311): dwc3 DEVICE mode works (NCM gadget on 702280000.usb
+      at 480M; USB4 tbnet 8.59/7.48 Gb/s). Host mode vs tethered M1 Pro gadget (702280000.usb)
+      enumerates 1d6b:0104 at 480M then hits SET_CONFIGURATION -110 as peer logs dwc3
+      wait-for-SETUP timeout (linux#4416 comment 7487135905; USB2 L1 LPM bug owned
+      by TB-USB4-ALL).'
     state: partial
   usb-pd:
     aura: 1.0.0b19
