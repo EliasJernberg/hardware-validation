@@ -1,0 +1,336 @@
+[k114s] staging geekbench6...
+HOST Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026) compat=apple,k114sapple,t6050apple,arm-platform kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge stage2=1.0.0b19 osfw=27.2 sysfw=27.2 boot=8a158362-6f6e-48f0-b69d-3db94527c0b3 date=2026-12-07T13:09:48Z user=user
+### boot
+system=running failed_units=0 session=38 type=wayland state=active default_kernel=/boot/vmlinuz-7.3.0-f5f6446c0265-47515862135.1-aurora-edge next_entry=empty selinux=Enforcing
+### stub-272
+os-fw-version=27.2 system-fw-version=27.2 stage2=1.0.0b19
+### display + notch + refresh
+card1-DP-1 status=disconnected enabled=disabled modes=
+card1-DP-10 status=disconnected enabled=disabled modes=
+card1-DP-11 status=disconnected enabled=disabled modes=
+card1-DP-12 status=disconnected enabled=disabled modes=
+card1-DP-2 status=connected enabled=disabled modes=1920x1080 1920x1080 1920x1080 
+card1-DP-3 status=disconnected enabled=disabled modes=
+card1-DP-4 status=disconnected enabled=disabled modes=
+card1-DP-5 status=disconnected enabled=disabled modes=
+card1-DP-6 status=disconnected enabled=disabled modes=
+card1-DP-7 status=disconnected enabled=disabled modes=
+card1-DP-8 status=disconnected enabled=disabled modes=
+card1-DP-9 status=disconnected enabled=disabled modes=
+card1-eDP-1 status=connected enabled=disabled modes=3024x1986 
+card1-HDMI-A-1 status=connected enabled=disabled modes=3840x2160 4096x2160 4096x2160 
+chosen show-notch=present
+/proc/device-tree/soc/dcp@48ae00000 notch-height=00000060
+/proc/device-tree/soc/dcp@48ae00000 notch-height=00000060
+├──Monitor DP-2 (Acer Technologies 27")
+│  ├──Current mode
+├──Monitor eDP-1 (Built-in display)
+│  ├──Current mode
+└──Monitor HDMI-1 (Samsung Electric Company 55")
+   ├──Current mode
+Logical monitors:
+├──Logical monitor #1
+│  ├──Scale: 2.0
+│      └──eDP-1 (Built-in display)
+├──Logical monitor #2
+│  ├──Scale: 1.0
+│      └──DP-2 (Acer Technologies 27")
+└──Logical monitor #3
+   ├──Scale: 1.0
+       └──HDMI-1 (Samsung Electric Company 55")
+### ext-display + display-audio
+card1-DP-2 status=connected enabled=disabled monitor=ACR 'QG270 S3' top_modes=['1920x1080', '1920x1080', '1920x1080', '1920x1080', '1920x1080', '1920x1080']
+card1-HDMI-A-1 status=connected enabled=disabled monitor=SAM 'S90F' top_modes=['3840x2160', '4096x2160', '4096x2160', '4096x2160', '4096x2160', '4096x2160']
+ 0 [AppleK114HPAI  ]: aop_audio - MacBook Pro K114 HPAI
+                      MacBook Pro K114 High-Power Audio Interface
+ 1 [AppleK114      ]: macaudio - MacBook Pro K114
+                      MacBook Pro K114
+ 2 [UDULTC4K       ]: USB-Audio - Plugable UD-ULTC4K
+                      DisplayLink Plugable UD-ULTC4K at usb-xhci-hcd.7.auto-1.2, super speed
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+ 9 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+10 [USBC_1         ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+76	alsa_output.usb-DisplayLink_Plugable_UD-ULTC4K_21970817-02.iec958-stereo	PipeWire	s16le 2ch 48000Hz	SUSPENDED
+156	alsa_output.platform-audio-controller-2.HiFi__HDMI1__sink	PipeWire	s24-32le 2ch 48000Hz	SUSPENDED
+### gpu + gpu-rt-mesh + gpu-neural
+vk_ext: 
+render.light api=None renderer=None version= us_per_submit_median=130.2507
+render.light api=gl renderer=Apple M5 Pro (G17S B1) version=4.6 (Core Profile) Mesa 26.3.0-devel (git-d1c183b2c3) us_per_submit_median=134.7104
+gpubench vk rc=0 gl rc=0
+new gpu fault lines: 0
+### speakers (silent status only)
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+alsa_output.usb-DisplayLink_Plugable_UD-ULTC4K_21970817-02.iec958-stereo
+### mics (numeric RMS only, wav deleted)
+75	alsa_input.platform-audio.6.auto.multichannel-input	PipeWire	float32le 3ch 48000Hz	SUSPENDED
+77	alsa_input.usb-DisplayLink_Plugable_UD-ULTC4K_21970817-02.iec958-stereo	PipeWire	s16le 2ch 48000Hz	SUSPENDED
+default_source=alsa_input.platform-audio.6.auto.multichannel-input internal_source=
+### camera (frame stats only, raw deleted)
+node=/dev/video0
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1080x1080
+		Size: Discrete 1280x720
+		Size: Discrete 1280x960
+		Size: Discrete 1920x1080
+		Size: Discrete 640x480
+v4l2 capture rc=0 bytes=62208000 distinct_bytes=6
+gst capture rc=0 bytes=62208000 distinct_bytes=5
+### wifi + bluetooth
+iface=wlp1s0f0
+Connected to XX:XX:XX:XX:XX:XX (on wlp1s0f0)
+	SSID: [masked]
+	freq: 5745.0
+	signal: -42 dBm
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.153/2.256/2.385/0.096 ms
+	Name: k114s
+	Powered: yes
+	Discovering: no
+bt devices seen in 8 s scan: 25
+### input + touchid
+Device:                  Apple SMC power/lid events	Capabilities:            keyboard switch
+Device:                  Apple MTP multi-touch	Capabilities:            pointer gesture
+Device:                  Apple MTP multi-touch Force Click	Capabilities:            keyboard 
+Device:                  Apple MTP keyboard	Capabilities:            keyboard 
+Device:                  Apple MTP touch screen	Capabilities:            touch 
+Device:                  2b2e00000.dcp	Capabilities:            keyboard pointer 
+Device:                  MacBook Pro K114 Headphone Jack	Capabilities:            keyboard 
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+--- touchid-lid-disable ---
+00:10:05 before: fprintd GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+00:10:07 emulated SW_LID device created (open)
+00:10:07 open: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+00:10:07 lid CLOSED (SW_LID=1)
+00:10:08 closed +1.0s: GetDevices = (@ao [],)
+00:10:11 closed +4.0s: GetDevices = (@ao [],)
+00:10:11 lid OPENED (SW_LID=0)
+00:10:12 opened +1.0s: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+00:10:12 emulated device destroyed
+00:10:14 after: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+### sep
+hwrng current=apple-sep available=apple-sep none
+hwrng read=64 bytes, distinct byte values in 4 KiB=257
+Joined session keyring: 415322565
+trusted key add: 742776961
+sealed blob bytes=226
+trusted source=
+### smc + battery + magsafe + usb-pd
+macsmc_battery: temp=28100; 
+macsmc_ac: 
+macsmc_hwmon: AC Input Current=418; Fan 1=0; Fan 2=0; Charger Input Voltage=20237; Battery Voltage=13241; Total System Power=7803958; AC Input Power=8470670; 3.8 V Rail Power=3627394; Heatpipe Power=2099782; TUD5=32931; TUD6=33091; TUD7=33331; TUD8=32131; TUD9=32131; TUDX=3
+fans: 0 0 
+ac_online=1
+N: Name="Apple SMC power/lid events"
+rtc0=macsmc-rtc macsmc-rtc wakealarm=yes
+rtc1=apple-pmu-rtc 28a014000.spmi:pmic@e:rtc wakealarm=yes
+bat status=Full
+bat capacity=100
+bat cycle_count=6
+bat voltage_now=13241000
+bat current_now=0
+bat energy_full=70737000
+bat energy_full_design=70623000
+bat charge_control_end_threshold=100
+bat charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+limit write: set 80 -> read 80, restored 100
+/var/lib/aurora-test/hv-night/hv-night-sweep.sh: line 218: /sys/devices/platform/soc@200000000/28a188000.spmi/spmi-1/1-08/of_node/connector/label: No such file or directory
+port0 dev=1-08 label=? online=1  dr=[device] pr=[sink] opmode=usb_power_delivery partner=yes
+port1 dev=1-0a label=USB-C Left-front online=1  dr=[host] device pr=source [sink] opmode=usb_power_delivery partner=yes
+port2 dev=2-0c label=USB-C Right online=0  dr=host [device] pr=source [sink] opmode=default partner=no
+port3 dev=1-0c label=USB-C Left-back online=0  dr=[host] device pr=[source] sink opmode=usb_power_delivery partner=yes
+### cpu-info + cpufreq + cpuidle + perf-pmu + sme + mte
+CPU(s):                                  18
+On-line CPU(s) list:                     0-17
+Model name:                              Apple M5 Pro
+BIOS Model name:                         Apple M5 Pro T6050 CPU @ 4.6GHz
+CPU(s) scaling MHz:                      53%
+CPU max MHz:                             4380.0000
+CPU min MHz:                             300.0000
+Model name:                              Apple M5 Pro
+BIOS Model name:                         Apple M5 Pro T6050 CPU @ 4.6GHz
+CPU(s) scaling MHz:                      7%
+CPU max MHz:                             4608.0000
+CPU min MHz:                             300.0000
+policy0 cpus=0 1 2 3 4 5 max=4380000 min=300000 gov=schedutil
+policy12 cpus=12 13 14 15 16 17 max=4608000 min=300000 gov=schedutil
+policy6 cpus=6 7 8 9 10 11 max=4380000 min=300000 gov=schedutil
+cpufreq policy0 cpu0 idle=1344000 busy=4380000 max=4380000 after=1344000
+cpufreq policy12 cpu12 idle=1308000 busy=4608000 max=4608000 after=300000
+cpufreq policy6 cpu6 idle=1644000 busy=4380000 max=4380000 after=300000
+cpuidle driver=apple_idle governor=menu
+cpu0 WFI:+1x/0.0% WFI:+2862x/98.5%
+cpu1 WFI:+2x/0.0% WFI:+2377x/97.1%
+cpu2 WFI:+0x/0.0% WFI:+856x/98.5%
+cpu3 WFI:+0x/0.0% WFI:+254x/104.2%
+cpu4 WFI:+0x/0.0% WFI:+865x/97.2%
+cpu5 WFI:+0x/0.0% WFI:+55x/100.2%
+cpu6 WFI:+0x/0.0% WFI:+26x/103.3%
+cpu7 WFI:+0x/0.0% WFI:+77x/105.4%
+cpu8 WFI:+0x/0.0% WFI:+131x/100.8%
+cpu9 WFI:+0x/0.0% WFI:+121x/101.4%
+cpu10 WFI:+0x/0.0% WFI:+10x/113.8%
+cpu11 WFI:+0x/0.0% WFI:+40x/107.7%
+cpu12 WFI:+0x/0.0% WFI:+60x/99.8%
+cpu13 WFI:+0x/0.0% WFI:+87x/96.8%
+cpu14 WFI:+0x/0.0% WFI:+38x/112.9%
+cpu15 WFI:+0x/0.0% WFI:+166x/97.6%
+cpu16 WFI:+0x/0.0% WFI:+124x/101.2%
+cpu17 WFI:+0x/0.0% WFI:+141x/99.6%
+pmu_devices: apple_t6050_pmu breakpoint kprobe software tracepoint uprobe 
+pmu cpu0: cycles=2187132693 instructions=12166186617
+pmu cpu12: cycles=2271404901 instructions=14652692205
+pmu cpu6: cycles=2190487156 instructions=11853661104
+cpu_ext: mte sme sme2 sme2p1 smeb16b16 smeb16f32 smebi32i32 smef16f16 smef16f32 smef32f32 smef64f64 smei16i32 smei16i64 smei8i32 
+SMSTART/RDSVL/SMSTOP executed, streaming vector length = 64 bytes
+### power-profiles
+start_profile=balanced tuned-ppd=active aurora-power-budget=active
+PROFILE balanced: ppd=balanced platform=balanced 
+  policy0 cpu0 cur=4380000 smax=4380000 hwmax=4380000
+  policy12 cpu12 cur=4608000 smax=4608000 hwmax=4608000
+  policy6 cpu6 cur=4380000 smax=4380000 hwmax=4380000
+PROFILE power-saver: ppd=power-saver platform=low-power 
+  policy0 cpu0 cur=2964000 smax=2964000 hwmax=4380000
+  policy12 cpu12 cur=2880000 smax=2880000 hwmax=4608000
+  policy6 cpu6 cur=2964000 smax=2964000 hwmax=4380000
+PROFILE performance: ppd=performance platform=performance 
+  policy0 cpu0 cur=4380000 smax=4380000 hwmax=4380000
+  policy12 cpu12 cur=4608000 smax=4608000 hwmax=4608000
+  policy6 cpu6 cur=4380000 smax=4380000 hwmax=4380000
+PROFILE balanced: ppd=balanced platform=balanced 
+  policy0 cpu0 cur=4380000 smax=4380000 hwmax=4380000
+  policy12 cpu12 cur=4608000 smax=4608000 hwmax=4608000
+  policy6 cpu6 cur=4380000 smax=4380000 hwmax=4380000
+restored_profile=balanced
+### reboot + nvram + nvme
+  -2 558cd530d4d24ae487f14d7809d4f73f Mon 2026-12-07 11:34:41 AEDT Mon 2026-12-07 11:38:37 AEDT
+  -1 d14a633e127c47e2afb0e05833a18cae Mon 2026-12-07 11:38:56 AEDT Mon 2026-12-07 11:46:43 AEDT
+   0 8a1583626f6e48f0b69d3db94527c0b3 Mon 2026-12-07 11:47:03 AEDT Tue 2026-12-08 00:11:32 AEDT
+2026-12-07T11:46:43+11:00 k114s systemd-shutdown[1]: Watchdog running with a hardware timeout of 2min.
+2026-12-07T11:46:43+11:00 k114s systemd-shutdown[1]: Syncing filesystems and block devices.
+2026-12-07T11:46:43+11:00 k114s systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+prev_boot_kernel: Linux version 7.3.0+
+watchdog0 identity=Apple SoC Watchdog timeout=30 state=inactive
+mtd: dev:    size   erasesize  name;mtd0: 00004000 00004000 "aura_stage1.log";mtd1: 00004000 00004000 "aura_stage2.log";mtd2: 000bc000 00004000 "adt";mtd3: 000c0000 00001000 "nvram";
+asahi-nvram read: 42 variables
+nvme0n1 APPLE SSD AP1024Z 931.8G nvme
+discard_max_bytes=2199023255040
+256 MiB fsync write 1627 MB/s, cold read 2293 MB/s, sha MATCH
+/: 211.8 GiB (227413942272 bytes) trimmed
+### video + av1 + video-enc + jpeg + prores + scaler
+video0=apple-isp video10=apple-prores video11=apple-prores-decode video12=apple-jpeg video13=apple-jpeg video14=apple-ave video15=avd video16=apple-scaler video17=apple-scaler 
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+vp9: rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+av1: rc=0 frames=60 hw_md5=d018837932c7 ref_md5=d018837932c7 BIT-EXACT
+enc h264 rc=0 bytes=667317 h264,640,360,60 psnr=average:21.526919
+enc h265 rc=0 bytes=790291 hevc,640,360,N/A psnr=
+jpeg enc rc=0 mjpeg,640,360 psnr=
+prores dec=/dev/video11 enc=/dev/video10
+prores HW decode rc=0 bytes=471040 psnr=average:64.021787
+prores HW encode bytes=0 icpf_at=-1
+scaler 640x360->320x180 rc=0 bytes=5184000 expect=5184000 psnr=average:33.117333
+### usb + usb-a + ethernet + wol + cec + sdcard + sensors-aop + kbd-backlight + nfc
+Bus 001 Device 002: ID 0bda:5423 Realtek Semiconductor Corp. 4-Port USB 2.0 Hub
+Bus 001 Device 003: ID 0bda:5418 Realtek Semiconductor Corp. BillBoard Device
+Bus 001 Device 004: ID 0bda:5411 Realtek Semiconductor Corp. RTS5411 Hub
+Bus 001 Device 005: ID 0bda:1100 Realtek Semiconductor Corp. HID Device
+Bus 002 Device 002: ID 0bda:0423 Realtek Semiconductor Corp. 4-Port USB 3.0 Hub
+Bus 002 Device 003: ID 04e8:4001 Samsung Electronics Co., Ltd PSSD T7
+Bus 002 Device 004: ID 0bda:0411 Realtek Semiconductor Corp. Hub
+Bus 002 Device 005: ID 17e9:6011 DisplayLink Plugable UD-ULTC4K
+enu1u2i5         UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wlp1s0f0         UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enu1u2i5:  Speed: 1000Mb/s; Duplex: Unknown! (255); Supports Wake-on: g; Wake-on: g; Link detected: yes;
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 2b2e00000.dcp
+	Capabilities               : 0x0000035e
+iio aop-sensors-als: in_illuminance_input=0.000000 
+iio aop-sensors-als-temp: in_temp_input=26742 in_temp_sampling_frequency=1 
+iio aop-sensors-devmotion6: in_rot_quaternion_raw= 
+kbd_backlight apple::kbd_backlight max=255 set_max=255 set_0=0 final=0
+nfc_sysfs: 
+### crypto-aes
+no apple skcipher driver registered
+### bench-cpu
+ac_online=1 bat=100% gb=/var/lib/aurora-test/hv-night/gb6/Geekbench-6.7.1-LinuxARMPreview/geekbench6
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Single-Core
+Multi-Core
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/cpu/19569423
+gb6-cpu rc=0
+### bench-gpu
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Vulkan Information
+Vulkan
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/compute/7008693
+gb6-vk rc=0
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+OpenCL Information
+  Platform Vendor               Mesa/X.org
+  Platform Name                 rusticl
+  Device Vendor                 Apple
+  Device Name                   Apple M5 Pro (G17S B1)
+  Device Driver Version         26.3 .0-devel (git-d1c183b2c3)
+  Device Memory                 44.7 GB
+OpenCL
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/compute/7008694
+gb6-ocl rc=0
+### new_dmesg_warnings
+selinux=Enforcing failed=0 next=next_entry=
+HV_NIGHT_SWEEP_DONE
+[k114s] main sweep rc=0
+### ane_inference + mte + k114s_hdmi
+AT_HWCAP2=0x17e53fbe6181 MTE=1
+PR_GET_TAGGED_ADDR_CTRL=0x7fff3
+tag_readback: granule0=5 (expect 5) granule1=9 (expect 9)
+matching_tag_rw=OK
+mismatch_fault=SIGSEGV(SEGV_MTESERR) PASS
+mte rc=0
+total 0
+crw-rw----+ 1 root accel 261, 0 Dec  7 11:56 accel0
+sections built: buffer IDs {'input0': 5, 'output0': 4, 'input1': 6}, BAR refs [(6, 5), (7, 4), (8, 6)], tasks 1
+device /dev/accel/accel0, H17
+loaded in 18.0 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 2, 1]
+case 0 run 0: 4096/4096 exact, max 0 ulp
+case 0 run 9: 4096/4096 exact, max 0 ulp
+host latency over 10 runs: p50 159.2 us, p90 298.9 us, p99 298.9 us, mean 164.0 us
+PASS
+ane-add64 rc=0
+--- k114s HDMI/DP modes + ELD ---
+card1-HDMI-A-1: status=connected enabled=disabled top_modes=3840x2160 4096x2160 4096x2160 4096x2160 4096x2160 4096x2160 4096x2160 4096x2160 
+card1-DP-2: status=connected enabled=disabled top_modes=1920x1080 1920x1080 1920x1080 1920x1080 1920x1080 1920x1080 1920x1080 1680x1050 
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 2b2e00000.dcp
+	Capabilities               : 0x0000035e
+		Logical Addresses
+		Transmit
+		Passthrough
+		Remote Control Support
+		Needs HPD
+		Connector Info
+		Reply Vendor ID
+	Driver version             : 7.3.0
+	Available Logical Addresses: 4
+	DRM Connector Info         : card 1, connector 113
+	Physical Address           : 2.0.0.0
+	Logical Address Mask       : 0x0000
+	CEC Version                : 2.0
+	OSD Name                   : ''
+	Logical Addresses          : 0 
