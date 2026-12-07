@@ -573,12 +573,14 @@ features:
     state: partial
   thread:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-radio.log
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/linux/issues/2390#issuecomment-7485701454
     issue: https://github.com/aurora-silicon/linux/issues/2390
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. N1 Thread PCI function enumerates without a bound driver; no
-      IEEE 802.15.4 interface or PHY.
+    kernel: f5f6446c0265
+    note: 'No 802.15.4/wpan interface. 01:00.1 (1902, class 0d20 = 802.11a) is the
+      Alpha Wi-Fi function, claimed internally by apple_centauri_t6050 on T6050; not
+      a Thread function. Thread radio unidentified; lead = Beta (BT) ACIPC rings 14/15
+      (Spinel RCP?), plan on #2390.'
     state: broken
   touchid-internal:
     aura: 1.0.0b19
