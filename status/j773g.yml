@@ -156,6 +156,18 @@ features:
       70/70 buffer incl. 6/6 aliased, 170/170 2D & 150/150 3D sparse fetch); 0 GPU
       faults.'
     state: working
+  hdcp:
+    aura: 1.0.0b19-g06c581d1
+    by: DjDeveloperr
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-hdcp-j773g.log
+    kernel: 3c1d69075ca9
+    note: 'linux@main 3c1d69075ca9 (CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y):
+      DP-3 (Samsung Odyssey G81SF 4K OLED, 48ae00000.dcp SEP channel 9) reaches Content
+      Protection=Enabled for both HDCP 2.2 Type 0 and Type 1 pre-sleep, post-deep-sleep
+      (boot object resumes 0 -> 1, suspend_stats 1/0), and across 3x DPMS Off->On
+      re-auth cycles (Type 0 -> Type 1 -> Type 0); HDCP 1.x cleanly declined, 0 errors'
+    state: working
   input:
     by: DjDeveloperr
     date: '2026-12-06'
