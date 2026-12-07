@@ -1,0 +1,12 @@
+# k114s 2026-12-07T12:19:35+11:00 default install, read-only
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+aura 1.0.0b19
+== secure boot
+SecureBoot disabled
+Platform is in Setup Mode
+lockdown: [none] integrity confidentiality
+kexec_load_disabled=0
+module.sig_enforce=N
+   Secure Boot: disabled (setup)
+  TPM2 Support: no
+               ✗ Loader reports active TPM2 PCR banks

@@ -1,0 +1,11 @@
+# k114s 2026-12-07T12:19:36+11:00 default install, read-only: HDCP connector properties
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+card1-DP-2 connected
+card1-eDP-1 connected
+card1-HDMI-A-1 connected
+== drm_info: connectors with Content Protection / HDCP Content Type property:
+0
+== connector property names (HDMI-A-1)
+
+== SEP hdcp endpoint
+apple_sep 502600000.sep: ready in 1460 ms: 13 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac srep), key store open
