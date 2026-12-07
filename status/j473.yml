@@ -118,14 +118,11 @@ features:
     state: untested
   egpu:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: evidence/j473/20261206-egpu.log
-    issue: https://github.com/aurora-silicon/linux/issues/4736
-    kernel: f5f6446c0265
-    note: 'first eGPU on M2 mini: GTX 1080 hot-plug, nouveau bind, GL (NV134) + Vulkan
-      (NVK) OK, HDMI scanout OK; GNOME desktop breaks (#4736)'
-    state: partial
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/pull/4769#issuecomment-7468279222
+    kernel: a3512ad64644
+    note: GTX 1080 GP104 nouveau COPY + NV134 GL/NVK + 46s clean reboot teardown (#4769)
+    state: working
   ethernet:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -277,13 +274,10 @@ features:
     state: working
   reboot:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: clean reboot on nightly 1675a623 in the journal (boots -4 and -2 ended in
-      a reboot), next boot came up; Apple SoC watchdog present (runtime 1 min); power-off
-      not exercised
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/pull/4769#issuecomment-7468279222
+    kernel: a3512ad64644
+    note: Clean 46s reboot from Journal stopped with GTX 1080 eGPU active (#4769)
     state: working
   s2idle:
     date: '2026-12-07'
