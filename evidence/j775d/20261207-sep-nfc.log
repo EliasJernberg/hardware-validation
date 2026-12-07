@@ -1,0 +1,55 @@
+J775D (Mac Studio, M5 Ultra / T6050) SEP and NFC validation on main (2026-12-07)
+Aura: 1.0.0b19-56-g90b2157a (published origin/main 90b2157ae49d)
+OS firmware stub: 27.2 (26B123)
+
+=== Secure Enclave (SEP): aurora-silicon/linux#5001 (merged 0bee6ee3351f) ===
+Tested PR head: aa23b4ccce48 on main f468a4bf4f28 (+ #3989 for J775D boot)
+DT: t6050-sep.dtsi included on t6050-j775d.dts with apple,no-biometric-sensor on &sep
+
+First-bind provisioning (rw root):
+  tools/aurora-sep/load-driver: attach_ms=610, ready_ms=1836, trusted keys work after 2 s
+  xART guard level 1: 9 pre-existing session records protected, 0 refusals, 1 allowed keybag-creation rewrite
+  iBootSystemContainer (/dev/nvme0n1p1): 12 write IOs (384 sectors) during initial bind
+  Pre-s2idle 32-byte trusted key seal/unseal: PASS
+
+Warm-reboot restore and cross-reboot unseal (rw root):
+  iBootSystemContainer (/dev/nvme0n1p1): 0 write IOs across driver load and s2idle (0 -> 0 -> 0)
+  Cross-reboot unseal of trusted key sealed in prior boot: PASS
+  Diagnostics: boot=warm, protocol=variant5, attach=attached (attach_ms=614, ready_ms=1445),
+    12 endpoints, keystore=open, keybag=present, trusted=ready, hwrng=registered,
+    os_identity=chosen, pnon=read, stac=online, touchid=absent, sensor=unbound,
+    /dev/sep-bio absent, /dev/sep-key /dev/sep-bio-rearm /dev/sep-pnon present,
+    xart_guard=1, xart_guard_refusals=0, xarm_failures=0, unhandled_messages=0
+  Pre- and post-s2idle (1x 10 s via /dev/rtc1, success 0 -> 1, fail=0):
+    diag/sleep=awake, diag/sleeps=1; pre-suspend trusted key unsealed cleanly,
+    fresh post-resume 32-byte trusted key sealed and unsealed cleanly,
+    /dev/hwrng returned distinct 64-byte hardware entropy before and after suspend
+  Regression parity vs matched baseline: 0 apple_sep errors/warnings, 0 new kernel errors
+    (10 baseline vs 10 PR), 0 new systemd unit regressions (1 pre-existing on both arms;
+    ALARM has no SELinux), Borealis dEQP-VK.api.smoke.* 8/8 PASS on both arms
+  Post-provisioning Macintosh HD boot: SSH answered in 38 s (FileVault off), clean reboot back to Linux
+
+=== NFC controller (apple-stockholm): aurora-silicon/linux#5036 (merged 8268567f5e02) ===
+Tested PR head: e36be5808c69 on main 403bd959de38 (+ #3989 for J775D boot)
+DT: &aop_spmi0 { status = "okay"; }; on t6050-j775d.dts
+
+Matched baseline vs PR row (ro root):
+  Baseline: /proc/device-tree/soc/spmi@290914000/status = disabled,
+    /sys/bus/spmi/drivers/apple-stockholm absent, macsmc-low-gpio line 14 (gp0e) unclaimed
+  PR: /proc/device-tree/soc/spmi@290914000/status = okay,
+    apple_stockholm bound /sys/bus/spmi/drivers/apple-stockholm/3-09
+    (devices/platform/soc/290914000.spmi/spmi-3/3-09)
+  Boot probe (+2.62 s):
+    apple-stockholm 3-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+  VEN readback (/sys/kernel/debug/gpio):
+    macsmc-low-gpio gpio-14 (enable) out lo (verified after boot and after post-s2idle reload)
+  Reload & post-s2idle reload (3/3 clean identifications + park):
+    boot (+2.62 s), modprobe -r/modprobe (+24.66 s), post-s2idle reload (+41.60 s; rtc1 s2idle 0 -> 1, fail=0)
+  SPMI interrupts:
+    data-ready (apple_spmi 230 Edge 3-09): 2 after boot -> 6 after 3 probes
+    error (apple_spmi 227 Edge 3-09): 0
+  WiFi/BT bus-sibling parity (spmi-wifibt on aop-spmi0 follower 0xe):
+    wlan0 and hci0 (Bluetooth Core ver 2.22, MGMT ver 1.23) present identically on both arms
+  Regression parity vs matched baseline: 0 apple-stockholm/aop-spmi0 errors or warnings,
+    0 new kernel errors (12 baseline vs 12 PR), 0 new systemd unit regressions
+    (2 pre-existing read-only-root units on both arms; ALARM has no SELinux)

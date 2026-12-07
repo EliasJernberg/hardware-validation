@@ -161,6 +161,19 @@ features:
       /dev/video13, HWREV 0x110010, byte-identical output matching libjpeg-turbo PSNR);
       hardware JPEG decode untested'
     state: partial
+  nfc:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261207-sep-nfc.log
+    kernel: 8268567f5e02
+    note: '27.2 stub: aurora-silicon/linux#5036 (tested at head e36be5808c69 on main
+      + #3989 for J775D boot, merged 8268567f5e02): apple-stockholm 3-09 bound on
+      aop-spmi0 (NCI 1.0, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked
+      off, macsmc-low-gpio gpio-14 out lo); 3/3 clean probes across boot, reload, and
+      post-s2idle reload, data-ready IRQ 2->6, error IRQ 0, wlan0/hci0 parity, 0 new
+      kernel errors'
+    state: working
   nvme:
     aura: 1.0.0b19-56-g90b2157a
     by: funkzy
@@ -226,6 +239,19 @@ features:
     note: '27.2 sys / 27.2 stub: both MSR23 scaler/CSC engines (/dev/video17, /dev/video18)
       passed 18/18 live V4L2 M2M jobs (NV12/P010/NV24/GREY/AR24 crop/compose/scaling,
       0 faults)'
+    state: working
+  sep:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261207-sep-nfc.log
+    kernel: 0bee6ee3351f
+    note: '27.2 stub: aurora-silicon/linux#5001 (tested at head aa23b4ccce48 on main
+      + #3989 for J775D boot, merged 0bee6ee3351f): t6050-sep.dtsi with
+      apple,no-biometric-sensor; first-bind xART guard level 1 (0 refusals), warm-reboot
+      restore (0 iBootSystemContainer writes), cross-reboot and pre/post-s2idle trusted
+      key seal/unseal, /dev/hwrng entropy, touchid=absent, 0 apple_sep errors, Macintosh
+      HD reboot round trip'
     state: working
   smc:
     aura: 1.0.0b19-56-g90b2157a
