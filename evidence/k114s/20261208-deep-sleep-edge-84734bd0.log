@@ -1,0 +1,156 @@
+# K114s (MacBook Pro 14-inch M5 Pro, T6050) deep-sleep verification on published EDGE 84734bd09c79
+# Kernel: 7.3.0-84734bd09c79-47817180667.1-aurora-edge (aurora-edge-20261207-1400, carries linux#4708 + linux#4970 + linux#4904)
+# Stage 1: 1.0.0b14-g3ff77894 | Stage 2: aura dev-13ecd872706b | U-Boot: 2026.07-g5c0d5fe1a222
+# Attached display: HDMI-A-1 (4K TV, 3840x2160@60, 52 modes, VRR 48-144 Hz, HDR) + DP-2 (1920x1080)
+# Default cmdline (trial pstore only), SELinux Enforcing, failed_units=[]
+
+## 1. Initial EDGE trial deep cycle (boot object resumes 0 -> 1)
+start 02:27:43 rtc=rtc1 (apple-pmu-rtc) mem_sleep=s2idle [deep] boot_id=cc72487f
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Mon Dec  7 15:28:04 2026
+rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep=
+after: cpus=0-17 connected=3 wifi=wifi:connected
+  k: Dec 08 02:27:43 k114s kernel: PM: suspend entry (s2idle)
+  k: Dec 08 02:28:04 k114s kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+  k: Dec 08 02:28:04 k114s kernel: PM: suspend devices took 0.204 seconds
+  k: Dec 08 02:28:04 k114s kernel: PM: resume devices took 0.340 seconds
+  k: Dec 08 02:28:04 k114s kernel: PM: suspend exit
+SLEEP PASS
+DONE
+
+## 2. 3x20 s PMU-RTC deep sleep cycles (rtc1 = apple-pmu-rtc, boot object resumes 1 -> 2 -> 3 -> 4)
+02:32:11 deeprow edge84734 kernel=7.3.0-84734bd09c79-47817180667.1-aurora-edge rtc=rtc1 bat=/sys/class/power_supply/macsmc-battery cycles=3 sleep=20 drain=0
+RESULT c1 PASS rc=0 slept_s=21.739 wake_latency_s=2.3054 fw='boot object resumes 1 -> 2' suspend_devices_s=0.510 resume_devices_s=1.350 kern_err_lines=4
+devices back c1: DIFF
+15c15
+< drm card1-HDMI-A-1 disconnected disabled
+---
+> drm card1-HDMI-A-1 connected enabled
+17a18,19
+> usb Bus  Device  ID 0b00:0423 INGENICO 4-Port USB 3.0 Hub
+> usb Bus  Device  ID 0b00:5423 INGENICO 4-Port USB 2.0 Hub
+19d20
+< usb Bus  Device  ID 0bda:0423 Realtek Semiconductor Corp. 4-Port USB 3.0 Hub
+23d23
+< usb Bus  Device  ID 0bda:5423 Realtek Semiconductor Corp. 4-Port USB 2.0 Hub
+30d29
+< link enu1u2i5 UP
+31a31
+> link enu1u2i5 UP
+RESULT c2 PASS rc=0 slept_s=21.898 wake_latency_s=2.3235 fw='boot object resumes 2 -> 3' suspend_devices_s=0.877 resume_devices_s=1.366 kern_err_lines=2
+devices back c2: DIFF
+15,16c15,16
+< drm card1-HDMI-A-1 disconnected disabled
+< usb_devices 12
+---
+> drm card1-HDMI-A-1 connected enabled
+> usb_devices 13
+17a18,19
+> usb Bus  Device  ID 0b00:0423 INGENICO 4-Port USB 3.0 Hub
+> usb Bus  Device  ID 0b00:5423 INGENICO 4-Port USB 2.0 Hub
+19d20
+< usb Bus  Device  ID 0bda:0423 Realtek Semiconductor Corp. 4-Port USB 3.0 Hub
+23c24
+< usb Bus  Device  ID 0bda:5423 Realtek Semiconductor Corp. 4-Port USB 2.0 Hub
+---
+> usb Bus  Device  ID 1209:316d Generic aura uartproxy 1.0.0b10-g19ce6
+30d30
+< link enu1u2i5 UP
+31a32
+> link enu1u2i5 UP
+RESULT c3 PASS rc=0 slept_s=21.891 wake_latency_s=2.3189 fw='boot object resumes 3 -> 4' suspend_devices_s=0.877 resume_devices_s=1.361 kern_err_lines=2
+devices back c3: DIFF
+15,16c15,16
+< drm card1-HDMI-A-1 disconnected disabled
+< usb_devices 12
+---
+> drm card1-HDMI-A-1 connected enabled
+> usb_devices 13
+17a18,19
+> usb Bus  Device  ID 0b00:0423 INGENICO 4-Port USB 3.0 Hub
+> usb Bus  Device  ID 0b00:5423 INGENICO 4-Port USB 2.0 Hub
+19d20
+< usb Bus  Device  ID 0bda:0423 Realtek Semiconductor Corp. 4-Port USB 3.0 Hub
+23c24
+< usb Bus  Device  ID 0bda:5423 Realtek Semiconductor Corp. 4-Port USB 2.0 Hub
+---
+> usb Bus  Device  ID 1209:316d Generic aura uartproxy 1.0.0b10-g19ce6
+30d30
+< link enu1u2i5 UP
+31a32
+> link enu1u2i5 UP
+devices back post: DIFF
+VERDICT pass=3/3 boot_id_same=yes
+
+## 3. 1x120 s PMU-RTC deep sleep cycle (rtc1 = apple-pmu-rtc, boot object resumes 4 -> 5)
+02:34:15 deeprow edge84734-long kernel=7.3.0-84734bd09c79-47817180667.1-aurora-edge rtc=rtc1 bat=/sys/class/power_supply/macsmc-battery cycles=1 sleep=120 drain=0
+RESULT c1 PASS rc=0 slept_s=122.25 wake_latency_s=2.3143 fw='boot object resumes 4 -> 5' suspend_devices_s=0.892 resume_devices_s=1.357 kern_err_lines=2
+devices back c1: identical
+devices back post: identical
+VERDICT pass=1/1 boot_id_same=yes
+
+## 4. Post-deep HDMI teardown/reconnect & display/Wi-Fi verification
+7.3.0-84734bd09c79-47817180667.1-aurora-edge
+/sys/class/drm/card1-HDMI-A-1 connected nr_modes=52
+1024x768
+1152x864
+1280x1024
+1280x720
+1280x800
+1440x900
+1600x900
+1680x1050
+1920x1080
+2560x1080
+3840x1080
+3840x2160
+4096x2160
+640x480
+720x480
+720x576
+800x600
+    VRRmin: 48 Hz
+    VRRmax: 144 Hz
+    Supports VESA DSC 1.2a compression
+    DSC Max Slices: up to 8 slices and up to (340 MHz/Ksliceadjust) pixel clock per slice
+    DSC Max Fixed Rate Link: 3 and 6 Gbps per lane on 3 lanes, 6 Gbps on 4 lanes
+  HDR Static Metadata Data Block:
+D=/sys/kernel/debug/dri/1/HDMI-A-1
+TimingElements_bytes=1011133
+== color_state
+timing_id: 150
+color_id: 200
+depth: 8
+format: RGB (0)
+colorimetry: sRGB (10)
+eotf: SDR (0)
+range: Full (0)
+--- kernel HDMI teardown/reconnect lines ---
+Dec 08 02:33:15 k114s kernel: apple-dcp 2b2e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14563: IOMFB updateFrequencies: minimum-frequency property not found, using getClockFrequency(0) instead.
+Dec 08 02:33:15 k114s kernel: apple-dcp 2b2e00000.dcp: ext 0: sink back (connector HDMI-A-1, mode 3840x2160@60), 7713 ms after the resume
+Dec 08 02:33:42 k114s kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+Dec 08 02:33:42 k114s kernel: apple-dcp 2b2e00000.dcp: ext 0: sink torn down for the sleep (connector HDMI-A-1, saved mode 3840x2160@60)
+Dec 08 02:33:42 k114s kernel: apple-dcp 2b2e00000.dcp: HDMI: setting up the output again (after its release for the sleep)
+Dec 08 02:33:42 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_fixed_hdmi_reconnect: DP2HDMI HPD connected:1
+Dec 08 02:33:42 k114s kernel: apple-dcp 48ae00000.dcp: opaque X property 0x4f set
+Dec 08 02:33:43 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14563: IOMFB updateFrequencies: minimum-frequency property not found, using getClockFrequency(0) instead.
+Dec 08 02:33:43 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_poweron: DP2HDMI HPD connected:1
+Dec 08 02:33:49 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_poweron: DP2HDMI HPD connected:1
+Dec 08 02:33:49 k114s kernel: apple-dcp 2b2e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14563: IOMFB updateFrequencies: minimum-frequency property not found, using getClockFrequency(0) instead.
+Dec 08 02:33:49 k114s kernel: apple-dcp 2b2e00000.dcp: ext 0: sink back (connector HDMI-A-1, mode 3840x2160@60), 7689 ms after the resume
+Dec 08 02:36:19 k114s kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+Dec 08 02:36:19 k114s kernel: apple-dcp 2b2e00000.dcp: ext 0: sink torn down for the sleep (connector HDMI-A-1, saved mode 3840x2160@60)
+Dec 08 02:36:19 k114s kernel: apple-dcp 2b2e00000.dcp: HDMI: setting up the output again (after its release for the sleep)
+Dec 08 02:36:19 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_fixed_hdmi_reconnect: DP2HDMI HPD connected:1
+Dec 08 02:36:19 k114s kernel: apple-dcp 48ae00000.dcp: opaque X property 0x4f set
+Dec 08 02:36:20 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14563: IOMFB updateFrequencies: minimum-frequency property not found, using getClockFrequency(0) instead.
+Dec 08 02:36:20 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_poweron: DP2HDMI HPD connected:1
+Dec 08 02:36:26 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_poweron: DP2HDMI HPD connected:1
+Dec 08 02:36:26 k114s kernel: apple-dcp 2b2e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14563: IOMFB updateFrequencies: minimum-frequency property not found, using getClockFrequency(0) instead.
+Dec 08 02:36:27 k114s kernel: apple-dcp 2b2e00000.dcp: ext 0: sink back (connector HDMI-A-1, mode 3840x2160@60), 8188 ms after the resume
+--- post-deep Wi-Fi ping ---
+		ssid WiFiOnNeoGoBrr
+rtt min/avg/max/mdev = 3.469/44.204/74.335/29.887 ms
+Dec 08 02:33:08 k114s kernel: btcentauri_t6050 0000:01:00.2: Unable to change power state from unknown to D0, device inaccessible
+Dec 08 02:33:08 k114s kernel: apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=9 name=dcpav-service-epic unit=0)
+Dec 08 02:33:09 k114s kernel: apple-dcp 392e00000.dcp: DCP requested undeclared provider clock index 0
