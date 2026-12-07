@@ -157,6 +157,19 @@ features:
     kernel: b6c1f647b105
     note: EDGE cut c12071102-b6c1f647
     state: working
+  hdcp:
+    aura: 1.0.0b19
+    by: HDCP-RELAND
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/pull/4947#issuecomment-7473059252
+    issue: https://github.com/aurora-silicon/linux/issues/4990
+    kernel: 026e9844d100
+    note: 'Trial of #4946 026e9844 + #4947 DTBs: SEP transmitters ch5/ch7, eps 0x27/0x2b,
+      Content Protection on HDMI-A-1 + DP-1/2, boot/GPU/s2idle = baseline. Only sink
+      cabled = Acer on HDMI: auth stops at the DCP event wait (same as macOS on that
+      sink). Enabled Type 0/1 was shown on this Mac with the MSI in #3302 (11-27);
+      re-row when the MSI is cabled.'
+    state: partial
   hdmi-cec:
     aura: 1.0.0b19
     date: '2026-12-05'
