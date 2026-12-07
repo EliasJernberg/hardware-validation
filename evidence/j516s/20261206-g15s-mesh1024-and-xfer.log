@@ -1,0 +1,35 @@
+# J516s (Apple M3 Pro, T6030 / G15S B1) Borealis Mesa G15S Parity Evidence
+# Date: 2026-12-06
+# Mesa PR #2007 (transfer-write dependency tracking): commit 2264d51cc77e, merged as 27688fa9ae59 on mesa@aurora-wip
+# Mesa PR #2008 (1024 mesh workgroup invocations): commit 72cc39a2c2a7, merged as 230d42aa3b97 on mesa@aurora-wip
+
+[mesa#2007 — transfer-write dependency tracking on G15S]
+Kernel: stock 7.3.0-f3822 (boot_id=fe2ed62d-50cd-4d21-b3e8-40ab5be275c7)
+libvulkan_asahi.so sha256: bd994b574f84967ec23c7f0b7ab1a2b1b7bc5414d9deab446428fbf0aaff7a08
+Unit tests: hk_g17p_launch_cache PASS, hk_sync_prior PASS (2/2)
+dEQP-VK:
+  api.copy_and_blit.core.buffer_to_buffer.*: 8/8 PASS
+  synchronization.op.single_queue.barrier.write_copy_buffer_read_*: 34/34 PASS
+  synchronization.op.single_queue.barrier.write_copy_buffer_to_image_read_*: 76/76 PASS
+  synchronization.smoke.*: 12/12 PASS
+  synchronization2.smoke.*: 10/10 PASS
+  synchronization.basic.*: 29/29 PASS
+Total: 169/169 PASS, 0 Failed, 0 GPU faults.
+
+[mesa#2008 — 1024 mesh workgroup invocations on G15S]
+Kernel: 7.3.0-m3p160b-m3w1 (linux@main, DRM_ASAHI_FEATURE_RENDER_MESH_OUTPUT, boot_id=0768e520-f9ce-46ee-b600-1c04a3b1d853)
+libvulkan_asahi.so sha256: a76addefd4a92d8e9af2ae5c5851da88a3035eb24c6efb0ee0664547a07b8d34
+vulkaninfo: maxMeshWorkGroupInvocations = 1024, maxMeshWorkGroupSize = {1024, 1024, 1024}, meshShader = true, taskShader = true, meshShaderQueries = true
+Unit tests: agx_mesh_spill, agx3-m5-mesh-program, hk_g17p_mesh_ioto_cache 3/3 PASS
+Live shared-memory + barrier() + spill-pool checksum runs (12/12 PASS, center_rgba=(64,128,191,255)):
+  512x1x1  (wg=1/64/256): sum=131328 bad=0
+  1024x1x1 (wg=1/64/256): sum=524800 bad=0
+  16x8x8   (wg=1/64/256): sum=524800 bad=0
+  1x1x1024 (wg=1/64/256): sum=524800 bad=0
+dEQP-VK.mesh_shader.ext.*:
+  misc.maximize_invocations*: 4/4 PASS
+  misc.*: 114/114 PASS
+  smoke.*: 61/67 PASS, 0 Failed (6 NotSupported)
+  synchronization.*: 81/81 PASS
+  query.*: 24680/24680 PASS
+Total: 24,936 PASS, 0 Failed, 0 GPU faults.
