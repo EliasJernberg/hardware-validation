@@ -63,16 +63,15 @@ features:
     note: EDGE cut c12080304-776d9ef7
     state: working
   cam-privacy-led:
-    aura: fd476e29
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/1f88ff9/evidence/j616s/20261207-camled-edge-b6c1f647.log
+    aura: 651b5afd
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/3b49bd7/evidence/j616s/20261208-camled-s2idle-776d9ef7.log
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: b6c1f647b105
-    note: 'EDGE b6c1f647 one-shot (12-07 11:00 slot): software indicator on DCP surface
-      3 lit 35-273 ms after stream start, before the first frame (298-537 ms), in
-      4/4 panel-on streams; off after every stream; panel-off start lit 220 ms after
-      wake. Saved default f5f6446c lacks the wiring (needs promotion). Physical LED
-      not yet witnessed (Macs covered).'
+    kernel: 776d9ef7d8cf
+    note: 'EDGE 776d9ef7 (aura 651b5afd): /dev/video0 pre-sleep (60/60, lit 241ms
+      < frame 536ms) and post-15s PMU-RTC s2idle (rtc1, 60/60, lit 271ms < frame 536ms),
+      frame_before_lit=0 and after=off. Kept partial pending eyes-on confirmation
+      of physical green LED (linux#4111).'
     state: partial
   camera:
     aura: dev-13ecd872706b
