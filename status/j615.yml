@@ -86,8 +86,8 @@ features:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7485617335
     kernel: f5f6446c0265
-    note: GNOME 51 saved-stack runtime preview, a1f4ae577b05 overlay, all eight capture
-      states verified in eDP scanout; reserved-band bar
+    note: Fedora 45 a1f4ae577b05 exact installed RPMs; all eight capture states passed
+      in 2880x1864 eDP scanout; reserved-band bar
     state: working
   cpu-info:
     aura: 1.0.0b19
