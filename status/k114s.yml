@@ -90,13 +90,14 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7491209879
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7493647124
     issue: https://github.com/aurora-silicon/linux/pull/5014
     kernel: f5f6446c0265
-    note: 'Fedora #684 at 33b1ff09, scoped resource, fullscreen showed raw orange,
-      camera green, split orange left and green right, then clear idle. Prior Fedora
-      #680 installed row also passed cropped mode. Physical alignment, HQAI and exact
-      aurora7 RPM installation remain open.'
+    note: 'Exact Fedora #684 aurora7 RPMs passed installed fullscreen scanout on saved
+      Linux. Idle stays clear. Raw mic is orange, camera is green and the combined
+      capsule splits orange left and green right. The prior #680 package row also
+      passed cropped mode. HQAI provisioning, physical alignment and the matched K114s
+      kernel trial remain open.'
     state: partial
   center-stage:
     aura: 1.0.0b19
