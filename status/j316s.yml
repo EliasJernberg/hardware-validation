@@ -192,10 +192,10 @@ features:
     note: plug detect + auto-switch to Headphones, correct L/R, inline buttons (Ryan)
     state: working
   headphones-hiz:
-    by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: a high-impedance headphone (>150 ohm) plugged in to check
-      the 1.25/3 V RMS switch'
+    date: '2026-12-08'
+    note: 'CS42L84 measurement-only DCID impedance detection merged (linux#4929 fb973d77,
+      in aurora-edge-20261207-1400 84734bd09c79); needs hands: high-impedance headphone
+      (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
     aura: 1.0.0b19

@@ -208,19 +208,20 @@ features:
     state: partial
   headphones:
     aura: 1.0.0b19
-    date: '2026-12-07'
+    date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/fedora-aurora/pull/661#issuecomment-7465087065
     issue: https://github.com/aurora-silicon/asahi-audio/issues/53
     kernel: f5f6446c0265
-    note: jack playback works; replug unplug-hook crash fixed & merged in fedora-aurora#661
-      (cf9bf7d1b76d, aurora-audio 4.1-23 installed-RPM silent row PASS on J615 + J700);
-      physical re-plug row queued once published (hands)
+    note: jack playback works; published fedora-aurora#661 (aurora-audio 4.1-23 +
+      alsa-ucm-conf-aurora 10-11, testing-f45-20261207.1) installed & verified silent
+      on J615 (0 Lua errors across 2x off<->HiFi, dont-restore-off-profile=true, Speaker
+      Playback Mux=Secondary); physical re-plug queued (hands)
     state: partial
   headphones-hiz:
-    by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: a high-impedance headphone (>150 ohm) plugged in to check
-      the 1.25/3 V RMS switch'
+    date: '2026-12-08'
+    note: 'CS42L84 measurement-only DCID impedance detection merged (linux#4929 fb973d77,
+      in aurora-edge-20261207-1400 84734bd09c79); needs hands: high-impedance headphone
+      (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
     aura: 1.0.0b19

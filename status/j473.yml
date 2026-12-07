@@ -176,18 +176,19 @@ features:
     state: working
   headphones:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
+    date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-headphones.log
     issue: https://github.com/aurora-silicon/linux/issues/4678
     kernel: f5f6446c0265
-    note: plays and detects, but mono, no auto-switch, inline buttons dead (#4678)
+    note: plays and detects on f5f6446c, mono/buttons bug fixed & merged in linux#4693
+      (2d7d7d16, in aurora-edge-20261207-1400 84734bd09c79) and replug crash fixed
+      in aurora-audio 4.1-23; awaits physical EarPods re-test on EDGE 84734bd0 (hands)
     state: partial
   headphones-hiz:
-    by: RyanTheTide
-    date: '2026-12-05'
-    note: 'needs hands: a high-impedance headphone (>150 ohm) plugged in to check
-      the 1.25/3 V RMS switch'
+    date: '2026-12-08'
+    note: 'CS42L84 measurement-only DCID impedance detection merged (linux#4929 fb973d77,
+      in aurora-edge-20261207-1400 84734bd09c79); needs hands: high-impedance headphone
+      (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
     by: RyanTheTide
