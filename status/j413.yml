@@ -425,13 +425,14 @@ features:
     state: working
   usb:
     aura: 1.0.0b19
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/6850d975476eb653d0ad8d24ca5d605c2a297166/evidence/j413/20261206-mac-j413-usb-ncm-forward.log
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/1ca0322edcea5b27427c1f7b3d1f82cf19ee0cd2/evidence/j413/20261208-j413-usb-ncm-pr5035.log
     issue: https://github.com/aurora-silicon/linux/issues/4416
     kernel: f5f6446c0265
-    note: 'USB-C host role: J713 NCM gadget enumerates at 480M, 10/10 ICMP (saved
-      f5f6446c). Device role passed at linux#4455 (merged, 3/3 ICMP + TCP SHA); reverse
-      rerun blocked by DR_SWAP (EPERM/timeout). USB4/TB data still needs a TB device.'
+    note: 'USB-C host role works (480M, 10/10 ICMP on saved f5f6446c). Device-role
+      NCM failure (#4416) root-caused to USB 2.0 L1 Hardware LPM and fixed in PR #5035
+      (11712aee4d4f, exact-head J413<->J713 10/10 bidirectional ICMP PASS, DCFG.LPMCap=0);
+      awaiting PR #5035 merge + promoted EDGE cut.'
     state: partial
   usb-pd:
     aura: 1.0.0b19
