@@ -1,4 +1,4 @@
-# aurora-lily#120 exact-head M5 Pro () Borealis 16x16 matrix verification — FAIL
+# aurora-lily#120 exact-head M5 Pro (`k114s`) Borealis 16x16 matrix verification — FAIL
 
 - **PR:** https://github.com/aurora-silicon/aurora-lily/pull/120
 - **Exact head:** `b7bc084df095ae31e1753bbf471d38efbade6da2` (archive sha256 `72fad28760b6043ec5ded8c5afb3b573ea1ae5394dd3a01c5694e611c9c420d8`)
