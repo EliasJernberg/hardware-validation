@@ -1,0 +1,251 @@
+# J473 (M2 mini, T8112) secure-boot enforce rows, 2026-12-07, EDGE kernel 7.3.0-f5f6446c; aura-try one-shot of an
+# enforcing Stage 2 (aura 698ae1db = aura#710 code) + owner TEST keys + owner-signed UKI built by aurora-secboot (aurora-platform 3d59ce93).
+# Way back: one-shot trials; refusals fall back to production by themselves. Production U-Boot here does not record its own
+# verdicts on this Mac (record shows uefi-secure-boot unknown): fixed by https://github.com/aurora-silicon/u-boot/pull/86 (rows h2/h3 below).
+
+== production control (default boot)
+trial=none stage2ver=1.0.0b19
+efi SecureBoot=0 SetupMode=1 AuditMode=0 DeployedMode=0
+lockdown=[none] integrity confidentiality
+NEG module-unsigned ALLOWED
+NEG module-tampered REFUSED insmod: ERROR: could not insert module /tmp/tmp.4eBnOcS6Pv/tampered.ko: Key was rejected by service
+POS module-signed loaded (control)
+NEG kexec_file_load REFUSED Device or resource busy
+NEG kexec_load ALLOWED 
+NEG lockdown-lift REFUSED sh: line 1: echo: write error: Operation not permitted
+NEG devmem-read REFUSED dd: error reading '/dev/mem': Bad address 0+0 records in 0+0 records out 0 bytes
+NEG kexec-reenable REFUSED sysctl: setting key "kernel.kexec_load_disabled": Invalid argument
+
+== e1-signed
+2026-12-07 17:00:09 j473 e1-signed: armed j473-enforce 4ac1b27c uki=/var/lib/aurora-test/secboot-ship/uki-signed.efi; reboot
+2026-12-07 17:01:18 j473 e1-signed: ON THE TRIAL (m1n1/sbship-trial.bin)
+trial=m1n1/sbship-trial.bin stage2ver=1.0.0b20-16-g698ae1db
+efi SecureBoot=1 SetupMode=0 AuditMode=0 DeployedMode=0
+lockdown=none [integrity] confidentiality
+record.state=partial 
+record.policy=stage2 enforce, stage1 off 
+record.stage1_flavour=dev 
+record.uefi_secure_boot=unknown 
+record.lockdown=UEFI Secure Boot 
+cmdline.has module.sig_enforce=1
+cmdline.has sysctl.kernel.kexec_load_disabled=1
+cmdline.has iommu.passthrough=0
+cmdline.has lockdown=integrity
+cmdline.has aurora.sbtest_addon_signed=1
+cmdline.lacks aurora.sbtest_addon_unsigned=1
+cmdline.lacks aurora.sbtest_addon_stranger=1
+cmdline.rescue-scan done
+NEG module-unsigned REFUSED insmod: ERROR: could not insert module /tmp/tmp.9sOl0X0vbR/unsigned.ko: Key was rejected by service
+NEG module-tampered REFUSED insmod: ERROR: could not insert module /tmp/tmp.9sOl0X0vbR/tampered.ko: Key was rejected by service
+POS module-signed loaded (control)
+NEG kexec_file_load REFUSED Operation not permitted
+NEG kexec_load REFUSED Operation not permitted
+NEG lockdown-lift REFUSED sh: line 1: echo: write error: Operation not permitted
+NEG devmem-read REFUSED dd: failed to open '/dev/mem': Operation not permitted
+NEG kexec-reenable REFUSED sysctl: setting key "kernel.kexec_load_disabled": Invalid argument
+
+== e2-unsigned
+2026-12-07 17:01:22 j473 e2-unsigned: armed j473-enforce 4ac1b27c uki=/var/lib/aurora-test/secboot-ship/uki-unsigned.efi; reboot
+2026-12-07 17:02:36 j473 e2-unsigned: NOT on the trial (fell back to production)
+trial=none stage2ver=1.0.0b19
+efi SecureBoot=0 SetupMode=1 AuditMode=0 DeployedMode=0
+lockdown=[none] integrity confidentiality
+record.state=unverified 
+record.policy=u-boot off, stage2 off, stage1 off 
+record.stage1_flavour=dev 
+record.uefi_secure_boot=off 
+record.lockdown=no 
+cmdline.lacks module.sig_enforce=1
+cmdline.lacks sysctl.kernel.kexec_load_disabled=1
+cmdline.lacks iommu.passthrough=0
+cmdline.lacks lockdown=integrity
+cmdline.lacks aurora.sbtest_addon_signed=1
+cmdline.lacks aurora.sbtest_addon_unsigned=1
+cmdline.lacks aurora.sbtest_addon_stranger=1
+cmdline.rescue-scan done
+NEG module-unsigned ALLOWED
+NEG module-tampered REFUSED insmod: ERROR: could not insert module /tmp/tmp.LLJ9KSZA4n/tampered.ko: Key was rejected by service
+POS module-signed loaded (control)
+NEG kexec_file_load REFUSED Device or resource busy
+NEG kexec_load ALLOWED 
+NEG lockdown-lift REFUSED sh: line 1: echo: write error: Operation not permitted
+NEG devmem-read REFUSED dd: error reading '/dev/mem': Bad address 0+0 records in 0+0 records out 0 bytes
+NEG kexec-reenable REFUSED sysctl: setting key "kernel.kexec_load_disabled": Invalid argument
+
+== e3-stranger
+2026-12-07 17:02:40 j473 e3-stranger: armed j473-enforce 4ac1b27c uki=/var/lib/aurora-test/secboot-ship/uki-stranger.efi; reboot
+2026-12-07 17:04:09 j473 e3-stranger: NOT on the trial (fell back to production)
+trial=none stage2ver=1.0.0b19
+efi SecureBoot=0 SetupMode=1 AuditMode=0 DeployedMode=0
+lockdown=[none] integrity confidentiality
+record.state=unverified 
+record.policy=u-boot off, stage2 off, stage1 off 
+record.stage1_flavour=dev 
+record.uefi_secure_boot=off 
+record.lockdown=no 
+cmdline.lacks module.sig_enforce=1
+cmdline.lacks sysctl.kernel.kexec_load_disabled=1
+cmdline.lacks iommu.passthrough=0
+cmdline.lacks lockdown=integrity
+cmdline.lacks aurora.sbtest_addon_signed=1
+cmdline.lacks aurora.sbtest_addon_unsigned=1
+cmdline.lacks aurora.sbtest_addon_stranger=1
+cmdline.rescue-scan done
+NEG module-unsigned ALLOWED
+NEG module-tampered REFUSED insmod: ERROR: could not insert module /tmp/tmp.xx1zF9aBha/tampered.ko: Key was rejected by service
+POS module-signed loaded (control)
+NEG kexec_file_load REFUSED Device or resource busy
+NEG kexec_load ALLOWED 
+NEG lockdown-lift REFUSED sh: line 1: echo: write error: Operation not permitted
+NEG devmem-read REFUSED dd: error reading '/dev/mem': Bad address 0+0 records in 0+0 records out 0 bytes
+NEG kexec-reenable REFUSED sysctl: setting key "kernel.kexec_load_disabled": Invalid argument
+
+== e4-tampered-uki
+2026-12-07 17:04:13 j473 e4-tampered-uki: armed j473-enforce 4ac1b27c uki=/var/lib/aurora-test/secboot-ship/uki-tampered.efi; reboot
+2026-12-07 17:05:41 j473 e4-tampered-uki: NOT on the trial (fell back to production)
+trial=none stage2ver=1.0.0b19
+efi SecureBoot=0 SetupMode=1 AuditMode=0 DeployedMode=0
+lockdown=[none] integrity confidentiality
+record.state=unverified 
+record.policy=u-boot off, stage2 off, stage1 off 
+record.stage1_flavour=dev 
+record.uefi_secure_boot=off 
+record.lockdown=no 
+cmdline.lacks module.sig_enforce=1
+cmdline.lacks sysctl.kernel.kexec_load_disabled=1
+cmdline.lacks iommu.passthrough=0
+cmdline.lacks lockdown=integrity
+cmdline.lacks aurora.sbtest_addon_signed=1
+cmdline.lacks aurora.sbtest_addon_unsigned=1
+cmdline.lacks aurora.sbtest_addon_stranger=1
+cmdline.rescue-scan done
+NEG module-unsigned ALLOWED
+NEG module-tampered REFUSED insmod: ERROR: could not insert module /tmp/tmp.7fuO6akwlW/tampered.ko: Key was rejected by service
+POS module-signed loaded (control)
+NEG kexec_file_load REFUSED Device or resource busy
+NEG kexec_load ALLOWED 
+NEG lockdown-lift REFUSED sh: line 1: echo: write error: Operation not permitted
+NEG devmem-read REFUSED dd: error reading '/dev/mem': Bad address 0+0 records in 0+0 records out 0 bytes
+NEG kexec-reenable REFUSED sysctl: setting key "kernel.kexec_load_disabled": Invalid argument
+
+== e5-tampered-stage2
+2026-12-07 17:05:45 j473 e5-tampered-stage2: armed j473-tamper 92c9e86d uki=/var/lib/aurora-test/secboot-ship/uki-signed.efi; reboot
+2026-12-07 17:07:10 j473 e5-tampered-stage2: NOT on the trial (fell back to production)
+trial=none stage2ver=1.0.0b19
+efi SecureBoot=0 SetupMode=1 AuditMode=0 DeployedMode=0
+lockdown=[none] integrity confidentiality
+record.state=unverified 
+record.policy=u-boot off, stage2 off, stage1 off 
+record.stage1_flavour=dev 
+record.uefi_secure_boot=off 
+record.lockdown=no 
+cmdline.lacks module.sig_enforce=1
+cmdline.lacks sysctl.kernel.kexec_load_disabled=1
+cmdline.lacks iommu.passthrough=0
+cmdline.lacks lockdown=integrity
+cmdline.lacks aurora.sbtest_addon_signed=1
+cmdline.lacks aurora.sbtest_addon_unsigned=1
+cmdline.lacks aurora.sbtest_addon_stranger=1
+cmdline.rescue-scan done
+NEG module-unsigned ALLOWED
+NEG module-tampered REFUSED insmod: ERROR: could not insert module /tmp/tmp.NNS2nF2r3v/tampered.ko: Key was rejected by service
+POS module-signed loaded (control)
+NEG kexec_file_load REFUSED Device or resource busy
+NEG kexec_load ALLOWED 
+NEG lockdown-lift REFUSED sh: line 1: echo: write error: Operation not permitted
+NEG devmem-read REFUSED dd: error reading '/dev/mem': Bad address 0+0 records in 0+0 records out 0 bytes
+NEG kexec-reenable REFUSED sysctl: setting key "kernel.kexec_load_disabled": Invalid argument
+
+== e5c-tamperctl
+2026-12-07 17:07:14 j473 e5c-tamperctl: armed j473-tamperctl b0d3b0af uki=/var/lib/aurora-test/secboot-ship/uki-signed.efi; reboot
+2026-12-07 17:08:35 j473 e5c-tamperctl: ON THE TRIAL (m1n1/sbship-trial.bin)
+trial=m1n1/sbship-trial.bin stage2ver=1.0.0b20-16-g698ae1db
+efi SecureBoot=1 SetupMode=0 AuditMode=0 DeployedMode=0
+lockdown=none [integrity] confidentiality
+record.state=partial 
+record.policy=stage2 enforce, stage1 off 
+record.stage1_flavour=dev 
+record.uefi_secure_boot=unknown 
+record.lockdown=UEFI Secure Boot 
+cmdline.has module.sig_enforce=1
+cmdline.has sysctl.kernel.kexec_load_disabled=1
+cmdline.has iommu.passthrough=0
+cmdline.has lockdown=integrity
+cmdline.lacks aurora.sbtest_addon_signed=1
+cmdline.lacks aurora.sbtest_addon_unsigned=1
+cmdline.lacks aurora.sbtest_addon_stranger=1
+cmdline.rescue-scan done
+NEG module-unsigned REFUSED insmod: ERROR: could not insert module /tmp/tmp.fvVY3xoVvv/unsigned.ko: Key was rejected by service
+NEG module-tampered REFUSED insmod: ERROR: could not insert module /tmp/tmp.fvVY3xoVvv/tampered.ko: Key was rejected by service
+POS module-signed loaded (control)
+NEG kexec_file_load REFUSED Operation not permitted
+NEG kexec_load REFUSED Operation not permitted
+NEG lockdown-lift REFUSED sh: line 1: echo: write error: Operation not permitted
+NEG devmem-read REFUSED dd: failed to open '/dev/mem': Operation not permitted
+NEG kexec-reenable REFUSED sysctl: setting key "kernel.kexec_load_disabled": Invalid argument
+
+== h2-ubhead-enforce
+2026-12-07 17:26:12 j473 h2-ubhead-enforce: armed j473-ubhead-enforce 02d0f493 uki=/var/lib/aurora-test/secboot-ship/uki-signed.efi; reboot
+2026-12-07 17:27:17 j473 h2-ubhead-enforce: ON THE TRIAL (m1n1/sbship-trial.bin)
+trial=m1n1/sbship-trial.bin stage2ver=1.0.0b20-16-g698ae1db
+efi SecureBoot=1 SetupMode=0 AuditMode=0 DeployedMode=0
+lockdown=none [integrity] confidentiality
+record.state=partial 
+record.policy=u-boot enforce, stage2 enforce, stage1 off 
+record.stage1_flavour=dev 
+record.uefi_secure_boot=enforcing 
+record.lockdown=UEFI Secure Boot 
+cmdline.has module.sig_enforce=1
+cmdline.has sysctl.kernel.kexec_load_disabled=1
+cmdline.has iommu.passthrough=0
+cmdline.has lockdown=integrity
+cmdline.has aurora.sbtest_addon_signed=1
+cmdline.lacks aurora.sbtest_addon_unsigned=1
+cmdline.lacks aurora.sbtest_addon_stranger=1
+cmdline.rescue-scan done
+NEG module-unsigned REFUSED insmod: ERROR: could not insert module /tmp/tmp.0AEuhZd7OG/unsigned.ko: Key was rejected by service
+NEG module-tampered REFUSED insmod: ERROR: could not insert module /tmp/tmp.0AEuhZd7OG/tampered.ko: Key was rejected by service
+POS module-signed loaded (control)
+NEG kexec_file_load REFUSED Operation not permitted
+NEG kexec_load REFUSED Operation not permitted
+NEG lockdown-lift REFUSED sh: line 1: echo: write error: Operation not permitted
+NEG devmem-read REFUSED dd: failed to open '/dev/mem': Operation not permitted
+NEG kexec-reenable REFUSED sysctl: setting key "kernel.kexec_load_disabled": Invalid argument
+
+== h3-prodhead
+2026-12-07 17:27:21 j473 h3-prodhead: armed j473-prodhead 07f42512 uki=/var/lib/aurora-test/secboot-ship/shim.efi; reboot
+2026-12-07 17:28:24 j473 h3-prodhead: ON THE TRIAL (m1n1/sbship-trial.bin)
+trial=m1n1/sbship-trial.bin stage2ver=1.0.0b19
+efi SecureBoot=0 SetupMode=1 AuditMode=0 DeployedMode=0
+lockdown=[none] integrity confidentiality
+record.state=unverified 
+record.policy=u-boot off, stage2 off, stage1 off 
+record.stage1_flavour=dev 
+record.uefi_secure_boot=off 
+record.lockdown=no 
+cmdline.lacks module.sig_enforce=1
+cmdline.lacks sysctl.kernel.kexec_load_disabled=1
+cmdline.lacks iommu.passthrough=0
+cmdline.lacks lockdown=integrity
+cmdline.lacks aurora.sbtest_addon_signed=1
+cmdline.lacks aurora.sbtest_addon_unsigned=1
+cmdline.lacks aurora.sbtest_addon_stranger=1
+cmdline.rescue-scan done
+NEG module-unsigned ALLOWED
+NEG module-tampered REFUSED insmod: ERROR: could not insert module /tmp/tmp.sgfwi5DbXN/tampered.ko: Key was rejected by service
+POS module-signed loaded (control)
+NEG kexec_file_load REFUSED Device or resource busy
+NEG kexec_load ALLOWED 
+NEG lockdown-lift REFUSED sh: line 1: echo: write error: Operation not permitted
+NEG devmem-read REFUSED dd: error reading '/dev/mem': Bad address 0+0 records in 0+0 records out 0 bytes
+NEG kexec-reenable REFUSED sysctl: setting key "kernel.kexec_load_disabled": Invalid argument
+
+== final production
+7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+Enforcing
+failed=0
+running
+235ed86f12cf645d
+24320d316702ae9a
+next_entry=
+no-trial
