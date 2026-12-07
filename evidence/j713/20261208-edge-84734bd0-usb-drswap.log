@@ -1,0 +1,39 @@
+=== SYSTEM ===
+UNAME: 7.3.0-84734bd09c79-47817180667.1-aurora-edge
+CMDLINE: BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-84734bd09c79-47817180667.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60
+TAINTED: 4
+
+=== DT PROPERTIES ===
+/proc/device-tree/soc/spmi@388908000/usb-pd@8: compat=apple,t8132-sn201202x,apple,sn201202x apple,no-data-role-swap=False
+/proc/device-tree/soc/spmi@388908000/usb-pd@a: compat=apple,t8132-sn201202x,apple,sn201202x apple,no-data-role-swap=True
+/proc/device-tree/soc/spmi@388908000/usb-pd@c: compat=apple,t8132-sn201202x,apple,sn201202x apple,no-data-role-swap=True
+
+=== PORTS (BEFORE) ===
+port0 (1-08): data=[device] pwr=[sink] op=usb_power_delivery partner=True regs={'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': '8d968c10', 'PWR': '0f0f', 'DATA_ST': '00000000'}
+port1 (1-0c): data=host [device] pwr=source [sink] op=default partner=False regs={'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': '00000010', 'PWR': '0000', 'DATA_ST': '00000000'}
+port2 (1-0a): data=[host] device pwr=[source] sink op=usb_power_delivery partner=True regs={'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': 'ed828210', 'PWR': '0d0f', 'DATA_ST': '11000090'}
+
+=== DR_SWAP TESTS (unbuffered os.write) ===
+DR_SWAP 1-0a (port2) -> host: errno 95 Operation not supported (0.02 ms) CMD1=00000000 STATUS=ed828210
+DR_SWAP 1-0a (port2) -> device: errno 95 Operation not supported (0.01 ms) CMD1=00000000 STATUS=ed828210
+DR_SWAP 1-0c (port1) -> host: errno 95 Operation not supported (0.01 ms) CMD1=00000000 STATUS=00000010
+DR_SWAP 1-0c (port1) -> device: errno 95 Operation not supported (0.02 ms) CMD1=00000000 STATUS=00000010
+
+=== POST-DR_SWAP MAILBOX HEALTH TEST (LOCK 0000 on 1-0a & 1-0c, non-disruptive to partner) ===
+LOCK(0000) 1-0a: ok (15.55 ms) resp=0000000000000000 CMD1=00000000 STATUS=ed828210
+LOCK(0000) 1-0c: ok (21.53 ms) resp=0000000000000000 CMD1=00000000 STATUS=00000010
+
+=== S2IDLE TEST (PMU RTC) ===
+PMU RTC: rtc1
+RTCWAKE rc: 0 rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Mon Dec  7 14:49:29 2026 
+
+=== PORTS (POST-S2IDLE) ===
+port0 (1-08): data=[device] pwr=[sink] op=usb_power_delivery partner=True regs={'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': '8d968c10', 'PWR': '0f0f', 'DATA_ST': '00000000'}
+port1 (1-0c): data=host [device] pwr=source [sink] op=default partner=False regs={'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': '00000010', 'PWR': '0000', 'DATA_ST': '00000000'}
+port2 (1-0a): data=[host] device pwr=[source] sink op=usb_power_delivery partner=True regs={'MODE': 'APP /41505020', 'CMD1': '00000000', 'DATA1': '0000000000000000', 'STATUS': 'ed828210', 'PWR': '0d0f', 'DATA_ST': '11000090'}
+
+=== DMESG CHECK ===
+BAD_COUNT=0
+TIPD_LINES=0
+TAINTED_POST: 4
