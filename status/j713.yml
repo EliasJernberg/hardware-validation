@@ -92,18 +92,16 @@ features:
     note: apple-isp NV12 capture (30 frames v4l2, 20 frames gst), rc 0
     state: working
   center-stage:
-    aura: dev-fd476e2940db
-    by: MAC-J713
+    by: CAMLED-ALL
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/800ec80c972daf913ec88ecfe9ffac1a146e74b2/evidence/j713/20261207-edge-5afe919c-nfc-deskview-pcirescan.log
+    evidence: https://github.com/aurora-silicon/camera-denoise/pull/25#issuecomment-7470854068
     issue: https://github.com/aurora-silicon/linux/issues/4398
-    kernel: 5afe919c8cc7
-    note: 'Released EDGE aurora-edge-20261206-2000 (one-shot): MacBook Air Camera
-      (apple,center-stage) and Desk View Camera (/dev/video1, 1920x1440 NV12, 30/30
-      frames, EBUSY mutual exclusion, clean switch back to main) work with 0 ISP errors.
-      Full-width IMX958 config-6 10/10 NV12 modes (incl. 2688x2688) verified in DT
-      trial (evidence/j713/20261207-imx958-config6-presets.log). Userspace Center
-      Stage auto-framing remains open (#4398).'
+    kernel: f5f6446c0265
+    note: 'Center Stage framing plugin merged (camera-denoise#25 @7dbd8037). Head
+      row on saved f5f6446c: live apple-isp 1080p NV12, 574 frames at full camera
+      rate, 12.6 ms/frame, no face in view (window eased to the default 1.5x crop).
+      Desk View node from the 12-07 EDGE row. Still partial: not packaged yet (fedora-aurora#673),
+      no moving-face row.'
     state: partial
   cpu-info:
     aura: 1.0.0b19
