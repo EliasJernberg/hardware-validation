@@ -1,0 +1,33 @@
+# J775D (Mac Studio M5 Ultra, T6050) Batch 1 live checks, 2026-12-06
+# Kernel: 7.3.0-m5u-main-2866b-gbcbb6346cc04-dirty (aurora-silicon/linux@main bcbb6346cc04 + merged #2866 + #3989)
+# Stage 2: aura 1.0.0b19-56-g90b2157a (aurora-silicon/aura@main 90b2157a)
+# Mesa: Borealis 26.3.0-devel (mesa-m1873-1, aurora-wip), 27.2 system firmware / 27.2 OS stub
+# Headless ALARM root (no SELinux, no external monitor attached)
+
+### prores
+devices: /dev/video11 (Apple ProRes encoder), /dev/video12 (Apple ProRes decoder), platform:48d000000.prores
+1920x1080 V4L2 M2M encode (/dev/video11) + ffmpeg software decode + hardware decode (/dev/video12):
+  ProRes 422-Proxy (NV16): coded=77660B  icpf=ok PSNR(src,ff)=46.16dB PSNR(src,hw)=46.47dB PSNR(ff,hw)=55.55dB
+  ProRes 422-LT    (NV16): coded=196343B icpf=ok PSNR(src,ff)=57.55dB PSNR(src,hw)=71.02dB PSNR(ff,hw)=57.58dB
+  ProRes 422       (NV16): coded=305459B icpf=ok PSNR(src,ff)=66.96dB PSNR(src,hw)=86.25dB PSNR(ff,hw)=66.97dB
+  ProRes 422-HQ    (NV16): coded=419540B icpf=ok PSNR(src,ff)=92.11dB PSNR(src,hw)=99.99dB PSNR(ff,hw)=92.11dB
+  ProRes 4444      (NV24): coded=251318B icpf=ok PSNR(src,hw)=99.99dB
+prores_errors=0
+
+### s2idle
+mem_sleep=[s2idle] rtc=/dev/rtc0 (macsmc-rtc)
+3x 10 s RTC-woken freeze cycles:
+  cycle 1: rc=0 wall=13s
+  cycle 2: rc=0 wall=13s
+  cycle 3: rc=0 wall=13s
+suspend_stats: success=3 fail=0 last_failed_errno=0 (macsmc-rtc IRQ 0 -> 3)
+post-resume: NVMe 16 MiB O_DIRECT read OK, end0 up 10000Mb/s full, dEQP-VK.api.smoke.* 8/8 PASS, failed_units=0, oops=0
+
+### mte
+/proc/device-tree/chosen/aurora,mte = "off: not a single-die SoC" (Aura src/kboot_mte.c gates MTE to die-count == 1)
+
+### bench-cpu / bench-gpu
+Geekbench 6.7.1 AArch64 CPU (30 cores: 4x 5M 4380 MHz + 2x 5P 4608 MHz): 16/16 SC + 16/16 MC PASS, 0 faults
+  https://browser.geekbench.com/v6/cpu/19567436
+Geekbench 6.7.1 AArch64 Vulkan GPU (Apple M5 Ultra G17D B1, Borealis): 8/8 PASS, 0 GPU/MMU faults
+  https://browser.geekbench.com/v6/compute/7007710
