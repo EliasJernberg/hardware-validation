@@ -1,0 +1,120 @@
+UNAME=7.3.0-84734bd09c79-47817180667.1-aurora-edge
+AURA=1.0.0b19
+MESA_SHA=8377a87cbdf7e38b
+VKINFO 	deviceName = Apple M3 (G15G C0) | 	driverInfo = Mesa 26.3.0-devel (git-d963f841b4), Borealis, derived from Honeykrisp
+EXT VK_KHR_acceleration_structure yes
+EXT VK_KHR_ray_query yes
+EXT VK_KHR_ray_tracing_pipeline yes
+EXT VK_EXT_mesh_shader yes
+FEAT 	accelerationStructureCaptureReplayDescriptorDataSize = 0
+FEAT 	accelerationStructureCaptureReplay = true
+FEAT 	accelerationStructureDescriptorSize = 8
+FEAT 	accelerationStructureHostCommands = true
+FEAT 	accelerationStructureIndirectBuild = true
+FEAT 	accelerationStructure = true
+FEAT 	maxMeshWorkGroupCount: count = 3
+FEAT 	maxMeshWorkGroupInvocations = 1024
+FEAT 	maxMeshWorkGroupSize: count = 3
+FEAT 	maxMeshWorkGroupTotalCount = 4194304
+FEAT 	maxTaskWorkGroupCount: count = 3
+FEAT 	maxTaskWorkGroupInvocations = 1024
+FEAT 	maxTaskWorkGroupSize: count = 3
+FEAT 	maxTaskWorkGroupTotalCount = 4194304
+FEAT 	meshShaderQueries = true
+FEAT 	meshShader = true
+FEAT 	rayQuery = true
+FEAT 	rayTracingPipelineShaderGroupHandleCaptureReplayMixed = true
+FEAT 	rayTracingPipelineShaderGroupHandleCaptureReplay = true
+FEAT 	rayTracingPipelineTraceRaysIndirect2 = true
+FEAT 	rayTracingPipelineTraceRaysIndirect = true
+FEAT 	rayTracingPipeline = true
+FEAT 	taskShader = true
+RTRAYS coherent rc=0 "status":"ok" 
+RTRAYS incoherent rc=0 "status":"ok" 
+RQLANE rq-comp-tri-opaque rc=0 TOTAL bad=0 
+RQLANE rq-comp-aabb-opaque rc=0 TOTAL bad=0 
+RQLANE rq-vert-tri-opaque rc=0 TOTAL bad=0 
+RQLANE rq-vert-aabb-opaque rc=0 TOTAL bad=0 
+RQLANE rq-frag-tri-opaque rc=0 TOTAL bad=0 
+RQLANE rq-frag-aabb-opaque rc=0 TOTAL bad=0 
+CTS dEQP-VK.mesh_shader.ext.smoke.* rc=0:  Passed: 61/67 (91.0%)  Failed: 0/67 (0.0%)  Not supported: 6/67 (9.0%)  Warnings: 0/67 (0.0%) 
+CTS dEQP-VK.ray_query.builtin.flow.* rc=0:  Passed: 24/24 (100.0%)  Failed: 0/24 (0.0%)  Not supported: 0/24 (0.0%)  Warnings: 0/24 (0.0%) 
+CTS dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.* rc=0:  Passed: 30/30 (100.0%)  Failed: 0/30 (0.0%)  Not supported: 0/30 (0.0%)  Warnings: 0/30 (0.0%) 
+=== T8122 max_mesh_workgroups probe ===
+DEVICE idx=0 name="Apple M3 (G15G C0)" type=INTEGRATED_GPU vendor=0x10005 device=0x8122 api=1.4.363
+MESH_CAPS taskShader=1 maxMeshInvocations=1024 maxMeshShared=28672 maxMeshWgCount=65535x65535x65535 maxTaskWgCount=65535x65535x65535
+SPIN_ITERS=2000
+cfg=01 mode=mesh-only variant=ls1_sh0      ls=  1 sh=    0 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak= 128 status=PASS
+cfg=02 mode=mesh-only variant=ls1_sh0      ls=  1 sh=    0 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=03 mode=mesh-only variant=ls1_sh0      ls=  1 sh=    0 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak= 128 status=PASS
+cfg=04 mode=mesh-2d   variant=ls1_sh0      ls=  1 sh=    0 grid=64x64x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=05 mode=mesh-only variant=ls1_sh4096   ls=  1 sh= 4096 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak= 128 status=PASS
+cfg=06 mode=mesh-only variant=ls1_sh4096   ls=  1 sh= 4096 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=07 mode=mesh-only variant=ls1_sh4096   ls=  1 sh= 4096 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak= 128 status=PASS
+cfg=08 mode=mesh-only variant=ls1_sh16384  ls=  1 sh=16384 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak=  32 status=PASS
+cfg=09 mode=mesh-only variant=ls1_sh16384  ls=  1 sh=16384 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak=  32 status=PASS
+cfg=10 mode=mesh-only variant=ls1_sh16384  ls=  1 sh=16384 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak=  32 status=PASS
+cfg=11 mode=mesh-only variant=ls1_sh28672  ls=  1 sh=28672 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak=  16 status=PASS
+cfg=12 mode=mesh-only variant=ls1_sh28672  ls=  1 sh=28672 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak=  16 status=PASS
+cfg=13 mode=mesh-only variant=ls1_sh28672  ls=  1 sh=28672 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak=  16 status=PASS
+cfg=14 mode=mesh-only variant=ls32_sh0     ls= 32 sh=    0 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak= 128 status=PASS
+cfg=15 mode=mesh-only variant=ls32_sh0     ls= 32 sh=    0 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=16 mode=mesh-only variant=ls32_sh0     ls= 32 sh=    0 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak= 128 status=PASS
+cfg=17 mode=mesh-2d   variant=ls32_sh0     ls= 32 sh=    0 grid=64x64x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=18 mode=mesh-only variant=ls32_sh4096  ls= 32 sh= 4096 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak= 128 status=PASS
+cfg=19 mode=mesh-only variant=ls32_sh4096  ls= 32 sh= 4096 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=20 mode=mesh-only variant=ls32_sh4096  ls= 32 sh= 4096 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak= 128 status=PASS
+cfg=21 mode=mesh-only variant=ls32_sh16384 ls= 32 sh=16384 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak=  32 status=PASS
+cfg=22 mode=mesh-only variant=ls32_sh16384 ls= 32 sh=16384 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak=  32 status=PASS
+cfg=23 mode=mesh-only variant=ls32_sh16384 ls= 32 sh=16384 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak=  32 status=PASS
+cfg=24 mode=mesh-only variant=ls32_sh28672 ls= 32 sh=28672 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak=  16 status=PASS
+cfg=25 mode=mesh-only variant=ls32_sh28672 ls= 32 sh=28672 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak=  16 status=PASS
+cfg=26 mode=mesh-only variant=ls32_sh28672 ls= 32 sh=28672 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak=  16 status=PASS
+cfg=27 mode=mesh-only variant=ls64_sh0     ls= 64 sh=    0 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak= 128 status=PASS
+cfg=28 mode=mesh-only variant=ls64_sh0     ls= 64 sh=    0 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=29 mode=mesh-only variant=ls64_sh0     ls= 64 sh=    0 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak= 128 status=PASS
+cfg=30 mode=mesh-only variant=ls64_sh4096  ls= 64 sh= 4096 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak= 128 status=PASS
+cfg=31 mode=mesh-only variant=ls64_sh4096  ls= 64 sh= 4096 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=32 mode=mesh-only variant=ls64_sh4096  ls= 64 sh= 4096 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak= 128 status=PASS
+cfg=33 mode=mesh-only variant=ls64_sh16384 ls= 64 sh=16384 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak=  32 status=PASS
+cfg=34 mode=mesh-only variant=ls64_sh16384 ls= 64 sh=16384 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak=  32 status=PASS
+cfg=35 mode=mesh-only variant=ls64_sh16384 ls= 64 sh=16384 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak=  32 status=PASS
+cfg=36 mode=mesh-only variant=ls64_sh28672 ls= 64 sh=28672 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak=  16 status=PASS
+cfg=37 mode=mesh-only variant=ls64_sh28672 ls= 64 sh=28672 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak=  16 status=PASS
+cfg=38 mode=mesh-only variant=ls64_sh28672 ls= 64 sh=28672 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak=  16 status=PASS
+cfg=39 mode=mesh-only variant=ls128_sh0    ls=128 sh=    0 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak= 128 status=PASS
+cfg=40 mode=mesh-only variant=ls128_sh0    ls=128 sh=    0 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=41 mode=mesh-only variant=ls128_sh0    ls=128 sh=    0 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak= 128 status=PASS
+cfg=42 mode=mesh-only variant=ls128_sh4096 ls=128 sh= 4096 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak= 128 status=PASS
+cfg=43 mode=mesh-only variant=ls128_sh4096 ls=128 sh= 4096 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=44 mode=mesh-only variant=ls128_sh4096 ls=128 sh= 4096 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak= 128 status=PASS
+cfg=45 mode=mesh-only variant=ls128_sh16384 ls=128 sh=16384 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak=  32 status=PASS
+cfg=46 mode=mesh-only variant=ls128_sh16384 ls=128 sh=16384 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak=  32 status=PASS
+cfg=47 mode=mesh-only variant=ls128_sh16384 ls=128 sh=16384 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak=  32 status=PASS
+cfg=48 mode=mesh-only variant=ls128_sh28672 ls=128 sh=28672 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak=  16 status=PASS
+cfg=49 mode=mesh-only variant=ls128_sh28672 ls=128 sh=28672 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak=  16 status=PASS
+cfg=50 mode=mesh-only variant=ls128_sh28672 ls=128 sh=28672 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak=  16 status=PASS
+cfg=51 mode=mesh-only variant=ls256_sh0    ls=256 sh=    0 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak=  93 status=PASS
+cfg=52 mode=mesh-only variant=ls256_sh0    ls=256 sh=    0 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak=  93 status=PASS
+cfg=53 mode=mesh-only variant=ls256_sh0    ls=256 sh=    0 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak=  93 status=PASS
+cfg=54 mode=mesh-only variant=ls256_sh4096 ls=256 sh= 4096 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak=  87 status=PASS
+cfg=55 mode=mesh-only variant=ls256_sh4096 ls=256 sh= 4096 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak=  85 status=PASS
+cfg=56 mode=mesh-only variant=ls256_sh4096 ls=256 sh= 4096 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak=  86 status=PASS
+cfg=57 mode=mesh-only variant=ls256_sh16384 ls=256 sh=16384 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak=  32 status=PASS
+cfg=58 mode=mesh-only variant=ls256_sh16384 ls=256 sh=16384 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak=  32 status=PASS
+cfg=59 mode=mesh-only variant=ls256_sh16384 ls=256 sh=16384 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak=  32 status=PASS
+cfg=60 mode=mesh-only variant=ls256_sh28672 ls=256 sh=28672 grid=1000x1x1 expected=1000 total=1000 final_active=0 peak=  16 status=PASS
+cfg=61 mode=mesh-only variant=ls256_sh28672 ls=256 sh=28672 grid=4096x1x1 expected=4096 total=4096 final_active=0 peak=  16 status=PASS
+cfg=62 mode=mesh-only variant=ls256_sh28672 ls=256 sh=28672 grid=8192x1x1 expected=8192 total=8192 final_active=0 peak=  16 status=PASS
+cfg=63 mode=task+mesh variant=ls1_sh0      ls=  1 sh=    0 task=64x1x1 mesh=64x1x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=64 mode=task+mesh variant=ls32_sh0     ls= 32 sh=    0 task=64x1x1 mesh=64x1x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=65 mode=task+mesh variant=ls64_sh4096  ls= 64 sh= 4096 task=64x1x1 mesh=64x1x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=66 mode=task+mesh variant=ls128_sh16384 ls=128 sh=16384 task=64x1x1 mesh=64x1x1 expected=4096 total=4096 final_active=0 peak=  32 status=PASS
+cfg=67 mode=task+mesh variant=ls256_sh0    ls=256 sh=    0 task=64x1x1 mesh=64x1x1 expected=4096 total=4096 final_active=0 peak=  86 status=PASS
+cfg=68 mode=task+mesh variant=ls256_sh28672 ls=256 sh=28672 task=64x1x1 mesh=64x1x1 expected=4096 total=4096 final_active=0 peak=  16 status=PASS
+cfg=69 mode=task+mesh variant=ls1_sh0      ls=  1 sh=    0 task=8x8x1 mesh=8x8x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+cfg=70 mode=task+mesh variant=ls32_sh0     ls= 32 sh=    0 task=8x8x1 mesh=8x8x1 expected=4096 total=4096 final_active=0 peak= 128 status=PASS
+SUMMARY configs_run=70 passed=70 failed=0 skipped=0
+PEAK_CONCURRENT_MESH_WORKGROUPS=128
+MESH_WG_RC=0
+R1_NEW_GPU_ERRS=0
