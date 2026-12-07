@@ -1,0 +1,68 @@
+=== AURORA-LILY#123 (j616s) BARE-METAL AARCH64 GPU SHADER TESTS ===
+HEAD=31271e249be0000180af350394c1f6fec54b3591
+UNAME=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+BOOT_ID=4cff2eaa-5c34-492d-82f8-d40dcc3e93e8
+SELINUX=Enforcing
+FAILED_UNITS=0
+BIN_SHA256=1d32fff197d70a7ed00b1cbf299841bf356eada9099d4a68971b544825829e91
+
+running 53 tests
+test inkling2::config::tests::dspark_mtp_json_enforces_validation ... ok
+test inkling2::config::tests::hf_dir_enforces_shared_config_invariants ... ok
+test inkling2::config::tests::mainline_loop_metadata_parses_and_schedules_48_visits ... ok
+test inkling2::config::tests::unsloth_root_loop_metadata_parses_identically ... ok
+test inkling2::config::tests::varying_loop_is_refused ... ok
+test inkling2::engine::tests::select_prefill_rows_propagates_non_oom_probe_errors ... ok
+test inkling2::engine::tests::select_prefill_rows_reports_error_when_all_candidates_oom ... ok
+test inkling2::engine::tests::select_prefill_rows_steps_down_on_out_of_device_memory ... ok
+test inkling2::model::tests::ctrl_full3_norm_matches_unfused ... ok
+test inkling2::model::tests::ctrl_full_norm_matches_unfused_and_cpu ... ok
+test inkling2::model::tests::moe_down_sum_sconv4_matches_unfused_exact ... ok
+test inkling2::model::tests::mxfp4_swar_matches_e2m1_reference_exact ... ok
+test inkling2::model::tests::nvfp4_swar_matches_gguf_reference_exact ... ok
+test inkling2::model::tests::router_bf16_and_bucket_bf16_match_unfused_and_each_other ... ok
+test inkling2::model::tests::sample_f32_dyn_matches_static_step_exact ... ok
+test inkling2::model::tests::verify_sample_key_matches_and_distinguishes_params ... ok
+test inkling2::native::tests::mxfp8_repack_to_q8_0_matches_hf_dequant ... ok
+test inkling2::native::tests::nvfp4_outer_scales_reject_non_finite_and_invalid_values ... ok
+test inkling2::native::tests::nvfp4_repack_matches_hf_e2m1_dequant_bit_exact ... ok
+test inkling2::native::tests::nvfp4_repack_rejects_negative_and_nan_block_scales_and_normalizes_neg_zero ... ok
+test inkling2::tokenizer::tests::enable_thinking_false_sets_effort_zero_and_opens_text ... ok
+test inkling2::tokenizer::tests::patch_passes_through_unmatched_templates_after_stripping_generation_tags ... ok
+test kernels::inkling2::tests::attention_m8_matches_cpu_swa_and_global ... ok
+test kernels::inkling2::tests::attention_m8_rel_matches_cpu_swa_and_global ... ok
+test kernels::inkling2::tests::attention_m8_split_gate_checks_capabilities_and_limits ... ok
+test kernels::inkling2::tests::attention_m8_split_matches_cpu_swa_and_global ... ok
+test kernels::inkling2::tests::attention_m8_split_rel_decode_matches_verify_across_split_boundaries ... ok
+test kernels::inkling2::tests::attention_mu_matches_cpu_swa_and_global ... ok
+test kernels::inkling2::tests::attention_mu_split_matches_cpu_swa_and_global ... ok
+test kernels::inkling2::tests::attention_mu_split_rel_decode_matches_verify_across_split_boundaries ... ok
+test kernels::inkling2::tests::attention_split_matches_cpu_swa_and_global ... ok
+test kernels::inkling2::tests::attn_res_mix_matches_cpu ... ok
+test kernels::inkling2::tests::ctrl_bf16_matches_cpu ... ok
+test kernels::inkling2::tests::draft_head_q4_0_argmax_zero_weights_stay_exact ... ok
+test kernels::inkling2::tests::dspark_attn_split_matches_baseline ... ok
+test kernels::inkling2::tests::dspark_fused_markov_q4_head_and_attn_mu_split_q32_match_reference ... ok
+test kernels::inkling2::tests::fused_moe_and_grouped_m4_match_unfused ... ok
+test kernels::inkling2::tests::mix_fused_2304_router_128_and_q8_moe_match_cpu ... ok
+test kernels::inkling2::tests::mix_many_states_matches_cpu ... ok
+test kernels::inkling2::tests::moe_grouped_mu_matches_cpu_q8_nvfp4_and_f32 ... ok
+test kernels::inkling2::tests::moe_grouped_sgemm_m8_matches_cpu_for_32_and_64_row_tiles ... ok
+test kernels::inkling2::tests::moe_grouped_sgemm_matches_cpu_across_tile_sizes ... ok
+test kernels::inkling2::tests::moe_iq2_iq1_q2_0_fused_and_m4_match_cpu ... ok
+test kernels::inkling2::tests::moe_sgemm_register_experts_match_cpu_and_tile64_bit_exact ... ok
+test kernels::inkling2::tests::rel_bias_clipped_tiled_matches_cpu ... ok
+test kernels::inkling2::tests::rel_sink_attention_matches_cpu ... ok
+test kernels::inkling2::tests::rms_norm_and_l2_clip_match_cpu ... ok
+test kernels::inkling2::tests::router_bucket_and_argmax_spec_accept_match_cpu ... ok
+test kernels::inkling2::tests::router_bucket_indirect_matches_direct_dispatch ... ok
+test kernels::inkling2::tests::router_situ_and_moe_match_cpu ... ok
+test kernels::inkling2::tests::sgemm_moe_m8_recovers_fp32_overflow ... ok
+test kernels::inkling2::tests::short_conv_prefill_and_kv_prep_prefill_match_sequential ... ok
+test kernels::inkling2::tests::short_conv_static_and_dynamic_match_cpu ... ok
+
+test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 1280 filtered out; finished in 3.54s
+
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+=== AURORA-LILY#123 (j616s) PASS ===
