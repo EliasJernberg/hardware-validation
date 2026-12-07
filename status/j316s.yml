@@ -408,13 +408,15 @@ features:
     state: working
   stub-272:
     aura: 1.0.0b19
-    by: ORCH5
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log
+    by: RyanTheTide
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/d6b9c8016e31e0c7f51e4b49dfa2406f9dc0c717/evidence/j316s/20261207-sysfw-272.log
     issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: 1675a62307d2
-    note: stub 13.5, system fw 26.2; last in fleet 27.2 upgrade order (tracked in
-      linux#4155, aura#433 for T6000 27.2 ISP)
+    kernel: f5f6446c0265
+    note: 'system fw now 27.2.1 (26B131) incl. system recoveryOS (12-07 non-erase
+      DFU update from a Linux host; Linux made the missing recovery container first);
+      SEP/Touch ID fine after the raise (3 boots). Stub still 13.5: the 27.2 stub
+      step is next (linux#4155)'
     state: partial
   tb-display-tunnel:
     by: RyanTheTide
