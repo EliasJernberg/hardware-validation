@@ -1,15 +1,16 @@
 # Status for j775d. Edit with tools/hv set; history: git log -p status/j775d.yml
 features:
   ane:
-    aura: 1.0.0b19-7bf44a63
+    aura: 1.0.0b19-56-g90b2157a
     by: funkzy
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/2876
-    kernel: 6cb2228167a1
-    note: '27.2 stub: H17 die-0 ANE verified bit-exact (A.hwx 1000/1000, B.hwx 200/200,
-      h17-mobilenet 16/16, ANE KUnit 304/304) with local die-0 DT opt-in; J775D ANE
-      DT node not yet enabled in main'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-ane.log
+    kernel: f468a4bf4f28
+    note: '27.2 stub: H17 die-0 ANE (/dev/accel/accel0, ABI 3) on main (+ #3989 for
+      J775D boot): A.hwx 1000/1000 & B.hwx 200/200 bit-exact, MobileNetV1 224 16/16
+      top-1 (p50 0.601 ms), pre & post s2idle (rtc1 1/1), clean idle park ane-sys
+      off-0, 0 faults (die-1 ANE not yet enabled)'
+    state: working
   av1:
     aura: 1.0.0b19-56-g90b2157a
     by: funkzy

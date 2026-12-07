@@ -1,0 +1,29 @@
+J775D (Mac Studio, M5 Ultra / T6050) die-0 H17 ANE compute check on main (2026-12-06)
+Kernel: aurora-silicon/linux main f468a4bf4f28 (+ #3989 for J775D boot)
+Aura: 1.0.0b19-56-g90b2157a (published origin/main 90b2157ae49d)
+OS firmware stub: 27.2 (26B123/26B8125)
+
+=== Initial parked state ===
+device: /sys/bus/platform/devices/508000000.neural-processor
+accel node: /dev/accel/accel0 (ane 3.2.0, ABI 3)
+firmware_stage=probe wedged=0 runtime_status=suspended
+pm_genpd: ane-sys off-0 (on-demand bring-up; firmware starts on first request)
+
+=== Pre-s2idle H17 compute ===
+A.hwx (add [1,128,1,1]): 1000/1000 runs bit-exact on all 128 lanes (first bad: None)
+  host latency: p50 136.1 us, p90 175.9 us, p99 257.2 us, mean 144.2 us, max 519.5 us -> PASS
+B.hwx (add [1,128,16,16]): 200/200 runs bit-exact on all 32768 lanes (first bad: None)
+  host latency: p50 146.0 us, p90 165.7 us, p99 208.9 us, mean 151.2 us, max 425.5 us -> PASS
+MobileNetV1 224 (28-task linked, 2 surfaces [301056, 458752]):
+  top-1 16/16 exact (max |diff| 0.00293..0.004028 vs CPU fp16 chain)
+  host EXECUTE latency over 50 runs: p50 0.601 ms, p90 0.607 ms -> PASS
+Idle park after load: firmware stopped (status 0x6e), runtime_status=suspended, ane-sys off-0, wedged=0
+
+=== s2idle & post-resume H17 compute ===
+s2idle: 1x 10 s freeze via /dev/rtc1 (apple-pmu-rtc): rc=0, suspend_stats success 0 -> 1, fail=0
+A.hwx (add [1,128,1,1]): 100/100 runs bit-exact on all 128 lanes (p50 145.9 us) -> PASS
+MobileNetV1 224 (28-task linked): top-1 16/16 exact (p50 0.582 ms over 20 runs) -> PASS
+Idle park after resume load: firmware stopped (status 0x6e), runtime_status=suspended, ane-sys off-0, wedged=0
+
+=== Fault & error check ===
+quarantine=0 dartfault=0 serror=0 oops=0, 0 ANE kernel errors
