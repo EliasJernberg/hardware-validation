@@ -63,15 +63,15 @@ features:
     note: EDGE cut c12080936-669c36d9
     state: working
   cam-privacy-led:
-    aura: 651b5afd
+    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/3b49bd7/evidence/j616s/20261208-camled-s2idle-776d9ef7.log
+    evidence: https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499122801
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: 776d9ef7d8cf
-    note: 'EDGE 776d9ef7 (aura 651b5afd): /dev/video0 pre-sleep (60/60, lit 241ms
-      < frame 536ms) and post-15s PMU-RTC s2idle (rtc1, 60/60, lit 271ms < frame 536ms),
-      frame_before_lit=0 and after=off. Kept partial pending eyes-on confirmation
-      of physical green LED (linux#4111).'
+    kernel: 4be7398fc7bf0affb8fbdedde57630bde4c4ff89
+    note: 'Trial Image 4be7398fc7bf with #5088 module 747d027cc592 and matched 368×63
+      aperture DTB. Native DCP present 3.315 ms after request, first buffer 264.133
+      ms, 20/20 capture buffers. Previous physical LED evidence remains in history.
+      Optical alignment still needs a look.'
     state: partial
   camera:
     aura: dev-13ecd872706b
