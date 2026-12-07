@@ -1,0 +1,31 @@
+# J413 (Apple M2 Air, T8112) <-> J713 (Apple M4 Air, T8132) USB-C cdc_ncm LPM verification
+# Date: 2026-12-08
+# Issue: https://github.com/aurora-silicon/linux/issues/4416
+# PR: https://github.com/aurora-silicon/linux/pull/5035 (fix/dwc3-apple-gadget-lpm, e4d080e3a489 / 11712aee4d4f)
+# Tainted: no
+
+== BASELINE REPRODUCTION (saved 7.3.0-f5f6446c0265-47515862135.1-aurora-edge, Aura 1.0.0b19) ==
+J413 382280000.usb [device] <-> J713 40a280000.usb [host]
+Default max_speed=super-speed-plus and high-speed: both fail 0/10 ICMP after isolated netns move
+J713 1-1 default: control=on usb2_hardware_lpm=enabled usb2_lpm_besl=4 usb2_lpm_l1_timeout=512
+usbmon: transfers pass before netns move; after netns reopen (~15 ms), root port 1 signals C_PORT_ENABLE (wPortStatus=0x0503, wPortChange=0x0002) and all URBs fail with -EPROTO (-71)
+J413 DWC3 before netns: link_state=On DSTS=0x00835ae0 (USBLNKST=0) DCTL=0x8cf00a00 GUSB2PHYCFG(0)=0x00102540
+J413 DWC3 after netns:  link_state=Suspend DSTS=0x000ffc28 (USBLNKST=3) -> 0/5 ICMP
+Single-variable L1 vs L2 A/B on J713 1-1:
+  Case E (usb2_hardware_lpm=disabled only): J413 link_state=On -> 5/5 ICMP PASS (1.74-3.53 ms, 0 errors)
+  Case F (control=on only, L1 enabled):     J413 link_state=Suspend -> 0/5 ICMP FAIL
+
+== FIX VERIFICATION (exact-head PR #5035, 7.3.0-aurora-4416+, matched t8112-j413-fw27.dtb, Aura 1.0.0b19) ==
+J413 trial boot: trial=m1n1/edgetry.bin SELinux=Enforcing failed_units=0 dcp_bound=2/2 handoff_errors=0 wifi_state=connected oops=0 dart_faults=0
+GPU-SMOKE PASS x3 (glmark2=3134, 3488, 3382, Apple M2 G14G B0)
+rtcwake s2idle: rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 SLEEP PASS
+Post-s2idle NCM verification (default max_speed=super-speed-plus, ZERO manual LPM sysfs overrides):
+J413 ROLE 0-0038 host [device] pd=source [sink]
+J713 ROLE 1-0a [host] device pd=[source] sink (7.3.0-84734bd09c79-47817180667.1-aurora-edge)
+J413 UDC configured speed=high-speed iface=usb0
+J713 DEV=1-1 IFACE=enu1 SPEED=480 CONTROL=on USB2_HW_LPM=n/a USB2_LPM_BESL=n/a USB2_LPM_TIMEOUT=n/a
+J413_BEFORE link_state=On GUSB2PHYCFG(0)=0x00102540 DCFG=0x00a0080d DCTL=0x80f00a00 DSTS=0x00834130
+J413_AFTER  link_state=On GUSB2PHYCFG(0)=0x00102540 DCFG=0x00a0080d DCTL=0x80f00a00 DSTS=0x00821a60
+ICMP J713 -> J413 (169.254.212.2): 10/10 received, 0% packet loss, rtt min/avg/max/mdev = 1.723/1.912/3.495/0.527 ms
+ICMP J413 -> J713 (169.254.212.1): 10/10 received, 0% packet loss, rtt min/avg/max/mdev = 1.708/1.740/1.765/0.017 ms
+Restore: plain reboot returned J413 cleanly to saved 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (next_entry=, Enforcing, 0 failed, notry, boot.bin=415a82e520878af4).
