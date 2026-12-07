@@ -56,7 +56,7 @@
 | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
 | NFC (Stockholm, Apple Pay controller on SPMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-nfc-nvram.log) |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
-| Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19558775) |
+| Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19569688) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7005476) |
 
 48 of 52 applicable cells working (0 not applicable).
