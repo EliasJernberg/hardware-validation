@@ -75,10 +75,10 @@ features:
   camera:
     aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
+    evidence: https://github.com/aurora-silicon/linux/pull/5014#issuecomment-7489918771
     kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (#4936): apple-isp /dev/video0 V4L2 20-frame
-      + GStreamer 20-frame NV12 capture PASS (raw deleted), 0 ISP/DART faults'
+    note: 'Saved EDGE stock camera smoke passed. Exact #5014 ISP module emitted start/stop
+      POLLPRI and discarded 90 frames. Stock ISP restored. Full PR kernel still untested.'
     state: working
   capture-privacy-overlay:
     aura: 1.0.0b19
