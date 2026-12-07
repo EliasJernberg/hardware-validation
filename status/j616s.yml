@@ -586,16 +586,11 @@ features:
       (traces/gpu/20261203-pascal-pm). Re-row on EDGE f5f6446c owed.'
     state: working
   video:
-    aura: 1.0.0b19
-    by: MAC-J616S
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-media.log
-    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
-    note: 'Published Edge f60af8d4 boot 3e9aa055 decoded H.264, HEVC and VP9 on the
-      stock stateless hardware paths, 60/60 byte-exact frames each and zero scoped
-      AVD/IOMMU errors. Separate Fedora #443 exact 3f29cd92 isolated Firefox .aurora5
-      RPM played 1080p H.264 and HEVC via AVD using the lab full-codec library. Same-boot
-      Speedometer median was +0.63% versus .aurora4. https://github.com/aurora-silicon/fedora-aurora/pull/443#issuecomment-7440239269'
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/573#issuecomment-7485616121
+    kernel: f5f6446c0265
+    note: 'fedora-aurora#573 4927ae7e exact F45 GStreamer base+bad-free RPMs: P210
+      OFFS002 runtime pass, 4x12/12 bit-exact AVD decode + HW P010->P210 12/12'
     state: working
   video-enc:
     aura: 1.0.0b19
