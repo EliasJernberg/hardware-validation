@@ -190,6 +190,17 @@ features:
     kernel: b6c1f647b105
     note: EDGE cut c12071102-b6c1f647
     state: working
+  hdcp:
+    aura: 1.0.0b19
+    by: HDCP-RELAND
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/pull/4947#issuecomment-7471871227
+    issue: https://github.com/aurora-silicon/linux/issues/4990
+    kernel: 026e9844d100
+    note: 'Trial of #4946 026e9844 + #4947 b57c0032 DTBs: SEP transmitter ch7, eps
+      0x27/0x2b, Content Protection on DP-1/DP-2, boot/GPU/s2idle = baseline. Enabled
+      not attempted: no HDCP 2.2 sink cabled. Default f5f6446c predates the reland.'
+    state: partial
   headphones:
     aura: 1.0.0b19
     by: RyanTheTide
