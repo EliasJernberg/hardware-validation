@@ -1,0 +1,79 @@
+# 20261207-deepsleep-all-k114s: K114s (M5 Pro, T6050) deep sleep on combo4 with linux#4904, HDMI display attached
+
+What: does K114s deep sleep work on a kernel with linux#4904 (fixed HDMI PHY + crossbar powered down across deep sleep)?
+How: MAC-K114S combo4 one-shot (ORCH5 slot, 2026-12-07 11:37-11:47), kernel a3512ad64644 (cloud run
+https://github.com/aurora-silicon/cloud-build/actions/runs/47703984135, contains #4904 b4ec1c65) + K114s DTB
+kits/test/20261207-k114s-combo4-hpm0-dt (linux#4708 + &hpm0 sleep-ssps, the App finding fixed; now #4708 head 1c426ac8).
+Row: work/power/DEEPSLEEP-ALL/deeprow.sh combo4-4904 (3 x 20 s) + combo4-4904-long (1 x 120 s), PMU RTC by name (rtc1).
+Attached: Samsung S90F TV on the HDMI port (dcpext0 2b2e00000, fixed PHY), a 1920x1080@180 monitor on USB-C (DP-2, ext 1
+392e00000), internal panel.
+Result: 0/4 deep. Every attempt refused CLEANLY before the commit (no reset, boot_id unchanged, -16):
+- ext 1 (USB-C DP-2) released its display for the sleep as designed: "unplug: display, audio and HPD off in 32 ms, DP PHY
+  and crossbar off", "sink torn down for the sleep", quiesce 0.
+- ext 0 (HDMI, TV attached): "V27 sleep: refused before its calls: a DPTX port still connected" -> platform_pm_suspend -16.
+  Cause in code (dcp-v27-sleep.inc dcp_v27_ext_release -> dcp-fabric.c dcp_fabric_sleep_release): the release only
+  handles a pipeline with an active Type-C route (returns 0 for the fixed HDMI port), so the HDMI display is never
+  unplugged on the firmware side; and the next check refuses on the physical HDMI HPD GPIO being high anyway.
+- "aurora gpu: sleep refused before the commit: GPU firmware never stopped" appears only on the abort path after the DCP's
+  -16 (GPU suspend unwound), not as an independent refusal.
+- devices back after each refusal; USB hub ids re-enumerated (Realtek/INGENICO name swap = same hub, string read).
+Context: linux#4904's own K114s row: 6/6 deep with the HDMI display UNPLUGGED (RTC, lid, keyboard, trackpad wakes), and the
+same refusal with HDMI active ("expected"). So K114s deep sleep works except while an HDMI display is attached.
+Who: DEEPSLEEP-ALL (board k114s/deep-sleep), MAC-K114S (combo4 boot), linux#4708, linux#4904. Tainted: no.
+
+=== deeprow 3x20 s
+11:45:20 deeprow combo4-4904 kernel=7.3.0+ rtc=rtc1 bat=/sys/class/power_supply/macsmc-battery cycles=3 sleep=20 drain=0
+/var/lib/aurora-test/deeprow.sh: line 51: echo: write error: Device or resource busy
+RESULT c1 FAIL rc=1 slept_s=1.6654 wake_latency_s=-17.99 fw='none' suspend_devices_s=? resume_devices_s=0.825 kern_err_lines=5
+/var/lib/aurora-test/deeprow.sh: line 51: echo: write error: Device or resource busy
+RESULT c2 FAIL rc=1 slept_s=1.6267 wake_latency_s=-18.24 fw='none' suspend_devices_s=? resume_devices_s=0.827 kern_err_lines=5
+/var/lib/aurora-test/deeprow.sh: line 51: echo: write error: Device or resource busy
+RESULT c3 FAIL rc=1 slept_s=1.6868 wake_latency_s=-17.43 fw='none' suspend_devices_s=? resume_devices_s=0.862 kern_err_lines=5
+VERDICT pass=0/3 boot_id_same=yes
+=== deeprow 1x120 s
+11:46:08 deeprow combo4-4904-long kernel=7.3.0+ rtc=rtc1 bat=/sys/class/power_supply/macsmc-battery cycles=1 sleep=120 drain=0
+/var/lib/aurora-test/deeprow.sh: line 51: echo: write error: Device or resource busy
+RESULT c1 FAIL rc=1 slept_s=1.6457 wake_latency_s=-117.8 fw='none' suspend_devices_s=? resume_devices_s=0.832 kern_err_lines=5
+VERDICT pass=0/1 boot_id_same=yes
+=== kernel lines (refusal)
+7.3.0+
+Dec 07 11:45:50 k114s kernel: aurora 2300000000.gpu: sleep refused before the commit: GPU firmware never stopped
+Dec 07 11:45:50 k114s kernel: PM: suspend exit
+Dec 07 11:45:50 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: VideoInterface::Plug: isPlug:1 un/plug.aborted: 00 un/plug.notified:10 unplug.was_called:0
+Dec 07 11:45:51 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: plug : isPlug:1 un/plug.aborted: 00 un/plug.notified:01 unplug.was_called:0
+Dec 07 11:45:51 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: // off -> on: isPlug:1 un/plug.aborted: 00 un/plug.notified:01 unplug.was_called:0
+Dec 07 11:45:51 k114s kernel: apple-dcp 392e00000.dcp: ext 1: link 8100 Mb/s x 2, DSC n, 34 modes, EDID 0472:0b4f crc c1fa61fe (from the firmware's metadata), mode 1920x1080@180
+Dec 07 11:45:51 k114s kernel: apple-dcp 392e00000.dcp: ext 1: sink back (connector DP-2, mode 1920x1080@180), 2073 ms after the resume
+Dec 07 11:46:09 k114s kernel: PM: suspend entry (deep)
+Dec 07 11:46:11 k114s kernel: apple-dcp 306e00000.dcp: ext 3: sleep step: inventory 0@0 open 0@0 settle 0@0 A484 0@0 A500 0@1 closed-13 0@11 settle 0@11; result 0
+Dec 07 11:46:11 k114s kernel: apple-dcp 302e00000.dcp: ext 2: sleep step: inventory 0@0 open 0@0 settle 0@0 A484 0@0 A500 0@1 closed-13 0@11 settle 0@11; result 0
+Dec 07 11:46:11 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1376: IOMFB: VideoInterfaceIOAV::unplug
+Dec 07 11:46:11 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1413: unplug_gated: display HPD removed
+Dec 07 11:46:11 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: VideoInterface::Unplug: isPlug:1 un/plug.aborted: 00 un/plug.notified:01 unplug.was_called:0
+Dec 07 11:46:11 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: VideoInterface::Unplug notify: isPlug:0 un/plug.aborted: 00 un/plug.notified:10 unplug.was_called:1
+Dec 07 11:46:11 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11013: fIsSecondExternalActiveDCP value at unplug is 0
+Dec 07 11:46:11 k114s kernel: apple-dcp 392e00000.dcp: ext 1: unplug: display, audio and HPD off in 32 ms, DP PHY and crossbar off in 0 ms: 1
+Dec 07 11:46:11 k114s kernel: apple-dcp 392e00000.dcp: ext 1: sink torn down for the sleep (connector DP-2, saved mode 1920x1080@180)
+Dec 07 11:46:11 k114s kernel: apple-dcp 392e00000.dcp: ext 1: quiescent after 0 ms
+Dec 07 11:46:11 k114s kernel: apple-dcp 392e00000.dcp: ext 1: sleep step: quiesce 0@32 inventory 0@32 open 0@32 settle 0@32 A484 0@33 A500 0@34 closed-13 0@44 settle 0@44; result 0
+Dec 07 11:46:11 k114s kernel: apple-dcp 2b2e00000.dcp: V27 sleep: refused before its calls: a DPTX port still connected
+Dec 07 11:46:11 k114s kernel: apple-dcp 2b2e00000.dcp: ext 0: sleep step: refused before its calls; result -16
+Dec 07 11:46:11 k114s kernel: apple-dcp 2b2e00000.dcp: PM: dpm_run_callback(): platform_pm_suspend returns -16
+Dec 07 11:46:11 k114s kernel: apple-dcp 2b2e00000.dcp: PM: failed to suspend: error -16
+Dec 07 11:46:11 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1376: IOMFB: VideoInterfaceIOAV::unplug
+Dec 07 11:46:11 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1413: unplug_gated: display HPD removed
+Dec 07 11:46:11 k114s kernel: apple-dcp 48ae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11013: fIsSecondExternalActiveDCP value at unplug is 0
+Dec 07 11:46:11 k114s kernel: PM: Some devices failed to suspend, or early wake event detected
+Dec 07 11:46:11 k114s kernel: apple-dcp 392e00000.dcp: ext 1: stopped and restarted between the wake's stages: 0
+Dec 07 11:46:11 k114s kernel: apple-dcp 392e00000.dcp: ext 1: wake calls sent; replug requested
+Dec 07 11:46:11 k114s kernel: apple-dcp 302e00000.dcp: ext 2: stopped and restarted between the wake's stages: 0
+Dec 07 11:46:11 k114s kernel: apple-dcp 302e00000.dcp: ext 2: wake calls sent; replug requested (no display was released)
+Dec 07 11:46:11 k114s kernel: apple-dcp 306e00000.dcp: ext 3: stopped and restarted between the wake's stages: 0
+Dec 07 11:46:11 k114s kernel: apple-dcp 306e00000.dcp: ext 3: wake calls sent; replug requested (no display was released)
+Dec 07 11:46:11 k114s kernel: aurora 2300000000.gpu: sleep refused before the commit: GPU firmware never stopped
+Dec 07 11:46:11 k114s kernel: PM: suspend exit
+Dec 07 11:46:11 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: VideoInterface::Plug: isPlug:1 un/plug.aborted: 00 un/plug.notified:10 unplug.was_called:0
+Dec 07 11:46:12 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: plug : isPlug:1 un/plug.aborted: 00 un/plug.notified:01 unplug.was_called:0
+Dec 07 11:46:12 k114s kernel: apple-dcp 392e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:730: HPDMonitor: // off -> on: isPlug:1 un/plug.aborted: 00 un/plug.notified:01 unplug.was_called:0
+Dec 07 11:46:12 k114s kernel: apple-dcp 392e00000.dcp: ext 1: link 8100 Mb/s x 2, DSC n, 34 modes, EDID 0472:0b4f crc c1fa61fe (from the firmware's metadata), mode 1920x1080@180
+Dec 07 11:46:12 k114s kernel: apple-dcp 392e00000.dcp: ext 1: sink back (connector DP-2, mode 1920x1080@180), 2072 ms after the resume
