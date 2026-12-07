@@ -37,7 +37,7 @@
 | CPU performance counters (perf on every core type) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) |
 | Arm SME matrix unit (M4 / A18 Pro and later) | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) |
 | Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448) | ⬜ |
-| Sleep (s2idle) + wake | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448) | ⬜ |
+| Sleep (s2idle) + wake | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4361#issuecomment-7425973448) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-batch1.log) |
 | Deep sleep (SoC off) + wake | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Reboot, power off, watchdog | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/linux/pull/3029) |
 | Boot NVRAM: set startup disk, reboot to macOS / recovery | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/linux/pull/3099) |
@@ -47,7 +47,7 @@
 | AV1 hardware decode (M3 / A18 Pro and later) | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551) |
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3837) | [✅](https://github.com/aurora-silicon/linux/pull/2882) |
 | JPEG encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3832) | [⚠️](https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551) |
-| ProRes encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3832) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) |
+| ProRes encode + decode (hardware) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3832) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-batch1.log) |
 | Hardware scaler / colour converter (M2M) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4376) | [✅](https://github.com/aurora-silicon/linux/pull/4732#issuecomment-7454667600) |
 | USB-C data, USB4/Thunderbolt | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4267) | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) |
 | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -59,13 +59,13 @@
 | SDXC card reader | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wired Ethernet (1 / 2.5 / 10 GbE) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/aura/pull/361#issuecomment-7454667871) |
 | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Hardware AES crypto engine (apple-aes) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/pull/4440#issuecomment-7462086220) |
+| Hardware AES crypto engine (apple-aes) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4440#issuecomment-7462086220) |
 | NFC (Stockholm, Apple Pay controller on SPMI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775c/20261204-checks.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log) |
-| Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558526) | ⬜ |
-| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003351) | ⬜ |
+| Geekbench 6 CPU (single / multi) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19558526) | [✅](https://browser.geekbench.com/v6/cpu/19567436) |
+| Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7003351) | [✅](https://browser.geekbench.com/v6/compute/7007710) |
 
-55 of 419 applicable cells working (0 not applicable).
+60 of 419 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
@@ -75,7 +75,5 @@
 - ⚠️ **j775d** USB-C power delivery: charge from any USB-C port, fast charge, power to devices: 27.2 sys / 27.2 stub: 5 SN201202x/TPS6598x Type-C controllers (/sys/class/typec/port0..4 + source_psy hwmon) active with partner detection on port0 and port2; PD power sourcing under load untested (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log)
 - ⚠️ **j775d** Neural Engine: 27.2 stub: H17 die-0 ANE verified bit-exact (A.hwx 1000/1000, B.hwx 200/200, h17-mobilenet 16/16, ANE KUnit 304/304) with local die-0 DT opt-in; J775D ANE DT node not yet enabled in main (https://github.com/aurora-silicon/linux/pull/2876)
 - ⚠️ **j775d** JPEG encode + decode (hardware): 27.0/27.2 stub: hardware JPEG encode verified on both engines (/dev/video10, /dev/video13, HWREV 0x110010, byte-identical output matching libjpeg-turbo PSNR); hardware JPEG decode untested (https://github.com/aurora-silicon/linux/pull/2278#issuecomment-7084262551)
-- ⚠️ **j775d** ProRes encode + decode (hardware): 27.2 sys / 27.2 stub: apple-prores (48d000000.prores) probes and exposes /dev/video11 and /dev/video12; hardware encode/decode workloads untested (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log)
 - ⚠️ **j775d** USB-C data, USB4/Thunderbolt: 27.2 sys / 27.2 stub: USB-C xHCI controllers (usb3/usb4) active with live USB-C device enumeration; USB4/Thunderbolt peripherals untested in lab (https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261206-checks.log)
-- ⚠️ **j775d** Hardware AES crypto engine (apple-aes): 27.2 sys / 27.2 stub: passes on open PR linux#4440 (apple-sio-aes rev 5 42-bit DMA, 9/9 1 MiB dm-crypt modes bit-exact vs aes-ce, 47,232 reqs, 0 errors, clean autosuspend and reload); pending merge of #4440 (https://github.com/aurora-silicon/linux/pull/4440#issuecomment-7462086220)
 
