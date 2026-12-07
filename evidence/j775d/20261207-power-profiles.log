@@ -1,0 +1,45 @@
+J775D (Mac Studio, M5 Ultra / T6050) power-profiles check on main (2026-12-07)
+Kernel: aurora-silicon/linux main 403bd959de38 (+ #5036 merged as 8268567f5e02 + #3989 for J775D boot)
+Aura: 1.0.0b19-56-g90b2157a (published origin/main 90b2157ae49d)
+OS firmware stub: 27.2 (26B123)
+
+=== Platform profile provider ===
+Device: /sys/class/platform-profile/platform-profile-0
+Name: apple-clpc
+Choices: low-power balanced performance
+Default: balanced
+Power sensor: macsmc_hwmon DC Input Power
+
+=== Profile cycling (all 6 CPU clusters across both dies, 12-core sustained load) ===
+Clusters: policy0/5/15/20 (4x 5-core, hwmax 4380 MHz), policy10/25 (2x 5-core, hwmax 4608 MHz)
+
+1. balanced (readback=balanced):
+   idle DC Input Power: 15.2 W (15198 mW)
+   12-core load DC Input Power: 97.8 W (97803 mW)
+   policy0/5/15/20: cur=4380 MHz, smax=4380 MHz
+   policy10/25:     cur=4608 MHz, smax=4608 MHz
+
+2. low-power (readback=low-power):
+   idle DC Input Power: 13.5 W (13491 mW)
+   12-core load DC Input Power: 42.5 W (42507 mW) (-56.5% / -55.3 W vs balanced)
+   policy0/5/15/20: cur=2652 MHz, smax=2652 MHz
+   policy10/25:     cur=2880 MHz, smax=2880 MHz
+
+3. performance (readback=performance):
+   idle DC Input Power: 10.4 W (10444 mW)
+   12-core load DC Input Power: 98.4 W (98384 mW)
+   policy0/5/15/20: cur=4380 MHz, smax=4380 MHz
+   policy10/25:     cur=4608 MHz, smax=4608 MHz
+
+4. balanced restored (readback=balanced):
+   idle DC Input Power: 11.5 W (11453 mW)
+   12-core load DC Input Power: 97.4 W (97352 mW)
+   policy0/5/15/20: cur=4380 MHz, smax=4380 MHz
+   policy10/25:     cur=4608 MHz, smax=4608 MHz
+
+=== s2idle and post-resume check ===
+1x 10 s s2idle via /dev/rtc1 (apple-pmu-rtc): success 0 -> 1, fail=0
+Post-s2idle profile: balanced
+Post-s2idle low-power switch: readback=low-power, policy0 smax=2652 MHz, policy10 smax=2880 MHz
+Post-s2idle balanced restore: readback=balanced, policy0 smax=4380 MHz, policy10 smax=4608 MHz
+Kernel errors: 10 total (0 new vs baseline: 8 pre-existing boot + 2 pre-existing s2idle resume)

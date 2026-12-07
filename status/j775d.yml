@@ -201,6 +201,18 @@ features:
     note: '27.2 sys / 27.2 stub: apple_t6050_pmu registered; perf stat -e cycles,instructions
       returns live hardware counter values'
     state: working
+  power-profiles:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261207-power-profiles.log
+    kernel: 403bd959de38
+    note: '27.2 stub: apple-clpc platform-profile-0 (low-power / balanced / performance)
+      on main (+ #3989 for J775D boot): balanced 4380/4608 MHz across all 6 clusters
+      (97.8 W 12-core load), low-power caps to 2652/2880 MHz (42.5 W, -56.5%),
+      performance 4380/4608 MHz (98.4 W), balanced restored (97.4 W); post-s2idle
+      (rtc1 1/1) profile cycling PASS, 0 new kernel errors'
+    state: working
   prores:
     aura: 1.0.0b19-56-g90b2157a
     by: funkzy
