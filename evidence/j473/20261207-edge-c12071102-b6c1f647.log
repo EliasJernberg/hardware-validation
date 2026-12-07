@@ -1,0 +1,50 @@
+EDGE cut c12071102-b6c1f647 on j473 (trial boot): PASS (not promoted: PROMOTE=0) glmark2 ->
+kernel 7.3.0-b6c1f647b105-47702713331.1-aurora-edge linux b6c1f647b105f79d22375fac2da4210ea3565793
+aura aura.bin ad207398b684023b (#dev-fd476e2940db)
+uname: kernel=7.3.0-b6c1f647b105-47702713331.1-aurora-edge
+FEAT stage2=dev-fd476e2940db
+FEAT trial=m1n1/edgetry.bin
+FEAT mesa=package mesa-vulkan-drivers is not installed
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+FEAT conn.HDMI-A-1=connected/enabled/1920x1080
+FEAT connectors_connected=1
+FEAT drm_drivers=apple-drm,aurora,nouveau,
+FEAT dcp_bound=2/2
+FEAT backlight=
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard=none
+FEAT input_trackpad=none
+FEAT libinput_internal=Apple SMC power/lid events;
+FEAT wifi_state=disconnected
+FEAT wifi_driver=brcmfmac
+FEAT wifi_ping=n/a
+FEAT bt=1
+FEAT typec_ports=2
+FEAT typec_partners=2
+FEAT usb_devices_nonroot=6
+FEAT tb_domains=2
+FEAT gpu_render_driver=aurora,nouveau,
+FEAT vulkan_device=NVIDIA GeForce GTX 1080 (NVK GP104)
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=9
+FEAT sound_cards=3
+FEAT sgv2=speakerguardd-v2-seat.path,speakerguardd-v2.service,
+FEAT speakersafetyd=inactive
+FEAT hwmon=7
+FEAT cpus_online=0-7
+FEAT kerr_count=5
+FEAT oops=0
+FEAT dart_faults=0
+glmark2 (3 short off-screen runs): 
+gpu=DiscreteGpu
+rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep=
+SLEEP PASS
