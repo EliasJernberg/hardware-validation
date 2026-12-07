@@ -235,6 +235,18 @@ features:
       5/5, median 163.0 Mray/s. Native hardware traversal and ray pipeline await the
       distro pin.
     state: partial
+  hdcp:
+    aura: 1.0.0b19
+    by: MAC-K114S
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hdcp-default-noprop.log
+    issue: https://github.com/aurora-silicon/linux/issues/4820
+    kernel: f5f6446c
+    note: 'Default install exposes no Content Protection / HDCP Content Type property
+      on any connector (HDMI-A-1, DP-2 connected); SEP hdcp endpoint is up. Fix =
+      reland linux#4946 + DT channels #4947 (t6050 included); k114s HDMI + TB rows
+      to follow once it merges.'
+    state: broken
   hdmi-cec:
     aura: 1.0.0b19
     by: MAC-K114S
