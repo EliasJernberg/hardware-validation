@@ -1,0 +1,26 @@
+J775D (Mac Studio, M5 Ultra / T6050) Wake-on-LAN check on main (2026-12-07)
+Kernel: aurora-silicon/linux main f468a4bf4f28 (+ #3989 for J775D boot)
+Aura: 1.0.0b19-56-g90b2157a (published origin/main 90b2157ae49d)
+OS firmware stub: 27.2 (26B123)
+
+=== Wake-on-LAN configuration ===
+NIC: end0 (r8169 RTL8127A at PCI 0000:02:00.0, root port 0000:00:02.0)
+ETHTOOL_GWOL before: supported=0x2f wolopts=0x0
+ETHTOOL_SWOL/GWOL after: supported=0x2f wolopts=0x20 (WAKE_MAGIC)
+power/wakeup: 0000:02:00.0=enabled, 0000:00:02.0=enabled; USB wakeup disabled
+Fallback RTC dead-man: /dev/rtc1 (apple-pmu-rtc) armed for 60 s freeze
+
+=== Magic packet wake across s2idle ===
+Confirmed host asleep at +12 s (ICMP timeout); sent UDP port 9 magic packet from LAN peer
+SSH answered 12.69 s after magic packet (37 s before 60 s RTC fallback)
+suspend_stats: success 0 -> 1, fail=0
+Wake IRQ verification:
+  apple_spmi 2 Edge (28a014000.spmi:pmic@e:rtc): 0 -> 0 (RTC fallback did not fire)
+  PCIe 8 Edge PME (IRQ 117): 0 -> 1
+  PCI-MSI-0000:00:02.0 PCIe PME (IRQ 145): 0 -> 1
+
+=== Post-wake health ===
+end0: up 10000Mb/s full duplex
+NVMe: 16 MiB direct read OK
+Vulkan: Borealis dEQP-VK.api.smoke.* 8/8 PASS (0 failed)
+Kernel errors: 0 new vs baseline (10 total: 8 pre-existing boot + 2 pre-existing s2idle resume)

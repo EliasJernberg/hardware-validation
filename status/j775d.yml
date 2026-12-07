@@ -300,6 +300,17 @@ features:
     note: '27.0/27.2 stub: Apple AVE (/dev/video15, firmware 26A428) H.264 (300 frames
       720p NV12, PSNR 37.29 dB) and HEVC (PSNR 37.50 dB) hardware encode verified'
     state: working
+  wake-on-lan:
+    aura: 1.0.0b19-56-g90b2157a
+    by: funkzy
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j775d/20261207-wol.log
+    kernel: f468a4bf4f28
+    note: '27.2 stub: end0 (r8169 RTL8127A, Wake-on g / wolopts=0x20, PCIe PME on
+      0000:00:02.0) on main (+ #3989 for J775D boot): magic packet woke s2idle 37 s
+      before 60 s rtc1 fallback (rtc1 IRQ 0, PCIe PME IRQ 0->1, SSH back in 12.69 s);
+      post-wake 10 GbE link, NVMe direct read, and dEQP-VK.api.smoke 8/8 PASS'
+    state: working
   wifi:
     aura: 1.0.0b19-7bf44a63
     by: funkzy
