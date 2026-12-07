@@ -1,0 +1,23 @@
+=== FEX#81 (j616s) BARE-METAL AARCH64 VERIFICATION (userpages 4K) ===
+HEAD=b33c984eefbf1517fcd8a235e3240004d470b4e8
+UNAME=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+HOST_PAGE_SIZE=16384
+BOOT_ID=58f8d2de-8ea3-49c2-8da1-2758e13cc4e9
+SELINUX=Enforcing
+FAILED_UNITS=0
+BIN_SHA256=1513c4ede51804c6ccca5216c2af0ac687b2a55ab71656df06d96f6b500a3306
+--- Running ThunkDBPrefixes under PR_AURORA_SET_EXEC_PAGE_SIZE=4096 (0x41555001) ---
+RNG seed: 2173095391
+0.000 s: ThunksDBMultiarchLayoutPreserved
+0.000 s: ThunksDBSingleLibLayout
+0.000 s: ThunksDBTraditionalSplitWithAuxLib32Preserved
+0.000 s: ThunksDBArchMultilibLayout
+0.000 s: ThunksDBFedoraLayoutPreserved
+0.000 s: ThunksDBArchSymlinkOnlyLayout
+All tests passed (37 assertions in 6 test cases)
+
+
+CHILD_EXIT_CODE=0
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+=== FEX#81 (j616s) PASS ===

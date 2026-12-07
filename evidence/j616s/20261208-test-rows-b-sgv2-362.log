@@ -1,0 +1,63 @@
+=== SPEAKERGUARDD#362 j616s SILENT VERIFICATION ===
+HEAD=72e3aee97c9a68477847355ce44502d9ab15f187
+UNAME=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+MODEL=Apple MacBook Pro (16-inch, M4 Pro)
+BOOT_ID=58f8d2de-8ea3-49c2-8da1-2758e13cc4e9
+SELINUX=Enforcing
+FAILED_UNITS=0
+34eef90330c5a440f068d312ef5f46e70cd0f654214d7024e823398c3bcb0a2c  /var/lib/aurora-test/trb/sgv2-362/packaging/session/speakerguardd-provision
+a6958fa394e980de993403e1bc2564a15c7574ad3a4473eb968987ec9ef2ba18  /var/lib/aurora-test/trb/sgv2-362/packaging/session/test_provision.py
+c50b8b06f04089a89d8970457ae7e67e82263b3235e38c8fb71c2f0d9ec4e05a  /var/lib/aurora-test/trb/sgv2-362/packaging/systemd/speakerguardd-mic.service
+--- 1. Native aarch64 unittest (test_provision.py) ---
+UNIT_RC=0
+test_the_microphone_unit_does_nothing_after_provisioning_took_the_step (test_provision.Microphone.test_the_microphone_unit_does_nothing_after_provisioning_took_the_step) ... speakerguardd-provision: compiling AID9 (macOS 25G83) for j316s on 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (no blob)
+test_the_microphone_unit_has_no_speaker_gate (test_provision.Microphone.test_the_microphone_unit_has_no_speaker_gate) ... /var/lib/aurora-test/trb/sgv2-362/packaging/session/test_provision.py:3220: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/lib/aurora-test/trb/sgv2-362/packaging/session/../systemd/speakerguardd-mic.service' mode='r' encoding='utf-8'>
+test_the_microphone_unit_takes_the_step_when_the_speaker_gate_skipped_provisioning (test_provision.Microphone.test_the_microphone_unit_takes_the_step_when_the_speaker_gate_skipped_provisioning) ... speakerguardd-provision: microphone: compiling for j316s from macOS 25G83 (no blob)
+test_order_and_gate (test_provision.Units.test_order_and_gate) ... ok
+Ran 166 tests in 22.805s
+OK (skipped=6)
+--- 2. systemd-analyze verify speakerguardd-mic.service ---
+speakerguardd-mic.service: Command /usr/libexec/speakerguardd/speakerguardd-provision is not executable: No such file or directory
+SYSTEMD_UNIT_SYNTAX_CHECK=DONE
+--- 3. Live read-only state + idempotency check (strictly silent) ---
+/run/speakerguardd-graph/:
+total 32
+drwxr-xr-x.  7 root root  180 Dec  8 01:53 .
+drwxr-xr-x. 52 root root 1400 Dec  8 01:53 ..
+drwxr-xr-x.  4 root root  100 Dec  8 01:53 mic
+drwxr-xr-x.  2 root root   60 Dec  8 01:53 pipewire
+drwxr-xr-x.  2 root root   60 Dec  8 01:53 raw
+drwxr-xr-x.  3 root root   80 Dec  8 01:53 spatial
+-rw-r--r--.  1 root root   10 Dec  8 01:53 speakerguardd-owns-speakers
+-rw-r--r--.  1 root root  131 Dec  8 01:53 state
+drwxr-xr-x.  2 root root   60 Dec  8 01:53 wireplumber
+
+/var/lib/speakerguardd/:
+total 212
+drwxr-xr-x. 1 root root    270 Dec  8 01:53 .
+drwxr-xr-x. 1 user user   5456 Dec  8 01:44 ..
+-rw-------. 1 root root  35196 Dec  4 14:38 mic.bin
+-rw-------. 1 root root    379 Dec  8 01:53 mic.bind
+-rw-------. 1 root root    630 Dec  8 01:53 mic.json
+-rw-------. 1 root root 130448 Dec  8 01:53 params.bin
+-rw-------. 1 root root    518 Dec  8 01:53 provision.bind
+-rw-------. 1 root root    765 Dec  8 01:53 provision.json
+-rw-r--r--. 1 root root      5 Dec  8 01:53 seat-user
+-rw-r--r--. 1 root root    292 Dec  8 01:53 selfcheck.bind
+-rw-r--r--. 1 root root  12910 Dec  8 01:53 selfcheck.json
+-rw-------. 1 root root      0 Nov  8 16:03 selfcheck.lock
+-rw-------. 1 root root    556 Dec  8 01:53 spatial.bin
+-rw-------. 1 root root    202 Dec  8 01:53 spatial.json
+LIVE_MIC_STATE=ABSENT (checking isolated --root only, zero production writes)
+--- 4. Isolated --root check of cmd_mic (idempotent no-op + zero speaker writes) ---
+speakerguardd-provision: microphone: absent on j616s; the distribution's microphone graph stays in use (the speakers are not affected):
+speakerguardd-provision:   - no microphone capture PCM on card AppleJ616HPAI after 20 s
+ISO_NOOP_RC=0
+total 8
+drwxr-xr-x. 1 root root  32 Dec  8 01:53 .
+drwxr-xr-x. 1 root root  26 Dec  8 01:53 ..
+-rw-------. 1 root root 319 Dec  8 01:53 mic.bind
+-rw-------. 1 root root 559 Dec  8 01:53 mic.json
+DMESG_FAULT_DELTA=0 (before=0 after=0)
+RPM_V=
+=== SPEAKERGUARDD#362 j616s PASS ===
