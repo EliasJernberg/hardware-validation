@@ -55,9 +55,9 @@ features:
     state: working
   boot:
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-edge-c12080044-84734bd0.log
-    kernel: 84734bd09c79
-    note: EDGE cut c12080044-84734bd0
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   cam-privacy-led:
     aura: 13ecd872
@@ -144,12 +144,10 @@ features:
       PASS (dt=17s, success 2->3, fail 0->0, 0 oops)'
     state: working
   display:
-    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: eDP-1 2560x1664 active, dcp_bound=3/3, disp0_piodma
-      BAD warnings=0 (#4938 confirmed), backlight 5..500 active, 0 DCP crashes'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -182,12 +180,10 @@ features:
       #4475: native DP too, not tunnel-specific)'
     state: partial
   gpu:
-    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 + Borealis Mesa 26.3.0: gpubench-vk render.light
-      131.4 us/submit, gpubench-gl 133.9 us/submit, 0 GPU faults'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
@@ -348,12 +344,10 @@ features:
       Apple SoC Watchdog active (60 s)
     state: working
   s2idle:
-    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: rtcwake -d rtc1 (apple-pmu-rtc) -m freeze -s
-      10 PASS (dt=11s, success 1->2, fail 0->0, 0 oops)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -512,9 +506,9 @@ features:
     state: partial
   wifi:
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-edge-c12080044-84734bd0.log
-    kernel: 84734bd09c79
-    note: EDGE cut c12080044-84734bd0
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

@@ -58,9 +58,9 @@ features:
     state: working
   boot:
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-edge-c12080044-84734bd0.log
-    kernel: 84734bd09c79
-    note: EDGE cut c12080044-84734bd0
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   cam-privacy-led:
     aura: fd476e29
@@ -152,12 +152,10 @@ features:
       predates #4686 until promotion.'
     state: working
   display:
-    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: eDP-1 3456x2234 active, dcp_bound=3/3, handoff_errors=0,
-      BAD warnings=0, backlight 6..600 active, 0 DCP crashes'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -197,13 +195,10 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 + Borealis Mesa 26.3.0: glmark2 22657/22538/22455,
-      gpubench-vk render.light 110.3 us/submit, gpubench-gl 109.3 us/submit, 0 GPU
-      faults'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
@@ -411,13 +406,10 @@ features:
       120+vrr Hz all rc=0, 0 DCP crashes'
     state: working
   s2idle:
-    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: s2idle rtcwake PASS during trial (wall 22s,
-      success_delta=1, fail_delta=0, 0 oops; second attempt collided with tethered
-      J473 reboot)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -624,9 +616,9 @@ features:
     state: working
   wifi:
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-edge-c12080044-84734bd0.log
-    kernel: 84734bd09c79
-    note: EDGE cut c12080044-84734bd0
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

@@ -43,9 +43,9 @@ features:
     state: working
   boot:
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-edge-c12080044-84734bd0.log
-    kernel: 84734bd09c79
-    note: EDGE cut c12080044-84734bd0
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   cpu-info:
     aura: 1.0.0b19
@@ -138,13 +138,10 @@ features:
       disconnected. A second active display is required for the two-sink row.
     state: untested
   gpu:
-    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 + Borealis Mesa 26.3.0: vkcube 3/3 IntegratedGpu
-      PASS, gpubench-vk render.light 305.3 us/submit (rc=0), 0 GPU faults (GTX 1080
-      untouched)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   hdcp:
     aura: dev-13ecd872706b
@@ -268,12 +265,10 @@ features:
       with GTX 1080 eGPU active (0 failed units, Enforcing)'
     state: working
   s2idle:
-    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: rtcwake -d rtc1 (apple-pmu-rtc) -m freeze -s
-      10 PASS (dt=11s, success 1->2, fail 0->0, 0 oops)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-edge-c12080304-776d9ef7.log
+    kernel: 776d9ef7d8cf
+    note: EDGE cut c12080304-776d9ef7
     state: working
   scaler:
     aura: dev-13ecd872706b
