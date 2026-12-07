@@ -90,11 +90,12 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7485752536
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7488745109
     issue: https://github.com/aurora-silicon/linux/pull/5014
     kernel: f5f6446c0265
-    note: Fedora 44 a1f4ae577b05; installed PROLED preview, live camera/raw PASS,
-      HQAI absent in the active graph and aperture calibration pending
+    note: 'Fedora #684 33b1ff09 scoped camera runtime overlay passed fullscreen shown
+      scanout. Optical alignment, HQAI and follow-up RPM install pending. Prior Fedora
+      #680 installed preview passed live camera/raw and cropped scanout.'
     state: partial
   center-stage:
     aura: 1.0.0b19
