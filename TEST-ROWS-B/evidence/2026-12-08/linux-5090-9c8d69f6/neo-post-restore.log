@@ -1,7 +1,0 @@
-POST_RESTORE_UNAME=7.3.0-84734bd09c79-47817180667.1-aurora-edge
-POST_RESTORE_BOOT_ID=91cbfd77-0de7-47bb-ba9d-419dc5fb7761
-POST_RESTORE_SELINUX=Enforcing
-POST_RESTORE_FAILED=0
-bash: line 1: /proc/device-tree/chosen/aurora,trial: No such file or directory
-POST_RESTORE_TRIAL=none
-ls: cannot access '/boot/efi/aura-try': No such file or directory
