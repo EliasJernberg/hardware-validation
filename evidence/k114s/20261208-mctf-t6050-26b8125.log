@@ -1,0 +1,71 @@
+# K114s (MacBook Pro 14-inch PROLED XDR, M5 Pro, T6050) — AVE MCTF Qualification (linux#5040)
+# Commit: 8382bdff62d0579488e1b7fc740c88dbaba22db6 (aurora-silicon/linux#5040)
+# Firmware: Apple AVE 26B8125 (TEXT 0x158000 CRC 1e27a926, DATA 0x134000), DART stream 12
+# Base kernel: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge (stage2=1.0.0b19), default cmdline
+# Direct AL8V V4L2 M2M path + bit-exact ave-cmp420 unpack (apple-scaler AL8V follow-up: linux#5041)
+
+=== K114s Qualification Row ===
+host=k114s model=Apple MacBook Pro (14-inch PROLED XDR, M5 Pro, 2026) compat=apple,k114s apple,t6050 apple,arm-platform 
+boot_id=1f2105ad-edab-47ef-9dfa-249fc87fc56d kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge stage2=1.0.0b19
+cmdline=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-f5f6446c0265-47515862135.1-aurora-edge rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto user4k=on plymouth.ignore-serial-consoles root=UUID=92f8d532-95f0-463f-a714-afa920fae150 rootflags=subvol=root
+ko_sha=7957b9b1f3dd1b626edc3bfbcc44412d7f563b90ff4dff83b35863a76f334bfa
+CONTROL_MCTF_NODES=0
+CONTROL_AVE_NODES=1
+PATCHED_MCTF_NODES=1
+PATCHED_AVE_NODES=1
+NODE /dev/video0 apple-isp 580000000.isp
+NODE /dev/video10 apple-prores 48d000000.prores
+NODE /dev/video11 apple-prores-decode 48d000000.prores
+NODE /dev/video12 apple-ave 2283100000.video-encoder
+NODE /dev/video13 apple-jpeg 2281000000.jpeg
+NODE /dev/video14 apple-jpeg 2281060000.jpeg
+NODE /dev/video15 avd 2309080000.avd
+NODE /dev/video16 apple-scaler 2285000000.scaler
+NODE /dev/video17 apple-scaler 23a1000000.scaler
+NODE /dev/video18 apple-ave-mctf 2283100000.video-encoder
+RUN default rc=0 ms=299 bytes=98918400 al8v_sha=8fd701d3db5c97a3
+  | device /dev/video18: driver apple-ave card Apple AVE MCTF
+  | MCTF Level -1
+  | AL8V 1920x1080 sizeimage OUTPUT 3297280 CAPTURE 3297280
+  | 30 frames in 0.25 s (121.7 fps); latency median 13.37 ms, p90 13.43 ms, max 13.48 ms; ts_bad=0 err_flags=0
+RUN default2 rc=0 ms=538 bytes=98918400 al8v_sha=8fd701d3db5c97a3
+  | device /dev/video18: driver apple-ave card Apple AVE MCTF
+  | MCTF Level -1
+  | AL8V 1920x1080 sizeimage OUTPUT 3297280 CAPTURE 3297280
+  | 30 frames in 0.36 s (82.5 fps); latency median 19.24 ms, p90 29.95 ms, max 35.21 ms; ts_bad=0 err_flags=0
+RUN l31 rc=0 ms=435 bytes=98918400 al8v_sha=50c5a9a83e4d82c8
+  | device /dev/video18: driver apple-ave card Apple AVE MCTF
+  | MCTF Level 31
+  | AL8V 1920x1080 sizeimage OUTPUT 3297280 CAPTURE 3297280
+  | 30 frames in 0.27 s (112.4 fps); latency median 13.40 ms, p90 16.61 ms, max 22.63 ms; ts_bad=0 err_flags=0
+H264_RC=0 bytes=1095833
+HEVC_RC=0 bytes=1043007
+== kernel log since swap (AVE/DART/IOMMU/MCTF)
+Dec 08 03:12:02 k114s kernel: apple_ave_dma: loading out-of-tree module taints kernel.
+Dec 08 03:12:02 k114s kernel: apple_ave_dma: module verification failed: signature and/or required key missing - tainting kernel
+Dec 08 03:12:03 k114s kernel: apple-ave 2283100000.video-encoder: firmware build 26B8125 (TEXT 0x158000 CRC 1e27a926, DATA 0x134000)
+Dec 08 03:12:03 k114s kernel: apple-ave 2283100000.video-encoder: MCTF filter at video18
+FAULT_LINES=0
+RESULT PASS rc=0 faults=0
+
+=== Bit-Exact AL8V -> NV12 Unpack ===
+unpacked 30 frames (al8v=3297280 B/f), unknown_blocks=0
+unpacked 30 frames (al8v=3297280 B/f), unknown_blocks=0
+unpacked 30 frames (al8v=3297280 B/f), unknown_blocks=0
+
+=== 30-Frame 1080p PSNR-Y Verification (compare.py vs clean & Neo reference) ===
+clean 30 noisy 30 neo 30 frames
+noisy input vs clean: PSNR-Y 25.499439 dB
+Neo output vs clean:  PSNR-Y 30.713461 dB
+out-default.nv12 frames=30 sha=3a2b099d6fd91b5c
+  identical_to_neo=0/30 identical_to_input=1/30
+  PSNR-Y [2..] vs clean 30.713461 dB, vs Neo output inf dB, vs input 28.763077 dB
+out-default2.nv12 frames=30 sha=3a2b099d6fd91b5c
+  identical_to_neo=0/30 identical_to_input=1/30
+  PSNR-Y [2..] vs clean 30.713461 dB, vs Neo output inf dB, vs input 28.763077 dB
+out-l31.nv12 frames=30 sha=202e1d643d9672d2
+  identical_to_neo=0/30 identical_to_input=1/30
+  PSNR-Y [2..] vs clean 25.499623 dB, vs Neo output 28.763299 dB, vs input 74.927018 dB
+
+=== Production Default Restore ===
+RESTORE uname=7.3.0-f5f6446c0265-47515862135.1-aurora-edge selinux=Enforcing failed=0 next_entry=next_entry= saved=saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-f5f6446c0265-47515862135.1-aurora-edge
