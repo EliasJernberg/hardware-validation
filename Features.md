@@ -40,7 +40,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Touch ID, built-in sensor (enrol + unlock + sudo) (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700) | `touchid-internal` | 2/6 | 0/7 | 2/9 | 2/7 | 2/11 | 0/1 | 1/1 |  |
 | Touch ID on an external Magic Keyboard with Touch ID | `touchid-external` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |  |
 | Touch ID disabled while the lid is closed (clamshell; re-enabled on open) (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700) | `touchid-lid-disable` | 2/6 | 1/7 | 3/9 | 2/7 | 1/11 | 0/1 | 1/1 |  |
-| Secure Enclave: mailbox, secure storage, TRNG | `sep` | 2/11 | 2/12 | 4/12 | 3/12 | 2/14 | 0/3 | 1/1 |  |
+| Secure Enclave: mailbox, secure storage, TRNG | `sep` | 2/11 | 2/12 | 4/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
 | Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | `secure-boot` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |  |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | `smc` | 2/11 | 2/12 | 3/12 | 3/12 | 4/14 | 0/3 | 1/1 |  |
 | SMC battery + charging (incl. charge limit) (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700) | `battery` | 2/6 | 1/7 | 4/9 | 2/7 | 2/11 | 0/1 | 1/1 |  |
@@ -80,7 +80,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Keyboard backlight (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804) | `kbd-backlight` | 2/6 | 1/7 | 3/9 | 2/7 | 2/11 | 0/1 |  |  |
 | Camera privacy indicator LED (only j316s, j313, j293, j314s, j314c, j316c, j456, j457, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j623, j624, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j833ct, j700) | `cam-privacy-led` | 1/8 | 0/7 | 3/11 | 0/9 | 0/11 | 0/2 | 1/1 |  |
 | Hardware AES crypto engine (apple-aes) | `crypto-aes` | 2/11 | 2/12 | 5/12 | 3/12 | 2/14 | 0/3 | 1/1 |  |
-| NFC (Stockholm, Apple Pay controller on SPMI) | `nfc` | 2/11 | 2/12 | 2/12 | 3/12 | 1/14 | 0/3 | 1/1 |  |
+| NFC (Stockholm, Apple Pay controller on SPMI) | `nfc` | 2/11 | 2/12 | 2/12 | 3/12 | 2/14 | 0/3 | 1/1 |  |
 | OLED touchscreen (Kiwi) (only k114s, k114c, k116s, k116c) | `touchscreen` |  |  |  |  | 1/4 |  |  |  |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | `cpu-info` | 2/11 | 2/12 | 5/12 | 3/12 | 4/14 | 0/3 | 1/1 |  |
 | Geekbench 6 CPU (single / multi) | `bench-cpu` | 2/11 | 2/12 | 4/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
