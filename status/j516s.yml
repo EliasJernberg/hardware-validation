@@ -154,15 +154,17 @@ features:
       2990/5850 -> 2960/5780 fps, copy.bw 52.01/61.74 -> 51.00/61.74 GB/s)'
     state: working
   gpu-rt-mesh:
-    aura: 1.0.0b19-g03d16c39
+    aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
     date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-gpu-rt-mesh-g15s.log
-    kernel: 31504ba0af72
-    note: 'Vulkan RT/ray-query (516/516 dEQP-VK.ray_query.builtin.*) and VK_EXT_mesh_shader
-      (linux#4745 + mesa#1877, zero probe env var) both PASS on G15S B1: 5997/5997
-      supported dEQP-VK.mesh_shader.* PASS plus 2-client concurrent mesh stress (114/114
-      + 61/61), 0 GPU faults. Tested Mesa candidate b07c0840f142.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-g15s-mesh1024-and-xfer.log
+    kernel: 282befd36b20
+    note: 'Vulkan RT/ray-query (516/516 ray_query.builtin.*) and VK_EXT_mesh_shader
+      up to 1024 invocations (linux#4745 + mesa#2008 230d42aa3b97, plus xfer-write
+      tracking mesa#2007): 12/12 live 512/1024-thread shared-mem+barrier checksum
+      mesh runs (512x1x1, 1024x1x1, 16x8x8, 1x1x1024 x wg=1/64/256) + 24,936 dEQP-VK.mesh_shader.ext.*
+      PASS (misc 114/114, sync 81/81, query 24680/24680, smoke 61/67), 0 Failed, 0
+      GPU faults.'
     state: working
   hdmi-cec:
     aura: 1.0.0b17-g683a128b
