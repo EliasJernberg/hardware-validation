@@ -5,3 +5,7 @@ The contributor reports J873g (T8152) results at the exact Linux head `fc3617b62
 The reported tests cover H.264 and 8-bit HEVC encoding plus browser roundtrips. P010 HEVC, 4K encoding and T8152 MCTF remain open.
 
 [Exact-head contributor result](https://github.com/aurora-silicon/linux/pull/5047)
+
+## Replacement head attribution
+
+The contributor updated the PR's Tested and Testing sections to attribute the same J873g H.264, HEVC, WebRTC and KUnit results to replacement head `aadad71eb916696a75f7c2a68df89462574711e0`. The updated text provides no separate boot or run identifier. The J773g replacement-head regression is recorded separately.
