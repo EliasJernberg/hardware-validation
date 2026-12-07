@@ -1,0 +1,16 @@
+=== j713 round2 2026-12-07T15:06:07+00:00 ===
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+mesa-aurora-vulkan-drivers-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-39.fc45.aurora.aarch64
+	VK_EXT_mesh_shader                                 : extension revision 1
+	VK_KHR_acceleration_structure                      : extension revision 13
+	VK_KHR_acceleration_structure                 : extension revision 13
+	VK_KHR_ray_query                                   : extension revision 1
+	VK_KHR_ray_query                              : extension revision 1
+	VK_KHR_ray_tracing_pipeline                        : extension revision 1
+	VK_KHR_ray_tracing_pipeline                   : extension revision 1
+GBRT=/var/lib/aurora-test/dj-gpu-stack/gpubench/build/bin/gpubench-rt-vk
+device: Apple M4 (G16G B0) (Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp)
+{"schema":"gpubench-result/1","lane":"rt","test":"rt.rays","params":{"kind":"coherent","rays":262144,"preset":"medium","mesh-tris":20000,"meshes":10,"instances":256,"water-tris":32768,"seed":1234,"tmax":400,"alpha":true},"mode":"queue","depth":1,"status":"ok","warmup_ms":300,"runs":5,"run_ms":250,"primary":"mrays_s","metrics":{"us_per_submit":{"unit":"us","better":"lower","median":508.1,"p5":507.1,"p95":508.3,"n":5,"samples":[508.1,507.1,508.2,507.1,508.3]},"mrays_s":{"unit":"Mray/s","better":"higher","median":516,"p5":515.8,"p95":517,"n":5,"samples":[516,517,515.8,516.9,515.8]},"latency_us":{"unit":"us","better":"lower","median":497,"p5":491.3,"p95":564.3,"n":2464},"record_cpu_us":{"unit":"us","better":"lower","median":4.416,"p5":4.291,"p95":4.584,"n":2464},"submit_cpu_us":{"unit":"us","better":"lower","median":30.48,"p5":29.31,"p95":32.94,"n":2464},"gpu_us":{"unit":"us","better":"lower","median":253.2,"p5":251,"p95":255.9,"n":1469},"gpu_gap_us":{"unit":"us","better":"lower","median":252.2,"p5":243.5,"p95":323.5,"n":1468},"us_per_submit_timed":{"unit":"us","better":"lower","median":511.3,"p5":510.1,"p95":511.9,"n":3,"samples":[511.3,510,512]},"mrays_s_gpu":{"unit":"Mray/s","better":"higher","median":1035.46,"p5":1024.33,"p95":1044.57,"n":1469}},"counts":{"submits":2464,"submits_timed":1469},"info":{"api":"vulkan","device":"Apple M4 (G16G B0)","driver":"Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp","scene_unique_tris":231820,"scene_instanced_tris":5128474,"scene_instances":272,"scene_build_gpu_ms":8.983},"elapsed_s":2.367}
+gpu_faults_delta=0
+selinux=Enforcing failed=0 next=next_entry=

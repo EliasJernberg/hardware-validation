@@ -186,16 +186,15 @@ features:
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-signed-mesa-rt.log
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-night-r2.log
     issue: https://github.com/aurora-silicon/mesa/issues/1652
-    kernel: 1675a62307d2
-    note: 'Stub 27.2; signed Mesa -39 d1c183b2c3. Hardware ray query passed 3/3 (515.5
-      Mray/s median); hardware mesh absent. Process-local Borealis aurora-wip 87baa9114fbb3
-      (PRs #1660-#1697): rt.rays coherent 674.2 Mrays/s (+30.8%), incoherent 442.8
-      Mrays/s, rt.scene medium 124.1 fps / solarbay query 88.39 fps / pipeline 86.53
-      fps (CPU-ref valid), rq.stress 84.67M rays PASS, 0 GPU faults (hardware mesh
-      still absent). ABBA receipt https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-mesa-query-abba.log'
+    kernel: f5f6446c0265
+    note: 'Saved EDGE f5f6446c0265 + signed Mesa 26.3.0-39 (d1c183b2c3): Borealis
+      exposes AS/ray_query/ray_tracing_pipeline; gpubench rt.rays coherent medium
+      5/5 valid median 516.0 Mray/s (1035.46 Mray/s gpu, 2464 submits, 0 GPU faults);
+      hardware mesh absent on Borealis'
     state: partial
   hdcp:
     aura: 1.0.0b19

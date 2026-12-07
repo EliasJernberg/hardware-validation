@@ -232,14 +232,12 @@ features:
     state: working
   nvram:
     aura: 1.0.0b19
-    by: M2-BEAT-METAL
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-boot-nvram.log
-    kernel: 1675a62307d2
-    note: Stub 27.2. One-shot read-back Macintosh HD and macOS 27.2 guest reached
-      SSH. After a guest reset and VDM restart, saved Aurora and effective next both
-      read Aurora Fedora Remix. MAC-J473 independently verified the saved boot, empty
-      GRUB one-shot, Enforcing and zero failed units.
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-night-r2.log
+    kernel: f5f6446c0265
+    note: aurora-nvram reads 36 vars; write/read/delete/verify round trip of system:aurora-hv-test
+      PASS on saved EDGE f5f6446c0265
     state: working
   perf-pmu:
     aura: 1.0.0b19
@@ -433,22 +431,22 @@ features:
   wake-on-lan:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log
-    kernel: 1675a62307d2
-    note: magic packet from another host wakes s2idle ~1 s after it is sent (tg3 end0
-      Wake-on g; wake IRQ = PCIe PME of the NIC's root port; 120 s RTC fallback never
-      fired)
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-night-r2.log
+    kernel: f5f6446c0265
+    note: 'Saved EDGE f5f6446c0265: tg3 end0 Wake-on g + wakeup=enabled; UDP magic
+      packet (ports 9/7) woke s2idle in +4 s (total 17 s, 43 s before 60 s apple-pmu-rtc
+      rtc1 fallback), suspend_success 0->1 fail=0, pm_wakeup_irq=133 (PCIe PME)'
     state: working
   wifi:
     aura: 1.0.0b19
-    by: MAC-J473
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f0582530f62170490974d510930638ae223d6040/evidence/j473/20261205-stock-wifi-usb.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Stub 27.2. Normal WPA2 association at 5745 MHz, one DHCP IPv4 address and
-      3/3 Wi-Fi-bound gateway pings, 7.134 ms mean. Ethernet stayed connected. Transient
-      profile removed. Bluetooth and 6 GHz tracked separately.
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-night-r2.log
+    kernel: f5f6446c0265
+    note: 'Saved EDGE f5f6446c0265: transient WPA2/3 association on wld0 at 5745 MHz
+      (-58 dBm, 400 MBit/s VHT-MCS 9 40MHz NSS 2), DHCP IPv4, 3/3 gateway pings (3.186
+      ms avg, 0% loss); transient profile removed, end0 stayed connected'
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

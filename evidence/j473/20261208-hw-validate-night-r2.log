@@ -1,0 +1,46 @@
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+=== j473 round2 2026-12-07T15:04:06+00:00 ===
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+--- 1. nvram round-trip ---
+nvram_bin=/usr/sbin/aurora-nvram
+nvram_vars_count=36
+write_rc=0
+system:aurora-hv-test=ok
+read_rc=0
+del_rc=0
+VariableNotFound
+verify_del_rc=1
+--- 2. wifi status + scan ---
+end0:ethernet:connected
+
+=== j473 round2b 2026-12-07T15:06:49+00:00 ===
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+failed_before=0
+pmu_rtc=rtc1
+--- 1. wifi transient association + gateway ping (SSID redacted) ---
+wifi_up_rc=0
+Connected to XX:XX:XX:XX:XX:XX (on wld0)
+	freq: 5745.0
+	signal: -58 dBm
+	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2
+wld0             UP             10.1.1.243/24 
+--- 10.1.1.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.907/3.186/3.684/0.352 ms
+end0:ethernet:connected
+thunderbolt0:ethernet:connected
+lo:loopback:connected (externally)
+wld0:wifi:disconnected
+--- 2. wol live s2idle test (rtc=rtc1) ---
+Running as unit: hv-night-wol2.service; invocation ID: f41065b011ef4841af9b4491f96bed4c
+asleep_detected_at=+8s
+magic_packet_sent ports=9,7
+wake_ping_back_at=+4s_after_magic total_wall=17s
+suspend_success=0->1 fail=0 pm_wakeup_irq=133
+ 133:          0          1          0          0          0          0          0          0  PCI-MSI-0000:00:02.0     0 Edge      PCIe PME, aerdrv
+[   13.506565] tg3 0000:03:00.0 end0: Link is up at 1000 Mbps, full duplex
+[  357.131185] PM: suspend entry (s2idle)
+[  360.653567] tg3 0000:03:00.0 end0: Link is down
+[  360.969731] PM: suspend exit
+[  363.501617] tg3 0000:03:00.0 end0: Link is up at 1000 Mbps, full duplex
+selinux=Enforcing failed=0 next=next_entry=

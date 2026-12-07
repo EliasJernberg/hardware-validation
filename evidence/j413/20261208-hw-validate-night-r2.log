@@ -29,3 +29,26 @@ VariableNotFound
 verify_del_rc=1
 --- prod check ---
 selinux=Enforcing failed=0 next=next_entry=
+
+=== j413 input + touchid-internal 2026-12-08T01:53:10+11:00 ===
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+--- input devices ---
+N: Name="Apple DisplayPort HDMI/DP"
+N: Name="Apple USB-C DisplayPort HDMI/DP"
+N: Name="Apple MTP keyboard"
+N: Name="Apple MTP multi-touch Force Click"
+N: Name="Apple MTP multi-touch"
+N: Name="Apple SMC power/lid events"
+--- fprintd + SEP ---
+ls: cannot access '/dev/apple-sep*': No such file or directory
+crw-------. 1 root root 508, 0 Dec  8 01:46 /dev/hidraw0
+crw-------. 1 root root 508, 1 Dec  8 01:46 /dev/hidraw1
+crw-------. 1 root root 508, 2 Dec  8 01:46 /dev/hidraw2
+crw-------. 1 root root 508, 3 Dec  8 01:46 /dev/hidraw3
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+ - #0: right-index-finger
+ao 1 "/net/reactivated/Fprint/Device/0"
+selinux=Enforcing failed=0 next=
