@@ -1,0 +1,13 @@
+# k114s crypto-aes on a guarded one-shot of linux a3512ad64644 (EDGE 5afe919c + #4769 #4440 #4728 #4833 #4926 + #4921; K114s DTB = that + #4708), aura 1.0.0b19, 2026-12-07 11:40 (MAC-K114S)
+# dm-crypt plain over loop, 32 MiB random, same 256-bit key: capi:cbc-aes-apple-sio-plain64 vs capi:cbc-aes-ce-plain64 ciphertext
+== aes
+driver       : cbc-aes-apple-sio
+driver       : ctr-aes-apple-sio
+driver       : ecb-aes-apple-sio
+name         : cbc(aes)
+name         : ctr(aes)
+name         : ecb(aes)
+priority     : 150
+cbc-aes-apple-sio ok efd5ce6bacaa9e92
+cbc-aes-ce ok efd5ce6bacaa9e92
+AES bit-exact: YES
