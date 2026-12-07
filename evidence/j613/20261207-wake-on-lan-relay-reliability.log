@@ -1,0 +1,38 @@
+# 20261207-j613-wake-on-lan-relay-reliability: 25 relay-armed deep sleeps on J613 (M3 Air 13", T8122)
+
+- What: reliability of default deep sleep (`mem_sleep=[deep]`) with WoWLAN armed for the SMC wake relay (linux#4998). Each cycle arms `wowlan enable magic-packet` and enables wakeup on the Wi-Fi function, then sleeps 15 s on an RTC alarm (`rtcwake -d rtc1 -m mem -s 15`). These are RTC wakes with the relay armed, not packet wakes; the packet-wake rows are in `20261207-wake-on-lan.log`.
+- Kernel: `7.3.0-1-pr5046-ARCH` = linux `main` with #4998 merged, at the linux#5046 head `43690201fff9` (an ISP/ANE change, unrelated to Wi-Fi or sleep), booted with its own `t8122-j613.dtb` via Stage 2. Default kernel command line. Aura `1.0.0b20-gc95d650e`, OS + System FW 27.2.
+- Result: 25/25 deep sleeps entered and resumed with the Wi-Fi firmware kept (`brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume`), 0 resets, 0 firmware reloads, 0 kernel BUG/WARNING/Oops/SError or brcmfmac timeout/failure lines. Wi-Fi was associated again within 2 s every time; the driver logged one "lost its link, setting it up again" per resume (the link is re-established; no wedge).
+- Refused attempts: the runner retried immediately after each resume, about every 70 ms. The 75 attempts that returned `rtcwake: write error` were suspends refused with -EBUSY within 250 ms of a resume, before anything froze. Kernel probes on the default kernel traced these to `dwc3_apple_pm_notify` (PM_SUSPEND_PREPARE), which refuses until its delayed USB host restart has run 250 ms after the resume. That gate is deliberate and not WoWLAN-related.
+
+## Cycles (successful sleeps)
+
+CYCLE 1 ok=1 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 5 ok=2 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 9 ok=3 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 13 ok=4 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 17 ok=5 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 21 ok=6 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 25 ok=7 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 29 ok=8 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 33 ok=9 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 37 ok=10 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 41 ok=11 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 45 ok=12 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 49 ok=13 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 53 ok=14 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 57 ok=15 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 61 ok=16 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 65 ok=17 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 69 ok=18 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 73 ok=19 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 77 ok=20 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 81 ok=21 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 85 ok=22 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 89 ok=23 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 93 ok=24 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+CYCLE 97 ok=25 assoc_before=yes wowlan_rc=0 rtcwake=0 wifi_back=2s fw='WoWLAN firmware sleep: firmware kept' lost_link=1 bad=0
+
+## Totals
+
+- attempts: 100; slept: 25; refused at PREPARE: 75; bad lines: 0

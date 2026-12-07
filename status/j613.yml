@@ -425,7 +425,8 @@ features:
     note: 'Magic packet wakes from default deep sleep through the SMC relay (linux#4998,
       merged 403bd959): 2/2 UDP:9 wakes in +0.90/+0.89 s via SMC.OutboxNotEmpty (wifibt),
       plus an RTC-only control; Wi-Fi firmware kept (hot resume, no reload), Bluetooth
-      retained. Also wakes from s2idle.'
+      retained. Also wakes from s2idle. Reliability: 25/25 relay-armed deep sleeps
+      resumed hot with the firmware kept, no reset (20261207-wake-on-lan-relay-reliability.log).'
     state: working
   wifi:
     aura: 1.0.0b18-g16648d69
