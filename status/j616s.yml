@@ -94,14 +94,15 @@ features:
       scoped ISP errors.
     state: working
   center-stage:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-public-edge-43600d85.log
+    by: CAMLED-ALL
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/camera-denoise/pull/25#issuecomment-7465599011
     issue: https://github.com/aurora-silicon/linux/issues/4398
-    kernel: 43600d85f386
-    note: Published Edge exposes the Center Stage DT property and the MacBook Pro
-      Camera label. A 4032x3024 request negotiates 1920x1080 and auto-framing or Desk
-      View controls are absent.
+    kernel: f5f6446c0265
+    note: 'Center Stage framing plugin merged (camera-denoise#25 @7dbd8037). Row at
+      eb50bd5 on saved f5f6446c: live apple-isp 1080p NV12 300/300 frames in auto
+      and zoom-2 modes, 14-15 ms/frame (DVFS-bound at camera pacing). Still partial:
+      not packaged yet (fedora-aurora#673), no moving-face row.'
     state: partial
   cpu-info:
     aura: 1.0.0b19
