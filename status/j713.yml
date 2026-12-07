@@ -75,11 +75,10 @@ features:
   camera:
     aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/linux/pull/5014#issuecomment-7490789864
-    kernel: 8e305315c32a
-    note: 'Exact full precursor #5014 kernel and matched J713 DTB: format query idle,
-      both direct V4L2 notifications, 90 discarded frames. Silent boot smoke passed
-      and saved EDGE restored.'
+    evidence: https://github.com/aurora-silicon/linux/pull/5014#issuecomment-7492166489
+    kernel: 4be7398fc7bf
+    note: 'Exact #5014 full kernel with matched J713 DTB. Format query idle and direct
+      V4L2 POLLPRI start and stop over 90 discarded frames. Saved EDGE restored.'
     state: working
   capture-privacy-overlay:
     aura: 1.0.0b19
