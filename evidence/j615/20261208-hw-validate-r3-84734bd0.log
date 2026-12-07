@@ -1,0 +1,158 @@
+=== META ===
+BOARD=j615 model=Apple MacBook Air (15-inch, M3, 2024) kernel=7.3.0-84734bd09c79-47817180667.1-aurora-edge stage2=dev-13ecd872706b osfw=27.2 sysfw=27.2 boot=847193c8-8cdd-4b21-bd08-b808bdf7bec9 date=2026-12-07T15:54:01Z user=user
+SELINUX=Enforcing FAILED_PRE=0 NEXT=next_entry=
+=== SUBSYSTEM:DISPLAY ===
+dcp_bad_warnings=0
+apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+conn=card1-DP-1 status=disconnected enabled=disabled top_modes=
+conn=card1-DP-2 status=disconnected enabled=disabled top_modes=
+conn=card1-eDP-1 status=connected enabled=enabled top_modes=2880x1864 4800x3108 4320x2796 3840x2484 
+Monitors:
+└──Monitor eDP-1 (Built-in display)
+   ├──Current mode
+       └──Backlight:
+           ├──active ⇒  True
+           ├──min ⇒  0
+           ├──max ⇒  10000
+           └──value ⇒  0
+Logical monitors:
+└──Logical monitor #1
+   ├──Scale: 2.0
+   └──Monitors: (1)
+       └──eDP-1 (Built-in display)
+dcp_new_errors=4
+=== SUBSYSTEM:GPU ===
+	apiVersion         = 1.4.363
+	deviceName         = Apple M3 (G15G C0)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+vk_ext: VK_KHR_acceleration_structure VK_KHR_cooperative_matrix VK_KHR_ray_query VK_KHR_ray_tracing_pipeline 
+render.light api=None renderer=None version= us_per_submit_median=145.0326
+render.light api=gl renderer=Apple M3 (G15G C0) version=4.6 (Core Profile) Mesa 26.3.0-devel (git-d1c183b2c3) us_per_submit_median=132.6297
+gpubench vk rc=0 gl rc=0
+rt.rays {'us_per_submit': 575.5, 'mrays_s': 455.5, 'latency_us': 551.7, 'record_cpu_us': 8.185, 'submit_cpu_us': 39.02, 'gpu_us': 310.7, 'gpu_gap_us': 259.9, 'us_per_submit_timed': 572.1, 'mrays_s_gpu': 843.8}
+gpubench rt.rays rc=0
+gpu_new_faults=0
+=== SUBSYSTEM:AUDIO ===
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+ 0 [AppleJ615HPAI  ]: aop_audio - MacBook Air J615 HPAI
+                      MacBook Air J615 High-Power Audio Interface
+ 1 [AppleJ615      ]: macaudio - MacBook Air J615
+                      MacBook Air J615
+ 8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+dcid /sys/kernel/debug/asoc/MacBook Air J615/cs42l84.2-004b/dcid: status: unplugged generation: 3 timestamp_ns: 308229227321 range: 0 gnd_sel: 0 dac_code: 0 u_code: 0 d_code: 0 delta: 0 off_trim: 0x00 gain_trim: 0x00 pd_trim: 0x00 r_pd_ohms: 0 r_parallel_ohms: 0 r_headphone_ohms: 0 dac_ctl1: 0x60 fullsc_comp: 0x00 
+dcid /sys/kernel/debug/asoc/MacBook Air J615/cs42l84.2-004b/dcid: status: unplugged generation: 3 timestamp_ns: 308229227321 range: 0 gnd_sel: 0 dac_code: 0 u_code: 0 d_code: 0 delta: 0 off_trim: 0x00 gain_trim: 0x00 pd_trim: 0x00 r_pd_ohms: 0 r_parallel_ohms: 0 r_headphone_ohms: 0 dac_ctl1: 0x60 fullsc_comp: 0x00 
+59	sgv2.mic.j615	PipeWire	float32le 1ch 48000Hz	SUSPENDED
+default_source=sgv2.mic.j615 internal_source=sgv2.mic.j615
+internal_mic_rms=-55.5 dBFS samples=151552
+=== SUBSYSTEM:CAMERA ===
+node=/dev/video0
+apple-isp 2a4000000.isp: apple,firmware-compat 27.2.0 uses the 26.6.2 layout
+apple-isp 2a4000000.isp: ch 0: sensor 0x558, 6 configs, platform 0x12, setfile apple/isp_1921_01XX.dat
+apple-isp 2a4000000.isp: ch 0: per-module LSC 15x15 (8-bit)
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1080x1920
+		Size: Discrete 1280x720
+		Size: Discrete 1280x960
+		Size: Discrete 1328x1760
+		Size: Discrete 1440x1440
+		Size: Discrete 1440x1920
+		Size: Discrete 1760x1328
+		Size: Discrete 1920x1080
+		Size: Discrete 1920x1440
+v4l2_capture rc=0 bytes=62208000 distinct_bytes=8
+gst_capture rc=0 bytes=84787200 distinct_bytes=9
+=== SUBSYSTEM:VENC_CODEC ===
+video0=apple-isp video10=apple-jpeg video11=apple-jpeg-dec video12=avd video13=apple-jpeg video14=apple-jpeg-dec video15=apple-scaler video16=apple-prores video17=apple-prores-decode video18=apple-ave video19=apple-ave-mctf 
+apple-jpeg 299000000.jpeg: JPEG encoder, HWREV 0xf0008
+apple-jpeg 299008000.jpeg: JPEG encoder, HWREV 0xf0008
+apple-scaler 31d000000.scaler: MSR hardware-version 16, id 0x10d0041, stale status 0x0
+apple-prores 321000000.video-codec: ProRes codec, id 0x30014
+apple-ave 315100000.video-encoder: MCTF filter at video19
+dec_h264 rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+dec_hevc rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+dec_vp9 rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+dec_av1 rc=0 frames=60 hw_md5=d018837932c7 ref_md5=d018837932c7 BIT-EXACT
+enc_h264 rc=0 bytes=669595 [libopenh264 @ 0xaaab082eda00] Unable to create decoder psnr=
+enc_h265 rc=0 bytes=790663 hevc,640,360,N/A psnr=
+jpeg_enc rc=0 mjpeg,640,360 psnr=
+prores_dec rc=0 bytes=471040 psnr=average:64.021787
+prores_enc bytes=0 icpf_at=-1
+scaler rc=0 bytes=5184000 psnr=average:35.773743
+=== SUBSYSTEM:BONUS_BT_NFC_SEP_HWMON ===
+	Name: m3-mba
+	Powered: yes
+	Discovering: no
+bt_devices_6s=27
+nfc_sysfs=/sys/bus/spmi/drivers/apple-stockholm 
+[    5.547579] apple-stockholm 4-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+[   10.216333] apple_sep 29e400000.sep: ready in 3115 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[   10.681301] apple_sep 29e400000.sep: hwrng: registered after ready-phase survey (attempt 1)
+[   11.325186] apple_sep 29e400000.sep: sbio: cold restore candidate ready; waiting for device-view proof
+[   11.423052] apple_sep 29e400000.sep: sbio: device-view identity count Some(2), restore-ready before proof false
+[   11.423159] apple_sep 29e400000.sep: sbio: restore-ready after device-view proof true
+hwrng_cur=apple-sep read=64
+hwmon macsmc_battery: temp1_input=26800 
+hwmon macsmc_ac: 
+hwmon apple_pmp: temp1_input=40250 temp2_input=38750 temp3_input=40250 temp4_input=38500 temp5_input= temp6_input= 
+hwmon macsmc_hwmon: temp10_input=29866 temp11_input=-2849 temp12_input=-2849 temp13_input=-2849 temp14_input=-2849 temp15_input=-2849 temp16_input=-2849 temp17_input=35203 temp18_input=39573 temp19_in
+hwmon macsmc_soc_die: temp1_input=39573 
+=== SUBSYSTEM:HDCP ===
+card=/dev/dri/card1 kernel=7.3.0-84734bd09c79-47817180667.1-aurora-edge
+apple-dcp 31ac00000.dcp: HDCP: transmitter on SEP channel 7
+apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 1: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 3: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 5: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+apple_sep 29e400000.sep: ready in 3115 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+connectors: DP-1:disconnected DP-2:disconnected
+=== 15:54:27 stop gdm
+eDP-1        id 55   connected    CP (no property)
+DP-1         id 78   disconnected CP Undesired type0
+DP-2         id 88   disconnected CP Undesired type0
+DP-1: Undesired
+PROP DP-1 rc=2
+DP-2: Undesired
+PROP DP-2 rc=2
+=== 15:54:34 start gdm
+[    1.959004] m3-mba kernel: apple-dcp 31ac00000.dcp: HDCP: transmitter on SEP channel 7
+[    1.976008] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 1: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+[    1.976195] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 3: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+[    1.976381] m3-mba kernel: apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 5: dcpdptx-hdcp-interface (AppleDCPDPTXControllerShared)
+[    1.986099] m3-mba kernel: apple-dcp 31ac00000.dcp: HDCP: started the DP device endpoint 0x27
+[    1.986697] m3-mba kernel: apple-dcp 31ac00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+[   10.217100] m3-mba kernel: apple_sep 29e400000.sep: ready in 3115 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[  347.086021] m3-mba HDCP-ROW: stop gdm
+[  353.744031] m3-mba HDCP-ROW: start gdm
+RESULT best=none
+hdcp_row_rc=0
+=== SUBSYSTEM:SLEEP ===
+pmu_rtc=rtc1 mem_sleep=s2idle [deep]
+rtcwake: wakeup from "freeze" using rtc1 at Mon Dec  7 15:54:54 2026
+s2idle rc=0 dt=10s success=1->2 fail=0->0
+PM: suspend entry (s2idle)
+PM: suspend devices took 0.566 seconds
+PM: suspend exit
+rtcwake: wakeup from "mem" using rtc1 at Mon Dec  7 15:55:13 2026
+deep cycle=1/1 rc=0 dt=17s success=2->3 fail=0->0
+apple-dcp 28ec00000.dcp: AFKV2[ep:29]: sleep/wake report iface=3 type=0xc0 flags=0x0 len=112 gate=1
+apple-dcp 28ec00000.dcp: AFKV2[ep:27]: sleep/wake report iface=7 type=0xc0 flags=0x4000 len=112 gate=1
+apple-dcp 28ec00000.dcp: AFKV2[ep:2b]: sleep/wake report iface=1 type=0xc0 flags=0x5e00 len=112 gate=1
+apple-dcp 28ec00000.dcp: AFKV2[ep:27]: sleep/wake report iface=5 type=0xc0 flags=0x0 len=112 gate=1
+apple-dcp 28ec00000.dcp: V27 sleep: internal DCP stop: settle 0@0 stage 0@0 plain-off 0@92 A500-wake 0@93 A489 0@93 A484 0@93 A115 0@93 A500 0@93 drain 0@98 idle 0@99 cpu-idle 0@99 run-off 0@99 disp-off 0@99 darts 0@99 power-off 0@99; result 0
+PM: suspend devices took 0.700 seconds
+apple-sleep 2d0700000.sleep-controller: 6 coprocessors up and stopped
+apple-sleep 2d0700000.sleep-controller: apcie_phy_sw was on at the last step, lowered
+apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+apple-sleep 2d0700000.sleep-controller: wake source: NUB.SPMI0.SW3
+apple-sleep 2d0700000.sleep-controller: PMGR: 4 words on at the commit were off at the wake: 0x3f8 0x458 0x4a0 0xc00
+apple-sleep 2d0700000.sleep-controller: AON PMGR: 2 words on at the commit were off at the wake: 0xa0 0xa8
+macsmc 2ec400000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+apple-sleep 2d0700000.sleep-controller: 156 of 224 AP pins changed by the sleep, all put back
+apple-dcp 28ec00000.dcp: V27 wake: internal DCP stopped and restarted after A500-wake
+=== POST_CHECKS ===
+selinux=Enforcing failed=0 next=next_entry=
+new_dmesg_err_lines:
+R3_EDGE84734_DONE
