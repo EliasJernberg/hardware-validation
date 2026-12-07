@@ -5,3 +5,9 @@ The contributor reports a J873g run with kernel source matching Linux #5060 at `
 The contributor also reports 28/28 JPEG KUnit cases, 42/42 DART host tests and clean targeted DT schema validation.
 
 [Contributor report](https://github.com/aurora-silicon/linux/pull/5060)
+
+## Replacement revision
+
+The contributor reports that the four JPEG commits are functionally unchanged after rebasing to `d6cbd134f767a471fafe980251f54ccee8743467` and that the DART and JPEG objects and J873g DTB compiled cleanly. The rebased tree matches the intermediate integration tree `e286053842bd58d7e41a512602ed720bb7b119cd`. The live JPEG results above remain attributed to `d9cab42d`.
+
+[Contributor rebase report](https://github.com/aurora-silicon/linux/pull/5060#issuecomment-7493642899)
