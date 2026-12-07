@@ -71,10 +71,10 @@ features:
   camera:
     aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
-    kernel: 84734bd09c79
-    note: 'PROMOTED DEFAULT 84734bd09c79: FaceTime HD Camera (/dev/video0) 12 NV12
-      buffers PASS (rc=0).'
+    evidence: https://github.com/aurora-silicon/linux/pull/5014#issuecomment-7492394038
+    kernel: 4be7398fc7bf
+    note: 'Exact #5014 full kernel and matched J615 DTB. Format query idle and direct
+      V4L2 POLLPRI start and stop over 90 discarded frames. Saved EDGE restored.'
     state: working
   capture-privacy-overlay:
     aura: 1.0.0b19
