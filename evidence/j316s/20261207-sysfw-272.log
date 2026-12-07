@@ -1,0 +1,38 @@
+# j316s (M1 Pro) system firmware 26.2 -> 27.2.1 from Linux, 2026-12-07
+# Non-erase DFU update (idevicerestore, Customer Upgrade Install) from a Linux host Mac, after Linux created the
+# missing Apple_APFS_Recovery container (btrfs shrink + new p7, apfuse-formatted). The first attempt (12:05) without
+# the container stopped after the NOR + sepOS writes; the re-run finished 17:31. Tool: aurora-stub sysfw (apfs main).
+
+## aurora-stub sysfw status --isc /dev/nvme0n1p1 --disk /dev/nvme0n1 (19:58, kernel 7.3.0-f5f6446c0265 EDGE)
+system firmware
+  iSCPreboot SFR/current: macOS 27.2.1 (26B131)
+  running (/chosen): system-fw 27.2  iBoot1 mBoot-20457.41.3
+  booted OS firmware (/chosen): os-fw 13.5  iBoot2 iBoot-8422.141.2
+  system recoveryOS record: macOS 27.2.1 (26B131)
+  recoveryOS container (GPT): partition 7, 5.4 GB
+  identity (SFR apticket): board 0xa chip 0x6000
+  NOR firmware partition: read only from Linux
+verdict: OK: system firmware 27.2.1 >= target 27.2
+rc=0
+
+## boot state
+default BLS entry, next_entry empty, SELinux Enforcing, 0 failed units; startup disk = Aurora stub (re-picked in Startup Options after the restore)
+
+## SEP after the raise (3 boots, stock driver, same identity bag as before the raise)
+== 20:00:25 up 42.30s
+trusted: ready
+aurora-sep + aurora-sep-ready: active active
+identity unlock refused lines: 0
+Touch ID: restored 3 enrolled identity/identities
+trusted keys work after 4 s
+failed units: 0
+== 20:01:36 up 41.91s
+trusted: ready
+aurora-sep + aurora-sep-ready: active active
+identity unlock refused lines: 0
+Touch ID: restored 3 enrolled identity/identities
+trusted keys work after 5 s
+failed units: 0
+19:58 boot: trusted ready, trusted keys work after 5 s, Touch ID restored 3 enrolled identities
+
+Before the update completed (12:05-17:31) every boot had aurora-sep 'identity unlock refused (status -8)'; finishing the update fixed it.
