@@ -29,3 +29,5 @@ SHA-256 `cba6aa652ae00a29`). Panel start (`display_not_started=0`, 2 DCPs bound,
 12 s `rtc1` s2idle (`rc=0`, `success_delta=1`, `eDP-1` enabled, `bl=300`), and
 smoke (`0` failed units, `Enforcing`) all passed; restored to saved `f5f6446c`
 and unstaged.
+
+The [matched-DTB follow-up](20261207-linux-2360-matched-dtb.md) passed on the same head.
