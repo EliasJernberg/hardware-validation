@@ -79,6 +79,15 @@ features:
       errors. Fleet saved default (f5f6446c + Aura b19) still lacks aura#682 until
       the next promote.'
     state: working
+  capture-privacy-overlay:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7485980603
+    kernel: f5f6446c0265
+    note: Fedora 45 a1f4ae577b05 installed; built-in panel scanout PASS all eight
+      capture states using reserved-band bar
+    state: working
   cpu-info:
     aura: 1.0.0b19
     by: RyanTheTide
