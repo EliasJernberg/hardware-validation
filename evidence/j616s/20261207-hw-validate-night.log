@@ -1,0 +1,308 @@
+HOST Apple MacBook Pro (16-inch, M4 Pro) compat=apple,j616sapple,t6040apple,arm-platform kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge stage2=1.0.0b19 osfw=26.6.2 sysfw=27.2 boot=3fae1427-a969-4484-99e0-777340024426 date=2026-12-07T12:57:01Z user=user
+### boot
+system=running failed_units=0 session=1 type=wayland state=active default_kernel=/boot/vmlinuz-7.3.0-f5f6446c0265-47515862135.1-aurora-edge next_entry=empty selinux=Enforcing
+### stub-272
+os-fw-version=26.6.2 system-fw-version=27.2 stage2=1.0.0b19
+### display + notch + refresh
+card2-DP-1 status=disconnected enabled=disabled modes=
+card2-DP-2 status=disconnected enabled=disabled modes=
+card2-DP-3 status=disconnected enabled=disabled modes=
+card2-eDP-1 status=connected enabled=disabled modes=3456x2234 3456x2234 3456x2234 
+card2-HDMI-A-1 status=disconnected enabled=disabled modes=
+card2-USB-1 status=disconnected enabled=disabled modes=
+chosen show-notch=present
+└──Monitor eDP-1 (Built-in display)
+   ├──Current mode
+Logical monitors:
+└──Logical monitor #1
+   ├──Scale: 2.0
+       └──eDP-1 (Built-in display)
+### ext-display + display-audio
+ 0 [AppleJ616HPAI  ]: aop_audio - MacBook Pro J616 HPAI
+                      MacBook Pro J616 High-Power Audio Interface
+ 1 [AppleJ616      ]: macaudio - MacBook Pro J616
+                      MacBook Pro J616
+ 2 [AppleJack      ]: macaudio - MacBook Pro J616 Jack
+                      MacBook Pro J616 Jack
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+ 9 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+49	sgv2.voicing.j616	PipeWire	float32le 2ch 48000Hz	SUSPENDED
+53	sgv2.spatial.j616	PipeWire	float32le 12ch 48000Hz	SUSPENDED
+### gpu + gpu-rt-mesh + gpu-neural
+	apiVersion         = 1.4.363
+	deviceName         = Apple M4 Pro (G16S B1)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+	apiVersion         = 1.4.363
+vk_ext: VK_EXT_mesh_shader VK_KHR_acceleration_structure VK_KHR_cooperative_matrix VK_KHR_ray_query VK_KHR_ray_tracing_pipeline VK_NV_cooperative_matrix2 
+render.light api=None renderer=None version= us_per_submit_median=115.8079
+render.light api=gl renderer=Apple M4 Pro (G16S B1) version=4.6 (Core Profile) Mesa 26.3.0-devel (git-d1c183b2c3) us_per_submit_median=117.0047
+gpubench vk rc=0 gl rc=0
+rt.rays {'us_per_submit': 220.4, 'mrays_s': 1189.64, 'latency_us': 217.6, 'record_cpu_us': 2.184, 'submit_cpu_us': 14.02, 'gpu_us': 117.9, 'gpu_gap_us': 103, 'us_per_submit_timed': 221.6, 'mrays_s_gpu': 2223.12}
+gpubench rt.rays rc=0
+new gpu fault lines: 0
+### speakers (silent status only)
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+sgv2.voicing.j616
+### mics (numeric RMS only, wav deleted)
+52	sgv2.mic.j616	PipeWire	float32le 1ch 48000Hz	SUSPENDED
+default_source=sgv2.mic.j616 internal_source=sgv2.mic.j616
+internal mic rms -57.2 dBFS over 151552 samples
+### camera (frame stats only, raw deleted)
+node=/dev/video0
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'P010' (10-bit Y/UV 4:2:0)
+		Size: Discrete 1080x1080
+		Size: Discrete 1280x720
+		Size: Discrete 1280x960
+		Size: Discrete 1920x1080
+		Size: Discrete 640x480
+v4l2 capture rc=0 bytes=62208000 distinct_bytes=9
+gst capture rc=0 bytes=62208000 distinct_bytes=12
+### wifi + bluetooth
+iface=wld0
+Connected to XX:XX:XX:XX:XX:XX (on wld0)
+	SSID: [masked]
+	freq: 5745.0
+	signal: -55 dBm
+	rx bitrate: 270.0 MBit/s
+	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.388/6.079/13.341/5.134 ms
+	Name: mbp
+	Powered: yes
+	Discovering: no
+bt devices seen in 8 s scan: 25
+### input + touchid
+Device:                  3a2e00000.dcp	Capabilities:            keyboard pointer 
+Device:                  Apple SMC power/lid events	Capabilities:            keyboard switch
+Device:                  Apple MTP multi-touch	Capabilities:            pointer gesture
+Device:                  Apple MTP multi-touch Force Click	Capabilities:            keyboard 
+Device:                  Apple MTP keyboard	Capabilities:            keyboard 
+Device:                  MacBook Pro J616 Headphone Jack	Capabilities:            keyboard 
+Device:                  MacBook Pro J616 Jack Headphone Jack	Capabilities:            keyboard 
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+--- touchid-lid-disable ---
+23:57:26 before: fprintd GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+23:57:28 emulated SW_LID device created (open)
+23:57:28 open: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+23:57:28 lid CLOSED (SW_LID=1)
+23:57:29 closed +1.0s: GetDevices = (@ao [],)
+23:57:32 closed +4.0s: GetDevices = (@ao [],)
+23:57:32 lid OPENED (SW_LID=0)
+23:57:33 opened +1.0s: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+23:57:33 emulated device destroyed
+23:57:35 after: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+### sep
+[   12.167215] apple_sep 406600000.sep: sensor: data-ready interrupt configured
+[   12.181707] apple_sep 406600000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+[   12.181778] apple_sep 406600000.sep: scrd: cold-match credential established true (3 live)
+[   12.258592] apple_sep 406600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+hwrng current=apple-sep available=apple-sep none
+hwrng read=64 bytes, distinct byte values in 4 KiB=257
+Joined session keyring: 636505931
+trusted key add: 632284412
+sealed blob bytes=226
+trusted source=
+### smc + battery + magsafe + usb-pd
+macsmc_battery: temp=25900; 
+macsmc_ac: 
+macsmc_hwmon: SMC IH0R=0; SMC IHCR=0; SMC IIDR=0; SMC IINC=0; SMC IMVC=879; SMC IMVR=0; SMC IP0b=24; SMC IP1b=12; SMC IP1l=0; SMC IP2b=12; SMC I3F2=132; SMC IP3b=1; SMC IP4b=12; SMC IP5l=0; SMC IP7b=7; SMC IP7l=105; SMC IP9b=7; SMC IP9l=0; SMC IPBR=41; SMC IPMC=201; SMC IPS
+fans: 0 0 
+ac_online=1
+N: Name="Apple SMC power/lid events"
+rtc0=macsmc-rtc macsmc-rtc wakealarm=
+rtc1=apple-pmu-rtc 509014000.spmi:pmic@e:rtc wakealarm=yes
+bat status=Charging
+bat capacity=99
+bat cycle_count=16
+bat voltage_now=13060000
+bat current_now=734000
+bat energy_full=97960200
+bat energy_full_design=97800600
+bat charge_control_end_threshold=100
+bat charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+limit write: set 80 -> read 80, restored 100
+/var/lib/aurora-test/hv-night/hv-night-sweep.sh: line 218: /sys/devices/platform/509188000.spmi/spmi-1/1-08/of_node/connector/label: No such file or directory
+port0 dev=1-08 label=? online=0  dr=[device] pr=[sink] opmode=default partner=no
+port1 dev=1-0c label=USB-C Left Back online=1  dr=[host] device pr=source [sink] opmode=usb_power_delivery partner=yes
+port2 dev=2-0c label=USB-C Right online=1  dr=host [device] pr=source [sink] opmode=usb_power_delivery partner=yes
+port3 dev=1-0a label=USB-C Left Front online=0  dr=host [device] pr=source [sink] opmode=default partner=no
+### cpu-info + cpufreq + cpuidle + perf-pmu + sme + mte
+CPU(s):                                  14
+On-line CPU(s) list:                     0-13
+Model name:                              Apple M4 Pro
+BIOS Model name:                         Apple M4 Pro T6040 CPU @ 4.5GHz
+CPU(s) scaling MHz:                      39%
+CPU max MHz:                             2592.0000
+CPU min MHz:                             1020.0000
+Model name:                              Apple M4 Pro
+BIOS Model name:                         Apple M4 Pro T6040 CPU @ 4.5GHz
+CPU(s) scaling MHz:                      28%
+CPU max MHz:                             4512.0000
+CPU min MHz:                             1260.0000
+policy0 cpus=0 5 6 7 8 max=4512000 min=1260000 gov=schedutil
+policy1 cpus=1 2 3 4 max=2592000 min=1020000 gov=schedutil
+policy9 cpus=9 10 11 12 13 max=4512000 min=1260000 gov=schedutil
+cpufreq policy0 cpu0 idle=1260000 busy=4512000 max=4512000 after=2868000
+cpufreq policy1 cpu1 idle=1788000 busy=2592000 max=2592000 after=1788000
+cpufreq policy9 cpu9 idle=1260000 busy=4512000 max=4512000 after=1260000
+cpuidle driver=apple_idle governor=menu
+cpu0 WFI:+0x/0.0% WFI:+19x/99.9%
+cpu1 WFI:+0x/0.0% WFI:+454x/97.8%
+cpu2 WFI:+0x/0.0% WFI:+239x/99.6%
+cpu3 WFI:+0x/0.0% WFI:+129x/92.1%
+cpu4 WFI:+0x/0.0% WFI:+848x/99.4%
+cpu5 WFI:+0x/0.0% WFI:+4x/68.4%
+cpu6 WFI:+0x/0.0% WFI:+2x/68.9%
+cpu7 WFI:+0x/0.0% WFI:+2x/68.9%
+cpu8 WFI:+0x/0.0% WFI:+30x/98.0%
+cpu9 WFI:+0x/0.0% WFI:+3x/48.5%
+cpu10 WFI:+0x/0.0% WFI:+41x/98.0%
+cpu11 WFI:+0x/0.0% WFI:+5x/99.9%
+cpu12 WFI:+0x/0.0% WFI:+214x/97.6%
+cpu13 WFI:+0x/0.0% WFI:+19x/100.5%
+pmu_devices: apple_t6040_pmu breakpoint kprobe software tracepoint uprobe 
+pmu cpu0: cycles=2161289239 instructions=13200485050
+pmu cpu1: cycles=1298978675 instructions=4985699554
+pmu cpu9: cycles=2089285575 instructions=12748705588
+cpu_ext: sme sme2 smeb16f32 smebi32i32 smef16f32 smef32f32 smef64f64 smei16i32 smei16i64 smei8i32 
+SMSTART/RDSVL/SMSTOP executed, streaming vector length = 64 bytes
+### reboot + nvram + nvme
+  -2 cdfb2bf2e0554660bad5430fdbf1f10e Mon 2026-12-07 22:16:37 AEDT Mon 2026-12-07 22:47:18 AEDT
+  -1 3789e398b3c4427a87c8e64df1f290af Mon 2026-12-07 22:47:37 AEDT Mon 2026-12-07 22:50:18 AEDT
+   0 3fae1427a969448499e0777340024426 Mon 2026-12-07 22:50:31 AEDT Mon 2026-12-07 23:57:32 AEDT
+2026-12-07T22:50:18+11:00 mbp systemd-shutdown[1]: Watchdog running with a hardware timeout of 1min.
+2026-12-07T22:50:18+11:00 mbp systemd-shutdown[1]: Syncing filesystems and block devices.
+2026-12-07T22:50:18+11:00 mbp systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+prev_boot_kernel: Linux version 7.3.0-t6040fw272
+watchdog0 identity=Apple SoC Watchdog timeout=60 state=active
+mtd: dev:    size   erasesize  name;mtd0: 00004000 00004000 "aura_stage1.log";mtd1: 00004000 00004000 "aura_stage2.log";mtd2: 00094000 00004000 "adt";mtd3: 00100000 00001000 "nvram";mtd4: 00700000 00001000 "firmware";
+asahi-nvram read: 47 variables
+nvme0n1 APPLE SSD AP0512Z 465.9G nvme
+discard_max_bytes=2199023255040
+256 MiB fsync write 2262 MB/s, cold read 1983 MB/s, sha MATCH
+/: 15.3 GiB (16417013760 bytes) trimmed
+### video + av1 + video-enc + jpeg + prores + scaler
+video0=apple-isp video10=apple-jpeg video11=apple-jpeg-dec video12=apple-ave video13=apple-jpeg video14=apple-jpeg-dec video15=avd video16=apple-prores video17=apple-prores-decode video18=apple-scaler 
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+vp9: rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+av1: rc=0 frames=60 hw_md5=d018837932c7 ref_md5=d018837932c7 BIT-EXACT
+enc h264 rc=0 bytes=668091 h264,640,360,60 psnr=average:21.526917
+enc h265 rc=0 bytes=790291 hevc,640,360,N/A psnr=
+jpeg enc rc=0 mjpeg,640,360 psnr=
+prores dec=/dev/video17 enc=/dev/video16
+prores HW decode rc=0 bytes=471040 psnr=average:64.021787
+prores HW encode bytes=0 icpf_at=-1
+scaler 640x360->320x180 rc=0 bytes=5184000 expect=5184000 psnr=average:35.773743
+### usb + usb-a + ethernet + wol + cec + sdcard + sensors-aop + kbd-backlight + nfc
+tb 0-0 name=Apple Inc. iOS gen=4 rx=x
+tb 0-1 name=Linux m2-mm gen= rx=20.0 Gb/sx2
+wld0             UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+thunderbolt0     UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 3a2e00000.dcp
+	Capabilities               : 0x0000035e
+iio aop-sensors-las: in_angl_raw=106 in_angl_raw=106 
+iio aop-sensors-als: in_illuminance_input=0.000000 
+iio aop-sensors-devmotion6: in_rot_quaternion_raw=1073707520 -8463332 1428350 11258  
+iio aop-sensors-als-temp: in_temp_input=25132 in_temp_sampling_frequency=1 
+iio aop-sensors-accel: in_accel_x_raw=137 in_accel_y_raw=1023 in_accel_z_raw=-64457 
+iio aop-sensors-gyro: in_anglvel_x_raw=24000 in_anglvel_y_raw=0 in_anglvel_z_raw=8000 in_anglvel_x_raw=24000 in_anglvel_y_raw=0 in_anglvel_z_raw=8000 
+kbd_backlight apple::kbd_backlight max=255 set_max=255 set_0=0 final=0
+nfc_sysfs: /sys/bus/spmi/drivers/apple-stockholm 
+[    6.123380] apple-stockholm 7-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+### crypto-aes
+cbc(aes) key=128 8MiB: cbc-aes-apple-sio ct=362c08efa202 vs cbc-aes-ce ct=362c08efa202 BIT-EXACT; decrypt=OK
+cbc(aes) key=256 8MiB: cbc-aes-apple-sio ct=80024163316f vs cbc-aes-ce ct=80024163316f BIT-EXACT; decrypt=OK
+ctr(aes) key=128 8MiB: ctr-aes-apple-sio ct=99c352a8a3a4 vs ctr-aes-ce ct=99c352a8a3a4 BIT-EXACT; decrypt=OK
+ctr(aes) key=256 8MiB: ctr-aes-apple-sio ct=f2d524ca3f70 vs ctr-aes-ce ct=f2d524ca3f70 BIT-EXACT; decrypt=OK
+### bench-cpu
+ac_online=1 bat=99% gb=/var/lib/aurora-test/m2bm/Geekbench-6.7.1-LinuxARMPreview/geekbench6
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Single-Core
+Multi-Core
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/cpu/19569389
+gb6-cpu rc=0
+### bench-gpu
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Vulkan Information
+Vulkan
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/compute/7008675
+gb6-vk rc=0
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+OpenCL Information
+  Platform Vendor               Mesa/X.org
+  Platform Name                 rusticl
+  Device Vendor                 Apple
+  Device Name                   Apple M4 Pro (G16S B1)
+  Device Driver Version         26.3 .0-devel (git-d1c183b2c3)
+  Device Memory                 22.9 GB
+OpenCL
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/compute/7008680
+gb6-ocl rc=0
+### new_dmesg_warnings
+> [ 4392.822615] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: w_speed_transport.c:398: Timeout for at_rt command response expired!!!. register=12
+> [ 4392.922648] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: w_speed_transport.c:398: Timeout for at_rt command response expired!!!. register=12
+> [ 4393.022708] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: w_speed_transport.c:398: Timeout for at_rt command response expired!!!. register=12
+> [ 4393.122756] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: w_speed_transport.c:398: Timeout for at_rt command response expired!!!. register=12
+> [ 4393.222802] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: w_speed_transport.c:398: Timeout for at_rt command response expired!!!. register=12
+> [ 4393.322852] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: w_speed_transport.c:398: Timeout for at_rt command response expired!!!. register=12
+> [ 4393.422904] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: w_speed_transport.c:398: Timeout for at_rt command response expired!!!. register=12
+> [ 4393.522954] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: w_speed_transport.c:398: Timeout for at_rt command response expired!!!. register=12
+> [ 4393.622990] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: w_speed_transport.c:398: Timeout for at_rt command response expired!!!. register=12
+> [ 4393.723042] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: w_speed_transport.c:398: Timeout for at_rt command response expired!!!. register=12
+> [ 4394.931100] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_training_cl0.c:21: Gen2/3 lane=1 entered CL0, error_recovery=1
+> [ 4394.931332] thunderbolt-apple-acio 381ac0000.cio: RTKit: syslog message: lane_training_cl0.c:21: Gen2/3 lane=0 entered CL0, error_recovery=1
+selinux=Enforcing failed=0 next=empty
+HV_NIGHT_SWEEP_DONE
+[j616s] main sweep rc=0
+### j616s_refresh_and_secboot
+└──Monitor eDP-1 (Built-in display)
+       ├──3456x2234@120.000
+       ├──3456x2234@120.000+vrr
+       ├──3456x2234@60.000
+       ├──3456x2234@60.000+vrr
+       ├──3456x2234@59.940
+       ├──3456x2234@59.940+vrr
+       ├──3456x2234@50.000
+       ├──3456x2234@50.000+vrr
+       ├──3456x2234@48.000
+       ├──3456x2234@48.000+vrr
+       ├──3456x2234@47.952
+Failed to apply configuration: Config is missing primary logical
+set 3456x2234@60.000 FAIL
+   ├──Current mode
+   │   └──3456x2234@120.000+vrr
+Failed to apply configuration: Config is missing primary logical
+set 3456x2234@48.000 FAIL
+   ├──Current mode
+   │   └──3456x2234@120.000+vrr
+Failed to apply configuration: Config is missing primary logical
+set 3456x2234@120.000 FAIL
+   ├──Current mode
+   │   └──3456x2234@120.000+vrr
+--- secboot ---
+SecureBoot disabled
+Platform is in Setup Mode
+[none] integrity confidentiality
+dmesg0_dcp_err=5
+dmesg1_dcp_err=5

@@ -24,46 +24,38 @@ features:
   battery:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: capacity/status/cycles read, charge_control_end_threshold 80 set, read back,
-      restored
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: capacity 99% Charging, 16 cycles; charge_control_end_threshold 80 written,
+      read back 80, restored 100
     state: working
   bench-cpu:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://browser.geekbench.com/v6/cpu/19559083
-    kernel: 1675a62307d2
-    note: Geekbench 6.7.1 Linux AArch64, AC, idle, Performance profile as found. 4001
-      single-core / 21804 multi-core. Log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-geekbench.log
+    date: '2026-12-08'
+    evidence: https://browser.geekbench.com/v6/cpu/19569389
+    kernel: f5f6446c0265
+    note: Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (99%, idle, default cmdline);
+      sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
     state: working
   bench-gpu:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://browser.geekbench.com/v6/compute/7003644
-    kernel: 1675a62307d2
-    note: 'Signed Fedora 45 Testing Mesa 26.3.0-39. Dec 5 Geekbench 6.7.1 Vulkan 193829
-      and OpenCL 49367, both 8/8 at default memlock and ICD. Nov 23 native macOS 27.0
-      Metal scored 117265 on this unit. Vulkan reached 1.653x aggregate and led in
-      7/8 workloads. Metal https://browser.geekbench.com/v6/compute/6987964 . OpenCL
-      https://browser.geekbench.com/v6/compute/7003648 . Log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-signed-mesa-geekbench.log
-      . Borealis Mesa aurora-wip (18 M3/M4 perf PRs #1660-#1697): cumulative 90b28eb6
-      gpubench-vk 29/29 pass (render.mdi 11.60x, compute.cull_mdi 10.35x, render.postfx
-      5.96x, compute.stereo 5.80x, render.msaa_merge 4.24x, render.bindless_ubo 4.04x
-      vs morning baseline) + gpubench-rt-vk (rt.rays coherent 1170.2 Mrays/s, incoherent
-      863.5 Mrays/s, rt.scene medium 295.9 fps / 1378.4 Mrays/s CRC 7242d0b0, rt.asupdate
-      207 refit 449.7 us CRC ee765372); exact-head #1692/#1695/#1696/#1697 ABBA +
-      rq.stress (100M+ rays each) PASS, 0 GPU faults. https://github.com/aurora-silicon/mesa/pull/1695'
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://browser.geekbench.com/v6/compute/7008675
+    kernel: f5f6446c0265
+    note: Geekbench 6.7.1 Vulkan (Borealis Mesa d1c183b2c3) https://browser.geekbench.com/v6/compute/7008675
+      and OpenCL (rusticl) https://browser.geekbench.com/v6/compute/7008680 both rc
+      0 on AC; sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
     state: working
   bluetooth:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: controller powered, 8 s scan sees 25 devices; pairing not exercised
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: controller powered, 8 s scan sees 25 devices
     state: working
   boot:
     date: '2026-12-07'
@@ -107,28 +99,29 @@ features:
   cpu-info:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: all CPUs online, every cpufreq cluster listed with its max clock (see cpu-info)
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: all 14 CPUs (0-13) online, all 3 cpufreq clusters (E 2592 MHz, 2x P 4512
+      MHz) listed
     state: working
   cpufreq:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: every cluster reaches >= 95 % of cpuinfo_max under 1-core load and drops
-      at idle (P 4512 x2 clusters, E 2592 MHz)
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: 'all 3 clusters reach 100% under 1-core load: P0 1260->4512/4512, E 1788->2592/2592,
+      P1 1260->4512/4512 MHz and idle down'
     state: working
   cpuidle:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'apple_idle: deep idle state entered on every core, 94-99 % residency over
-      3 s idle'
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: 'apple_idle governor menu: deep idle entered on all 14 CPUs (48.5-100.5%
+      residency)'
     state: working
   crypto-aes:
     aura: 1.0.0b19
@@ -203,15 +196,12 @@ features:
   gpu-rt-mesh:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'ray query, acceleration structure, RT pipeline, mesh + task shaders exposed;
-      gpubench rt.rays 1159 Mrays/s, 0 GPU faults (mesh not exercised). Borealis Mesa
-      aurora-wip PRs #1660-#1697: rt.rays coherent 1170.2 Mrays/s / incoherent 863.5
-      Mrays/s, rt.scene medium 295.9 fps / 1378.4 Mrays/s (CRC 7242d0b0), rt.asupdate
-      207 refit 449.7 us (CRC ee765372), exact-head #1692/#1695/#1696/#1697 ABBA +
-      rq.stress 100M+ rays PASS, 0 GPU faults. https://github.com/aurora-silicon/mesa/pull/1695'
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: Borealis (Mesa d1c183b2c3) exposes VK_EXT_mesh_shader, VK_KHR_ray_query,
+      VK_KHR_acceleration_structure, VK_KHR_ray_tracing_pipeline; gpubench rt.rays
+      1189.64 Mrays/s (2223.12 gpu), 0 GPU faults
     state: working
   hdcp:
     aura: 1.0.0b19
@@ -279,14 +269,13 @@ features:
       the 1.25/3 V RMS switch'
     state: untested
   input:
-    aura: 70d844e3e3c0
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7377084917
-    kernel: e7109a0e77bd
-    note: '12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs hands
-      on keyboard/trackpad. Batch9 0745b02ad22c carries #4506 4893047b. MTP haptics
-      and host-driven click feedback initialized with zero faults. Physical palm rejection
-      and deliberate finger press remain untested. Two RTC s2idle cycles passed. https://github.com/aurora-silicon/linux/pull/4506#issuecomment-7438028228'
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: Apple MTP keyboard, multi-touch trackpad, Force Click and SMC power/lid
+      events enumerated in libinput
     state: working
   jpeg:
     aura: dev-2cac96b1d4d7
@@ -301,10 +290,10 @@ features:
   kbd-backlight:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: kbd_backlight max and 0 taken, restored (visual not checked)
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: apple::kbd_backlight max=255 set 255->0, verified restored to 0
     state: working
   magsafe:
     aura: 1.0.0b19
@@ -329,10 +318,11 @@ features:
   mics:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: default source sgv2.mic.j616 records room ambience (-24.5 dBFS over 3 s)
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: default source sgv2.mic.j616 records ambient audio (-57.2 dBFS over 151552
+      samples, covered room; wav deleted)
     state: working
   nfc:
     aura: 1.0.0b19
@@ -346,11 +336,10 @@ features:
   notch:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: chosen asahi,show-notch set by aura; eDP-1 3456x2234 full panel incl. the
-      notch rows
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: chosen asahi,show-notch present, eDP-1 3456x2234 full panel (scale 2.0)
     state: working
   nvme:
     aura: 1.0.0b19
@@ -376,11 +365,11 @@ features:
   perf-pmu:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'apple_t6040_pmu: cycles + instructions count on the first core of every
-      cluster'
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: 'apple_t6040_pmu: cycles and instructions count on all 3 clusters (cpu0,
+      cpu1, cpu9)'
     state: working
   power-profiles:
     aura: 1.0.0b19
@@ -403,12 +392,11 @@ features:
   reboot:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: clean reboot on nightly 1675a623 in the journal (boot -1 ended in systemd-shutdown),
-      next boot came up; Apple SoC watchdog present (runtime 1 min); power-off not
-      exercised
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: clean reboot in journal (boot -1 ended in systemd-shutdown); Apple SoC Watchdog
+      active (60 s)
     state: working
   refresh:
     aura: 1.0.0b18
@@ -447,38 +435,38 @@ features:
   sensors-aop:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: ALS lux/temp, lid angle, accel, gyro and device-motion quaternion live
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: 'AOP IIO sensors live: lid angle (106), ALS, ALS temp, devmotion6 quaternion,
+      accel, gyro'
     state: working
   sep:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4502#issuecomment-7438026386
-    kernel: 0745b02ad22c
-    note: 'Merged #4502 exact 31e8ac5d5668: J616s batch9 had all four SEP nodes, restored
-      one enrolled identity, passed unlock preflight and two RTC s2idle cycles, and
-      returned cleanly to signed saved.'
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: apple_sep bound, hwrng=apple-sep (64 B read, 257 distinct values in 4 KiB),
+      trusted key sealed blob 226 B
     state: working
   smc:
     aura: 1.0.0b19
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4527#issuecomment-7439268288
-    kernel: 1675a62307d2
-    note: 'Saved signed stock SMC readback: two fans with targets returned to automatic,
-      283 thermal inputs, AC online and battery 100%. Exact #4527 unsigned ABI-matched
-      candidate restored SMC fan control at lease expiry. Saved reboot restored the
-      signed stock module. Earlier lid/power input and PMU RTC receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log'
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: SMC hwmon sensors, 2 fans, AC online=1, lid/power input device, apple-pmu-rtc
+      (rtc1 wakealarm=yes)
     state: working
   sme:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'SMSTART/RDSVL/SMSTOP executed in a user process: streaming vector length
-      64 B; hwcaps sme sme2 ...'
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: 'SMSTART/RDSVL/SMSTOP executed in userspace on M4 Pro: streaming vector
+      length 64 bytes (sme/sme2)'
     state: working
   speakers:
     aura: 1.0.0b19
@@ -544,12 +532,11 @@ features:
   touchid-lid-disable:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-rows.log
-    kernel: 1675a62307d2
-    note: 'emulated lid (uinput SW_LID, logind lid handling inhibited): lid closed
-      -> fprintd lists no reader within 1 s (libfprint aurora12 lid patch); lid opened
-      -> reader back within 1 s. A physical lid close with a finger still needs hands'
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: 'emulated lid (uinput SW_LID under systemd-inhibit): lid closed hides fprintd
+      Device/0 in 1.0 s, open restores Device/1 in 1.0 s'
     state: working
   usb:
     aura: 1.0.0b18
@@ -566,11 +553,11 @@ features:
   usb-pd:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: USB-C Left Back sinks over PD (psy online, AC online) and USB-C Right sources
-      PD to a device (power_role source, partner PD)
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: PD contracts active on USB-C Left Back (host/sink online=1) and USB-C Right
+      (device/sink online=1); Left Front and MagSafe bound
     state: working
   usb4-pcie:
     by: FLEET-NOHANDS

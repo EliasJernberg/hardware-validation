@@ -1,0 +1,234 @@
+HOST Apple Mac mini (M2, 2023) compat=apple,j473apple,t8112apple,arm-platform kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge stage2=1.0.0b19 osfw=27.2 sysfw=27.2 boot=c9c7310a-5e95-4197-bed8-9538490d2727 date=2026-12-07T12:57:00Z user=user
+### boot
+system=running failed_units=0 session=1 type=wayland state=active default_kernel=/boot/vmlinuz-7.3.0-f5f6446c0265-47515862135.1-aurora-edge next_entry=empty selinux=Enforcing
+### stub-272
+os-fw-version=27.2 system-fw-version=27.2 stage2=1.0.0b19
+### display + notch + refresh
+card1-DP-1 status=disconnected enabled=disabled modes=
+card1-DP-2 status=disconnected enabled=disabled modes=
+card1-HDMI-A-1 status=connected enabled=disabled modes=1920x1080 1920x1080 1920x1080 
+card2-DP-3 status=disconnected enabled=disabled modes=
+card2-DP-4 status=disconnected enabled=disabled modes=
+card2-DP-5 status=disconnected enabled=disabled modes=
+card2-DVI-D-1 status=disconnected enabled=disabled modes=
+card2-HDMI-A-2 status=disconnected enabled=disabled modes=
+chosen show-notch=absent
+└──Monitor HDMI-1 (Acer Technologies 27")
+   ├──Current mode
+Logical monitors:
+└──Logical monitor #1
+   ├──Scale: 1.0
+       └──HDMI-1 (Acer Technologies 27")
+### ext-display + display-audio
+card1-HDMI-A-1 status=connected enabled=disabled monitor=ACR 'QG270 S3' top_modes=['1920x1080', '1920x1080', '1920x1080', '1920x1080', '1920x1080', '1920x1080']
+ 0 [AppleJ473      ]: macaudio - Mac mini J473
+                      Mac mini J473
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+ 9 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+44	sgv2.voicing.j473	PipeWire	float32le 2ch 48000Hz	SUSPENDED
+80	alsa_output.platform-sound.HiFi__Headphones__sink	PipeWire	s32le 2ch 48000Hz	SUSPENDED
+### gpu + gpu-rt-mesh + gpu-neural
+	apiVersion         = 1.3.363
+	deviceName         = NVIDIA GeForce GTX 1080 (NVK GP104)
+	driverName         = NVK
+	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3)
+	conformanceVersion = 1.4.3.0
+	apiVersion         = 1.4.363
+vk_ext: VK_KHR_acceleration_structure VK_KHR_cooperative_matrix VK_KHR_ray_query 
+render.light api=None renderer=None version= us_per_submit_median=177.7175
+render.light api=gl renderer=NV134 version=4.3 (Core Profile) Mesa 26.3.0-devel (git-d1c183b2c3) us_per_submit_median=234.7418
+gpubench vk rc=0 gl rc=0
+rt.rays {}
+gpubench rt.rays rc=0
+new gpu fault lines: 0
+### speakers (silent status only)
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+sgv2.voicing.j473
+### mics (numeric RMS only, wav deleted)
+81	alsa_input.platform-sound.HiFi__Headset__source	PipeWire	s32le 1ch 48000Hz	SUSPENDED
+default_source=alsa_input.platform-sound.HiFi__Headset__source internal_source=
+### camera (frame stats only, raw deleted)
+node=none
+### wifi + bluetooth
+iface=wld0
+3 packets transmitted, 0 received, 100% packet loss, time 2074ms
+
+	Name: m2-mm
+	Powered: yes
+	Discovering: no
+bt devices seen in 8 s scan: 23
+### input + touchid
+Device:                  Apple SMC power/lid events	Capabilities:            keyboard 
+Device:                  Mac mini J473 Headphone Jack	Capabilities:            keyboard 
+Impossible to get devices: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+### sep
+[   11.160760] apple_sep 25e400000.sep: bringup: the device tree describes no fingerprint sensor; /dev/sep-bio is not published
+[   11.161287] apple_sep 25e400000.sep: ready in 3115 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[   11.648281] apple_sep 25e400000.sep: hwrng: registered after ready-phase survey (attempt 1)
+[   12.328450] apple_sep 25e400000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+hwrng current=apple-sep available=apple-sep none
+hwrng read=64 bytes, distinct byte values in 4 KiB=257
+Joined session keyring: 886476871
+trusted key add: 1067649184
+sealed blob bytes=226
+trusted source=
+### smc + battery + magsafe + usb-pd
+macsmc_hwmon: Rail IR4l=25; Rail IR5b=23; Rail IR8b=35; Rail IRcl=64; AC Input Current=1780; P-cluster IP0b=151; E-cluster IPbb=22; GPU IP1b=64; PMU IP2b=300; PMU IP4b=38; PMU IP7b=19; PMU IP7l=10; PMU IP9b=24; Fan=1703; AC Input Voltage=12164; PMU VP9l=1799; PMU VPdb=1249;
+macsmc_soc_die: 
+fans: 1700 0 
+ac_online=
+N: Name="Apple SMC power/lid events"
+rtc0=macsmc-rtc macsmc-rtc wakealarm=
+rtc1=apple-pmu-rtc 23d714000.spmi:pmic@e:rtc wakealarm=yes
+port0 dev=0-0038 label=USB-C Back-left online=0  dr=host [device] pr=[source] sink opmode=usb_power_delivery partner=yes
+port1 dev=0-003f label=USB-C Back-right online=1  dr=[host] device pr=source [sink] opmode=usb_power_delivery partner=yes
+### cpu-info + cpufreq + cpuidle + perf-pmu + sme + mte
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Model name:                              Blizzard-M2
+BIOS Model name:                         Apple M2 T8112 CPU @ 3.5GHz
+CPU(s) scaling MHz:                      72%
+CPU max MHz:                             2424.0000
+CPU min MHz:                             600.0000
+Model name:                              Avalanche-M2
+BIOS Model name:                         Apple M2 T8112 CPU @ 3.5GHz
+CPU(s) scaling MHz:                      37%
+CPU max MHz:                             3204.0000
+CPU min MHz:                             660.0000
+policy0 cpus=0 1 2 3 max=2424000 min=600000 gov=schedutil
+policy4 cpus=4 5 6 7 max=3204000 min=660000 gov=schedutil
+cpufreq policy0 cpu0 idle=912000 busy=2424000 max=2424000 after=1752000
+cpufreq policy4 cpu4 idle=660000 busy=3204000 max=3204000 after=660000
+cpuidle driver=apple_idle governor=menu
+cpu0 WFI:+393x/0.6% CPU PD:+1306x/98.1%
+cpu1 WFI:+148x/0.4% CPU PD:+1117x/91.2%
+cpu2 WFI:+255x/0.5% CPU PD:+958x/98.1%
+cpu3 WFI:+115x/0.3% CPU PD:+833x/99.9%
+cpu4 WFI:+11x/0.0% CPU PD:+622x/100.3%
+cpu5 WFI:+18x/0.0% CPU PD:+173x/101.5%
+cpu6 WFI:+51x/0.2% CPU PD:+51x/101.5%
+cpu7 WFI:+39x/0.2% CPU PD:+103x/99.7%
+pmu_devices: apple_avalanche_pmu apple_blizzard_pmu breakpoint kprobe software tracepoint uprobe 
+pmu cpu0: cycles=1215187450 instructions=4100474962
+pmu cpu4: cycles=1587951875 instructions=9148294810
+cpu_ext: 
+### reboot + nvram + nvme
+  -2 bf658b21eb02476ab1cdce6376519bdf Mon 2026-12-07 09:55:18 UTC Mon 2026-12-07 12:48:37 UTC
+  -1 308f3e27601c4b4c98a21cd61f8c54ea Mon 2026-12-07 12:48:53 UTC Mon 2026-12-07 12:49:59 UTC
+   0 c9c7310a5e954197bed89538490d2727 Mon 2026-12-07 12:50:17 UTC Mon 2026-12-07 12:57:33 UTC
+2026-12-07T12:49:59+00:00 m2-mm systemd-shutdown[1]: Watchdog running with a hardware timeout of 1min.
+2026-12-07T12:49:59+00:00 m2-mm systemd-shutdown[1]: Syncing filesystems and block devices.
+2026-12-07T12:49:59+00:00 m2-mm systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+prev_boot_kernel: Linux version 7.3.0-b6c1f647b105-47702713331.1-aurora-edge
+watchdog0 identity=Apple SoC Watchdog timeout=60 state=active
+mtd: dev:    size   erasesize  name;mtd0: 00004000 00004000 "aura_stage1.log";mtd1: 00004000 00004000 "aura_stage2.log";mtd2: 00060000 00004000 "adt";mtd3: 00100000 00001000 "nvram";mtd4: 00700000 00001000 "firmware";
+asahi-nvram read: 36 variables
+nvme0n1 APPLE SSD AP0256Z 233.8G nvme
+discard_max_bytes=2199023255040
+256 MiB fsync write 1191 MB/s, cold read 1269 MB/s, sha MATCH
+/: 55.2 GiB (59289194496 bytes) trimmed
+### video + av1 + video-enc + jpeg + prores + scaler
+video10=apple-jpeg video11=apple-jpeg-dec video12=apple-jpeg video13=apple-jpeg-dec video14=apple-ave video15=apple-prores video16=apple-prores-decode video17=apple-scaler video18=avd 
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+vp9: rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+av1: no v4l2slav1dec
+enc h264 rc=0 bytes=669595 h264,640,360,60 psnr=average:21.526749
+enc h265 rc=0 bytes=790030 hevc,640,360,N/A psnr=
+jpeg enc rc=0 mjpeg,640,360 psnr=
+prores dec=/dev/video16 enc=/dev/video15
+scaler 640x360->320x180 rc=0 bytes=5184000 expect=5184000 psnr=average:35.773743
+### usb + usb-a + ethernet + wol + cec + sdcard + sensors-aop + kbd-backlight + nfc
+Bus 001 Device 002: ID 2109:2817 VIA Labs, Inc. USB2.0 Hub             
+Bus 002 Device 002: ID 2109:0817 VIA Labs, Inc. USB3.0 Hub             
+Bus 002 Device 003: ID 090c:1000 Silicon Motion, Inc. - Taiwan (formerly Feiya Technology Corp.) Flash Drive
+Bus 003 Device 002: ID 1d5c:5801 Fresco Logic USB2.0 Hub
+Bus 003 Device 003: ID 8086:1234 Intel Corp. Prototype Reader/Writer
+Bus 004 Device 002: ID 8087:5787 Intel Corp. USB3 HUB
+tb 0-0 name=Apple Inc. iOS gen=4 rx=x
+tb 0-1 name=Linux mbp gen= rx=20.0 Gb/sx2
+tb 1-0 name=Apple Inc. iOS gen=4 rx=x
+tb 1-1 name=Intel TBT5 gen=4 rx=20.0 Gb/sx2
+end0             UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wld0             DOWN           XX:XX:XX:XX:XX:XX <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+thunderbolt0     UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+end0:  Speed: 1000Mb/s; Duplex: Full; Supports Wake-on: g; Wake-on: g; Link detected: yes;
+nfc_sysfs: 
+### crypto-aes
+cbc(aes) key=128 8MiB: cbc-aes-apple-sio ct=6618f5183c84 vs cbc-aes-ce ct=6618f5183c84 BIT-EXACT; decrypt=OK
+cbc(aes) key=256 8MiB: cbc-aes-apple-sio ct=40cc85ef94f1 vs cbc-aes-ce ct=40cc85ef94f1 BIT-EXACT; decrypt=OK
+ctr(aes) key=128 8MiB: ctr-aes-apple-sio ct=0f31fabd91b5 vs ctr-aes-ce ct=0f31fabd91b5 BIT-EXACT; decrypt=OK
+ctr(aes) key=256 8MiB: ctr-aes-apple-sio ct=e9132cbc450a vs ctr-aes-ce ct=e9132cbc450a BIT-EXACT; decrypt=OK
+### bench-cpu
+ac_online=1 bat=100% gb=/var/lib/aurora-test/m2gpu-desktop/kits/gb/Geekbench-6.7.1-LinuxARMPreview/geekbench6
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Single-Core
+Multi-Core
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/cpu/19569390
+gb6-cpu rc=0
+### new_dmesg_warnings
+selinux=Enforcing failed=0 next=next_entry=
+HV_NIGHT_SWEEP_DONE
+[j473] main sweep rc=0
+### ane_inference
+total 0
+crw-rw----+ 1 root accel 261, 0 Dec  7 12:50 accel0
+sections built: buffer IDs {'input0': 5, 'input1': 6, 'output0': 4}, BAR refs [(4, 5), (5, 4), (6, 6)], tasks 1
+device /dev/accel/accel0, H14
+loaded in 10.1 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 1, 2]
+case 0 run 0: 512/512 exact, max 0 ulp
+case 0 run 49: 512/512 exact, max 0 ulp
+host latency over 50 runs: p50 98.1 us, p90 115.0 us, p99 205.9 us, mean 104.7 us
+PASS
+add rc=0
+sections built: buffer IDs {'input0': 5, 'input1': 6, 'output0': 4}, BAR refs [(4, 5), (5, 4), (6, 6)], tasks 1
+device /dev/accel/accel0, H14
+loaded in 0.4 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 1, 2]
+case 0 run 0: 477/512 exact, max 0 ulp
+case 0 run 49: 477/512 exact, max 0 ulp
+host latency over 50 runs: p50 107.5 us, p90 161.5 us, p99 190.7 us, mean 112.2 us
+PASS
+mul rc=0
+sections built: buffer IDs {'input0': 5, 'output0': 4}, BAR refs [(4, 5), (5, 4)], tasks 1
+device /dev/accel/accel0, H14
+loaded in 0.4 ms: 2 surfaces, sizes [32768, 32768], directions [1, 2]
+case 0 run 0: 512/512 exact, max 0 ulp
+case 0 run 49: 512/512 exact, max 0 ulp
+host latency over 50 runs: p50 93.7 us, p90 106.6 us, p99 174.2 us, mean 98.2 us
+PASS
+relu rc=0
+### j473_hdmi_display_audio
+HDMI status=connected enabled=enabled mode=
+Playing raw data 'stdin' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+Plug PCM: Hardware PCM card 8 'Apple HDMI' device 0 subdevice 0
+Its setup is:
+  stream       : PLAYBACK
+  access       : RW_INTERLEAVED
+  format       : S16_LE
+  subformat    : STD
+  channels     : 2
+  rate         : 48000
+  exact rate   : 48000 (48000/1)
+  msbits       : 16
+  buffer_size  : 24000
+  period_size  : 6000
+  period_time  : 125000
+  tstamp_mode  : ENABLE
+  tstamp_type  : MONOTONIC
+  period_step  : 1
+  avail_min    : 6000
+  period_event : 0
+  start_threshold  : 24000
+  stop_threshold   : 24000
+  silence_threshold: 0
+  silence_size : 0
+  boundary     : 6755399441055744000
+  appl_ptr     : 0
+  hw_ptr       : 0
+hdmi_aplay_rc=0

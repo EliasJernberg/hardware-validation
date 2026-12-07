@@ -1,0 +1,239 @@
+HOST Apple MacBook Pro (16-inch, M1 Pro, 2021) compat=apple,j316sapple,t6000apple,arm-platform kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge stage2=1.0.0b19 osfw=13.5 sysfw=27.2 boot=f4c812f3-4470-4045-9b31-2f657e1b9877 date=2026-12-07T12:57:01Z user=ryan
+### boot
+system=running failed_units=0 session=1 type=wayland state=active default_kernel=/boot/vmlinuz-7.3.0-55.fc45.aurora.aarch64 next_entry=empty selinux=Enforcing
+### stub-272
+os-fw-version=13.5 system-fw-version=27.2 stage2=1.0.0b19
+### display + notch + refresh
+card1-DP-1 status=disconnected enabled=disabled modes=
+card1-DP-2 status=disconnected enabled=disabled modes=
+card1-DP-3 status=disconnected enabled=disabled modes=
+card1-eDP-1 status=disconnected enabled=disabled modes=
+card1-HDMI-A-1 status=disconnected enabled=disabled modes=
+chosen show-notch=present
+/proc/device-tree/soc/dcp@38bc00000 notch-height=00000010
+/proc/device-tree/soc/dcp@38bc00000 notch-height=00000010
+Logical monitors:
+### ext-display + display-audio
+ 0 [AppleJ316HPAI  ]: aop_audio - MacBook Pro J316 HPAI
+                      MacBook Pro J316 High-Power Audio Interface
+ 1 [AppleJ316      ]: macaudio - MacBook Pro J316
+                      MacBook Pro J316
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+ 9 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+### gpu + gpu-rt-mesh + gpu-neural
+	apiVersion         = 1.4.363
+	deviceName         = Apple M1 Pro (G13S C0)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-932669a560), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+	apiVersion         = 1.4.363
+vk_ext: VK_EXT_mesh_shader VK_KHR_acceleration_structure VK_KHR_cooperative_matrix VK_KHR_ray_query VK_KHR_ray_tracing_pipeline VK_NV_cooperative_matrix2 
+render.light api=None renderer=None version= us_per_submit_median=230.021
+render.light api=gl renderer=Apple M1 Pro (G13S C0) version=4.6 (Core Profile) Mesa 26.3.0-devel (git-932669a560) us_per_submit_median=219.4587
+gpubench vk rc=0 gl rc=0
+rt.rays {'us_per_submit': 2272.8, 'mrays_s': 115.3, 'latency_us': 2235.7, 'record_cpu_us': 8.167, 'submit_cpu_us': 56.46, 'gpu_us': 1970.83, 'gpu_gap_us': 277.4, 'us_per_submit_timed': 2287.64, 'mrays_s_gpu': 133}
+gpubench rt.rays rc=0
+new gpu fault lines: 0
+### speakers (silent status only)
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+### mics (numeric RMS only, wav deleted)
+default_source= internal_source=
+### camera (frame stats only, raw deleted)
+node=/dev/video0
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1080x1920
+		Size: Discrete 1152x1152
+		Size: Discrete 1280x720
+		Size: Discrete 1280x960
+		Size: Discrete 1328x1328
+		Size: Discrete 1328x1760
+		Size: Discrete 1760x1328
+v4l2 capture rc=0 bytes=62208000 distinct_bytes=18
+gst capture rc=0 bytes=70963200 distinct_bytes=8
+### wifi + bluetooth
+iface=wld0
+Connected to XX:XX:XX:XX:XX:XX (on wld0)
+	SSID: [masked]
+	freq: 5745.0
+	signal: -66 dBm
+	rx bitrate: 270.0 MBit/s
+	tx bitrate: 400.0 MBit/s
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 1.892/2.293/2.511/0.284 ms
+	Name: RyanMBP-Fedora
+	Powered: yes
+	Discovering: no
+bt devices seen in 8 s scan: 26
+### input + touchid
+Device:                  Apple SMC power/lid events	Capabilities:            keyboard switch
+Device:                  Apple SPI Keyboard	Capabilities:            keyboard 
+Device:                  Apple SPI Trackpad	Capabilities:            pointer gesture
+Device:                  Apple SPI Trackpad Force Click	Capabilities:            keyboard 
+Device:                  MacBook Pro J316 Headphone Jack	Capabilities:            keyboard 
+Device:                  cs42l84-remote-gestures	Capabilities:            keyboard 
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+--- touchid-lid-disable ---
+23:57:21 before: fprintd GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+23:57:23 emulated SW_LID device created (open)
+23:57:23 open: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+23:57:23 lid CLOSED (SW_LID=1)
+23:57:24 closed +1.0s: GetDevices = (@ao [],)
+23:57:27 closed +4.0s: GetDevices = (@ao [],)
+23:57:27 lid OPENED (SW_LID=0)
+23:57:28 opened +1.0s: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+23:57:28 emulated device destroyed
+23:57:30 after: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+### sep
+[   12.565302] apple_sep 396400000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+[   12.565331] apple_sep 396400000.sep: sbio: lock state of user 1000 is 0x0208 (lockout clear: unlock-token)
+[   12.565460] apple_sep 396400000.sep: scrd: cold-match credential established true (2 live)
+[   12.613829] apple_sep 396400000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+hwrng current=apple-sep available=apple-sep none
+hwrng read=64 bytes, distinct byte values in 4 KiB=257
+Joined session keyring: 906911110
+trusted key add: 319983244
+sealed blob bytes=226
+trusted source=
+### smc + battery + magsafe + usb-pd
+macsmc_battery: temp=25300; 
+macsmc_ac: 
+macsmc_hwmon: PMU IP6b=0; PMU IP7b=0; PMU IP8b=0; PMU IP9b=56; PMU IPab=0; Rail IR0b=0; Rail IR0l=20; Rail IR0s=1; Rail IR1b=338; Rail IR3b=282; AC Input Current=1513; Rail IR4b=0; Rail IR5b=452; Rail IR6b=0; Rail IR8b=0; Rail IRab=387; PMU IPMC=113; PMU IPSC=299; PMU IPBR=
+fans: 0 0 
+ac_online=1
+N: Name="Apple SMC power/lid events"
+rtc0=macsmc-rtc macsmc-rtc wakealarm=
+rtc1=apple-pmu-rtc 2920a1300.spmi:pmic@f:rtc wakealarm=yes
+bat status=Charging
+bat capacity=100
+bat cycle_count=116
+bat voltage_now=12833000
+bat current_now=306000
+bat energy_full=86890800
+bat energy_full_design=99111600
+bat charge_control_end_threshold=100
+bat charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+limit write: set 80 -> read 80, restored 100
+port0 dev=5-0038 label=USB-C Left Back online=1  dr=host [device] pr=source [sink] opmode=usb_power_delivery partner=yes
+port1 dev=5-003f label=USB-C Left Front online=0  dr=host [device] pr=source [sink] opmode=default partner=no
+port2 dev=5-003b label=USB-C Right online=0  dr=host [device] pr=source [sink] opmode=default partner=no
+port3 dev=5-003a label=? online=0  dr=[device] pr=[sink] opmode=default partner=no
+### cpu-info + cpufreq + cpuidle + perf-pmu + sme + mte
+/var/lib/aurora-test/hv-night/hv-night-sweep.sh: line 218: /sys/devices/platform/soc/39b040000.i2c/i2c-5/5-003a/of_node/connector/label: No such file or directory
+CPU(s):                                  10
+On-line CPU(s) list:                     0-9
+Model name:                              Icestorm-M1-Pro
+BIOS Model name:                         Apple M1 Pro T6000 CPU @ 3.2GHz
+CPU(s) scaling MHz:                      83%
+CPU max MHz:                             2064.0000
+CPU min MHz:                             600.0000
+Model name:                              Firestorm-M1-Pro
+BIOS Model name:                         Apple M1 Pro T6000 CPU @ 3.2GHz
+CPU(s) scaling MHz:                      40%
+CPU max MHz:                             3228.0000
+CPU min MHz:                             600.0000
+policy0 cpus=0 1 max=2064000 min=600000 gov=schedutil
+policy2 cpus=2 3 4 5 max=3228000 min=600000 gov=schedutil
+policy6 cpus=6 7 8 9 max=3228000 min=600000 gov=schedutil
+cpufreq policy0 cpu0 idle=600000 busy=2064000 max=2064000 after=600000
+cpufreq policy2 cpu2 idle=1056000 busy=3228000 max=3228000 after=1056000
+cpufreq policy6 cpu6 idle=600000 busy=3228000 max=3228000 after=600000
+cpuidle driver=apple_idle governor=menu
+cpu0 WFI:+49x/0.1% CPU PD:+1146x/94.7%
+cpu1 WFI:+5x/0.0% CPU PD:+387x/99.3%
+cpu2 WFI:+0x/0.0% CPU PD:+111x/99.3%
+cpu3 WFI:+0x/0.0% CPU PD:+96x/99.0%
+cpu4 WFI:+19x/0.0% CPU PD:+313x/98.4%
+cpu5 WFI:+0x/0.0% CPU PD:+75x/99.3%
+cpu6 WFI:+0x/0.0% CPU PD:+71x/99.3%
+cpu7 WFI:+0x/0.0% CPU PD:+76x/99.3%
+cpu8 WFI:+0x/0.0% CPU PD:+79x/99.3%
+cpu9 WFI:+0x/0.0% CPU PD:+78x/99.9%
+pmu_devices: apple_firestorm_pmu apple_icestorm_pmu breakpoint kprobe software tracepoint uprobe 
+pmu cpu0: cycles=1035879765 instructions=2413051263
+pmu cpu2: cycles=1615629642 instructions=5112990517
+pmu cpu6: cycles=1579476805 instructions=5015447479
+cpu_ext: 
+### power-profiles
+start_profile=balanced tuned-ppd=active aurora-power-budget=active
+PROFILE balanced: ppd=balanced platform=
+  policy0 cpu0 cur=2064000 smax=2064000 hwmax=2064000
+  policy2 cpu2 cur=3228000 smax=3228000 hwmax=3228000
+  policy6 cpu6 cur=3228000 smax=3228000 hwmax=3228000
+PROFILE power-saver: ppd=power-saver platform=
+  policy0 cpu0 cur=2064000 smax=2064000 hwmax=2064000
+  policy2 cpu2 cur=1980000 smax=1980000 hwmax=3228000
+  policy6 cpu6 cur=1980000 smax=1980000 hwmax=3228000
+PROFILE performance: ppd=performance platform=
+  policy0 cpu0 cur=2064000 smax=2064000 hwmax=2064000
+  policy2 cpu2 cur=3228000 smax=3228000 hwmax=3228000
+  policy6 cpu6 cur=3228000 smax=3228000 hwmax=3228000
+PROFILE balanced: ppd=balanced platform=
+  policy0 cpu0 cur=2064000 smax=2064000 hwmax=2064000
+  policy2 cpu2 cur=3228000 smax=3228000 hwmax=3228000
+  policy6 cpu6 cur=3228000 smax=3228000 hwmax=3228000
+restored_profile=balanced
+### reboot + nvram + nvme
+  -2 98c8fd5736314441b4fd90102518bd6b Mon 2026-12-07 22:27:10 AEDT Mon 2026-12-07 22:27:39 AEDT
+  -1 9d463c77bc9b462dbd8b088a3c3b91a3 Mon 2026-12-07 22:28:05 AEDT Mon 2026-12-07 23:10:39 AEDT
+   0 f4c812f3447040459b312f657e1b9877 Mon 2026-12-07 23:16:52 AEDT Mon 2026-12-07 23:58:37 AEDT
+2026-12-07T23:10:39+11:00 RyanMBP-Fedora systemd-shutdown[1]: Watchdog running with a hardware timeout of 1min.
+2026-12-07T23:10:39+11:00 RyanMBP-Fedora systemd-shutdown[1]: Syncing filesystems and block devices.
+2026-12-07T23:10:39+11:00 RyanMBP-Fedora systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+prev_boot_kernel: Linux version 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+watchdog0 identity=Apple SoC Watchdog timeout=60 state=active
+mtd: dev:    size   erasesize  name;mtd0: 00004000 00004000 "aura_stage1.log";mtd1: 00004000 00004000 "aura_stage2.log";mtd2: 00070000 00004000 "adt";mtd3: 00100000 00001000 "nvram";mtd4: 00700000 00001000 "firmware";
+asahi-nvram read: 39 variables
+nvme0n1 APPLE SSD AP1024R 931.8G nvme
+discard_max_bytes=2199023255040
+256 MiB fsync write 1663 MB/s, cold read 1421 MB/s, sha MATCH
+/: 44.3 GiB (47567695872 bytes) trimmed
+### video + av1 + video-enc + jpeg + prores + scaler
+video0=apple-isp video10=apple-prores video11=apple-prores-decode video12=avd video13=apple-jpeg video14=apple-jpeg-dec video15=apple-ave video16=apple-scaler video17=apple-jpeg video18=apple-jpeg-dec 
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+vp9: rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+av1: no v4l2slav1dec
+enc h264 rc=0 bytes=216452 h264,640,360,60 psnr=average:21.558969
+enc h265 rc=0 bytes=243463 hevc,640,360,N/A psnr=
+jpeg enc rc=0 mjpeg,640,360 psnr=
+prores dec=/dev/video11 enc=/dev/video10
+prores HW decode rc=0 bytes=471040 psnr=average:64.021787
+prores HW encode bytes=0 icpf_at=-1
+scaler 640x360->320x180 rc=0 bytes=5184000 expect=5184000 psnr=average:35.773743
+### usb + usb-a + ethernet + wol + cec + sdcard + sensors-aop + kbd-backlight + nfc
+wld0             UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-4620c22064b4  DOWN           XX:XX:XX:XX:XX:XX <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+iio aop-sensors-als-temp: in_temp_input=22750 in_temp_sampling_frequency=1 
+iio aop-sensors-las: in_angl_raw=99 in_angl_raw=99 
+iio aop-sensors-accel: in_accel_x_raw=590 in_accel_y_raw=-172 in_accel_z_raw=-65590 
+iio aop-sensors-devmotion6: in_rot_quaternion_raw=1073731968 1202277 4440158 -4971  
+iio aop-sensors-gyro: in_anglvel_x_raw=24000 in_anglvel_y_raw=8000 in_anglvel_z_raw=28000 in_anglvel_x_raw=24000 in_anglvel_y_raw=8000 in_anglvel_z_raw=28000 
+iio aop-sensors-als: in_illuminance_input=0.000000 
+kbd_backlight kbd_backlight max=255 set_max=255 set_0=0 final=0
+nfc_sysfs: /sys/bus/spmi/drivers/apple-stockholm 
+[    5.650916] apple-stockholm 5-0c: NCI 1.0 controller, manufacturer 0x04, firmware ba0102b2, 5 RF interfaces; parked off
+### crypto-aes
+cbc(aes) key=128 8MiB: cbc-aes-apple-sio ct=18372bbca399 vs cbc-aes-ce ct=18372bbca399 BIT-EXACT; decrypt=OK
+cbc(aes) key=256 8MiB: cbc-aes-apple-sio ct=61225f0a50df vs cbc-aes-ce ct=61225f0a50df BIT-EXACT; decrypt=OK
+ctr(aes) key=128 8MiB: ctr-aes-apple-sio ct=188ade9e11b6 vs ctr-aes-ce ct=188ade9e11b6 BIT-EXACT; decrypt=OK
+ctr(aes) key=256 8MiB: ctr-aes-apple-sio ct=682e2119d9a4 vs ctr-aes-ce ct=682e2119d9a4 BIT-EXACT; decrypt=OK
+### bench-cpu
+ac_online=1 bat=100% gb=/var/lib/aurora-test/m2bm/Geekbench-6.7.1-LinuxARMPreview/geekbench6
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+Geekbench Browser.
+Single-Core
+Multi-Core
+Uploading results to the Geekbench Browser. This could take a minute or two 
+  https://browser.geekbench.com/v6/cpu/19569395
+gb6-cpu rc=0
+### new_dmesg_warnings
+selinux=Enforcing failed=0 next=next_entry=
+HV_NIGHT_SWEEP_DONE
+[j316s] main sweep rc=0
