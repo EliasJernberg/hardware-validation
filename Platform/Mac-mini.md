@@ -51,7 +51,7 @@
 | Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | ⬜ |
 | USB-C data, USB4/Thunderbolt | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-main-53df7981-100pct.log) | ⬜ | ⬜ | ⬜ |
 | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-usb4-pcie-egpu-ro.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/4769#issuecomment-7468279222) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/668#issuecomment-7484618801) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Thunderbolt 5 (80 Gb/s, 120 Gb/s Bandwidth Boost) | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ➖ |
 | USB-A ports | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | ➖ | ➖ | ➖ | ➖ |
