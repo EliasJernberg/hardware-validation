@@ -88,17 +88,14 @@ features:
     state: working
   capture-privacy-overlay:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7494047061
-    issue: https://github.com/aurora-silicon/linux/pull/5014
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7498166185
     kernel: f5f6446c0265
-    note: 'Exact Fedora #684 aurora7 RPMs passed all eight camera, HQAI and raw mic
-      states in shown and cropped fullscreen scanout. The microphone-only provisioner
-      from #362 ran in a reversible runtime overlay and stock audio was restored.
-      Distro delivery of that provisioner, physical alignment and the matched K114s
-      kernel trial remain open.'
-    state: partial
+    note: Exact F44 d8df33464df5 aurora7 RPMs passed shown fullscreen camera and raw
+      capture combinations. Previous same-version packages restored. Linked receipt
+      includes earlier provisioned HQAI test. Physical aperture alignment remains
+      open.
+    state: working
   center-stage:
     aura: 1.0.0b19
     by: CAMLED-ALL
