@@ -483,6 +483,17 @@ features:
     note: 'Samsung 64 GB SDXC hot-plug, SDR104 205 MHz: 86-98 MB/s read, 24 MB/s write,
       256 MiB write/readback sha match, no errors'
     state: working
+  secure-boot:
+    aura: 1.0.0b19
+    by: MAC-K114S
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-secure-boot-default.log
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: f5f6446c
+    note: 'Default install: UEFI Secure Boot disabled (setup mode), lockdown none,
+      kexec allowed, module sig not enforced. Enforce chain (aura#710, merged 12-07)
+      not yet trialled on T6050; routed to SECBOOT-SHIP.'
+    state: broken
   sensors-aop:
     aura: 1.0.0b19
     by: MAC-K114S
