@@ -82,13 +82,13 @@ features:
       direct V4L2 notifications over 90 discarded frames. Saved EDGE restored.'
     state: working
   capture-privacy-overlay:
-    aura: 1.0.0b19
-    by: RyanTheTide
+    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7486639615
-    kernel: f5f6446c0265
-    note: Fedora 45 a1f4ae577b05 installed; all eight capture states in full eDP and
-      green camera bar in cropped eDP
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7496936937
+    kernel: 4be7398fc7bf0affb8fbdedde57630bde4c4ff89
+    note: Fedora 45 aurora6. All eight capture states passed in shown and cropped
+      fullscreen with the local 368×63 aperture DTB. Saved boot restored. Optical
+      fit unmeasured.
     state: working
   center-stage:
     by: CAMLED-ALL
