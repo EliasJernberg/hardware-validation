@@ -259,10 +259,16 @@ features:
       blocked. Connected wire exchange remains unverified.'
     state: partial
   hdmi-hfr:
-    by: RyanTheTide
-    date: '2026-12-05'
-    note: needs an HDMI 2.1 48 Gbps monitor (8K60 / 4K240) on the HDMI port
-    state: untested
+    aura: 1.0.0b19
+    by: MAC-K114S
+    date: '2026-12-08'
+    evidence: evidence/k114s/20261208-hdmi-hfr-4k120.log
+    issue: https://github.com/aurora-silicon/linux/issues/4703
+    kernel: f5f6446c0265
+    note: 'Samsung S90F on the fixed HDMI port: 3840x2160 at 100 and 120 Hz (+vrr)
+      modeset OK (CRTC 1188 MHz, DCP set_digital_out_mode finished, 0 warnings). Sink
+      VRR state not checked; 8K60/4K240 not tested (needs a 48 Gbps sink).'
+    state: partial
   hdmi-out:
     aura: 1.0.0b19
     by: MAC-K114S
