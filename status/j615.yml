@@ -65,13 +65,14 @@ features:
     note: EDGE cut c12070705-5afe919c
     state: working
   cam-privacy-led:
-    by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-camera-led.log
-    kernel: 7.3.0-mrp4289
-    note: 'LED on while the ISP streams, off after (Ryan hands-on). 12-05 BOARD-SYNC:
-      receipt predates nightly 1675a623; a re-test needs eyes on the LED during a
-      capture'
+    aura: fd476e29
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/1f88ff9/evidence/j615/20261207-camled-edge-b6c1f647.log
+    kernel: b6c1f647b105
+    note: 'Physical LED on while streaming seen by Ryan 12-04. EDGE b6c1f647 one-shot
+      (12-07 11:00 slot): software indicator on DCP surface 3 lit before the first
+      frame in 4/4 panel-on streams (977-992 ms vs 1154-1170 ms), off after every
+      stream; panel-off start lit 267 ms after wake.'
     state: working
   camera:
     aura: 1.0.0b19

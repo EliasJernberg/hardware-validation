@@ -78,15 +78,16 @@ features:
     note: EDGE cut c12070705-5afe919c
     state: working
   cam-privacy-led:
-    aura: dev-2cac96b1d4d7
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/760e6dd50de7c86aadc986057b64a47def154844/evidence/j413/20261206-mac-j413-camera-indicator-4668.log
+    aura: fd476e29
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/1f88ff9/evidence/j413/20261207-camled-edge-b6c1f647.log
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: 76e60a8cca04
-    note: 'In released Edge aurora-edge-20261206-0900 (contains #4668): the J413 trial
-      boot ran the camera hook with the indicator wired and 0 ''not presented/withdrawn''
-      warnings. Plane on during capture, off before/after under GNOME + sway (exact-head
-      DTB rows). Remaining: a physical look at the panel.'
+    kernel: b6c1f647b105
+    note: 'EDGE b6c1f647 one-shot (12-07 11:00 slot): software indicator on DCP surface
+      3 lit before the first frame in 4/4 panel-on streams (first lit 1034-1044 ms,
+      first frame 1217-1223 ms), off after every stream; a stream started with the
+      panel off lights it 316 ms after the panel wakes. Physical LED not yet witnessed
+      (Macs covered).'
     state: partial
   camera:
     aura: dev-be655e8e3eb9

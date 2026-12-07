@@ -72,18 +72,16 @@ features:
     note: EDGE cut c12070705-5afe919c
     state: working
   cam-privacy-led:
-    aura: dev-faaeed17ca24
-    by: CAMLED-ALL
+    aura: fd476e29
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/defa5c0/evidence/j713/20261207-camled-edge-5b572f4c.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/1f88ff9/evidence/j713/20261207-camled-edge-b6c1f647.log
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: 5b572f4c6a52
-    note: 'Released EDGE aurora-edge-20261206-1200 (one-shot): T8132 wiring (b694707a)
-      puts the indicator on DCP surface 3; lit 272-543 ms after stream start, before
-      the first frame, in 4/4 panel-on streams; off after every stream; a stream started
-      with the panel off lights it 290 ms after the panel wakes. Saved default f5f6446c
-      predates the wiring (needs the EDGE promotion). Physical LED not yet witnessed
-      (covered at night).'
+    kernel: b6c1f647b105
+    note: 'EDGE b6c1f647 one-shot (12-07 11:00 slot) and linux#4704 head rows: software
+      indicator on DCP surface 3 lit 271-539 ms after stream start, before the first
+      frame (502-775 ms), in 4/4 panel-on streams; off after every stream; panel-off
+      start lit 294 ms after wake. Saved default f5f6446c predates the wiring (needs
+      promotion). Physical LED not yet witnessed (Macs covered).'
     state: partial
   camera:
     aura: 1.0.0b19
