@@ -1,0 +1,276 @@
+# J615 exact-head T8122 ISP-ANE MLVNR row (linux#5046, head 43690201fff9791ce062ae0752a07840fb3b98bf)
+# Cloud build: https://github.com/aurora-silicon/cloud-build/actions/runs/47876299835
+# Own DTB: t8122-j615.dtb sha256=610c7de88c56618819d9338e74d1f92bfe125352e64b8268295b9f927476bd5f
+
+=== PHASE 1 (fallback without ispane-j615.afpp) ===
+KERNEL=7.3.0+
+AURA=1.0.0b19
+CMDLINE=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0+ root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 user4k=on
+SELINUX=Enforcing FAILED=0
+-r--r--r--. 1 root root 4 Dec  7 22:49 /proc/device-tree/soc/isp@2a4000000/apple,ane
+=== Phase 1: detect apple-isp video node ===
+VDEV=/dev/video0
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+FALLBACK_CAPTURE_RC=0
+=== Phase 1 ISP/ANE dmesg ===
+> [   67.273460] apple-isp 2a4000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
+
+=== PHASE 2 (live H15 ANE MLVNR + s2idle + deep sleep) ===
+VDEV=/dev/video0
+FW_SHA=fbdff833b6805c8d5abf4c9f1f9f667d54c89e2ae2111a09d545f70b6ebb8ea7 BYTES=5955200
+=== IRQs before Phase 2 ===
+ 206:          0          0          0          0          0          0          0          0  AIC2                   66060 Level     ane-h16
+=== Capture 3x60 NV12 frames with live H15 ANE MLVNR ===
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< 30.02 fps
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+MLVNR_CAP_1 rc=0 elapsed_ms=3217
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< 30.02 fps
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+MLVNR_CAP_2 rc=0 elapsed_ms=3188
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< 30.02 fps
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+MLVNR_CAP_3 rc=0 elapsed_ms=3190
+=== IRQs after 3x60 captures ===
+ 206:         19         57         35         28         53          1          0         29  AIC2                   66060 Level     ane-h16
+=== dmesg after 3x60 MLVNR captures ===
+> [   73.475119] ane_t6021 310000000.ane: H16 DAPF protect/lock 2 2
+> [   73.475136] ane_t6021 310000000.ane: H16 DAPF record/r4 0 0
+> [   73.475141] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   73.475145] ane_t6021 310000000.ane: H16 DAPF start/end 2a5468000 2a5468003
+> [   73.475151] ane_t6021 310000000.ane: H16 DAPF record/r4 1 0
+> [   73.475154] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   73.475158] ane_t6021 310000000.ane: H16 DAPF start/end 2d0700438 2d070043b
+> [   73.475163] ane_t6021 310000000.ane: H16 DAPF record/r4 2 0
+> [   73.475166] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   73.475169] ane_t6021 310000000.ane: H16 DAPF start/end 2d070c000 2d070c01b
+> [   73.475174] ane_t6021 310000000.ane: H16 DAPF record/r4 3 0
+> [   73.475177] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   73.475180] ane_t6021 310000000.ane: H16 DAPF start/end 2d072682c 2d072682f
+> [   73.475185] ane_t6021 310000000.ane: H16 DAPF record/r4 4 0
+> [   73.475188] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   73.475191] ane_t6021 310000000.ane: H16 DAPF start/end 292468000 292468003
+> [   73.475194] ane_t6021 310000000.ane: H16 DAPF records matching 5 5
+> [   73.481170] ane_t6021 310000000.ane: H16 READY 8042006 0
+> [   73.481181] ane_t6021 310000000.ane: H16 requests channels/IPC-minus-one 8 c440
+> [   73.481185] ane_t6021 310000000.ane: H16 requests heap/mode f00000 0
+> [   73.482905] ane_t6021 310000000.ane: H16 table validated 100003d0000 8
+> [   73.483980] ane_t6021 310000000.ane: H16 scratch 3 cleared 0 0
+> [   73.483995] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 10000 tag 004c4f47 DVA 10001300000
+> [   73.484466] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 4000 tag 43434d44 DVA 10001310000
+> [   73.484789] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 18000 tag 00525043 DVA 10001314000
+> [   73.485924] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes c000 tag 4d495343 DVA 1000132c000
+> [   73.488299] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 28000 tag 44505444 DVA 10001338000
+> [   73.488743] ane_t6021 310000000.ane: H16 startup ack 4 0
+> [   73.488778] ane_t6021 310000000.ane: H16 startup ack 0 0
+> [   73.488879] ane_t6021 310000000.ane: H16 startup ack 3 0
+> [   73.488883] ane_t6021 310000000.ane: H16 CONFIG_GET tick 16e3600 0
+> [   73.488906] ane_t6021 310000000.ane: H16 startup ack 22 0
+> [   73.488910] ane_t6021 310000000.ane: H16 startup SHAREDMALLOC allocations/early polls held 5 0
+> [   73.488915] ane_t6021 310000000.ane: H16 ANE: booted again from the preload on runtime wake
+> [   73.488921] ane_t6021 310000000.ane: H16 ANE: up for a request in 13 ms, 0 programs replayed, 0 restarts
+> [   73.489121] ane_t6021 310000000.ane: H16 peer mcache size 300000 0
+> [   73.490774] ane_t6021 310000000.ane: H16 SHAREDMALLOC bytes 200000 tag 45585050 DVA 10001360000
+> [   73.492165] ane_t6021 310000000.ane: H16 SHAREDMALLOC bytes 200000 tag 45585050 DVA 10001560000
+> [   73.494438] ane_t6021 310000000.ane: H16 SHAREDMALLOC bytes 200000 tag 45585050 DVA 10001760000
+> [   73.494522] ane_t6021 310000000.ane: H16 peer endpoint set 0 300000
+> [   73.494525] ane_t6021 310000000.ane: H16 peer endpoint set: rings 0x10019300000/0x10019304000, networks 0x10019308000/0x5ade80, mcache 0x300000
+> [   73.495707] apple-isp 2a4000000.isp: ANE endpoint set
+> [   75.693742] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001360000
+> [   75.693814] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001560000
+> [   75.693877] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001760000
+> [   75.714571] ane_t6021 310000000.ane: H16 peer endpoint unset 0 0
+> [   75.714651] ane_t6021 310000000.ane: H16 peer endpoint unset
+> [   77.678501] ane_t6021 310000000.ane: H16 peer mcache size 300000 0
+> [   77.680795] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 200000 tag 45585050 DVA 10001360000
+> [   77.682096] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 200000 tag 45585050 DVA 10001560000
+> [   77.684324] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 200000 tag 45585050 DVA 10001760000
+> [   77.684407] ane_t6021 310000000.ane: H16 peer endpoint set 0 300000
+> [   77.684411] ane_t6021 310000000.ane: H16 peer endpoint set: rings 0x10019300000/0x10019304000, networks 0x10019308000/0x5ade80, mcache 0x300000
+> [   77.685745] apple-isp 2a4000000.isp: ANE endpoint set
+> [   79.886759] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001360000
+> [   79.886852] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001560000
+> [   79.886945] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001760000
+> [   79.907700] ane_t6021 310000000.ane: H16 peer endpoint unset 0 0
+> [   79.907764] ane_t6021 310000000.ane: H16 peer endpoint unset
+> [   81.868552] ane_t6021 310000000.ane: H16 peer mcache size 300000 0
+> [   81.870112] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 200000 tag 45585050 DVA 10001360000
+> [   81.871427] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 200000 tag 45585050 DVA 10001560000
+> [   81.873665] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 200000 tag 45585050 DVA 10001760000
+> [   81.873757] ane_t6021 310000000.ane: H16 peer endpoint set 0 300000
+> [   81.873766] ane_t6021 310000000.ane: H16 peer endpoint set: rings 0x10019300000/0x10019304000, networks 0x10019308000/0x5ade80, mcache 0x300000
+> [   81.874962] apple-isp 2a4000000.isp: ANE endpoint set
+> [   84.074734] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001360000
+> [   84.074811] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001560000
+> [   84.074903] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001760000
+> [   84.095563] ane_t6021 310000000.ane: H16 peer endpoint unset 0 0
+> [   84.095638] ane_t6021 310000000.ane: H16 peer endpoint unset
+=== s2idle + post-s2idle MLVNR capture ===
+WAKE_RTC=rtc1
+rtcwake: wakeup from "freeze" using rtc1 at Mon Dec  7 22:50:44 2026
+S2IDLE_RC=0
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< 30.02 fps
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+POST_S2IDLE_CAP_RC=0
+=== deep sleep + post-deep MLVNR capture ===
+rtcwake: wakeup from "mem" using rtc1 at Mon Dec  7 22:51:03 2026
+DEEP_RC=0
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< 30.01 fps
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+POST_DEEP_CAP_RC=0
+=== IRQs after post-deep capture ===
+ 206:         19        117         88         28         64          1         14         41  AIC2                   66060 Level     ane-h16
+=== dmesg after s2idle + deep sleep + post-sleep captures ===
+> [   85.151479] PM: suspend entry (s2idle)
+> [   85.165960] ane_t6021 310000000.ane: H16 ANE: powered down
+> [   85.668140] PM: suspend devices took 0.497 seconds
+> [   85.711724] apple-dcp 28ec00000.dcp: inheriting the bootloader's display mode (1 fixed timing(s))
+> [   85.819749] ane_t6021 310000000.ane: H16 ANE: domains while asleep (genpd): 0: off 2, on 1, 11293 ms; 1: off 2, on 1, 11294 ms; 2: off 2, on 1, 11294 ms; 3: off 2, on 1, 11294 ms; 4: off 2, on 1, 11294 ms
+> [   85.819751] ane_t6021 310000000.ane: H16 ANE: resume ok: parked until the next request
+> [   85.821464] PM: suspend exit
+> [   88.775253] ane_t6021 310000000.ane: H16 DAPF protect/lock 2 2
+> [   88.775270] ane_t6021 310000000.ane: H16 DAPF record/r4 0 0
+> [   88.775275] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   88.775279] ane_t6021 310000000.ane: H16 DAPF start/end 2a5468000 2a5468003
+> [   88.775286] ane_t6021 310000000.ane: H16 DAPF record/r4 1 0
+> [   88.775308] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   88.775312] ane_t6021 310000000.ane: H16 DAPF start/end 2d0700438 2d070043b
+> [   88.775318] ane_t6021 310000000.ane: H16 DAPF record/r4 2 0
+> [   88.775321] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   88.775324] ane_t6021 310000000.ane: H16 DAPF start/end 2d070c000 2d070c01b
+> [   88.775330] ane_t6021 310000000.ane: H16 DAPF record/r4 3 0
+> [   88.775333] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   88.775336] ane_t6021 310000000.ane: H16 DAPF start/end 2d072682c 2d072682f
+> [   88.775341] ane_t6021 310000000.ane: H16 DAPF record/r4 4 0
+> [   88.775344] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   88.775347] ane_t6021 310000000.ane: H16 DAPF start/end 292468000 292468003
+> [   88.775351] ane_t6021 310000000.ane: H16 DAPF records matching 5 5
+> [   88.781323] ane_t6021 310000000.ane: H16 READY 8042006 0
+> [   88.781335] ane_t6021 310000000.ane: H16 requests channels/IPC-minus-one 8 c440
+> [   88.781339] ane_t6021 310000000.ane: H16 requests heap/mode f00000 0
+> [   88.783093] ane_t6021 310000000.ane: H16 table validated 100003d0000 8
+> [   88.784181] ane_t6021 310000000.ane: H16 scratch 3 cleared 0 0
+> [   88.784196] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 10000 tag 004c4f47 DVA 10001300000
+> [   88.784689] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 4000 tag 43434d44 DVA 10001310000
+> [   88.785075] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 18000 tag 00525043 DVA 10001314000
+> [   88.786314] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes c000 tag 4d495343 DVA 1000132c000
+> [   88.788699] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 28000 tag 44505444 DVA 10001338000
+> [   88.789203] ane_t6021 310000000.ane: H16 startup ack 4 0
+> [   88.789238] ane_t6021 310000000.ane: H16 startup ack 0 0
+> [   88.789342] ane_t6021 310000000.ane: H16 startup ack 3 0
+> [   88.789347] ane_t6021 310000000.ane: H16 CONFIG_GET tick 16e3600 0
+> [   88.789377] ane_t6021 310000000.ane: H16 startup ack 22 0
+> [   88.789381] ane_t6021 310000000.ane: H16 startup SHAREDMALLOC allocations/early polls held 8 0
+> [   88.789385] ane_t6021 310000000.ane: H16 ANE: booted again from the preload on runtime wake
+> [   88.789392] ane_t6021 310000000.ane: H16 ANE: up for a request in 14 ms, 0 programs replayed, 0 restarts
+> [   88.789615] ane_t6021 310000000.ane: H16 peer mcache size 300000 0
+> [   88.791197] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 200000 tag 45585050 DVA 10001360000
+> [   88.792507] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 200000 tag 45585050 DVA 10001560000
+> [   88.794742] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 200000 tag 45585050 DVA 10001760000
+> [   88.794828] ane_t6021 310000000.ane: H16 peer endpoint set 0 300000
+> [   88.794837] ane_t6021 310000000.ane: H16 peer endpoint set: rings 0x10019300000/0x10019304000, networks 0x10019308000/0x5ade80, mcache 0x300000
+> [   88.796352] apple-isp 2a4000000.isp: ANE endpoint set
+> [   90.996519] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001360000
+> [   90.996606] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001560000
+> [   90.996696] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001760000
+> [   91.017548] ane_t6021 310000000.ane: H16 peer endpoint unset 0 0
+> [   91.017618] ane_t6021 310000000.ane: H16 peer endpoint unset
+> [   91.049321] PM: suspend entry (deep)
+> [   91.051177] ane_t6021 310000000.ane: H16 ANE: powered down
+> [   91.620254] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14820: set_run_mode_safe: deferring: 4 -> 1
+> [   91.620259] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14735: virtual IOMFBStatus IOMFB::UPPipeDCP_H13P::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode chang
+> [   91.698765] apple-dcp 28ec00000.dcp: RTKit: syslog message: oInterfaceIOAV.cpp:1413: unplug_gated: display HPD removed
+> [   91.708225] apple-dcp 28ec00000.dcp: V27 sleep: internal DCP stop: settle 0@0 stage 0@0 plain-off 0@92 A500-wake 0@92 A489 0@92 A484 0@92 A115 0@92 A500 0@92 drain 0@98 idle 0@99 cpu-idle 0@99 run-off 0@99 disp-off 0@99 darts 0@99 power-off 0@99; result 0
+> [   91.710157] PM: suspend devices took 0.654 seconds
+> [   91.794791] apple-sleep 2d0700000.sleep-controller: 6 coprocessors up and stopped
+> [   91.794791] apple-sleep 2d0700000.sleep-controller: apcie_phy_sw was on at the last step, lowered
+> [   91.802874] apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+> [   91.802880] apple-sleep 2d0700000.sleep-controller: wake source: NUB.SPMI0.SW3
+> [   91.802887] apple-sleep 2d0700000.sleep-controller: PMGR: 2 words on at the commit were off at the wake: 0x458 0xc00
+> [   91.802892] apple-sleep 2d0700000.sleep-controller: AON PMGR: 2 words on at the commit were off at the wake: 0xa0 0xa8
+> [   91.813571] apple-sleep 2d0700000.sleep-controller: 156 of 224 AP pins changed by the sleep, all put back
+> [   91.839654] apple-dcp 28ec00000.dcp: V27 DART cycle: 28d304000.iommu stream 15 off and invalid (TCR 0x206/0x206 TTBR0 0x40004/0x0); not a loss
+> [   91.863138] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:1720: IOMFB: videoClock is zero, defaulting to 174137000
+> [   91.863292] apple-dcp 28ec00000.dcp: V27 wake: firmware back after the sleep: A500-wake 0@1 cyc-settle 0@1 cyc-drain 0@7 cyc-idle 0@7 cpu-idle 0@7 run-off 0@7 disp-off 0@7 darts 0@7 power-off 0@8 cyc-disp 0@8 cyc-pwr 0@21 cyc-dart 0@21 cyc-rtk 0@21 cyc-boot 0@21 A489 0@21 A484(1) 0@22 A115(1) 0@22 stage 0@22 plain-on 0@24
+> [   92.038796] apple-dcp 28ec00000.dcp: V27 panel: ep 27 iface 5: dcpav-device-epic (DCPDPDevice)
+> [   92.045079] apple-dcp 28ec00000.dcp: V27 panel: ep 28 iface 5: dcpav-service-epic (AppleDCPDPDisplay)
+> [   92.045084] apple-dcp 28ec00000.dcp: AFK[ep:28]: new service AppleDCPDPDisplay on channel 5
+> [   92.046090] apple-dcp 28ec00000.dcp: V27 panel: ep 28 iface 7: dcpdp-service-epic (AppleDCPDPDisplay)
+> [   92.046094] apple-dcp 28ec00000.dcp: AFK[ep:28]: new service AppleDCPDPDisplay on channel 7
+> [   92.046604] apple-dcp 28ec00000.dcp: V27 panel: ep 27 iface 7: dcpdp-device-epic (DCPDPDevice)
+> [   92.048234] apple-dcp 28ec00000.dcp: V27 panel: ep 27 iface 7 call 0:0xc: 0 in 1 ms
+> [   92.074039] apple-dcp 28ec00000.dcp: V27 panel: ep 29 iface 3: dcpav-video-interface-epic (DCPAVSimpleVideoInterface)
+> [   92.074217] apple-dcp 28ec00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:910: plug_gated: display HPD asserted.
+> [   92.078742] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14820: set_run_mode_safe: deferring: 2 -> 4
+> [   92.078746] apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14735: virtual IOMFBStatus IOMFB::UPPipeDCP_H13P::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode chang
+> [   92.079328] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+> [   92.084399] apple-dcp 28ec00000.dcp: V27 panel: video interface 3 opened (delay 10000 us)
+> [   92.084435] apple-dcp 28ec00000.dcp: inheriting the bootloader's display mode (1 fixed timing(s))
+> [   92.390726] ane_t6021 310000000.ane: H16 ANE: domains while asleep (genpd): 0: off 2, on 1, 13953 ms; 1: off 2, on 1, 13956 ms; 2: off 2, on 1, 13956 ms; 3: off 2, on 1, 13956 ms; 4: off 2, on 1, 13956 ms
+> [   92.390728] ane_t6021 310000000.ane: H16 ANE: resume ok: parked until the next request
+> [   92.391876] PM: suspend exit
+> [   96.345836] ane_t6021 310000000.ane: H16 DAPF protect/lock 2 2
+> [   96.345866] ane_t6021 310000000.ane: H16 DAPF record/r4 0 0
+> [   96.345871] ane_t6021 310000000.ane: H16 DAPF flags/enable 310 406
+> [   96.345875] ane_t6021 310000000.ane: H16 DAPF start/end 3009f7c89cc 9c1bde47
+> [   96.345882] ane_t6021 310000000.ane: H16 DAPF record/r4 1 0
+> [   96.345885] ane_t6021 310000000.ane: H16 DAPF flags/enable 10 1
+> [   96.345889] ane_t6021 310000000.ane: H16 DAPF start/end 20e1d700150 b01c3
+> [   96.345894] ane_t6021 310000000.ane: H16 DAPF record/r4 2 0
+> [   96.345897] ane_t6021 310000000.ane: H16 DAPF flags/enable 110 400
+> [   96.345901] ane_t6021 310000000.ane: H16 DAPF start/end 5a9b9f26f0 84010033b
+> [   96.345906] ane_t6021 310000000.ane: H16 DAPF record/r4 3 0
+> [   96.345909] ane_t6021 310000000.ane: H16 DAPF flags/enable 210 308
+> [   96.345912] ane_t6021 310000000.ane: H16 DAPF start/end 1fdbaad00 10200000107
+> [   96.345918] ane_t6021 310000000.ane: H16 DAPF record/r4 4 0
+> [   96.345921] ane_t6021 310000000.ane: H16 DAPF flags/enable 120 301
+> [   96.345924] ane_t6021 310000000.ane: H16 DAPF start/end f9205984 10098013157
+> [   96.345928] ane_t6021 310000000.ane: H16 DAPF records matching 0 5
+> [   96.345934] ane_t6021 310000000.ane: H16 DAPF record/r4 0 0
+> [   96.345937] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   96.345940] ane_t6021 310000000.ane: H16 DAPF start/end 2a5468000 2a5468003
+> [   96.345947] ane_t6021 310000000.ane: H16 DAPF record/r4 1 0
+> [   96.345950] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   96.345953] ane_t6021 310000000.ane: H16 DAPF start/end 2d0700438 2d070043b
+> [   96.345960] ane_t6021 310000000.ane: H16 DAPF record/r4 2 0
+> [   96.345963] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   96.345966] ane_t6021 310000000.ane: H16 DAPF start/end 2d070c000 2d070c01b
+> [   96.345972] ane_t6021 310000000.ane: H16 DAPF record/r4 3 0
+> [   96.345975] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   96.345978] ane_t6021 310000000.ane: H16 DAPF start/end 2d072682c 2d072682f
+> [   96.345985] ane_t6021 310000000.ane: H16 DAPF record/r4 4 0
+> [   96.345988] ane_t6021 310000000.ane: H16 DAPF flags/enable 31 1
+> [   96.345991] ane_t6021 310000000.ane: H16 DAPF start/end 292468000 292468003
+> [   96.345994] ane_t6021 310000000.ane: H16 DAPF records written/read back 5 5
+> [   96.351958] ane_t6021 310000000.ane: H16 READY 8042006 0
+> [   96.351968] ane_t6021 310000000.ane: H16 requests channels/IPC-minus-one 8 c440
+> [   96.351972] ane_t6021 310000000.ane: H16 requests heap/mode f00000 0
+> [   96.353781] ane_t6021 310000000.ane: H16 table validated 100003d0000 8
+> [   96.354864] ane_t6021 310000000.ane: H16 scratch 3 cleared 0 0
+> [   96.354878] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 10000 tag 004c4f47 DVA 10001300000
+> [   96.355346] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 4000 tag 43434d44 DVA 10001310000
+> [   96.355729] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 18000 tag 00525043 DVA 10001314000
+> [   96.356918] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes c000 tag 4d495343 DVA 1000132c000
+> [   96.359232] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 28000 tag 44505444 DVA 10001338000
+> [   96.359665] ane_t6021 310000000.ane: H16 startup ack 4 0
+> [   96.359700] ane_t6021 310000000.ane: H16 startup ack 0 0
+> [   96.359802] ane_t6021 310000000.ane: H16 startup ack 3 0
+> [   96.359806] ane_t6021 310000000.ane: H16 CONFIG_GET tick 16e3600 0
+> [   96.359825] ane_t6021 310000000.ane: H16 startup ack 22 0
+> [   96.359829] ane_t6021 310000000.ane: H16 startup SHAREDMALLOC allocations/early polls held 8 0
+> [   96.359833] ane_t6021 310000000.ane: H16 ANE: booted again from the preload on runtime wake
+> [   96.359840] ane_t6021 310000000.ane: H16 ANE: up for a request in 14 ms, 0 programs replayed, 0 restarts
+> [   96.360043] ane_t6021 310000000.ane: H16 peer mcache size 300000 0
+> [   96.361659] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 200000 tag 45585050 DVA 10001360000
+> [   96.362962] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 200000 tag 45585050 DVA 10001560000
+> [   96.365195] ane_t6021 310000000.ane: H16 SHAREDMALLOC reuse bytes 200000 tag 45585050 DVA 10001760000
+> [   96.365290] ane_t6021 310000000.ane: H16 peer endpoint set 0 300000
+> [   96.365301] ane_t6021 310000000.ane: H16 peer endpoint set: rings 0x10019300000/0x10019304000, networks 0x10019308000/0x5ade80, mcache 0x300000
+> [   96.366819] apple-isp 2a4000000.isp: ANE endpoint set
+> [   98.567473] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001360000
+> [   98.567549] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001560000
+> [   98.567642] ane_t6021 310000000.ane: H16 SHAREDMALLOC FREE bytes 200000 tag 45585050 DVA 10001760000
+> [   98.588497] ane_t6021 310000000.ane: H16 peer endpoint unset 0 0
+> [   98.588552] ane_t6021 310000000.ane: H16 peer endpoint unset
+FAILED_UNITS=0
+SELINUX=Enforcing
+OOPS_BUG=0
