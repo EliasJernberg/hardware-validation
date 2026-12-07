@@ -1,0 +1,183 @@
+HOST Apple MacBook Neo compat=apple,j700apple,t8140apple,arm-platform kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge stage2=1.0.0b19 osfw=26.6.2 sysfw=26.6.2 boot=a15e199e-5ecd-4c42-86a3-6db65e187608 date=2026-12-07T12:55:33Z user=user
+### boot
+system=running failed_units=0 session=1 type=wayland state=active default_kernel=/boot/vmlinuz-7.3.0-f5f6446c0265-47515862135.1-aurora-edge next_entry=empty selinux=Enforcing
+### stub-272
+os-fw-version=26.6.2 system-fw-version=26.6.2 stage2=1.0.0b19
+### display + notch + refresh
+card1-DP-1 status=disconnected enabled=disabled modes=
+card1-eDP-1 status=connected enabled=disabled modes=2408x1506 
+chosen show-notch=absent
+└──Monitor eDP-1 (Built-in display)
+   ├──Current mode
+Logical monitors:
+└──Logical monitor #1
+   ├──Scale: 2.0
+       └──eDP-1 (Built-in display)
+### ext-display + display-audio
+ 0 [AppleJ700AOP   ]: t8140-aop-audio - MacBook Neo J700 AOP
+                      MacBook Neo J700 AOP Audio
+ 1 [AppleJ700      ]: macaudio - MacBook Neo J700
+                      MacBook Neo J700
+ 8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+48	sgv2.voicing.j700	PipeWire	float32le 2ch 48000Hz	SUSPENDED
+### gpu + gpu-rt-mesh + gpu-neural
+	apiVersion         = 1.4.363
+	deviceName         = Apple A18 Pro (G17P B1)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-932669a560), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+	apiVersion         = 1.4.363
+vk_ext: VK_EXT_mesh_shader VK_KHR_acceleration_structure VK_KHR_cooperative_matrix VK_KHR_ray_query VK_KHR_ray_tracing_pipeline VK_NV_cooperative_matrix2 
+render.light api=None renderer=None version= us_per_submit_median=145.8852
+render.light api=gl renderer=zink Vulkan 1.4(Apple A18 Pro (G17P B1) (AURORA_BOREALIS)) version=4.6 (Core Profile) Mesa 26.3.0-devel (git-932669a560) us_per_submit_median=145.2785
+gpubench vk rc=0 gl rc=0
+rt.rays {'us_per_submit': 605.2, 'mrays_s': 433.2, 'latency_us': 604.5, 'record_cpu_us': 1.792, 'submit_cpu_us': 6.709, 'gpu_us': 474, 'gpu_gap_us': 136.9, 'us_per_submit_timed': 606.8, 'mrays_s_gpu': 553}
+gpubench rt.rays rc=0
+new gpu fault lines: 0
+### speakers (silent status only)
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+sgv2.voicing.j700
+### mics (numeric RMS only, wav deleted)
+52	sgv2.mic.j700	PipeWire	float32le 1ch 48000Hz	SUSPENDED
+default_source=sgv2.mic.j700 internal_source=sgv2.mic.j700
+internal mic rms -55.5 dBFS over 148276 samples
+### camera (frame stats only, raw deleted)
+node=/dev/video0
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1080x1920
+		Size: Discrete 1152x1152
+		Size: Discrete 1280x720
+		Size: Discrete 1280x960
+		Size: Discrete 1328x1760
+		Size: Discrete 1760x1328
+		Size: Discrete 1920x1080
+v4l2 capture rc=0 bytes=62208000 distinct_bytes=4
+gst capture rc=0 bytes=70963200 distinct_bytes=5
+### wifi + bluetooth
+iface=neo-wifi0
+Connected to XX:XX:XX:XX:XX:XX (on neo-wifi0)
+	SSID: [masked]
+	freq: 5745.0
+	signal: -66 dBm
+	rx bitrate: 324.0 MBit/s VHT-MCS 8 40MHz VHT-NSS 2
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 1.104/2.711/4.033/1.212 ms
+	Name: neo
+	Powered: yes
+	Discovering: no
+bt devices seen in 8 s scan: 24
+### input + touchid
+Device:                  Apple SMC power/lid events	Capabilities:            keyboard switch
+Device:                  Apple MTP multi-touch	Capabilities:            pointer gesture
+Device:                  Apple MTP keyboard	Capabilities:            keyboard 
+Device:                  MacBook Neo J700 Headphone Jack	Capabilities:            keyboard 
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+ListEnrolledFingers failed: GDBus.Error:net.reactivated.Fprint.Error.PermissionDenied: Not Authorized: net.reactivated.fprint.device.verify
+### sep
+[    7.415321] apple_sep 282600000.sep: sensor: data-ready interrupt configured
+[    7.428615] apple_sep 282600000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+[    7.428679] apple_sep 282600000.sep: scrd: cold-match credential established true (3 live)
+[    7.562228] apple_sep 282600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+hwrng current=apple-sep available=apple-sep none
+hwrng read=64 bytes, distinct byte values in 4 KiB=257
+Joined session keyring: 210084221
+trusted key add: 265165158
+sealed blob bytes=226
+trusted source=
+### smc + battery + magsafe + usb-pd
+macsmc_battery: temp=23800; 
+macsmc_ac: 
+macsmc_hwmon: SMC IP4l=14; SMC IP5b=0; SMC IP5l=0; SMC IP6b=0; SMC IP6l=0; SMC IP7b=0; SMC IP8b=0; SMC IP9l=0; SMC IPMC=235; SMC IPab=401; SMC IBat=408; SMC IPbb=1242; SMC IPbl=19; SMC IPcb=0; SMC IPcl=52; SMC IPdb=0; SMC IPgl=7; SMC IPhl=7; SMC IPil=5; SMC IR1l=0; SMC IR2l
+fans: 
+ac_online=0
+N: Name="Apple SMC power/lid events"
+rtc0=apple-pmu-rtc 308714000.spmi:pmic@e:rtc wakealarm=yes
+rtc1=macsmc-rtc macsmc-rtc wakealarm=
+bat status=Discharging
+bat capacity=74
+bat cycle_count=29
+bat voltage_now=4085000
+bat current_now=-298000
+bat energy_full=36377400
+bat energy_full_design=36160800
+bat charge_control_end_threshold=100
+bat charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+limit write: set 80 -> read 80, restored 100
+port0 dev=1-0c label=USB-C Left-back online=0  dr=[host] device pr=[source] sink opmode=usb_power_delivery partner=yes
+port1 dev=1-0a label=USB-C Left-front online=0  dr=host [device] pr=source [sink] opmode=default partner=no
+### cpu-info + cpufreq + cpuidle + perf-pmu + sme + mte
+CPU(s):                                  6
+On-line CPU(s) list:                     0-5
+Model name:                              Apple A18 Pro
+BIOS Model name:                         Apple A18 Pro T8140 CPU @ 4.0GHz
+CPU(s) scaling MHz:                      74%
+CPU max MHz:                             2424.0000
+CPU min MHz:                             816.0000
+Model name:                              Apple A18 Pro
+BIOS Model name:                         Apple A18 Pro T8140 CPU @ 4.0GHz
+CPU(s) scaling MHz:                      18%
+CPU max MHz:                             4044.0000
+CPU min MHz:                             744.0000
+policy0 cpus=0 5 max=4044000 min=744000 gov=schedutil
+policy1 cpus=1 2 3 4 max=2424000 min=816000 gov=schedutil
+cpufreq policy0 cpu0 idle=744000 busy=3924000 max=4044000 after=744000
+cpufreq policy1 cpu1 idle=816000 busy=2424000 max=2424000 after=1788000
+cpuidle driver=apple_idle governor=menu
+cpu0 WFI:+0x/0.0% WFI:+383x/100.3%
+cpu1 WFI:+0x/0.0% WFI:+191x/99.8%
+cpu2 WFI:+0x/0.0% WFI:+349x/97.5%
+cpu3 WFI:+0x/0.0% WFI:+868x/99.0%
+cpu4 WFI:+0x/0.0% WFI:+232x/99.1%
+cpu5 WFI:+0x/0.0% WFI:+45x/97.0%
+pmu_devices: apple_t8140_pmu breakpoint kprobe software tracepoint uprobe 
+pmu cpu0: cycles=1971753387 instructions=12521760773
+pmu cpu1: cycles=1212062889 instructions=4657459902
+cpu_ext: sme sme2 smeb16f32 smebi32i32 smef16f32 smef32f32 smef64f64 smei16i32 smei16i64 smei8i32 
+SMSTART/RDSVL/SMSTOP executed, streaming vector length = 64 bytes
+### reboot + nvram + nvme
+  -2 67e2a0a96b494f9cbbb276647ea8a639 Mon 2026-12-07 23:11:21 AEDT Mon 2026-12-07 23:13:04 AEDT
+  -1 77f23c101c0f4927aa2848c70c01749a Mon 2026-12-07 23:13:14 AEDT Mon 2026-12-07 23:15:57 AEDT
+   0 a15e199e5ecd4c4286a36db65e187608 Mon 2026-12-07 23:18:03 AEDT Mon 2026-12-07 23:56:09 AEDT
+2026-12-07T23:15:57+11:00 neo systemd[1]: Shutting down.
+2026-12-07T23:15:57+11:00 neo systemd-shutdown[1]: Syncing filesystems and block devices.
+2026-12-07T23:15:57+11:00 neo systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+prev_boot_kernel: Linux version 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+watchdog0 identity=Apple SoC Watchdog timeout=60 state=active
+mtd: dev:    size   erasesize  name;mtd0: 001d0000 00001000 "nvram";mtd1: 00024000 00001000 "syscfg";mtd2: 00004000 00004000 "aura_stage1.log";mtd3: 00004000 00004000 "aura_stage2.log";mtd4: 00068000 00004000 "adt";
+asahi-nvram read: 43 variables
+nvme0n1 APPLE SSD AP0512Z 465.9G nvme
+discard_max_bytes=2199023255040
+256 MiB fsync write 843 MB/s, cold read 1277 MB/s, sha MATCH
+/: 12 GiB (12916314112 bytes) trimmed
+### video + av1 + video-enc + jpeg + prores + scaler
+video0=apple-isp video10=apple-ave video11=apple-ave-mctf video12=apple-jpeg video13=apple-prores video14=apple-scaler video15=apple-jpeg-dec video16=apple-prores-decode video17=apple-jpeg video18=apple-jpeg-dec video19=avd 
+h264: rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+hevc: rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+vp9: rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+av1: rc=0 frames=60 hw_md5=d018837932c7 ref_md5=d018837932c7 BIT-EXACT
+enc h264 rc=0 bytes=668091 h264,640,360,60 psnr=average:21.526917
+enc h265 rc=0 bytes=789536 hevc,640,360,N/A psnr=
+jpeg enc rc=0 mjpeg,640,360 psnr=
+prores dec=/dev/video16 enc=/dev/video13
+prores HW decode rc=0 bytes=471040 psnr=average:64.021787
+prores HW encode bytes=0 icpf_at=-1
+scaler 640x360->320x180 rc=1 bytes=0 expect=5184000 psnr=
+### usb + usb-a + ethernet + wol + cec + sdcard + sensors-aop + kbd-backlight + nfc
+Bus 001 Device 002: ID 2109:2122 VIA Labs, Inc. USB2.0 Hub
+neo-wifi0        UP             XX:XX:XX:XX:XX:XX <BROADCAST,MULTICAST,UP,LOWER_UP> 
+iio aop-sensors-als: in_illuminance_input=0.000000 
+nfc_sysfs: /sys/bus/spmi/drivers/apple-stockholm 
+[    4.417260] apple-stockholm 3-09: NCI 1.0 controller, manufacturer 0x04, firmware 37010160, 0 RF interfaces; parked off
+### crypto-aes
+cbc(aes) key=128 8MiB: cbc-aes-apple-sio ct=48f6239ff9ab vs cbc-aes-ce ct=48f6239ff9ab BIT-EXACT; decrypt=OK
+cbc(aes) key=256 8MiB: cbc-aes-apple-sio ct=e3c976bc06c1 vs cbc-aes-ce ct=e3c976bc06c1 BIT-EXACT; decrypt=OK
+ctr(aes) key=128 8MiB: ctr-aes-apple-sio ct=bf3f70e64839 vs ctr-aes-ce ct=bf3f70e64839 BIT-EXACT; decrypt=OK
+ctr(aes) key=256 8MiB: ctr-aes-apple-sio ct=09059f195592 vs ctr-aes-ce ct=09059f195592 BIT-EXACT; decrypt=OK
+### new_dmesg_warnings
+selinux=Enforcing failed=0 next=next_entry=
+HV_NIGHT_SWEEP_DONE
+[j700] main sweep rc=0

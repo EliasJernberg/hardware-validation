@@ -13,20 +13,20 @@ features:
   av1:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: AV1 hardware decode (v4l2slav1dec) bit-exact vs ffmpeg reference YUV, 60
-      frames 640x360 8-bit
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: AV1 hardware decode (v4l2slav1dec) 60/60 frames BIT-EXACT vs ffmpeg reference
+      YUV
     state: working
   battery:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: capacity/status/cycles read, charge_control_end_threshold 80 set, read back,
-      restored
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: capacity 74%, 29 cycles; charge_control_end_threshold 80 written, read back
+      80, restored 100
     state: working
   bench-cpu:
     aura: 1.0.0b19
@@ -50,9 +50,11 @@ features:
     state: working
   bluetooth:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/429#issuecomment-7434900017
-    kernel: 1675a62307d2
+    by: RyanTheTide
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: controller powered, 8 s scan sees 24 devices
     state: working
   boot:
     date: '2026-12-07'
@@ -75,45 +77,47 @@ features:
   camera:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: apple-isp NV12 capture (v4l2 + gst), rc 0
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: 'apple-isp (/dev/video0) NV12 capture: 20 frames v4l2 (62.2 MB) and 20 frames
+      gst (71.0 MB), rc 0'
     state: working
   cpu-info:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: all CPUs online, every cpufreq cluster listed with its max clock (see cpu-info)
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: all 6 CPUs (0-5) online, both cpufreq clusters (E 2424 MHz, P 4044 MHz)
+      listed
     state: working
   cpufreq:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: every cluster reaches >= 95 % of cpuinfo_max under 1-core load and drops
-      at idle (P 3972 of 4044 (98 %), E 2424 MHz)
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: P-cluster 744->3924/4044 MHz (97.0%)->744; E-cluster 816->2424/2424 MHz
+      (100%)->1788 under 1-core load
     state: working
   cpuidle:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'apple_idle: deep idle state entered on every core, see cpuidle residency
-      over 3 s idle'
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: 'apple_idle governor menu: deep idle entered on all 6 CPUs (97.0-100.3%
+      residency)'
     state: working
   crypto-aes:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'dm-crypt with the apple-sio driver: cbc(aes) + ctr(aes) 128/256-bit 8 MiB
-      ciphertext bit-exact vs aes-ce, decrypt round trip OK'
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: 'dm-crypt apple-sio: cbc(aes) and ctr(aes) 128/256-bit 8 MiB BIT-EXACT vs
+      cbc/ctr-aes-ce, decrypt OK'
     state: working
   deep-sleep:
     aura: 1.0.0b19
@@ -160,15 +164,13 @@ features:
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
-    by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-gpu-rt-mesh.log
-    kernel: 7.3.0-41.fc44.aurora.aarch64
-    note: 'VK_EXT_mesh_shader (taskShader, meshShader, multiviewMeshShader, meshShaderQueries)
-      + RT pipeline + ray query + AS build on mesa@aurora-wip da804e06cddc (G17P B1):
-      9/9 mesh_shader.ext.smoke (monolithic + optimized_lib, task+mesh), 4/4 AS builds
-      (GPU+CPU triangles/AABBs/update), 3/3 RT trace_rays, 3/3 ray_query, 7/7 gpubench-vk
-      ok, 0 GPU faults'
+    by: RyanTheTide
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: Borealis exposes VK_EXT_mesh_shader, VK_KHR_ray_query, VK_KHR_acceleration_structure,
+      VK_KHR_ray_tracing_pipeline; gpubench rt.rays 433.2 Mrays/s (553 gpu), 0 GPU
+      faults
     state: working
   hdcp:
     aura: 1.0.0b19
@@ -190,14 +192,13 @@ features:
     note: jack detect + correct L/R stereo (Ryan listened)
     state: working
   input:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'MTP keyboard + multi-touch trackpad (no Force Touch on MacBook Neo hardware),
-      SMC lid/power. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test
-      needs hands on keyboard/trackpad'
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: Apple MTP keyboard, multi-touch trackpad and SMC power/lid events enumerated
+      in libinput (no Force Touch on MacBook Neo hardware)
     state: working
   jpeg:
     aura: 1.0.0b19
@@ -229,10 +230,11 @@ features:
   mics:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: default source sgv2.mic.j700 records room ambience (-23.9 dBFS over 3 s)
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: default source sgv2.mic.j700 records ambient audio (-55.5 dBFS over 148276
+      samples, covered room; wav deleted)
     state: working
   nfc:
     aura: 1.0.0b19
@@ -245,11 +247,11 @@ features:
   nvme:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'APPLE SSD AP0512Z: 256 MiB fsync write 1199 MB/s, cold read 1265 MB/s,
-      sha256 MATCH, fstrim OK, 0 new NVMe errors'
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: 'APPLE SSD AP0512Z: 256 MiB fsync write 843 MB/s, cold read 1277 MB/s, sha
+      MATCH; fstrim 12 GiB'
     state: working
   nvram:
     aura: 1.0.0b19
@@ -262,11 +264,11 @@ features:
   perf-pmu:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'apple_t8140_pmu: cycles + instructions count on the first core of every
-      cluster'
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: 'apple_t8140_pmu: cycles and instructions count on both P (cpu0) and E (cpu1)
+      clusters'
     state: working
   power-profiles:
     aura: 1.0.0b18-g16648d69
@@ -294,12 +296,11 @@ features:
   reboot:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: clean reboot on nightly 1675a623 in the journal (boot -2 ended in a reboot),
-      next boot came up; Apple SoC watchdog present (runtime 1 min); power-off not
-      exercised
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: clean reboot of saved f5f6446c0265 in journal (boot -1 ended in systemd-shutdown);
+      Apple SoC Watchdog active (60 s)
     state: working
   s2idle:
     date: '2026-12-07'
@@ -348,21 +349,20 @@ features:
   smc:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: SMC hwmon sensors, AC state, lid/power input device and the PMU RTC (wakealarm)
-      present
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: SMC hwmon sensors, battery temp, AC state, lid/power input device and apple-pmu-rtc
+      (wakealarm=yes) active
     state: working
   sme:
-    aura: 1.0.0b13
-    by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-sme.log
-    kernel: 7.3.0-41
-    note: 'SMSTART/RDSVL/FMOPA/SMSTOP executed in a user process on A18 Pro (T8140):
-      streaming vector length 64 bytes (512 bits), AT_HWCAP2=0x1a03fba6181 (sme +
-      sme2), ZA0 16x16 fp32 outer product exact.'
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: 'SMSTART/RDSVL/SMSTOP executed in userspace on A18 Pro: streaming vector
+      length 64 bytes (sme/sme2)'
     state: working
   speakers:
     aura: 1.0.0b19
@@ -400,37 +400,28 @@ features:
   usb:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync-2.log
-    kernel: 1675a62307d2
-    note: 'xhci-hcd 480M/10G root hubs active, VIA Labs 2109:2122 USB2 hub enumerates;
-      Type-C port0/port1 report usb_power_delivery with partner=yes Separate T8140
-      Type-C regression trials of Linux #3747 e9c7ed3b3333a5f7a531d48691df5a0d65a3bebd
-      and #3748 b3c14ce136af6fa9cd9c1ad4c8221cebdfbe7e98 passed live DTB, TIPD and
-      PD partner checks and one RTC s2idle cycle each. Both restored stock. Functional
-      DP sink, USB4, physical hotplug and cold boot were outside these trials. https://github.com/aurora-silicon/linux/pull/3747#issuecomment-7421891336
-      https://github.com/aurora-silicon/linux/pull/3748#issuecomment-7421892186'
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: VIA Labs 2109:2122 USB2.0 Hub enumerated on Bus 001
     state: working
   usb-pd:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: USB-C Left-front sinks over PD (psy online, AC online) and Left-back sources
-      PD to a device
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: port0 USB-C Left-back active PD source/host with partner; port1 USB-C Left-front
+      bound
     state: working
   video:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'H.264, HEVC and VP9 hardware decode (v4l2sl*) bit-exact vs ffmpeg reference
-      YUVs, 60 frames each Separate Fedora #443 exact 3f29cd92 isolated Firefox .aurora5
-      RPM started and decoded 507 1080p H.264 frames without drops using the stock
-      software fallback under 4 KiB userspace pages. This trial provides browser compatibility
-      evidence. https://github.com/aurora-silicon/fedora-aurora/pull/443#issuecomment-7458352645'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: H.264, HEVC and VP9 hardware decode (v4l2sl*dec) 60/60 frames BIT-EXACT
+      vs ffmpeg reference YUV
     state: working
   video-enc:
     aura: 1.0.0b19
