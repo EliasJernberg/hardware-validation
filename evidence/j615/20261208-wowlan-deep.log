@@ -1,0 +1,114 @@
+# 20261208-j615-wowlan-deep: Wake-on-WLAN from deep sleep on J615 (M3 Air 15", T8122)
+
+- What: magic-packet wake from default deep sleep (mem_sleep=[deep]) through the SMC wake relay, with the BCM4388 Wi-Fi firmware kept alive across sleep.
+- Change: feat/t8122-j615-wowlan-deep (commit 0ea1e27c412a): hoist &smc wake-reason table and &sleep apple,wake-enable = <155 208> from t8122-j613.dts into shared t8122-j613-j615.dtsi (follow-up to linux#4998).
+- Board: J615 (MacBook Air 15" M3, T8122), OS + System FW 27.2 (26B123).
+- Kernel: released EDGE aurora-edge-20261207-1400 (7.3.0-84734bd09c79-47817180667.1-aurora-edge) + exact-head compiled t8122-j615.dtb (sha256 f4b2545f6d7d82e7f9220d020b21e4a3abbe2b574f358133c8e09e1ee0692a39) staged via Stage 2 aura 1.0.0b19. Default kernel command line, SELinux Enforcing.
+- Setup: iw phy0 wowlan enable magic-packet; rtcwake -d rtc1 -m mem as fallback alarm. Magic packet = UDP port 9 from buildbox on same L2 segment.
+
+## Preflight
+KERNEL=7.3.0-84734bd09c79-47817180667.1-aurora-edge
+AURA=1.0.0b19
+CMDLINE=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-84734bd09c79-47817180667.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 user4k=on
+MEM_SLEEP=s2idle [deep]
+HEALTH selinux=Enforcing failed=0
+WAKE_ENABLE= 0000009b 000000d0
+SMC_WAKE_NAMES=pwrbtn lid codec charger wifibt trackpadkeyboard acattach acdetach USB-C_plug USB2_plug USB2_wake aupo rtc 
+NET if=wld0 mac=76:f6:47:e9:de:f0 ip=10.1.1.120 rtc=rtc1
+WoWLAN is enabled:
+ * wake up on magic packet
+PCI_WAKEUP=enabled
+Controller 50:A6:D8:96:D2:03 (public)
+	Powered: yes
+ls: cannot access '/lib/firmware/apple/ispane-j615.afpp': No such file or directory
+
+## Cycles (rtc-control 20s, magic-1 45s alarm / packet at +12s, magic-2 45s alarm / packet at +12s)
+Running as unit: mj-wol-rtc-control-1796655493.service; invocation ID: 9e81e3db70ae4e56be603e83cb24039d
+SSH_BACK elapsed=1s
+CYCLE=rtc-control suspend_success=2->3
+WAKEUP_IRQ=75
+Dec 07 14:58:13 m3-mba kernel: PM: suspend entry (deep)
+Dec 07 14:58:35 m3-mba kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+Dec 07 14:58:35 m3-mba kernel: PM: suspend devices took 0.746 seconds
+Dec 07 14:58:35 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: 6 coprocessors up and stopped
+Dec 07 14:58:35 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: apcie_phy_sw was on at the last step, lowered
+Dec 07 14:58:35 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 2 -> 3
+Dec 07 14:58:35 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: wake source: NUB.SPMI0.SW3
+Dec 07 14:58:35 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: PMGR: 2 words on at the commit were off at the wake: 0x458 0xc00
+Dec 07 14:58:35 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: AON PMGR: 2 words on at the commit were off at the wake: 0xa0 0xa8
+Dec 07 14:58:35 m3-mba kernel: macsmc 2ec400000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+Dec 07 14:58:35 m3-mba kernel: hci_bcm4377 0000:01:00.1: Unable to change power state from D3hot to D0, device inaccessible
+Dec 07 14:58:35 m3-mba kernel: brcmfmac 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
+Dec 07 14:58:35 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: 156 of 224 AP pins changed by the sleep, all put back
+Dec 07 14:58:35 m3-mba kernel: hci_bcm4377 0000:01:00.1: post-sleep before reset: bootstage 2, RTI 2
+Dec 07 14:58:35 m3-mba kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x423000, was 0x423000)
+Dec 07 14:58:35 m3-mba kernel: hci_bcm4377 0000:01:00.1: post-sleep after reset: bootstage 0, RTI 0
+Dec 07 14:58:35 m3-mba kernel: hci_bcm4377 0000:01:00.1: device marked for reset, reinitializing hardware before open
+Dec 07 14:58:35 m3-mba kernel: hci_bcm4377 0000:01:00.1: performing hardware reset recovery
+Dec 07 14:58:35 m3-mba kernel: PM: suspend exit
+Dec 07 14:58:35 m3-mba kernel: hci_bcm4377 0000:01:00.1: hardware reset recovery completed successfully
+Dec 07 14:58:35 m3-mba kernel: hci_bcm4377 0000:01:00.1: reloading calibration and PTB after hardware reset
+Dec 07 14:58:36 m3-mba kernel: hci_bcm4377 0000:01:00.1: restoring BD_ADDR 50:a6:d8:96:d2:03 after hardware reset
+WIFI_LINK=Connected to d2:21:f9:43:59:ed (on wld0) 	SSID: WiFiOnNeoGoBrr 	freq: 5745.0 	signal: -69 dBm 
+BT_POWERED=	Powered: yes
+Running as unit: mj-wol-magic-1-1796655519.service; invocation ID: 72667a93e4c04beabc7e38e1a46f0ad4
+WOL_SENT utc=2026-12-07T14:58:56Z epoch=1796655536.023 mac=76:f6:47:e9:de:f0 ip=10.1.1.120
+SSH_BACK elapsed=1s
+CYCLE=magic-1 suspend_success=3->4
+WAKEUP_IRQ=none
+Dec 07 14:58:40 m3-mba kernel: PM: suspend entry (deep)
+Dec 07 14:58:57 m3-mba kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+Dec 07 14:58:57 m3-mba kernel: PM: suspend devices took 0.765 seconds
+Dec 07 14:58:57 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: 6 coprocessors up and stopped
+Dec 07 14:58:57 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: apcie_phy_sw was on at the last step, lowered
+Dec 07 14:58:57 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 3 -> 4
+Dec 07 14:58:57 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 07 14:58:57 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: PMGR: 2 words on at the commit were off at the wake: 0x458 0xc00
+Dec 07 14:58:57 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: AON PMGR: 2 words on at the commit were off at the wake: 0xa0 0xa8
+Dec 07 14:58:57 m3-mba kernel: macsmc 2ec400000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+Dec 07 14:58:57 m3-mba kernel: hci_bcm4377 0000:01:00.1: Unable to change power state from D3hot to D0, device inaccessible
+Dec 07 14:58:57 m3-mba kernel: brcmfmac 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
+Dec 07 14:58:57 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: 156 of 224 AP pins changed by the sleep, all put back
+Dec 07 14:58:57 m3-mba kernel: hci_bcm4377 0000:01:00.1: post-sleep before reset: bootstage 2, RTI 2
+Dec 07 14:58:57 m3-mba kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x423000, was 0x423000)
+Dec 07 14:58:57 m3-mba kernel: hci_bcm4377 0000:01:00.1: post-sleep after reset: bootstage 0, RTI 0
+Dec 07 14:58:57 m3-mba kernel: hci_bcm4377 0000:01:00.1: device marked for reset, reinitializing hardware before open
+Dec 07 14:58:57 m3-mba kernel: hci_bcm4377 0000:01:00.1: performing hardware reset recovery
+Dec 07 14:58:57 m3-mba kernel: PM: suspend exit
+Dec 07 14:58:57 m3-mba kernel: hci_bcm4377 0000:01:00.1: hardware reset recovery completed successfully
+Dec 07 14:58:57 m3-mba kernel: hci_bcm4377 0000:01:00.1: reloading calibration and PTB after hardware reset
+WIFI_LINK=Connected to d2:21:f9:43:59:ed (on wld0) 	SSID: WiFiOnNeoGoBrr 	freq: 5745.0 	signal: -65 dBm 
+BT_POWERED=	Powered: no
+Running as unit: mj-wol-magic-2-1796655541.service; invocation ID: 8143e7a66a2c48f4a4c6154bd40759f3
+WOL_SENT utc=2026-12-07T14:59:17Z epoch=1796655557.864 mac=76:f6:47:e9:de:f0 ip=10.1.1.120
+SSH_BACK elapsed=1s
+CYCLE=magic-2 suspend_success=4->5
+WAKEUP_IRQ=none
+Dec 07 14:59:01 m3-mba kernel: PM: suspend entry (deep)
+Dec 07 14:59:19 m3-mba kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+Dec 07 14:59:19 m3-mba kernel: PM: suspend devices took 0.813 seconds
+Dec 07 14:59:19 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: 6 coprocessors up and stopped
+Dec 07 14:59:19 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: apcie_phy_sw was on at the last step, lowered
+Dec 07 14:59:19 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 4 -> 5
+Dec 07 14:59:19 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 07 14:59:19 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: PMGR: 2 words on at the commit were off at the wake: 0x458 0xc00
+Dec 07 14:59:19 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: AON PMGR: 2 words on at the commit were off at the wake: 0xa0 0xa8
+Dec 07 14:59:19 m3-mba kernel: macsmc 2ec400000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+Dec 07 14:59:19 m3-mba kernel: brcmfmac 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
+Dec 07 14:59:19 m3-mba kernel: hci_bcm4377 0000:01:00.1: Unable to change power state from D3hot to D0, device inaccessible
+Dec 07 14:59:19 m3-mba kernel: apple-sleep 2d0700000.sleep-controller: 156 of 224 AP pins changed by the sleep, all put back
+Dec 07 14:59:19 m3-mba kernel: hci_bcm4377 0000:01:00.1: post-sleep before reset: bootstage 2, RTI 2
+Dec 07 14:59:19 m3-mba kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x423000, was 0x423000)
+Dec 07 14:59:19 m3-mba kernel: hci_bcm4377 0000:01:00.1: post-sleep after reset: bootstage 0, RTI 0
+Dec 07 14:59:19 m3-mba kernel: hci_bcm4377 0000:01:00.1: device marked for reset, reinitializing hardware before open
+Dec 07 14:59:19 m3-mba kernel: hci_bcm4377 0000:01:00.1: performing hardware reset recovery
+Dec 07 14:59:19 m3-mba kernel: PM: suspend exit
+Dec 07 14:59:19 m3-mba kernel: hci_bcm4377 0000:01:00.1: hardware reset recovery completed successfully
+Dec 07 14:59:19 m3-mba kernel: hci_bcm4377 0000:01:00.1: reloading calibration and PTB after hardware reset
+WIFI_LINK=Connected to d2:21:f9:43:59:ed (on wld0) 	SSID: WiFiOnNeoGoBrr 	freq: 5745.0 	signal: -69 dBm 
+BT_POWERED=	Powered: no
+
+## Post-test health
+FAILED_UNITS=0
+SELINUX=Enforcing
+OOPS_BUG=0
