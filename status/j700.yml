@@ -64,15 +64,13 @@ features:
     note: EDGE cut c12080044-84734bd0
     state: working
   cam-privacy-led:
-    aura: 1.0.0b19
-    by: CAMLED-ALL
+    aura: 13ecd872
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/9446ac1/evidence/j700/20261208-camled-s2idle-f5f6446c.log
-    kernel: f5f6446c0265
-    note: 'Software indicator (no physical LED on Neo): lit before 1st frame on saved
-      f5f6446c both pre-sleep (60/60, lit 477 ms vs frame 654 ms) and post-15s PMU
-      RTC s2idle wake (60/60, lit 447 ms vs frame 650 ms), off after every stop (frame_before_lit=0).
-      Dot size/transparency fixed on main by linux#4704.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/d7a55c9/evidence/j700/20261208-camled-s2idle-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'EDGE 84734bd0 (carries #4704 Neo dot fix, aura 13ecd872): /dev/video0 pre-sleep
+      (60/60, lit 916ms < frame 1120ms) and post-15s PMU-RTC s2idle (rtc0, 60/60,
+      lit 474ms < frame 649ms), frame_before_lit=0 and after=off on every stream.'
     state: working
   camera:
     aura: 1.0.0b19
