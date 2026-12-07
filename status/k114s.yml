@@ -251,13 +251,14 @@ features:
   hdmi-cec:
     aura: 1.0.0b19
     by: MAC-K114S
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-platform32-native-get.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'Native Apple DCP CEC adapter registered on HDMI-A-1. Exact platform #32
-      disconnected status/wake/input control passed with native GET queries and configuration
-      blocked. Connected wire exchange remains unverified.'
-    state: partial
+    date: '2026-12-08'
+    evidence: evidence/k114s/20261208-hdmi-cec-wire.log
+    kernel: f5f6446c0265
+    note: 'Saved default, fixed HDMI port: Playback LA claimed, topology scan found
+      TV (Samsung), Apple TV and Sonos Beam over the wire; TV answered vendor ID (19
+      ms) and power status (24 ms); LA cleared after. TV OSD-name query timed out
+      in TV standby (TV side).'
+    state: working
   hdmi-hfr:
     aura: 1.0.0b19
     by: MAC-K114S
