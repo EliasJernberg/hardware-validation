@@ -149,15 +149,18 @@ features:
       0 faults
     state: working
   gpu-rt-mesh:
-    aura: 1.0.0b19-g647f1d5a
+    aura: 1.0.0b20.r20261207.gc95d650e
     by: satchlj
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422821908
-    kernel: 5bce6852512b
-    note: 'Borealis (Mesa efcf9044fb) G15G C0: VK_KHR_ray_query (534.7 fps / 355.3
-      Mray/s) + VK_KHR_ray_tracing_pipeline (517.3 fps / 336.2 Mray/s, matching CRC
-      b500519b, 0 faults); VK_EXT_mesh_shader not yet exposed'
-    state: partial
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j613/20261207-gpu-rt-mesh.log
+    kernel: 717b87c9740f
+    note: 'Borealis (Mesa 73256d5c5e0b, Vulkan 1.4.363) G15G C0 on installed default
+      stack: VK_EXT_mesh_shader (task/mesh/multiview/queries) 3/3 PASS direct+indirect
+      + ASAHI_MESA_DEBUG=verify (0/4096 bad px, exact prim queries); gpubench-rt-vk
+      BLAS 42.83 Mtri/s, refit 239.1 Mtri/s, TLAS 39.7 Minst/s, rt.rays 491.3/370.2
+      Mray/s, rt.scene query 1121.3 fps (563.9 Mray/s) + pipeline 1092.6 fps (534.5
+      Mray/s, matching CRC b500519b), 0 GPU faults'
+    state: working
   headphones:
     aura: 1.0.0b19-gdfe97a4b
     by: satchlj
