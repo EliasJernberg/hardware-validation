@@ -229,11 +229,11 @@ features:
     state: working
   kbd-backlight:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: kbd_backlight max and 0 taken, restored (visual not checked)
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/kbd-light/pull/3#issuecomment-7468532148
+    kernel: f5f6446c0265
+    note: kbd-light#3 (99016c59) live aop-sensors-als + idle/wake + synthetic SW_LID
+      close/open & manual-hold persistence PASS
     state: working
   magsafe:
     aura: 1.0.0b19
