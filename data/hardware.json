@@ -3002,7 +3002,7 @@
    "chip_name": "M5 Ultra",
    "gpu_gen": "G17D",
    "validation": {
-    "working": 31,
+    "working": 32,
     "applicable": 58,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j775d.md"
    }
