@@ -1,0 +1,32 @@
+# k114s mic-lid-disconnect, combo4 one-shot (EDGE 5afe919c + linux#4833 e19bd1aa), fake SW_LID uinput, speakerguardd#353 overlay
+# kernel half fixed by #4833 (Internal Mic Jack on/off/on); userspace: no sgv2 mic graph on K114s, raw ACP source stays default with lid closed -> still broken
+== temp GDM autologin
+user wayland
+== 2026-12-07T11:44:24+11:00 k114s 7.3.0+ speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc44.aarch64 user=user card=0(AppleK114HPAI)
+speakerguardd-selfcheck: verify: cannot-run (k114s, 7.3.0+)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+[11:44:35] 353 lid open: card=0(AppleK114HPAI) jack=values=on nodes=[] default=alsa_input.platform-audio.6.auto.multichannel-input chain=0
+[11:44:35] open capture: no mic key
+[11:44:35] open capture: no mic key
+11:44:36 lid closed
+[11:44:43] 353 lid CLOSED (fake): card=0(AppleK114HPAI) jack=values=off nodes=[] default=alsa_input.platform-audio.6.auto.multichannel-input chain=0
+[11:44:43] closed capture: no mic key
+11:44:52 lid open
+[11:44:59] 353 lid open again: card=0(AppleK114HPAI) jack=values=on nodes=[] default=alsa_input.platform-audio.6.auto.multichannel-input chain=0
+[11:44:59] reopen capture: no mic key
+[11:44:59] reopen capture: no mic key
+Dec 07 11:43:28 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:69
+Dec 07 11:44:35 k114s kernel: input: orch5 fake lid as /devices/virtual/input/input14
+== RESTORE
+speakerguardd-selfcheck: verify: cannot-run (k114s, 7.3.0+)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+rpm -V clean
+[11:45:10] restored: card=0(AppleK114HPAI) jack=values=on nodes=[] default=alsa_input.platform-audio.6.auto.multichannel-input chain=0
+custom.conf-restored
+seat0: gdm-greeter greeter
+7.3.0+
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+next_entry=
+Enforcing
+failed=0
+rpmV-clean

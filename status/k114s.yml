@@ -327,12 +327,12 @@ features:
   mic-lid-disconnect:
     by: FLEET-NOHANDS
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-mic-lid-no-jack.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-mic-lid-4833-combo4.log
     issue: https://github.com/aurora-silicon/linux/issues/4829
-    kernel: f5f6446c0265
-    note: 't8152-aop-audio (T6050) never attaches the lid follower: AppleK114HPAI
-      has no Internal Mic Jack, so the mics stay offered with the lid closed; no SGv2
-      mic graph on K114s either.'
+    kernel: 5afe919c+4833
+    note: 'linux#4833 adds the Internal Mic Jack (on/off/on with a fake lid, combo4
+      one-shot 12-07); mic is still offered with the lid closed: no sgv2 mic graph
+      on K114s and the raw ACP source ignores the jack'
     state: broken
   mics:
     aura: 1.0.0b19
