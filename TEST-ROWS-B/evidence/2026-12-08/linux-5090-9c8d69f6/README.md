@@ -1,0 +1,6 @@
+# 20261208-test-rows-b-linux5090
+
+- **What:** Exact-head bare-metal direct-target `J700` (MacBook Neo, `apple,t8140`) guarded DTB-only 1-shot verification for `aurora-silicon/linux#5090` (`9c8d69f66c06a814cb2b7a39cfaf617ed98f157a`, `arm64: dts: apple: t8140: describe event-log status words`).
+- **How captured:** Compiled exact `arch/arm64/boot/dts/apple/t8140-j700.dtb` from `9c8d69f66c06` (sha256 `c49357bce018ec69ccaa3d1c5ea863c72f86a153660ec577800c19de9c8f9a6a`, 140,206 bytes), composed into 1-shot `aura-try` candidate `m1n1/trbtry.bin` (`44a9104bbc761112`) on `J700` (`NOKERN=1` paired with saved `7.3.0-84734bd09c79-47817180667.1-aurora-edge`), verified live `/proc/device-tree/soc/event-log-handler@300700000/apple,event-logs` (132 bytes, all 11 triplets exact match), `apple_soc_edac 300700000.event-log-handler: monitoring 9 error sources` with 0 spurious AIC2 IRQs pre/post sleep, Borealis Vulkan `render.light`/`render.mdi`/`compute.light` + 10x churn, `2x rtc0 s2idle`, post-wake Wi-Fi + GPU, `DMESG_FAULTS_AFTER=0 DELTA=0`, and clean restore to saved default (`boot_id=91cbfd77`, `Enforcing`, `failed=0`, `marker=none`, built-in speakers silent).
+- **Used by:** `TEST-ROWS-B`, `MERGETRAIN6`, `aurora-silicon/linux#5090`, `aurora-silicon/hardware-validation`.
+- **Tainted:** no

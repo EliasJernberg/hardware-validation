@@ -1,0 +1,191 @@
+=== LINUX#5090 TARGETED T8140 EVENT-LOG DTB + GPU + 2x S2IDLE VERIFICATION ===
+DATE=2026-12-08T10:34:05+11:00
+UNAME=7.3.0-84734bd09c79-47817180667.1-aurora-edge
+MODEL=Apple MacBook Neo
+COMPAT=apple,j700,apple,t8140,apple,arm-platform,
+BOOT_ID=72c21363-64ad-4b28-830a-ff84b24e88cc
+SELINUX=Enforcing
+FAILED_UNITS=0
+DMESG_FAULTS_BOOT=0
+--- 1. Live DT /proc/device-tree/soc/event-log-handler@300700000 ---
+total 0
+drwxr-xr-x.   2 root root   0 Dec  8 10:33 .
+drwxr-xr-x. 122 root root   0 Dec  8 10:33 ..
+-r--r--r--.   1 root root 132 Dec  8 10:33 apple,event-logs
+-r--r--r--.   1 root root  42 Dec  8 10:33 compatible
+-r--r--r--.   1 root root   4 Dec  8 10:33 interrupt-parent
+-r--r--r--.   1 root root 108 Dec  8 10:33 interrupts
+-r--r--r--.   1 root root  18 Dec  8 10:33 name
+-r--r--r--.   1 root root 160 Dec  8 10:33 reg
+LIVE_DT_EVENT_LOGS_BYTES=132 TRIPLETS=11 EXACT_MATCH=PASS
+  [00] line=0 reg=0 off=0x380b0
+  [01] line=0 reg=0 off=0x76000
+  [02] line=1 reg=1 off=0x3c25c
+  [03] line=2 reg=2 off=0x6c004
+  [04] line=3 reg=3 off=0x78000
+  [05] line=4 reg=4 off=0x3ff0
+  [06] line=5 reg=5 off=0xff0
+  [07] line=6 reg=6 off=0x2a00
+  [08] line=7 reg=7 off=0xff0
+  [09] line=8 reg=8 off=0xa98c4
+  [10] line=8 reg=9 off=0x200
+--- 1b. event-log-handler driver / dmesg / interrupts (pre-sleep) ---
+[    0.165979] apple-pmgr-pwrstate 300700000.power-management:power-controller@1f0: always-on domain gfx is off at boot, turning it on
+[    0.221027] apple-sleep 300700000.sleep-controller: deep sleep is the default: boot object resumes 0
+[    4.157726] EDAC DEVICE1: Giving out device to module apple_soc_edac controller apple_soc_edac: DEV 300700000.event-log-handler (INTERRUPT)
+[    4.158387] apple_soc_edac 300700000.event-log-handler: monitoring 9 error sources
+ 154:          0          0          0          0          0          0  AIC2                 65768 Level     300700000.event-log-handler
+ 155:          0          0          0          0          0          0  AIC2                 65769 Level     300700000.event-log-handler
+ 156:          0          0          0          0          0          0  AIC2                 65797 Level     300700000.event-log-handler
+ 157:          0          0          0          0          0          0  AIC2                 65814 Level     300700000.event-log-handler
+ 158:          0          0          0          0          0          0  AIC2                 65573 Level     300700000.event-log-handler
+ 159:          0          0          0          0          0          0  AIC2                 65574 Level     300700000.event-log-handler
+ 160:          0          0          0          0          0          0  AIC2                 66188 Level     300700000.event-log-handler
+ 161:          0          0          0          0          0          0  AIC2                 66180 Level     300700000.event-log-handler
+ 162:          0          0          0          0          0          0  AIC2                 66415 Level     300700000.event-log-handler
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.event-log-handler -> ../../../devices/platform/soc/300700000.event-log-handler
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management -> ../../../devices/platform/soc/300700000.power-management
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@10000 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@10000
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@108 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@108
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@110 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@110
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@118 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@118
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@120 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@120
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@138 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@138
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@140 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@140
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@148 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@148
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@150 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@150
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@158 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@158
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@160 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@160
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@168 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@168
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@170 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@170
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@178 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@178
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@180 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@180
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@188 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@188
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@190 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@190
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@198 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@198
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@1a0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@1a0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@1a8 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@1a8
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@1b8 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@1b8
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@1e8 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@1e8
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@1f0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@1f0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@218 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@218
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@220 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@220
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@228 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@228
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@230 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@230
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@238 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@238
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@240 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@240
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@250 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@250
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@258 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@258
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@260 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@260
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@268 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@268
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@270 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@270
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@278 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@278
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@280 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@280
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@288 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@288
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@290 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@290
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@298 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@298
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@2a0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@2a0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@2a8 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@2a8
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@2b0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@2b0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@2b8 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@2b8
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@2c0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@2c0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@2c8 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@2c8
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@2d0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@2d0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@2d8 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@2d8
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@2e0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@2e0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@2e8 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@2e8
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@2f0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@2f0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@2f8 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@2f8
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@300 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@300
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@308 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@308
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@310 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@310
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@318 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@318
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@320 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@320
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@328 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@328
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@330 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@330
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@338 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@338
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@340 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@340
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@348 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@348
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@350 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@350
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@358 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@358
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@360 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@360
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@368 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@368
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@370 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@370
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@378 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@378
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@380 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@380
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@388 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@388
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@390 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@390
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@398 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@398
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@3a0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@3a0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@3c0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@3c0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@3d0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@3d0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@3d8 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@3d8
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@3e0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@3e0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@3e8 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@3e8
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@3f0 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@3f0
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4000 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4000
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4008 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4008
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4010 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4010
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4018 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4018
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4020 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4020
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4028 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4028
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4030 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4030
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4038 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4038
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4040 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4040
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4048 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4048
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4050 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4050
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4058 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4058
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@4060 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@4060
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@60 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@60
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@8000 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@8000
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@8008 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@8008
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@8010 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@8010
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@8018 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@8018
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@8020 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@8020
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.power-management:power-controller@c00 -> ../../../devices/platform/soc/300700000.power-management/300700000.power-management:power-controller@c00
+lrwxrwxrwx. 1 root root 0 Dec  8 10:33 /sys/bus/platform/devices/300700000.sleep-controller -> ../../../devices/platform/soc/300700000.sleep-controller
+
+/sys/bus/platform/drivers/xlnx_event_manager:
+total 0
+drwxr-xr-x.   2 root root     0 Dec  8 10:33 .
+drwxr-xr-x. 515 root root     0 Dec  8 10:33 ..
+--w-------.   1 root root 16384 Dec  8 10:34 bind
+lrwxrwxrwx.   1 root root     0 Dec  8 10:34 module -> ../../../../module/xlnx_event_manager
+--w-------.   1 root root 16384 Dec  8 10:33 uevent
+--w-------.   1 root root 16384 Dec  8 10:34 unbind
+--- 2. Borealis GPU render.light + render.mdi + compute.light + 10x churn ---
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":135.5014,"p5":135.5014,"p95":135.6337,"n":5,"samples":[135.5748,135.5014,135.5014,135.5014,135.6484]},"latency_us":{"unit":"us","better":"lower","median":130.462,"p5":121.319,"p95":144.255,"n":9222},"submit_cpu_us":{"unit":"us","better":"lower","median":14.185,"p5":13.81,"p95":14.851,"n":9222},"record_cpu_us":{"unit":"us","better":"lower","median":4.125,"p5":4.041,"p95":4.208,"n":9222},"gpu_us":{"unit":"us","better":"lower","median":9.208,"p5":9,"p95":9.583,"n":5522},"gpu_gap_us":{"unit":"us","better":"lower","median":125.583,"p5":122.044,"p95":137.956,"n":5522},"us_per_submit_timed":{"unit":"us","better":"lower","median":135.7958,"p5":135.7294,"p95":135.9287,"n":3,"samples":[135.9434,135.722,135.7958]}},"counts":{"submits":9222},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":34.2841,"p5":34.2804,"p95":34.3143,"n":5,"samples":[34.2794,34.2841,34.303,34.2841,34.3171]},"latency_us":{"unit":"us","better":"lower","median":131.945,"p5":119.487,"p95":143.278,"n":36450},"submit_cpu_us":{"unit":"us","better":"lower","median":13.643,"p5":11.875,"p95":24.7255,"n":36450},"record_cpu_us":{"unit":"us","better":"lower","median":4.417,"p5":3.625,"p95":8.958,"n":36450},"gpu_us":{"unit":"us","better":"lower","median":7.333,"p5":5.666,"p95":8.708,"n":21878},"gpu_gap_us":{"unit":"us","better":"lower","median":34.167,"p5":0.75,"p95":55.1311,"n":21878},"us_per_submit_timed":{"unit":"us","better":"lower","median":34.2841,"p5":34.2672,"p95":34.2926,"n":3,"samples":[34.2936,34.2654,34.2841]}},"counts":{"submits":36450},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.mdi","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":215.5172,"p5":215.5172,"p95":216.0015,"n":5,"samples":[215.5172,215.5172,215.7032,216.0761,215.5172]},"latency_us":{"unit":"us","better":"lower","median":203.731,"p5":198.855,"p95":220.998,"n":5796},"submit_cpu_us":{"unit":"us","better":"lower","median":22.226,"p5":21.75,"p95":23.017,"n":5796},"record_cpu_us":{"unit":"us","better":"lower","median":8.792,"p5":8.667,"p95":9.184,"n":5796},"gpu_us":{"unit":"us","better":"lower","median":71.917,"p5":71.375,"p95":72.334,"n":3480},"gpu_gap_us":{"unit":"us","better":"lower","median":140.625,"p5":136.498,"p95":158.584,"n":3480},"us_per_submit_timed":{"unit":"us","better":"lower","median":215.5172,"p5":215.5172,"p95":215.5172,"n":3,"samples":[215.5172,215.5172,215.5172]},"mdraws_s":{"unit":"Mdraws/s","better":"higher","median":19.0054,"p5":18.9628,"p95":19.0054,"n":5,"samples":[19.0054,19.0054,18.9891,18.9563,19.0054]}},"counts":{"submits":5796},"check":{"crc":"06f8412a","expected":"06f8412a","valid":true},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"render.mdi","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":62.6566,"p5":62.6002,"p95":63.9282,"n":5,"samples":[64.2343,62.6253,62.7038,62.6566,62.5939]},"latency_us":{"unit":"us","better":"lower","median":239.6,"p5":212.831,"p95":264.366,"n":19855},"submit_cpu_us":{"unit":"us","better":"lower","median":22.583,"p5":20.226,"p95":33.893,"n":19855},"record_cpu_us":{"unit":"us","better":"lower","median":10,"p5":8.833,"p95":21.2493,"n":19855},"gpu_us":{"unit":"us","better":"lower","median":81.25,"p5":80.667,"p95":83.333,"n":9164},"gpu_gap_us":{"unit":"us","better":"lower","median":0.25,"p5":0.25,"p95":0.292,"n":9164},"us_per_submit_timed":{"unit":"us","better":"lower","median":81.8599,"p5":81.7876,"p95":81.884,"n":3,"samples":[81.8867,81.7795,81.8599]},"mdraws_s":{"unit":"Mdraws/s","better":"higher","median":65.3722,"p5":64.0778,"p95":65.4311,"n":5,"samples":[63.7665,65.4049,65.323,65.3722,65.4377]}},"counts":{"submits":19855},"check":{"crc":"06f8412a","expected":"06f8412a","valid":true},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":106.2022,"p5":105.9861,"p95":106.2925,"n":5,"samples":[106.2022,106.2925,105.9771,106.0221,106.2925]},"latency_us":{"unit":"us","better":"lower","median":103.511,"p5":96.82,"p95":115.7783,"n":11775},"submit_cpu_us":{"unit":"us","better":"lower","median":11.809,"p5":11.559,"p95":12.25,"n":11775},"record_cpu_us":{"unit":"us","better":"lower","median":1.5,"p5":1.417,"p95":1.583,"n":11775},"gpu_us":{"unit":"us","better":"lower","median":1.792,"p5":1.791,"p95":1.792,"n":6951},"gpu_gap_us":{"unit":"us","better":"lower","median":105.417,"p5":100.709,"p95":116.5205,"n":6951},"us_per_submit_timed":{"unit":"us","better":"lower","median":107.9914,"p5":107.6566,"p95":108.0754,"n":3,"samples":[108.0847,107.6195,107.9914]}},"counts":{"submits":11775},"status":"ok","primary":"us_per_submit"}
+{"schema":"gpubench-result/1","lane":"suite","test":"compute.light","params":{},"mode":"queue","depth":4,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":22.6778,"p5":22.6306,"p95":22.6971,"n":5,"samples":[22.6778,22.7004,22.684,22.6634,22.6224]},"latency_us":{"unit":"us","better":"lower","median":88.345,"p5":79.41,"p95":98.761,"n":55140},"submit_cpu_us":{"unit":"us","better":"lower","median":11.625,"p5":8.25,"p95":18.875,"n":55140},"record_cpu_us":{"unit":"us","better":"lower","median":1.375,"p5":1.208,"p95":1.685,"n":55140},"gpu_us":{"unit":"us","better":"lower","median":1.792,"p5":1.75,"p95":1.833,"n":33161},"gpu_gap_us":{"unit":"us","better":"lower","median":27.792,"p5":3.291,"p95":39.459,"n":33161},"us_per_submit_timed":{"unit":"us","better":"lower","median":22.6142,"p5":22.6105,"p95":22.6253,"n":3,"samples":[22.6101,22.6265,22.6142]}},"counts":{"submits":55140},"status":"ok","primary":"us_per_submit"}
+GPU_CHURN_10X=PASS
+--- 3. 2x wakeup-capable PMU-RTC s2idle + post-wake Wi-Fi/GPU/event-log ---
+PMU_RTC=rtc0
+S2IDLE_CYCLE_1_START=10:34:23
+rtcwake: wakeup from "freeze" using rtc0 at Mon Dec  7 23:34:34 2026
+S2IDLE_CYCLE_1_WAKE=10:34:36
+S2IDLE_CYCLE_2_START=10:34:36
+rtcwake: wakeup from "freeze" using rtc0 at Mon Dec  7 23:34:47 2026
+S2IDLE_CYCLE_2_WAKE=10:34:49
+S2IDLE_2X=PASS
+WIFI_STATE=neo-wifi0:wifi:connected
+{"schema":"gpubench-result/1","lane":"suite","test":"render.light","params":{},"mode":"queue","depth":1,"warmup_ms":300,"runs":5,"run_ms":250,"metrics":{"us_per_submit":{"unit":"us","better":"lower","median":136.3884,"p5":136.0619,"p95":136.448,"n":5,"samples":[136.2398,136.3884,136.3884,136.0174,136.4629]},"latency_us":{"unit":"us","better":"lower","median":130.754,"p5":126.7785,"p95":144.9125,"n":9171},"submit_cpu_us":{"unit":"us","better":"lower","median":14.142,"p5":13.767,"p95":14.875,"n":9171},"record_cpu_us":{"unit":"us","better":"lower","median":4.208,"p5":4.125,"p95":4.292,"n":9171},"gpu_us":{"unit":"us","better":"lower","median":9.292,"p5":9.083,"p95":9.667,"n":5493},"gpu_gap_us":{"unit":"us","better":"lower","median":125.833,"p5":123.209,"p95":139.8252,"n":5493},"us_per_submit_timed":{"unit":"us","better":"lower","median":136.612,"p5":136.4108,"p95":136.612,"n":3,"samples":[136.3884,136.612,136.612]}},"counts":{"submits":9171},"status":"ok","primary":"us_per_submit"}
+POST_WAKE_GPU=PASS
+[    0.165979] apple-pmgr-pwrstate 300700000.power-management:power-controller@1f0: always-on domain gfx is off at boot, turning it on
+[    0.221027] apple-sleep 300700000.sleep-controller: deep sleep is the default: boot object resumes 0
+[    4.157726] EDAC DEVICE1: Giving out device to module apple_soc_edac controller apple_soc_edac: DEV 300700000.event-log-handler (INTERRUPT)
+[    4.158387] apple_soc_edac 300700000.event-log-handler: monitoring 9 error sources
+ 154:          0          0          0          0          0          0  AIC2                 65768 Level     300700000.event-log-handler
+ 155:          0          0          0          0          0          0  AIC2                 65769 Level     300700000.event-log-handler
+ 156:          0          0          0          0          0          0  AIC2                 65797 Level     300700000.event-log-handler
+ 157:          0          0          0          0          0          0  AIC2                 65814 Level     300700000.event-log-handler
+ 158:          0          0          0          0          0          0  AIC2                 65573 Level     300700000.event-log-handler
+ 159:          0          0          0          0          0          0  AIC2                 65574 Level     300700000.event-log-handler
+ 160:          0          0          0          0          0          0  AIC2                 66188 Level     300700000.event-log-handler
+ 161:          0          0          0          0          0          0  AIC2                 66180 Level     300700000.event-log-handler
+ 162:          0          0          0          0          0          0  AIC2                 66415 Level     300700000.event-log-handler
+DMESG_FAULTS_AFTER=0 DELTA=0
+=== LINUX#5090 TARGETED PASS ===
+TARGETED_RC=0
