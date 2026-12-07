@@ -353,11 +353,9 @@ features:
     state: working
   sensors-aop:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-checks.log
-    kernel: 1675a62307d2
-    note: 6 AOP IIO sensors read live (lid angle, ALS, ALS temp, accel, gyro, devmotion)
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/pull/2804#issuecomment-7469967416
+    kernel: 4030296dec2c
     state: working
   sep:
     aura: 1.0.0b19
