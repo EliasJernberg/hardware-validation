@@ -1,0 +1,43 @@
+# 20261207-j613-gpu-rt-mesh: Vulkan RT + Mesh Shader verification on J613 (M3 Air 13", T8122 / G15G C0)
+
+- What: end-to-end verification of hardware ray tracing (`VK_KHR_acceleration_structure`, `VK_KHR_ray_query`, `VK_KHR_ray_tracing_pipeline`) and `VK_EXT_mesh_shader` (`taskShader`, `meshShader`, `multiviewMeshShader`, `meshShaderQueries`) on the installed default stack.
+- Board: J613 (`Apple MacBook Air (13-inch, M3, 2024)`, `T8122`, 10-core `Apple M3 (G15G C0)`), OS + System FW 27.2 (`26B123`, `mBoot-20457.41.3`).
+- Stack (installed default, zero overlays, default kernel command line):
+  - Kernel: `7.3.0-1-56.202612070127-ARCH` (`linux` `main` `717b87c9740f`, includes G15G `VK_EXT_mesh_shader` enablement from `linux#4943`)
+  - Mesa / Borealis: `mesa-aurora` / `vulkan-aurora` `1:26.3.0_devel.202612070125.73256d5c5e0-1` (`aurora-wip` `73256d5c5e0b`, Vulkan `1.4.363`)
+  - Stage 2: `aura 1.0.0b20.r20261207.gc95d650e` + `uboot-aurora 2026.07.aurora15.r20261202.g0eb95ea8`
+
+## Advertised extensions and features
+
+- `VK_EXT_mesh_shader`: extension revision 1
+  - `taskShader = true`, `meshShader = true`, `multiviewMeshShader = true`, `meshShaderQueries = true`
+  - `maxTaskWorkGroupInvocations = 1024`, `maxMeshWorkGroupInvocations = 256` (raised to `1024` in merged `mesa#2011`), `maxMeshOutputVertices = 256`, `maxMeshOutputPrimitives = 256`
+- `VK_KHR_acceleration_structure`: extension revision 13
+- `VK_KHR_ray_query`: extension revision 1
+- `VK_KHR_ray_tracing_pipeline`: extension revision 1
+
+## Mesh shader payload results (normal + `ASAHI_MESA_DEBUG=verify`)
+
+Self-contained Vulkan `VK_EXT_mesh_shader` verifier rendering 64x64 RGBA8 frames with CPU pixel readback and `VK_QUERY_TYPE_MESH_PRIMITIVES_GENERATED_EXT` query checks:
+
+- **Normal:**
+  - `mesh-only-direct` (`vkCmdDrawMeshTasksEXT`, 32-thread mesh WG): `bad_pixels=0/4096`, `sample=(64,128,191,255)`, `mesh_prims_query=1` (exp `1`) -> **PASS**
+  - `task+mesh-direct` (`taskPayloadSharedEXT` + `shared` WG memory -> 4 mesh WGs): `bad_pixels=0/4096`, `sample=(32,223,96,255)`, `mesh_prims_query=8` (exp `8`) -> **PASS**
+  - `task+mesh-indirect` (`vkCmdDrawMeshTasksIndirectEXT` -> task + 4 mesh WGs): `bad_pixels=0/4096`, `sample=(32,223,96,255)`, `mesh_prims_query=8` (exp `8`) -> **PASS**
+- **`ASAHI_MESA_DEBUG=verify`:**
+  - Identical 3/3 **PASS** (`bad_pixels=0/4096`, `mesh_prims_query` = `1`, `8`, `8`).
+
+## Hardware ray tracing results (`gpubench-rt-vk`)
+
+- `rt.asbuild` (`kind=blas`, `build=fasttrace`, `tris=65536`): `status=ok`, **42.83 Mtri/s** (`1518.12 us` GPU median)
+- `rt.asbuild` (`kind=refit`, `tris=65536`): `status=ok`, **239.1 Mtri/s** (`272.0 us` GPU median)
+- `rt.asbuild` (`kind=tlas`): `status=ok`, **39.7 Minst/s**
+- `rt.rays` (`kind=coherent`, `medium`): `status=ok`, **491.3 Mray/s**
+- `rt.rays` (`kind=incoherent`, `medium`): `status=ok`, **370.2 Mray/s**
+- `rt.scene` (`preset=light`, `1280x720`, `trace=query`): `status=ok`, **1121.31 fps / 563.9 Mray/s**, `image_crc32=b500519b`
+- `rt.scene` (`preset=light`, `1280x720`, `trace=pipeline`): `status=ok`, **1092.58 fps / 534.5 Mray/s**, exact matching `image_crc32=b500519b`
+
+## System health
+
+- Failed systemd units: `0`
+- GPU / MMU / firmware faults in `dmesg`: `0`
