@@ -1,0 +1,20 @@
+Dec 07 08:39:16 k114s wpa_supplicant[1834]: wlp1s0f0: CTRL-EVENT-DISCONNECTED bssid=[bssid redacted] reason=1
+Dec 07 08:39:16 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi Alpha firmware stopped: stage=0x3
+Dec 07 08:39:16 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 0 (117 entries)
+Dec 07 08:39:16 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channels: 2.4 GHz 13, 5 GHz 22, 6 GHz 32 (117 entries)
+Dec 07 08:39:16 k114s wpa_supplicant[1834]: wlp1s0f0: CTRL-EVENT-REGDOM-CHANGE init=CORE type=WORLD
+Dec 07 08:39:16 k114s wpa_supplicant[1834]: wlp1s0f0: CTRL-EVENT-REGDOM-CHANGE init=USER type=COUNTRY alpha2=AU
+Dec 07 08:39:16 k114s wpa_supplicant[1834]: wlp1s0f0: CTRL-EVENT-ASSOC-REJECT bssid=[bssid redacted] status_code=1
+Dec 07 08:39:16 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi command 0x20000 lost transport: stage=0x3 sequence=6360 rx=18183
+Dec 07 08:39:16 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi connect failed: -5
+Dec 07 08:39:17 k114s wpa_supplicant[1834]: wlp1s0f0: CTRL-EVENT-SCAN-FAILED ret=-5
+Dec 07 08:39:47 k114s NetworkManager[1664]: <warn>  [1796593187.2624] platform-linux: do-change-link[4]: failure 100 (Network is down)
+Dec 07 08:39:47 k114s NetworkManager[1664]: <warn>  [1796593187.2624] platform-linux: do-change-link[4]: failure 100 (Network is down)
+Dec 07 08:39:47 k114s wpa_supplicant[1834]: wlp1s0f0: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 07 08:39:47 k114s wpa_supplicant[1834]: wlp1s0f0: CTRL-EVENT-SCAN-FAILED ret=-100
+Dec 07 08:39:47 k114s NetworkManager[1664]: <warn>  [1796593187.7808] platform-linux: do-change-link[4]: failure 100 (Network is down)
+Dec 07 08:39:47 k114s NetworkManager[1664]: <warn>  [1796593187.7810] platform-linux: do-change-link[4]: failure 100 (Network is down)
+Dec 07 08:39:47 k114s NetworkManager[1664]: <warn>  [1796593187.7811] platform-linux: do-change-link[4]: failure 100 (Network is down)
+Dec 07 08:39:47 k114s NetworkManager[1664]: <warn>  [1796593187.7813] platform-linux: do-change-link[4]: failure 100 (Network is down)
+Dec 07 08:39:47 k114s NetworkManager[1664]: <warn>  [1796593187.7815] platform-linux: do-change-link[4]: failure 100 (Network is down)
+Dec 07 08:39:47 k114s NetworkManager[1664]: <warn>  [1796593187.7816] platform-linux: do-change-link[4]: failure 100 (Network is down)

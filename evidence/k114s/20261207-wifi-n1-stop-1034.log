@@ -1,0 +1,13 @@
+Dec 07 09:36:27 k114s kernel: apple_centauri_t6050 0000:01:00.0: enabling device (0000 -> 0002)
+Dec 07 09:36:30 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi firmware channel list: 709 bytes, capabilities: 570 bytes
+Dec 07 09:36:30 k114s kernel: apple_centauri_t6050 0000:01:00.0 wlp1s0f0: renamed from wlan0
+Dec 07 09:36:30 k114s NetworkManager[1649]: <info>  [1796596590.7347] rfkill0: found Wi-Fi radio killswitch (at /sys/devices/platform/1cb0000000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0/ieee80211/phy0/rfkill0) (driver apple_centauri_t6050)
+Dec 07 09:36:34 k114s kernel: apple_centauri_t6050 0000:01:00.0: host power state awake: rc=0 status=0
+Dec 07 09:36:34 k114s kernel: apple_centauri_t6050 0000:01:00.0: TX packet lifetime defaults: rc=0
+Dec 07 09:36:34 k114s kernel: apple_centauri_t6050 0000:01:00.0: TX control profile defaults: rc=0
+Dec 07 10:34:53 k114s wpa_supplicant[1828]: wlp1s0f0: CTRL-EVENT-DISCONNECTED bssid=[bssid redacted] reason=1
+Dec 07 10:34:53 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi Alpha firmware stopped: stage=0x3
+Dec 07 10:34:53 k114s kernel: apple_centauri_t6050 0000:01:00.0: Wi-Fi command 0x7 lost transport: stage=0x3 sequence=632 rx=1375
+Dec 07 10:34:54 k114s wpa_supplicant[1828]: wlp1s0f0: CTRL-EVENT-SCAN-FAILED ret=-5 retry=1
+Dec 07 10:34:55 k114s wpa_supplicant[1828]: wlp1s0f0: CTRL-EVENT-SCAN-FAILED ret=-5 retry=1
+Dec 07 11:17:02 k114s geoclue[15834]: WiFi scan failed
