@@ -1,0 +1,26 @@
+kernel=7.3.0-b6c1f647b105-47702713331.1-aurora-edge model=Apple MacBook Air (15-inch, M3, 2024) trial=aura/edgetry.bin
+DT isp=isp@2a4000000 -> dcp@28ec00000 surface=3
+panel=card1-eDP-1 debugfs=/sys/kernel/debug/dri/1/state
+A panel dpms=On
+A frames=90/90 rc=0 dur_ms=4177 samples=147 lit=113 first_frame_ms=1157 first_lit_ms=984 frame_before_lit=0  after=off
+C1 frames=15/15 rc=0 dur_ms=1670 samples=58 lit=24 first_frame_ms=1170 first_lit_ms=992 frame_before_lit=0  after=off
+C2 frames=15/15 rc=0 dur_ms=1683 samples=58 lit=24 first_frame_ms=1156 first_lit_ms=980 frame_before_lit=0  after=off
+C3 frames=15/15 rc=0 dur_ms=1682 samples=58 lit=24 first_frame_ms=1154 first_lit_ms=977 frame_before_lit=0  after=off
+B panel dpms=Off before stream
+B frames=150/150 rc=0 dur_ms=6164 samples=206 lit=137 first_frame_ms=1155 first_lit_ms=2323 frame_before_lit=1 woke_ms=2056 lit_after_wake=1 after=off
+B panel dpms=On after wake
+panel restored dpms=On (found On)
+--- kernel log since row start (indicator/isp/dcp warnings)
+[  333.555039] j615 kernel: apple-isp 2a4000000.isp: setfile: module colour shading from NVM 15x15, turned, ref 15/15
+[  333.557021] j615 kernel: apple-isp 2a4000000.isp: ch 0: loaded sensor tuning 'apple/isp_1921_01XX.dat' (0xad40 bytes)
+[  333.560022] j615 kernel: apple-isp 2a4000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
+[  338.737041] j615 kernel: apple-isp 2a4000000.isp: setfile: module colour shading from NVM 15x15, turned, ref 15/15
+[  338.739029] j615 kernel: apple-isp 2a4000000.isp: ch 0: loaded sensor tuning 'apple/isp_1921_01XX.dat' (0xad40 bytes)
+[  341.413035] j615 kernel: apple-isp 2a4000000.isp: setfile: module colour shading from NVM 15x15, turned, ref 15/15
+[  341.415032] j615 kernel: apple-isp 2a4000000.isp: ch 0: loaded sensor tuning 'apple/isp_1921_01XX.dat' (0xad40 bytes)
+[  344.103033] j615 kernel: apple-isp 2a4000000.isp: setfile: module colour shading from NVM 15x15, turned, ref 15/15
+[  344.105016] j615 kernel: apple-isp 2a4000000.isp: ch 0: loaded sensor tuning 'apple/isp_1921_01XX.dat' (0xad40 bytes)
+[  349.952030] j615 kernel: apple-isp 2a4000000.isp: setfile: module colour shading from NVM 15x15, turned, ref 15/15
+[  349.954042] j615 kernel: apple-isp 2a4000000.isp: ch 0: loaded sensor tuning 'apple/isp_1921_01XX.dat' (0xad40 bytes)
+--- ISP sensor configs (this boot)
+apple-isp 2a4000000.isp: ch 0: sensor 0x558, 6 configs, platform 0x12, setfile apple/isp_1921_01XX.dat

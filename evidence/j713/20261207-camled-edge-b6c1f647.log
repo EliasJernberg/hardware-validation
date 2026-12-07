@@ -1,0 +1,29 @@
+kernel=7.3.0-b6c1f647b105-47702713331.1-aurora-edge model=Apple MacBook Air (13-inch, M4, 2025) trial=aura/edgetry.bin
+DT isp=isp@48c000000 -> dcp@30ae00000 surface=3
+panel=card1-eDP-1 debugfs=/sys/kernel/debug/dri/1/state
+A panel dpms=On
+A frames=90/90 rc=0 dur_ms=3809 samples=134 lit=115 first_frame_ms=775 first_lit_ms=539 frame_before_lit=0  after=off
+C1 frames=15/15 rc=0 dur_ms=1033 samples=36 lit=26 first_frame_ms=502 first_lit_ms=271 frame_before_lit=0  after=off
+C2 frames=15/15 rc=0 dur_ms=1044 samples=36 lit=26 first_frame_ms=508 first_lit_ms=275 frame_before_lit=0  after=off
+C3 frames=15/15 rc=0 dur_ms=1036 samples=36 lit=26 first_frame_ms=504 first_lit_ms=272 frame_before_lit=0  after=off
+B panel dpms=Off before stream
+B frames=150/150 rc=0 dur_ms=5563 samples=183 lit=112 first_frame_ms=499 first_lit_ms=2354 frame_before_lit=1 woke_ms=2060 lit_after_wake=1 after=off
+B panel dpms=On after wake
+panel restored dpms=On (found On)
+--- kernel log since row start (indicator/isp/dcp warnings)
+[  305.971058] j713 kernel: apple-isp 48c000000.isp: found sensor 958 on ch 0
+[  305.978540] j713 kernel: apple-isp 48c000000.isp: ch 0: sensor 0x958, 13 configs, platform 0x17, setfile apple/isp_2224_01XX.dat
+[  305.978951] j713 kernel: apple-isp 48c000000.isp: ch 0: per-module LSC 19x17 (8-bit)
+[  306.234213] j713 kernel: apple-isp 48c000000.isp: setfile: module colour shading from NVM 19x17, upright, ref 24/21
+[  306.239038] j713 kernel: apple-isp 48c000000.isp: ch 0: loaded sensor tuning 'apple/isp_2224_01XX.dat' (0x6ff4 bytes)
+[  306.245023] j713 kernel: apple-isp 48c000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
+[  310.789023] j713 kernel: apple-isp 48c000000.isp: setfile: module colour shading from NVM 19x17, upright, ref 24/21
+[  310.793021] j713 kernel: apple-isp 48c000000.isp: ch 0: loaded sensor tuning 'apple/isp_2224_01XX.dat' (0x6ff4 bytes)
+[  312.842051] j713 kernel: apple-isp 48c000000.isp: setfile: module colour shading from NVM 19x17, upright, ref 24/21
+[  312.846025] j713 kernel: apple-isp 48c000000.isp: ch 0: loaded sensor tuning 'apple/isp_2224_01XX.dat' (0x6ff4 bytes)
+[  314.889043] j713 kernel: apple-isp 48c000000.isp: setfile: module colour shading from NVM 19x17, upright, ref 24/21
+[  314.894019] j713 kernel: apple-isp 48c000000.isp: ch 0: loaded sensor tuning 'apple/isp_2224_01XX.dat' (0x6ff4 bytes)
+[  320.154058] j713 kernel: apple-isp 48c000000.isp: setfile: module colour shading from NVM 19x17, upright, ref 24/21
+[  320.158028] j713 kernel: apple-isp 48c000000.isp: ch 0: loaded sensor tuning 'apple/isp_2224_01XX.dat' (0x6ff4 bytes)
+--- ISP sensor configs (this boot)
+apple-isp 48c000000.isp: ch 0: sensor 0x958, 13 configs, platform 0x17, setfile apple/isp_2224_01XX.dat
