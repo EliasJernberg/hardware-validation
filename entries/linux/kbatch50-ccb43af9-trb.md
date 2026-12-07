@@ -1,0 +1,13 @@
+# trb-kbatch50 (`ccb43af97d49`) — 3-Mac / 2-family guarded own-DTB 1-shot PASS (`#5033`, `#5064`, `#5061`)
+
+- **Integration head:** `ccb43af97d494f2d74f7b910a7e0c5d5183798ec` on `aurora/main@eda73ef8e096`
+- **Cloud build:** [`47903232766`](https://github.com/aurora-silicon/cloud-build/actions/runs/47903232766) (`SHA256SUMS` 8/8 OK; `vmlinuz-7.3.0+` sha256 `5be3f3d698d232c261e59591d269e7676e679658fd657eada4809d27a8bdbb6e`; temp branch `cloud-build/ccb43af97d49` deleted)
+- **PR exact-blob provenance:**
+  - `linux#5033` (`a4845ad49449b21c678dcde0e08103a9eba14804`): 7/7 driver blobs exact; `tools/asahi/run-host-tests.py` clean 3-way merge.
+  - `linux#5064` (`a64cffb3c0966d9f7a67f46ddd3590dabb708964`): 2/2 exact blobs.
+  - `linux#5061` (`b4f1d78fb4b734552fdb56c7f275cb78c7024ee1`): 1/1 exact blob.
+- **Results (all 3 booted `7.3.0+` with own compiled DTB, built-in speakers silent, restored cleanly to saved `7.3.0-84734bd09c79-47817180667.1-aurora-edge`, `SELinux=Enforcing`, `failed=0`, `MARKER=none`, `LEFTOVER_VMLINUZ=0`):**
+  - `J700` (MacBook Neo A18 Pro `T8140` / `G17P B1`, DTB `t8140-j700.dtb` `bc4d8473`, `boot_id=c78dfe01`): `Touch ID: restored 3`, unlock preflight gate passed, 4 `apple-jpeg` V4L2 nodes, 9 `event-log-handler` IRQs (`0` counts), Borealis `render.light` `34.3 us/sub`, `render.mdi` `65.4 Mdraws/s` (CRC `06f8412a` valid), `compute.light` `22.6 us/sub`, `GPU_CHURN_10X=PASS`, **2x PMU-RTC `rtc0` `s2idle` PASS** + `neo-wifi0` connected + `POST_WAKE_GPU=PASS`, `DMESG_FAULTS DELTA=0`. Restored `boot_id=40238974`.
+  - `J616s` (MacBook Pro M4 Pro `T6040` / `G16S B1`, DTB `t6040-j616s.dtb` `15d9edca`, `boot_id=ebe698be`): `Touch ID: restored 1`, unlock preflight gate passed, 4 `apple-jpeg` V4L2 nodes, 21 `event-log-handler` IRQs (`0` counts), Borealis `render.light` `35.9 us/sub`, `render.mdi` `78.0 Mdraws/s` (CRC `06f8412a` valid), `compute.light` `21.9 us/sub`, `GPU_CHURN_10X=PASS` (`s2idle` skipped due to probe selecting non-wakeup `rtc0`). Restored `boot_id=ddbadcde`.
+  - `J713` (MacBook Air M4 `T8132` / `G16G B0`, DTB `t8132-j713.dtb` `c44fefda`, `boot_id=3e9fcd65`): `Touch ID: restored 1`, unlock preflight gate passed (confirming `t8132-desktop` `#5061` non-regression on T8132 laptop), 4 `apple-jpeg` V4L2 nodes, 12 `380700000.event-log-handler` IRQs (`0` counts), Borealis `render.light` `71.2 us/sub`, `render.mdi` `34.6 Mdraws/s` (CRC `06f8412a` valid), `compute.light` `37.1 us/sub`, `GPU_CHURN_10X=PASS` (`s2idle` skipped due to probe selecting non-wakeup `rtc0`). Restored `boot_id=d35836c2`.
+- **Local traces:** `/Volumes/AuroraS500/traces/kernel/20261208-test-rows-b-batch50/` (`tainted: no`, 0 serials).
