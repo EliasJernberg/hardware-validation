@@ -345,16 +345,14 @@ features:
       aborts. Default f5f6446c still predates #4431 until promotion'
     state: working
   prores:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows2.log
-    kernel: 1675a62307d2
-    note: V4L2 hardware decode of all 6 profiles (1080p + 4K) = 63.3-63.5 dB vs ffmpeg,
-      hardware encode of every profile decodes cleanly (byte-identical to the J413/J473
-      results). ffmpeg prores_v4l2m2m / GStreamer v4l2prores* missing on this Mac
-      only because it has Fedora's stock ffmpeg/gst (Aurora builds pending; they work
-      on J413/J473)
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-prores-parity-f5f6446c.log
+    kernel: f5f6446c0265
+    note: 'apple-prores + apple-prores-decode on saved EDGE f5f6446c + ffmpeg-free-9.0.2-4.fc45.aurora2
+      / gstreamer1-plugins-good-1.28.9-1.fc45.aurora1: ffmpeg prores_v4l2m2m HQ 1080p
+      (30/30f yuv422p10le, 0 decode errors), GStreamer v4l2proresenc Proxy 1080p (30/30f
+      yuv422p10le, 0 decode errors), and v4l2proresdec hardware decode PASS (0 faults);
+      retains prior 6-profile 1080p+4K V4L2 63.3-63.5 dB validation.'
     state: working
   reboot:
     aura: 1.0.0b19
