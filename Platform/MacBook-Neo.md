@@ -19,6 +19,7 @@
 | Microphones (HQ default, LP hidden) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
 | Mic hardware disconnect on lid close (capture recovers on open) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-mic-lid-353-750aeaa9.log) |
 | Camera | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
+| On-screen camera and microphone privacy indicator (GNOME) | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7485262645) |
 | Wi-Fi | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-edge-c12080044-84734bd0.log) |
 | Wi-Fi 6 GHz band (Wi-Fi 6E / 7) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-wifi-6ghz.log) |
 | Bluetooth | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
@@ -58,7 +59,7 @@
 | Geekbench 6 CPU (single / multi) | [✅](https://browser.geekbench.com/v6/cpu/19558775) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7005476) |
 
-47 of 51 applicable cells working (0 not applicable).
+48 of 52 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
