@@ -412,6 +412,17 @@ features:
       30f 1080p 63.8 fps (+4.80 dB PSNR-Y), repeat & post-s2idle/post-deep byte-identical,
       0 stream-15/MCTF faults; 27.2 stub'
     state: working
+  wake-on-lan:
+    aura: dev-fd476e2940db
+    by: satchlj
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j613/20261206-wowlan.log
+    issue: https://github.com/aurora-silicon/linux/issues/4653
+    kernel: 5afe919c8cc7
+    note: WoWLAN magic packet wakes from s2idle (brcmf_pcie_intr, 2/2 in +0.42s/+0.11s);
+      default deep refuses WoWLAN and powers Wi-Fi off (D3hot->D0 inaccessible), no
+      wake
+    state: partial
   wifi:
     aura: 1.0.0b18-g16648d69
     by: satchlj
