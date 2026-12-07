@@ -482,16 +482,16 @@ features:
     state: working
   wake-on-lan:
     aura: 1.0.0b19
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/139faa1/evidence/j413/20261207-mac-j413-native-wowlan-macos.log
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-wowlan-deep-edge84734.log
     issue: https://github.com/aurora-silicon/linux/pull/4977
-    kernel: f5f6446c0265
-    note: 'Default kernel: WoWLAN wakes from s2idle only. Fix linux#4977 (brcmfmac
-      WoWLAN over the SMC wifibt relay + T8112 REG_ON ADT template): on the J413 a
-      magic packet wakes from DEEP 1 s after the packet (2/2, SMC.OutboxNotEmpty/wifibt),
-      150 s control RTC-only, no firmware reload (2026-12-07 one-shot rows). Working
-      once merged and released.'
-    state: partial
+    kernel: 84734bd09c79
+    note: 'Released EDGE aurora-edge-20261207-1400 (84734bd0, has linux#4977): Linux
+      wakes from DEEP sleep on a Wi-Fi magic packet (packet 01:31:46.87, resume 01:31:47,
+      wake source SMC.OutboxNotEmpty, SMC wake record wifibt, brcmfmac firmware kept/hot
+      resume); s2idle WoWLAN worked before. RTC-only controls in the #4977 rows. Saved
+      default f5f6446c predates #4977: it arrives with the next promotion.'
+    state: working
   wifi:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-edge-c12080044-84734bd0.log
