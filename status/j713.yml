@@ -465,17 +465,15 @@ features:
       Device/0 in 1.0 s, open restores Device/1 in 1.0 s'
     state: working
   usb:
-    aura: dev-fd476e2940db
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/9f5ffded42e9d1a8e912c369842024a03713eb12/evidence/j713/20261207-usb-drswap-4400-fix.log
-    issue: https://github.com/aurora-silicon/linux/pull/4957
-    kernel: 5afe919c8cc7
-    note: 'Stub 27.2. USB 2 gadget and 480 Mb/s host enumeration pass; 480 Mb/s and
-      10 Gb/s root hubs register on host attach. Dual-role J413 tether capture proved
-      J713 SN201202x SWDF permanently wedges CMD1; fix PR adds apple,no-data-role-swap
-      on hpm0/hpm1 (verified on J713: -EOPNOTSUPP in 0.02 ms, CMD1=00000000, LOCK
-      OK, s2idle PASS). SuperSpeed device fixture still pending.'
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-edge-84734bd0-usb-drswap.log
+    issue: https://github.com/aurora-silicon/linux/issues/4416
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd0 (includes #4957): apple,no-data-role-swap active
+      on hpm0/hpm1 (1-0a/1-0c), DR_SWAP returns -EOPNOTSUPP in 0.01-0.02 ms, CMD1=00000000,
+      LOCK(0000) OK, PMU RTC s2idle PASS, BAD_COUNT=0, TAINTED=4. USB 2 host/gadget
+      work; SuperSpeed device fixture still pending (hands).'
     state: partial
   usb-pd:
     aura: 1.0.0b19
@@ -513,14 +511,16 @@ features:
     kernel: a36ceba6307f
     state: working
   wake-on-lan:
-    aura: 1.0.0b19
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/12f9bda9a01de5fb25965c9202bc75cf40770d7f/evidence/j713/20261207-wake-on-lan.log
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-t8132-wowl-5028.log
     issue: https://github.com/aurora-silicon/linux/issues/4653
-    kernel: f5f6446c0265
-    note: 'WoWLAN magic packet wakes from s2idle (+2 s, brcmf_pcie_intr); default
-      deep sleeps without WoWLAN (brcmfmac: wakes only from suspend-to-idle), RTC
-      woke it'
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd0 unmodified still falls back to s2idle-only WoWLAN
+      because T8132 DT lacks apple,wake-reasons on &smc. PR #5028 (84fe1eb8bd74) adds
+      ADT wake reasons on T8132: verified on J713 + 84734bd0 (0.65 s deep-sleep magic-packet
+      wake via SMC.OutboxNotEmpty/wifibt, firmware kept hot resume). Set working once
+      #5028 ships in EDGE.'
     state: partial
   wifi:
     date: '2026-12-08'
