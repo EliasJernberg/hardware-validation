@@ -61,14 +61,15 @@ features:
     note: EDGE cut c12071636-282befd3
     state: working
   cam-privacy-led:
-    aura: fd476e29
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/1f88ff9/evidence/j615/20261207-camled-edge-b6c1f647.log
-    kernel: b6c1f647b105
-    note: 'Physical LED on while streaming seen by Ryan 12-04. EDGE b6c1f647 one-shot
-      (12-07 11:00 slot): software indicator on DCP surface 3 lit before the first
-      frame in 4/4 panel-on streams (977-992 ms vs 1154-1170 ms), off after every
-      stream; panel-off start lit 267 ms after wake.'
+    aura: 1.0.0b19
+    by: CAMLED-ALL
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/0898458/evidence/j615/20261208-camled-s2idle-f5f6446c.log
+    kernel: f5f6446c0265
+    note: Physical LED seen by Ryan 12-04. Software indicator on DCP surface 3 proven
+      on saved f5f6446c pre-sleep (60/60, lit 989 ms vs frame 1166 ms) and post-15s
+      PMU RTC s2idle wake (60/60, lit 981 ms vs frame 1160 ms), off after every stop
+      (frame_before_lit=0).
     state: working
   camera:
     aura: 1.0.0b19
