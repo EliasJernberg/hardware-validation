@@ -45,7 +45,7 @@ features:
   - {id: cpufreq, name: "CPU frequency scaling (all clusters reach max, idle down)"}
   - {id: cpuidle, name: "CPU idle states (deep idle, residency)"}
   - {id: perf-pmu, name: "CPU performance counters (perf on every core type)"}
-  - {id: sme, name: "Arm SME matrix unit (M4 and later)", boards: [j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct]}
+  - {id: sme, name: "Arm SME matrix unit (M4 / A18 Pro and later)", boards: [j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700]}
   - {id: mte, name: "Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later)", boards: [k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct]}
   - {id: s2idle, name: "Sleep (s2idle) + wake"}
   - {id: deep-sleep, name: "Deep sleep (SoC off) + wake"}

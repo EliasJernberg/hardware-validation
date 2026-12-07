@@ -1,0 +1,10 @@
+date: 2026-12-07T01:29:31Z
+host: aurora (Apple MacBook Neo / apple,j700apple,t8140apple,arm-platform)
+kernel: 7.3.0-41.fc44.aurora.aarch64
+aura-stage1: 1.0.0b8
+aura-stage2: 1.0.0b13-g5dcf62d0
+os-fw: 26.6.2
+boot_id: a894b453-5c22-4d9d-9475-bf3a6fd49bc3
+sme_default_vector_length: 64
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti ecv afp rpres sme smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 sme2 smei16i32 smebi32i32 apple_apflg
+AT_HWCAP2=0x1a03fba6181 svl=64_bytes (512_bits) fmopa_za0_16x16_ok=1 row0=[0.5, 1.0, ..., 8.0]

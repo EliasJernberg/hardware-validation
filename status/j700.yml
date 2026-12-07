@@ -349,6 +349,16 @@ features:
     note: SMC hwmon sensors, AC state, lid/power input device and the PMU RTC (wakealarm)
       present
     state: working
+  sme:
+    aura: 1.0.0b13
+    by: DjDeveloperr
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-sme.log
+    kernel: 7.3.0-41
+    note: 'SMSTART/RDSVL/FMOPA/SMSTOP executed in a user process on A18 Pro (T8140):
+      streaming vector length 64 bytes (512 bits), AT_HWCAP2=0x1a03fba6181 (sme +
+      sme2), ZA0 16x16 fp32 outer product exact.'
+    state: working
   speakers:
     aura: 1.0.0b19
     by: RyanTheTide
