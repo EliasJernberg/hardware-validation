@@ -80,6 +80,15 @@ features:
     note: 'apple-isp (/dev/video0) NV12 capture: 20 frames v4l2 (62.2 MB) and 20 frames
       gst (84.8 MB), rc 0'
     state: working
+  capture-privacy-overlay:
+    aura: 1.0.0b19
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7485617335
+    kernel: f5f6446c0265
+    note: GNOME 51 saved-stack runtime preview, a1f4ae577b05 overlay, all eight capture
+      states verified in eDP scanout; reserved-band bar
+    state: working
   cpu-info:
     aura: 1.0.0b19
     by: RyanTheTide
