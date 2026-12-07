@@ -61,17 +61,17 @@ features:
     note: EDGE cut c12080044-84734bd0
     state: working
   cam-privacy-led:
-    aura: 5bea9d15
-    by: CAMLED-ALL
+    aura: 13ecd872
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/9446ac1/evidence/j713/20261208-camled-desk-282befd3.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/164cf25/evidence/j713/20261208-camled-desk-s2idle-84734bd0.log
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: 282befd36b20
-    note: 'EDGE 282befd3 one-shot: software indicator on DCP surface 3 lit 263-266
-      ms before 1st frame on both main camera (/dev/video0 60/60) and Desk View Camera
-      (/dev/video1 #4778 60/60) and after Desk->Main handoff (30/30), off after every
-      stop (frame_before_lit=0). Saved default f5f6446c predates wiring; physical
-      LED not yet witnessed (Macs covered).'
+    kernel: 84734bd09c79
+    note: 'EDGE 84734bd0 (aura 13ecd872): /dev/video0 Main (60/60, lit 513ms < frame
+      776ms), /dev/video1 Desk View (60/60, lit 267ms < frame 534ms), Desk->Main (30/30,
+      lit 267ms < frame 534ms), and post-15s PMU-RTC s2idle Main (60/60, lit 274ms
+      < frame 539ms) + Desk View (30/30, lit 274ms < frame 539ms) all frame_before_lit=0
+      and clear after stop. Kept partial pending eyes-on confirmation of physical
+      green LED (linux#4111).'
     state: partial
   camera:
     aura: 1.0.0b19
