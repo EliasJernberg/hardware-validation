@@ -105,10 +105,13 @@ features:
     state: partial
   egpu:
     aura: 1.0.0b19
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/4769#issuecomment-7468279222
-    kernel: a3512ad64644
-    note: GTX 1080 GP104 nouveau COPY + NV134 GL/NVK + 46s clean reboot teardown (#4769)
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/668#issuecomment-7484618801
+    issue: https://github.com/aurora-silicon/linux/issues/4736
+    kernel: f5f6446c0265
+    note: GTX 1080 nouveau with Apple DRM primary. Settings used NVK and stayed open
+      with the CI Mesa driver. The native HDMI sink was the only display connected.
+      GL and clean teardown were verified in linux#4769.
     state: working
   ethernet:
     aura: 1.0.0b19
