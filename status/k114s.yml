@@ -57,12 +57,12 @@ features:
     note: controller powered, 8 s scan sees 25 devices
     state: working
   boot:
-    aura: 1.0.0b19
+    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-f5f6446c.log
-    kernel: f5f6446c0265
-    note: 'Saved EDGE f5f6446c0265: boot_success=1, SELinux Enforcing, 0 failed units,
-      next_entry empty (refreshed off retracted 75868135)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79 (MAC-K114S edge84734 trial): Enforcing, 0 failed
+      units, 45 feats, oops=0, dart_faults=0, clean restore reboot in 74s'
     state: working
   cam-privacy-led:
     aura: 1.0.0b19
@@ -159,13 +159,13 @@ features:
       Enforcing.'
     state: working
   display:
-    aura: 1.0.0b19
+    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-f5f6446c.log
-    kernel: f5f6446c0265
-    note: 'Saved EDGE f5f6446c0265: internal OLED eDP-1 3024x1986@120Hz+vrr (120Hz
-      <-> 120Hz+vrr toggle PASS) alongside DP-2 1080p@180Hz and HDMI-1 4K60+vrr, 0
-      DCP crashes (refreshed off retracted 75868135)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79 (MAC-K114S edge84734 trial): dcp_bound=5/5,
+      handoff_errors=0, eDP-1 3024x1986 + DP-2 1920x1080 + HDMI-A-1 3840x2160 scanout
+      planes active, renderer Apple M5 Pro (G17S B1)'
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -241,17 +241,17 @@ features:
       pipeline pending'
     state: partial
   hdcp:
-    aura: 1.0.0b19
-    by: MAC-K114S
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hdcp-default-noprop.log
-    issue: https://github.com/aurora-silicon/linux/issues/4820
-    kernel: f5f6446c
-    note: 'Default install exposes no Content Protection / HDCP Content Type property
-      on any connector (HDMI-A-1, DP-2 connected); SEP hdcp endpoint is up. Fix =
-      reland linux#4946 + DT channels #4947 (t6050 included); k114s HDMI + TB rows
-      to follow once it merges.'
-    state: broken
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log
+    issue: https://github.com/aurora-silicon/linux/issues/4990
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79 (#4946+#4947+#5005, MAC-K114S edge84734 trial):
+      all 4 external DCPs bind SEP ch 7/9/11/13, start HDCP eps 0x2d/0x2b and HDCP1/2
+      controllers, expose Content Protection on HDMI-A-1 + DP-1..12; DP-2 transitions
+      to Desired on Type 0/DPMS/Type 1 (sink did not reach Enabled; HDMI TV disconnected
+      during HDCP run)'
+    state: partial
   hdmi-cec:
     aura: 1.0.0b19
     by: MAC-K114S
@@ -467,13 +467,13 @@ features:
       is promoted.'
     state: working
   s2idle:
-    aura: 1.0.0b19
+    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-f5f6446c.log
-    kernel: f5f6446c0265
-    note: 'Saved EDGE f5f6446c0265: rtcwake -d rtc1 (apple-pmu-rtc) -m freeze -s 10
-      PASS (dt=14s, suspend_stats success 0->1, fail 0->0, 0 oops; refreshed off retracted
-      75868135)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79 (MAC-K114S edge84734 trial): s2idle rtcwake
+      PASS (wall=21s, success_delta=1, fail_delta=0, 3 connectors + dcp 5/5 + wifi
+      back, oops=0)'
     state: working
   scaler:
     aura: 1.0.0b19
@@ -518,13 +518,13 @@ features:
       tilt/rotation remain open.'
     state: partial
   sep:
-    aura: 1.0.0b19
-    by: RyanTheTide
+    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: hwrng=apple-sep (64 B read, 257 distinct values in 4 KiB), trusted key sealed
-      blob 226 B
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log
+    kernel: 84734bd09c79
+    note: 'Released EDGE 84734bd09c79 (#4928, MAC-K114S edge84734 trial): apple_sep
+      ready in 1450 ms, all 13 endpoints (incl. srep + hdcp), keystore open, keybag
+      present, xart enabled, hwrng 32 B live read, 0 unhandled messages'
     state: working
   smc:
     aura: 1.0.0b19

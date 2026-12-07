@@ -1,0 +1,282 @@
+=== K114S EDGE 84734bd09c79 (MAC-K114S edge84734 trial receipt) ===
+dtb apple/t6050-k114s.dtb c93cd0572e9ae544 (251014) replaces live e73474a746225755 (183565) apple,k114s
+live 48dcedbc095e740f67e58b6bac07a05e313f30dbfa7681818f33a6ed07e5f9f3 aura_part 1.0.0b19 (3899392 bytes) live_uboot U-Boot 2026.07-g5c0d5fe1a222
+new_aura 44d2a2a30ae4c44af54a89db361c97bf7a29a333e8c992489751aa7209fe84b0 dev-13ecd872706b (4177920 bytes)
+new_uboot 34df061ce229c79a U-Boot 2026.07-g5c0d5fe1a222 gz 405053 trailer b'chosen.asahi,show-notch=1\n'
+candidate 0f5aa7672066de97a5c73c7f36a59e6489612cb670db2493ac4d45fda4b314bd (4834013 bytes)
+2026-12-08 02:22:57 k114s STAGED fleet-edge-trial (saved state unchanged)
+GUARD ON
+ARMED: armed m1n1/edgetry.bin | edgetry.bin 0f5aa767; m1n1/boot-ctxr.bin unchanged 48dcedbc
+DEADMAN-ARMED 7.3.0-84734bd09c79-47817180667.1-aurora-edge 30 min (next boot only)
+next_entry=fleet-edge-trial
+2026-12-08 02:23:01 k114s trial 0f5aa767 kern=7.3.0-84734bd09c79-47817180667.1-aurora-edge: reboot
+2026-12-08 02:23:49 k114s back after 48 s boot_id=cc72487f
+trial confirmed for this boot (m1n1/edgetry.bin)
+extended: reboot in 45 min
+2026-12-08 02:24:30 k114s ON THE TRIAL m1n1/edgetry.bin kernel 7.3.0-84734bd09c79-47817180667.1-aurora-edge
+2026-12-08 02:27:42 k114s trial info: 45 feats, stage2=dev-13ecd872706b failed_units=[] connectors_connected=3 dcp_bound=5/5 handoff_errors=0 wifi_state=connected wifi_ping=ok typec_ports=4 ane_accel=accel0, 
+2026-12-08 02:27:43 k114s trial gpu: GPU-SMOKE n/a (no glmark2/vkcube on this Mac) GPU-SMOKE n/a (no glmark2/vkcube on this Mac) GPU-SMOKE n/a (no glmark2/vkcube on this Mac) 
+2026-12-08 02:28:29 k114s trial s2idle: rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep= SLEEP PASS 
+2026-12-08 02:28:36 k114s trial post-s2idle: connectors_connected=3 dcp_bound=5/5 wifi_state=connected wifi_ping=ok kerr_count=22 oops=0 
+2026-12-08 02:28:36 k114s trial rows done; diff vs AURA-B18-ROWS baseline:
+> FEAT stage2=dev-13ecd872706b
+> FEAT trial=m1n1/edgetry.bin
+> FEAT mesa=package mesa-vulkan-drivers is not installed
+> FEAT enforce=Enforcing
+> FEAT failed_units=[]
+> FEAT system=running
+> FEAT aurora_sep=active/success
+> FEAT conn.DP-2=connected/disabled/1920x1080
+> FEAT conn.eDP-1=connected/disabled/3024x1986
+> FEAT conn.HDMI-A-1=connected/disabled/3840x2160
+> FEAT connectors_connected=3
+> FEAT drm_drivers=apple-drm,aurora,
+> FEAT dcp_bound=5/5
+> FEAT backlight=apple-panel-bl,
+> FEAT simpledrm_active=0
+> FEAT handoff_errors=0
+> FEAT gdm=active
+> FEAT gnome_shell_running=yes
+> FEAT gnome_shell_cpu=0
+> FEAT input_keyboard="Apple MTP keyboard";
+> FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";"Apple MTP touch screen";
+> FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+> FEAT wifi_state=connected
+> FEAT wifi_driver=apple_centauri_t6050
+> FEAT wifi_ping=ok
+> FEAT bt=1
+> FEAT typec_ports=4
+> FEAT typec_partners=3
+> FEAT usb_hosts=2
+> FEAT usb_devices_nonroot=8
+> FEAT tb_domains=0
+> FEAT gpu_render_driver=aurora,
+> FEAT vulkan_device=
+> FEAT gpu_kernel_errors=0
+> FEAT ane_accel=accel0,
+> FEAT ane_kernel_errors=0
+> FEAT video_nodes=9
+> FEAT sound_cards=6
+> FEAT sgv2=speakerguardd-v2-seat.path,
+> FEAT speakersafetyd=inactive
+> FEAT hwmon=14
+> FEAT cpus_online=0-17
+> FEAT kerr_count=20
+> FEAT oops=0
+> FEAT dart_faults=0
+CLEAN: marker none m1n1/boot-ctxr.bin 48dcedbc
+GUARD OFF
+dead-man timer off for this boot
+disarmed
+2026-12-08 03:02:22 k114s restore: production reboot
+2026-12-08 03:03:36 k114s back after 74 s boot_id=1f2105ad
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge stage2=1.0.0b19 trial=none
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+boot_success=1
+next_entry=
+selinux=Enforcing failed=0
+marker=none
+img=m1n1/boot-ctxr.bin=48dcedbc095e740f
+4
+=== HDCP ===
+card=/dev/dri/card1 kernel=7.3.0-84734bd09c79-47817180667.1-aurora-edge
+apple-dcp 2b2e00000.dcp: HDCP: transmitter on SEP channel 7
+apple-dcp 392e00000.dcp: HDCP: transmitter on SEP channel 9
+apple-dcp 302e00000.dcp: HDCP: transmitter on SEP channel 11
+apple-dcp 306e00000.dcp: HDCP: transmitter on SEP channel 13
+apple-dcp 306e00000.dcp: AFK[ep:2d]: dcpdptx-hdcp-interface (chan:3) service call group 4 cmd 6 failed to complete: -16
+apple-dcp 306e00000.dcp: AFK[ep:2d]: dcpdptx-hdcp-interface (chan:1) service call group 4 cmd 6 failed to complete: -16
+apple-dcp 306e00000.dcp: AFK[ep:2d]: dcpdptx-hdcp-interface (chan:3) service call group 4 cmd 6 failed to complete: -16
+apple_sep 502600000.sep: ready in 1450 ms: 13 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac srep), key store open
+connectors: DP-1:disconnected DP-10:disconnected DP-11:disconnected DP-12:disconnected DP-2:connected DP-3:disconnected DP-4:disconnected DP-5:disconnected DP-6:disconnected DP-7:disconnected DP-8:disconnected DP-9:disconnected HDMI-A-1:disconnected
+=== 02:30:29 stop gdm
+eDP-1        id 55   connected    CP (no property)
+HDMI-A-1     id 114  disconnected CP Undesired type0
+DP-1         id 123  disconnected CP Undesired type0
+DP-2         id 131  connected    CP Undesired type0
+DP-3         id 139  disconnected CP Undesired type0
+DP-4         id 147  disconnected CP Undesired type0
+DP-5         id 155  disconnected CP Undesired type0
+DP-6         id 163  disconnected CP Undesired type0
+DP-7         id 171  disconnected CP Undesired type0
+DP-8         id 179  disconnected CP Undesired type0
+DP-9         id 187  disconnected CP Undesired type0
+DP-10        id 195  disconnected CP Undesired type0
+DP-11        id 203  disconnected CP Undesired type0
+DP-12        id 211  disconnected CP Undesired type0
+DP-1: Undesired
+PROP DP-1 rc=2
+DP-10: Undesired
+PROP DP-10 rc=2
+DP-11: Undesired
+PROP DP-11 rc=2
+DP-12: Undesired
+PROP DP-12 rc=2
+DP-2: Undesired
+PROP DP-2 rc=2
+=== 02:30:35 DP-2 type0
+   0.005 s DP-2: Desired
+RESULT DP-2 type0 rc=2
+=== 02:31:05 DP-2 DPMS cycle
+ACTIVE=0 -> DP-2: Desired
+ACTIVE=1 -> DP-2: Desired
+   0.000 s after on DP-2: Desired
+RESULT DP-2 dpms rc=2
+=== 02:31:40 DP-2 type1
+   0.005 s DP-2: Desired
+RESULT DP-2 type1 rc=2
+DP-3: Undesired
+PROP DP-3 rc=2
+DP-4: Undesired
+PROP DP-4 rc=2
+DP-5: Undesired
+PROP DP-5 rc=2
+DP-6: Undesired
+PROP DP-6 rc=2
+DP-7: Undesired
+PROP DP-7 rc=2
+DP-8: Undesired
+PROP DP-8 rc=2
+DP-9: Undesired
+PROP DP-9 rc=2
+HDMI-A-1: Undesired
+PROP HDMI-A-1 rc=2
+=== 02:32:10 start gdm
+[    1.744141] k114s kernel: apple-dcp 2b2e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    1.772516] k114s kernel: apple-dcp 48ae00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    1.777549] k114s kernel: apple-dcp 392e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    1.813762] k114s kernel: apple-dcp 302e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    1.821816] k114s kernel: apple-dcp 306e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    1.829031] k114s kernel: apple-dcp 2b2e00000.dcp: HDCP: transmitter on SEP channel 7
+[    1.829307] k114s kernel: apple-dcp 392e00000.dcp: HDCP: transmitter on SEP channel 9
+[    1.829525] k114s kernel: apple-dcp 302e00000.dcp: HDCP: transmitter on SEP channel 11
+[    1.829724] k114s kernel: apple-dcp 306e00000.dcp: HDCP: transmitter on SEP channel 13
+[    1.907973] k114s kernel: apple-dcp 2b2e00000.dcp: HDCP: started the HDCP interface endpoint 0x2d
+[    1.913021] k114s kernel: apple-dcp 306e00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+[    1.916019] k114s kernel: apple-dcp 392e00000.dcp: HDCP: started the HDCP interface endpoint 0x2d
+[    1.917019] k114s kernel: apple-dcp 302e00000.dcp: HDCP: started the HDCP interface endpoint 0x2d
+[    5.248028] k114s kernel: apple-dcp 392e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP1Controller on channel 5
+[    5.250024] k114s kernel: apple-dcp 392e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP2Controller on channel 7
+[    7.174012] k114s kernel: apple-dcp 306e00000.dcp: AFK[ep:2d]: dcpdptx-hdcp-interface (chan:3) service call group 4 cmd 6 failed to complete: -16
+[    7.174156] k114s kernel: apple-dcp 306e00000.dcp: AFK[ep:2d]: dcpdptx-hdcp-interface (chan:1) service call group 4 cmd 6 failed to complete: -16
+[    7.174277] k114s kernel: apple-dcp 306e00000.dcp: AFK[ep:2d]: dcpdptx-hdcp-interface (chan:3) service call group 4 cmd 6 failed to complete: -16
+[   10.110018] k114s kernel: apple-dcp 2b2e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP1Controller on channel 5
+[   10.112020] k114s kernel: apple-dcp 2b2e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP2Controller on channel 7
+[   10.609070] k114s kernel: apple_sep 502600000.sep: ready in 1450 ms: 13 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac srep), key store open
+[  311.879019] k114s kernel: apple-dcp 392e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP1Controller on channel 9
+[  311.881021] k114s kernel: apple-dcp 392e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP2Controller on channel 11
+[  388.060007] k114s kernel: apple-dcp 392e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP1Controller on channel 13
+[  388.062006] k114s kernel: apple-dcp 392e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP2Controller on channel 15
+[  396.776022] k114s HDCP-ROW: stop gdm
+[  403.041070] k114s HDCP-ROW: DP-2 type0
+[  433.100066] k114s HDCP-ROW: DP-2 DPMS cycle
+[  436.215048] k114s kernel: apple-dcp 392e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP1Controller on channel 17
+[  436.218050] k114s kernel: apple-dcp 392e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP2Controller on channel 19
+[  468.325029] k114s HDCP-ROW: DP-2 type1
+[  498.413032] k114s HDCP-ROW: start gdm
+RESULT best=none
+c3 60578 gdm-greeter seat0 14091 greeter       tty1 no -
+=== SEP ===
+sep_dev=/sys/bus/platform/devices/502600000.sep
+diag.abi=3
+diag.attach=attached
+diag.attach_ms=617
+diag.boot=warm
+diag.capture_frame_errors=0
+diag.endpoint_names=cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac srep
+diag.endpoints=13
+diag.hibe=idle
+diag.hwrng=registered
+diag.keybag=present
+diag.keystore=open
+diag.matching=unverified
+diag.os_identity=chosen
+diag.pnon=read
+diag.policy=xart_writes=1 provision_keybag=1 xart_guard=1 trusted_keys=1 filevault_api=1 xarm_trace=0 refkey_v2=0 identity_override=0 identity_source=dt
+diag.profile=T6050/J714s, K116s, J716c
+diag.protocol=variant5
+diag.ready_ms=1450
+diag.restore=restored
+diag.sensor=online
+diag.sensor_attach=attached
+diag.sensor_bringup_failures=0
+diag.skdl=idle
+diag.sleep=awake
+diag.sleeps=1
+diag.srep=idle
+diag.sse=idle
+diag.sse_events=0
+diag.stac=online
+diag.stac_onlines=1
+diag.touchid=ready
+diag.trusted=ready
+diag.unhandled_messages=0
+diag.xarm_failures=0
+diag.xart=enabled
+diag.xart_guard=1
+diag.xart_guard_list=loaded
+diag.xart_guard_refusals=0
+hwrng_bytes=32
+PASS driver               apple_sep bound to 502600000.sep
+INFO profile              T6050/J714s, K116s, J716c  (platform profile the driver chose)
+INFO bootstrap            warm  (cold: the driver boots the SEP; warm: iBoot left it running)
+INFO protocol             variant5  (key-store protocol)
+PASS attach               attached  (the SEP advertised its endpoints)
+PASS endpoints            13: cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac srep  (all 12 expected endpoints, as macOS lists them; also srep)
+INFO endpoint-clients     cntl=control, hwrng, sbio=Touch ID, scrd=credentials, sse=checked at boot, nothing sent, sks=key store, xarm=xART store, hibe=checked at boot, nothing sent, pnon=LocalPolicy nonce digest, skdl=checked at boot, nothing sent, stac=accessory power state, srep=checked at boot, nothing sent  (no Linux client yet: hdcp xars)
+INFO attach_ms            617  (probe to attach)
+INFO ready_ms             1450  (probe to the end of the bring-up)
+PASS keystore             open  (key store open)
+PASS keybag               present  (identity keybag present)
+PASS xart                 enabled  (the enclave's state writes reach the disk)
+PASS os-identity          chosen  (the xART exchange has an OS identity)
+PASS hwrng                registered  (the enclave's random source)
+PASS live                 32 bytes  (the enclave answered an entropy request now)
+PASS stac                 online  (the trusted-accessory service took the online state 1 time(s) (boot and each enclave wake))
+PASS pnon                 read  (the boot-policy service returned the LocalPolicy nonce digest (diag/local_policy_digest, root only))
+PASS sse                  idle  (the secure-element sharing endpoint is offered as the driver knows it; nothing is sent to it, as macOS at boot)
+PASS hibe                 idle  (the hibernation endpoint is offered as the driver knows it; nothing is sent to it outside a real hibernation)
+PASS skdl                 idle  (the kernel deny-list endpoint is offered as the driver knows it; nothing is sent to it (no Linux kext receipt or Apple Pay/FairPlay consumer))
+PASS srep                 idle  (the secure-repair endpoint is offered as the driver knows it; nothing is sent to it (no Linux consumer))
+PASS sse-events           0  (unsolicited secure-element sharing events (counted, not answered))
+PASS node/sep-bio         present  (Touch ID)
+PASS node/sep-key         present  (enclave keys)
+PASS touchid              ready  (Touch ID activated and the sensor online)
+=== RENDER ===
+PowerSaveMode before: 
+Failed to connect to user scope bus via local transport: No such file or directory
+Failed to connect to user scope bus via local transport: No such file or directory
+plane[35]: plane-0 | 	crtc-pos=3024x1986+0+0
+plane[35]: plane-0 | 	src-pos=3024.000000x1986.000000+0.000000+0.000000
+plane[41]: plane-1 | 	crtc-pos=0x0+0+0
+plane[41]: plane-1 | 	src-pos=0.000000x0.000000+0.000000+0.000000
+plane[47]: plane-2 | 	crtc-pos=0x0+0+0
+plane[47]: plane-2 | 	src-pos=0.000000x0.000000+0.000000+0.000000
+plane[61]: plane-3 | 	crtc-pos=1920x1080+0+0
+plane[61]: plane-3 | 	src-pos=1920.000000x1080.000000+0.000000+0.000000
+plane[67]: plane-4 | 	crtc-pos=0x0+0+0
+plane[67]: plane-4 | 	src-pos=0.000000x0.000000+0.000000+0.000000
+plane[74]: plane-5 | 	crtc-pos=0x0+0+0
+plane[74]: plane-5 | 	src-pos=0.000000x0.000000+0.000000+0.000000
+plane[80]: plane-6 | 	crtc-pos=0x0+0+0
+plane[80]: plane-6 | 	src-pos=0.000000x0.000000+0.000000+0.000000
+plane[87]: plane-7 | 	crtc-pos=0x0+0+0
+plane[87]: plane-7 | 	src-pos=0.000000x0.000000+0.000000+0.000000
+plane[93]: plane-8 | 	crtc-pos=0x0+0+0
+plane[93]: plane-8 | 	src-pos=0.000000x0.000000+0.000000+0.000000
+plane[100]: plane-9 | 	crtc-pos=3840x2160+0+0
+plane[100]: plane-9 | 	src-pos=3840.000000x2160.000000+0.000000+0.000000
+plane[106]: plane-10 | 	crtc-pos=0x0+0+0
+plane[106]: plane-10 | 	src-pos=0.000000x0.000000+0.000000+0.000000
+crtc[53]: crtc-0 | 	mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+crtc[73]: crtc-1 | 	mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+crtc[86]: crtc-2 | 	mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+crtc[99]: crtc-3 | 	mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+crtc[112]: crtc-4 | 	mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+renderer: Apple M5 Pro (G17S B1)
+total 0
+drwxr-xr-x. 1 root root    0 Dec  8 02:28 .
+drwxr-xr-x. 1 root root 1972 Dec  8 02:28 ..
+Failed to connect to user scope bus via local transport: No such file or directory
+PowerSaveMode restored: 
+Failed to connect to user scope bus via local transport: No such file or directory
