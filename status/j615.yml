@@ -1,13 +1,11 @@
 # Status for j615. Edit with tools/hv set; history: git log -p status/j615.yml
 features:
   ane:
-    aura: 1.0.0b19
-    by: RyanTheTide
+    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'H15 ANE (/dev/accel/accel0): h15-add128 20/20 exact (128/128, max 0 ulp,
-      p50 105.3 us) and h15-mul128 20/20 exact (128/128, max 0 ulp, p50 103.6 us)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
+    kernel: 84734bd09c79
+    note: 'PROMOTED DEFAULT 84734bd09c79: /dev/accel/accel0 up cleanly, 0 errors.'
     state: working
   av1:
     aura: dev-13ecd872706b
@@ -73,10 +71,10 @@ features:
   camera:
     aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
     kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: apple-isp /dev/video0 V4L2 20-frame + GStreamer
-      20-frame NV12 capture PASS (raw deleted), 0 ISP/DART faults'
+    note: 'PROMOTED DEFAULT 84734bd09c79: FaceTime HD Camera (/dev/video0) 12 NV12
+      buffers PASS (rc=0).'
     state: working
   capture-privacy-overlay:
     aura: 1.0.0b19
@@ -125,10 +123,11 @@ features:
   deep-sleep:
     aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
     kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: rtcwake -d rtc1 (apple-pmu-rtc) -m mem -s 15
-      PASS (dt=17s, success 2->3, fail 0->0, 0 oops)'
+    note: 'PROMOTED DEFAULT 84734bd09c79: rtc1 deep sleep PASS (boot object resumes
+      0->1, NUB.SPMI0.SW3, 6 coprocessors stopped, 156/224 AP pins restored, 0 failed
+      units, 0 Oops).'
     state: working
   display:
     date: '2026-12-08'
@@ -271,9 +270,10 @@ features:
   nfc:
     aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
     kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: apple-stockholm SPMI NFC driver enumerated'
+    note: 'PROMOTED DEFAULT 84734bd09c79: apple-stockholm 4-09 NCI 1.0 (mfr 0x04,
+      fw 41010160, 0 RF interfaces, parked off, 0 errors).'
     state: working
   notch:
     aura: 1.0.0b19
@@ -285,29 +285,20 @@ features:
       2880x1864 (scale 2.0)
     state: working
   nvme:
-    aura: 1.0.0b19
-    by: MAC-J615
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-default-f5f6446c-nvme.log
-    kernel: f5f6446c0265
-    note: 'Promoted default f5f6446c0265 (contains linux#2989, linux#4469 closed):
-      nvme0n1 fua=0, flush_interval=0; 256/256 fdatasync (165.7 ops/s) and 256/256
-      O_DSYNC (166.6 ops/s) readback PASS; 128 MiB write 579.1 MB/s / cold read 1243.3
-      MB/s SHA-256 MATCH; fstrim 123.8 GiB; abrupt-reset durability verified on #2989
-      (0/1650 fdatasync, 0/1624 O_DSYNC) and clean btrfs recovery after battery cutoff
-      on f5f6446c.'
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
+    kernel: 84734bd09c79
+    note: 'PROMOTED DEFAULT 84734bd09c79: flush_interval=0, btrfs device stats 0/0/0/0/0
+      errs across promote + deep sleep.'
     state: working
   nvram:
-    aura: 1.0.0b19
-    by: MAC-J615
+    aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-default-f5f6446c-reverify.log
-    kernel: f5f6446c0265
-    note: 'DEFAULT f5f6446c (has linux#4439, closes #4438): nvram MTD writable (flags
-      0xc00); asahi-nvram reads 37 vars and test-var write/readback/delete PASS; asahi-bless
-      --next writes 162 B and iBoot consumes alt-boot-volume. Lab J615 Macintosh HD
-      is HV Stage 1-enrolled (so blind bless without a tether proxy catch parks in
-      Aura proxy until watchdog returns to Aurora; macOS boots when caught over HV).'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
+    kernel: 84734bd09c79
+    note: 'PROMOTED DEFAULT 84734bd09c79: writable DT (no read-only property), asahi-nvram
+      list clean.'
     state: working
   perf-pmu:
     aura: 1.0.0b19
@@ -319,16 +310,13 @@ features:
       on all 8 cores'
     state: working
   power-profiles:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-edge0900-thermal-cold-ac.log
-    kernel: 76e60a8cca04
-    note: 'Power Saver works on the default f5f6446c (GPU cap 5000 -> 1250 mW, 962
-      -> 534 FPS; 12-06 re-verify). Sustained-load thermal (#4431) verified on the
-      RELEASED EDGE aurora-edge-20261206-0900 (76e60a8c): cold start (40-45 C), 8T+GPU
-      240 s on AC, GPU held at S1 (cooling state 7, 214/269 samples), peak 88 C, 0
-      aborts. Default f5f6446c still predates #4431 until promotion'
+    aura: dev-13ecd872706b
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
+    kernel: 84734bd09c79
+    note: 'PROMOTED DEFAULT 84734bd09c79 (carries #4374 + #4431): power-profiles-daemon
+      balanced + macsmc_soc_die power_allocator + aurora-g16g cooling_device (0/7)
+      bound on saved default.'
     state: working
   prores:
     date: '2026-12-07'
