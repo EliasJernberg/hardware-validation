@@ -493,17 +493,19 @@ features:
       no mode set, no DCP crash'
     state: working
   wake-on-lan:
-    aura: 1.0.0b19-g03d16c39
+    aura: 1.0.0b20-50-gd4c5e93f
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-wowlan.log
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261207-wowlan-deep-main.log
     issue: https://github.com/aurora-silicon/linux/issues/4653
-    kernel: 254154c4fbe5
-    note: WoWLAN magic packet wakes J516s 2/2 from s2idle via brcmf_pcie_intr (+2.81s/+2.77s,
-      same boot & association, 14-19s before 60s macsmc-rtc fallback; control woke
-      on rtc0); default mem_sleep=deep refuses WoWLAN and powers down the Broadcom
-      link (linux#4653)
-    state: partial
+    kernel: 3b782e5f82df
+    note: 'Deep-sleep WoWLAN (mem_sleep=deep, linux#4977) verified 2/2 magic-packet
+      wakes + 1/1 20 s control on pure linux@main + aura@main: brcmf_pcie_pm_enter_D3
+      arms firmware sleep, unicast UDP:9 magic packet wakes sub-second (32-34 s before
+      60 s rtc0 fallback) via SMC.OutboxNotEmpty / MBSW wifibt with firmware kept
+      and hot resume (0x471800 -> 0x471800), GPU restarts in 4.7-4.9 ms; s2idle
+      WoWLAN also passed 2/2.'
+    state: working
   wifi:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr

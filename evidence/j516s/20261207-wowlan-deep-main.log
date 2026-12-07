@@ -1,0 +1,56 @@
+# J516s (M3 Pro MacBook Pro 16") — Deep-Sleep WoWLAN Verification on linux@main + aura@main
+Date: 2026-12-07
+Host: m3 (J516s, T6030, BCM4388 wld0 MAC 60:3e:5f:55:b9:b2, IP 10.0.0.167)
+Kernel: 7.3.0-m3p160b-m3wowl (pure aurora-silicon/linux@main 3b782e5f82df, includes linux#4977 deep-sleep WoWLAN)
+Bootloader: aura@main 1.0.0b20-50-gd4c5e93f (CHAINLOADING=1 ESP_STAGE2=1 RELEASE=1, supplies T6030 GP PCIe tunables)
+Boot ID: fdcaa201-5a35-4f3a-83c4-5698dff9257b
+Sleep mode: /sys/power/mem_sleep = s2idle [deep]
+PCIe wakeup: /sys/devices/platform/soc/580000000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0/power/wakeup = enabled
+WoWLAN config: iw phy0 wowlan enable magic-packet
+
+## 1. Control Deep Sleep (20 s rtcwake, no magic packet)
+START=2026-12-07T00:31:44-05:00 END=2026-12-07T00:32:06-05:00 (22 s wall clock)
+suspend_stats: success=1 fail=0
+[  210.988367] PM: suspend entry (deep)
+[  211.211977] aurora-g16 292400000.gpu: GPU stopped for the sleep: SRAM 0, idle 0 in 260 us, mailbox 0x2e, control 0x10, PMP request 0, GFX 0x1f0003ff, 0xf0003ff then 0xf000100 (0)
+[  211.461881] brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+[  212.347137] macsmc 36c400000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+[  212.348455] apple-sleep 3642d4000.sleep-controller: wake source: NUB.SPMI0.SW3
+[  212.613982] brcmfmac 0000:01:00.0: S2R: L1.2 off on the link set up again
+[  212.614499] brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x471800, was 0x471800)
+[  212.905733] aurora-g16 292400000.gpu: GPU domain after the wake: 0x1f0003ff (floor 0, saved 0x1f0003ff)
+[  212.909610] aurora-g16 292400000.gpu: GPU firmware back in 4243 us
+[  212.939158] PM: suspend exit
+
+## 2. Deep-Sleep WoWLAN Magic-Packet Wake #1 (60 s rtcwake, unicast UDP:9 magic packet at +28 s)
+START=2026-12-07T00:32:43-05:00
+SENT_MAGIC_M1 2026-12-07T00:33:11-0500
+END=2026-12-07T00:33:11-05:00 (sub-second wake, 32 s before 60 s RTC fallback)
+suspend_stats: success=2 fail=0
+[  249.672889] PM: suspend entry (deep)
+[  249.945903] aurora-g16 292400000.gpu: GPU stopped for the sleep: SRAM 0, idle 0 in 260 us, mailbox 0x2e, control 0x10, PMP request 0, GFX 0x1f0003ff, 0xf0003ff then 0xf000100 (0)
+[  250.215151] brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+[  251.059597] macsmc 36c400000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+[  251.060790] apple-sleep 3642d4000.sleep-controller: wake source: SMC.OutboxNotEmpty
+[  251.063472] macsmc 36c400000.smc: woken for wifibt alone after 26.262 s asleep: dark wake 1 (at most 8 in a row)
+[  251.327040] brcmfmac 0000:01:00.0: S2R: L1.2 off on the link set up again
+[  251.327620] brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x471800, was 0x471800)
+[  251.621995] aurora-g16 292400000.gpu: GPU domain after the wake: 0x1f0003ff (floor 0, saved 0x1f0003ff)
+[  251.626309] aurora-g16 292400000.gpu: GPU firmware back in 4890 us
+[  251.658065] PM: suspend exit
+
+## 3. Deep-Sleep WoWLAN Magic-Packet Wake #2 (60 s rtcwake, unicast UDP:9 magic packet at +26 s)
+M2_START=2026-12-07T00:33:53-05:00
+SENT_MAGIC_M2 2026-12-07T00:34:19-0500
+M2_END=2026-12-07T00:34:19-05:00 (sub-second wake, 34 s before 60 s RTC fallback; also survived an intermediate USB-C_plug dark wake + re-suspend with WoWLAN re-armed)
+suspend_stats: success=3 fail=0
+[  294.615061] PM: dark wake: suspending again (deep)
+[  294.875625] brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+[  295.721125] macsmc 36c400000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+[  295.722284] apple-sleep 3642d4000.sleep-controller: wake source: SMC.OutboxNotEmpty
+[  295.724976] macsmc 36c400000.smc: woken for wifibt alone after 10.269 s asleep: dark wake 2 (at most 8 in a row)
+[  295.999070] brcmfmac 0000:01:00.0: S2R: L1.2 off on the link set up again
+[  295.999608] brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x471800, was 0x471800)
+[  296.296767] aurora-g16 292400000.gpu: GPU firmware back in 4744 us
+[  296.327875] PM: suspend exit
+/dev/dri/renderD128 present and healthy after all 3 deep sleeps.
