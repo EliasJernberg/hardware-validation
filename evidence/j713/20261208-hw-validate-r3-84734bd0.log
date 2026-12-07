@@ -1,0 +1,169 @@
+=== META ===
+BOARD=j713 model=Apple MacBook Air (13-inch, M4, 2025) kernel=7.3.0-84734bd09c79-47817180667.1-aurora-edge stage2=dev-13ecd872706b osfw=27.2 sysfw=27.2 boot=467c7321-30cf-4064-8da2-f773c98e0679 date=2026-12-07T15:48:31Z user=user
+SELINUX=Enforcing FAILED_PRE=0 NEXT=next_entry=
+=== SUBSYSTEM:DISPLAY ===
+dcp_bad_warnings=0
+apple-dcp 30ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+apple-dcp 30ae00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+apple-dcp 30ae00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:21204: handle_stage1_enable blm_en 0 ltm_en 1
+conn=card1-DP-1 status=disconnected enabled=disabled top_modes=
+conn=card1-DP-2 status=disconnected enabled=disabled top_modes=
+conn=card1-DP-3 status=disconnected enabled=disabled top_modes=
+conn=card1-DP-4 status=disconnected enabled=disabled top_modes=
+conn=card1-eDP-1 status=connected enabled=enabled top_modes=2560x1664 5120x3328 4268x2776 3840x2496 
+Monitors:
+└──Monitor eDP-1 (Built-in display)
+   ├──Current mode
+       └──Backlight:
+           ├──active ⇒  True
+           ├──min ⇒  5
+           ├──max ⇒  500
+           └──value ⇒  25
+Logical monitors:
+└──Logical monitor #1
+   ├──Scale: 2.0
+   └──Monitors: (1)
+       └──eDP-1 (Built-in display)
+dcp_new_errors=3
+=== SUBSYSTEM:GPU ===
+	apiVersion         = 1.4.363
+	deviceName         = Apple M4 (G16G B0)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+vk_ext: VK_KHR_acceleration_structure VK_KHR_cooperative_matrix VK_KHR_ray_query VK_KHR_ray_tracing_pipeline 
+render.light api=None renderer=None version= us_per_submit_median=131.406
+render.light api=gl renderer=Apple M4 (G16G B0) version=4.6 (Core Profile) Mesa 26.3.0-devel (git-d1c183b2c3) us_per_submit_median=133.8688
+gpubench vk rc=0 gl rc=0
+rt.rays {'us_per_submit': 500.6, 'mrays_s': 523.6, 'latency_us': 495.3, 'record_cpu_us': 4.417, 'submit_cpu_us': 31.18, 'gpu_us': 252.4, 'gpu_gap_us': 250.5, 'us_per_submit_timed': 505.4, 'mrays_s_gpu': 1038.71}
+gpubench rt.rays rc=0
+gpu_new_faults=0
+=== SUBSYSTEM:AUDIO ===
+  speakerguardd-v2-seat.path loaded active waiting Follow seat0's user for speaker protection (speakerguardd v2)
+  speakerguardd-v2.service   loaded active running Speaker protection supervisor (in-graph, macOS-parity)
+ 0 [AppleJ713HPAI  ]: aop_audio - MacBook Air J713 HPAI
+                      MacBook Air J713 High-Power Audio Interface
+ 1 [AppleJack      ]: macaudio - MacBook Air J713 Jack
+                      MacBook Air J713 Jack
+ 2 [AppleJ713      ]: macaudio - MacBook Air J713
+                      MacBook Air J713
+ 8 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+ 9 [USBC_1         ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio
+dcid /sys/kernel/debug/asoc/MacBook Air J713 Jack/cs42l84.0-004b/dcid: status: unplugged generation: 3 timestamp_ns: 285375445870 range: 0 gnd_sel: 0 dac_code: 0 u_code: 0 d_code: 0 delta: 0 off_trim: 0x00 gain_trim: 0x00 pd_trim: 0x00 r_pd_ohms: 0 r_parallel_ohms: 0 r_headphone_ohms: 0 dac_ctl1: 0x60 fullsc_comp: 0x00 
+dcid /sys/kernel/debug/asoc/MacBook Air J713 Jack/cs42l84.0-004b/dcid: status: unplugged generation: 3 timestamp_ns: 285375445870 range: 0 gnd_sel: 0 dac_code: 0 u_code: 0 d_code: 0 delta: 0 off_trim: 0x00 gain_trim: 0x00 pd_trim: 0x00 r_pd_ohms: 0 r_parallel_ohms: 0 r_headphone_ohms: 0 dac_ctl1: 0x60 fullsc_comp: 0x00 
+59	sgv2.mic.j713	PipeWire	float32le 1ch 48000Hz	SUSPENDED
+default_source=sgv2.mic.j713 internal_source=sgv2.mic.j713
+internal_mic_rms=-54.6 dBFS samples=152372
+=== SUBSYSTEM:CAMERA ===
+node=/dev/video0
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1080x1920
+		Size: Discrete 1280x720
+		Size: Discrete 1280x960
+		Size: Discrete 1328x1760
+		Size: Discrete 1552x1552
+		Size: Discrete 1760x1328
+		Size: Discrete 1920x1080
+		Size: Discrete 640x480
+		Size: Discrete 960x1280
+v4l2_capture rc=0 bytes=62208000 distinct_bytes=24
+gst_capture rc=0 bytes=216760320 distinct_bytes=31
+=== SUBSYSTEM:VENC_CODEC ===
+video0=apple-isp video1=Desk View Camera video10=apple-prores video11=apple-prores-decode video12=apple-jpeg video13=apple-jpeg-dec video14=apple-jpeg video15=apple-jpeg-dec video16=avd video17=apple-ave video18=apple-ave-mctf video19=apple-scaler 
+apple-prores 281000000.video-codec: initialization rows from apple/prores-t8132-init.bin
+apple-prores 281000000.video-codec: ProRes codec, id 0x40008
+apple-jpeg 3a5000000.jpeg: JPEG encoder, HWREV 0x100008
+apple-jpeg 3a5060000.jpeg: JPEG encoder, HWREV 0x100008
+apple-ave 421100000.video-encoder: firmware build 26B123 (TEXT 0x154000 CRC 99fc929a, DATA 0x12c000)
+apple-ave 421100000.video-encoder: MCTF filter at video18
+apple-scaler 505000000.scaler: MSR hardware-version 20, id 0x10e0037, stale status 0x0
+dec_h264 rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+dec_hevc rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+dec_vp9 rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+dec_av1 rc=0 frames=60 hw_md5=d018837932c7 ref_md5=d018837932c7 BIT-EXACT
+enc_h264 rc=0 bytes=667317 h264,640,360,60 psnr=average:21.526919
+enc_h265 rc=0 bytes=790301 hevc,640,360,N/A psnr=
+jpeg_enc rc=0 mjpeg,640,360 psnr=
+prores_dec rc=0 bytes=471040 psnr=average:64.021787
+prores_enc bytes=0 icpf_at=-1
+scaler rc=0 bytes=5184000 psnr=average:35.773743
+=== SUBSYSTEM:BONUS_BT_NFC_SEP_HWMON ===
+	Name: aurora
+	Powered: no
+	Discovering: no
+bt_devices_6s=0
+nfc_sysfs=/sys/bus/spmi/drivers/apple-stockholm 
+[    4.459984] apple-stockholm 2-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+[   10.515727] apple_sep 3aa600000.sep: hwrng: registered after ready-phase survey (attempt 1)
+[   11.267573] apple_sep 3aa600000.sep: sbio: cold restore candidate ready; waiting for device-view proof
+[   11.426545] apple_sep 3aa600000.sep: sbio: device-view identity count Some(1), restore-ready before proof false
+[   11.426680] apple_sep 3aa600000.sep: sbio: restore-ready after device-view proof true
+[   11.427534] apple_sep 3aa600000.sep: sensor: data-ready interrupt configured
+hwrng_cur=apple-sep read=64
+hwmon apple_pmp: temp1_input=41750 temp2_input=41250 temp3_input=41750 temp4_input= temp5_input= temp6_input= 
+hwmon macsmc_hwmon: temp10_input=38240 temp11_input=38297 temp12_input=38563 temp13_input=38538 temp14_input=38447 temp15_input=38407 temp16_input=38447 temp17_input=39607 temp18_input=39441 temp19_in
+hwmon macsmc_soc_die: temp1_input=39607 
+hwmon macsmc_battery: temp1_input=27600 
+hwmon macsmc_ac: 
+hwmon apple_pmp_power: 
+=== SUBSYSTEM:HDCP ===
+card=/dev/dri/card1 kernel=7.3.0-84734bd09c79-47817180667.1-aurora-edge
+apple-dcp 286e00000.dcp: HDCP: transmitter on SEP channel 7
+apple-dcp 48ae00000.dcp: HDCP: transmitter on SEP channel 9
+apple_sep 3aa600000.sep: ready in 3118 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+connectors: DP-1:disconnected DP-2:disconnected DP-3:disconnected DP-4:disconnected
+=== 15:48:57 stop gdm
+eDP-1        id 55   connected    CP (no property)
+DP-1         id 85   disconnected CP Undesired type0
+DP-2         id 95   disconnected CP Undesired type0
+DP-3         id 103  disconnected CP Undesired type0
+DP-4         id 111  disconnected CP Undesired type0
+DP-1: Undesired
+PROP DP-1 rc=2
+DP-2: Undesired
+PROP DP-2 rc=2
+DP-3: Undesired
+PROP DP-3 rc=2
+DP-4: Undesired
+PROP DP-4 rc=2
+=== 15:49:04 start gdm
+[    2.110018] aurora kernel: apple-dcp 286e00000.dcp: HDCP: transmitter on SEP channel 7
+[    2.110534] aurora kernel: apple-dcp 48ae00000.dcp: HDCP: transmitter on SEP channel 9
+[    2.134929] aurora kernel: apple-dcp 286e00000.dcp: HDCP: started the DP device endpoint 0x27
+[    2.135136] aurora kernel: apple-dcp 48ae00000.dcp: HDCP: started the DP device endpoint 0x27
+[    2.145742] aurora kernel: apple-dcp 286e00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+[    2.145935] aurora kernel: apple-dcp 48ae00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+[   10.081028] aurora kernel: apple_sep 3aa600000.sep: ready in 3118 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[  323.600020] aurora HDCP-ROW: stop gdm
+[  330.384042] aurora HDCP-ROW: start gdm
+RESULT best=none
+hdcp_row_rc=0
+=== SUBSYSTEM:SLEEP ===
+pmu_rtc=rtc1 mem_sleep=s2idle [deep]
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Mon Dec  7 15:49:25 2026
+s2idle rc=0 dt=11s success=1->2 fail=0->0
+PM: suspend entry (s2idle)
+PM: suspend devices took 1.201 seconds
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using rtc1 at Mon Dec  7 15:49:44 2026
+deep cycle=1/1 rc=0 dt=17s success=2->3 fail=0->0
+PM: suspend entry (s2idle)
+PM: suspend devices took 1.201 seconds
+PM: suspend exit
+PM: suspend entry (deep)
+ieee80211 phy0: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it
+PM: suspend devices took 0.276 seconds
+apple-sleep 380700000.sleep-controller: 11 coprocessors up and stopped
+apple-sleep 380700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+apple-sleep 380700000.sleep-controller: wake source: NUB.SPMI0.SW3
+apple-sleep 380700000.sleep-controller: PMGR: 7 words on at the commit were off at the wake: 0x1b0 0x1d0 0x238 0x490 0x4c8 0x558 0xc00
+apple-sleep 380700000.sleep-controller: AON PMGR: 1 words on at the commit were off at the wake: 0xa0
+apple-sleep 380700000.sleep-controller: 302600000.gpu stop reported 1; physical sleep completed
+macsmc 38c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+=== POST_CHECKS ===
+selinux=Enforcing failed=0 next=next_entry=
+new_dmesg_err_lines:
+R3_EDGE84734_DONE
