@@ -140,15 +140,17 @@ features:
     state: working
   deep-sleep:
     aura: 1.0.0b19
-    by: MAC-K114S
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-combo4-deep-refusal.log
-    issue: https://github.com/aurora-silicon/linux/pull/4708
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/2cc9e0665e5151852f1603c959e5563f3e75eba3/evidence/k114s/20261207-deepsleep-all-combo4-hdmi.log
+    issue: https://github.com/aurora-silicon/linux/issues/4968
     kernel: a3512ad64644
-    note: 'With #4708 (+hpm0 S3) deep is offered and default; on a3512ad6 (has #4904)
-      0/3 sleeps, no reset: the fixed-HDMI DCP refuses (-16, ''a DPTX port still connected'')
-      with the TV on HDMI while the DP-2 external tears down cleanly. Fix owned by
-      DEEPSLEEP-ALL; s2idle passes.'
+    note: 'Stub 27.2. Saved default has no T6050 sleep description (linux#4708 open,
+      head 1c426ac8 with the &hpm0 fix). combo4 a3512ad64644 (has linux#4904) + #4708
+      DTB: deep refused cleanly 0/4 (no reset) because a TV on the HDMI port is never
+      released for the sleep (ext 0 ''a DPTX port still connected'' -16, linux#4968);
+      the USB-C display on ext 1 is released correctly. linux#4904''s own row: 6/6
+      deep with HDMI unplugged (RTC/lid/keyboard/trackpad). Green needs #4708 merged
+      + #4968 fixed.'
     state: broken
   display:
     date: '2026-12-06'
