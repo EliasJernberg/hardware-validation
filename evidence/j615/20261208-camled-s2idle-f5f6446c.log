@@ -1,0 +1,15 @@
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge model=Apple MacBook Air (15-inch, M3, 2024) trial=none
+VIDEO /dev/video0 sys_name='apple-isp' 	Card type        : FaceTime HD Camera 	Bus info         : platform:2a4000000.isp 
+panel=card1-eDP-1 debugfs=/sys/kernel/debug/dri/1/state main=/dev/video0 desk=
+panel_awake dpms=On
+MAIN1 dev=/dev/video0 frames=60/60 rc=0 dur_ms=3179 samples=111 lit=77 first_frame_ms=1166 first_lit_ms=989 frame_before_lit=0 after=off
+DESK1 skipped (no Desk View video node)
+S2IDLE rtc=rtc1 sleeping 15s (mem_sleep=s2idle via -m freeze)
+rtcwake: wakeup from "freeze" using rtc1 at Mon Dec  7 13:36:54 2026
+post_s2idle dpms=On
+POST_S2IDLE_MAIN dev=/dev/video0 frames=60/60 rc=0 dur_ms=3173 samples=111 lit=78 first_frame_ms=1160 first_lit_ms=981 frame_before_lit=0 after=off
+--- kernel log since row start ---
+[13749.091550] m3-mba kernel: apple-dcp 28ec00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:295: bool VideoInterfaceIOAV::open_ioav_gated(): IOAVVideoInterface open failed
+[13749.305404] m3-mba kernel: apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14820: set_run_mode_safe: deferring: 2 -> 4
+[13749.305761] m3-mba kernel: apple-dcp 28ec00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14735: virtual IOMFBStatus IOMFB::UPPipeDCP_H13P::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode chang
+[13749.307190] m3-mba kernel: apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
