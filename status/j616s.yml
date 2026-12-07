@@ -213,6 +213,18 @@ features:
       207 refit 449.7 us (CRC ee765372), exact-head #1692/#1695/#1696/#1697 ABBA +
       rq.stress 100M+ rays PASS, 0 GPU faults. https://github.com/aurora-silicon/mesa/pull/1695'
     state: working
+  hdcp:
+    aura: 1.0.0b19
+    by: HDCP-RELAND
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/linux/issues/4990
+    issue: https://github.com/aurora-silicon/linux/issues/4990
+    kernel: 026e9844d100
+    note: 'Merged-content trial (#4946 026e9844 + #4947 DTBs): SEP transmitters ch7/ch9,
+      Content Protection on HDMI-A-1 + DP-1..3, boot/GPU/s2idle = baseline. No sink
+      cabled now; Enabled Type 0/1 was shown on this Mac with the MSI over DP in #3302
+      (11-27). Re-row with a sink.'
+    state: partial
   hdmi-cec:
     aura: 1.0.0b19
     by: MAC-J616S
