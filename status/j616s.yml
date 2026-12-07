@@ -432,6 +432,21 @@ features:
     note: 'Samsung 64 GB SDXC hot-plug, SDR104 205 MHz: 93 MB/s read, 26 MB/s write,
       2 GiB write/readback sha match, no errors'
     state: working
+  secure-boot:
+    aura: 698ae1db
+    by: MAC-J616S
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-secure-boot-enforce.log
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: f5f6446c0265
+    note: 'Enforce chain proven on T6040 (Stage 1 b20 audit-off + enforcing Stage
+      2 trial 698ae1db + owner TEST keys) on saved EDGE: SecureBoot=1, u-boot+stage2
+      enforce, lockdown integrity; unsigned/tampered module, both kexec syscalls,
+      lockdown lift, /dev/mem refused; only the owner-signed cmdline addon applied.
+      Unsigned/stranger/tampered UKI and tampered Stage 2 fell back alone (~53 s vs
+      32 s); re-signed control booted. Enforcing Stage 1 enrolment, release keys,
+      installer option, read-only root still open (platform#57).'
+    state: partial
   sensors-aop:
     aura: 1.0.0b19
     by: RyanTheTide
