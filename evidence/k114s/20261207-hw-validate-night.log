@@ -334,3 +334,7 @@ Driver Info:
 	CEC Version                : 2.0
 	OSD Name                   : ''
 	Logical Addresses          : 0 
+
+### followup_mics
+k114s default_source=alsa_input.platform-audio.6.auto.multichannel-input
+k114s internal mic rms -78.1 dBFS over 152372 samples

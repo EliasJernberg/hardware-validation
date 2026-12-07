@@ -248,12 +248,11 @@ features:
   mics:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261205-speakers-lid.log
-    kernel: 1675a62307d2
-    note: sgv2.mic.j316 set as default PipeWire source (@DEFAULT_AUDIO_SOURCE@); captures
-      quiet floor -51.2 dBFS and speaker sweep +13.9..+23.3 dB broadband (+28..+43
-      dB in-band, 0 clipping)
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: PipeWire default internal mic source records ambient audio (-53.7 dBFS over
+      151552 samples, covered room; wav deleted)
     state: working
   nfc:
     aura: 1.0.0b19

@@ -399,14 +399,13 @@ features:
       active (60 s)
     state: working
   refresh:
-    aura: 1.0.0b18
+    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-refresh.log
-    kernel: e7015fb2d11e
-    note: 'eDP 120 -> 60 -> 48 -> 120 Hz switches via Mutter, panel on each time,
-      0 DCP/DRM errors. 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test
-      needs a modeset row across the rates'
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: eDP-1 ProMotion 3456x2234@120+vrr -> 60 -> 48 -> 120 -> 120+vrr switches
+      via gdctl (Mutter) all rc 0, verified current mode at each step, 0 new DCP errors
     state: working
   s2idle:
     date: '2026-12-07'

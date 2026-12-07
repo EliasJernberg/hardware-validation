@@ -306,3 +306,12 @@ Platform is in Setup Mode
 [none] integrity confidentiality
 dmesg0_dcp_err=5
 dmesg1_dcp_err=5
+
+### followup_refresh
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge date=2026-12-07T13:20:19Z
+orig_mode=3456x2234@120.000+vrr
+switch target=3456x2234@60.000 rc=0 current=3456x2234@60.000
+switch target=3456x2234@48.000 rc=0 current=3456x2234@48.000
+switch target=3456x2234@120.000 rc=0 current=3456x2234@120.000
+switch target=3456x2234@120.000+vrr rc=0 current=3456x2234@120.000+vrr
+new_dcp_errors=0

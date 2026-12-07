@@ -237,3 +237,10 @@ gb6-cpu rc=0
 selinux=Enforcing failed=0 next=next_entry=
 HV_NIGHT_SWEEP_DONE
 [j316s] main sweep rc=0
+
+### followup_mics
+### j316s mics
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge date=2026-12-07T13:20:18Z
+bash: pactl: command not found
+default_source=
+j316s internal mic rms -53.7 dBFS over 151552 samples

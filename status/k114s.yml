@@ -341,13 +341,12 @@ features:
     state: broken
   mics:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-microphone.log
-    kernel: 7.3.0-1675a62307d2-47318133913.1-aurora-edge
-    note: Saved desktop default source is the internal HPAI multichannel input on
-      ALSA card 0. Captured 40960 PipeWire frames and 96000 raw ALSA frames at 48
-      kHz, 3 channels, native FLOAT_LE. All channels showed nonzero ambient signal.
-      No samples retained. Lid disconnect is separate.
+    by: RyanTheTide
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
+    kernel: f5f6446c0265
+    note: default source alsa_input.platform-audio.6.auto.multichannel-input records
+      ambient audio (-78.1 dBFS over 152372 samples, covered room; wav deleted)
     state: working
   mte:
     aura: 1.0.0b19
