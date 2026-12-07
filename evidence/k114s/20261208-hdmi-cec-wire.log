@@ -1,0 +1,104 @@
+== 2026-12-08T00:17:47+11:00 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+		Logical Addresses
+	Available Logical Addresses: 4
+	Physical Address           : 2.0.0.0
+	Logical Address Mask       : 0x0000
+	Logical Addresses          : 0 
+		Logical Addresses
+	Available Logical Addresses: 4
+	Physical Address           : 2.0.0.0
+	Logical Address Mask       : 0x0100
+	Logical Addresses          : 1 (Allow RC Passthrough)
+	  Logical Address          : 8 (Playback Device 2)
+	    Logical Address Type   : Playback
+== topology scan
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 2b2e00000.dcp
+	Capabilities               : 0x0000035e
+		Logical Addresses
+		Transmit
+		Passthrough
+		Remote Control Support
+		Needs HPD
+		Connector Info
+		Reply Vendor ID
+	Driver version             : 7.3.0
+	Available Logical Addresses: 4
+	DRM Connector Info         : card 1, connector 113
+	Physical Address           : 2.0.0.0
+	Logical Address Mask       : 0x0100
+	CEC Version                : 2.0
+	Vendor ID                  : 0x000c03 (HDMI)
+	OSD Name                   : 'k114s'
+	Logical Addresses          : 1 (Allow RC Passthrough)
+
+	  Logical Address          : 8 (Playback Device 2)
+	    Primary Device Type    : Playback
+	    Logical Address Type   : Playback
+	    All Device Types       : Playback
+	    RC TV Profile          : None
+	    Device Features        :
+		None
+
+	System Information for device 0 (TV) from device 8 (Playback Device 2):
+		CEC Version                : Tx, OK, Rx, Timeout
+		Physical Address           : 0.0.0.0
+		Primary Device Type        : TV
+		Vendor ID                  : 0x0000f0 (Samsung)
+		OSD Name                   : Tx, OK, Rx, Timeout
+		Menu Language              : eng
+		Power Status               : Standby
+	System Information for device 4 (Playback Device 1) from device 8 (Playback Device 2):
+		CEC Version                : 2.0
+		Physical Address           : 1.0.0.0
+		Primary Device Type        : Playback
+		Vendor ID                  : 0x0010fa, 4346
+		OSD Name                   : 'Apple TV'
+		Power Status               : Standby
+		Features                   :
+		    CEC Version            : 2.0
+		    All Device Types       : Playback
+		    RC Source Profile      :
+			Source Has Device Root Menu
+			Source Has Media Top Menu
+		    Device Features        :
+			Supports Deck Control
+	System Information for device 5 (Audio System) from device 8 (Playback Device 2):
+		CEC Version                : 1.4
+		Physical Address           : 3.0.0.0
+		Primary Device Type        : Audio System
+		Vendor ID                  : 0xeabea7, 15384231
+		OSD Name                   : 'Sonos Beam'
+		Power Status               : Standby
+
+== direct queries to TV (LA 0)
+GIVE_DEVICE_VENDOR_ID (0x8c)
+    Received from TV (0):
+    DEVICE_VENDOR_ID (0x87):
+	vendor-id: 0x0000f0 (Samsung)
+	Sequence: 42 Tx Timestamp: 45055.621960s Rx Timestamp: 45055.761351s
+	Approximate response time: 19 ms
+
+Transmit from Playback Device 2 to TV (8 to 0):
+GIVE_OSD_NAME (0x46)
+	Sequence: 43 Tx Timestamp: 45055.824035s Rx Timestamp: 45056.863020s
+	Approximate response time: 990 ms
+	Tx, OK, Rx, Timeout
+  --help-timer-programming            Show help for the Timer Programming feature
+  --help-tuner-control                Show help for the Tuner Control feature
+  --help-vendor-specific-commands     Show help for the Vendor Specific Commands feature
+
+  --custom-command cmd=<byte>[,payload=<byte>[:<byte>]*]
+                                      Send custom message
+GIVE_DEVICE_POWER_STATUS (0x8f)
+    Received from TV (0):
+    REPORT_POWER_STATUS (0x90):
+	pwr-state: standby (0x01)
+	Sequence: 44 Tx Timestamp: 45056.930083s Rx Timestamp: 45057.026108s
+	Approximate response time: 24 ms
+== after clear
+		Logical Addresses
+	Available Logical Addresses: 4
+	Logical Address Mask       : 0x0000
+	Logical Addresses          : 0 (Allow RC Passthrough)
