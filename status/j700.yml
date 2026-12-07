@@ -370,11 +370,12 @@ features:
   speakers:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/speakerguardd/pull/184#issuecomment-7474125129
     kernel: f5f6446c0265
-    note: 'SGv2 speakers: music after headphone unplug, low/medium/high volume, no
-      distortion, play/pause (Ryan listened 12-06)'
+    note: 'Native offline #184 comparison: 4/4 byte-identical, zero new kernel errors
+      or failed units, SGv2 active. Installed speaker playback and headphone unplug
+      remain verified by https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log'
     state: working
   stub-272:
     by: ORCH5
