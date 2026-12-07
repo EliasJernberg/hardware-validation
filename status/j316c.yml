@@ -1,5 +1,27 @@
 # Status for j316c. Edit with tools/hv set; history: git log -p status/j316c.yml
 features:
+  ane:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: ane 1.0.0 bound to 285c04000.ane (apple,t6000-ane), /dev/accel/accel0 with
+      uaccess ACL, ane_stats 0 jobs, wedged 0, no kernel errors; device level only,
+      no inference run (no userspace stack installed), the same level as the j316s
+      evidence (accel node present, no kernel errors)
+    state: working
+  battery:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'bq40z651: status/capacity/cycles/energy readable (525 cycles, 83.2 of 99.1
+      Wh design), charge_control_end_threshold accepts 80 and reads back (restored
+      to 100), charge_behaviour auto/inhibit-charge/force-discharge/auto-discharge
+      exposed'
+    state: working
   bench-cpu:
     aura: 1.0.0b19
     by: JoeKL
@@ -23,6 +45,47 @@ features:
       (https://browser.geekbench.com/v6/compute/7005355), built-in display only =
       0.57x / 0.33x
     state: working
+  bluetooth:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 'hci_bcm4377 BCM4387: controller powered, 10 s scan lists 61 devices (4
+      paired + 57 discovered); a Pro Controller paired and used over Bluetooth HID
+      on 2026-12-04 (journal)'
+    state: working
+  boot:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: default cmdline, graphical.target 9.5 s after kernel 0.24 s + initrd 3.6
+      s, Enforcing; 1 failed unit dev-binderfs.mount (Waydroid binderfs, not hardware).
+      stub 13.5, system firmware 27.2
+    state: working
+  cam-privacy-led:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: indicator lights during an apple-isp capture (tester watched the LED); no
+      LED class device exposed
+    state: working
+  camera:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 'apple-isp /dev/video0 NV12 1280x720: 15/15 frames, recognisable image of
+      a dim backlit scene, then 300 frames in 9.97 s at a steady 33.3 ms interval
+      (no gap > 34 ms), 0 ISP/DART messages. The tester sees a stall about once per
+      second in a desktop camera app: not in the direct V4L2 stream, PipeWire/libcamera
+      path still to be measured'
+    state: working
   cpu-info:
     aura: 1.0.0b19
     by: JoeKL
@@ -42,6 +105,43 @@ features:
     note: 'schedutil: 100 % single-thread load runs at 3228 MHz on a P core (balanced/performance),
       idles down to 0.6-1.1 GHz; 33 %-busy threads are placed on E cores (EAS). Measured
       on 7.3.0-53'
+    state: working
+  cpuidle:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 'apple_idle: WFI and ''CPU PD'' states entered on every cluster, CPU PD
+      residency 410-533 s per sampled core over ~10 min uptime'
+    state: working
+  crypto-aes:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: ctr/cbc/ecb(aes) apple-sio drivers (AES engine rev 3), kernel self-tests
+      passed
+    state: working
+  deep-sleep:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    issue: https://github.com/aurora-silicon/linux/pull/4305
+    kernel: f5f6446c
+    note: 'pinned kernel offers only s2idle on T6001 (mem_sleep has no deep); T6001
+      deep sleep pending in linux PR #4305, not attempted'
+    state: broken
+  display:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 'eDP-1 3456x2234 enabled; brightness via org.kde.ScreenBrightness: 2500/10000
+      -> apple-panel-bl 126/500, restored'
     state: working
   ext-display:
     aura: 1.0.0b19
@@ -64,6 +164,169 @@ features:
       linux#4602; Apple's 4 is out of reach while dcpext2/dcpext3 stay disabled in
       the DT (2 external pipelines)
     state: partial
+  gpu:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: drm/asahi on apple,agx-t6001 (G13C C0), Borealis Vulkan 1.4.363 + GL 4.6
+      (Mesa 26.3.0-40); the gpubench records in gpubench#67 are from this kernel and
+      Mesa, the bench-gpu row from the same Mesa on 43600d85; no devfreq node, GPU
+      clock not read
+    state: working
+  hdmi-cec:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    note: no /dev/cec* and no CEC class device; same T600x DCP HDMI path as J316s.
+      Apple HT108928 lists built-in HDMI-CEC from M4/M4 Pro on; the J316s cec0 absence
+      is in the linux#4117 audit; na as on the j316s and j473 rows
+    state: na
+  hdr:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'eDP-1 has no HDR_OUTPUT_METADATA, Colorspace or max bpc property and KDE
+      reports HDR incapable: drm/apple attaches internal-panel HDR only with the 26.6-desktop
+      or 27 firmware interface (dcp_panel_edr), and this Mac''s DCP runs the 13.5
+      stub; the driver reads an EDR headroom of 16 from the ADT; no HDR commit possible
+      until the J316c is admitted to the 27.2 restore image (no tracker yet; T6000
+      ISP 27.2 firmware is aura#433)'
+    state: untested
+  headphones:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 'cs42l84 jack: insertion detected and WirePlumber switches the default sink
+      to the Headphones port (journal, 7.3.0-53 and 7.3.0-54); 80 ohm headphones played
+      in two sessions on 2026-12-05 (tester); at unplug WirePlumber logs an asahi-jack-switch.lua
+      ''table index is nil'' error without audible effect; level/impedance switch
+      not measurable (no readout)'
+    state: working
+  headphones-hiz:
+    date: '2026-12-06'
+    note: 80 ohm headphones work (headphones row) but sit below the >150 ohm threshold
+      of the 3 V RMS mode; the cs42l84 driver exposes no impedance or level readout,
+      so this needs a >150 ohm headphone plus a level measurement
+    state: untested
+  input:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: Apple SPI Keyboard, Apple SPI Trackpad and Force Click devices; keyboard
+      and trackpad drive the Wayland session this log was produced on; haptic Force
+      Click not separately checked
+    state: working
+  jpeg:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    issue: https://github.com/aurora-silicon/linux/issues/4465
+    kernel: 1675a623
+    note: both T6000 engines encode 1920x1080 NV12 -> baseline JPEG (115758 B, 41.8
+      dB vs source); encode queues only, no hardware decode on this kernel
+    state: partial
+  kbd-backlight:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: kbd_backlight 255 and 0 taken via UPower, restored (visual not checked)
+    state: working
+  magsafe:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: '140 W MagSafe 3 adapter: macsmc-ac online, input power limit 139.72 W,
+      66.9 W drawn while charging at 56.9 W / 4.5 A (85 %, 80 min to full), negotiated
+      as a USB-PD source on tps6598x port 0; LED amber while charging and green once
+      charging was held off via charge_control_end_threshold (user observation; restored
+      to 100)'
+    state: working
+  mic-lid-disconnect:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    issue: https://github.com/aurora-silicon/speakerguardd/pull/353
+    kernel: f5f6446c
+    note: 'real lid close: ALSA Internal Mic Jack off and the default source captures
+      digital silence (peak -inf dBFS) while closed, live again on open; the PipeWire
+      node stays present while closed (session-side hiding is speakerguardd#353, merged
+      upstream, not yet in the packaged 0.69); a fake SW_LID via uinput behaves the
+      same on the jack and fprintd side'
+    state: working
+  mics:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: default source sgv2.mic.j316 (HQ) records room ambience at -38.2 dBFS, peak
+      -18.4 dBFS over 4.4 s; LP path not exposed as a source. One 3.2 s capture started
+      from the SUSPENDED source came back all zeros (not reproduced)
+    state: working
+  nfc:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'apple-stockholm binds the apple,t6000-stockholm-spmi node (spmi-5, 0x0c):
+      NCI 1.0 controller, manufacturer 0x04, firmware ba0102b2, 5 RF interfaces, parked
+      off; probe level, same basis as the j316s row'
+    state: working
+  notch:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: apple,notch-height 0x4a (74 px), chosen asahi,show-notch set, eDP-1 3456x2234
+      full panel incl. the notch rows (KDE scale 1.7)
+    state: working
+  nvme:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 'APPLE SSD AP1024R fw 591.40.3: 256 MiB direct write + fsync 1389 MB/s,
+      direct read 529 MB/s through a single-thread dd | sha256sum pipeline (lower
+      bound), sha256 MATCH, discard=async + fstrim.timer active, 0 NVMe messages;
+      power-saver profile'
+    state: working
+  nvram:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'aurora-bless 0.4.4 --next --set-boot Macintosh HD: persistent target stayed
+      Aurora, macOS 27.2 (26B123) booted natively once, a restart from macOS came
+      back to Aurora 7.3.0-55 unattended; persistent and next both Aurora afterwards,
+      efivars 22 -> 21, grub saved_entry unchanged'
+    state: working
+  perf-pmu:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 'apple_icestorm_pmu (cpu0) + apple_firestorm_pmu (cpu2): cycles + instructions
+      count in user mode (perf_event_paranoid=2)'
+    state: working
   power-profiles:
     aura: 1.0.0b19
     by: JoeKL
@@ -75,6 +338,111 @@ features:
       iters/s for a 100 % thread; balanced and performance both uncapped with the
       same clocks (aurora-performance has no frequency floor). Measured on 7.3.0-53'
     state: working
+  prores:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'both engines (311000000/489000000.video-codec, apple-prores, V4L2 M2M MPLANE):
+      1080p NV16 -> ProRes 422 icpf frames 258-304 KB, decoded back at 75.7-80.0 dB
+      PSNR(Y); P216/NV24/P416 inputs and all six profiles round-trip (Proxy 36.6 dB
+      up to lossless for HQ/NV24/XQ on the test image); engine time 0.67 ms per encode,
+      1.6-3.0 ms per decode; caveats: the application must set the decoder OUTPUT
+      sizeimage, MMAP read-back is uncached (~190 MB/s, 40-45 fps for a CPU consumer),
+      no 4:2:0 input'
+    state: working
+  reboot:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 43600d85
+    note: two clean systemd-shutdown reboots in the journal on 7.3.0-54 (43600d85),
+      the next boot came up each time (the last one into 7.3.0-53); apple,t6000-wdt
+      registered as watchdog0; power-off not exercised
+    state: working
+  refresh:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: kscreen-doctor 120 -> 60 -> 48 -> 120 Hz, panel on each time, DCP modeset
+      for each; the DCP firmware syslog prints one 'updateFrequencies EDT ERROR getClockFrequency'
+      line per modeset, no DRM error
+    state: working
+  s2idle:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 'lid-close s2idle in the journal on 7.3.0-53: 6 entries / 6 exits over three
+      boots on 2026-12-05, longest 23 min, 0 failed-device messages; no RTC-timed
+      cycle, dock after resume not checked'
+    state: working
+  scaler:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 'apple-scaler via GStreamer v4l2convert: 1080p -> 720p NV12, 46.6 dB vs
+      ffmpeg bicubic, 0 scaler/DART messages'
+    state: working
+  sensors-aop:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: ALS lux/colour temperature, ALS temp, lid angle (91 deg) and device-motion
+      quaternion live
+    state: working
+  sep:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: apple_sep bound (bio, bio-rearm, key, pnon), xART secure storage writes
+      enabled, hwrng=apple-sep, trusted key (source applesep) sealed a 226 B blob
+      in the session keyring
+    state: working
+  smc:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: macsmc_hwmon sensors (SoC/cluster/GPU temps, rails, power), fans 1/2 with
+      min/max, macsmc_ac psy, lid/power input device, macsmc-rtc + apple-pmu-rtc;
+      RTC wake not exercised
+    state: working
+  speakers:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 'audible row through speakerguardd v2 0.69: 3 s filtered noise + 3 s 200
+      Hz-4 kHz sweep at -20 dBFS into sgv2.voicing.j316 at 50 %: protection granted
+      when the stream started, 6 TAS2764 amps at 27-30 C during play, 0 frames over
+      capacity, 0 trips/faults/refusals'
+    state: working
+  stub-272:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 'stub 13.5, system firmware 27.2, iBoot 8422.141.2, m1n1 stage2 1.0.0b17
+      in the ESP (aura package 1.0.0b19); the stub itself has not been moved to 27.2:
+      the J316c is not yet admitted to the 27.2 (26B123) restore image in the installer
+      policy (J313/J274 were, aurora-installer#332/#333); T6000 ISP 27.2 firmware
+      is aura#433; no tracker for the T6000 stub order'
+    state: partial
   tb-display-tunnel:
     aura: 1.0.0b19
     by: JoeKL
@@ -87,6 +455,49 @@ features:
       merged 2026-12-05; not yet tested on a kernel that carries it. stub 13.5, system
       firmware 27.2
     state: partial
+  touchid-internal:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 1 finger enrolled, aurora-sep-ready restores it at boot; lock-screen unlock
+      by finger (kscreenlocker + SEP biometry match in the journal) and sudo through
+      pam_fprintd (audit res=success)
+    state: working
+  touchid-lid-disable:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'real lid close under a handle-lid-switch inhibit: fprintd lists no device
+      (rc=1) within 5 s of LidClosed, on open the sensor returns as a new fprintd
+      device with the enrolled finger; same with a fake SW_LID via uinput; aurora-touchid-rearm
+      1-6'
+    state: working
+  usb:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 43600d85
+    note: 'Dell WD22TB4: USB2 hub and USB3.1 Gen2 hub enumerate on the host xHCI,
+      the dock''s functions follow (journal of the 7.3.0-54 boot); USB4/PCIe tunnelling
+      in the usb4-pcie row'
+    state: working
+  usb-pd:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'same adapter over USB-C on each port (rear left 0-0038/port1, front left
+      0-003f/port2, right 0-003b/port3): usb_power_delivery mode, SMC input limit
+      89.2 W (MagSafe path 139.7 W), charging at 37-39 W; ports advertise the source
+      role, the dock and its devices were powered on the earlier 7.3.0-54 boot (usb
+      row); PD source capabilities not exposed in sysfs'
+    state: working
   usb4-pcie:
     aura: 1.0.0b19
     by: JoeKL
@@ -99,3 +510,56 @@ features:
       the host xHCI. No PCIe data path (NVMe enclosure, eGPU) exercised yet. stub
       13.5, system firmware 27.2'
     state: partial
+  video:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: 'AVD via GStreamer 1.28.9 v4l2slh264dec / v4l2slvp9dec: synthetic 1080p30
+      clips, H.264 Constrained Baseline 30/30 and VP9 30/30 bit-exact vs software
+      decode, 0 AVD/DART messages; HEVC not tested (no software HEVC encoder installed)'
+    state: working
+  video-enc:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    issue: https://github.com/aurora-silicon/linux/pull/3357
+    kernel: 1675a623
+    note: 'apple-ave probe fails: -EINVAL unexpected firmware segment sizes (TEXT
+      0xec000 DATA 0x134000), no encoder node; PR #3357 admits the M1 Max firmware
+      build'
+    state: broken
+  vrr:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: eDP-1 vrr_capable=1 and drm/apple carries VRR state, but KWin 6.8.2 never
+      raises VRR_ENABLED on the CRTC under policy Always or Automatic (fullscreen
+      ffplay at 48 fps, windowed vkcube, idle desktop); no DCP crash, no kernel message;
+      adaptive sync not exercised from the desktop (cf. linux#4405 on J616s)
+    state: partial
+  wake-on-lan:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows-3.log
+    kernel: f5f6446c
+    note: 'WoWLAN magic packet over Wi-Fi (wld0, brcmfmac BCM4387, PCI wakeup enabled):
+      a control s2idle of 12 s without packets slept the full 12 s (an earlier attempt
+      was cut short by a keypress); s2idle with a 150 s rtc1 fallback woke after 26.7
+      s on the first magic packet from a second host on the WLAN, pm_wakeup_irq =
+      brcmf_pcie_intr; rtc0 is not wakeup-capable, rtc1 (apple-pmu-rtc) is'
+    state: working
+  wifi:
+    aura: 1.0.0b19
+    by: JoeKL
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
+    kernel: 1675a623
+    note: BCM4387 (brcmfmac fw 20.96.31.0.8.7.148, country DE) wld0 associated on
+      a 2.4 GHz network, gateway ping 3/3 at 5.7 ms; 5 GHz not exercised today
+    state: working
