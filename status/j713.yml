@@ -364,10 +364,8 @@ features:
   s2idle:
     aura: 1.0.0b19
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/pull/2465#issuecomment-7468313127
-    kernel: 2afc72460fa2
-    note: 2/2 10s s2idle cycles on apple-pmu rtc1, panel relight + post-sleep backlight
-      (#2465)
+    evidence: https://github.com/aurora-silicon/linux/pull/4927#issuecomment-7468930511
+    kernel: a36ceba6307f
     state: working
   scaler:
     aura: 1.0.0b19
@@ -510,15 +508,9 @@ features:
     state: working
   video-enc:
     aura: 1.0.0b19
-    by: MCTF-ALL
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-video-enc-mctf-26b123.log
-    kernel: 9deaf9378692
-    note: 'H.264/HEVC encode (8/8 streams 0 decode errors on f5f6446c) + AVE MCTF
-      26B123 (#4954 merged 9deaf9378692, exact-head b8aefef5204b on Edge 5afe919c):
-      apple-ave-mctf /dev/video19, 30f 1080p 64.0 fps, PSNR-Y 30.713461 dB vs clean
-      (inf dB vs Neo T8140), repeat byte-identical, l31 74.93 dB passthrough, SCOPED_WARN_ERR=0;
-      27.2 stub'
+    evidence: https://github.com/aurora-silicon/linux/pull/4927#issuecomment-7468930511
+    kernel: a36ceba6307f
     state: working
   wake-on-lan:
     aura: 1.0.0b19

@@ -356,10 +356,10 @@ features:
       boot 72 s later; the Mac also came back on 1675a623 from a one-shot at 02:16'
     state: working
   s2idle:
+    aura: 1.0.0b19
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-edge-c12071102-b6c1f647.log
-    kernel: b6c1f647b105
-    note: EDGE cut c12071102-b6c1f647
+    evidence: https://github.com/aurora-silicon/linux/pull/4927#issuecomment-7468930511
+    kernel: a36ceba6307f
     state: working
   scaler:
     aura: 1.0.0b19
@@ -489,14 +489,9 @@ features:
     state: working
   video-enc:
     aura: 1.0.0b19
-    by: MCTF-ALL
     date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-video-enc-mctf-26b123.log
-    kernel: 9deaf9378692
-    note: 'H.264/HEVC encode + AVE MCTF 26B123 (#4954 merged 9deaf9378692, exact-head
-      b8aefef5204b on Edge 5afe919c): apple-ave-mctf /dev/video19, 30f 1080p 60.2-66.7
-      fps, PSNR-Y 30.588256 dB vs clean (+5.09 dB), repeat byte-identical, l31 74.99
-      dB passthrough, 0 stream-15/MCTF faults; 27.2 stub'
+    evidence: https://github.com/aurora-silicon/linux/pull/4927#issuecomment-7468930511
+    kernel: a36ceba6307f
     state: working
   wake-on-lan:
     aura: 1.0.0b19
