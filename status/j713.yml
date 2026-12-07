@@ -83,11 +83,11 @@ features:
   capture-privacy-overlay:
     aura: dev-13ecd872706b
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7495976594
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7498022606
     kernel: 84734bd09c79
-    note: 'Fedora #684 d8df33464df5 Shell resource over the earlier F45 aurora7 RPMs.
-      All eight live camera, HQAI and raw states passed in shown and cropped fullscreen.
-      The original aurora6 packages and saved boot were verified after cleanup.'
+    note: 'Exact Fedora #684 d8df33464df5 F45 aurora7 RPMs passed all eight live device
+      states in shown fullscreen 2560×1664. Restored the original aurora6 packages
+      and saved boot.'
     state: working
   center-stage:
     by: CAMLED-ALL
