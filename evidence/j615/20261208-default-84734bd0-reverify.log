@@ -1,0 +1,126 @@
+=== SYSTEM ===
+KERNEL=7.3.0-84734bd09c79-47817180667.1-aurora-edge
+AURA=dev-13ecd872706b
+CMDLINE=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-84734bd09c79-47817180667.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 user4k=on
+SELINUX=Enforcing
+FAILED_UNITS=0
+STAGE2_SHA=6dfc50bfc1ce4fd1
+SAVED=saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-84734bd09c79-47817180667.1-aurora-edge
+NEXT=next_entry=
+AC=1 CAP=100%
+=== BTRFS / NVME ===
+[/dev/nvme0n1p6].write_io_errs    0
+[/dev/nvme0n1p6].read_io_errs     0
+[/dev/nvme0n1p6].flush_io_errs    0
+[/dev/nvme0n1p6].corruption_errs  0
+[/dev/nvme0n1p6].generation_errs  0
+0
+brw-rw----. 1 root disk 259, 0 Dec  7 17:31 /dev/nvme0n1
+brw-rw----. 1 root disk 259, 1 Dec  7 17:32 /dev/nvme0n1p1
+brw-rw----. 1 root disk 259, 2 Dec  7 17:32 /dev/nvme0n1p2
+brw-rw----. 1 root disk 259, 3 Dec  7 17:32 /dev/nvme0n1p3
+brw-rw----. 1 root disk 259, 4 Dec  7 17:32 /dev/nvme0n1p4
+brw-rw----. 1 root disk 259, 5 Dec  7 17:32 /dev/nvme0n1p5
+brw-rw----. 1 root disk 259, 6 Dec  7 17:32 /dev/nvme0n1p6
+brw-rw----. 1 root disk 259, 7 Dec  7 17:32 /dev/nvme0n1p7
+=== NFC (Stockholm) ===
+total 0
+drwxr-xr-x. 2 root root     0 Dec  7 17:31 .
+drwxr-xr-x. 6 root root     0 Dec  7 17:31 ..
+lrwxrwxrwx. 1 root root     0 Dec  7 17:40 4-09 -> ../../../../devices/platform/soc/2f48d4000.spmi/spmi-4/4-09
+--w-------. 1 root root 16384 Dec  7 17:40 bind
+lrwxrwxrwx. 1 root root     0 Dec  7 17:31 module -> ../../../../module/apple_stockholm
+--w-------. 1 root root 16384 Dec  7 17:40 uevent
+--w-------. 1 root root 16384 Dec  7 17:40 unbind
+[    5.573555] apple-stockholm 4-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+=== POWER-PROFILES / THERMAL (#4431) ===
+balanced
+thermal_zone7: type=macsmc_soc_die policy=power_allocator temp=39338
+cooling_device0: type=cpufreq-cpu0 cur=0/19
+cooling_device1: type=cpufreq-cpu1 cur=0/6
+cooling_device2: type=aurora-g16g cur=0/7
+=== PERF-PMU ===
+bash: line 34: perf: command not found
+=== NVRAM ===
+ls: cannot access '/proc/device-tree/soc/nvram*/read-only': No such file or directory
+nvram writable (no read-only property)
+5
+=== JPEG / VIDEO / CAMERA / ANE ===
+avd (platform:289080000.avd):
+	/dev/video14
+	/dev/media0
+
+Apple JPEG encoder (platform:299000000.jpeg):
+	/dev/video10
+	/dev/video11
+
+Apple JPEG encoder (platform:299008000.jpeg):
+	/dev/video12
+	/dev/video13
+
+FaceTime HD Camera (platform:2a4000000.isp):
+	/dev/video0
+	/dev/media1
+
+Apple AVE video encoder (platform:315100000.video-encode):
+	/dev/video18
+	/dev/video19
+
+Apple scaler/CSC (platform:31d000000.scaler):
+	/dev/video17
+
+Apple ProRes encoder (platform:321000000.video-codec):
+	/dev/video15
+	/dev/video16
+crw-rw----+ 1 root video 81, 10 Dec  7 17:32 /dev/video0
+crw-rw----+ 1 root video 81,  0 Dec  7 17:32 /dev/video10
+crw-rw----+ 1 root video 81,  1 Dec  7 17:32 /dev/video11
+crw-rw----+ 1 root video 81,  2 Dec  7 17:32 /dev/video12
+crw-rw----+ 1 root video 81,  3 Dec  7 17:32 /dev/video13
+crw-rw----+ 1 root video 81,  4 Dec  7 17:32 /dev/video14
+crw-rw----+ 1 root video 81,  5 Dec  7 17:32 /dev/video15
+crw-rw----+ 1 root video 81,  6 Dec  7 17:32 /dev/video16
+crw-rw----+ 1 root video 81,  7 Dec  7 17:32 /dev/video17
+crw-rw----+ 1 root video 81,  8 Dec  7 17:32 /dev/video18
+crw-rw----+ 1 root video 81,  9 Dec  7 17:32 /dev/video19
+
+/dev/accel/:
+total 0
+drwxr-xr-x.  2 root root      60 Dec  7 17:31 .
+drwxr-xr-x. 20 root root    5000 Dec  7 17:31 ..
+crw-rw----+  1 root accel 261, 0 Dec  7 17:32 accel0
+<<<<<<<<<<<<
+CAM_RC=0
+=== GPU / VULKAN ===
+	apiVersion         = 1.4.363
+	deviceName         = Apple M3 (G15G C0)
+	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp
+=== DEEP-SLEEP (1x rtc1 mem 10s) ===
+WAKE_RTC=rtc1
+rtcwake: wakeup from "mem" using rtc1 at Mon Dec  7 17:40:47 2026
+DEEP_RC=0
+> [  509.754961] PM: suspend entry (deep)
+> [  509.772706] printk: Suspending console(s) (use no_console_suspend to debug)
+> [  509.882741] nvme-apple 30dcc0000.nvme: RTKit: syslog message: cmd.c:7963: NVMe shutdown start seg->lba: 0, seg->size: 0
+> [  510.382024] nvme-apple 30dcc0000.nvme: RTKit: syslog message: cmd.c:7991: seg->lba 0 saveCtx 1 took 499 ms - clog 15343470
+> [  510.404074] PM: suspend devices took 0.631 seconds
+> [  510.488286] apple-sleep 2d0700000.sleep-controller: 6 coprocessors up and stopped
+> [  510.488286] apple-sleep 2d0700000.sleep-controller: apcie_phy_sw was on at the last step, lowered
+> [  510.496632] apple-sleep 2d0700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+> [  510.496638] apple-sleep 2d0700000.sleep-controller: wake source: NUB.SPMI0.SW3
+> [  510.496645] apple-sleep 2d0700000.sleep-controller: PMGR: 4 words on at the commit were off at the wake: 0x3f8 0x458 0x4a0 0xc00
+> [  510.496651] apple-sleep 2d0700000.sleep-controller: AON PMGR: 2 words on at the commit were off at the wake: 0xa0 0xa8
+> [  510.502610] brcmfmac 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
+> [  510.506821] apple-sleep 2d0700000.sleep-controller: 156 of 224 AP pins changed by the sleep, all put back
+> [  510.506988] nvme-apple 30dcc0000.nvme: RTKit: Initializing (protocol version 12)
+> [  510.551215] apple-dcp 28ec00000.dcp: RTKit: syslog message: UPPipeDCP_H13P.cpp:1720: IOMFB: videoClock is zero, defaulting to 174137000
+> [  510.588319] nvme-apple 30dcc0000.nvme: ANS: on 81 ms after the run bit, resetting the controller before any I/O
+> [  510.588849] nvme-apple 30dcc0000.nvme: RTKit: syslog message: pre_nand_eng.c:6158: enabled 1p0v 1, enabled prog-no-exec 1
+> [  510.588866] nvme-apple 30dcc0000.nvme: RTKit: syslog message: pre_nand_eng.c:6158: enabled 1p0v 1, enabled prog-no-exec 1
+> [  510.592208] nvme-apple 30dcc0000.nvme: RTKit: syslog message: cmd.c:6438:  boot mode normal
+> [  510.842725] brcmfmac 0000:01:00.0: S2R: L1.2 off on the link set up again
+> [  511.089979] PM: suspend exit
+=== POST-DEEP CHECK ===
+POST_FAILED=0
+POST_SELINUX=Enforcing
+OOPS_BUG=0
