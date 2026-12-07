@@ -1,0 +1,97 @@
+# J616s (M4 Pro 16, T6040) deep sleep on published EDGE aurora-edge-20261207-1400 (linux 84734bd0, carries #4686 ecda79dc), 2026-12-08
+# Guarded one-shot (edge.sh) of the exact cut c12080044 candidate (Stage 2 74a12476 = aura 13ecd872 + kit DTBs), default cmdline, Stage 1 b20; then 3 PMU-RTC rtcwake -m mem cycles; restored saved f5f6446c/b19 after.
+
+2026-12-08 00:58:34 j616s ON THE TRIAL m1n1/edgetry.bin kernel 7.3.0-84734bd09c79-47817180667.1-aurora-edge
+2026-12-08 01:02:41 j616s trial s2idle: rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep= SLEEP PASS 
+
+stage2=dev-13ecd872706b
+active
+nvme_fua=0 flush_interval=0
+kernel=7.3.0-84734bd09c79-47817180667.1-aurora-edge boot=4d22e300-a639-4d18-94ef-379bcc1a58b4 mem_sleep=s2idle [deep]
+rtc=rtc1 name=apple-pmu-rtc 509014000.spmi:pmic@e:rtc
+sio_runtime_status=suspended
+success=1
+fail=0
+failed_prepare=0
+last_failed_dev=
+last_failed_errno=0
+right_root_hubs=0
+USB4 peer 0-1 present
+
+cycle=1 start=2026-12-08T01:18:29+11:00
+rtcwake: wakeup from "mem" using /dev/rtc1 at Mon Dec  7 14:18:44 2026
+cycle=1 rtcwake_rc=0 returned=2026-12-08T01:18:45+11:00
+sio_runtime_status=suspended
+success=2
+fail=0
+failed_prepare=0
+last_failed_dev=
+last_failed_errno=0
+right_root_hubs=0
+USB4 peer 0-1 present
+cycle=1 success_delta=1 failure_delta=0
+[ 1233.403179] mbp kernel: PM: suspend entry (deep)
+[ 1233.438087] mbp kernel: thunderbolt 0-1: host disconnected
+[ 1234.358783] mbp kernel: apple-sleep 502888000.sleep-controller: 0 coprocessors up and stopped
+[ 1234.361081] mbp kernel: apple-sleep 502888000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+[ 1234.366330] mbp kernel: PM: suspend exit
+[ 1234.621017] mbp kernel: dwc3-apple 392280000.usb: No USB3 device PHY: gadget at high speed
+[ 1245.219030] mbp kernel: thunderbolt 0-1: new host found, vendor=0x1d6b device=0x4
+
+cycle=2 start=2026-12-08T01:19:05+11:00
+rtcwake: wakeup from "mem" using /dev/rtc1 at Mon Dec  7 14:19:20 2026
+cycle=2 rtcwake_rc=0 returned=2026-12-08T01:19:21+11:00
+sio_runtime_status=suspended
+success=3
+fail=0
+failed_prepare=0
+last_failed_dev=
+last_failed_errno=0
+right_root_hubs=0
+USB4 peer 0-1 present
+cycle=2 success_delta=1 failure_delta=0
+[ 1254.412045] mbp kernel: PM: suspend entry (deep)
+[ 1254.428104] mbp kernel: thunderbolt 0-1: host disconnected
+[ 1255.362644] mbp kernel: apple-sleep 502888000.sleep-controller: 0 coprocessors up and stopped
+[ 1255.363252] mbp kernel: apple-sleep 502888000.sleep-controller: back from sleep, boot object resumes 1 -> 2
+[ 1255.367055] mbp kernel: PM: suspend exit
+[ 1255.605375] mbp kernel: dwc3-apple 392280000.usb: No USB3 device PHY: gadget at high speed
+[ 1261.088801] mbp kernel: thunderbolt 0-1: new host found, vendor=0x1d6b device=0x4
+
+cycle=3 start=2026-12-08T01:19:41+11:00
+rtcwake: wakeup from "mem" using /dev/rtc1 at Mon Dec  7 14:19:56 2026
+cycle=3 rtcwake_rc=0 returned=2026-12-08T01:19:57+11:00
+sio_runtime_status=suspended
+success=4
+fail=0
+failed_prepare=0
+last_failed_dev=
+last_failed_errno=0
+right_root_hubs=0
+USB4 peer 0-1 present
+cycle=3 success_delta=1 failure_delta=0
+[ 1275.385031] mbp kernel: PM: suspend entry (deep)
+[ 1275.407113] mbp kernel: thunderbolt 0-1: host disconnected
+[ 1276.284419] mbp kernel: apple-sleep 502888000.sleep-controller: 0 coprocessors up and stopped
+[ 1276.284969] mbp kernel: apple-sleep 502888000.sleep-controller: back from sleep, boot object resumes 2 -> 3
+[ 1276.288080] mbp kernel: PM: suspend exit
+[ 1276.576811] mbp kernel: dwc3-apple 392280000.usb: No USB3 device PHY: gadget at high speed
+[ 1286.624034] mbp kernel: thunderbolt 0-1: new host found, vendor=0x1d6b device=0x4
+deep_attempts=3 deep_resumes=3
+cycles_with_right_dwc3_errors=0
+rc=0
+
+== after 3 deep cycles
+connected
+Off
+wld0:connected
+rtt min/avg/max/mdev = 5.517/8.826/12.135/3.309 ms
+suspended
+0
+4
+(eDP dpms Off = lab night displays-off enforcer; connector connected)
+
+== restore
+2026-12-08 01:21:07 j616s back after 40 s boot_id=ca40a4ef
+kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge stage2=1.0.0b19 trial=none
+boot-ctxr.bin 45cddf8d, next_entry empty, system running
