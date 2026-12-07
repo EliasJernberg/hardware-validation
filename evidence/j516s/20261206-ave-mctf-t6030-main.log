@@ -1,0 +1,39 @@
+# J516s (Apple M3 Pro, T6030 / 27.2 26B123) AVE MCTF Qualification Evidence
+# Date: 2026-12-06
+# Linux PR: https://github.com/aurora-silicon/linux/pull/4976 (commit 7941b588951f, merged as 282befd36b20 on linux@main)
+# Kernel tested: 7.3.0-m3p160b-m3w1 (pure origin/main t6030-j516s.dtb: dart_ave0 0, dart_ave1 0 only; no apple,dma-range)
+# boot_id: cbd44aae-41f6-4874-9bd5-22ba592fe8cc
+# Aura Stage 2: 1.0.0b17-g683a128b
+
+[DT verification]
+/proc/device-tree/soc/video-encoder@2cd100000/iommus: 0f010000 00000000 10010000 00000000 (stream 0 only on dart_ave0 & dart_ave1)
+tools/asahi/ave-mctf-dt-tests.py: 11/11 PASS
+
+[Native ARM64 KUnit (60/60 PASS)]
+apple-ave-abi:      pass:37 fail:0 skip:0 total:37
+apple-ave-mctf:     pass:10 fail:0 skip:0 total:10 (ave_mctf_26b123_chips PASS)
+apple-ave-cmp420:   pass:8  fail:0 skip:0 total:8
+apple-ave-dma:      pass:2  fail:0 skip:0 total:2
+apple-ave-dma-irq:  pass:2  fail:0 skip:0 total:2
+apple-ave-mctf-dma: pass:1  fail:0 skip:0 total:1
+
+[Controlled DART0/DART1 sid15 root-cause matrix]
+A (DART0 sid15=0x00, DART1 sid15=0x00): MCTF rc=0, 10.64 -> 4.57 (0.43x), sha256=0217af09fdaad647, 0 DART faults
+B (DART0 sid15=0x00, DART1 sid15=0x09): MCTF rc=0, sha256=0217af09fdaad647, 0 DART faults
+C (DART0 sid15=0x09/0x80/0x89):         MCTF rc=0, sha256=0217af09fdaad647, FAULTS on dart_ave0 at 0x27f100000 (NO PGD FOR IOVA) on both plain H.264 and MCTF
+D (sid12=0x09 on both, sid15=0x00):     MCTF rc=0, sha256=0217af09fdaad647, 0 DART faults
+
+[Live /dev/video15 Apple AVE MCTF on pure origin/main DTB]
+1080p --sigma 8.0 -l  0: 15f 36.5 fps, diff sd 11.31 -> 11.31 (1.00x, 15/15 identical)
+1080p --sigma 8.0 -l -1: 15f 36.4 fps, diff sd 11.32 ->  5.34 (0.47x, blank 0)
+1080p --sigma 8.0 -l 15: 15f 36.5 fps, diff sd 11.30 ->  5.37 (0.47x, blank 0)
+1080p --sigma 8.0 -l 31: 15f 36.6 fps, diff sd 11.29 -> 11.29 (1.00x, blank 0)
+1080p --sigma 8.0 --depth 10 (10-bit): 15f 36.0 fps, diff sd 11.31 -> 5.13 (0.45x, blank 0)
+Deterministic 30-frame runs pre-sleep (x2) & post-s2idle (rtcwake -d rtc0 -m mem -s 8, suspend_stats/success=1):
+  pre1.nv12  sha256: ce74ec0568ba8e881cb2927ecac36ff324f3725ee931fc77004a8f9432ca5614
+  pre2.nv12  sha256: ce74ec0568ba8e881cb2927ecac36ff324f3725ee931fc77004a8f9432ca5614
+  post1.nv12 sha256: ce74ec0568ba8e881cb2927ecac36ff324f3725ee931fc77004a8f9432ca5614
+1080p h264_v4l2m2m & hevc_v4l2m2m encode + decode: PASS pre-sleep & post-s2idle
+Runtime PM idle park: 2cd100000.video-encoder, 2cd030000.iommu, 2cd040000.iommu -> suspended
+Full boot AVE/DART fault audit: 0 faults
+Stock 7.3.0-f3822 restored cleanly (boot_id=ce70964d-333d-4b77-b949-1a213d57d0c2).
