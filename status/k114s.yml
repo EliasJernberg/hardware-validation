@@ -129,15 +129,15 @@ features:
     state: working
   crypto-aes:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-7068-early-reset.log
-    issue: https://github.com/aurora-silicon/linux/issues/4107
-    kernel: 7068a364af2b5df4ab5ca9ba77bb83d384ee043a
-    note: 'Guarded 7.3.0+ candidate including #4440 bound the T6050 Apple SIO AES
-      driver and reported rev 5 ready with ECB/CBC/CTR. Candidate reset before SSH,
-      so dm-crypt correctness and counters remain untested. The saved 1675a623 DT
-      still disables this node.'
-    state: partial
+    by: MAC-K114S
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-combo4-crypto-aes.log
+    kernel: a3512ad64644
+    note: 'T6050 Apple SIO AES (linux#4440, merged 12-07) binds cbc/ctr/ecb(aes);
+      dm-crypt over 32 MiB with capi:cbc-aes-apple-sio-plain64 is bit-exact to the
+      ARMv8 CE cipher. Guarded one-shot of main-based a3512ad6; the saved f5f6446c
+      default predates #4440 and gets it at the next EDGE promotion.'
+    state: working
   deep-sleep:
     aura: dev-413fbc9daf36
     date: '2026-12-06'
