@@ -65,14 +65,13 @@ features:
   cam-privacy-led:
     aura: 1.0.0b19
     by: CAMLED-ALL
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/1b9aeca/evidence/j700/20261207-camled-default-f5f6446c.log
-    issue: https://github.com/aurora-silicon/linux/issues/4651
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/9446ac1/evidence/j700/20261208-camled-s2idle-f5f6446c.log
     kernel: f5f6446c0265
-    note: 'Software indicator (no physical LED on the Neo): lit 33-467 ms after stream
-      start and before the first frame in 4/4 panel-on streams, off after every stream;
-      a stream started with the panel off lights it 289 ms after the panel wakes.
-      Cosmetic: oversized square (#4651).'
+    note: 'Software indicator (no physical LED on Neo): lit before 1st frame on saved
+      f5f6446c both pre-sleep (60/60, lit 477 ms vs frame 654 ms) and post-15s PMU
+      RTC s2idle wake (60/60, lit 447 ms vs frame 650 ms), off after every stop (frame_before_lit=0).
+      Dot size/transparency fixed on main by linux#4704.'
     state: working
   camera:
     aura: 1.0.0b19
