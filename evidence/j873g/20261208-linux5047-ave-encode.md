@@ -1,0 +1,7 @@
+# Linux #5047 J873g hardware video encoding
+
+The contributor reports J873g (T8152) results at the exact Linux head `fc3617b62db23aa519af0174aa51dccc32d1b051` with the macOS 27.2 stub. H.264 1080p30 CBR and HEVC 1080p30 CQP/VBR each produced 30 frames with zero decode errors, at 40.50, 45.60 and 29.61 dB PSNR respectively. A 720p30 H.264 test observed SPS/PPS repeated on successive IDRs. Chromium and Firefox completed H.264 WebRTC roundtrips. The report records zero AVE or DART errors and 80/80 AVE KUnit passes.
+
+The reported tests cover H.264 and 8-bit HEVC encoding plus browser roundtrips. P010 HEVC, 4K encoding and T8152 MCTF remain open.
+
+[Exact-head contributor result](https://github.com/aurora-silicon/linux/pull/5047)
