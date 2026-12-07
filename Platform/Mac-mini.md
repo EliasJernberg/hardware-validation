@@ -13,7 +13,7 @@
 | HDMI port: native output (mode set, hot-plug) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync.log) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | HDMI 8K 60 Hz / 4K 240 Hz / VRR (48 Gbps HDMI 2.1) | ➖ | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Audio over HDMI / DisplayPort (incl. multichannel) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log) | ⬜ | ⬜ | ⬜ |
-| HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | ⬜ | [⚠️](https://github.com/aurora-silicon/linux/issues/4990) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | GPU full clocks + GL/Vulkan | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-edge-c12071102-b6c1f647.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass10-mesa-df060d82.log) | ⬜ | ⬜ | ⬜ |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log) | ⬜ | ⬜ | ⬜ |
 | GPU Neural Accelerators (per-core matrix units, compute) | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
@@ -68,6 +68,7 @@
 
 ## Not working / partial
 
+- ⚠️ **j473** HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it): Trial of #4946 026e9844 + #4947 DTBs: SEP transmitters ch5/ch7, eps 0x27/0x2b, Content Protection on HDMI-A-1 + DP-1/2, boot/GPU/s2idle = baseline. Only sink cabled = Acer on HDMI: auth stops at the DCP event wait (same as macOS on that sink). Enabled Type 0/1 was shown on this Mac with the MSI in #3302 (11-27); re-row when the MSI is cabled. (https://github.com/aurora-silicon/linux/issues/4990)
 - ⚠️ **j473** Headphone jack: plays and detects, but mono, no auto-switch, inline buttons dead (#4678) (https://github.com/aurora-silicon/linux/issues/4678)
 - ❌ **j473** Touch ID on an external Magic Keyboard with Touch ID: Magic Keyboard with Touch ID (029F) pairs, connects and types; no fingerprint device: fprintd only covers the built-in sensor, the keyboard's trusted-accessory path (SEP stac pairing/session) is missing (linux#4426). (https://github.com/aurora-silicon/linux/issues/4426)
 - ❌ **j473** Deep sleep (SoC off) + wake: Stub 27.2. Prior diagnostic one-shot at 866a4a28 (1675a623 plus PMU trace notes, deep enabled in its own DTB) reaches the end of the commit, never wakes, and resets on WD2. Saved nightly continues to use s2idle. (https://github.com/aurora-silicon/linux/issues/4226)
