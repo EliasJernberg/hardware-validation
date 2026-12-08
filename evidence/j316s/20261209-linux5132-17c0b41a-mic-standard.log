@@ -1,0 +1,348 @@
+3 out of 25 hunks FAILED -- saving rejects to file /tmp/tmp.LINCwzzQDI/rej
+99-asahi.conf
+apply.sh
+diag
+files
+heads.txt
+lab session active after 2s (runtime autologin)
+panel: On
+ALSA lib pcm.c:8865:(snd_pcm_set_params) [error.pcm] Sample format not available for CAPTURE: Invalid argument
+{
+ "result": "fail",
+ "rows": [
+  {
+   "state": "PASS",
+   "item": "one microphone card",
+   "detail": "AppleJ316Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card id AppleJ316Mic",
+   "detail": "AppleJ316Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card driver aop_audio",
+   "detail": "aop_audio"
+  },
+  {
+   "state": "PASS",
+   "item": "card name \"MacBook Pro Microphones\"",
+   "detail": "short 'MacBook Pro Microphones', long 'MacBook Pro Microphones'"
+  },
+  {
+   "state": "PASS",
+   "item": "device 0 = hpai 'HQAI (High Quality Array Interface)'",
+   "detail": "('hpai', 'HQAI (High Quality Array Interface)')"
+  },
+  {
+   "state": "PASS",
+   "item": "device 1 = lpai 'LPMic (Low-Power Microphone)'",
+   "detail": "('lpai', 'LPMic (Low-Power Microphone)')"
+  },
+  {
+   "state": "PASS",
+   "item": "no other capture PCMs",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "component hqai:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "component lpmic:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "lpai refused with the panel off (EPERM)",
+   "detail": "refused"
+  },
+  {
+   "state": "FAIL",
+   "item": "source sgv2.mic.j316 \"MacBook Pro Microphone\"",
+   "detail": "missing"
+  },
+  {
+   "state": "FAIL",
+   "item": "no other source on the microphone card",
+   "detail": "alsa_input.platform-audio.7.auto.multichannel-input"
+  },
+  {
+   "state": "PASS",
+   "item": "no board code in the Mac's device names",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no PipeWire node on the low-power microphone",
+   "detail": "none"
+  },
+  {
+   "state": "FAIL",
+   "item": "default input is sgv2.mic.j316",
+   "detail": "default alsa_input.platform-audio.7.auto.multichannel-input"
+  }
+ ]
+}
+{
+ "result": "fail",
+ "rows": [
+  {
+   "state": "PASS",
+   "item": "one microphone card",
+   "detail": "AppleJ316Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card id AppleJ316Mic",
+   "detail": "AppleJ316Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card driver aop_audio",
+   "detail": "aop_audio"
+  },
+  {
+   "state": "PASS",
+   "item": "card name \"MacBook Pro Microphones\"",
+   "detail": "short 'MacBook Pro Microphones', long 'MacBook Pro Microphones'"
+  },
+  {
+   "state": "PASS",
+   "item": "device 0 = hpai 'HQAI (High Quality Array Interface)'",
+   "detail": "('hpai', 'HQAI (High Quality Array Interface)')"
+  },
+  {
+   "state": "PASS",
+   "item": "device 1 = lpai 'LPMic (Low-Power Microphone)'",
+   "detail": "('lpai', 'LPMic (Low-Power Microphone)')"
+  },
+  {
+   "state": "PASS",
+   "item": "no other capture PCMs",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "component hqai:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "component lpmic:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "FAIL",
+   "item": "source sgv2.mic.j316 \"MacBook Pro Microphone\"",
+   "detail": "missing"
+  },
+  {
+   "state": "FAIL",
+   "item": "no other source on the microphone card",
+   "detail": "alsa_input.platform-audio.7.auto.multichannel-input"
+  },
+  {
+   "state": "PASS",
+   "item": "no board code in the Mac's device names",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no PipeWire node on the low-power microphone",
+   "detail": "none"
+  },
+  {
+   "state": "FAIL",
+   "item": "default input is sgv2.mic.j316",
+   "detail": "default alsa_input.platform-audio.7.auto.multichannel-input"
+  }
+ ]
+}
+seat user: user
+panel: On
+speakerguardd-provision: microphone: compiling for j316s from macOS 25C56 (forced)
+speakerguardd-provision: microphone: wrote /var/lib/speakerguardd/mic.bin.new (35196 bytes): 3 microphones, 48000 Hz, latency 1439 frames
+speakerguardd-provision: microphone: provisioned j316s: blob 3ac4c768026c (compiled), card AppleJ316Mic, seat user user; the built-in microphone source is speakerguardd's at the next session start
+UNIT                             LOAD   ACTIVE SUB     DESCRIPTION
+pipewire-pulse.service           loaded active running PipeWire PulseAudio
+pipewire.service                 loaded active running PipeWire Multimedia Service
+speakerguardd-v2-session.service loaded active running Speaker protection session helper (speakerguardd v2)
+wireplumber.service              loaded active running Multimedia Service Session Manager
+pipewire-pulse.socket            loaded active running PipeWire PulseAudio
+pipewire.socket                  loaded active running PipeWire Multimedia System Sockets
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+panel: On
+ALSA lib pcm.c:8865:(snd_pcm_set_params) [error.pcm] Sample format not available for CAPTURE: Invalid argument
+{
+ "result": "pass",
+ "rows": [
+  {
+   "state": "PASS",
+   "item": "one microphone card",
+   "detail": "AppleJ316Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card id AppleJ316Mic",
+   "detail": "AppleJ316Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card driver aop_audio",
+   "detail": "aop_audio"
+  },
+  {
+   "state": "PASS",
+   "item": "card name \"MacBook Pro Microphones\"",
+   "detail": "short 'MacBook Pro Microphones', long 'MacBook Pro Microphones'"
+  },
+  {
+   "state": "PASS",
+   "item": "device 0 = hpai 'HQAI (High Quality Array Interface)'",
+   "detail": "('hpai', 'HQAI (High Quality Array Interface)')"
+  },
+  {
+   "state": "PASS",
+   "item": "device 1 = lpai 'LPMic (Low-Power Microphone)'",
+   "detail": "('lpai', 'LPMic (Low-Power Microphone)')"
+  },
+  {
+   "state": "PASS",
+   "item": "no other capture PCMs",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "component hqai:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "component lpmic:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "lpai refused with the panel off (EPERM)",
+   "detail": "refused"
+  },
+  {
+   "state": "PASS",
+   "item": "source sgv2.mic.j316 \"MacBook Pro Microphone\"",
+   "detail": "'MacBook Pro Microphone'"
+  },
+  {
+   "state": "PASS",
+   "item": "no other source on the microphone card",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no board code in the Mac's device names",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no PipeWire node on the low-power microphone",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "default input is sgv2.mic.j316",
+   "detail": "default sgv2.mic.j316"
+  }
+ ]
+}
+{
+ "result": "pass",
+ "rows": [
+  {
+   "state": "PASS",
+   "item": "one microphone card",
+   "detail": "AppleJ316Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card id AppleJ316Mic",
+   "detail": "AppleJ316Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card driver aop_audio",
+   "detail": "aop_audio"
+  },
+  {
+   "state": "PASS",
+   "item": "card name \"MacBook Pro Microphones\"",
+   "detail": "short 'MacBook Pro Microphones', long 'MacBook Pro Microphones'"
+  },
+  {
+   "state": "PASS",
+   "item": "device 0 = hpai 'HQAI (High Quality Array Interface)'",
+   "detail": "('hpai', 'HQAI (High Quality Array Interface)')"
+  },
+  {
+   "state": "PASS",
+   "item": "device 1 = lpai 'LPMic (Low-Power Microphone)'",
+   "detail": "('lpai', 'LPMic (Low-Power Microphone)')"
+  },
+  {
+   "state": "PASS",
+   "item": "no other capture PCMs",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "component hqai:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "component lpmic:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "source sgv2.mic.j316 \"MacBook Pro Microphone\"",
+   "detail": "'MacBook Pro Microphone'"
+  },
+  {
+   "state": "PASS",
+   "item": "no other source on the microphone card",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no board code in the Mac's device names",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no PipeWire node on the low-power microphone",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "default input is sgv2.mic.j316",
+   "detail": "default sgv2.mic.j316"
+  }
+ ]
+}
+panel: On
+PASS  lpai refused with the panel off (EPERM)  (refused)
+mic-standard: PASS
+panel: On
+PASS  lpai refused with the panel off (EPERM)  (refused)
+mic-standard: PASS
+panel: On
+after-refusal:
+PASS  lpai refused with the panel off (EPERM)  (refused)
+mic-standard: PASS
