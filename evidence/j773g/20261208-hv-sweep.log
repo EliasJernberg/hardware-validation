@@ -1,0 +1,61 @@
+# J773g (M4 Mac mini) Autonomous Hardware-Validation Sweep — 2026-12-08
+
+Host: minihw (Apple Mac mini M4, J773g / T8132 / G16G B0)
+Kernel: 7.3.0-j773g-egpu+ (origin/main 3c1d69075ca9 + linux#5116 + linux#5117)
+Aura Stage 2: 1.0.0b19-g06c581d1
+Stub: macOS 27.2 (mBoot-20457.41.3, os-fw=27.2, system-fw=27.2)
+Boot cmdline: root=UUID=... user4k=on console=tty0 console=ttyDC0 pd_ignore_unused
+
+## 1. usb4-pcie (Thunderbolt / USB4 PCIe tunnelling)
+- boltctl: TREBLEET TBT5 eGPU authorized (USB4, 40 Gb/s = 2 lanes * 20 Gb/s rx/tx, policy: iommu) on rear Type-C port2 (1-0c, partner 0x4c408086 prod=0x12340052).
+- PCIe topology (domain 0001):
+  - 0001:00:00.0 Apple Inc. Device 1017 (T8132 PCIe-C root port; Bus 01-06, DevCap MPS 128B, AER enabled IRQ 271)
+  - 0001:01:00.0 Intel JHL9480 Thunderbolt 5 80/120G Bridge [Barlow Ridge Hub 80G 2023] [8086:5786] (rev 85)
+  - 0001:02:00.0 -> 0001:03:00.0 NVIDIA Corporation GB205 [GeForce RTX 5070] [10de:2f04] (LnkSta 16GT/s x4, MSI-X Enable+ Count=9 IRQ 278-285)
+  - 0001:03:00.1 NVIDIA Corporation GB205 High Definition Audio Controller [10de:22e9]
+- BAR allocation: Region 0 64M @ 0xa04000000 (32-bit non-pref), Region 1 256M @ 0x800000000 (64-bit pref), Region 3 32M @ 0x820000000 (64-bit pref).
+- Vulkan 16 MiB Host->VRAM->Host DMA round-trip over TB5 PCIe: 9.98 ms (3207.6 MB/s effective round-trip), mismatches=0.
+- Post-test dmesg: 0 PCIe AER errors, 0 DART faults, 0 SERROR.
+- Gap: tested on PR kernel (3c1d69075ca9 + linux#5116 + linux#5117); default-kernel re-row owed once merged.
+
+## 2. egpu (External GPU acceleration over Thunderbolt / USB4)
+- GPU: NVIDIA GeForce RTX 5070 (0001:03:00.0, nvidia-open 620.85.02, CUDA UMD 13.5, 12227 MiB VRAM, PCIe Gen4 x4, 51 C, Disp.A: Enabled).
+- Vulkan 1.4.357 (GPU0: NVIDIA GeForce RTX 5070 alongside GPU1: Apple M4 G16G B0 Borealis):
+  - 16 MiB Host->VRAM->Host DMA round-trip: 9.98 ms (3207.6 MB/s), mismatches=0.
+  - 16 MiB GPU vkCmdFillBuffer(0xCAFEBABE) + VRAM->Host readback: mismatches=0.
+- EGL 1.5 / OpenGL 4.6.0 NVIDIA 620.85.02 / OpenGL ES 3.2 (surfaceless):
+  - Offscreen pbuffer clear (0.25, 0.50, 0.75, 1.0) + glReadPixels(128,128) = RGBA(64,127,191,255) exact.
+- Live display output: card2-HDMI-A-2 connected & enabled at 3840x2160 (Samsung Odyssey G81SF).
+- Post-test dmesg: 0 Xid, 0 NVRM errors, 0 DART faults.
+- Gap: tested on PR kernel (3c1d69075ca9 + linux#5116 + linux#5117) with nvidia-open 620.85.02; default-kernel re-row owed once merged.
+
+## 3. tb-display-tunnel (Thunderbolt / USB4 tunnelled displays / eGPU passthrough)
+- eGPU passthrough display live: card2-HDMI-A-2 connected & enabled at 3840x2160 (Samsung Odyssey G81SF) through RTX 5070 in TREBLEET TBT5 dock on 1-0c, concurrently with card1-DP-3 3840x2160 on apple-dcp.
+- Gap: tested via eGPU passthrough on PR kernel (linux#5116 + #5117); native DCP DP-IN tunnel through a plain TB dock not separately tested yet.
+
+## 4. headphones (CS42L84 3.5 mm jack)
+- dmesg: cs42l84 0-004b: Cirrus Logic CS42L84, Revision: 36.
+- /proc/asound/cards: card 0 [AppleJack]: macaudio - Mac mini J773 Jack.
+- amixer -c 0 contents:
+  - 'Headphone Jack' = off (nothing plugged)
+  - 'Headset Mic Jack' = off
+  - 'Jack Impedance' = 0 (range 0..100000, read-only DCID control present)
+  - 'Jack DAC Playback Volume', 'Headphone Switch', 'Headphone Playback Mux' all registered.
+- Gap: no physical headset / high-impedance headphones plugged yet (deferred to physical-plug list).
+
+## 5. wifi-6ghz (BCM4388c2 6 GHz Band 4)
+- Loaded /boot/efi/vendorfw/firmware.tar onto /usr/lib/firmware/vendor and bound brcmfmac on 0000:01:00.0 (BCM4388 rev 06, apple,sakhalin): wld0 up.
+- iw phy Band 4: HE160, 2x2 TX/RX MCS 0-11, 59 active 6 GHz channels 5955.0 MHz [ch 1] through 7115.0 MHz [ch 233] at 30.0 dBm (5935.0 MHz [ch 2] disabled).
+- nmcli dev wifi list --rescan yes: only 2.4 GHz and 5 GHz APs present in environment; no 6 GHz AP reachable for association.
+
+## 6. Deferred / Uncabled Autonomous Probes (remain untested)
+- Built-in HDMI (hdmi-out, hdmi-hfr, hdmi-cec):
+  - 286e00000.dcp (apple,t8132-dcpext) bound cleanly, card1-HDMI-A-1 status=disconnected (dcp_fixed_hdmi_reconnect: DP2HDMI HPD connected:0), ALSA card 8 [HDMI] registered.
+  - CONFIG_DRM_APPLE_CEC=y, cec module loaded; no /dev/cec0 present (286e00000.dcp firmware 27 advertises DPTX on 0x24 / ports on 0x2a / HDCP on 0x2b, no sink connected).
+  - Physical HDMI 2.1 / HFR / CEC sink needed on built-in HDMI port.
+- secure-boot:
+  - /proc/device-tree/chosen/aurora,boot-security present: compatible=aurora,boot-security-v1, flavour=dev, policy=off, stage=stage2, state=unverified, apple,secure-boot=1, sha2-384 measurements populated; /sys/kernel/security/lockdown=[none].
+  - Enforcing Stage 2 trial requires aura-secboot + reboot; deferred while minihw is held on eGPU kernel without reboot.
+- ext-display-max (3 external displays simultaneously): deferred to physical-plug list.
+- touchid-external (external Magic Keyboard with Touch ID): deferred to physical-plug list.
+- headphones-hiz (high-impedance headphones): deferred to physical-plug list (Jack Impedance kcontrol present).
