@@ -17,3 +17,5 @@ The trial listed `aurora-sep-ready.service` as failed. After the normal trial, J
 A separate boot-scoped diagnostic control on the same exact artifact passed all three assertions. With the panel off, capture delivered 20 of 20 frames, DCP registered no presentation, and the kernel recorded that diagnostic mode was active. The normal first-displayed-swap result above still governs the camera-policy hold.
 
 J713 returned from the diagnostic on saved boot `5068da09` at 07:57:38 AEDT. The saved Stage 2 was `ca9f46e1`, the trial marker was clear, and the guard was off. [PR and native scope](https://github.com/aurora-silicon/linux/pull/5186)
+
+The owner verified the saved kernel `669c36d9`, boot-success flag set, empty next entry, SELinux enforcing, zero failed units, panel off and keyboard backlight at zero. The trial files were removed and both J713 aliases were released at 08:00:51 AEDT.
