@@ -17,3 +17,17 @@ The operator collected four 450-second windows on the same stock-route kernel an
 | CPU idle entries | 442.661/s |
 
 This establishes the first control baseline. The comparison with the modified route is still in progress.
+
+## Completed B1 arm
+
+B1 used the same kernel with the J713 ISP route removed. It held a stable single USB-C PD source and full battery for 30 minutes with the panel off. The boot and suspend counters stayed fixed during the arm.
+
+| Measurement | B1 time-weighted result | Change from A1 |
+| --- | ---: | ---: |
+| PSTR | 1,687.07 mW | −40.46 mW |
+| PDTR | 1,830.65 mW | +71.90 mW |
+| Power-management wakeups | 0.000/s | 0.000/s |
+| Interrupts | 464.555/s | −31.684/s |
+| CPU idle entries | 411.710/s | −30.952/s |
+
+The two power readings moved in opposite directions. The repeated B2 and A2 arms are needed for the comparison.
