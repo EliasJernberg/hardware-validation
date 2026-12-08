@@ -23,3 +23,7 @@ J413 ran the unchanged `bdb86cb5` driver with the authenticated Fedora FFmpeg re
 ## J473 replay of the exact Fedora 45 RPM
 
 J473 ran the driver from Fedora #701 artifact `16204250362` in isolation on its saved Linux `669c36d9743b` boot. H.264 High selected AVD NV12 and High 10 selected AVD P010. Each returned 12/12 frame hashes matching both software and the earlier source-build reference. The released r11-3 driver matched all 12 High frames and returned zero High 10 frames. The candidate produced zero scoped kernel faults, and the installed RPM database and saved boot stayed unchanged. [Code-owner receipt](https://github.com/aurora-silicon/fedora-aurora/pull/701#issuecomment-7528474427) · [Candidate build](https://github.com/aurora-silicon/fedora-aurora/actions/runs/48098473323/job/147650081635)
+
+## J473 exact F45 RPM encode
+
+With the same isolated Fedora #701 artifact, J473 used Apple AVE for 4K H.264 High, HEVC Main and HEVC Main 10. Each produced 12/12 decodable frames. Mean PSNR was 38.116, 38.934 and 40.067 dB respectively. The published r11-3 driver exposed no encoding entry point for those profiles and produced zero frames. The candidate emitted zero scoped faults and left the installed package database and saved boot unchanged. [Exact RPM build](https://github.com/aurora-silicon/fedora-aurora/actions/runs/48098473323/job/147650081635)
