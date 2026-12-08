@@ -85,13 +85,13 @@ features:
   deep-sleep:
     aura: dev-12e72d8212bb
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/linux/pull/5096#issuecomment-7505921958
-    kernel: f46d0f1eb80d78f3f503414314247fbed756bd0e
-    note: Stub 27.2, guarded one-shot with its own J473 DTB and the bench Thunderbolt
-      eGPU logically detached. Four committed deep sleeps passed (3x15s and 1x60s),
-      with pm_test=platform and s2idle controls passing and GPU, Ethernet, Wi-Fi,
-      Bluetooth, xHCI, HDMI and NVMe restored. Landing 0ca946077947 is a separate
-      kernel build and awaits J473 confirmation.
+    evidence: https://github.com/aurora-silicon/linux/pull/5110#issuecomment-7509388099
+    kernel: 77c046bd2d74c0d7e433a5f26c3f43d6a8687f74
+    note: 'Stub 27.2, guarded own-DTB one-shot on 77c046bd2d74 (direct child of #5096
+      landing 0ca946077947 + merged #5110) with bench Thunderbolt eGPU detached: 4/4
+      committed deep sleeps PASS (3x15s + 1x60s, boot object resumes 0->1->2->3->4,
+      NUB.SPMI0.SW3) + 1x s2idle PASS; GPU, tg3 Ethernet, Wi-Fi, BT, xHCI, HDMI-A-1,
+      audio, NVMe O_DIRECT restored cleanly.'
     state: working
   display-audio:
     aura: dev-13ecd872706b
