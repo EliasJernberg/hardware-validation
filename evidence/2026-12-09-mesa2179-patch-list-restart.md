@@ -1,0 +1,5 @@
+# Mesa #2179 native patch-list primitive restart
+
+At `2c2feddbe79cd5e3f46d6ec0d6d3ceec40348b47`, J516s (T6030, G15S B1) passed 395/395 patch-list CTS cases, 154/154 non-patch restart cases, 44/44 tessellation checks, 162/162 statistics queries, and 8/8 smoke cases. J773g (T8132, G16G B0) passed 755/755 across the patch-list, non-patch, tessellation, and statistics groups. J700 (T8140, G17P B1) passed all 107 patch-list cases present in its CTS build. J773g and J700 used the same candidate ICD digest `d36a70b295eeec2c26a53b9edf845b42c3c0ebe724428858e8f8bae385f7b57c`. All three reported zero GPU faults. [J516s results](https://github.com/aurora-silicon/mesa/pull/2179) [J773g results](https://github.com/aurora-silicon/mesa/pull/2179#issuecomment-7532793483) [J700 results](https://github.com/aurora-silicon/mesa/pull/2179#issuecomment-7532609583)
+
+On replacement `2bfdd9ca300f44c0f57bc50eca1adc47eba18ea2`, J516s passed 395/395 patch-list CTS cases and all six host tests passed. J773g and J700 results above are scoped to the earlier commit. [Replacement native receipt](https://github.com/aurora-silicon/mesa/pull/2179#issuecomment-7533149705)
