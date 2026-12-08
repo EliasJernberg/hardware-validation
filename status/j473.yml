@@ -83,16 +83,15 @@ features:
       cbc/ctr-aes-ce, decrypt OK'
     state: working
   deep-sleep:
-    aura: 1.0.0b19
-    by: M1M2-DEEP
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4226#issuecomment-7415997385
-    issue: https://github.com/aurora-silicon/linux/issues/4226
-    kernel: 866a4a28
-    note: Stub 27.2. Prior diagnostic one-shot at 866a4a28 (1675a623 plus PMU trace
-      notes, deep enabled in its own DTB) reaches the end of the commit, never wakes,
-      and resets on WD2. Saved nightly continues to use s2idle.
-    state: broken
+    aura: dev-12e72d8212bb
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/linux/pull/5096#issuecomment-7505921958
+    kernel: 0ca946077947
+    note: 'PR #5096 merged (0ca946077947, closes #4226): 4/4 committed deep sleeps
+      (3x15s + 1x60s, boot object resumes 0->4, 6 coprocessors up and stopped), pm_test=platform
+      PASS, s2idle PASS; aurora GPU, tg3 1000 Mbps, BCM4388 Wi-Fi/BT, ASM3142 xHCI,
+      HDMI-A-1, NVMe all back cleanly'
+    state: working
   display-audio:
     aura: dev-13ecd872706b
     date: '2026-12-08'
