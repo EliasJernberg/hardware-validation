@@ -12,8 +12,10 @@ byte-identical to their stock DTBs.
 | J700 | Bezel line, 2408×1506 with a 320×32 AR24 plane at (1044, 0) | 20/20 | 193.367 ms |
 
 Frames were discarded. K114s and J700 indicator planes detached again
-after capture closed. J615 and J700 returned to their saved kernel and
-Stage 2. K114s pstore was verified before the separate same-boot checks.
-The J714/J716 LCD placement is outside these rows.
+after capture closed. All three machines returned to their saved kernel
+and Stage 2 with Enforcing, a successful boot, an empty next boot entry,
+zero failed units and trial payloads removed. K114s pstore was verified
+before the separate same-boot checks. The J714/J716 LCD placement is
+outside these rows.
 
 [J615 receipt](https://github.com/aurora-silicon/linux/pull/5148#issuecomment-7519972066) · [K114s and J700 receipt](https://github.com/aurora-silicon/linux/pull/5148#issuecomment-7520878429)
