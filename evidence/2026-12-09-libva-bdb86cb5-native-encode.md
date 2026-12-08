@@ -27,3 +27,7 @@ J473 ran the driver from Fedora #701 artifact `16204250362` in isolation on its 
 ## J473 exact F45 RPM encode
 
 With the same isolated Fedora #701 artifact, J473 used Apple AVE for 4K H.264 High, HEVC Main and HEVC Main 10. Each produced 12/12 decodable frames. Mean PSNR was 38.116, 38.934 and 40.067 dB respectively. The published r11-3 driver exposed no encoding entry point for those profiles and produced zero frames. The candidate emitted zero scoped faults and left the installed package database and saved boot unchanged. [Exact RPM build](https://github.com/aurora-silicon/fedora-aurora/actions/runs/48098473323/job/147650081635)
+
+## J473 Main 10 reconstruction parity
+
+Fedora #701 artifact `16204250362` and the signed FFmpeg stack encoded the sealed 1080p and 4K P010 fixtures at 4 Mbit/s with no B frames. Apple AVE handled both sessions. Software decoding reproduced all 12 frame hashes at each size from both the archived same-Mac macOS 27.2 VideoToolbox and Linux V4L2 reference outputs. Each candidate bitstream had one I frame and eleven P frames. No scoped faults were observed, and the installed driver and saved boot stayed unchanged. [Exact F45 RPM build](https://github.com/aurora-silicon/fedora-aurora/actions/runs/48098473323/job/147650081635)

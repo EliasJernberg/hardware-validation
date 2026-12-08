@@ -44,4 +44,16 @@ B2 ran on the same route-removed boot as B1 with the same single USB-C PD source
 | Interrupts | 468.175/s | −28.064/s |
 | CPU idle entries | 413.954/s | −28.707/s |
 
-After B2, the operator verified the saved kernel, Stage 2 hash, empty next boot entry, enforcing SELinux and zero failed units. The final A2 stock-route arm is pending.
+After B2, the operator verified the saved kernel, Stage 2 hash, empty next boot entry, enforcing SELinux and zero failed units. The operator then started the final A2 stock-route arm.
+
+## Completed A2 and four-arm comparison
+
+A2 used the same kernel and stock-route DTB. It completed four 450-second windows with eDP off, a full battery, the same single USB-C PD source as the other arms and unchanged boot and suspend counters.
+
+| Measurement | A2 time-weighted result | Stock A1/A2 mean | Route removed B1/B2 mean | Route removed minus stock |
+| --- | ---: | ---: | ---: | ---: |
+| PSTR | 1,655.37 mW | 1,691.45 mW | 1,734.85 mW | +43.41 mW |
+| PDTR | 1,718.02 mW | 1,738.39 mW | 1,806.19 mW | +67.80 mW |
+| Power-management wakeups | 0.000/s | 0.000/s | 0.000/s | 0.000/s |
+
+PSTR varied by 72.15 mW between the two stock runs, more than the 43.41 mW difference between route means. The PDTR difference was positive against both stock arms. These measurements describe this J713 run under stable AC input.
