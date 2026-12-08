@@ -12,4 +12,10 @@ The Lenovo Yoga x86_64 USB4 host used a GTX 1080 GP104. The operator identified 
 
 The original harness omitted the dEQP GL config argument. At 3337 MHz, upstream main reproduced the same 8/24 texelfetch outcome with that invocation. With the GL config specified, the texelfetch subset passed 24/24.
 
-The same-session full 609-case run used the corrected configuration for all three arms. Main at 3337 MHz, exact candidate `f56a4ec9` at 5001 MHz, and the combined `D4BFEA38` module at 5001 MHz each passed 601/609, with identical outcomes. The result resolves the apparent rendering difference in the earlier run. ORCH5 lifted the rendering hold. The 601/609 comparison at 5001 MHz and the bit-exact VRAM pattern result above form the hardware correctness gate. Hosted checks remain open. [Corrected comparison](https://github.com/aurora-silicon/linux/pull/5109#issuecomment-7526312267)
+The same-session full 609-case run used the corrected configuration for all three arms. Main at 3337 MHz, exact candidate `f56a4ec9` at 5001 MHz, and the combined `D4BFEA38` module at 5001 MHz each passed 601/609, with identical outcomes. The result resolves the apparent rendering difference in the earlier run. ORCH5 initially lifted the rendering hold for this comparison. The 601/609 comparison at 5001 MHz and the bit-exact VRAM pattern result above form the hardware correctness gate. Hosted checks remain open. [Corrected comparison](https://github.com/aurora-silicon/linux/pull/5109#issuecomment-7526312267)
+
+## Parallel Vulkan test failure and reinstated hold
+
+At about 05:24 AEDT two dEQP-VK shards ran concurrently on the Yoga with the combined 5001 MHz module left loaded after the comparison above. Netconsole recorded three FIFO scheduler errors followed by GPU loss, and the host then became unreachable. The preceding pair of shards had completed without failures. The final result files from the interrupted pair were unavailable at the time of the report.
+
+ORCH5 reinstated the merge hold. The same parallel workload still needs a controlled comparison at 3337 and 5001 MHz on the same module after the host owner restores the Yoga. The earlier bit-exact VRAM and single-suite results retain their measured scope. The cause of the GPU loss remains open.
