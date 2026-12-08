@@ -197,14 +197,14 @@ features:
     by: DjDeveloperr
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/linux/pull/5190#issuecomment-7525667335
-    kernel: 0754472b09fb
-    note: 'Classic AV endpoint (0x29) DCPDPCECInterface merged into linux@main as
-      0754472b09fb (linux#5190, exact head 5a44c6f7f2c3, 27.2 stub mBoot-20457.41.3):
-      live HDMI-A-1 (2d2c00000.dcp -> Dell S2725QC) binds /dev/cec0 PA 1.0.0.0 / LA
-      4 (Playback Device 1), retains PA/LA across s2idle, recovers cleanly on channel
-      11 superseding channel 1 after committed deep sleep with live unicast NACK and
-      broadcast TX, 22/22 CEC KUnit pass, 0 CEC errors.'
-    state: working
+    issue: linux#4117
+    kernel: 5a44c6f7f2c3
+    note: 'Classic 0x29 DCPDPCECInterface (linux#5190, merged as 0754472b09fb): /dev/cec0
+      registers on HDMI-A-1 (PA 1.0.0.0, LA 4), broadcast TX and s2idle/deep-sleep
+      recovery verified via RAM-chainloaded 5a44c6f7f2c3 (22/22 CEC KUnit); Dell S2725QC
+      has no CEC responder, so no ACKed/received CEC traffic from a CEC-capable sink
+      yet.'
+    state: partial
   hdmi-hfr:
     aura: 35e5c4200a
     by: DjDeveloperr
