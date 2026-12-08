@@ -13,8 +13,8 @@ The runtime userspace used Speakerguardd #367 `2cd6b6c0`, ALSA UCM #45
 The kernel exposed `AppleJ700Mic` with the main array at device 0 and
 the low-power PCM at device 1. PipeWire exposed exactly one built-in
 source, the main array, as the default. The low-power PCM captured
-with the display on and its indicator active. With the display off,
-ALSA refused capture with `EPERM`. The tester recorded 14 of 14 checks
+with the display on. With the display off, ALSA refused capture with
+`EPERM`. The tester recorded 14 of 14 checks
 passing and verified the saved kernel and Stage 2 before and after the
 trial.
 

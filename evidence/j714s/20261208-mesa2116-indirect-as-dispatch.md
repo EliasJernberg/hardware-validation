@@ -1,8 +1,9 @@
 # Mesa #2116 J714s acceleration-structure dispatch report
 
-The contributor reports testing on a J714s M5 Pro (G17S B1) running
-`7.3.0-m5-fast`. The public report gives the host and the measured
-results. It leaves the exact tested Mesa revision unspecified.
+The contributor reports testing exact
+`8bc46b18d9d9998fac6c82d796fd05a9b335d3dd` on a J714s M5 Pro
+(G17S B1) running `7.3.0-m5-fast`. The tested `libvulkan_asahi.so`
+had SHA-1 prefix `2ea3811575e3`.
 
 | Check | Reported outcome |
 | --- | --- |
@@ -13,7 +14,8 @@ results. It leaves the exact tested Mesa revision unspecified.
 | Longest frame times across passes 1–4 | 414–430 → 42–63 ms |
 
 CTS covered acceleration-structure copy, compaction and serialization,
-plus ray-query compaction. Exact-head qualification remains pending
-confirmation of the tested revision.
+plus ray-query compaction.
 
 [Contributor verification and benchmark report](https://github.com/aurora-silicon/mesa/pull/2116)
+
+[Exact-head confirmation](https://github.com/aurora-silicon/mesa/pull/2116#issuecomment-7515362341)
