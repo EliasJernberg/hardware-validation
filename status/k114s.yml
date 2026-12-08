@@ -89,10 +89,9 @@ features:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811
     kernel: f5f6446c0265
-    note: Exact Fedora 44 aurora9 at 1760129b6dce passed shown-mode fullscreen idle,
-      camera, raw mic and both. Scanout shows the orange-green blend on both spans
-      of the pill. Original packages restored. Processed mic requires the existing
-      provisioning route.
+    note: Exact Fedora 44 aurora9 at 1760129b6dce passed all eight shown and cropped
+      fullscreen capture states with the temporary microphone-only provisioner. DRM
+      confirmed the 96-row crop. Stock graph, original packages and shown mode restored.
     state: working
   center-stage:
     aura: 1.0.0b19
