@@ -73,12 +73,14 @@ features:
       camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499122801'
     state: working
   camera:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/linux/pull/5014#issuecomment-7492166489
-    kernel: 4be7398fc7bf
-    note: 'Exact #5014 full kernel and byte-matched J616s DTB. Format query idle and
-      direct V4L2 notifications over 90 discarded frames. Saved EDGE restored.'
+    aura: dev-12e72d8212bb
+    by: RyanTheTide
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7519270374
+    kernel: e6831c7639db4af420bb847a0925330b9ec2ce1c
+    note: 'Camera-only proof with the default command line: 20/20 valid V4L2 buffers
+      and DCP confirmed 264.031 ms before first completion. Separate boot smoke remains
+      open for Touch ID and default audio sink. Saved Aurora restored.'
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
