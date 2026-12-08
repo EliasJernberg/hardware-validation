@@ -1,0 +1,120 @@
+# J615 OpenCL on the default Fedora 45 GNOME image root (2026-12-08)
+# Root built by the image (kiwi) transaction 2026-12-04 17:52 UTC; mesa-aurora-libOpenCL installed in that transaction, not added later.
+# No reboot and no package change for this row. Saved boot kept: 7.3.0-669c36d9743b-47910677095.1-aurora-edge, Enforcing, 0 failed units, next_entry empty.
+# AVC denials during the row: 0. Failed units: 0.
+
+7.3.0-669c36d9743b-47910677095.1-aurora-edge #1796674960 SMP PREEMPT_DYNAMIC Mon, 7 Dec 2026 15:22:40 -0500
+BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-669c36d9743b-47910677095.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 user4k=on
+Apple MacBook Air (15-inch, M3, 2024)
+Installed OpenCL runtime: mesa-aurora-libOpenCL-26.3.0-39.fc45.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-39.fc45.aurora.aarch64
+clang-libs-23.1.6-1.fc45.aarch64
+ocl-icd-2.3.5-1.fc45.aarch64
+bundled(mesa-libclc) = 22.1.8.3
+libRusticlOpenCL.so.1
+/ /dev/nvme0n1p6[/root] btrfs
+  Platform Name                                   rusticl
+  Platform Name                                   rusticl
+Number of devices                                 1
+  Device Name                                     Apple M3 (G15G C0)
+  Driver Version                                  26.3.0-devel (git-d1c183b2c3)
+    Platform Name                                 rusticl
+    Device Name                                   Apple M3 (G15G C0)
+    Platform Name                                 rusticl
+    Device Name                                   Apple M3 (G15G C0)
+    Platform Name                                 rusticl
+    Device Name                                   Apple M3 (G15G C0)
+platform=rusticl
+gpu=Apple M3 (G15G C0)
+device=Apple M3 (G15G C0)
+device_version=OpenCL 3.1 
+driver_version=26.3.0-devel (git-d1c183b2c3)
+floating PASS values=262144 runs=4 gpu_us_median=137.736
+exchange PASS values=262144 runs=4 gpu_us_median=78.928
+Geekbench 6.7.1 Preview : https://www.geekbench.com/
+
+Geekbench 6 for Linux/AArch64 is a preview build. Preview builds require an 
+active Internet connection and automatically upload benchmark results to the 
+Geekbench Browser.
+
+System Information
+  Operating System              Aurora Fedora Remix 45
+  Kernel                        Linux 7.3.0-669c36d9743b-47910677095.1-aurora-edge aarch64
+  Model                         Apple Inc. MacBook Air (15-inch, M3)
+  Motherboard                   Apple Inc. J615
+
+CPU Information
+  Name                          ARMv8
+  Topology                      1 Processor, 8 Cores
+  Identifier                    ARM implementer 97 architecture 8 variant 2 part 67 revision 0
+  Base Frequency                4.06 GHz
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm
+
+Memory Information
+  Size                          7.29 GB
+
+OpenCL Information
+  Platform Vendor               Mesa/X.org
+  Platform Name                 rusticl
+  Device Vendor                 Apple
+  Device Name                   Apple M3 (G15G C0)
+  Device Driver Version         26.3 .0-devel (git-d1c183b2c3)
+  Maximum Frequency             1338 MHz
+  Compute Units                 10
+  Device Memory                 7.29 GB
+
+
+OpenCL
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v6/compute/7009471
+
+
+
+  Running Background Blur
+  Running Face Detection
+  Running Horizon Detection
+  Running Edge Detection
+  Running Gaussian Blur
+  Running Feature Matching
+  Running Stereo Matching
+  Running Particle Physics
+  https://browser.geekbench.com/v6/compute/7009471
+
+## kernel smoke
+platform=rusticl
+gpu=Apple M3 (G15G C0)
+device=Apple M3 (G15G C0)
+device_version=OpenCL 3.1 
+driver_version=26.3.0-devel (git-d1c183b2c3)
+floating PASS values=262144 runs=4 gpu_us_median=137.736
+exchange PASS values=262144 runs=4 gpu_us_median=78.928
+
+## clinfo (summary)
+  Platform Name                                   rusticl
+  Platform Version                                OpenCL 3.1 
+  Platform Name                                   rusticl
+  Device Name                                     Apple M3 (G15G C0)
+  Device Version                                  OpenCL 3.1 
+  Driver Version                                  26.3.0-devel (git-d1c183b2c3)
+  Max compute units                               10
+  Global memory size                              7827619840 (7.29GiB)
+    Platform Name                                 rusticl
+    Device Name                                   Apple M3 (G15G C0)
+    Platform Name                                 rusticl
+    Device Name                                   Apple M3 (G15G C0)
+    Platform Name                                 rusticl
+    Device Name                                   Apple M3 (G15G C0)
