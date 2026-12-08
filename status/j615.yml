@@ -59,12 +59,13 @@ features:
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
+    by: NOTCH-PRIVACY
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499386998
-    kernel: 4be7398fc7bf0affb8fbdedde57630bde4c4ff89
-    note: '#5088 DCP module on #5014 Image and matched legacy aperture DTB. Native
-      camera 20/20, 29.318 ms present, 176.923 ms buffer. Kept trial, saved boot preserved.
-      Previous indicator row: https://github.com/aurora-silicon/hardware-validation/blob/0898458/evidence/j615/20261208-camled-s2idle-f5f6446c.log'
+    evidence: https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7501500402
+    kernel: 4be7398fc7bf
+    note: 'Owner visual PASS on the 15-inch M3 Air notch U on native eDP, with the
+      #5088 module 747d027cc592 on the #5014 Image and matched DTB. The technical
+      camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499386998'
     state: working
   camera:
     aura: dev-13ecd872706b
