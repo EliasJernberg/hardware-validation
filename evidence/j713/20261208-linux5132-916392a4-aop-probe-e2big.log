@@ -1,0 +1,4 @@
+apple_aop 390c00000.aop: Validated external data region at IOVA 0x10000018000, size 0x4000
+apple_aop 390c00000.aop: probe with driver apple_aop failed with error -7
+platform sound-jack: deferred probe pending: snd-soc-macaudio: parsing CPU DAI of link 'Headphone Jack' at /sound-jack/dai-link@0/codec
+platform sound: deferred probe pending: snd-soc-macaudio: parsing CPU DAI of link 'Speakers' at /sound/dai-link@0/codec
