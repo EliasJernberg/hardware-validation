@@ -15,3 +15,7 @@ The Fedora, ALARM, Debian and NixOS packaging PRs pin `aurora-silicon/libva-v4l2
 | [NixOS #480](https://github.com/aurora-silicon/nixos-aurora/pull/480) | `c4c51c94e08469fa94550ad1411ac53cf66f8480` |
 
 The hardware result applies to the shared source build. Each distribution's package build has its own CI checks.
+
+## J413 High 10 decode peer
+
+J413 ran the unchanged `bdb86cb5` driver with the authenticated Fedora FFmpeg release on its saved Linux system. The candidate matched 12/12 reference frame hashes for H.264 High and 12/12 for High 10. The published driver matched 12/12 for High and emitted zero High 10 frames. The candidate reported hardware AVD decoding and zero scoped media kernel events. Saved boot and package state matched before and after. This is a shared-source decode test.

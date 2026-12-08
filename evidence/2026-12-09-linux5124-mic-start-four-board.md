@@ -21,3 +21,9 @@ lines. All four returned to their saved kernels. The K114s trial reported
 the separately tracked Touch ID service failure.
 
 [J615 and J616s testing](https://github.com/aurora-silicon/linux/pull/5124) · [K114s native receipt](https://github.com/aurora-silicon/linux/pull/5124#issuecomment-7521462848)
+
+## J713 combined-kernel row
+
+J713 used the `17e850f79fd027e87309734a7ce24118f35501f1` change with the #5156 AOP fix (`28b50445`) in test tree `b889c138`. AOP initialized. The high-quality microphone indicator presented in 10.910 ms, ahead of the first read at 26.829 ms. With the panel off, open and parameter setup returned success and start returned EPERM. The source was retained through the PipeWire restart and worked after wake. This firmware did not expose a low-power PCM. The operator verified the saved return and reapplied the lab's night settings.
+
+[J713 receipt](https://github.com/aurora-silicon/linux/pull/5124#issuecomment-7522953338)
