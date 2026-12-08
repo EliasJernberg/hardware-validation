@@ -1,0 +1,58 @@
+# J773g (M4 Mac mini) Unmodified linux@main USB4-PCIe, eGPU & SMC Verification — 2026-12-08
+
+Host: minihw (Apple Mac mini M4, J773g / T8132 / G16G B0)
+Kernel: 7.3.0-j773g-main+ (unmodified aurora-silicon/linux@main feebf517706c2, #6 SMP PREEMPT_DYNAMIC Tue Dec 8 06:14:41 EST 2026)
+Boot ID: 47cbede7-d7b1-4b3c-a6ee-9e1eb56dc5ad
+Aura Stage 2: 1.0.0b19-g06c581d1
+Stub: macOS 27.2 (mBoot-20457.41.3, os-fw=27.2, system-fw=27.2)
+Page size: 16384 B (CONFIG_ARM64_16K_PAGES=y, user4k=on)
+Watchdog: RuntimeWatchdogUSec=1min (armed)
+Network: end0 (10.55.0.5/24) + wld0 (10.0.0.219/24, Welcome 89)
+Desktop: plasmalogin active; both internal GPU (Apple M4 G16G B0 / aurora) and RTX 5070 eGPU live concurrently
+
+## 1. usb4-pcie (Thunderbolt / USB4 PCIe tunnelling — PROMOTED to working)
+- Unmodified linux@main feebf517706c2 (zero out-of-tree kernel patches; #5116 merged, T8132 PCIe-C requires no #5117 changes).
+- boltctl list:
+  - TREBLEET TBT5 eGPU (uuid 36098780-0013-2c01-ffff-ffffffffffff), generation=USB4, status=authorized, rx speed=40 Gb/s (2 lanes * 20 Gb/s), tx speed=40 Gb/s (2 lanes * 20 Gb/s), policy=iommu.
+- PCIe topology (domain 0001):
+  - 0001:00:00.0 Apple Inc. Device 1017 (T8132 PCIe-C root port, Bus 01-06, AER enabled)
+  - 0001:01:00.0 Intel JHL9480 Thunderbolt 5 80/120G Bridge [Barlow Ridge Hub 80G 2023] [8086:5786] (rev 85)
+  - 0001:02:00.0 -> 0001:03:00.0 NVIDIA Corporation GB205 [GeForce RTX 5070] [10de:2f04] (rev a1)
+  - 0001:03:00.1 NVIDIA Corporation GB205 High Definition Audio Controller [10de:2f80] (rev a1)
+- Link & resources (0001:03:00.0):
+  - LnkSta: Speed 16GT/s (Gen4), Width x4
+  - MSI-X: Enable+ Count=9 Masked-
+  - Region 0: 64M @ 0xa04000000 (32-bit non-pref), Region 1: 256M @ 0x800000000 (64-bit pref), Region 3: 32M @ 0x820000000 (64-bit pref)
+  - IOMMU group: /sys/kernel/iommu_groups/29 (type: DMA)
+- Vulkan 16 MiB x 8 (256 MiB total) Host->VRAM->Host DMA round-trip over USB4/TB5 PCIe: 3201.6 MB/s, mismatches=0.
+- Post-stress AER & DART check:
+  - lspci UESta: DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP- (all clear)
+  - lspci CESta: RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF- (all clear)
+  - dmesg: PRE_AER=0, POST_AER=0, PRE_DART=0, POST_DART=0.
+
+## 2. egpu (External GPU acceleration over Thunderbolt / USB4 — PROMOTED to working)
+- GPU: NVIDIA GeForce RTX 5070 (0001:03:00.0, 16K-patched nvidia-open 620.85.02, CUDA UMD 13.5, 12227 MiB VRAM, PCIe Gen4 x4, 31 C, P0, 14 W / 250 W, Disp.A: On).
+- Cold-boot probe on unmodified linux@main feebf517706c2 with zero NVRM errors.
+- Vulkan 1.4.357 (GPU0: NVIDIA GeForce RTX 5070 alongside GPU1: Apple M4 G16G B0 Borealis Mesa 26.3.0-devel git-d4ad4a4dce, Vulkan 1.4.363):
+  - RTX 5070 16 MiB x 8 Host->VRAM->Host DMA (256 MiB total): 3201.6 MB/s, mismatches=0.
+  - RTX 5070 16 MiB GPU vkCmdFillBuffer(0xCAFEBABE) + VRAM->Host readback: mismatches=0.
+  - Internal Apple M4 (G16G B0) non-regression: 16 MiB x 8 DMA 7333.9 MB/s, mismatches=0; vkCmdFillBuffer 0 mismatches.
+- EGL / OpenGL 4.6.0 NVIDIA 620.85.02 (EGL_PLATFORM_DEVICE_EXT headless):
+  - Offscreen 64x64 pbuffer clear (0.25, 0.50, 0.75, 1.0) + glReadPixels(32,32) = RGBA(64,127,191,255) exact (PASS).
+  - Internal Apple M4 (G16G B0) OpenGL 4.6 Compatibility readback = RGBA(64,128,191,255) exact.
+- Live dual-4K display output:
+  - card2-HDMI-A-2 (nvidia-drm): connected, enabled, 3840x2160.
+  - card1-DP-3 (apple-dcp): connected, enabled, 3840x2160.
+- Post-stress dmesg: PRE_XID=0, POST_XID=0, PRE_AER=0, POST_AER=0, PRE_DART=0, POST_DART=0.
+
+## 3. tb-display-tunnel (remains partial — refreshed onto unmodified linux@main feebf517706c2)
+- eGPU passthrough display live at 3840x2160 (card2-HDMI-A-2) over TREBLEET TBT5 dock concurrently with card1-DP-3 3840x2160 on unmodified linux@main feebf517706c2.
+- Remaining gap: native DCP DP-IN tunnel through a plain Thunderbolt/USB4 dock without an eGPU not yet separately verified.
+
+## 4. smc (macsmc_hwmon refreshed with merged #5113 rails on linux@main feebf517706c2)
+- hwmon0: apple_pmp (6 inputs)
+- hwmon1: nvme (1 input)
+- hwmon2: apple_pmp_power (4 inputs)
+- hwmon3: macsmc_hwmon (229 inputs: 28 current rails curr1..curr28, 29 voltage rails in0..in28, 36 power rails power1..power36, 135 temp sensors temp1..temp135, fan1 1000 RPM)
+- hwmon4: macsmc_soc_die (1 input)
+- hwmon5: tas2764 (1 input)
