@@ -1,0 +1,180 @@
+# J516s (M3 Pro, T6030) pure linux@main + aura@main ext-display & hdmi-cec verification
+# Date (UTC): 2026-12-08T00:47:05Z
+# Kernel commit: 1753b01adb3bd270a677d4ebebc106ec1378b1de
+# Aura commit: 1e7eb3de6bdc0dc4ed8983ebbbe540d3457c15af (aura 1.0.0b20-g1e7eb3de)
+# Boot ID: 5089787c-82c9-4e13-960b-bb0652b38266
+=== UNAME & CMDLINE ===
+Linux alarm 7.3.0-m3main+ #39 SMP PREEMPT Mon Dec  7 19:39:50 EST 2026 aarch64 GNU/Linux
+BOOT_IMAGE=/vmlinuz-m3main root=UUID=57ca7eaf-9894-4f90-916c-5d79cec3093d rw rootflags=subvol=root plymouth.ignore-serial-consoles user4k=on quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto console=tty0 console=ttySAC0 splash
+s2idle [deep]
+=== DMI & CHOSEN ===
+Dec 07 19:42:49 archlinux kernel: OF: reserved mem: 0x000001047fd90000..0x000001047fd9ffff (64 KiB) nomap non-reusable dispext1-pt4@1047fd90000
+Dec 07 19:42:49 archlinux kernel: OF: reserved mem: 0x000001047fde0000..0x000001047fe1ffff (256 KiB) nomap non-reusable dispext1-pt0@1047fde0000
+Dec 07 19:42:49 archlinux kernel: OF: reserved mem: 0x000001045bcf0000..0x000001045cceffff (16384 KiB) nomap non-reusable dcpext1-heap@1045bcf0000
+Dec 07 19:42:49 archlinux kernel: OF: reserved mem: 0x000001045ccf0000..0x000001045cf83fff (2640 KiB) nomap non-reusable dcpext1-data@1045ccf0000
+Dec 07 19:42:49 archlinux kernel: OF: reserved mem: 0x000001047fe20000..0x000001047fe2ffff (64 KiB) nomap non-reusable dispext0-pt4@1047fe20000
+Dec 07 19:42:49 archlinux kernel: OF: reserved mem: 0x000001047fe70000..0x000001047feaffff (256 KiB) nomap non-reusable dispext0-pt0@1047fe70000
+Dec 07 19:42:49 archlinux kernel: OF: reserved mem: 0x000001045cf84000..0x000001045df83fff (16384 KiB) nomap non-reusable dcpext0-heap@1045cf84000
+Dec 07 19:42:49 archlinux kernel: OF: reserved mem: 0x000001045df84000..0x000001045e217fff (2640 KiB) nomap non-reusable dcpext0-data@1045df84000
+Dec 07 19:42:49 archlinux kernel: DMI: Apple Inc. MacBook Pro (16-inch, M3 Pro)/J516s, BIOS aura 1.0.0b20-g1e7eb3de / U-Boot 2026.07-g91409c2870a5 07/01/2026
+/proc/device-tree/chosen/aurora,t6030-dispext = 1 
+/proc/device-tree/chosen/asahi,os-fw-version = 27.2 
+/proc/device-tree/chosen/asahi,system-fw-version = 27.2 
+=== DCP DEVICES ===
+28ec00000.dcp: driver=apple-dcp status=okay connector=internal
+2d2c00000.dcp: driver=apple-dcp status=okay connector=HDMI-A
+2d6c00000.dcp: driver=apple-dcp status=okay connector=USB-C
+=== DRM CONNECTORS (POST 2x DEEP SLEEP) ===
+card1-DP-1: status=disconnected enabled=disabled dpms=On
+card1-DP-2: status=disconnected enabled=disabled dpms=On
+card1-DP-3: status=disconnected enabled=disabled dpms=On
+card1-DP-4: status=disconnected enabled=disabled dpms=On
+card1-DP-5: status=disconnected enabled=disabled dpms=On
+card1-DP-6: status=disconnected enabled=disabled dpms=On
+card1-eDP-1: status=connected enabled=enabled dpms=On
+card1-HDMI-A-1: status=disconnected enabled=disabled dpms=On
+55	54	connected	eDP-1          	346x223		6	54
+86	0	disconnected	HDMI-A-1       	0x0		0	85
+	93 Content Protection:
+95	0	disconnected	DP-1           	0x0		0	102
+	93 Content Protection:
+103	0	disconnected	DP-2           	0x0		0	110
+	93 Content Protection:
+111	0	disconnected	DP-3           	0x0		0	118
+	93 Content Protection:
+119	0	disconnected	DP-4           	0x0		0	126
+	93 Content Protection:
+127	0	disconnected	DP-5           	0x0		0	134
+	93 Content Protection:
+135	0	disconnected	DP-6           	0x0		0	142
+	93 Content Protection:
+=== DISPLAY AUDIO & CEC ===
+card 1: AppleJ516 [MacBook Pro J516], device 0: Primary (*) []
+card 1: AppleJ516 [MacBook Pro J516], device 1: Secondary (*) []
+card 8: HDMI [Apple HDMI], device 0: Apple HDMI [Apple HDMI]
+card 9: USBC [Apple USB-C DisplayPort], device 0: Apple USB-C DisplayPort [Apple USB-C DisplayPort]
+ls: cannot access '/dev/cec*': No such file or directory
+=== BOOT DCP/HDCP/EXT272 LOGS ===
+Dec 07 19:42:49 archlinux kernel: apple-t6030-display: enabled /soc/iommu@28d30c000, /soc/iommu@28d304000, /soc/mailbox@28ec08000, /soc/dcp@28ec00000 and /display-subsystem
+Dec 07 19:42:49 archlinux kernel: apple-t6030-display: PMP: this Mac's 67 values from /chosen/aurora,t6030-pmp
+Dec 07 19:42:49 archlinux kernel: apple-t6030-display: added the PMP and its display and storage report; minimum power state of disp_sys, disp_fe and disp_cpu raised to active; pmp and pms_sram kept on
+Dec 07 19:42:49 archlinux kernel: apple-t6030-display: enabled dcpext0 (/soc/dcp@2d2c00000) with PMP DISPEXT0 request, CPU power floor, display DART /soc/iommu@2d1304000 and its Type-C routes; started by the display driver on first use
+Dec 07 19:42:49 archlinux kernel: apple-t6030-display: enabled dcpext1 (/soc/dcp@2d6c00000) with PMP DISPEXT1 request, CPU power floor, display DART /soc/iommu@2d5304000 and its Type-C routes; started by the display driver on first use
+Dec 07 19:42:49 archlinux kernel: /audio-controller-2: Fixed dependency cycle(s) with /soc/dcp@2d6c00000
+Dec 07 19:42:49 archlinux kernel: /soc/dcp@2d6c00000: Fixed dependency cycle(s) with /audio-controller-2
+Dec 07 19:42:49 archlinux kernel: /audio-controller-1: Fixed dependency cycle(s) with /soc/dcp@2d2c00000
+Dec 07 19:42:49 archlinux kernel: /soc/dcp@2d2c00000: Fixed dependency cycle(s) with /audio-controller-1
+Dec 07 19:42:50 archlinux kernel: apple-dcp 2d2c00000.dcp: typec_mux_set() returned: 0
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: DCP index:1 dptx target phy: 3 dptx die: 0
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: no boot framebuffer
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: PMP acknowledged the display request
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: RTKit: Initializing (protocol version 12)
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: shmem_setup: iova: 1000999f000 -> pa: 1045e1d3000 -> iomem: ffff8000872e3000
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff8000872b8000
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff8000872f8000
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: shmem_setup: iova: 100099b7000 -> pa: 1045e1eb000 -> iomem: ffff800087303000
+Dec 07 19:42:51 archlinux kernel: input: Apple HDMI HDMI/DP as /devices/platform/audio-controller-1/sound/card8/input0
+Dec 07 19:42:51 archlinux kernel: apple-drm display-subsystem: bound audio-controller-1 (ops dcpaud_comp_ops [appledrm])
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: DCP index:2 dptx target phy: 0 dptx die: 0
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: no boot framebuffer
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: PMP acknowledged the display request
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: RTKit: Initializing (protocol version 12)
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: shmem_setup: iova: 1000999f000 -> pa: 1045cf3f000 -> iomem: ffff800087343000
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff80008732c000
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff800087334000
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: shmem_setup: iova: 100099b7000 -> pa: 1045cf57000 -> iomem: ffff800087363000
+Dec 07 19:42:51 archlinux kernel: input: Apple USB-C DisplayPort HDMI/DP as /devices/platform/audio-controller-2/sound/card9/input1
+Dec 07 19:42:51 archlinux kernel: apple-drm display-subsystem: bound audio-controller-2 (ops dcpaud_comp_ops [appledrm])
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: HDCP: transmitter on SEP channel 7
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: HDCP: transmitter on SEP channel 9
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: firmware 27: DPTX controller on 0x24, ports on 0x2a (advertised)
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: firmware 27: DPTX controller on 0x24, ports on 0x2a (advertised)
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: AFK[ep:20]: new service system on channel 1
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: AFK[ep:20]: new service system on channel 1
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: AFK[ep:20]: new service powerlog-service on channel 3
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: AFK[ep:20]: new service powerlog-service on channel 3
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: AFK[ep:23]: new service disp0-service on channel 1
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: AFK[ep:23]: new service disp0-service on channel 1
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 1
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 1
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 3
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 5
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 3
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 5
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 7
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 7
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: DPTX0 caps: width=6144 total=1438000000 active=1275293859
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: DPTX0 caps: width=6144 total=1438000000 active=1275293859
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: AFK[ep:2a]: new service AppleDCPDPTXRemotePort on channel 1
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: AFK[ep:2a]: new service AppleDCPDPTXRemotePort on channel 1
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: DPTX1 caps: width=6144 total=1438000000 active=1275293859
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: AFK[ep:2a]: new service AppleDCPDPTXRemotePort on channel 3
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: DPTX1 caps: width=6144 total=1438000000 active=1275293859
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: AFK[ep:2a]: new service AppleDCPDPTXRemotePort on channel 3
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: remote allocator not advertised; IOMFB endpoint advertised
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: remote allocator not advertised; IOMFB endpoint advertised
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: ap_link.c:301: shared memory dva: 0x10fffe00000 0xffffffff00023000
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: ap_link.c:301: shared memory dva: 0x10fffe00000 0xffffffff00023000
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: ap_link.c:278: ap_link: IOMFB: DCP heap size: 0x1030000 [iBoot:0x1030000] [LinkService:0x0]
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: ap_link.c:278: ap_link: IOMFB: DCP heap size: 0x1030000 [iBoot:0x1030000] [LinkService:0x0]
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6889: IOMFB: Could not find Product service
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6889: IOMFB: Could not find Product service
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6922: IOMFB: Could not find Backlight service
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6922: IOMFB: Could not find Backlight service
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6933: IOMFB: Could not find nvram service
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6933: IOMFB: Could not find nvram service
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3243: virtual bool UnifiedPipeline::start_ios_gated(): Created AP Services
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3243: virtual bool UnifiedPipeline::start_ios_gated(): Created AP Services
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3282: virtual bool UnifiedPipeline::start_ios_gated(): Flushed RTPs
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3282: virtual bool UnifiedPipeline::start_ios_gated(): Flushed RTPs
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2545: set_device_enabled_gated: current state: 1, requested state: 1
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2545: set_device_enabled_gated: current state: 1, requested state: 1
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:15595: IOMFB setup_video_limits called on secondary display with no timing set
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:15935: bool IOMFB::UPPipeDCP_H13P::init_m3_timing_parameters(): Ext entry for init_m3_timing tunable target is 0
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:15595: IOMFB setup_video_limits called on secondary display with no timing set
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:15935: bool IOMFB::UPPipeDCP_H13P::init_m3_timing_parameters(): Ext entry for init_m3_timing tunable target is 0
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d2c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:15774: 
+Dec 07 19:42:51 archlinux kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:15774: 
+=== 2x DEEP SLEEP & WARM RESTART LOGS ===
+Dec 07 19:45:17 alarm kernel: PM: suspend entry (deep)
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d6c00000.dcp: ext272 gates before the calls: bit30 0x7df; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 80050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d6c00000.dcp: ext272 gates after the idle acks: bit30 0x7df; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 80050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d6c00000.dcp: ext272 gates after the teardown: bit30 0x7df; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 80050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d6c00000.dcp: TEST ext272 stop: status 0x30002d at the idle; A539 0@0 A534 0@0 A115 0@0 A550 0@0 channels 0@6 idle 0@7 cpu-idle 0@7 run-off 0@7 dart 0@7 disp-dart 0@7 power-off 0@7
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d2c00000.dcp: ext272 gates before the calls: bit30 0x7ff; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 c0050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d2c00000.dcp: ext272 gates after the idle acks: bit30 0x7ff; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 c0050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d2c00000.dcp: ext272 gates after the teardown: bit30 0xfff; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 c0050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 c0050300
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d2c00000.dcp: TEST ext272 stop: status 0x30002d at the idle; A539 0@0 A534 0@0 A115 0@0 A550 0@0 channels 0@5 idle 0@6 cpu-idle 0@6 run-off 0@6 dart 0@6 disp-dart 0@6 power-off 0@6
+Dec 07 19:45:28 alarm kernel: apple-sleep 3642d4000.sleep-controller: 10 coprocessors up and stopped
+Dec 07 19:45:28 alarm kernel: apple-sleep 3642d4000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+Dec 07 19:45:28 alarm kernel: apple-sleep 3642d4000.sleep-controller: wake source: NUB.SPMI0.SW3
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d2c00000.dcp: HDMI: setting up the output again (after the ext272 restart)
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d2c00000.dcp: dcp_fixed_hdmi_reconnect: DP2HDMI HPD connected:0
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d2c00000.dcp: ext272 gates after the restart: bit30 0x7ff; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 c0050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d2c00000.dcp: TEST ext272: firmware restarted warm (after the sleep)
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d2c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d6c00000.dcp: ext272 gates after the restart: bit30 0x7df; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 80050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:28 alarm kernel: apple-dcp 2d6c00000.dcp: TEST ext272: firmware restarted warm (after the sleep)
+Dec 07 19:45:28 alarm kernel: PM: suspend exit
+Dec 07 19:45:31 alarm kernel: PM: suspend entry (deep)
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d6c00000.dcp: ext272 gates before the calls: bit30 0x7df; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 80050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d6c00000.dcp: ext272 gates after the idle acks: bit30 0x7df; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 80050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d6c00000.dcp: ext272 gates after the teardown: bit30 0x7df; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 80050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d6c00000.dcp: TEST ext272 stop: status 0x2d at the idle; A539 0@0 A534 0@0 A115 0@0 A550 0@0 channels 0@6 idle 0@7 cpu-idle 0@7 run-off 0@7 dart 0@7 disp-dart 0@7 power-off 0@7
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d2c00000.dcp: ext272 gates before the calls: bit30 0x7ff; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 c0050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d2c00000.dcp: ext272 gates after the idle acks: bit30 0x7ff; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 c0050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d2c00000.dcp: ext272 gates after the teardown: bit30 0xfff; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 c0050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 c0050300
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d2c00000.dcp: TEST ext272 stop: status 0x2d at the idle; A539 0@0 A534 0@0 A115 0@0 A550 0@0 channels 0@5 idle 0@6 cpu-idle 0@6 run-off 0@6 dart 0@6 disp-dart 0@6 power-off 0@6
+Dec 07 19:45:44 alarm kernel: apple-sleep 3642d4000.sleep-controller: 10 coprocessors up and stopped
+Dec 07 19:45:44 alarm kernel: apple-sleep 3642d4000.sleep-controller: back from sleep, boot object resumes 1 -> 2
+Dec 07 19:45:44 alarm kernel: apple-sleep 3642d4000.sleep-controller: wake source: NUB.SPMI0.SW3
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d2c00000.dcp: HDMI: setting up the output again (after the ext272 restart)
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d2c00000.dcp: dcp_fixed_hdmi_reconnect: DP2HDMI HPD connected:0
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d2c00000.dcp: ext272 gates after the restart: bit30 0x7ff; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 c0050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d2c00000.dcp: TEST ext272: firmware restarted warm (after the sleep)
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d2c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d6c00000.dcp: ext272 gates after the restart: bit30 0x7df; ext1 c0050300 c0050300 c0050300 c0050300 c0050300 80050300 ext0 c0050300 c0050300 c0050300 c0050300 c0050300 80050300
+Dec 07 19:45:44 alarm kernel: apple-dcp 2d6c00000.dcp: TEST ext272: firmware restarted warm (after the sleep)
+Dec 07 19:45:44 alarm kernel: PM: suspend exit
+=== RUNTIME WARNINGS/FAULTS (POST-BOOT) ===
+ZERO_RUNTIME_WARNINGS_OR_FAULTS
