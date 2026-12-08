@@ -1,0 +1,3 @@
+# Mesa #2182 Vulkan visibility-chain CTS
+
+Contributors tested exact `307785b6914f5a2e9838be3dd6dbafe0467da030` with Borealis on J773g (T8132, G16G B0) and J516s (T6030, G15S B1). Each passed the 144 supported transitive cases and all 210 shared-memory cases with zero failures. The remaining 432 transitive variants were unsupported. On J773g the supported transitive cases also passed five consecutive stress runs, 720/720 in total. The two rows cover the tested GPU families and scopes. [J773g receipt in PR](https://github.com/aurora-silicon/mesa/pull/2182) [J516s native receipt](https://github.com/aurora-silicon/mesa/pull/2182#issuecomment-7533908503)
