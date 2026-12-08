@@ -77,13 +77,13 @@ features:
       V4L2 POLLPRI start and stop over 90 discarded frames. Saved EDGE restored.'
     state: working
   capture-privacy-overlay:
-    aura: 1.0.0b19
-    by: RyanTheTide
+    aura: dev-12e72d8212bb
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7485617335
-    kernel: f5f6446c0265
-    note: Fedora 45 a1f4ae577b05 exact installed RPMs; all eight capture states passed
-      in 2880x1864 eDP scanout; reserved-band bar
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811
+    kernel: 669c36d9743b
+    note: Exact Fedora 45 aurora9 at 1760129b6dce passed all eight capture states
+      in shown fullscreen at 2880×1864. The camera + HQAI transition had equal green
+      and red stroke counts. Original packages restored.
     state: working
   cpu-info:
     aura: 1.0.0b19
