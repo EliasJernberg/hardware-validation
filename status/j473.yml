@@ -86,11 +86,12 @@ features:
     aura: dev-12e72d8212bb
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/linux/pull/5096#issuecomment-7505921958
-    kernel: 0ca946077947
-    note: 'PR #5096 merged (0ca946077947, closes #4226): 4/4 committed deep sleeps
-      (3x15s + 1x60s, boot object resumes 0->4, 6 coprocessors up and stopped), pm_test=platform
-      PASS, s2idle PASS; aurora GPU, tg3 1000 Mbps, BCM4388 Wi-Fi/BT, ASM3142 xHCI,
-      HDMI-A-1, NVMe all back cleanly'
+    kernel: f46d0f1eb80d78f3f503414314247fbed756bd0e
+    note: Stub 27.2, guarded one-shot with its own J473 DTB and the bench Thunderbolt
+      eGPU logically detached. Four committed deep sleeps passed (3x15s and 1x60s),
+      with pm_test=platform and s2idle controls passing and GPU, Ethernet, Wi-Fi,
+      Bluetooth, xHCI, HDMI and NVMe restored. Landing 0ca946077947 is a separate
+      kernel build and awaits J473 confirmation.
     state: working
   display-audio:
     aura: dev-13ecd872706b
