@@ -1,0 +1,3 @@
+# Mesa #2172 native compute barrier non-regression
+
+GX-ROWS tested `515c7c5a7c59234c4ae8c524ee1b4c7aabc8afb6` using Fedora 45 overlay run `48160715628` (SHA-256 prefix `42c7c04dce48`). J473 (G14G B0) ran Gallium and Borealis, and J713 (G16G B0) ran Borealis, on Linux `7.3.0-669c36d9743b-47910677095.1-aurora-edge`. Each driver ran normally and with forced spilling. All six arms returned 4,096 of 4,096 exact results over 32 chained compute dispatches, with the overlay libraries verified in process maps and zero new GPU faults. This is a historical row for the tested commit. Direct G15S coverage and later PR commits are outside its scope. [Native run receipt](https://github.com/aurora-silicon/mesa/pull/2172#issuecomment-7531938779)
