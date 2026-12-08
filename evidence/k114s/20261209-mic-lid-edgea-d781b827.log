@@ -1,0 +1,45 @@
+== 2026-12-09T06:16:50+11:00 k114s 7.3.0-d781b827a8b4-48096676316.1-aurora-edge speakerguardd-v2-1.0.0~alpha.2-0.69.20261203git5144ca722ba0.fc44.aarch64 user=user card=0(AppleK114HPAI)
+gen.py: OK
+speakerguardd-provision: OK
+speakerguardd-session: OK
+overlay sha: cb2fdbc109809b19
+speakerguardd-provision: microphone: compiling for k114s from macOS 26B8125 (forced)
+speakerguardd-provision: microphone: wrote /var/lib/speakerguardd/mic.bin.new (35344 bytes): 3 microphones, 48000 Hz, latency 1439 frames
+speakerguardd-provision: microphone: provisioned k114s: blob b05ffff11568 (compiled), card AppleK114HPAI, seat user user; the built-in microphone source is speakerguardd's at the next session start
+active active inactive
+sgv2-mic-k114.chain.conf
+speakerguardd-selfcheck: verify: cannot-run (k114s, 7.3.0-d781b827a8b4-48096676316.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+[06:17:01] 353 lid open: card=0(AppleK114HPAI) jack=values=on nodes=['sgv2.mic.k114', 'sgv2.mic.k114.in', 'sgv2.mic.raw.k114'] default=alsa_input.usb-DisplayLink_Plugable_UD-ULTC4K_21970817-02.iec958-stereo chain=2
+[06:17:05] open capture sgv2.mic.raw.k114: frames=190464 ch=2 peak=-59.5 dBFS rms=-72.3 dBFS chpeak=[-59.5,-59.6] nonzero=366412
+[06:17:09] open capture sgv2.mic.k114: frames=191488 ch=2 peak=-32.8 dBFS rms=-44.9 dBFS chpeak=[-32.8,-32.8] nonzero=379352
+06:17:11 lid closed
+[06:17:17] 353 lid CLOSED (fake): card=0(AppleK114HPAI) jack=values=off nodes=['sgv2.mic.raw.k114'] default=alsa_input.usb-DisplayLink_Plugable_UD-ULTC4K_21970817-02.iec958-stereo chain=1
+[06:17:21] closed capture sgv2.mic.raw.k114: frames=190464 ch=2 peak=-59.2 dBFS rms=-71.7 dBFS chpeak=[-59.2,-59.7] nonzero=366397
+06:17:27 lid open
+[06:17:34] 353 lid open again: card=0(AppleK114HPAI) jack=values=on nodes=['sgv2.mic.k114', 'sgv2.mic.k114.in', 'sgv2.mic.raw.k114'] default=alsa_input.usb-DisplayLink_Plugable_UD-ULTC4K_21970817-02.iec958-stereo chain=2
+[06:17:38] reopen capture sgv2.mic.raw.k114: frames=190464 ch=2 peak=-60.3 dBFS rms=-72.9 dBFS chpeak=[-60.3,-60.6] nonzero=366406
+[06:17:42] reopen capture sgv2.mic.k114: frames=191488 ch=2 peak=-28.2 dBFS rms=-43.7 dBFS chpeak=[-28.2,-28.2] nonzero=379786
+Dec 09 06:16:50 k114s pipewire[8183]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 09 06:17:11 k114s pipewire[8183]: speakerguardd-session: mic: Internal Mic Jack off: the microphone is off
+Dec 09 06:17:27 k114s pipewire[8183]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 09 06:15:56 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:65
+Dec 09 06:17:09 k114s kernel: input: orch5 fake lid as /devices/virtual/input/input14
+== RESTORE
+usage: speakerguardd-provision [-h] [--bundle BUNDLE] [--force] [--unit UNIT]
+                               [--sleep-wait SLEEP_WAIT]
+                               [--graph-unit GRAPH_UNIT]
+                               [--switch-test-wait SWITCH_TEST_WAIT]
+                               [--user USER] [--stop-grace STOP_GRACE]
+                               [--kill-wait KILL_WAIT]
+                               [--start-wait START_WAIT] [--root ROOT]
+                               [--tuning-cli TUNING_CLI] [--dt DT] [--etc ETC]
+                               [--card-wait CARD_WAIT]
+                               {run,activate,deactivate,seat,graph-user,is-seat,sleep,wake,status,session-stop,session-start}
+speakerguardd-provision: error: argument cmd: invalid choice: 'mic' (choose from 'run', 'activate', 'deactivate', 'seat', 'graph-user', 'is-seat', 'sleep', 'wake', 'status', 'session-stop', 'session-start')
+provision mic rc=2
+active active inactive
+speakerguardd-selfcheck: verify: cannot-run (k114s, 7.3.0-d781b827a8b4-48096676316.1-aurora-edge)
+speakerguardd-selfcheck: verify mic (apart from the result above): pass: 3 microphones at 48000 Hz, blob version 2, plugin health 0
+rpm -V clean
+[06:17:53] restored: card=0(AppleK114HPAI) jack=values=on nodes=['sgv2.mic.raw.k114'] default=alsa_input.usb-DisplayLink_Plugable_UD-ULTC4K_21970817-02.iec958-stereo chain=0

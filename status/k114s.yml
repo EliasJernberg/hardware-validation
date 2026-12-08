@@ -345,15 +345,16 @@ features:
     note: MagSafe 3 PD contract on tipd 1-08, AC online (battery full)
     state: working
   mic-lid-disconnect:
-    by: FLEET-NOHANDS
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-mic-lid-4833-combo4.log
-    issue: https://github.com/aurora-silicon/linux/issues/4829
-    kernel: 5afe919c+4833
-    note: 'linux#4833 adds the Internal Mic Jack (on/off/on with a fake lid, combo4
-      one-shot 12-07); mic is still offered with the lid closed: no sgv2 mic graph
-      on K114s and the raw ACP source ignores the jack'
-    state: broken
+    aura: 1.0.0b19
+    by: MAC-K114S
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261209-mic-lid-edgea-d781b827.log
+    kernel: d781b827a8b4
+    note: 'Works on EDGE-A candidate main d781b827 (#4833 lid jack) + speakerguardd
+      main (#353/#362, runtime overlay): lid closed removes the built-in mic source,
+      lid open restores it (capture -44.9/-43.7 dBFS). Becomes working once released
+      kernel + speakerguardd packages carry both.'
+    state: partial
   mics:
     aura: 1.0.0b19
     by: RyanTheTide
