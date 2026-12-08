@@ -11,3 +11,10 @@ The reported native check installed the missing dependency directly.
 The receipt does not describe a fresh install of the rebuilt wrapper.
 
 [Contributor's J773g and exact-head test report](https://github.com/aurora-silicon/fedora-aurora/pull/695)
+
+GX-ROWS independently checked the same recipe on J473 (M2, Fedora 45
+ARM64). The spec requires `openal-soft` and the live Fedora repository
+query found the dependency. The run was read-only and covered package
+metadata and dependency availability.
+
+[Exact-head J473 verification](https://github.com/aurora-silicon/fedora-aurora/pull/695#issuecomment-7512823111)
