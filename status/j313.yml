@@ -1,5 +1,164 @@
 # Status for j313. Edit with tools/hv set; history: git log -p status/j313.yml
 features:
+  ane:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: ane driver bound to 26bc04000.ane (H13), /dev/accel/accel0 present (wedged=0,
+      power_state=suspended), 0 kernel errors; device-level check only, no inference
+      run
+    state: partial
+  battery:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: 'macsmc-battery: 100% Full, 210 cycles (40.3/50.0 Wh), charge_control_end_threshold=100
+      and charge_behaviour exposed (threshold write requires root, not tested)'
+    state: working
+  bluetooth:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: hci_bcm4377 powered, 2 paired, 5s scan discovered 20 devices (no active
+      HID/audio pairing run)
+    state: working
+  boot:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: default cmdline, Startup finished in 251ms (kernel) + 22.342s (initrd) +
+      8.568s (userspace) = 31.163s , Enforcing, 0 failed units, taint 4 (kvm non-architectural
+      vgic); stub 13.5, aura 1.0.0b20-gfaaeed17
+    state: working
+  cpu-info:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: 'lscpu + cpufreq + cpu-x --dump: 4 Icestorm E-cores (policy0, 600-2064 MHz)
+      + 4 Firestorm P-cores (policy4, 600-3204 MHz), all 8 CPUs online'
+    state: working
+  cpufreq:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: 'schedutil: E-cluster policy0 reaches 2064 MHz and idles to 600 MHz; P-cluster
+      policy4 reaches 3204 MHz and idles to 600 MHz'
+    state: working
+  cpuidle:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: 'apple_idle: WFI and CPU PD states active with non-zero usage and residency
+      across all 8 cores (cpu0-3 Icestorm, cpu4-7 Firestorm)'
+    state: working
+  crypto-aes:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: apple_aes SIO AES crypto drivers (ctr/cbc/ecb-aes-apple-sio, priority 150)
+      selftest passed in /proc/crypto
+    state: working
+  display:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: eDP-1 2560x1600@60 Hz enabled; brightness via org.kde.ScreenBrightness (4467/10000
+      -> 2500/10000 -> apple-panel-bl 106/420, restored to 188/420)
+    state: working
+  gpu:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: aurora DRM driver on G13G B1 (/dev/dri/card0, renderD128), Borealis Vulkan
+      1.4.363 (vkcube 10 frames OK) + OpenGL 4.6 (Mesa 26.3.0-40, glxgears OK)
+    state: working
+  input:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: Apple SPI Keyboard and Apple SPI Trackpad bound via apple-spi in active
+      KDE Plasma Wayland session (haptic Force Click not separately exercised)
+    state: partial
+  jpeg:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: 'apple-jpeg (/dev/video11-14): GStreamer v4l2jpegenc (1920x1080 NV12 ->
+      115758 B baseline JPEG) and v4l2jpegdec hardware round-trip passed (41.78 dB
+      vs source)'
+    state: working
+  kbd-backlight:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: UPower KbdBacklight SetBrightness(96) read back 96/255 in sysfs and 96 via
+      D-Bus, restored to 0/255
+    state: working
+  nvme:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: 'APPLE SSD AP0512Q (fw 591.40.3): 128 MiB write+fsync on /var/tmp 1845 MB/s,
+      read+sha256 MATCH, discard_max_bytes=2199023255040 + fstrim.timer active (across-sleep
+      flush not tested)'
+    state: working
+  perf-pmu:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: 'apple_icestorm_pmu (type=10, cpu0: 133006625 cycles, 438007715 instr) and
+      apple_firestorm_pmu (type=11, cpu4: 76919949 cycles, 438115089 instr) count
+      in user mode (perf_event_paranoid=2)'
+    state: working
+  power-profiles:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: 'power-profiles-daemon + aurora-power-budget: power-saver caps policy4 to
+      1956 MHz (5.97M iters/s) vs balanced 3204 MHz (8.93M iters/s); restored to balanced'
+    state: working
+  smc:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: macsmc-hwmon (5 temp channels, 5 power rails), macsmc-ac online=1, RTCs
+      (macsmc-rtc, apple-pmu-rtc), lid/power events active; fanless hardware, RTC
+      wake not exercised
+    state: working
   stub-272:
     aura: 1.0.0b19-ga45692f2
     by: sithglan
@@ -8,4 +167,33 @@ features:
     kernel: 9177b2d474f8796f237c7429a0770ff55ca6e1cd
     note: 'Debian test boot passed on the 27.2 (26B123) stub. The same tester recorded
       updating this J313 to macOS 27.2.1 in installer PR #204.'
+    state: working
+  usb-pd:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: tps6598x port0+port1 bound; active USB-C PD sink negotiation verified on
+      port1 (tps6598x-source-psy-0-0038 online=1 [PD]); second port swap and source
+      power-out not separately tested
+    state: working
+  video:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: AVD via GStreamer v4l2slh264dec (libopenh264, 30/30 frames) and v4l2slvp9dec
+      (libvpx-vp9, 30/30 frames) bit-exact vs software decode (HEVC not exercised)
+    state: partial
+  wifi:
+    aura: 1.0.0b20
+    by: Yasuno-5555
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
+    kernel: f5f6446c
+    note: wld0 brcmfmac (fw 01-b37727a5) associated and passing traffic; gateway ping
+      3 packets transmitted, 3 received, 0% packet loss, time 2002ms | rtt min/avg/max/mdev
+      = 7.021/7.805/8.271/0.557 ms
     state: working

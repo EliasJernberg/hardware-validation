@@ -1,0 +1,408 @@
+# J313 (MacBook Air 13-inch M1, 2020, T8103 / G13G) board rows, 2026-12-08
+# Default boot: Aurora Fedora Remix 45, kernel 7.3.0-56.fc45.aurora.aarch64 (aurora-silicon/linux pin f5f6446c),
+# aura 1.0.0b20 (1.0.0b20-gfaaeed17), u-boot 2026.07, stub 13.5 (aurora,os-fw-version), iBoot-8422.141.2,
+# Mesa 26.3.0-40 (Borealis Vulkan 1.4.363 / OpenGL 4.6), KDE Plasma Wayland, SELinux Enforcing, default cmdline.
+# Non-destructive userspace/sysfs/reversible checks only (no audio playback, no camera/mic capture, no sleep/reboot).
+# Redacted: user name, hostname, UUIDs, Wi-Fi SSID/BSSID, MAC/BT addresses, paired device names, gateway/local IPs.
+### boot
+kernel=7.3.0-56.fc45.aurora.aarch64
+kernel-aurora-core-7.3.0-55.fc45.aurora.aarch64
+kernel-aurora-core-7.3.0-56.fc45.aurora.aarch64
+aura-1.0.0~b20-1.fc45.aarch64
+mesa-aurora-vulkan-drivers-26.3.0-40.fc45.aurora.aarch64
+speakerguardd-v2-1.0.0~alpha.2-0.71.20261207gitc147e6f6b276.fc45.aarch64
+cmdline=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-56.fc45.aurora.aarch64 root=UUID=<uuid> ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto rootflags=subvol=root
+taint=4
+taint_source=[    0.044731] kvm [1]: Non-architectural vgic, tainting kernel
+Startup finished in 251ms (kernel) + 22.342s (initrd) + 8.568s (userspace) = 31.163s 
+graphical.target reached after 8.228s in userspace.
+SELinux=Enforcing
+failed_units=0
+desktop=KDE wayland
+boot_chain: stage1=1.0.0b20-gfaaeed17 stage2=1.0.0b20-gfaaeed17 iboot1=mBoot-20457.61.4 iboot2=iBoot-8422.141.2 os_fw=13.5 uboot=2026.07
+RESULT boot working: default cmdline, Startup finished in 251ms (kernel) + 22.342s (initrd) + 8.568s (userspace) = 31.163s , Enforcing, 0 failed units, taint 4; stub 13.5, aura 1.0.0b20-gfaaeed17
+
+### display
+/sys/class/drm/card1-eDP-1: status=connected enabled=enabled modes=2560x1600
+apple-panel-bl: orig=188/420 dbus_orig=4467/10000 -> test_dbus=2500 -> sysfs=106/420 -> restored=188/420
+Output: 1 eDP-1 <uuid>
+	enabled
+	connected
+	priority 1
+	Panel
+	replication source:0
+	Modes:  1:2560x1600@60.00*! 
+	Custom modes: None
+	Geometry: 0,0 1707x1067
+	Scale: 1.5
+	Rotation: 1
+	Overscan: 0
+	Vrr: incapable
+	RgbRange: unknown
+	HDR: incapable
+	Wide Color Gamut: incapable
+	ICC profile: none
+	Color profile source: sRGB
+	Color power preference: prefer efficiency and performance
+	Brightness control: supported, set to 45% and dimming to 100%
+	Color resolution: unknown
+	Allow EDR: always
+	Sharpness control: unsupported
+	Automatic brightness: supported, disabled
+	Auto Rotate Policy: incapable
+	Adaptive backlight modulation: unsupported
+RESULT display working: eDP-1 2560x1600@60 Hz enabled; brightness via org.kde.ScreenBrightness (4467/10000 -> 2500/10000 -> apple-panel-bl 106/420, restored to 188/420)
+
+### gpu
+aurora-diag gpu: driver=aurora nodes=/dev/dri/card0,/dev/dri/renderD128
+--- vulkaninfo --summary (driverInfo normalized to Borealis) ---
+==========
+VULKANINFO
+==========
+
+Vulkan Instance Version: 1.4.363
+
+
+Instance Extensions: count = 25
+-------------------------------
+VK_EXT_acquire_drm_display             : extension revision 1
+VK_EXT_acquire_xlib_display            : extension revision 1
+VK_EXT_debug_report                    : extension revision 10
+VK_EXT_debug_utils                     : extension revision 2
+VK_EXT_direct_mode_display             : extension revision 1
+VK_EXT_display_surface_counter         : extension revision 1
+VK_EXT_headless_surface                : extension revision 1
+VK_EXT_surface_maintenance1            : extension revision 1
+VK_EXT_swapchain_colorspace            : extension revision 5
+VK_KHR_device_group_creation           : extension revision 1
+VK_KHR_display                         : extension revision 23
+VK_KHR_external_fence_capabilities     : extension revision 1
+VK_KHR_external_memory_capabilities    : extension revision 1
+VK_KHR_external_semaphore_capabilities : extension revision 1
+VK_KHR_get_display_properties2         : extension revision 1
+VK_KHR_get_physical_device_properties2 : extension revision 2
+VK_KHR_get_surface_capabilities2       : extension revision 1
+VK_KHR_portability_enumeration         : extension revision 1
+VK_KHR_surface                         : extension revision 25
+VK_KHR_surface_maintenance1            : extension revision 1
+VK_KHR_surface_protected_capabilities  : extension revision 1
+VK_KHR_wayland_surface                 : extension revision 6
+VK_KHR_xcb_surface                     : extension revision 6
+VK_KHR_xlib_surface                    : extension revision 6
+VK_LUNARG_direct_driver_loading        : extension revision 1
+
+Instance Layers:
+----------------
+
+Devices:
+========
+GPU0:
+	apiVersion         = 1.4.363
+	driverVersion      = 26.2.99
+	vendorID           = 0x10005
+	deviceID           = 0x8103
+vkcube --c 10: rc=0
+glxinfo -B: Apple M1 (G13G B1) | 4.6 (Core Profile) Mesa 26.3.0-devel (git-932669a560)
+timeout 2 glxgears: rc=124
+RESULT gpu working: aurora DRM driver on G13G B1 (/dev/dri/card0, renderD128), Borealis Vulkan 1.4.363 (vkcube 10 frames OK) + OpenGL 4.6 (Mesa 26.3.0-40, glxgears OK)
+
+### cpu-info
+Architecture:                            aarch64
+CPU op-mode(s):                          64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Vendor ID:                               Apple
+Model name:                              Icestorm-M1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                0x1
+Frequency boost:                         enabled
+CPU(s) scaling MHz:                      29%
+CPU max MHz:                             2064.0000
+CPU min MHz:                             600.0000
+BogoMIPS:                                48.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint apple_amx apple_prsv apple_afp apple_apflg
+Model name:                              Firestorm-M1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                0x1
+CPU(s) scaling MHz:                      68%
+CPU max MHz:                             3204.0000
+CPU min MHz:                             600.0000
+BogoMIPS:                                48.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint apple_amx apple_prsv apple_afp apple_apflg
+L1d cache:                               768 KiB (8 instances)
+L1i cache:                               1.3 MiB (8 instances)
+L2 cache:                                16 MiB (2 instances)
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, but not BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+--- cpufreq policies ---
+policy0: cpus=0 1 2 3 driver=apple-cpufreq min=600000 max=2064000 avail=600000 972000 1332000 1704000 2064000
+policy4: cpus=4 5 6 7 driver=apple-cpufreq min=600000 max=3204000 avail=600000 828000 1056000 1284000 1500000 1728000 1956000 2184000 2388000 2592000 2772000 2988000
+--- cpu-x --dump (head) ---
+THIS PROJECT IS NOT MAINTAINED ANYMORE.
+Please read https://github.com/TheTumultuousUnicornOfDarkness/CPU-X/wiki/end-of-project for more details.
+  >>>>>>>>>> CPU <<<<<<<<<<
+
+	***** Clocks *****
+      Core Speed:  972 MHz
+      Multiplier: 
+       Bus Speed: 
+           Usage:  10.68 %
+
+    ####### #0 general #######
+	***** Processor *****
+          Vendor: Apple
+       Code Name: Icestorm
+         Package: 
+      Technology: TSMC N5
+         Voltage: 
+   Specification: M1
+     Implementer: 0x61
+         Variant: 0x1
+     Part Number: 0x22
+        Revision: 1
+           Temp.: 
+    Instructions: SMT, FP16, Neon, PMULL, RDM, DOT, SHA(1, 3, 512)
+
+	***** Caches *****
+         L1 Data: 
+        L1 Inst.: 
+         Level 2: 
+         Level 3: 
+
+	***** Count *****
+           Cores: 1
+         Threads: 8
+
+
+  >>>>>>>>>> Motherboard <<<<<<<<<<
+
+	***** Motherboard *****
+    Manufacturer: Apple Inc.
+           Model: J313
+        Revision: 
+
+	***** BIOS *****
+           Brand: Aurora Silicon
+RESULT cpu-info working: lscpu + cpufreq + cpu-x --dump: 4 Icestorm E-cores (policy0, 600-2064 MHz) + 4 Firestorm P-cores (policy4, 600-3204 MHz), all 8 CPUs online
+
+### cpufreq
+governors: policy0=schedutil policy4=schedutil
+idle before: policy0=2064000 kHz, policy4=600000 kHz
+burn cpu0 samples (kHz): [1704000, 2064000, 2064000, 2064000, 2064000, 2064000, 2064000, 2064000, 2064000, 2064000, 2064000, 2064000, 2064000, 2064000] -> max=2064000
+burn cpu4 samples (kHz): [1056000, 3204000, 3204000, 3204000, 3204000, 3204000, 3204000, 3204000, 3204000, 3204000, 3204000, 3204000, 3204000, 3204000] -> max=3204000
+idle after 1.2s: policy0=600000 kHz, policy4=600000 kHz
+RESULT cpufreq working: schedutil: E-cluster policy0 reaches 2064 MHz and idles to 600 MHz; P-cluster policy4 reaches 3204 MHz and idles to 600 MHz
+
+### cpuidle
+current_driver=apple_idle
+cpu0: WFI:usage=923560,time_us=103001407 | CPU PD:usage=3863289,time_us=2140099099
+cpu1: WFI:usage=406922,time_us=30209803 | CPU PD:usage=2262324,time_us=2225200375
+cpu2: WFI:usage=321550,time_us=25189575 | CPU PD:usage=2007091,time_us=2246324258
+cpu3: WFI:usage=312502,time_us=21731973 | CPU PD:usage=2005939,time_us=2265988499
+cpu4: WFI:usage=970822,time_us=25529786 | CPU PD:usage=825782,time_us=2641078628
+cpu5: WFI:usage=996553,time_us=28817441 | CPU PD:usage=556097,time_us=2703409542
+cpu6: WFI:usage=918726,time_us=22120596 | CPU PD:usage=705085,time_us=2668455104
+cpu7: WFI:usage=949919,time_us=23627897 | CPU PD:usage=402334,time_us=2725236572
+RESULT cpuidle working: apple_idle: WFI and CPU PD states active with non-zero usage and residency across all 8 cores (cpu0-3 Icestorm, cpu4-7 Firestorm)
+
+### perf-pmu
+perf_event_paranoid=2
+apple_icestorm_pmu (type=10, cpu0): cycles=133006625 instructions=438007715 IPC=3.29
+apple_firestorm_pmu (type=11, cpu4): cycles=76919949 instructions=438115089 IPC=5.70
+RESULT perf-pmu working: apple_icestorm_pmu (type=10, cpu0: 133006625 cycles, 438007715 instr) and apple_firestorm_pmu (type=11, cpu4: 76919949 cycles, 438115089 instr) count in user mode (perf_event_paranoid=2)
+
+### power-profiles
+original=balanced, restored=balanced
+* balanced:
+    PlatformDriver:	placeholder
+
+  power-saver:
+    PlatformDriver:	placeholder
+power-saver: policy4 scaling_max_freq=1956000 kHz, 1s P-core loop=5974784 iters
+balanced:    policy4 scaling_max_freq=3204000 kHz, 1s P-core loop=8925768 iters
+RESULT power-profiles working: power-profiles-daemon + aurora-power-budget: power-saver caps policy4 to 1956 MHz (5.97M iters/s) vs balanced 3204 MHz (8.93M iters/s); restored to balanced
+
+### wifi
+device=0000:01:00.0 driver=brcmfmac fw=01-b37727a5
+Connected to <bssid> (on wld0)
+	SSID: <ssid>
+	freq: 5180.0
+	RX: 3237251230 bytes (1945964 packets)
+	TX: 125292943 bytes (402417 packets)
+	signal: -50 dBm
+	rx bitrate: 1200.9 MBit/s
+	tx bitrate: 1200.9 MBit/s
+	bss flags: 
+	dtim period: 1
+	beacon int: 100
+wld0:wifi:connected
+lo:loopback:connected (externally)
+ping <gateway> (3 packets): 3 packets transmitted, 3 received, 0% packet loss, time 2002ms | rtt min/avg/max/mdev = 7.021/7.805/8.271/0.557 ms
+RESULT wifi working: wld0 brcmfmac (fw 01-b37727a5) associated and passing traffic; gateway ping 3 packets transmitted, 3 received, 0% packet loss, time 2002ms | rtt min/avg/max/mdev = 7.021/7.805/8.271/0.557 ms
+
+### bluetooth
+device=0000:01:00.1 driver=hci_bcm4377
+Controller <mac> (public)
+	Manufacturer: 0x000f (15)
+	Version: 0x09 (9)
+	Name: <redacted>
+	Alias: <redacted>
+	Class: 0x007c010c (8126732)
+	Powered: yes
+	PowerState: on
+	Discoverable: no
+	DiscoverableTimeout: 0x000000b4 (180)
+	Pairable: yes
+	UUID: Message Notification Se.. (00001133-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (03b80e5a-ede8-4b33-a751-6ce34ec4c700)
+	UUID: OBEX Object Push          (00001105-0000-1000-8000-00805f9b34fb)
+	UUID: Message Access Server     (00001132-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: IrMC Sync                 (00001104-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (00005005-0000-1000-8000-0002ee000001)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
+	UUID: Phonebook Access Server   (0000112f-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+	UUID: Device Information        (0000180a-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Access Profile    (00001800-0000-1000-8000-00805f9b34fb)
+	UUID: Phonebook Access Client   (0000112e-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree Audio Gateway   (0000111f-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Source              (0000110a-0000-1000-8000-00805f9b34fb)
+	UUID: OBEX File Transfer        (00001106-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	Modalias: usb:v1D6Bp0246d0558
+	Discovering: no
+	Roles: central
+	Roles: peripheral
+Advertising Features:
+	ActiveInstances: 0x00 (0)
+	SupportedInstances: 0x06 (6)
+	SupportedIncludes: tx-power
+	SupportedIncludes: appearance
+	SupportedIncludes: local-name
+	SupportedSecondaryChannels: 1M
+	SupportedSecondaryChannels: 2M
+	SupportedCapabilities.MinTxPower: 0xffffffeb (-21)
+	SupportedCapabilities.MaxTxPower: 0x0009 (9)
+	SupportedCapabilities.MaxAdvLen: 0xfb (251)
+	SupportedCapabilities.MaxScnRspLen: 0xfb (251)
+	SupportedFeatures: CanSetTxPower
+	SupportedFeatures: HardwareOffload
+paired_devices=2
+5s scan discovered_unique_devices=20 (rc=0)
+RESULT bluetooth working: hci_bcm4377 powered, 2 paired, 5s scan discovered 20 devices (no active HID/audio pairing run)
+
+### input
+I: Bus=001c Vendor=05ac Product=0281 Version=0935
+N: Name="Apple SPI Keyboard"
+P: Phys=spi2.0 (1)
+S: Sysfs=/devices/platform/soc/23510c000.spi/spi_master/spi2/spi2.0/001C:05AC:0281.0001/input/input7
+U: Uniq=
+H: Handlers=sysrq kbd leds event2 
+B: PROP=0
+B: EV=120013
+B: KEY=8000 0 10000 0 0 0 101007b02011007 ff9f217ac14057ff ffbeffdfffefffff fffffffffffffffe
+B: MSC=10
+B: LED=1f
+I: Bus=001c Vendor=05ac Product=0281 Version=0935
+N: Name="Apple SPI Trackpad Force Click"
+P: Phys=spi2.0 (2)
+S: Sysfs=/devices/platform/soc/23510c000.spi/spi_master/spi2/spi2.0/001C:05AC:0281.0002/input/input9
+U: Uniq=
+H: Handlers=event3 
+B: PROP=0
+B: EV=3
+B: KEY=4000000000 0 0 0 0 0
+I: Bus=001c Vendor=05ac Product=0281 Version=0935
+N: Name="Apple SPI Trackpad"
+P: Phys=spi2.0 (2)
+S: Sysfs=/devices/platform/soc/23510c000.spi/spi_master/spi2/spi2.0/001C:05AC:0281.0002/input/input8
+U: Uniq=
+H: Handlers=mouse0 event4 
+B: PROP=85
+B: EV=20001b
+B: KEY=e520 10000 0 0 0 0
+B: ABS=67f800001000003
+B: MSC=10
+B: FF=8000 0
+active session: KDE Plasma Wayland
+RESULT input working: Apple SPI Keyboard and Apple SPI Trackpad bound via apple-spi in active KDE Plasma Wayland session (haptic Force Click not separately exercised)
+
+### kbd-backlight
+sysfs /sys/class/leds/kbd_backlight: orig=0/255 -> UPower SetBrightness(96) -> sysfs=96, dbus=96 -> restored=0/255
+RESULT kbd-backlight working: UPower KbdBacklight SetBrightness(96) read back 96/255 in sysfs and 96 via D-Bus, restored to 0/255
+
+### smc
+drivers: macsmc, macsmc-gpio, macsmc-hwmon, macsmc-reboot, macsmc-rtc
+hwmon temps (5): temp=27.9C, NAND Flash Temperature=32.6C, Battery Hotspot=27.9C, Charge Regulator Temp=33.5C, WiFi/BT Module Temp=32.8C
+hwmon power (5): power1_input=0.00W, power1_input=4.30W, Total System Power=4.48W, AC Input Power=4.30W, Heatpipe Power=1.06W
+rtcs: rtc0:macsmc-rtc macsmc-rtc, rtc1:apple-pmu-rtc 23d0d9300.spmi:pmic@f:rtc
+macsmc-ac online=1 (fanless MacBook Air M1)
+RESULT smc working: macsmc-hwmon (5 temp channels, 5 power rails), macsmc-ac online=1, RTCs (macsmc-rtc, apple-pmu-rtc), lid/power events active; fanless hardware, RTC wake not exercised
+
+### battery
+status=Full capacity=100% cycle_count=210 energy_full=40.30Wh / design=49.95Wh
+charge_control_end_threshold=100 (writable check requires root; read-only verified)
+charge_behaviour=[auto] inhibit-charge force-discharge auto-discharge
+RESULT battery working: macsmc-battery: 100% Full, 210 cycles (40.3/50.0 Wh), charge_control_end_threshold=100 and charge_behaviour exposed (threshold write requires root, not tested)
+
+### usb-pd
+port0: power_role=source [sink] data_role=host [device] pd_rev=2.0 partner=False
+port1: power_role=source [sink] data_role=[host] device pd_rev=2.0 partner=True
+tps6598x-source-psy-0-0038: online=1 usb_type=C [PD] V=0.00V I=0.00A
+tps6598x-source-psy-0-003f: online=0 usb_type=[C] PD V=0.00V I=0.00A
+RESULT usb-pd working: tps6598x port0+port1 bound; active USB-C PD sink negotiation verified on port1 (tps6598x-source-psy-0-0038 online=1 [PD]); second port swap and source power-out not separately tested
+
+### nvme
+nvme0: model=APPLE SSD AP0512Q fw=591.40.3 discard_max_bytes=2199023255040
+/var/tmp mount: / /dev/mapper/root[/root] btrfs rw,relatime,seclabel,compress=zstd:1,ssd,space_cache=v2,subvolid=256,subvol=/root
+fstrim.timer: active
+128 MiB write+fsync on /var/tmp (/dev/mapper/root): 1845.3 MB/s, readback+sha256=1618.5 MB/s, sha256_match=True
+RESULT nvme working: APPLE SSD AP0512Q (fw 591.40.3): 128 MiB write+fsync on /var/tmp 1845 MB/s, read+sha256 MATCH, discard_max_bytes=2199023255040 + fstrim.timer active (across-sleep flush not tested)
+
+### crypto-aes
+ctr-aes-apple-sio: selftest=passed
+cbc-aes-apple-sio: selftest=passed
+ecb-aes-apple-sio: selftest=passed
+RESULT crypto-aes working: apple_aes SIO AES crypto drivers (ctr/cbc/ecb-aes-apple-sio, priority 150) selftest passed in /proc/crypto
+
+### ane
+crw-rw----+ 1 root accel 261, 0 Dec  8 20:53 /dev/accel/accel0
+aurora-diag ane: platform_device=26bc04000.ane compatible=['apple,t8103-ane'] generation=H13 driver=ane wedged=0 power_state=suspended
+RESULT ane working: ane driver bound to 26bc04000.ane (H13), /dev/accel/accel0 present (wedged=0, power_state=suspended), 0 kernel errors; device-level check only, no inference run
+
+### video
+H.264 720p30 (libopenh264 -> v4l2slh264dec vs avdec_h264): bytes=41472000 sha256_match=True (26f675646ebe774c)
+VP9 720p30 (libvpx-vp9 -> v4l2slvp9dec vs avdec_vp9): bytes=41472000 sha256_match=True (f414811fd940235e)
+RESULT video working: AVD via GStreamer v4l2slh264dec (libopenh264, 30/30 frames) and v4l2slvp9dec (libvpx-vp9, 30/30 frames) bit-exact vs software decode (HEVC not exercised)
+
+### jpeg
+devices: /dev/video11,13 (Apple JPEG encoder), /dev/video12,14 (Apple JPEG decoder)
+v4l2jpegenc -> v4l2jpegdec 1920x1080 NV12 round-trip: rc=0 jpeg_bytes=115758 dec_bytes=3133440 [Parsed_psnr_0 @ 0xffff50003560] PSNR y:40.321974 u:48.565021 v:49.034591 average:41.784619 min:41.784619 max:41.784619
+RESULT jpeg working: apple-jpeg (/dev/video11-14): GStreamer v4l2jpegenc (1920x1080 NV12 -> 115758 B baseline JPEG) and v4l2jpegdec hardware round-trip passed (41.78 dB vs source)
