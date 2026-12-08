@@ -17,3 +17,8 @@
 
 - Complements `GX-ROWS #264` (`J473` + `J616s`) for 4-family native `aarch64` coverage.
 - **Local trace archive:** `traces/audio/20261209-trb-speakerguardd370/` (`tainted: no`).
+
+### Direct M5 Pro (`K114s` / `AID49`) Confirmation
+| Machine | SoC | Kernel | `gate.json` `AID49` | `test_provision.py` | `test_upgrade.py` | `dmesg` Delta | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `K114s` (MacBook Pro 14" M5 Pro OLED, direct target) | `apple,t6050` | `7.3.0-f5f6446c0265-47515862135.1-aurora-edge` | present (`True`) | `178/178 OK` (`skipped=5`, 16.46 s) | `57/57 OK` (0.78 s) | `0` | **PASS** |
