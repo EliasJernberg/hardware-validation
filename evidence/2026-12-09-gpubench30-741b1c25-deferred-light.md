@@ -1,0 +1,3 @@
+# gpubench #30 native deferred lighting
+
+GX-ROWS tested exact `741b1c2500e3b73dde8cceb208abcfeac2907f5b` with a native aarch64 release build (binary SHA-256 prefix `65c2bb2b0922`) on J616s (G16S B1), J700 (G17P B1), and J473 (G14G B0). All eight deferred-light variants passed on each GPU with exact CRCs and zero new GPU faults. The matrix exercised the reported light counts, register pressure and queue depths on Borealis. It covers the matrix run on these devices. The separate feature-unavailable pipeline-statistics case is tracked in the App review. [Exact native receipt](https://github.com/aurora-silicon/gpubench/pull/30#issuecomment-7533797446) [App review](https://github.com/aurora-silicon/gpubench/pull/30#pullrequestreview-6244090469)
