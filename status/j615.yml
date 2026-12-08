@@ -178,12 +178,15 @@ features:
     note: EDGE cut c12081503-cd7b08ae
     state: working
   gpu-rt-mesh:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 + Borealis Mesa 26.3.0: gpubench-rt-vk rt.rays
-      455.5 Mray/s (843.8 Mray/s gpu), 0 GPU faults'
+    aura: dev-12e72d8212bb
+    by: MAC-J615
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-f45-testing.log
+    kernel: 669c36d9743b
+    note: 'PROMOTED DEFAULT 669c36d9743b + signed F45 Testing mesa-aurora 26.3.0-42
+      (git-73256d5c5e): Borealis exposes VK_EXT_mesh_shader + VK_KHR_acceleration_structure/ray_query/ray_tracing_pipeline
+      natively; mesh_wg_probe 70/70 PASS (peak=128), glmark2-wayland 9722, 0 GPU faults
+      (prior RT gpubench 455.5 Mray/s).'
     state: working
   hdcp:
     aura: dev-13ecd872706b
@@ -251,16 +254,15 @@ features:
     note: MagSafe detected (psy 1-08), unplug/replug tracked, powers the machine (Ryan)
     state: working
   mic-lid-disconnect:
-    by: FLEET-NOHANDS
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-mic-lid-353-fakelid.log
-    issue: https://github.com/aurora-silicon/speakerguardd/pull/353
-    kernel: f5f6446c0265
-    note: 'Lid closed (uinput SW_LID, no hands): Internal Mic Jack on->off->on; with
-      merged speakerguardd#353 (30876bef) the processed mic sgv2.mic.j615 leaves the
-      graph and the default source, and returns as default on open (capture -38.4/-38.2
-      dBFS peak before/after). Physical hardware cut not exercised. Installed 0.69
-      lacks #353 until the next signed publish (fedora-aurora#653).'
+    aura: dev-12e72d8212bb
+    by: MAC-J615
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-f45-testing.log
+    kernel: 669c36d9743b
+    note: 'PROMOTED DEFAULT 669c36d9743b + signed F45 Testing speakerguardd-v2 0.71
+      (c147e6f6b276, carries #353): uinput SW_LID=1 removes sgv2.mic.j615 from PipeWire
+      graph/default source, SW_LID=0 restores sgv2.mic.j615 as default source (0 failed
+      units, Enforcing).'
     state: working
   mics:
     aura: dev-13ecd872706b
