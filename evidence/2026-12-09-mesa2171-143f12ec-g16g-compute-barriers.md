@@ -1,0 +1,3 @@
+# Mesa #2171 native compute barrier verification
+
+GX-ROWS tested `143f12ec4104baaa1d50aaf04e2bb982cc05c18a` using Fedora 45 overlay run `48168287511` (SHA-256 prefix `00c7c0159605`). J713 (G16G B0, direct target) and J616s (G16S B1) ran Borealis. J473 (G14G B0) ran both Borealis and Gallium. All three used Linux `7.3.0-669c36d9743b-47910677095.1-aurora-edge`. Each driver ran normally and with forced spilling. All eight arms returned 4,096 of 4,096 exact results over 32 chained compute dispatches, with the overlay libraries verified in process maps and zero new GPU faults. [Native run receipt](https://github.com/aurora-silicon/mesa/pull/2171#issuecomment-7532567741)
