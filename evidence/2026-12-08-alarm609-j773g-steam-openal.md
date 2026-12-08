@@ -11,3 +11,10 @@ This is a before-and-after dependency check. The recipe adds the
 dependency and increments the package release.
 
 [Contributor's J773g hardware receipt](https://github.com/aurora-silicon/alarm-aurora/pull/609)
+
+GX-ROWS independently checked the same recipe on J473 (M2, native
+ARM64). The PKGBUILD passed the shell syntax check, and sourcing the
+recipe confirmed `openal` in the package dependencies. The run was
+read-only and covered recipe metadata.
+
+[Exact-head J473 verification](https://github.com/aurora-silicon/alarm-aurora/pull/609#issuecomment-7512823725)
