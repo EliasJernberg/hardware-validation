@@ -6,3 +6,5 @@ GPU-UNGATE tested Mesa `fb054da3b91f19d6b8173f83ffd5b6158d3d459c`, which has the
 - J700 (five active GPU cores) retained the batched compute path. The depth 1 result was 25.95 GB/s for both arms. Depth 4 and depth 8 medians changed by +1.56% and +3.21% within the observed run-to-run variation.
 
 Both arms passed the same 80 buffer-copy CTS cases on each board. J616s also had identical memory-requirement results (160 pass and 80 unsupported) and passed all 1,660 synchronization copy cases in both arms. No new scoped GPU errors, AVCs or failed units were reported. [PR and native results](https://github.com/aurora-silicon/mesa/pull/2169)
+
+A separate J773g (G16G B0, 10 active GPU cores) receipt reports an exact `d22bfbc9beae` Borealis overlay on `7.3.0-j773g-main+`. All eight buffer-to-buffer CTS cases passed. A queued 256 MiB copy probe returned bit-exact data with zero new kernel GPU or MMU faults. This covers G16G non-regression at the recorded commit. [J773g native receipt](https://github.com/aurora-silicon/mesa/pull/2169#issuecomment-7530286060)
