@@ -12,4 +12,6 @@
 
 Both trials reported zero oops or warnings. Both hosts returned to `7.3.0-669c36d9743b-47910677095.1-aurora-edge` and the lab's night settings were reapplied.
 
+The supplied rows establish display boot and restore on these two boards. The firmware version, brightness adjustments, flip completion and hotplug results needed for the 27.3-specific qualification are absent from the receipt.
+
 [Exact-head GX-ROWS receipt](https://github.com/aurora-silicon/linux/pull/4642#issuecomment-7522071462)
