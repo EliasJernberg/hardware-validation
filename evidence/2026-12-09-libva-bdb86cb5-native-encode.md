@@ -31,3 +31,9 @@ With the same isolated Fedora #701 artifact, J473 used Apple AVE for 4K H.264 Hi
 ## J473 Main 10 reconstruction parity
 
 Fedora #701 artifact `16204250362` and the signed FFmpeg stack encoded the sealed 1080p and 4K P010 fixtures at 4 Mbit/s with no B frames. Apple AVE handled both sessions. Software decoding reproduced all 12 frame hashes at each size from both the archived same-Mac macOS 27.2 VideoToolbox and Linux V4L2 reference outputs. Each candidate bitstream had one I frame and eleven P frames. No scoped faults were observed, and the installed driver and saved boot stayed unchanged. [Exact F45 RPM build](https://github.com/aurora-silicon/fedora-aurora/actions/runs/48098473323/job/147650081635)
+
+## J473 NV12 reconstruction comparison
+
+Using the exact Fedora #701 F45 artifact `16204250362` and published FFmpeg, J473 used Apple AVE to encode H.264 High and HEVC Main at 1080p and 4K. All 24 recovered NV12 input frame digests matched the original fixture digests. The four outputs each had one I frame, eleven P frames and zero B frames at the requested 4 Mbit/s.
+
+H.264 High matched 24/24 decoded frame hashes from the archived same-Mac macOS 27.2 VideoToolbox output. HEVC Main matched 3/24, with the first differing zero-based pictures at 1 (1080p) and 2 (4K). Both codecs matched all 48 earlier Linux V4L2 decoded frame hashes. This reproduces the HEVC Main parity difference through two Linux application interfaces. The scoped kernel fault count was zero and the saved boot and RPM database were unchanged. [Exact F45 RPM build](https://github.com/aurora-silicon/fedora-aurora/actions/runs/48098473323/job/147650081635)
