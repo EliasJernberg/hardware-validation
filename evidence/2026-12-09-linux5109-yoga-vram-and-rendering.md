@@ -1,0 +1,11 @@
+# Linux #5109 VRAM canary and rendering results on Yoga GTX 1080
+
+The Lenovo Yoga x86_64 USB4 host used a GTX 1080 GP104. The operator identified separate module builds for the exact-head canaries and the restored combined-module rendering run. These are observed test results. Tainted evidence: no.
+
+| Module | Workload | Result |
+| --- | --- | --- |
+| Earlier exact head `36a582812d86e9cebd02399b8942fb7ad3b7e068`, srcversion `BE33640DD8A647DDAD40C84` | 64 MiB Vulkan VRAM canary with CPU readback through a BAR1 mapping | **FAIL.** The initial run reported 8 of 16,777,216 words differed. Follow-up runs observed readback mismatches during idle parking. [Earlier-head result](https://github.com/aurora-silicon/linux/pull/5109#issuecomment-7525313223) |
+| Exact head `f56a4ec91aa9cd5a42c747a7d0b4ff9fb42cc063`, srcversion `00FDFC2D1CE0FF061CEBBD4` | System-memory staging, 40-second BAR1 readback, park after unmap, and three module reloads | **PASS within canary scope.** All 117,440,512 checked words matched. The 40-second BAR1 loop held 5001 MHz. Idle park resumed after unmap. The operator reported one idle interrupt per second and zero faults. [Exact-head canary](https://github.com/aurora-silicon/linux/pull/5109#issuecomment-7525690929) |
+| Restored combined module, srcversion `D4BFEA3871784BFD1DA2758` | Zink/NVK dEQP-GLES3 texture functions at an observed 5001 MHz on two userspace builds | **FAIL.** Both builds passed 337/609 and had the same 272 failures. An earlier 3337 MHz reference passed 601/609. Starting at 411 MHz and ramping under load reproduced the subset failures. |
+
+The rendering run used the restored combined module. The earlier 3337 MHz reference supplies historical context, and the same-module 3337 versus 5001 MHz comparison is open. The Linux #5109 merge remains on hold pending a rendering correctness row alongside the VRAM pattern test.
