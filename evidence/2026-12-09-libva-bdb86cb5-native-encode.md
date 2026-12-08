@@ -19,3 +19,7 @@ The hardware result applies to the shared source build. Each distribution's pack
 ## J413 High 10 decode peer
 
 J413 ran the unchanged `bdb86cb5` driver with the authenticated Fedora FFmpeg release on its saved Linux system. The candidate matched 12/12 reference frame hashes for H.264 High and 12/12 for High 10. The published driver matched 12/12 for High and emitted zero High 10 frames. The candidate reported hardware AVD decoding and zero scoped media kernel events. Saved boot and package state matched before and after. This is a shared-source decode test.
+
+## J473 replay of the exact Fedora 45 RPM
+
+J473 ran the driver from Fedora #701 artifact `16204250362` in isolation on its saved Linux `669c36d9743b` boot. H.264 High selected AVD NV12 and High 10 selected AVD P010. Each returned 12/12 frame hashes matching both software and the earlier source-build reference. The released r11-3 driver matched all 12 High frames and returned zero High 10 frames. The candidate produced zero scoped kernel faults, and the installed RPM database and saved boot stayed unchanged. [Code-owner receipt](https://github.com/aurora-silicon/fedora-aurora/pull/701#issuecomment-7528474427) · [Candidate build](https://github.com/aurora-silicon/fedora-aurora/actions/runs/48098473323/job/147650081635)
