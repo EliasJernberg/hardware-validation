@@ -1,0 +1,5 @@
+J316s (MacBook Pro 16" M1 Pro, T6000) speakers re-test 2026-12-09, saved default kernel f5f6446c0265, speakerguardd-v2 0.70 (30876bef), no reboot, on AC.
+- 40 fast wpctl volume steps: amp feed clean (6 lanes, 2 kHz high-pass residual at steady level).
+- Mute: hard cut in the amp feed at the mute mark on all lanes (0.12-0.29x peak). Fix: https://github.com/aurora-silicon/speakerguardd/pull/375
+- Grant/idle-release cycles: no acoustic transient (mic max = quiet baseline, -94 dBFS floor).
+- 10-core busy loop for 8 s under a 100+400 Hz tone: amp-feed and mic >1-2 kHz residual unchanged (rms 4.8e-4 / 3.4e-5 loaded vs after), PipeWire ERR 0: no crackle under CPU load on sgv2 (asahi-audio#31 was on the legacy stack).

@@ -1,0 +1,9 @@
+J713 (MacBook Air 13" M4, T8132) speakers re-test 2026-12-09, saved default kernel 669c36d9743b, speakerguardd-v2 0.69 (5144ca72), no reboot.
+Method: 100 Hz -20 dBFS tone into sgv2.voicing.j713 at volume 0.30; record the amp feed (RawSpeakers node, 12 lanes) and built-in mics;
+20 wpctl volume steps (33 ms apart) down then up, then wpctl set-mute 1 / 0. Grant-cycle row: 120 ms digital-zero streams 7 s apart.
+- Volume steps (60 over 3 runs): no discontinuity in the amp feed (2 kHz high-pass residual = steady-tone level); mic never above the steady level.
+- Mute: click. Amp-feed discontinuity 4.6-5.9x steady around mute/unmute (3 runs); mic +14..+18 dB over room floor 20-85 ms after mute in 4/5 runs.
+  Cause: the voicing plugin zero-fills its output at once when the volume control is 0 (PipeWire mute). Fix: https://github.com/aurora-silicon/speakerguardd/pull/375
+  (plugin bind-mounted A/B at 7f9515f8: 1.4-1.5x steady = no click). 
+- Protection grant/idle-release cycles: no acoustic transient (max = quiet baseline). One idle release was a lease expiry (supervisor late at the idle edge).
+Speakers keep working; the mute click is the open defect (PR above).

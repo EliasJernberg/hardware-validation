@@ -403,16 +403,12 @@ features:
       64 bytes (sme/sme2)'
     state: working
   speakers:
-    aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261205-speakers-lid.log
-    kernel: 1675a62307d2
-    note: speakerguardd-v2 0.69 (5144ca72) active on AppleJ713 (8 V/I sense switches,
-      crossover declared, 11900 mV FS); pink noise + 150-4000 Hz speech-band sweep
-      via sgv2.voicing.j713 at 50% vol -> protection granted, 0 trips (re-qualified
-      cleanly post-sleep); sgv2.mic.j713 +9.1 dB pink / +15.9 dB sweep (+5..+32 dB
-      across 160-4500 Hz)
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-speakers-volume-mute-pops.log
+    kernel: 669c36d9743b
+    note: 'speakerguardd-v2 0.69: volume steps clean; mute clicks (fix speakerguardd#375,
+      A/B proven); grant cycles silent'
     state: working
   stub-272:
     aura: 1.0.0b19
