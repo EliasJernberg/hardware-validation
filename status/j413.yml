@@ -260,12 +260,11 @@ features:
     state: working
   notch:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: apple,notch-height 0x40 (64 px), chosen asahi,show-notch present, eDP-1
-      2560x1664 (scale 2.0)
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/689#issuecomment-7506371003
+    kernel: 669c36d9743b
+    note: 'GNOME split top bar (fedora-aurora#689 ea2626cc5d07): shown+cropped+calendar
+      PASS'
     state: working
   nvme:
     aura: 1.0.0b19
