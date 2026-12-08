@@ -1,0 +1,62 @@
+# J516s (M3 Pro, Mac15,7, T6030) HDMI 2.1 + Hardware Validation Sweep (2026-12-08)
+
+## Hardware & Software Under Test
+- Board: MacBook Pro 16" M3 Pro (`J516s`, `T6030`, `Mac15,7`, macOS 27.2 stub `mBoot-20457.41.3`)
+- Aura: `aura@main` `35e5c4200a` (RAM-chainloaded via `minihw` proxy)
+- Kernel: `aurora-silicon/linux#5136` (`feat/t6030-hdmi-v27-2` exact head `cfbc380453d4f639bf5fbf7140ee2ca792e383f2`, `7.3.0-m3hv+`)
+- External Sink: Dell S2725QC (4K@120Hz HDMI 2.1 display with integrated stereo speakers) on built-in HDMI port (`2d2c00000.dcp`, `card1-HDMI-A-1`, ALSA `card 8` `plughw:8,0`)
+
+## 1. KUnit Verification (`boot_id=9fe071d3-da78-4d80-a0b2-c8bc902678f9`, `kunit.enable=1`)
+```
+# Subtest: apple-dcpavserv-identity
+# module: appledrm
+  # Subtest: dpavid_admission
+  ok 42 v2 ep 0x28: AppleDCPPS190 unit 0
+  ok 43 v2 ep 0x28: AppleDCPPS190 unit 1
+  ok 44 v2 ep 0x28: AppleDCPPS190 channel 0
+  ok 45 v2 ep 0x28: AppleDCPPS190 channel over u16
+  # dpavid_admission: pass:53 fail:0 skip:0 total:53
+```
+
+## 2. Live HDMI 2.1 Output, Audio, and 2x Consecutive Committed Deep Sleep (`boot_id=0bcb1b42-107c-40a3-8de9-08f836e71a49`, `kunit.enable=0`)
+- `/sys/power/mem_sleep`: `s2idle [deep]`
+- `/sys/class/drm/card1-HDMI-A-1/status`: `connected`
+- Firmware services announced on `2d2c00000.dcp`:
+  - `AFK[ep:28]: new service AppleDCPPS190 on channel 1`
+  - `AFK[ep:29]: new service DCPAVAudioInterface on channel 5`
+  - `AFK[ep:29]: new service DCPDPCECInterface on channel 1`
+  - `AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 17`
+  - `AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 19`
+
+### Pre-sleep
+- `modetest -M apple -s 86@84:3840x2160-120 -v`:
+  - `UnifiedPipeline::mode_set_gated: 3840x2160@120 Hz DSC=YES VRR=NO link: 1`
+  - Measured vblank: `120.76–123.48 Hz`
+- `aplay -D plughw:8,0 -f S16_LE -r 48000 -c 2 -d 1`: `PRE_SLEEP_AUDIO_OK`
+
+### Deep Sleep #1 (`rtcwake -m mem -s 8`)
+- `2d6c00000.dcp`: `TEST ext272 stop: status 0x30002d at the idle; ... power-off 0@8`
+- `2d2c00000.dcp`: `TEST ext272 stop: status 0x30002d at the idle; ... power-off 0@30`
+- `apple-sleep 3642d4000.sleep-controller: back from sleep, boot object resumes 0 -> 1`
+- `2d2c00000.dcp`: `TEST ext272: firmware restarted warm (after the sleep) A550-wake 0@1 cyc-settle 0@1 cyc-ch 0@6 cyc-idle 0@7 cyc-cpu 0@7 cyc-run 0@7 dart 0@7 disp-dart 0@7 power-off 0@7 cyc-pwr 0@20 cyc-dart 0@20 cyc-ddart 0@20 cyc-pmp 0@20 cyc-rtk 0@20 cyc-boot 0@21 A539 0@21 A534(1) 0@21 A115(1) 0@21 settle 0@21`
+- `2d6c00000.dcp`: `TEST ext272: firmware restarted warm (after the sleep) ... settle 0@24`
+- `AFK[ep:29]: DCPAVAudioInterface on channel 11 supersedes channel 5`
+- Automatic post-wake modeset (NO DPMS toggle): `dcp_poweron()` -> `3840x2160@120 Hz DSC=YES`, `freq: 120.73Hz`
+- `aplay -D plughw:8,0`: `POST_SLEEP1_AUDIO_OK`
+
+### Deep Sleep #2 (`rtcwake -m mem -s 8`)
+- `2d6c00000.dcp`: `TEST ext272 stop: status 0x2d at the idle; ... power-off 0@8`
+- `2d2c00000.dcp`: `TEST ext272 stop: status 0x2d at the idle; ... power-off 0@30`
+- `apple-sleep 3642d4000.sleep-controller: back from sleep, boot object resumes 1 -> 2`
+- `2d2c00000.dcp`: `TEST ext272: firmware restarted warm (after the sleep) ... settle 0@24`
+- `2d6c00000.dcp`: `TEST ext272: firmware restarted warm (after the sleep) ... settle 0@23`
+- Automatic post-wake modeset (NO DPMS toggle): `3840x2160@120 Hz DSC=YES`, `freq: 120.15Hz`
+- `aplay -D plughw:8,0`: `POST_SLEEP2_AUDIO_OK`
+- Post-test desktop: `plasmalogin` active, `systemctl --failed`: 0 units, `dmesg`: 0 `WARNING:`/`BUG:`/swallowed swaps.
+
+## 3. Additional Live Hardware-Validation Observations (J516s)
+- **HDCP (`hdcp`):** On live Dell S2725QC HDMI-A-1, setting `Content Protection=1` (`Desired`) kept `value: 1` without reaching `Enabled (2)`, and repeated modesets logged `AFK[ep:2b]: no reusable service slots` after channel 31 (`AppleDCPDPTXHDCP1Controller`/`HDCP2Controller` channels 17..31). Remains `partial`.
+- **HDMI-CEC (`hdmi-cec`, `linux#4117`):** Live Dell S2725QC HDMI confirms `AFK[ep:29]: new service DCPDPCECInterface on channel 1` announces, while classic `0x29` handler in `av.c` remains a no-op stub awaiting wire capture (`#4117`). Remains `broken`.
+- **On-screen privacy overlay (`capture-privacy-overlay`):** Feature is GNOME-scoped; `m3` runs Arch Linux ARM + KDE Plasma (`kwin-aurora`), GNOME Shell not installed. Remains `untested`.
+- **Secure boot chain (`secure-boot`):** Lab unit is unverified/unenrolled (`SecureBoot=0`, `SetupMode=1`, kernel lockdown `[none]`). Remains `untested`.
+- **Internal HDR (`hdr`, `linux#4171`):** Scoped to internal mini-LED XDR panel (tracked in `#4171`); remains `partial`.

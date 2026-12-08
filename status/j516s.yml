@@ -133,20 +133,29 @@ features:
     note: Internal eDP 3456x2234 + plasmalogin active + vkcube rc=0 pre and post 4
       committed deep + s2idle cycles
     state: working
-  ext-display:
-    aura: 1.0.0b20-g1e7eb3de
+  display-audio:
+    aura: 35e5c4200a
     by: DjDeveloperr
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-ext-display-cec-main.log
-    kernel: 1753b01adb3b
-    note: 'Pure linux@main (with #5038) + aura@main on 27.2 stub: aura hands off both
-      external DCPs (aurora,t6030-dispext=1), apple-dcp binds 2d2c00000.dcp (HDMI-A)
-      and 2d6c00000.dcp (USB-C/DP) alongside eDP-1, exposing card1-HDMI-A-1 + card1-DP-1..6
-      and ALSA card 8 (Apple HDMI) + card 9 (Apple USB-C DisplayPort); 2/2 committed
-      deep sleeps (boot object resumes 0->2, ext272 stop bit30 0xfff + warm restart)
-      pass with 0 runtime warnings/faults; no physical external monitor attached on
-      this lab unit yet.'
-    state: partial
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-hdmi-and-hv-sweep.log
+    kernel: cfbc380453d4
+    note: 'Verified live on linux#5136 (cfbc380453d4) + aura@main (35e5c4200a, 27.2
+      stub): ALSA card 8 (Apple HDMI, plughw:8,0, DCPAVAudioInterface ep 0x29 ch 5
+      -> ch 11) 48 kHz S16_LE stereo playback PASS pre-sleep and after 2/2 committed
+      deep sleeps (multichannel not tested on stereo Dell S2725QC sink).'
+    state: working
+  ext-display:
+    aura: 35e5c4200a
+    by: DjDeveloperr
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-hdmi-and-hv-sweep.log
+    kernel: cfbc380453d4
+    note: 'Verified live on linux#5136 (cfbc380453d4) + aura@main (35e5c4200a, 27.2
+      stub): built-in HDMI-A-1 (2d2c00000.dcp, AppleDCPPS190) drives Dell S2725QC
+      at 3840x2160@120 Hz DSC=YES + HDMI audio and recovers automatically across 2/2
+      committed deep sleeps (boot object resumes 0->2) without a DPMS toggle, 0 warnings/swallowed
+      swaps; 2d6c00000.dcp (USB-C/DP) also warm-restarts cleanly.'
+    state: working
   gpu:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
@@ -171,31 +180,52 @@ features:
       GPU faults.'
     state: working
   hdcp:
-    aura: 1.0.0b20-g1e7eb3de
+    aura: 35e5c4200a
     by: DjDeveloperr
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-ext-display-cec-main.log
-    kernel: 1753b01adb3b
-    note: 'Pure linux@main + aura@main: SEP HDCP transmitters on ch 7 (2d2c00000.dcp)
-      and ch 9 (2d6c00000.dcp), eps 0x27/0x2b started, Content Protection property
-      exposed on HDMI-A-1 + DP-1..6, apple_sep_hdcp 13/13 + apple-dcp-hdcp-tx 13/13
-      + apple-dcp-hdcp-glue 6/6 KUnit PASS, survives 2/2 committed deep sleeps; no
-      HDCP sink cabled yet.'
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-hdmi-and-hv-sweep.log
+    kernel: cfbc380453d4
+    note: 'Live Dell S2725QC HDMI-A-1 tested (linux#5136 cfbc380453d4 + aura@main
+      35e5c4200a): SEP HDCP transmitters on ch 7/9 + AppleDCPDPTXHDCP1/2Controller
+      announce on ep 0x2b and KUnit passes (apple_sep_hdcp 13/13, apple-dcp-hdcp-tx
+      13/13, glue 6/6), but setting Content Protection=1 (Desired) stayed Desired
+      without reaching Enabled (2) and repeated modesets hit AFK[ep:2b] no reusable
+      service slots after ch 31.'
     state: partial
   hdmi-cec:
-    aura: 1.0.0b20-g1e7eb3de
+    aura: 35e5c4200a
     by: DjDeveloperr
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-ext-display-cec-main.log
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-hdmi-and-hv-sweep.log
     issue: https://github.com/aurora-silicon/linux/issues/4117
-    kernel: 1753b01adb3b
-    note: 'Pure linux@main + aura@main: 2d2c00000.dcp (HDMI-A) now probes natively
-      and exposes card1-HDMI-A-1 (Apple HT108928 confirms M3 Pro supports built-in
-      HDMI-CEC), but /dev/cec0 is still absent because T6030 fw 27.2 uses classic
-      DPTX/AV layout (0x24/0x2a/0x29 with 0x2b HDCP-only) rather than compact 0x2b
-      dcpav-cec-interface-epic, and classic 0x29 DCPDPCECInterface is still a no-op
-      stub in av.c awaiting a physical HDMI-CEC sink wire capture (#4117).'
+    kernel: cfbc380453d4
+    note: 'Live Dell S2725QC HDMI-A-1 on linux#5136 + aura@main confirms AFK[ep:29]:
+      new service DCPDPCECInterface on channel 1 announces on 2d2c00000.dcp, but /dev/cec0
+      stays absent because classic 0x29 DCPDPCECInterface is still a no-op stub in
+      av.c awaiting a wire capture (#4117).'
     state: broken
+  hdmi-hfr:
+    aura: 35e5c4200a
+    by: DjDeveloperr
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-hdmi-and-hv-sweep.log
+    kernel: cfbc380453d4
+    note: Verified 3840x2160@120 Hz DSC=YES live on Dell S2725QC over built-in HDMI
+      2.1 (linux#5136 cfbc380453d4 + aura@main 35e5c4200a), locked at 120 Hz pre-
+      and post-2x deep sleeps; 8K@60 / 4K@240 (48 Gbps) and HDMI VRR not yet exercised
+      on a 48 Gbps sink.
+    state: partial
+  hdmi-out:
+    aura: 35e5c4200a
+    by: DjDeveloperr
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-hdmi-and-hv-sweep.log
+    kernel: cfbc380453d4
+    note: 'Verified live on linux#5136 (cfbc380453d4) + aura@main (35e5c4200a, 27.2
+      stub): HDMI-A-1 (2d2c00000.dcp, AppleDCPPS190 ep 0x28 ch 1) modesets 2560x1440@119
+      Hz and 3840x2160@120 Hz DSC=YES (120.76-123.48 Hz pre-sleep, 120.73 / 120.15
+      Hz post-2x committed deep sleeps, automatic repower without DPMS toggle).'
+    state: working
   hdr:
     aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
