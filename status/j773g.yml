@@ -118,15 +118,14 @@ features:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-hv-sweep.log
-    issue: https://github.com/aurora-silicon/linux/pull/5117
-    kernel: 3c1d69075ca9+5116+5117
-    note: 'NVIDIA RTX 5070 (0001:03:00.0, nvidia-open 620.85.02) over TREBLEET TBT5
-      dock: Vulkan 1.4.357 (16 MiB DMA 3207.6 MB/s + vkCmdFillBuffer 0 mismatches)
-      + EGL/OpenGL 4.6.0 exact pixel readback + live 3840x2160 on card2-HDMI-A-2,
-      0 Xid/DART faults on 27.2 stub; default-kernel re-row owed once #5116/#5117
-      merge'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-feebf517-egpu-usb4.log
+    kernel: feebf517706c
+    note: 'unmodified linux@main feebf517706c: NVIDIA RTX 5070 (0001:03:00.0, 16K-patched
+      nvidia-open 620.85.02, Gen4 x4) over TREBLEET TBT5 dock cold-boots cleanly alongside
+      Apple M4 G16G B0: Vulkan 1.4.357 (256 MiB DMA 3201.6 MB/s + 16 MiB vkCmdFillBuffer
+      0 mismatches) + EGL/OpenGL 4.6.0 exact pixel readback + live 3840x2160 on card2-HDMI-A-2,
+      0 Xid/AER/DART faults'
+    state: working
   ethernet:
     aura: 1.0.0b19
     by: DjDeveloperr
@@ -303,14 +302,15 @@ features:
       backed by SEP ref-key'
     state: working
   smc:
-    aura: 1.0.0b19
+    aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: 'macsmc_hwmon 22 inputs (Total System Power, AC Input Power, die temps,
-      Fan 999 RPM), apple_pmp 6 inputs, apple_pmp_power 4 inputs, SMC power/lid input,
-      apple-pmu-rtc rtc1 wakealarm (desktop: no battery/lid)'
+    date: '2026-12-08'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-feebf517-egpu-usb4.log
+    kernel: feebf517706c
+    note: 'linux@main feebf517706c (incl. #5113): macsmc_hwmon 229 inputs (28 current
+      rails, 29 voltage rails, 36 power rails, 135 temp sensors, Fan 1000 RPM), apple_pmp
+      6 inputs, apple_pmp_power 4 inputs, SMC power/lid input, apple-pmu-rtc rtc1
+      wakealarm (desktop: no battery/lid)'
     state: working
   sme:
     aura: 1.0.0b19
@@ -345,13 +345,11 @@ features:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-hv-sweep.log
-    issue: https://github.com/aurora-silicon/linux/pull/5117
-    kernel: 3c1d69075ca9+5116+5117
-    note: 'eGPU passthrough display live at 3840x2160 (card2-HDMI-A-2, Odyssey G81SF)
-      through TREBLEET TBT5 dock alongside card1-DP-3 3840x2160 on 27.2 stub; native
-      DCP DP-IN tunnel through a plain TB dock and default-kernel re-row once #5116/#5117
-      merge still owed'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-feebf517-egpu-usb4.log
+    kernel: feebf517706c
+    note: 'unmodified linux@main feebf517706c: eGPU passthrough display live at 3840x2160
+      (card2-HDMI-A-2) through TREBLEET TBT5 dock concurrently with card1-DP-3 3840x2160
+      on 27.2 stub; native DCP DP-IN tunnel through a plain TB dock still owed'
     state: partial
   usb:
     aura: 1.0.0b19-g06c581d1
@@ -378,14 +376,13 @@ features:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-hv-sweep.log
-    issue: https://github.com/aurora-silicon/linux/pull/5117
-    kernel: 3c1d69075ca9+5116+5117
-    note: 'TREBLEET TBT5 dock authorized at 40 Gb/s (USB4, policy=iommu) on 1-0c:
-      0001:00:00.0 (106b:1017) -> JHL9480 -> RTX 5070 (10de:2f04, 64-bit BARs, MSI-X
-      x9), 16 MiB Host->VRAM->Host DMA 3207.6 MB/s 0 mismatches, 0 AER/DART faults
-      on 27.2 stub; default-kernel re-row owed once #5116/#5117 merge'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-feebf517-egpu-usb4.log
+    kernel: feebf517706c
+    note: 'unmodified linux@main feebf517706c: TREBLEET TBT5 dock authorized at 40
+      Gb/s (USB4, policy=iommu): 0001:00:00.0 (106b:1017) -> JHL9480 -> RTX 5070 (10de:2f04,
+      Gen4 x4, 64-bit BARs, MSI-X x9, IOMMU group 29 DMA), 256 MiB Host->VRAM->Host
+      DMA 3201.6 MB/s 0 mismatches, 0 AER/DART faults on 27.2 stub'
+    state: working
   video:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
