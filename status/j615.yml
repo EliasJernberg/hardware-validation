@@ -441,16 +441,16 @@ features:
       Device/0 in 1.0 s, open restores Device/1 in 1.0 s'
     state: working
   usb:
-    aura: 1.0.0b19
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261206-default-f5f6446c-reverify.log
-    issue: https://github.com/aurora-silicon/linux/issues/4416
-    kernel: f5f6446c0265
-    note: 'DEFAULT f5f6446c (has #4311): dwc3 DEVICE mode works (NCM gadget on 702280000.usb
-      at 480M; USB4 tbnet 8.59/7.48 Gb/s). Host mode vs tethered M1 Pro gadget (702280000.usb)
-      enumerates 1d6b:0104 at 480M then hits SET_CONFIGURATION -110 as peer logs dwc3
-      wait-for-SETUP timeout (linux#4416 comment 7487135905; USB2 L1 LPM bug owned
-      by TB-USB4-ALL).'
+    aura: dev-12e72d8212bb
+    by: MAC-J615
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-usb-device.log
+    kernel: 669c36d9743b
+    note: 'PROMOTED DEFAULT 669c36d9743b (carries #4311 + #5035): dwc3 DEVICE mode
+      PASS zero-workaround (b02280000.usb NCM gadget -> neo-dev host 480M, USB2_HW_LPM=n/a,
+      bidirectional ICMP + 256 KiB TCP SHA-256 MATCH; USB4 tbnet 8.59/7.48 Gb/s).
+      Host mode awaits M1 Pro peer promotion to a #5035 kernel or a physical USB-C
+      peripheral (MORNING.md).'
     state: partial
   usb-pd:
     aura: 1.0.0b19
