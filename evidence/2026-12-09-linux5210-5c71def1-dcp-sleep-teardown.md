@@ -1,0 +1,3 @@
+# Linux #5210 DCP display teardown and sleep
+
+Contributors tested exact `5c71def1afbe572d8ae557dc41035f4d516cbec9` with 27.2 DCP firmware on two native machines. J773g (T8132) kept its external 4K display working after two deep sleeps and one s2idle, with no DCP teardown errors or timeouts. J516s (T6030) passed all three display power cycles, three s2idle cycles, and eight Vulkan smoke cases with no DCP errors or RTKit crashes. The rows describe the exact tested kernel build before landing. [J773g receipt](https://github.com/aurora-silicon/linux/pull/5210#issuecomment-7532441901) [J516s receipt](https://github.com/aurora-silicon/linux/pull/5210#issuecomment-7532627102)
