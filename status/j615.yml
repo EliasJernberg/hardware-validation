@@ -73,10 +73,11 @@ features:
     aura: dev-12e72d8212bb
     by: RyanTheTide
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7518686937
+    evidence: https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7519009696
     kernel: e6831c7639db4af420bb847a0925330b9ec2ce1c
-    note: Connected-panel default admission, 20/20 nonempty V4L2 buffers. DCP presented
-      172.548 ms before first completion. Saved Aurora restored.
+    note: Exact default and nomodeset trials delivered 20/20 V4L2 buffers each. Default
+      DCP presentation preceded first completion by 172.548 ms. Nomodeset ran with
+      the DCP unbound and the privacy test setting absent. Saved Aurora restored.
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
