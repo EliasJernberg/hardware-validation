@@ -78,13 +78,13 @@ features:
       20-frame NV12 capture PASS (raw deleted), 0 ISP/DART faults'
     state: working
   capture-privacy-overlay:
-    aura: 1.0.0b19
-    by: RyanTheTide
+    aura: dev-12e72d8212bb
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7485980603
-    kernel: f5f6446c0265
-    note: Fedora 45 a1f4ae577b05 installed; built-in panel scanout PASS all eight
-      capture states using reserved-band bar
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811
+    kernel: 669c36d9743b
+    note: Exact Fedora 45 aurora9 at 1760129b6dce passed shown fullscreen at 2560×1664
+      across all eight camera/HQAI/raw combinations. Original RPMs and saved boot
+      verified after restore.
     state: working
   cpu-info:
     aura: 1.0.0b19
