@@ -1,0 +1,3 @@
+# Mesa #2178 native bufferless push descriptor checks
+
+GX-ROWS tested exact `494da2d6d23e8e85fc18571b4dd007075b069306` using Fedora 45 overlay run `48171580311` (SHA-256 prefix `78c2cc6528a9`). J700 (G17P B1) and J713 (G16G B0) ran Borealis Vulkan 1.4 on Linux `7.3.0-669c36d9743b-47910677095.1-aurora-edge` in normal and forced-spill modes. All four arms advertised bufferless push descriptors, exposed both descriptor-buffer and push-descriptor extensions, and returned 512 of 512 exact compute results. The overlay loaded in each process and no new GPU faults were seen. [Native receipt](https://github.com/aurora-silicon/mesa/pull/2178#issuecomment-7532940366)
