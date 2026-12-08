@@ -12,7 +12,7 @@ fixtures on J713. The J616s receipt covers live GTK click-through.
 
 [J713 native test receipt](https://github.com/aurora-silicon/aurora-diag/pull/36#issuecomment-7514794409)
 
-[J616s live GTK receipt](https://github.com/aurora-silicon/aurora-diag/pull/36#issuecomment-7514710118)
+[J616s live GTK receipt](https://github.com/aurora-silicon/aurora-diag/pull/36#issuecomment-7514644629)
 
 The later review confirmed that a failed background lookup can leave
 live capture controls unable to retry. The native fixtures above
