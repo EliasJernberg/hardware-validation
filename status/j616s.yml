@@ -81,13 +81,14 @@ features:
       direct V4L2 notifications over 90 discarded frames. Saved EDGE restored.'
     state: working
   capture-privacy-overlay:
-    aura: dev-13ecd872706b
+    aura: dev-12e72d8212bb
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7496936937
-    kernel: 4be7398fc7bf0affb8fbdedde57630bde4c4ff89
-    note: Fedora 45 aurora6. All eight capture states passed in shown and cropped
-      fullscreen with the local 368×63 aperture DTB. Saved boot restored. Optical
-      fit unmeasured.
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811
+    kernel: 669c36d9743b
+    note: Exact Fedora 45 aurora9 at 1760129b6dce passed all eight shown fullscreen
+      capture states at 3456×2234. Verified original RPMs, saved boot and Wayland
+      day mode after restore. Linked receipt also records the separate 6def34fe kernel
+      LP first-read and panel-off proof.
     state: working
   center-stage:
     by: CAMLED-ALL
