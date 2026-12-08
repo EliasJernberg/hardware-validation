@@ -31,3 +31,17 @@ B1 used the same kernel with the J713 ISP route removed. It held a stable single
 | CPU idle entries | 411.710/s | −30.952/s |
 
 The two power readings moved in opposite directions. The repeated B2 and A2 arms are needed for the comparison.
+
+## Completed B2 arm
+
+B2 ran on the same route-removed boot as B1 with the same single USB-C PD source. The operator collected 1,800.02 seconds with eDP off and unchanged suspend count.
+
+| Measurement | B2 time-weighted result | Change from A1 |
+| --- | ---: | ---: |
+| PSTR | 1,782.64 mW | +55.12 mW |
+| PDTR | 1,781.73 mW | +22.98 mW |
+| Power-management wakeups | 0.000/s | 0.000/s |
+| Interrupts | 468.175/s | −28.064/s |
+| CPU idle entries | 413.954/s | −28.707/s |
+
+After B2, the operator verified the saved kernel, Stage 2 hash, empty next boot entry, enforcing SELinux and zero failed units. The final A2 stock-route arm is pending.
