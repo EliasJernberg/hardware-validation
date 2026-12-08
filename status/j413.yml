@@ -123,15 +123,16 @@ features:
       cbc/ctr-aes-ce, decrypt OK'
     state: working
   deep-sleep:
-    aura: 1.0.0b20
-    by: satchlj
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/linux/pull/5052#issuecomment-7499625075
-    kernel: '912023414133'
-    note: 'linux#5052 head 91202341 (merged as 3c88254b): 30/30 deep RTC sleeps (rtcwake
-      -m mem -s 15) with Wi-Fi associated and WoWLAN magic-packet armed, 0 resets,
-      Wi-Fi back within 1 s, 0 failed units; macOS 27.2.1 stub'
-    state: working
+    aura: 1.0.0b19
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/issues/5215#issuecomment-7534232388
+    issue: https://github.com/aurora-silicon/linux/issues/5215
+    kernel: 669c36d9743b
+    note: 'Deep sleep (s2r, default mem_sleep) works and wakes on the PMU RTC, but
+      resets rarely: 159 plain deep RTC sleeps OK then a reset at 160 on saved 669c36d9
+      (PMU boot-error-stage 0x52 = early resume, before apple_sleep_report), ~2 in
+      ~180 plain sleeps today; 0 in 275 WoWLAN-relayed deep sleeps. linux#5215.'
+    state: partial
   display:
     date: '2026-12-09'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-edge-c12090520-d781b827.log
