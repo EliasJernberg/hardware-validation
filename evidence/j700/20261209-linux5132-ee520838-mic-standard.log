@@ -1,0 +1,346 @@
+3 out of 25 hunks FAILED -- saving rejects to file /tmp/tmp.PKtIhJkw3x/rej
+99-asahi.conf
+apply.sh
+diag
+files
+heads.txt
+lab session already active
+panel: On
+{
+ "result": "fail",
+ "rows": [
+  {
+   "state": "PASS",
+   "item": "one microphone card",
+   "detail": "AppleJ700Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card id AppleJ700Mic",
+   "detail": "AppleJ700Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card driver aop_audio",
+   "detail": "aop_audio"
+  },
+  {
+   "state": "PASS",
+   "item": "card name \"MacBook Neo Microphones\"",
+   "detail": "short 'MacBook Neo Microphones', long 'MacBook Neo Microphones'"
+  },
+  {
+   "state": "PASS",
+   "item": "device 0 = hpai 'HQAI (High Quality Array Interface)'",
+   "detail": "('hpai', 'HQAI (High Quality Array Interface)')"
+  },
+  {
+   "state": "PASS",
+   "item": "device 1 = lpai 'LPMic (Low-Power Microphone)'",
+   "detail": "('lpai', 'LPMic (Low-Power Microphone)')"
+  },
+  {
+   "state": "PASS",
+   "item": "no other capture PCMs",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "component hqai:<n>ch@<rate>",
+   "detail": "hqai:2ch@48000 lpmic:2ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "component lpmic:<n>ch@<rate>",
+   "detail": "hqai:2ch@48000 lpmic:2ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "lpai captures with the panel on (orange)",
+   "detail": "captured"
+  },
+  {
+   "state": "FAIL",
+   "item": "source sgv2.mic.j700 \"MacBook Neo Microphone\"",
+   "detail": "missing"
+  },
+  {
+   "state": "FAIL",
+   "item": "no other source on the microphone card",
+   "detail": "alsa_input.platform-audio.2.auto.stereo-fallback"
+  },
+  {
+   "state": "PASS",
+   "item": "no board code in the Mac's device names",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no PipeWire node on the low-power microphone",
+   "detail": "none"
+  },
+  {
+   "state": "FAIL",
+   "item": "default input is sgv2.mic.j700",
+   "detail": "default alsa_input.platform-audio.2.auto.stereo-fallback"
+  }
+ ]
+}
+{
+ "result": "fail",
+ "rows": [
+  {
+   "state": "PASS",
+   "item": "one microphone card",
+   "detail": "AppleJ700Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card id AppleJ700Mic",
+   "detail": "AppleJ700Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card driver aop_audio",
+   "detail": "aop_audio"
+  },
+  {
+   "state": "PASS",
+   "item": "card name \"MacBook Neo Microphones\"",
+   "detail": "short 'MacBook Neo Microphones', long 'MacBook Neo Microphones'"
+  },
+  {
+   "state": "PASS",
+   "item": "device 0 = hpai 'HQAI (High Quality Array Interface)'",
+   "detail": "('hpai', 'HQAI (High Quality Array Interface)')"
+  },
+  {
+   "state": "PASS",
+   "item": "device 1 = lpai 'LPMic (Low-Power Microphone)'",
+   "detail": "('lpai', 'LPMic (Low-Power Microphone)')"
+  },
+  {
+   "state": "PASS",
+   "item": "no other capture PCMs",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "component hqai:<n>ch@<rate>",
+   "detail": "hqai:2ch@48000 lpmic:2ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "component lpmic:<n>ch@<rate>",
+   "detail": "hqai:2ch@48000 lpmic:2ch@16000"
+  },
+  {
+   "state": "FAIL",
+   "item": "source sgv2.mic.j700 \"MacBook Neo Microphone\"",
+   "detail": "missing"
+  },
+  {
+   "state": "FAIL",
+   "item": "no other source on the microphone card",
+   "detail": "alsa_input.platform-audio.2.auto.stereo-fallback"
+  },
+  {
+   "state": "PASS",
+   "item": "no board code in the Mac's device names",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no PipeWire node on the low-power microphone",
+   "detail": "none"
+  },
+  {
+   "state": "FAIL",
+   "item": "default input is sgv2.mic.j700",
+   "detail": "default alsa_input.platform-audio.2.auto.stereo-fallback"
+  }
+ ]
+}
+seat user: user
+panel: On
+speakerguardd-provision: microphone: compiling for j700 from macOS 25G83 (forced)
+speakerguardd-provision: microphone: wrote /var/lib/speakerguardd/mic.bin.new (39404 bytes): 2 microphones, 48000 Hz, latency 1439 frames
+speakerguardd-provision: microphone: provisioned j700: blob 58adb68f4872 (compiled), card AppleJ700Mic, seat user user; the built-in microphone source is speakerguardd's at the next session start
+UNIT                             LOAD   ACTIVE SUB     DESCRIPTION
+pipewire-pulse.service           loaded active running PipeWire PulseAudio
+pipewire.service                 loaded active running PipeWire Multimedia Service
+speakerguardd-v2-session.service loaded active running Speaker protection session helper (speakerguardd v2)
+wireplumber.service              loaded active running Multimedia Service Session Manager
+pipewire-pulse.socket            loaded active running PipeWire PulseAudio
+pipewire.socket                  loaded active running PipeWire Multimedia System Sockets
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+panel: On
+{
+ "result": "pass",
+ "rows": [
+  {
+   "state": "PASS",
+   "item": "one microphone card",
+   "detail": "AppleJ700Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card id AppleJ700Mic",
+   "detail": "AppleJ700Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card driver aop_audio",
+   "detail": "aop_audio"
+  },
+  {
+   "state": "PASS",
+   "item": "card name \"MacBook Neo Microphones\"",
+   "detail": "short 'MacBook Neo Microphones', long 'MacBook Neo Microphones'"
+  },
+  {
+   "state": "PASS",
+   "item": "device 0 = hpai 'HQAI (High Quality Array Interface)'",
+   "detail": "('hpai', 'HQAI (High Quality Array Interface)')"
+  },
+  {
+   "state": "PASS",
+   "item": "device 1 = lpai 'LPMic (Low-Power Microphone)'",
+   "detail": "('lpai', 'LPMic (Low-Power Microphone)')"
+  },
+  {
+   "state": "PASS",
+   "item": "no other capture PCMs",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "component hqai:<n>ch@<rate>",
+   "detail": "hqai:2ch@48000 lpmic:2ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "component lpmic:<n>ch@<rate>",
+   "detail": "hqai:2ch@48000 lpmic:2ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "lpai captures with the panel on (orange)",
+   "detail": "captured"
+  },
+  {
+   "state": "PASS",
+   "item": "source sgv2.mic.j700 \"MacBook Neo Microphone\"",
+   "detail": "'MacBook Neo Microphone'"
+  },
+  {
+   "state": "PASS",
+   "item": "no other source on the microphone card",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no board code in the Mac's device names",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no PipeWire node on the low-power microphone",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "default input is sgv2.mic.j700",
+   "detail": "default sgv2.mic.j700"
+  }
+ ]
+}
+{
+ "result": "pass",
+ "rows": [
+  {
+   "state": "PASS",
+   "item": "one microphone card",
+   "detail": "AppleJ700Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card id AppleJ700Mic",
+   "detail": "AppleJ700Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card driver aop_audio",
+   "detail": "aop_audio"
+  },
+  {
+   "state": "PASS",
+   "item": "card name \"MacBook Neo Microphones\"",
+   "detail": "short 'MacBook Neo Microphones', long 'MacBook Neo Microphones'"
+  },
+  {
+   "state": "PASS",
+   "item": "device 0 = hpai 'HQAI (High Quality Array Interface)'",
+   "detail": "('hpai', 'HQAI (High Quality Array Interface)')"
+  },
+  {
+   "state": "PASS",
+   "item": "device 1 = lpai 'LPMic (Low-Power Microphone)'",
+   "detail": "('lpai', 'LPMic (Low-Power Microphone)')"
+  },
+  {
+   "state": "PASS",
+   "item": "no other capture PCMs",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "component hqai:<n>ch@<rate>",
+   "detail": "hqai:2ch@48000 lpmic:2ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "component lpmic:<n>ch@<rate>",
+   "detail": "hqai:2ch@48000 lpmic:2ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "source sgv2.mic.j700 \"MacBook Neo Microphone\"",
+   "detail": "'MacBook Neo Microphone'"
+  },
+  {
+   "state": "PASS",
+   "item": "no other source on the microphone card",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no board code in the Mac's device names",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no PipeWire node on the low-power microphone",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "default input is sgv2.mic.j700",
+   "detail": "default sgv2.mic.j700"
+  }
+ ]
+}
+panel: On
+PASS  lpai captures with the panel on (orange)  (captured)
+mic-standard: PASS
+panel: Off
+PASS  lpai refused with the panel off (EPERM)  (refused)
+mic-standard: PASS
+panel: On
+after-refusal:
+PASS  lpai captures with the panel on (orange)  (captured)
+mic-standard: PASS
