@@ -134,15 +134,19 @@ features:
       committed deep + s2idle cycles
     state: working
   ext-display:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b20-g1e7eb3de
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    issue: https://github.com/aurora-silicon/aura/pull/636
-    kernel: cff875630c61+4056+4057
-    note: 'eDP-1 is the only connector: both external DCPs left disabled, the loader
-      did not hand them over; no monitor attached'
-    state: broken
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-ext-display-cec-main.log
+    kernel: 1753b01adb3b
+    note: 'Pure linux@main (with #5038) + aura@main on 27.2 stub: aura hands off both
+      external DCPs (aurora,t6030-dispext=1), apple-dcp binds 2d2c00000.dcp (HDMI-A)
+      and 2d6c00000.dcp (USB-C/DP) alongside eDP-1, exposing card1-HDMI-A-1 + card1-DP-1..6
+      and ALSA card 8 (Apple HDMI) + card 9 (Apple USB-C DisplayPort); 2/2 committed
+      deep sleeps (boot object resumes 0->2, ext272 stop bit30 0xfff + warm restart)
+      pass with 0 runtime warnings/faults; no physical external monitor attached on
+      this lab unit yet.'
+    state: partial
   gpu:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
@@ -166,14 +170,31 @@ features:
       PASS (misc 114/114, sync 81/81, query 24680/24680, smoke 61/67), 0 Failed, 0
       GPU faults.'
     state: working
-  hdmi-cec:
-    aura: 1.0.0b17-g683a128b
+  hdcp:
+    aura: 1.0.0b20-g1e7eb3de
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-ext-display-cec-main.log
+    kernel: 1753b01adb3b
+    note: 'Pure linux@main + aura@main: SEP HDCP transmitters on ch 7 (2d2c00000.dcp)
+      and ch 9 (2d6c00000.dcp), eps 0x27/0x2b started, Content Protection property
+      exposed on HDMI-A-1 + DP-1..6, apple_sep_hdcp 13/13 + apple-dcp-hdcp-tx 13/13
+      + apple-dcp-hdcp-glue 6/6 KUnit PASS, survives 2/2 committed deep sleeps; no
+      HDCP sink cabled yet.'
+    state: partial
+  hdmi-cec:
+    aura: 1.0.0b20-g1e7eb3de
+    by: DjDeveloperr
+    date: '2026-12-07'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-ext-display-cec-main.log
     issue: https://github.com/aurora-silicon/linux/issues/4117
-    kernel: cff875630c61+4056+4057
-    note: no /dev/cec0 (external display path is off)
+    kernel: 1753b01adb3b
+    note: 'Pure linux@main + aura@main: 2d2c00000.dcp (HDMI-A) now probes natively
+      and exposes card1-HDMI-A-1 (Apple HT108928 confirms M3 Pro supports built-in
+      HDMI-CEC), but /dev/cec0 is still absent because T6030 fw 27.2 uses classic
+      DPTX/AV layout (0x24/0x2a/0x29 with 0x2b HDCP-only) rather than compact 0x2b
+      dcpav-cec-interface-epic, and classic 0x29 DCPDPCECInterface is still a no-op
+      stub in av.c awaiting a physical HDMI-CEC sink wire capture (#4117).'
     state: broken
   hdr:
     aura: 1.0.0b19-40-g2cf23900
@@ -503,8 +524,8 @@ features:
       wakes + 1/1 20 s control on pure linux@main + aura@main: brcmf_pcie_pm_enter_D3
       arms firmware sleep, unicast UDP:9 magic packet wakes sub-second (32-34 s before
       60 s rtc0 fallback) via SMC.OutboxNotEmpty / MBSW wifibt with firmware kept
-      and hot resume (0x471800 -> 0x471800), GPU restarts in 4.7-4.9 ms; s2idle
-      WoWLAN also passed 2/2.'
+      and hot resume (0x471800 -> 0x471800), GPU restarts in 4.7-4.9 ms; s2idle WoWLAN
+      also passed 2/2.'
     state: working
   wifi:
     aura: 1.0.0b19-36-g9fecef9d
