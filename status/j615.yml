@@ -1,11 +1,12 @@
 # Status for j615. Edit with tools/hv set; history: git log -p status/j615.yml
 features:
   ane:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
-    kernel: 84734bd09c79
-    note: 'PROMOTED DEFAULT 84734bd09c79: /dev/accel/accel0 up cleanly, 0 errors.'
+    aura: dev-12e72d8212bb
+    by: MAC-J615
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-reverify.log
+    kernel: 669c36d9743b
+    note: 'PROMOTED DEFAULT 669c36d9743b: /dev/accel/accel0 up cleanly, 0 errors.'
     state: working
   av1:
     aura: dev-13ecd872706b
@@ -121,13 +122,14 @@ features:
       to the CPU path, round trip MATCH (engine ~9-18 MB/s; CPU driver keeps priority)'
     state: working
   deep-sleep:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
-    kernel: 84734bd09c79
-    note: 'PROMOTED DEFAULT 84734bd09c79: rtc1 deep sleep PASS (boot object resumes
-      0->1, NUB.SPMI0.SW3, 6 coprocessors stopped, 156/224 AP pins restored, 0 failed
-      units, 0 Oops).'
+    aura: dev-12e72d8212bb
+    by: MAC-J615
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-reverify.log
+    kernel: 669c36d9743b
+    note: 'PROMOTED DEFAULT 669c36d9743b: 3/3 rtc1/WoWLAN deep sleep cycles PASS (boot
+      object resumes 0->3, 6 coprocessors stopped, 156/224 AP pins restored, Enforcing,
+      0 failed, 0 Oops).'
     state: working
   display:
     date: '2026-12-08'
@@ -268,12 +270,12 @@ features:
       (151552 samples, WAV deleted); CS42L84 DCID debugfs active (#4929)'
     state: working
   nfc:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
-    kernel: 84734bd09c79
-    note: 'PROMOTED DEFAULT 84734bd09c79: apple-stockholm 4-09 NCI 1.0 (mfr 0x04,
-      fw 41010160, 0 RF interfaces, parked off, 0 errors).'
+    aura: dev-12e72d8212bb
+    by: MAC-J615
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-reverify.log
+    kernel: 669c36d9743b
+    note: 'PROMOTED DEFAULT 669c36d9743b: apple-stockholm 4-09 bound cleanly, 0 errors.'
     state: working
   notch:
     aura: 1.0.0b19
@@ -284,20 +286,21 @@ features:
       PASS'
     state: working
   nvme:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
-    kernel: 84734bd09c79
-    note: 'PROMOTED DEFAULT 84734bd09c79: flush_interval=0, btrfs device stats 0/0/0/0/0
-      errs across promote + deep sleep.'
+    aura: dev-12e72d8212bb
+    by: MAC-J615
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-reverify.log
+    kernel: 669c36d9743b
+    note: 'PROMOTED DEFAULT 669c36d9743b: flush_interval=0, btrfs device stats 0/0/0/0/0
+      errs across promote + 3x deep sleep.'
     state: working
   nvram:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
-    kernel: 84734bd09c79
-    note: 'PROMOTED DEFAULT 84734bd09c79: writable DT (no read-only property), asahi-nvram
-      list clean.'
+    aura: dev-12e72d8212bb
+    by: MAC-J615
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-reverify.log
+    kernel: 669c36d9743b
+    note: 'PROMOTED DEFAULT 669c36d9743b: writable DT (no read-only property).'
     state: working
   perf-pmu:
     aura: 1.0.0b19
@@ -309,13 +312,13 @@ features:
       on all 8 cores'
     state: working
   power-profiles:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-default-84734bd0-reverify.log
-    kernel: 84734bd09c79
-    note: 'PROMOTED DEFAULT 84734bd09c79 (carries #4374 + #4431): power-profiles-daemon
-      balanced + macsmc_soc_die power_allocator + aurora-g16g cooling_device (0/7)
-      bound on saved default.'
+    aura: dev-12e72d8212bb
+    by: MAC-J615
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-reverify.log
+    kernel: 669c36d9743b
+    note: 'PROMOTED DEFAULT 669c36d9743b (carries #4374 + #4431): power-profiles-daemon
+      balanced + aurora-g16g cooling_device (0/7) bound on saved default.'
     state: working
   prores:
     date: '2026-12-07'
@@ -486,17 +489,15 @@ features:
       B, rc=0) + H.265 encode (790663 B, rc=0)'
     state: working
   wake-on-lan:
-    aura: 1.0.0b19
+    aura: dev-12e72d8212bb
     by: MAC-J615
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-wowlan-deep.log
-    issue: https://github.com/aurora-silicon/linux/issues/4653
-    kernel: 0ea1e27c412a
-    note: 'Magic packet wakes from default deep sleep (mem_sleep=[deep]) through the
-      SMC wake relay (linux#5027, merged 2df7eabc6c87): 2/2 UDP:9 wakes in ~1 s (~27-28
-      s before 45 s RTC alarm) via SMC.OutboxNotEmpty (MBSW wifibt) plus RTC-only
-      control; BCM4388 Wi-Fi firmware kept (hot resume, zero reload), hci_bcm4377
-      bootstage 2 RTI 2. Also wakes from s2idle.'
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-reverify.log
+    kernel: 669c36d9743b
+    note: 'PROMOTED DEFAULT 669c36d9743b (carries #5027): UDP:9 magic packet wakes
+      from default deep sleep (mem_sleep=[deep]) in ~1 s via SMC.OutboxNotEmpty (MBSW
+      wifibt), BCM4388 hot resume (firmware kept), 0 failed units, 0 Oops (plus RTC
+      control).'
     state: working
   wifi:
     date: '2026-12-08'
