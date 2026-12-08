@@ -121,12 +121,13 @@ features:
     note: 'end0 link up 1000 Mb/s Full duplex, Wake-on: g armed'
     state: working
   ext-display:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: HDMI-A-1 Acer QG270 S3 1920x1080 connected
-      & enabled, dcp_bound=2/2, handoff_errors=0, DCP errors=0'
+    aura: dev-12e72d8212bb
+    by: RyanTheTide
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7519760412
+    kernel: e6831c7639db4af420bb847a0925330b9ec2ce1c
+    note: Exact default-command-line smoke on matched DTB. Enabled HDMI at 1920x1080,
+      bound both DCPs and rendered three 300-frame GPU runs. Saved Aurora restored.
     state: working
   ext-display-max:
     aura: 1.0.0b19
