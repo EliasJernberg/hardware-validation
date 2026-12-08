@@ -282,12 +282,14 @@ features:
     note: 'PROMOTED DEFAULT 669c36d9743b: apple-stockholm 4-09 bound cleanly, 0 errors.'
     state: working
   notch:
-    aura: 1.0.0b19
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/689#issuecomment-7506371003
-    kernel: 669c36d9743b
-    note: 'GNOME split top bar (fedora-aurora#689 ea2626cc5d07): shown+cropped+calendar
-      PASS'
+    aura: dev-12e72d8212bb
+    by: RyanTheTide
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5148#issuecomment-7519972066
+    kernel: 163e7e4ed47cffae9c2e819441fc370f71b35e95
+    note: 'Exact #5148 DT geometry on matched camera kernel. Shown 2880x1864 at offset
+      0 and cropped 2880x1800 at offset 64 verified. Native cutout tuple stable; DCP
+      presented before 20/20 camera buffers in each mode. Saved Aurora restored.'
     state: working
   nvme:
     aura: dev-12e72d8212bb
