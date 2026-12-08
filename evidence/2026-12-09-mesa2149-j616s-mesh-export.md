@@ -1,0 +1,3 @@
+# Mesa #2149 J616s mesh export ordering
+
+The operator tested exact Mesa `dbe4c202fe6751384a859059ac76d5407a1b7b90` on J616s with kernel `7.3.0-m4.267`. The Asahi and Vulkan Meson suites reported 528 passes, zero failures and three skips. Gallium texture smoke passed 3/3 and GLES3 passed 392/392. The mesh reproducer passed five runs with zero spikes. The Vulkan mesh suite reported 26,634 passes and 1,384 unsupported cases, with no new comparison differences outside the previously known `in_out.with_i16` set. Zero GPU recoveries were reported. Tainted evidence: no. [J616s test report](https://github.com/aurora-silicon/mesa/pull/2149)
