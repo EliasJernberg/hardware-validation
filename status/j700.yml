@@ -57,10 +57,10 @@ features:
       6 s scan, 0 HCI errors'
     state: working
   boot:
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-edge-c12081503-cd7b08ae.log
-    kernel: cd7b08ae8dbb
-    note: EDGE cut c12081503-cd7b08ae
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261209-edge-c12090520-d781b827.log
+    kernel: d781b827a8b4
+    note: EDGE cut c12090520-d781b827
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -134,10 +134,10 @@ features:
       PASS (dt=16s, success 2->3, fail 0->0, 0 oops)'
     state: working
   display:
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-edge-c12081503-cd7b08ae.log
-    kernel: cd7b08ae8dbb
-    note: EDGE cut c12081503-cd7b08ae
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261209-edge-c12090520-d781b827.log
+    kernel: d781b827a8b4
+    note: EDGE cut c12090520-d781b827
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -159,10 +159,10 @@ features:
       one external display (Ryan confirmed on the panel)'
     state: working
   gpu:
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-edge-c12081503-cd7b08ae.log
-    kernel: cd7b08ae8dbb
-    note: EDGE cut c12081503-cd7b08ae
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261209-edge-c12090520-d781b827.log
+    kernel: d781b827a8b4
+    note: EDGE cut c12090520-d781b827
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
@@ -295,10 +295,10 @@ features:
       Apple SoC Watchdog active (60 s)
     state: working
   s2idle:
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-edge-c12081503-cd7b08ae.log
-    kernel: cd7b08ae8dbb
-    note: EDGE cut c12081503-cd7b08ae
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261209-edge-c12090520-d781b827.log
+    kernel: d781b827a8b4
+    note: EDGE cut c12090520-d781b827
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -429,10 +429,10 @@ features:
       wifibt); left disabled by default
     state: working
   wifi:
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-edge-c12081503-cd7b08ae.log
-    kernel: cd7b08ae8dbb
-    note: EDGE cut c12081503-cd7b08ae
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261209-edge-c12090520-d781b827.log
+    kernel: d781b827a8b4
+    note: EDGE cut c12090520-d781b827
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
