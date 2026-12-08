@@ -385,12 +385,11 @@ features:
     state: working
   notch:
     aura: 1.0.0b19
-    by: RyanTheTide
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/689#issuecomment-7506271685
     kernel: f5f6446c0265
-    note: apple,notch-height 0x60 (96 px), chosen asahi,show-notch present, eDP-1
-      3024x1986 (scale 2.0)
+    note: 'GNOME split top bar PROLED pill (fedora-aurora#689 ea2626cc5d07): shown+cropped+calendar+1.5x+multimon+0px-privacy-overlap
+      PASS'
     state: working
   nvme:
     aura: 1.0.0b19
