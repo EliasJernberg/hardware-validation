@@ -1,0 +1,17 @@
+# Native VA-API encode and decode at the shared AVD source pin
+
+The Fedora, ALARM, Debian and NixOS packaging PRs pin `aurora-silicon/libva-v4l2_request` to `bdb86cb5abba9a93e19f2be18f0d92d3bf1773b0`. The native Fedora 45 aarch64 driver was built directly from that source with zero carried patches. The tested driver SHA-256 was `5c124d5658e1174d290cc8e6ef5fc116062aea4eb0accd60c2caaef1213b3e49`. Native encode used driver auto-discovery and software decode checked the resulting bitstreams. Each reported encoding produced 60/60 frames with zero decode errors and no new kernel faults. Tainted evidence: no.
+
+| Mac | SoC | H.264 PSNR | HEVC Main PSNR | HEVC Main10 PSNR |
+| --- | --- | --- | --- | --- |
+| J316s, MacBook Pro M1 Pro | T6000 | 45.34 dB | 40.44 dB | Unreported |
+| J713, MacBook Air M4 | T8132 | 45.39 dB | 46.23 dB | 47.90 dB |
+
+| Packaging PR | Head referencing the shared source |
+| --- | --- |
+| [Fedora #701](https://github.com/aurora-silicon/fedora-aurora/pull/701) | `0248231bc50d9d13f910a7badd0675388346e850` |
+| [ALARM #617](https://github.com/aurora-silicon/alarm-aurora/pull/617) | `ac260c98d5d43c20814c7946b80ec7870b0e7f05` |
+| [Debian #77](https://github.com/aurora-silicon/debian-aurora/pull/77) | `7344aab8875a694827182f4a60d5faa87fb64f27` |
+| [NixOS #480](https://github.com/aurora-silicon/nixos-aurora/pull/480) | `c4c51c94e08469fa94550ad1411ac53cf66f8480` |
+
+The hardware result applies to the shared source build. Each distribution's package build has its own CI checks.
