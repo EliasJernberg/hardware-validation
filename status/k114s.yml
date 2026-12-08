@@ -320,14 +320,13 @@ features:
     state: working
   jpeg:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-night-r2.log
+    by: MAC-K114S
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/issues/4463#issuecomment-7520888084
     issue: https://github.com/aurora-silicon/linux/issues/4463
-    kernel: f5f6446c0265
-    note: 'Saved EDGE f5f6446c0265: both T6050 V4L2 JPEG encoders (/dev/video12 v4l2jpegenc,
-      /dev/video13 v4l2video13jpegenc) encoded 5/5 640x480 NV12 frames to valid JFIF
-      JPEG (108601 B each, rc 0); encode-only, no HW JPEG decoder'
+    kernel: 163e7e4ed47c
+    note: 'Encode works; decode still off on T6050. 12-09 decode probe (ee826c09)
+      on camera163: no candidate row-width register gave a bit-exact decode, no faults.'
     state: partial
   kbd-backlight:
     aura: 1.0.0b19
@@ -723,12 +722,13 @@ features:
     state: working
   wifi7:
     aura: 1.0.0b19
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-mac-k114s-wifi7-caps.log
+    by: MAC-K114S
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/issues/4730#issuecomment-7520887493
     issue: https://github.com/aurora-silicon/linux/issues/4730
-    kernel: 758681358af7
-    note: 'Stub 27.2. On saved f5f6446c and EDGE 758681358af7 (with #4282 EHT parsing)
-      iw phy shows no EHT/320 MHz/MLO. The N1 firmware''s capability reply at radio
-      start has HE but no EHT element, so the driver registers none. Testing a re-read
-      after the country is set; MLO is not implemented in the driver.'
+    kernel: 163e7e4ed47c
+    note: 'Stub 27.2. No EHT/320 MHz/MLO: the N1 capability reply has HE but no EHT
+      element. 12-09 caps-after-country module row on 7.3.0-aurora-privacy-camera163:
+      reply byte-identical after iw reg set AU (570 B), so EHT is a host request,
+      not country-driven. MLO not implemented. Next: HV guest N1 IPC trace.'
     state: broken
