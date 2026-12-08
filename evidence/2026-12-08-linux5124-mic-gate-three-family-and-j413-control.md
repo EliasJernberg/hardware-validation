@@ -32,3 +32,12 @@ its own J413 result. The owners retain the merge hold for this issue.
 [J413 baseline kernel build](https://github.com/aurora-silicon/linux/actions/runs/48015261461)
 
 [Main-kernel Touch ID issue](https://github.com/aurora-silicon/linux/issues/5145)
+
+The follow-up boot kept the `29f6e805` kernel and staged the canonical
+`feebf517` J413 DTB in both J413 slots. The MTP crash and the loss of
+keyboard, trackpad and ANE recurred. The known-good main nightly also
+packages a separate firmware-specific J413 DTB, so the staged files do
+not establish byte identity of the live trees. A clean build of the
+current microphone head is pending.
+
+[Clean current-head kernel build](https://github.com/aurora-silicon/cloud-build/actions/runs/48054081356)
