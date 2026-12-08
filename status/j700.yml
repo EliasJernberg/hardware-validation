@@ -354,14 +354,14 @@ features:
       length 64 bytes (sme/sme2)'
     state: working
   speakers:
-    aura: 1.0.0b19
+    aura: f220477d
     by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/speakerguardd/pull/184#issuecomment-7474125129
-    kernel: f5f6446c0265
-    note: 'Native offline #184 comparison: 4/4 byte-identical, zero new kernel errors
-      or failed units, SGv2 active. Installed speaker playback and headphone unplug
-      remain verified by https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log'
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/speakerguardd/pull/368#issuecomment-7519509866
+    kernel: 669c36d9743bdea172f4a5cab076cad9252cee72
+    note: 'Exact Speakerguardd #368 native offline control: four byte-identical volume
+      points, 37,094,400 bytes, active v2 and zero new kernel errors or failed units.
+      Installed playback and headphone unplug remain verified by https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log'
     state: working
   stub-272:
     by: ORCH5
