@@ -34,14 +34,15 @@ features:
       sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
     state: working
   bench-gpu:
-    aura: 1.0.0b19
+    aura: dev-12e72d8212bb
     by: RyanTheTide
     date: '2026-12-08'
-    evidence: https://browser.geekbench.com/v6/compute/7008672
-    kernel: f5f6446c0265
-    note: Geekbench 6.7.1 Vulkan (Borealis Mesa d1c183b2c3) https://browser.geekbench.com/v6/compute/7008672
-      and OpenCL (rusticl) https://browser.geekbench.com/v6/compute/7008677 both rc
-      0 on AC; sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
+    evidence: https://browser.geekbench.com/v6/compute/7009471
+    kernel: 669c36d9743b
+    note: 'Vulkan + OpenCL scores. OpenCL (rusticl, mesa-aurora-libOpenCL 26.3.0-39
+      from the default Fedora 45 GNOME image root, no added packages) 8/8 https://browser.geekbench.com/v6/compute/7009471
+      with clinfo Apple M3 (G15G C0) and two exact OpenCL kernels; Vulkan 8/8 https://browser.geekbench.com/v6/compute/7008672.
+      Receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-opencl-default-root.log'
     state: working
   bluetooth:
     aura: dev-13ecd872706b
