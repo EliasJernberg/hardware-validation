@@ -14,3 +14,10 @@ lists a separate Nouveau-only build at `a93f465d` for the compile-time
 fallback. This row measures the runtime decision on GP104.
 
 [Exact candidate receipt](https://github.com/aurora-silicon/mesa/pull/2129)
+
+J473 (G14G B0) and J616s (G16S B1) also ran the exact Fedora 45 ARM64
+overlay. The default loader and Zink on Borealis both returned FBO readback
+`[64, 128, 191, 255]` on each board, with zero new GPU faults. These runs
+cover the shared loader path on Apple Silicon.
+
+[J473 and J616s receipt](https://github.com/aurora-silicon/mesa/pull/2129#issuecomment-7521523805)
