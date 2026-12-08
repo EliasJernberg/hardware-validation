@@ -87,12 +87,12 @@ features:
   capture-privacy-overlay:
     aura: 1.0.0b19
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7498166185
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811
     kernel: f5f6446c0265
-    note: Exact F44 d8df33464df5 aurora7 RPMs passed shown fullscreen camera and raw
-      capture combinations. Previous same-version packages restored. Linked receipt
-      includes earlier provisioned HQAI test. Physical aperture alignment remains
-      open.
+    note: Exact Fedora 44 aurora9 at 1760129b6dce passed shown-mode fullscreen idle,
+      camera, raw mic and both. Scanout shows the orange-green blend on both spans
+      of the pill. Original packages restored. Processed mic requires the existing
+      provisioning route.
     state: working
   center-stage:
     aura: 1.0.0b19
