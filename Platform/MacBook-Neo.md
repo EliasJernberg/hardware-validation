@@ -52,7 +52,7 @@
 | USB-C data, USB4/Thunderbolt | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
 | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-sleep-wowlan.log) |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-sensors-aop.md) |
-| Camera privacy indicator LED | [✅](https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499191045) |
+| Camera privacy indicator LED | [✅](https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7501500402) |
 | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
 | NFC (Stockholm, Apple Pay controller on SPMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log) |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
