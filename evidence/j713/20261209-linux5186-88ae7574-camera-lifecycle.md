@@ -5,3 +5,9 @@ NOTCH-PRIVACY booted exact Linux `88ae757448f96b3e07602dd7aac8bb9a4c9ed369` on J
 The normal camera lifecycle checker passed 10 of 11 assertions. Fresh panel-off STREAMON returned ENODEV with no frames, DCP presentation or VB2 warning. Panel-on capture delivered all 20 frames and a DCP presentation. Held capture resumed with valid frames after relight and s2idle. Both held and idle s2idle advanced the suspend-success counter, and fresh capture after idle suspend delivered 20 frames with the indicator.
 
 The first displayed relight swap was 2089 at 305.652629 seconds. The trace confirms the new indicator generation immediately after displayed swap 2090 at 305.669317 seconds, 16.688 ms after the first displayed swap. The later DRM snapshot shows the indicator plane attached. This capture fails the first-frame confirmation criterion and leaves the camera hold active. The checker returns 1 and its output reproduced byte-for-byte on independent replay. Physical lid operation was outside the test. [PR and test scope](https://github.com/aurora-silicon/linux/pull/5186)
+
+## Completion-path diagnostics and saved return
+
+The targeted diagnostic shows displayed swap 2176 completing through the brightness-only path. Swap 2177 is the first traced completion through the scanout path and immediately confirms indicator generation 14. The trace establishes transaction order and leaves the visible state during the brightness-only interval unmeasured. A separate relight repeat likewise confirmed generation 10 immediately after 2148, following displayed swap 2147. The original all-displayed-swap check remains failed.
+
+The trial listed `aurora-sep-ready.service` as failed. After the normal trial, J713 returned on boot `cf35f8c8` with saved Stage 2 `ca9f46e1`, the trial marker cleared and the guard off. This is the normal-trial return. The owner retains any remaining lifecycle checks. [PR and hardware scope](https://github.com/aurora-silicon/linux/pull/5186)
