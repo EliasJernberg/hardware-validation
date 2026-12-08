@@ -70,12 +70,13 @@ features:
       yet witnessed (Macs covered).'
     state: partial
   camera:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: apple-isp /dev/video0 V4L2 20-frame + GStreamer
-      20-frame NV12 capture PASS (raw deleted), 0 ISP/DART faults'
+    aura: dev-12e72d8212bb
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7520584668
+    kernel: e6831c7639db
+    note: 'Exact Linux #5149, FW27 matched DTB, default cmdline. 20/20 valid V4L2
+      buffers and DCP present 175.679 ms before first completion. Internal eDP, input
+      enumeration, Wi-Fi and three GPU smokes passed. Saved boot and cleanup verified.'
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
