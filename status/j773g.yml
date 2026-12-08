@@ -184,11 +184,11 @@ features:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-hv-sweep.log
-    kernel: 3c1d69075ca9+5116+5117
-    note: CS42L84 rev 36 probed (card 0 AppleJack); Headphone Jack, Headset Mic Jack
-      (off, nothing plugged), Jack Impedance (0..100000) and DAC controls live; physical
-      headset playback not yet tested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-1c415a20-re-rows.log
+    kernel: 1c415a208e16
+    note: 'unmodified linux@main 1c415a208e16: CS42L84 rev 36 probed (card 1 AppleJack);
+      Headphone Jack, Headset Mic Jack (off, nothing plugged), Jack Impedance (0..100000)
+      and DAC/ADC controls live; physical headset playback not yet tested'
     state: partial
   input:
     by: DjDeveloperr
@@ -426,8 +426,9 @@ features:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-hv-sweep.log
-    kernel: 3c1d69075ca9+5116+5117
-    note: BCM4388c2 wld0 advertises full 6 GHz Band 4 (HE160 2x2 MCS 0-11, 59 channels
-      5955-7115 MHz at 30 dBm) in iw phy; no 6 GHz AP in scan range to associate
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-1c415a20-re-rows.log
+    kernel: 1c415a208e16
+    note: 'unmodified linux@main 1c415a208e16: BCM4388c2 wld0 advertises full 6 GHz
+      Band 4 (HE160 2x2 MCS 0-11, 59 active channels 5955-7115 MHz at 30.0 dBm) in
+      iw phy; no 6 GHz AP in scan range to associate'
     state: partial

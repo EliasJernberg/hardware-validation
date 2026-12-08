@@ -1,0 +1,34 @@
+# J773g (Mac mini M4, apple,t8132, macOS 27.2 stub) — unmodified linux@main 1c415a208e16 re-rows
+# Date: 2026-12-08
+# Kernel: 7.3.0-j773g-hvmain+ built from unmodified aurora-silicon/linux@main 1c415a208e16
+#   (includes merged #5116 b1c4e5c61bbc4, #5117 f4b6b800f213, #5075 7ad15154c97e, #5100 1c415a208e16)
+# Stage 2: aura 1.0.0b19-g06c581d1 (mBoot-20457.41.3, 27.2)
+# Boot IDs: 10fce8a2-8fec-400d-a523-f072751b6b3d, 69796af1-ece8-42f8-8354-6af25413deb6
+
+## 1. headphones (CS42L84 rev 36 / AppleJack) — unmodified linux@main 1c415a208e16
+cs42l84 0-004b: Cirrus Logic CS42L84, Revision: 36
+/proc/asound/cards:
+ 0 [AppleJ773g     ]: AppleJ773g - Apple Mac mini (J773g)
+ 1 [AppleJack      ]: AppleJack - Mac mini J773 Jack
+amixer -c 1 scontrols: Headphone Jack (off, nothing plugged), Headset Mic Jack (off),
+  Jack Impedance (0..100000), Jack DAC, Jack ADC controls live.
+State: partial (physical headset playback not yet tested).
+
+## 2. wifi-6ghz (BCM4388c2 Band 4 6 GHz) — unmodified linux@main 1c415a208e16
+iw phy (wld0, BCM4388/6):
+  Band 4: HE160 2x2 MCS 0-11, 59 active channels 5955-7115 MHz at 30.0 dBm
+  (5935 MHz [2] disabled).
+State: partial (no 6 GHz AP in scan range to associate).
+
+## 3. eGPU / USB4-PCIe (TREBLEET TBT5 dock + RTX 5070 GB205) — unmodified linux@main 1c415a208e16
+boltctl: TREBLEET TBT5 dock authorized at 40 Gb/s (USB4, policy=iommu)
+0001:00:00.0 (106b:1017, MaxPayload 128B) -> 0001:01:00.0/0001:02:00.0 (JHL9480) -> 0001:03:00.0 (10de:2f04 RTX 5070, Gen4 x4)
+nouveau (with merged #5116 16K host-page radix3 fix) cold-probed cleanly:
+  nouveau 0001:03:00.0: NVIDIA GB205 (1b5000a1)
+  nouveau 0001:03:00.0: gsp: RM version: 570.144
+  nouveau 0001:03:00.0: drm: VRAM: 12227 MiB
+  [drm] Initialized nouveau 1.4.3 for 0001:03:00.0 on minor 2
+  vulkaninfo: NVIDIA GeForce RTX 5070 (NVK GB205), Vulkan 1.4.363 (Mesa 26.3.0-devel)
+  Note: first Vulkan compute submission on nouveau/NVK GB205 over TB5 hits tu102_vmm_flush /
+  timer: stalled at ffffffffffffffff (even with MRRS=128B, ASPM disabled, CTO=1s-3.5s, runpm=0);
+  nvidia-open 620.85.02 remains the working RTX 5070 eGPU driver on J773g.
