@@ -1,0 +1,34 @@
+Linux #5159 (be0a22395d65c67a537b945fc907876e87fb4702) native fallback behavior row on J316s (M1 Pro, T6000)
+Date: 2026-12-09 06:25-06:31 AEDT
+
+Purpose:
+Verify that removing `apple,camera-indicator` from the ISP DT node (matching #5159's fallback on unproven families, including T6001 J316c which shares ISP compatible `apple,t6000-isp apple,isp`) leaves camera capture ungated even with no active display and no kernel command-line bypass.
+
+Inputs:
+- Kernel + modules: 7.3.0-touchid-main-c6b8bc88 (zero diff in ISP and shared capture admission sources vs #5159 be0a2239)
+- DTB: apple/t6000-j316s.dtb (sha256 fdbee58fb07385a25b26d5b296c75122d190588d84f9cafeabd2cde9288549b0, one-property removal of `apple,camera-indicator` from exact c6b8bc88 J316s DTB; native Stage 2 Aura 1.0.0b19 and U-Boot bodies preserved byte-identical)
+- Exact T6001 board integration remains separately verified via compiled #5159 J316c DTB (no `apple,camera-indicator` route).
+
+Live trial observations (boot_id=ac674451):
+- uname -r: 7.3.0-touchid-main-c6b8bc88
+- cmdline: default unchanged, NO camera gate bypass parameter
+- /proc/device-tree/compatible: apple,j316s apple,t6000 apple,arm-platform
+- /proc/device-tree/soc/isp@384000000/compatible: apple,t6000-isp apple,isp
+- /proc/device-tree/soc/isp@384000000/apple,camera-indicator: ABSENT (No such file or directory)
+- DRM connectors: card1-eDP-1, DP-1..6, HDMI-A-1 all disconnected (0 active displays)
+  (Control on same J316s with `apple,camera-indicator` present on d781b827: cleanly refused with VIDIOC_STREAMON -1 ENODEV / `apple-isp: camera capture refused: indicator unavailable (-19)`)
+- /dev/video0: Driver name apple-isp (FaceTime HD Camera, platform:384000000.isp)
+- Command: timeout -k 3s 18s v4l2-ctl -d /dev/video0 --stream-mmap=4 --stream-count=20 --stream-to=/dev/null
+- Output: <<<<<<<<<<<<<<<<<<<< (20/20 buffers delivered), rc=0
+- Kernel log (apple-isp / indicator / oops):
+  apple-isp 384000000.isp: ch 0: sensor 0x558, 6 configs, platform 0x3, setfile apple/isp_1921_01XX.dat
+  apple-isp 384000000.isp: ch 0: per-module LSC 15x15 (8-bit)
+  (0 refusal/error lines, 0 Oops/BUG/WARNING)
+
+Saved return verification:
+- kernel: 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+- Stage 2 ESP m1n1/boot.bin: e997bffdc5faee46114a0b4842ba57e4173ca779011e49090bb71b78846d5a0f (unchanged)
+- saved_entry=aurora-ref-7.3.0-f5f6446c0265-47515862135.1-aurora-edge, boot_success=1, next_entry= (empty)
+- SELinux: Enforcing, failed_units=0, /boot/efi/aura-try absent, night mode applied
+
+VERDICT: PASS (20/20 frames delivered ungated on matching `apple,t6000-isp apple,isp` fallback with 0 active displays and no bypass)
