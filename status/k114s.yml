@@ -57,12 +57,10 @@ features:
     note: controller powered, 8 s scan sees 25 devices
     state: working
   boot:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (MAC-K114S edge84734 trial): Enforcing, 0 failed
-      units, 45 feats, oops=0, dart_faults=0, clean restore reboot in 74s'
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261209-edge-c12090612-d781b827.log
+    kernel: d781b827a8b4
+    note: EDGE cut c12090612-d781b827
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -158,13 +156,10 @@ features:
       Enforcing.'
     state: working
   display:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (MAC-K114S edge84734 trial): dcp_bound=5/5,
-      handoff_errors=0, eDP-1 3024x1986 + DP-2 1920x1080 + HDMI-A-1 3840x2160 scanout
-      planes active, renderer Apple M5 Pro (G17S B1)'
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261209-edge-c12090612-d781b827.log
+    kernel: d781b827a8b4
+    note: EDGE cut c12090612-d781b827
     state: working
   display-audio:
     aura: 1.0.0b19
