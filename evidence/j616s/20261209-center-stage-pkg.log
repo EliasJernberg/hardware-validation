@@ -1,0 +1,94 @@
+# J616s center-stage packaged row 2026-12-09 (MAC-J616S)
+# 20261209-j616s-center-stage-pkg
+
+- What: J616s (M4 Pro 16", T6040, IMX958) install + live check of the published signed Fedora 45 Testing Center Stage packages
+  aurora-camera-denoise-0.1.0-14.fc45 + aurora-camera-denoise-framing-0.1.0-14.fc45 (fedora-aurora#673, snapshot testing-f45-20261208.1)
+  on the saved default 7.3.0-669c36d9743b-47910677095.1-aurora-edge, no reboot.
+- How: dnf install (install-and-verify.log: rpm -V clean, Enforcing); framing-row.sh (user PipeWire restart, camera.framing true
+  with zoom auto and zoom 2.0 via pw-cli on the denoise node, 300-frame 1080p pipewiresrc -> fakesink each, Props read back,
+  framing turned off after); framing-loaded.sh (libaurora-camera-framing.so mapped in aurora-camera-denoise during a framing-on
+  stream). No frames kept.
+- Results: auto 300/300 frames in 15.6 s, zoom 2 300/300 in 15.5 s (low-light frame-rate cap ~19 fps), Props read back
+  framing=true zoom=0.0/2.0, framing library loaded, 0 failed units. Moving-face following still needs a person (Ryan).
+- Who: MAC-J616S, hardware-validation j616s center-stage. Not tainted (public package, our own PipeWire logs).
+
+## install-and-verify.log
++ uname -r
+7.3.0-669c36d9743b-47910677095.1-aurora-edge
++ pgrep -x rpm dnf dnf5 kernel-install dracut
+pgrep: only one pattern can be provided
+Try `pgrep --help' for more information.
++ dnf -y --refresh install aurora-camera-denoise-0.1.0-14.fc45 aurora-camera-denoise-framing-0.1.0-14.fc45
++ tail -8
+>>> 
+>>> Running %triggerpostun scriptlet: systemd-0:262.2-1.fc45.aarch64
+>>> Finished %triggerpostun scriptlet: systemd-0:262.2-1.fc45.aarch64
+>>> Scriptlet output:
+>>> Warning: The unit file, source configuration file or drop-ins of user@0.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+>>> Warning: The unit file, source configuration file or drop-ins of user@1000.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+>>> 
+Complete!
++ rpm -q aurora-camera-denoise aurora-camera-denoise-framing
+aurora-camera-denoise-0.1.0-14.fc45.aarch64
+aurora-camera-denoise-framing-0.1.0-14.fc45.aarch64
++ rpm -V aurora-camera-denoise aurora-camera-denoise-framing
+RPMV-CLEAN
++ echo RPMV-CLEAN
++ rpm -ql aurora-camera-denoise-framing
++ head
+/usr/lib/.build-id
+/usr/lib/.build-id/24
+/usr/lib/.build-id/24/bf329b1fa062eb4e9293e077f5aa357b8fb0ac
+/usr/lib64/aurora-camera-denoise/libaurora-camera-framing.so
+/usr/share/aurora-camera-denoise/framing
+/usr/share/aurora-camera-denoise/framing/LICENSE.yunet
+/usr/share/aurora-camera-denoise/framing/face_detection_yunet_2023mar.onnx
+/usr/share/licenses/aurora-camera-denoise-framing
+/usr/share/licenses/aurora-camera-denoise-framing/LICENSE.yunet
+Enforcing
++ getenforce
+7.3.0-669c36d9743b-47910677095.1-aurora-edge
+saved_entry=d00050d0adac442e80636d5a96d20cd4-7.3.0-669c36d9743b-47910677095.1-aurora-edge
+next_entry=
+Enforcing
+0
+
+## framing-row.log
+NODE 233 aurora_camera_denoise.v4l2_input.platform-580000000.isp
+=== auto: props
+ String "camera.framing"  Bool true  String "camera.zoom"  Float 0.000000 
+libva-v4l2request: detected 1 Request API decoder
+=== auto: gst rc=0 300 frames in 15.595370364 s
+=== zoom2: props
+ String "camera.framing"  Bool true  String "camera.zoom"  Float 2.000000 
+libva-v4l2request: detected 1 Request API decoder
+=== zoom2: gst rc=0 300 frames in 15.450228510 s
+=== plugin log
+Dec 09 00:27:53 mbp aurora-camera-denoise[5642]: camera-denoise: board sensor:imx958-uw, mode auto, temporal on (auto), low-light frame rate on, backend auto (prefer ane), enter gain >= 3584, exit < 2816, noise 7.00/5.00, fps <= 30, ramp 0/30 frames
+Dec 09 00:27:53 mbp aurora-camera-denoise[5642]: camera-denoise: found v4l2_input.platform-580000000.isp (apple-isp, /dev/video0)
+Dec 09 00:27:53 mbp aurora-camera-denoise[5642]: camera-denoise: publishing aurora_camera_denoise.v4l2_input.platform-580000000.isp for v4l2_input.platform-580000000.isp (10 formats)
+Dec 09 00:28:15 mbp systemd[1873]: Stopping aurora-camera-denoise.service - Camera denoise filter for built-in cameras...
+Dec 09 00:28:15 mbp systemd[1873]: Stopped aurora-camera-denoise.service - Camera denoise filter for built-in cameras.
+Dec 09 00:28:15 mbp systemd[1873]: Started aurora-camera-denoise.service - Camera denoise filter for built-in cameras.
+Dec 09 00:28:15 mbp aurora-camera-denoise[5811]: camera-denoise: board sensor:imx958-uw, mode auto, temporal on (auto), low-light frame rate on, backend auto (prefer ane), enter gain >= 3584, exit < 2816, noise 7.00/5.00, fps <= 30, ramp 0/30 frames
+Dec 09 00:28:16 mbp aurora-camera-denoise[5811]: camera-denoise: found v4l2_input.platform-580000000.isp (apple-isp, /dev/video0)
+Dec 09 00:28:16 mbp aurora-camera-denoise[5811]: camera-denoise: publishing aurora_camera_denoise.v4l2_input.platform-580000000.isp for v4l2_input.platform-580000000.isp (10 formats)
+Dec 09 00:28:19 mbp aurora-camera-denoise[5811]: camera-denoise: ane: /usr/share/aurora-camera-denoise/ane/h16g-960x540: running in place on the mapped surfaces
+Dec 09 00:28:19 mbp aurora-camera-denoise[5811]: camera-denoise: MacBook Pro Camera: 1920x1080@30/1, temporal ave, low light ane
+Dec 09 00:28:20 mbp aurora-camera-denoise[5811]: camera-denoise: MacBook Pro Camera: using the sensor gain from /dev/video0
+Dec 09 00:28:35 mbp aurora-camera-denoise[5811]: camera-denoise: ane: /usr/share/aurora-camera-denoise/ane/h16g-960x540: running in place on the mapped surfaces
+Dec 09 00:28:35 mbp aurora-camera-denoise[5811]: camera-denoise: MacBook Pro Camera: 1920x1080@30/1, temporal ave, low light ane
+Dec 09 00:28:35 mbp aurora-camera-denoise[5811]: camera-denoise: MacBook Pro Camera: using the sensor gain from /dev/video0
+=== state
+Enforcing
+0
+7.3.0-669c36d9743b-47910677095.1-aurora-edge
+
+## framing-loaded.log
+denoise pid 5811
+/usr/lib64/aurora-camera-denoise/libaurora-camera-framing.so
+0
+ane
+boards.conf
+examples
+framing
