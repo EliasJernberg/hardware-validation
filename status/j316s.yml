@@ -114,16 +114,16 @@ features:
     state: working
   deep-sleep:
     aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/pull/4239#issuecomment-7436802012
-    issue: https://github.com/aurora-silicon/linux/issues/2198
-    kernel: 1675a62307d2
-    note: 'default EDGE 1675a62307d2 has no T6000 deep sleep yet; root-caused headless
-      J316s #4239 reset (DISP0 sub-domains held cl[6] DISPLAY BUSY) and verified 2-line
-      dcp_s2r_park() fix on pristine #4239 + J316s DTS: 3/3 consecutive WARM_S2R_VERIFIED
-      wakes (resumes 0->1->2->3, gpubench-vk --verify PASS, 0 faults); awaiting #4239
-      split merge'
-    state: broken
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5152
+    kernel: 7d953101d700
+    note: 'Stub 27.2.1, guarded own-DTB one-shot on published EDGE feebf517706c (carries
+      #3534) + merged #5152 (7d953101d700, shared t6000-j314-j316-sleep.dtsi, compiled
+      t6000-j316s.dtb 83d6a96a1a24), default cmdline: smoke + 3/3 committed 20s PMU-RTC
+      deep sleeps PASS (boot object resumes 0->1->2->3, NUB.SPMISw3IRQ, wake latency
+      1.32-1.58s, 0 kern errors, 3/3 PMP RTKit v12 wakes, GPU gpubench-vk verify/Wi-Fi/BT/ANE/audio
+      all back); ADT verified.'
+    state: working
   display:
     by: RyanTheTide
     date: '2026-12-06'
