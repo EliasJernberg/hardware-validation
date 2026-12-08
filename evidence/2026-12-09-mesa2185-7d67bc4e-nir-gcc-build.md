@@ -1,0 +1,3 @@
+# Mesa #2185 native GCC build and partitioned subgroup tests
+
+GX-ROWS built exact `7d67bc4e0856764ed6e6be50fd2af9ad0bf506b5` natively on J616s (T6040, boot `b8ca7832`) with GCC 16.2.1. All 423 build steps passed. Substituting the test source from base `c8c398b6cc26464b43aefafc999ba69c68e38c9f` reproduced eight GCC designated-initializer errors with the same configuration. The candidate `nir_tests` binary (`9073e9063fcc7768` SHA-256 prefix) passed all three partitioned subgroup cases on J616s and J473 (T8112, boot `5fc280f5`). The runs exercised compiler and unit-test behavior without a reboot. [Native build and test receipt](https://github.com/aurora-silicon/mesa/pull/2185#issuecomment-7534848431)
