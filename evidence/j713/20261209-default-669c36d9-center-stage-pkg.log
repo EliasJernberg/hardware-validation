@@ -1,0 +1,147 @@
+# J713 (M4 MacBook Air, T8132) published Fedora 45 Testing Center Stage framing package verification
+# Kernel: 7.3.0-669c36d9743b-47910677095.1-aurora-edge (saved default), Aura Stage 2: dev-12e72d8212bb
+# Packages: aurora-camera-denoise-0.1.0-14.fc45.aarch64 + aurora-camera-denoise-framing-0.1.0-14.fc45.aarch64
+
+=== BEFORE ===
+aurora-camera-denoise-0.1.0-10.fc45.aarch64
+package aurora-camera-denoise-framing is not installed
+=== INSTALL PUBLISHED SIGNED F45 TESTING PACKAGES ===
+--------------------------------------------------------------------------------
+[16/16] Total                           100% |   5.1 MiB/s |  14.5 MiB |  00m03s
+Running transaction
+[ 1/19] Verify package files            100% | 333.0   B/s |  16.0   B |  00m00s
+[ 2/19] Prepare transaction             100% | 103.0   B/s |  17.0   B |  00m00s
+[ 3/19] Installing libgfortran-0:16.2.1 100% |  90.1 MiB/s |   1.7 MiB |  00m00s
+[ 4/19] Upgrading aurora-camera-denoise 100% |  25.9 MiB/s | 715.2 KiB |  00m00s
+[ 5/19] Installing tbb-0:2023.2.0-1.fc4 100% |  27.6 MiB/s | 424.1 KiB |  00m00s
+[ 6/19] Installing openblas-0:0.3.34-1. 100% |  19.5 MiB/s | 139.9 KiB |  00m00s
+[ 7/19] Installing openblas-openmp-0:0. 100% | 569.8 MiB/s |  22.2 MiB |  00m00s
+[ 8/19] Installing flexiblas-netlib-0:3 100% | 308.6 MiB/s |  14.2 MiB |  00m00s
+[ 9/19] Installing flexiblas-0:3.5.0-3. 100% |   4.8 MiB/s |  39.2 KiB |  00m00s
+[10/19] Installing flexiblas-openblas-o 100% |   9.5 MiB/s |  68.1 KiB |  00m00s
+[11/19] Installing opencv-core-0:4.13.0 100% | 185.3 MiB/s |   3.2 MiB |  00m00s
+[12/19] Installing opencv-imgproc-0:4.1 100% | 173.8 MiB/s |   3.1 MiB |  00m00s
+[13/19] Installing opencv-flann-0:4.13. 100% |  50.2 MiB/s | 462.6 KiB |  00m00s
+[14/19] Installing opencv-features2d-0: 100% |  70.4 MiB/s | 720.7 KiB |  00m00s
+[15/19] Installing opencv-calib3d-0:4.1 100% | 131.9 MiB/s |   1.8 MiB |  00m00s
+[16/19] Installing opencv-dnn-0:4.13.0- 100% | 195.8 MiB/s |   4.7 MiB |  00m00s
+[17/19] Installing opencv-objdetect-0:4 100% |  94.3 MiB/s |   1.0 MiB |  00m00s
+[18/19] Installing aurora-camera-denois 100% |   8.8 MiB/s | 298.8 KiB |  00m00s
+[19/19] Removing aurora-camera-denoise- 100% |  28.0   B/s |  42.0   B |  00m01s
+Warning: Pending offline transaction has been invalidated.
+To reschedule, run: dnf5daemon-server
+Complete!
+=== AFTER ===
+aurora-camera-denoise-0.1.0-14.fc45.aarch64
+aurora-camera-denoise-framing-0.1.0-14.fc45.aarch64
+RPM_VERIFY_OK
+=== RESTART USER PIPEWIRE/WIREPLUMBER ===
+=== CHECK PIPEWIRE NODES & FRAMING PROPS ===
+Video
+ ├─ Devices:
+ │      88. Apple ProRes encoder                [v4l2]
+ │      92. Apple ProRes decoder                [v4l2]
+ │      93. avd                                 [v4l2]
+ │      94. Apple JPEG encoder                  [v4l2]
+ │      95. Apple JPEG decoder                  [v4l2]
+ │      96. Apple JPEG encoder                  [v4l2]
+ │      97. Apple JPEG decoder                  [v4l2]
+ │      98. Apple AVE video encoder             [v4l2]
+ │      99. Apple AVE MCTF                      [v4l2]
+ │     100. MacBook Air Camera                  [v4l2]
+ │     101. Desk View Camera                    [v4l2]
+ │     102. Apple scaler/CSC                    [v4l2]
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  *  212. MacBook Air Camera                 
+ │     214. Desk View Camera                   
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+VIDEO_SOURCES:
+212 aurora_camera_denoise.v4l2_input.platform-48c000000.isp MacBook Air Camera
+MATCH NODE: 212 aurora_camera_denoise.v4l2_input.platform-48c000000.isp MacBook Air Camera
+MATCH NODE: 214 aurora_camera_denoise.v4l2_input.platform-48c000000.isp.2 Desk View Camera
+=== CHECK STREAMING (10 FRAMES SILENT V4L2/GST) ===
+libva-v4l2request: detected 1 Request API decoder
+Setting pipeline to PAUSED ...
+Pipeline is live and does not need PREROLL ...
+Pipeline is PREROLLED ...
+Setting pipeline to PLAYING ...
+New clock: pipewireclock0
+Redistribute latency...
+Got EOS from element "pipeline0".
+Execution ended after 0:00:01.532220517
+Setting pipeline to NULL ...
+Freeing pipeline ...
+=== VERIFY HANDOFF STATE ===
+7.3.0-669c36d9743b-47910677095.1-aurora-edge
+saved_entry=ff2dc8b6098d48e3bee7933f68d3f4c4-7.3.0-669c36d9743b-47910677095.1-aurora-edge
+boot_success=1
+next_entry=
+SELINUX=Enforcing FAILED=0
+SGV2=active
+
+=== FRAMING PARAMS ON DENOISE NODE ===
+NODE_ID: 212
+Props [
+  {
+    "params": [
+      "camera.background",
+      "off",
+      "camera.framing",
+      false,
+      "camera.zoom",
+      0.0,
+      "camera.background.path",
+      ""
+    ]
+  }
+]
+PropInfo []
+=== ENABLE FRAMING + STREAM 15 FRAMES ===
+remote 0: error id:83 seq:164 res:-2 (No such file or directory): no global 82
+remote 0: error id:84 seq:166 res:-2 (No such file or directory): no global 83
+remote 0: error id:205 seq:408 res:-2 (No such file or directory): no global 208
+remote 0: error id:207 seq:412 res:-2 (No such file or directory): no global 210
+remote 0: error id:0 seq:432 res:-2 (No such file or directory): unknown resource 83 op:7
+remote 0: error id:0 seq:433 res:-2 (No such file or directory): unknown resource 84 op:7
+remote 0: error id:0 seq:434 res:-2 (No such file or directory): unknown resource 207 op:7
+remote 0: error id:0 seq:435 res:-2 (No such file or directory): unknown resource 205 op:7
+Object: size 96, type Spa:Pod:Object:Param:Props (262146), id Spa:Enum:ParamId:Props (2)
+  Prop: key Spa:Pod:Object:Param:Props:params (524289), flags 00000000
+libva-v4l2request: detected 1 Request API decoder
+Setting pipeline to PAUSED ...
+Pipeline is live and does not need PREROLL ...
+Pipeline is PREROLLED ...
+Setting pipeline to PLAYING ...
+New clock: pipewireclock0
+Redistribute latency...
+Got EOS from element "pipeline0".
+Execution ended after 0:00:01.657631084
+Setting pipeline to NULL ...
+Freeing pipeline ...
+=== RESTORE FRAMING OFF ===
+remote 0: error id:83 seq:164 res:-2 (No such file or directory): no global 82
+remote 0: error id:84 seq:166 res:-2 (No such file or directory): no global 83
+remote 0: error id:205 seq:408 res:-2 (No such file or directory): no global 208
+remote 0: error id:207 seq:412 res:-2 (No such file or directory): no global 210
+Object: size 96, type Spa:Pod:Object:Param:Props (262146), id Spa:Enum:ParamId:Props (2)
+  Prop: key Spa:Pod:Object:Param:Props:params (524289), flags 00000000
+    Struct: size 72
+      String "framing"
+      Bool false
+      String "framing.zoom"
+=== CHECK JOURNAL FOR FRAMING / ERRORS ===
+=== RE-APPLY NIGHT & CHECK HANDOFF ===
+j713 kbd=0  sessions: user=psm3
+7.3.0-669c36d9743b-47910677095.1-aurora-edge
+saved_entry=ff2dc8b6098d48e3bee7933f68d3f4c4-7.3.0-669c36d9743b-47910677095.1-aurora-edge
+boot_success=1
+next_entry=
+SELINUX=Enforcing FAILED=0 SGV2=active TRIAL=none

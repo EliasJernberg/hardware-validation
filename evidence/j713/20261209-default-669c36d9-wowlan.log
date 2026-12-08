@@ -1,0 +1,92 @@
+# J713 (M4 MacBook Air, T8132) default EDGE 669c36d9743b deep-sleep Wake-on-WLAN verification
+# Kernel: 7.3.0-669c36d9743b-47910677095.1-aurora-edge (aurora-edge-20261208-0000, includes #5028)
+# Aura Stage 2: dev-12e72d8212bb (ca9f46e1afad8703), default cmdline, SELinux Enforcing
+
+=== LIVE DT WAKE REASONS ===
+/proc/device-tree/soc/smc@38c600000/apple,wake-reason-names: pwrbtn,lid,charger,ipd,wifibt,acattach,acdetach,USB-C_plug,USB2_plug,USB2_wake,aupo,rtc
+
+=== MAGIC-PACKET WAKE FROM DEEP SLEEP ===
+=== MJ713 WOL ROW host=j713-linux mac=[mac-redacted] ip=10.1.1.192 mode=mem buildbox=00:03:21.831
+7.3.0-669c36d9743b-47910677095.1-aurora-edge
+BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-669c36d9743b-47910677095.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d975
+s2idle [deep]
+WoWLAN is enabled:
+ * wake up on magic packet
+0 0 
+1796735002
+ORIG wowlan=enabled
+--- 1) CONTROL (no packet)
+rtc=rtc1 mem_sleep=s2idle [deep]
+WARN still reachable at +10s
+back at +11s (arm at +3s, alarm 25s)
+--- 2) WOWLAN magic-packet
+WoWLAN is enabled:
+ * wake up on magic packet
+rtc=rtc1 mem_sleep=s2idle [deep]
++30s unreachable (asleep)
+packet at 00:04:08.458 (+34s)
+sent 102 bytes x3 to 10.1.1.192 10.1.1.255 255.255.255.255 port 9
+back at +35s (packet ~+34s, fallback alarm 153s)
+WoWLAN is enabled:
+ * wake up on magic packet
+WoWLAN is enabled:
+ * wake up on magic packet
+--- JOURNAL
+Dec 08 13:03:25.828890 j713 kernel: PM: suspend entry (deep)
+Dec 08 13:03:26.904670 j713 kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+Dec 08 13:03:26.905999 j713 kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 08 13:03:26.906714 j713 kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+Dec 08 13:03:26.912951 j713 kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x48d800, was 0x48d800)
+Dec 08 13:03:26.915344 j713 kernel: PM: suspend exit
+Dec 08 13:03:37.510792 j713 kernel: PM: suspend entry (deep)
+Dec 08 13:04:09.050304 j713 kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+Dec 08 13:04:09.051239 j713 kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 08 13:04:09.051756 j713 kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+Dec 08 13:04:09.077008 j713 kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x48d800, was 0x48d800)
+Dec 08 13:04:09.080051 j713 kernel: PM: suspend exit
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using rtc1 at Tue Dec  8 13:06:08 2026
+2 0 
+0
+Enforcing
+wld0             UP             10.1.1.192/24 [ipv6-redacted] fe80::43a:e9ff:fec8:48ca/64 
+Connected to [bssid-redacted] (on wld0)
+	SSID: WiFiOnNeoGoBrr
+	freq: 5745.0
+=== END 00:04:10.578
+
+=== 20s NO-PACKET CONTROL + PING ===
+=== CLEAN CONTROL (wowlan=magic-packet, NO magic packet, 20s rtc1 alarm) ===
++10s unreachable (asleep)
+control back at +27s (arm at +3s, alarm 20s)
+Dec 08 13:03:25.828890 j713 kernel: PM: suspend entry (deep)
+Dec 08 13:03:26.904670 j713 kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+Dec 08 13:03:26.905999 j713 kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 08 13:03:26.906714 j713 kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+Dec 08 13:03:26.912951 j713 kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x48d800, was 0x48d800)
+Dec 08 13:03:26.915344 j713 kernel: PM: suspend exit
+Dec 08 13:03:37.510792 j713 kernel: PM: suspend entry (deep)
+Dec 08 13:04:09.050304 j713 kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+Dec 08 13:04:09.051239 j713 kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 08 13:04:09.051756 j713 kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+Dec 08 13:04:09.077008 j713 kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x48d800, was 0x48d800)
+Dec 08 13:04:09.080051 j713 kernel: PM: suspend exit
+Dec 08 13:04:28.242515 j713 kernel: PM: suspend entry (deep)
+Dec 08 13:04:50.493503 j713 kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+Dec 08 13:04:50.495287 j713 kernel: apple-sleep 380700000.sleep-controller: wake source: NUB.SPMI0.SW3
+Dec 08 13:04:50.496095 j713 kernel: macsmc 38c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+Dec 08 13:04:50.501856 j713 kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x48d800, was 0x48d800)
+Dec 08 13:04:50.503989 j713 kernel: PM: suspend exit
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using rtc1 at Tue Dec  8 13:04:49 2026
+=== PING CHECK ===
+PING 10.1.1.192 (10.1.1.192) 56(84) bytes of data.
+64 bytes from 10.1.1.192: icmp_seq=1 ttl=64 time=2.06 ms
+64 bytes from 10.1.1.192: icmp_seq=2 ttl=64 time=123 ms
+64 bytes from 10.1.1.192: icmp_seq=3 ttl=64 time=47.0 ms
+
+--- 10.1.1.192 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2007ms
+rtt min/avg/max/mdev = 2.062/57.302/122.865/49.854 ms
+=== RE-APPLY NIGHT.SH ===
+j713 kbd=0  sessions: user=psm3
