@@ -1,0 +1,23 @@
+=== HOST: J616s (M4 Pro T6040) ===
+UNAME: Linux mbp 7.3.0-669c36d9743b-47910677095.1-aurora-edge #1796674960 SMP PREEMPT_DYNAMIC Mon, 7 Dec 2026 15:22:40 -0500 aarch64 GNU/Linux
+BOOT_ID_BEFORE: 99c0c218-bc08-4513-94da-e27f9cfbb237
+PKGBUILD_SYNTAX_OK=1
+B2SUM_ALL_OK=16/17 (pkgver=1.6.11 pkgrel=2.4)
+test_aurora_sep_ships_the_touch_id_reset (tests.test_pins.PinTests.test_aurora_sep_ships_the_touch_id_reset) ... ok
+test_avd_vaapi_driver_builds_from_the_aurora_fork (tests.test_pins.PinTests.test_avd_vaapi_driver_builds_from_the_aurora_fork) ... ok
+test_base_image_is_signed_and_hash_pinned (tests.test_pins.PinTests.test_base_image_is_signed_and_hash_pinned) ... ok
+test_diagnostics_are_opt_in_and_follow_their_pin (tests.test_pins.PinTests.test_diagnostics_are_opt_in_and_follow_their_pin) ... ok
+test_hardware_recipes_match_the_recorded_source_pins (tests.test_pins.PinTests.test_hardware_recipes_match_the_recorded_source_pins) ... ok
+test_kernel_depends_on_the_avd_firmware_that_fits_the_t8122_sram_window (tests.test_pins.PinTests.test_kernel_depends_on_the_avd_firmware_that_fits_the_t8122_sram_window) ... ok
+test_speakerguardd_v2_is_the_only_speaker_stack (tests.test_pins.PinTests.test_speakerguardd_v2_is_the_only_speaker_stack) ... ok
+test_audio_split_provides_the_speaker_graph_level (tests.test_pipewire.PipeWireTests.test_audio_split_provides_the_speaker_graph_level) ... ok
+test_every_patch_is_a_checked_source (tests.test_pipewire.PipeWireTests.test_every_patch_is_a_checked_source) ... ok
+test_prepare_applies_the_patches_in_order (tests.test_pipewire.PipeWireTests.test_prepare_applies_the_patches_in_order) ... ok
+test_release_replaces_alarm_and_runs_the_test_suite (tests.test_pipewire.PipeWireTests.test_release_replaces_alarm_and_runs_the_test_suite) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.034s
+
+OK
+BOOT_ID_AFTER: 99c0c218-bc08-4513-94da-e27f9cfbb237
+ALL_591_OK=1
