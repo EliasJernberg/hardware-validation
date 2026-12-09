@@ -203,6 +203,16 @@ features:
     note: rtcwake -d /dev/rtc1 -m freeze -s 4 entered s2idle and woke cleanly; Wi-Fi/SSH
       intact and gateway ping 3/3 passed
     state: working
+  scaler:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-wave6-scaler-ave.log
+    kernel: 828e7479833a
+    note: apple-scaler 263000000.scaler (MSR10, id 0xb001c) passes V4L2 M2M NV12->AB24
+      1:1 (640x480), 2x downscale (320x240), and NV12->BA24 upscale (1280x720) with
+      exact output pixels and zero DART faults.
+    state: working
   sensors-aop:
     aura: 1.0.0b19-gb226aae1
     by: sithglan
@@ -283,11 +293,12 @@ features:
     aura: 1.0.0b19-gb226aae1
     by: sithglan
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-wave6-scaler-ave.log
     kernel: 7.3.0-7-aurora
-    note: apple-ave (/dev/video11) encoded 30 frames 640x480 H.264 via ffmpeg h264_v4l2m2m
-      (258805 B, ffprobe verified); HEVC and MCTF pre-filter not separately exercised
-    state: partial
+    note: 'apple-ave (/dev/video12) ffmpeg V4L2 M2M encodes 30/30 640x480@30 (2 Mbps):
+      H.264 h264_v4l2m2m (56.30 dB PSNR) and HEVC hevc_v4l2m2m (38619 B, 40.74 dB
+      avg / 53.59 dB Y PSNR).'
+    state: working
   wifi:
     aura: 1.0.0b20
     by: Yasuno-5555

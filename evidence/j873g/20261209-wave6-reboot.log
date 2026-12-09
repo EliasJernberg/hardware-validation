@@ -1,0 +1,14 @@
+# J873g (Mac mini M6, T8152) Wave 6 hardware validation evidence
+# Date: 2026-12-09
+# Kernel: d4d3283ec719 (EDGE cut 7.3.0-d4d3283ec719-48323140453.1-aurora-edge) + stock 7.3.0-aurora-j873-ave+
+# Aura: dev-8a881300c775
+
+=== Clean warm reboot + watchdog ===
+- Clean warm reboots verified via one-shot aura-try into EDGE cut d4d3283ec719 (all 12 CPUs 0-11 online, 0 failed units) and clean warm reboot back to stock 7.3.0-aurora-j873-ave+ (12 CPUs online).
+- /dev/watchdog0 -> /sys/devices/platform/soc/3082b0000.watchdog/watchdog/watchdog0
+- wdctl /dev/watchdog0:
+  Identity: Apple SoC Watchdog [version 0]
+  Timeout: 30 seconds
+  Timeleft: 29 seconds
+  KEEPALIVEPING=1
+- Power-off and watchdog-triggered reset not separately exercised.

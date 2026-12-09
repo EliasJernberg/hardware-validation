@@ -53,6 +53,15 @@ features:
     note: apple_aes ctr/cbc/ecb-aes-apple-sio registered (priority 150) with kernel
       selftests passed
     state: working
+  display-audio:
+    aura: 1.0.0b20
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave6-display-pd.log
+    kernel: 7.3.0-j274-sleep+
+    note: ALSA playback verified on both card 8 (Apple HDMI, plughw:8,0) and card
+      9 (Apple USB-C DisplayPort, plughw:9,0) at 48 kHz S32_LE stereo (rc=0).
+    state: working
   ethernet:
     aura: 1.0.0b20
     by: sithglan
@@ -61,6 +70,24 @@ features:
     kernel: 7.3.0-j274-sleep+
     note: Broadcom BCM57762 (tg3, end0) 1000Mb/s full duplex, carrier=1, gateway ping
       3/3 0.189/0.299/0.460 ms
+    state: working
+  ext-display:
+    aura: 1.0.0b20
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave6-display-pd.log
+    kernel: 7.3.0-j274-sleep+
+    note: External USB-C DisplayPort output (card1-DP-1, apple-dcp 271c00000.dcp)
+      connected and enabled at 1920x1080 on crtc-1 (active=1, dpms=On).
+    state: working
+  ext-display-max:
+    aura: 1.0.0b20
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave6-display-pd.log
+    kernel: 7.3.0-j274-sleep+
+    note: '2/2 simultaneous external displays active at Apple max count: HDMI-A-1
+      (1920x1080, crtc-0 active=1) + USB-C DP-1 (1920x1080, crtc-1 active=1).'
     state: working
   gpu:
     aura: 1.0.0b20
@@ -75,11 +102,11 @@ features:
     aura: 1.0.0b20
     by: sithglan
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave6-display-pd.log
     kernel: 7.3.0-j274-sleep+
-    note: apple-dcp set_digital_out_mode 1920x1080@60 link=1 and boot scanout retirement
-      logged on boot before display unplug; HDR/audio not separately exercised
-    state: partial
+    note: 'Native HDMI-A-1 (apple-dcp 231c00000.dcp): hot-plug connected 0->1 and
+      set_digital_out_mode 1920x1080@60 active on crtc-0 (dpms=On).'
+    state: working
   jpeg:
     aura: 1.0.0b20
     by: sithglan
@@ -142,6 +169,16 @@ features:
     kernel: 7.3.0-j274-sleep+
     note: Fresco Logic FL1100 USB 3.0 xhci_hcd/4p (480M + 5000M root hubs); enumerated
       2 full-speed USB devices at boot
+    state: working
+  usb-pd:
+    aura: 1.0.0b20
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave6-display-pd.log
+    kernel: 7.3.0-j274-sleep+
+    note: tps6598x (apple,cd321x) bound on both rear USB-C ports (port0 0-003f, port1
+      0-0038, PD rev 2.0); active port1-partner in host/source PD mode (USB_TYPE=C
+      [PD]).
     state: working
   video:
     aura: 1.0.0b20
