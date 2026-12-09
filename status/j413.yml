@@ -52,9 +52,8 @@ features:
     state: working
   boot:
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-edge-c12090520-d781b827.log
-    kernel: d781b827a8b4
-    note: EDGE cut c12090520-d781b827
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-edge-c12092308-5c54ae5a.log
+    note: EDGE cut c12092308-5c54ae5a
     state: working
   cam-privacy-led:
     aura: 5bea9d15
@@ -135,9 +134,8 @@ features:
     state: partial
   display:
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-edge-c12090520-d781b827.log
-    kernel: d781b827a8b4
-    note: EDGE cut c12090520-d781b827
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-edge-c12092308-5c54ae5a.log
+    note: EDGE cut c12092308-5c54ae5a
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -167,9 +165,8 @@ features:
     state: partial
   gpu:
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-edge-c12090520-d781b827.log
-    kernel: d781b827a8b4
-    note: EDGE cut c12090520-d781b827
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-edge-c12092308-5c54ae5a.log
+    note: EDGE cut c12092308-5c54ae5a
     state: working
   hdcp:
     aura: dev-13ecd872706b
@@ -327,9 +324,8 @@ features:
     state: working
   s2idle:
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-edge-c12090520-d781b827.log
-    kernel: d781b827a8b4
-    note: EDGE cut c12090520-d781b827
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-edge-c12092308-5c54ae5a.log
+    note: EDGE cut c12092308-5c54ae5a
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -481,7 +477,6 @@ features:
     state: working
   wifi:
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-edge-c12090520-d781b827.log
-    kernel: d781b827a8b4
-    note: EDGE cut c12090520-d781b827
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-edge-c12092308-5c54ae5a.log
+    note: EDGE cut c12092308-5c54ae5a
     state: working
