@@ -1,0 +1,38 @@
+# J274 (Mac mini M1, T8103) Wave 6 hardware validation evidence
+# Date: 2026-12-09
+# Kernel: 7.3.0-j274-sleep+, aura 1.0.0b20
+
+=== DRM dual external displays (2/2 max simultaneous) ===
+/sys/class/drm/card1-HDMI-A-1: status=connected enabled=enabled dpms=On mode=1920x1080
+/sys/class/drm/card1-DP-1:     status=connected enabled=enabled dpms=On mode=1920x1080
+/sys/class/drm/card1-DP-2:     status=disconnected
+
+/sys/kernel/debug/dri/1/state:
+crtc[47]: crtc-0
+	active=1
+crtc[68]: crtc-1
+	active=1
+connector[49]: HDMI-A-1
+	crtc=crtc-0
+connector[69]: DP-1
+	crtc=crtc-1
+
+dmesg (apple-dcp hot-plug + mode set):
+[103745.856370] apple-dcp 271c00000.dcp: set_digital_out_mode finished:8264
+[103747.120028] apple-dcp 231c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:10
+[103747.124848] apple-dcp 231c00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:10
+[103747.156879] apple-dcp 231c00000.dcp: set_digital_out_mode(color:44 timing:43) "1920x1080": 60 148500 1920 2008 2052 2200 1080 1084 1089 1125 0x48 0x0
+[103747.381612] apple-dcp 231c00000.dcp: set_digital_out_mode finished:8276
+
+=== HDMI / DisplayPort audio ===
+card 8: HDMI [Apple HDMI], device 0: Apple HDMI
+card 9: USBC [Apple USB-C DisplayPort], device 0: Apple USB-C DisplayPort
+aplay -D plughw:8,0 -f S32_LE -r 48000 -c 2 -d 1 /dev/zero -> rc=0
+aplay -D plughw:9,0 -f S32_LE -r 48000 -c 2 -d 1 /dev/zero -> rc=0
+
+=== USB-C PD (tps6598x / apple,cd321x) ===
+/sys/class/typec/port0 -> i2c-0/0-003f/typec/port0 (usb_power_delivery_revision=2.0)
+/sys/class/typec/port1 -> i2c-0/0-0038/typec/port1 (data_role=[host], power_role=[source], usb_power_delivery_revision=2.0)
+/sys/class/typec/port1-partner present
+tps6598x-source-psy-0-0038: POWER_SUPPLY_TYPE=USB, POWER_SUPPLY_USB_TYPE=C [PD]
+tps6598x-source-psy-0-003f: POWER_SUPPLY_TYPE=USB, POWER_SUPPLY_USB_TYPE=[C] PD

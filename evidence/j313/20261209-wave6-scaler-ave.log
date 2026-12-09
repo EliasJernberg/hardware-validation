@@ -1,0 +1,25 @@
+# J313 (MacBook Air M1, T8103) Wave 6 hardware validation evidence
+# Date: 2026-12-09
+# 1) apple-scaler (MSR10): Linux 7.3.0-828e7479833a+ (aurora-silicon/linux main 828e7479833a), aura 1.0.0b19-gb226aae1
+# 2) apple-ave (H.264 + HEVC): Linux 7.3.0-7-aurora, aura 1.0.0b19-gb226aae1
+
+=== apple-scaler (MSR10) on 828e7479833a ===
+/dev/video10: apple-scaler
+[    0.056550] platform 263000000.scaler: Adding to iommu group 8
+[    3.322316] apple-scaler 263000000.scaler: MSR hardware-version 10, id 0xb001c, stale status 0x0
+
+V4L2 M2M test (solid green NV12 Y=0x90 U=0x36 V=0x22 -> AB24/BA24):
+NV12_640x480->AB24_640x480: PASS (640x480 [1p] -> 640x480 [1p], bytesused=1228800, mid_px=00 d7 00 ff, nonzero=614400/1228800)
+NV12_640x480->AB24_320x240: PASS (640x480 [1p] -> 320x240 [1p], bytesused=307200, mid_px=00 d7 00 ff, nonzero=153600/307200)
+NV12_640x480->BA24_1280x720: PASS (640x480 [1p] -> 1280x720 [1p], bytesused=3686400, mid_px=00 d7 00 ff, nonzero=1843200/3686400)
+scaler_rc=0
+DART faults: none
+
+=== apple-ave H.264 + HEVC encode on 7.3.0-7-aurora ===
+ffmpeg -f lavfi -i testsrc=duration=1:size=640x480:rate=30 -pix_fmt nv12 -c:v h264_v4l2m2m -b:v 2M
+H264 PSNR: y:57.730973 u:54.231894 v:54.499133 average:56.299306 min:47.167740 max:59.171650 (30 frames)
+
+ffmpeg -f lavfi -i testsrc=duration=1:size=640x480:rate=30 -pix_fmt nv12 -c:v hevc_v4l2m2m -b:v 2M
+[hevc_v4l2m2m] Using device /dev/video12 (driver 'apple-ave' on card 'Apple AVE video encoder' in mplane mode)
+frame=30 size=38619B
+HEVC PSNR (settb=1/30,setpts=N): y:53.585283 u:38.670829 v:34.528740 average:40.741738 min:40.577234 max:40.840936

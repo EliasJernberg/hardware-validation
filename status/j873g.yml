@@ -216,6 +216,16 @@ features:
       NV16 -> 351153 B icpf encode (/dev/video12) and hardware decode (/dev/video13,
       Y-PSNR 75.05 dB, UV-PSNR 99.90 dB).'
     state: working
+  reboot:
+    aura: dev-8a881300c775
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave6-reboot.log
+    kernel: d4d3283ec719
+    note: Clean warm reboots verified across EDGE cut d4d3283ec719 and stock kernel;
+      /dev/watchdog0 (Apple SoC Watchdog, 30s timeout, KEEPALIVEPING=1) bound. Power-off
+      and watchdog reset not separately exercised.
+    state: partial
   s2idle:
     aura: 1.0.0b19-g4d795572
     by: sithglan
