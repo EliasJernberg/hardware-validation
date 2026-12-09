@@ -1,0 +1,41 @@
+# j616s usb: USB-C Right (sn201202x 2-0c, dwc3 392280000, phy 392a90000) partner drop x2 on saved EDGE 5c54ae5a (contains linux#5261 9e763ab9), 2026-12-10, MAC-J616S
+# Before #5261 (EDGE 669c36d9): same unbind/bind = dwc3 soft reset -110 x3, port dead until reboot (linux#5237).
+# default cmdline, no reboot, aura dev-3e3cc5689ead (saved Stage 2)
+7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
+saved_entry=d00050d0adac442e80636d5a96d20cd4-7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
+boot_success=1
+next_entry=
+Enforcing
+0
+--- drop log
+0
+total 0
+-r--r--r--. 1 root root 16384 Dec 10 00:04 accessory_mode
+lrwxrwxrwx. 1 root root     0 Dec 10 00:04 device -> ../../port1
+drop 1 partner=/sys/class/typec/port1-partner /sys/class/typec/port2-partner /sys/class/typec/port3-partner 
+drop 2 partner=/sys/class/typec/port1-partner /sys/class/typec/port2-partner /sys/class/typec/port3-partner 
+Dec 10 00:04:54 mbp kernel: phy-apple-t6040-usb2 392a90000.phy: USB3 PHY asleep: uc 0xc81 -> 0x0, cfg 0x4/0x100
+Dec 10 00:05:00 mbp kernel: phy-apple-t6040-usb2 392a90000.phy: USB2 event status 0x1
+Dec 10 00:05:00 mbp kernel: phy-apple-t6040-usb2 392a90000.phy: USB2 device sequence complete
+Dec 10 00:05:00 mbp kernel: phy-apple-t6040-usb2 392a90000.phy: RTKit: Initializing (protocol version 12)
+Dec 10 00:05:00 mbp kernel: phy-apple-t6040-usb2 392a90000.phy: USB3 PHY tuned: lane 0, coprocessor started, uc 0x881 -> 0xc81
+Dec 10 00:05:00 mbp kernel: dwc3-apple 392280000.usb: No USB3 device PHY: gadget at high speed
+Dec 10 00:05:19 mbp kernel: phy-apple-t6040-usb2 392a90000.phy: USB3 PHY asleep: uc 0xc81 -> 0x0, cfg 0x4/0x100
+Dec 10 00:05:25 mbp kernel: phy-apple-t6040-usb2 392a90000.phy: USB2 event status 0x1
+Dec 10 00:05:25 mbp kernel: phy-apple-t6040-usb2 392a90000.phy: USB2 device sequence complete
+Dec 10 00:05:25 mbp kernel: phy-apple-t6040-usb2 392a90000.phy: RTKit: Initializing (protocol version 12)
+Dec 10 00:05:25 mbp kernel: phy-apple-t6040-usb2 392a90000.phy: USB3 PHY tuned: lane 0, coprocessor started, uc 0x881 -> 0xc81
+Dec 10 00:05:25 mbp kernel: dwc3-apple 392280000.usb: No USB3 device PHY: gadget at high speed
+soft_reset_failed_since=0
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 003: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+        |__ Port 004: Dev 004, If 0, Class=Billboard, Driver=usb-billboard, 12M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+disconnected
+connected
+disconnected
+--- kernel err
+-- No entries --
+
+0
