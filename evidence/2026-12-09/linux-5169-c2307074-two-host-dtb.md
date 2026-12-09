@@ -1,0 +1,3 @@
+# Linux #5169 native six-board DTB comparison
+
+J473 and J316s compiled the two sets of six board DTBs with DTC 1.8.1. All 12 outputs were bit-identical between hosts. Exact PR head `c2307074efc72e2386ef2e94d80f00c500cf3ae2` removed the ISP camera-indicator property for J713, J616s and J615. J700, K114s and K116s retained the property and their DTBs were unchanged. The merge-tree check against `c88ec7dda7f3d` resolved cleanly as `0ff242236f4702ddac8614b56a191479c89d9446`. This is a native compile and property comparison. Tainted evidence: no. [Test report](https://github.com/aurora-silicon/linux/pull/5169#issuecomment-7540164337)
