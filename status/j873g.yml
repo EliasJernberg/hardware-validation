@@ -1,0 +1,177 @@
+# Status for j873g. Edit with tools/hv set; history: git log -p status/j873g.yml
+features:
+  ane:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5211
+    kernel: 48ed848bfb37
+    note: T8152 H18G ANE driver + DART merged in linux#5211 with live J873g inference
+      verification.
+    state: working
+  bluetooth:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: btcentauri PCI HCI hci0 UP RUNNING.
+    state: working
+  boot:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: Debian testing boots to Sway Wayland in 8.636s with 0 failed units (taint
+      4 CPU_OUT_OF_SPEC); stub 27.2, mBoot-20457.41.3.
+    state: working
+  cpu-info:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: 'lscpu + cpufreq: 6 E-cores (972-2940 MHz) + 6 P/M-cores (1440-4788 MHz),
+      12/12 online.'
+    state: working
+  cpufreq:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: 'All 12 CPUs online: policy0 P/M-cluster 1440-4788 MHz, policy1 E-cluster
+      972-2940 MHz.'
+    state: working
+  crypto-aes:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5219
+    kernel: 698b04c2fca6
+    note: apple-aes (ctr/cbc/ecb-aes-apple-sio) + SIO DART merged in linux#5219; selftests
+      passed live on J873g.
+    state: working
+  deep-sleep:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5218
+    kernel: cf557eddae46
+    note: Opt-in T8152 S2R foundation merged in linux#5218; not yet default-enabled
+      across all drivers.
+    state: partial
+  ethernet:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: RTL8127A (r8169) end0 link UP at 1000Mb/s Full duplex with active SSH traffic.
+    state: working
+  ext-display:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: External 1920x1200 display active on card0-DP-1 via apple-dcpib.
+    state: working
+  gpu:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/mesa/issues/1554#issuecomment-7550345375
+    kernel: 63108936100b
+    note: 'G18G B1 Vulkan 1.4.363 (Borealis) on /dev/dri/renderD128: mesa#1554 (+123
+      Fail->Pass, 0 regressions), mesa#611 (bit 52 compute + 64/64 private-scratch
+      compute PASS), mesa#1334 (2,651 robustness/SSBO CTS cases 0 diffs, 382 folded
+      shaders under nosoft, 6,800/6,800 word-fields PASS), 0 GPU faults.'
+    state: working
+  nvme:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: 'APPLE SSD AP0256Z: 128 MiB direct+fsync write 2.8 GB/s, SHA-256 verified,
+      2T discard.'
+    state: working
+  power-profiles:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5089
+    kernel: e357ca13916f
+    note: T8152 CLPC low-power profile and SMC notice merged in linux#5089 and verified
+      on J873g.
+    state: working
+  s2idle:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5276#issuecomment-7551591150
+    kernel: 38c07fa7c742
+    note: rtcwake -d /dev/rtc0 -m freeze -s 3 (apple-pmu-rtc) s2idle suspend/wake
+      passed cleanly on J873g.
+    state: working
+  smc:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: macsmc_hwmon exposes 125 temp channels and 1 fan; apple-pmu-rtc wakeup enabled.
+    state: working
+  speakers:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: AppleJ873 ALSA card 0 registered and speakerguardd active.
+    state: working
+  stub-272:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: OS stub and system firmware both 27.2 (mBoot-20457.41.3).
+    state: working
+  usb:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: 8 USB 2.0/3.0 root hubs enumerated; Apple USB2.0/3.1 hubs and HID keyboard/mouse
+      active.
+    state: working
+  video:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: avd bound on /dev/video10 (device probe check only on this boot).
+    state: partial
+  video-enc:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: apple-ave bound on /dev/video11 with 26B123 firmware (device probe check
+      only on this boot).
+    state: partial
+  wifi:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
+    kernel: 63108936100b
+    note: Apple N1 (apple_centauri) auto-boots on probe (j873-ftab.bin) and associates
+      on 5 GHz 80 MHz channel 44.
+    state: working

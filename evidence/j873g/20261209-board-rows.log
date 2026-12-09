@@ -1,0 +1,81 @@
+# J873g (Mac mini M6, 2026, T8152 / G18G B1) board rows, 2026-12-09
+# Debian testing, kernel 7.3.0-aurora-j873-ave+ (aurora-silicon/linux 63108936100b),
+# aura stage1 1.0.0b19-g4d795572 / stage2 1.0.0b19-g4d795572-dirty,
+# stub 27.2 (asahi,os-fw-version=27.2, asahi,system-fw-version=27.2), mBoot-20457.41.3,
+# Mesa Borealis Vulkan 1.4.363, Sway Wayland desktop.
+# Redacted: hostname, user name, ESP UUID, MAC/BT addresses, SSID/BSSID, IPs.
+
+### boot & stub-272
+kernel=7.3.0-aurora-j873-ave+ (63108936100b)
+aura_stage1=1.0.0b19-g4d795572
+aura_stage2=1.0.0b19-g4d795572-dirty
+iboot1=mBoot-20457.41.3
+iboot2=mBoot-20457.41.3
+os_fw=27.2
+system_fw=27.2
+failed_units=0
+tainted=4 (CPU_OUT_OF_SPEC)
+Startup finished in 473ms (kernel) + 8.163s (userspace) = 8.636s
+graphical.target reached after 8.163s in userspace (Sway Wayland).
+RESULT boot working: Debian testing boots to Sway Wayland in 8.636s with 0 failed units; stub 27.2, aura 1.0.0b19-g4d795572.
+RESULT stub-272 working: OS stub and system firmware both 27.2 (mBoot-20457.41.3).
+
+### ext-display
+card0-DP-1: status=connected enabled=enabled modes=1920x1200 1600x1200 1680x1050
+card1-DP-2: status=disconnected enabled=disabled
+RESULT ext-display working: external 1920x1200 display active on card0-DP-1 via apple-dcpib.
+
+### gpu
+/dev/dri/card2 /dev/dri/renderD128 (aurora-g18 580000000.gpu, G18G B1, J873G18G26B123)
+vulkaninfo: deviceName=Apple M6 (G18G B1), driverName=Borealis, apiVersion=1.4.363
+Additional CTS/compute verification on this boot:
+- aurora-silicon/mesa#1554: +123 Fail->Pass (+45 compute, +78 graphics float_controls), 0 regressions, 0 GPU faults
+- aurora-silicon/mesa#750 & #611: dEQP-VK.compute.pipeline.basic.* 76/76 supported PASS + 64/64 private-scratch compute PASS (bit 52 DRM_ASAHI_FEATURE_G18_COMPUTE_RESOURCES=1)
+- aurora-silicon/mesa#1334: 2,651 robustness/SSBO CTS cases x 2 modes x 2 arms (0 status diffs, 382 folded shaders under nosoft) + 6,800/6,800 brl-vulkan-ssbo-word-fields PASS
+RESULT gpu working: G18G B1 Vulkan 1.4.363 active on /dev/dri/renderD128 with CTS compute/graphics/robustness verification.
+
+### speakers
+ALSA card 0: AppleJ873 [Mac mini J873] (Primary + Secondary), card 1/2: Apple DisplayPort
+speakerguardd: active
+RESULT speakers working: AppleJ873 ALSA playback device registered and speakerguardd active.
+
+### wifi & bluetooth
+apple_centauri 0000:01:00.0: ROM boot apple/centauri/j873-ftab.bin succeeded (stage=0x4, LTSSM=0x11)
+wlp1s0f0: UP, managed, channel 44 (5220 MHz), width 80 MHz, txpower 14.00 dBm
+hci0: Type Primary Bus PCI UP RUNNING (btcentauri)
+RESULT wifi working: Apple N1 wlp1s0f0 auto-boots on probe and associates on 5 GHz (80 MHz channel 44).
+RESULT bluetooth working: btcentauri PCI HCI hci0 UP RUNNING.
+
+### smc
+hwmon0: macsmc_hwmon (125 temp channels, 1 fan)
+hwmon1: tas2764 (1 temp channel)
+rtc0: apple-pmu-rtc (wakeup=enabled); rtc1: macsmc-rtc (verified on 38c07fa7c742 boot)
+RESULT smc working: macsmc_hwmon exposes 125 temp sensors and fan control; apple-pmu-rtc wakeup enabled.
+
+### cpufreq & cpu-info
+nproc=12 (On-line CPU(s) list: 0-11)
+policy0 (cpus 0,7-11 P/M-cluster): 1440-4788 MHz (cur 4788 MHz)
+policy1 (cpus 1-6 E-cluster): 972-2940 MHz (cur 2940 MHz)
+governors: ondemand userspace powersave performance schedutil
+RESULT cpufreq working: all 12 CPUs online, P/M-cluster 1440-4788 MHz and E-cluster 972-2940 MHz.
+RESULT cpu-info working: lscpu + cpufreq confirm 6 E-cores (972-2940 MHz) + 6 P/M-cores (1440-4788 MHz), 12/12 online.
+
+### nvme
+nvme0n1: APPLE SSD AP0256Z 233.8G, DISC-MAX=2T
+dd if=/dev/zero of=/tmp/hv_nvme_test bs=1M count=128 oflag=direct conv=fsync -> 2.8 GB/s
+sha256=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917 (MATCH)
+RESULT nvme working: APPLE SSD AP0256Z 128 MiB direct+fsync write 2.8 GB/s, SHA-256 verified, 2T discard.
+
+### ethernet
+r8169 0000:02:00.0 end0: RTL8127A, 1000Mb/s Full duplex, Link detected: yes (operstate up)
+RESULT ethernet working: RTL8127A (r8169) end0 link up at 1000Mb/s Full duplex, SSH traffic verified.
+
+### usb
+8 USB 2.0/3.0 root hubs enumerated; Apple USB2.0/USB3.1 hubs, Apple Aluminium Keyboard, and USB mouse active.
+RESULT usb working: USB 2.0/3.1 hubs and HID peripherals enumerated across 8 root hubs.
+
+### video & video-enc
+video10: avd
+video11: apple-ave (283064000.video-codec: firmware build 26B123)
+RESULT video partial: avd bound on /dev/video10 (device probe check only on this boot).
+RESULT video-enc partial: apple-ave bound on /dev/video11 with 26B123 firmware (device probe check only on this boot).
