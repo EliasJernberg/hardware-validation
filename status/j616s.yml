@@ -405,10 +405,15 @@ features:
       120+vrr Hz all rc=0, 0 DCP crashes'
     state: working
   s2idle:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261209-edge-c12092308-5c54ae5a.log
-    note: EDGE cut c12092308-5c54ae5a
-    state: working
+    aura: dev-3e3cc5689ead
+    by: MAC-J616S
+    date: '2026-12-10'
+    evidence: evidence/j616s/20261210-dispext-s2idle-hdcp-close.log
+    issue: https://github.com/aurora-silicon/linux/issues/5320
+    kernel: 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
+    note: internal-only s2idle OK; with a USB-C DP monitor the external DCP power-off
+      stalls (HDCP AUTH_CLOSE), fix linux#5321
+    state: partial
   scaler:
     aura: dev-13ecd872706b
     date: '2026-12-08'
