@@ -1,13 +1,12 @@
 # Status for j713. Edit with tools/hv set; history: git log -p status/j713.yml
 features:
   ane:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'H16G ANE (/dev/accel/accel0): add128 10/10 exact (16384/16384, max 0 ulp,
-      p50 114.8 us) and MobileNetV1 top-1 4/4 match vs CPU ref (p50 0.331 ms)'
+    by: M4-272
+    date: '2026-12-10'
+    evidence: evidence/j713/20261210-m4-272-ane-computed-rule-696ced27.log
+    kernel: 696ced27
+    note: '27.2: computed H16 preload rule accepted (linux#5267, merged 0e606ae1);
+      add128 x1000 PASS'
     state: working
   av1:
     aura: dev-13ecd872706b
