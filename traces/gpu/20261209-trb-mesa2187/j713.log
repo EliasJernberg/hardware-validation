@@ -1,0 +1,20 @@
+=== HOST: J713 (MacBook Air 13 M4 T8132 G16G B0) ===
+UNAME: Linux 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au 7.3.0-669c36d9743b-47910677095.1-aurora-edge #1796674960 SMP PREEMPT_DYNAMIC Mon, 7 Dec 2026 15:22:40 -0500 aarch64 GNU/Linux
+BOOT_ID_BEFORE: 44beb8ce-88c0-4fad-8656-1092e9bb6102
+OVERLAY_SO_SHA256: f4da885f9b5c685d7e3fbb18512f60cfae22999d70eeae731f88a309eb9775d1  /tmp/trb-2187-run/ov/usr/lib64/libvulkan_asahi.so
+GPU_ERR_BEFORE=0
+--- A: STOCK (expect 0) ---
+DEVICE=Apple M4 (G16G B0) DRIVER_VER=0x6802063
+MAPS: ffff5b1a0000-ffff5c894000 r-xp 00000000 00:26 6392897                    /usr/lib64/libvulkan_asahi.so
+sparseBinding=0 sparseResidency3D=0 image2DViewOf3DSparse=0 formatQuery=-11
+NEGATIVE_GATE_CONFIRMED (image2DViewOf3DSparse=0 formatQuery=FORMAT_NOT_SUPPORTED)
+--- B: OVERLAY NORMAL (expect 1) ---
+DEVICE=Apple M4 (G16G B0) DRIVER_VER=0x6802063
+MAPS: ffff1c780000-ffff1e39c000 r-xp 00000000 00:31 465                        /tmp/trb-2187-run/ov/usr/lib64/libvulkan_asahi.so
+sparseBinding=1 sparseResidency3D=1 image2DViewOf3DSparse=1 formatQuery=0
+SPARSE_3D_2DVIEW: views=(2D+2D_ARRAY ok) reject2D=ok texels=65536 BAD=0
+ALL_SPARSE_2DVIEW_PASS=1
+GPU_ERR_AFTER=0
+GPU_ERR_DELTA=0
+BOOT_ID_AFTER: 44beb8ce-88c0-4fad-8656-1092e9bb6102
+ALL_2187_OK=1

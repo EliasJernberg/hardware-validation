@@ -1,0 +1,20 @@
+=== HOST: K114s (MacBook Pro 14 M5 Pro T6050 G17S B1) ===
+UNAME: Linux k114s 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
+BOOT_ID_BEFORE: 0d2c0ed7-d695-453c-a993-5b9742d621bc
+OVERLAY_SO_SHA256: f4da885f9b5c685d7e3fbb18512f60cfae22999d70eeae731f88a309eb9775d1  /tmp/trb-2187-run/ov/usr/lib64/libvulkan_asahi.so
+GPU_ERR_BEFORE=0
+--- A: STOCK (expect 0) ---
+DEVICE=Apple M5 Pro (G17S B1) DRIVER_VER=0x6802063
+MAPS: fffef06f0000-fffef1de0000 r-xp 00000000 00:27 1063023                    /usr/lib64/libvulkan_asahi.so
+sparseBinding=1 sparseResidency3D=1 image2DViewOf3DSparse=0 formatQuery=-11
+NEGATIVE_GATE_CONFIRMED (image2DViewOf3DSparse=0 formatQuery=FORMAT_NOT_SUPPORTED)
+--- B: OVERLAY NORMAL (expect 1) ---
+DEVICE=Apple M5 Pro (G17S B1) DRIVER_VER=0x6802063
+MAPS: ffff1deb0000-ffff1facc000 r-xp 00000000 00:39 13937                      /tmp/trb-2187-run/ov/usr/lib64/libvulkan_asahi.so
+sparseBinding=1 sparseResidency3D=1 image2DViewOf3DSparse=1 formatQuery=0
+SPARSE_3D_2DVIEW: views=(2D+2D_ARRAY ok) reject2D=ok texels=65536 BAD=0
+ALL_SPARSE_2DVIEW_PASS=1
+GPU_ERR_AFTER=0
+GPU_ERR_DELTA=0
+BOOT_ID_AFTER: 0d2c0ed7-d695-453c-a993-5b9742d621bc
+ALL_2187_OK=1
