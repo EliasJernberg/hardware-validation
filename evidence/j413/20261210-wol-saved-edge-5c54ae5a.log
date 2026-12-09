@@ -1,0 +1,97 @@
+# J413 (MacBook Air 13" M2) wake-on-lan re-verify on the SAVED default install, EDGE-A aurora-edge-20261209-1223
+# kernel 7.3.0-5c54ae5ad223 (contains linux#5214), aura dev-3e3cc5689ead; default cmdline; no boot change.
+# (A) deep sleep, RTC wake +75 s, no packet; (B) deep sleep, magic packet at +35 s from a LAN host, RTC backstop +150 s.
+
+2026-12-10T03:44:12+11:00 pre: 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge dev-3e3cc5689ead saved_entry=94373803a51445d0ac819938bea1778a-7.3.0-5c54ae5ad223-48282995863.1-aurora-edge boot_success=1 next_entry= Enforcing 0 notry 53b526198c892a75 b134dc0f-8aba-4f3f-b926-c4176416e7ac 
+2026-12-10T03:44:13+11:00 [control] wld0 10.1.1.230, deep sleep rtc +75s, packet at +0s
+2026-12-10T03:45:54+11:00 [control] ssh back at +101s
+2026-12-10T03:44:16+11:00 aurora kernel: PM: suspend entry (deep)
+2026-12-10T03:45:33+11:00 aurora kernel: brcmfmac 0000:01:00.0: WoWLAN armed for a firmware sleep: the platform relays the wake
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: T8112: wake status 00000000 04000000 00000000 00000000 00000000 00000000 00000000 00000000 (armed 0c004000 04681000 00420220 00000000 3c080000 00000000 00000000 810000a0, entry 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: T8112: spmi vec=0x4->0x4 wake=0x4 ack=0x0->0x4 dcs=0x333->0x333(ok)->0x333->0x333(ok) agx=1 gfx_err=0
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: wake source: NUB.SPMI0.SW3
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: PMGR: 5 words on at the commit were off at the wake: 0x110 0x350 0x358 0x418 0xc00
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: AON PMGR: 2 words on at the commit were off at the wake: 0xb0 0xb8
+2026-12-10T03:45:33+11:00 aurora kernel: brcmfmac 0000:01:00.0: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x8e2068, was 0x8e2068)
+2026-12-10T03:45:33+11:00 aurora kernel: PM: suspend exit
+2026-12-10T03:46:15+11:00 [magic] wld0 10.1.1.230, deep sleep rtc +150s, packet at +35s
+2026-12-10T03:46:51+11:00 [magic] sending packet now
+2026-12-10T03:46:51+11:00 [magic] packet sent at +35s
+2026-12-10T03:47:31+11:00 [magic] ssh back at +75s
+2026-12-10T03:44:16+11:00 aurora kernel: PM: suspend entry (deep)
+2026-12-10T03:45:33+11:00 aurora kernel: brcmfmac 0000:01:00.0: WoWLAN armed for a firmware sleep: the platform relays the wake
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: T8112: wake status 00000000 04000000 00000000 00000000 00000000 00000000 00000000 00000000 (armed 0c004000 04681000 00420220 00000000 3c080000 00000000 00000000 810000a0, entry 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: T8112: spmi vec=0x4->0x4 wake=0x4 ack=0x0->0x4 dcs=0x333->0x333(ok)->0x333->0x333(ok) agx=1 gfx_err=0
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: wake source: NUB.SPMI0.SW3
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: PMGR: 5 words on at the commit were off at the wake: 0x110 0x350 0x358 0x418 0xc00
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: AON PMGR: 2 words on at the commit were off at the wake: 0xb0 0xb8
+2026-12-10T03:45:33+11:00 aurora kernel: brcmfmac 0000:01:00.0: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x8e2068, was 0x8e2068)
+2026-12-10T03:45:33+11:00 aurora kernel: PM: suspend exit
+2026-12-10T03:46:19+11:00 aurora kernel: PM: suspend entry (deep)
+2026-12-10T03:46:52+11:00 aurora kernel: brcmfmac 0000:01:00.0: WoWLAN armed for a firmware sleep: the platform relays the wake
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: T8112: wake status 00000000 00000000 00400000 00000000 00000000 00000000 00000000 00000000 (armed 0c004000 04681000 00420220 00000000 3c080000 00000000 00000000 810000a0, entry 00000000 04000000 00000000 00000000 00000000 00000000 00000000 00000000)
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: T8112: spmi vec=0x4->0x4 wake=0x4 ack=0x0->0x200000 dcs=0x333->0x333(ok)->0x333->0x333(ok) agx=1 gfx_err=0
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: wake source: SMC.OutboxNotEmpty
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: PMGR: 3 words on at the commit were off at the wake: 0x110 0x418 0xc00
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: AON PMGR: 2 words on at the commit were off at the wake: 0xb0 0xb8
+2026-12-10T03:46:52+11:00 aurora kernel: macsmc 23e400000.smc: wake record: MBSE 0x10030, MBSW 00 20 00 00 00 00 00 00: wifibt
+2026-12-10T03:46:52+11:00 aurora kernel: brcmfmac 0000:01:00.0: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x8e2068, was 0x8e2068)
+2026-12-10T03:46:52+11:00 aurora kernel: PM: suspend exit
+aurora kbd=0  sessions: gdm-greeter=psm3
+2026-12-10T03:47:33+11:00 final: 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge dev-3e3cc5689ead saved_entry=94373803a51445d0ac819938bea1778a-7.3.0-5c54ae5ad223-48282995863.1-aurora-edge boot_success=1 next_entry= Enforcing 0 notry 53b526198c892a75 b134dc0f-8aba-4f3f-b926-c4176416e7ac 
+2026-12-10T03:47:33+11:00 boot_id unchanged (no reset)
+
+## saved state before/after
+7.3.0-5c54ae5ad223-48282995863.1-aurora-edge dev-3e3cc5689ead saved_entry=94373803a51445d0ac819938bea1778a-7.3.0-5c54ae5ad223-48282995863.1-aurora-edge boot_success=1 next_entry= Enforcing 0 notry 53b526198c892a75 b134dc0f-8aba-4f3f-b926-c4176416e7ac 
+7.3.0-5c54ae5ad223-48282995863.1-aurora-edge dev-3e3cc5689ead saved_entry=94373803a51445d0ac819938bea1778a-7.3.0-5c54ae5ad223-48282995863.1-aurora-edge boot_success=1 next_entry= Enforcing 0 notry 53b526198c892a75 b134dc0f-8aba-4f3f-b926-c4176416e7ac 
+
+## control kernel log
+2026-12-10T03:44:16+11:00 aurora kernel: PM: suspend entry (deep)
+2026-12-10T03:45:33+11:00 aurora kernel: aurora 206400000.gpu: GPU prepared for deep sleep: submitted=228 completed=228 pending=0
+2026-12-10T03:45:33+11:00 aurora kernel: brcmfmac 0000:01:00.0: WoWLAN armed for a firmware sleep: the platform relays the wake
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: 6 coprocessors up and stopped
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: 162 of 213 AP pins changed by the sleep, all put back
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: T8112: wake status 00000000 04000000 00000000 00000000 00000000 00000000 00000000 00000000 (armed 0c004000 04681000 00420220 00000000 3c080000 00000000 00000000 810000a0, entry 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: T8112: spmi vec=0x4->0x4 wake=0x4 ack=0x0->0x4 dcs=0x333->0x333(ok)->0x333->0x333(ok) agx=1 gfx_err=0
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: back from sleep, boot object resumes 0 -> 1
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: wake source: NUB.SPMI0.SW3
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: PMGR: 5 words on at the commit were off at the wake: 0x110 0x350 0x358 0x418 0xc00
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: AON PMGR: 2 words on at the commit were off at the wake: 0xb0 0xb8
+2026-12-10T03:45:33+11:00 aurora kernel: brcmfmac 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
+2026-12-10T03:45:33+11:00 aurora kernel: brcmfmac 0000:01:00.0: S2R: L1.2 off on the link set up again
+2026-12-10T03:45:33+11:00 aurora kernel: brcmfmac 0000:01:00.0: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x8e2068, was 0x8e2068)
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: PCIe quiesce: L2 timed out on 1 port(s) (mask 0x1, reached on 0)
+2026-12-10T03:45:33+11:00 aurora kernel: PM: suspend exit
+
+## magic kernel log
+2026-12-10T03:44:16+11:00 aurora kernel: PM: suspend entry (deep)
+2026-12-10T03:45:33+11:00 aurora kernel: aurora 206400000.gpu: GPU prepared for deep sleep: submitted=228 completed=228 pending=0
+2026-12-10T03:45:33+11:00 aurora kernel: brcmfmac 0000:01:00.0: WoWLAN armed for a firmware sleep: the platform relays the wake
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: 6 coprocessors up and stopped
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: 162 of 213 AP pins changed by the sleep, all put back
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: T8112: wake status 00000000 04000000 00000000 00000000 00000000 00000000 00000000 00000000 (armed 0c004000 04681000 00420220 00000000 3c080000 00000000 00000000 810000a0, entry 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: T8112: spmi vec=0x4->0x4 wake=0x4 ack=0x0->0x4 dcs=0x333->0x333(ok)->0x333->0x333(ok) agx=1 gfx_err=0
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: back from sleep, boot object resumes 0 -> 1
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: wake source: NUB.SPMI0.SW3
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: PMGR: 5 words on at the commit were off at the wake: 0x110 0x350 0x358 0x418 0xc00
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: AON PMGR: 2 words on at the commit were off at the wake: 0xb0 0xb8
+2026-12-10T03:45:33+11:00 aurora kernel: brcmfmac 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
+2026-12-10T03:45:33+11:00 aurora kernel: brcmfmac 0000:01:00.0: S2R: L1.2 off on the link set up again
+2026-12-10T03:45:33+11:00 aurora kernel: brcmfmac 0000:01:00.0: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x8e2068, was 0x8e2068)
+2026-12-10T03:45:33+11:00 aurora kernel: apple-sleep 23b700000.sleep: PCIe quiesce: L2 timed out on 1 port(s) (mask 0x1, reached on 0)
+2026-12-10T03:45:33+11:00 aurora kernel: PM: suspend exit
+2026-12-10T03:46:19+11:00 aurora kernel: PM: suspend entry (deep)
+2026-12-10T03:46:52+11:00 aurora kernel: aurora 206400000.gpu: GPU prepared for deep sleep: submitted=240 completed=240 pending=0
+2026-12-10T03:46:52+11:00 aurora kernel: brcmfmac 0000:01:00.0: WoWLAN armed for a firmware sleep: the platform relays the wake
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: 6 coprocessors up and stopped
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: 162 of 213 AP pins changed by the sleep, all put back
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: T8112: wake status 00000000 00000000 00400000 00000000 00000000 00000000 00000000 00000000 (armed 0c004000 04681000 00420220 00000000 3c080000 00000000 00000000 810000a0, entry 00000000 04000000 00000000 00000000 00000000 00000000 00000000 00000000)
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: T8112: spmi vec=0x4->0x4 wake=0x4 ack=0x0->0x200000 dcs=0x333->0x333(ok)->0x333->0x333(ok) agx=1 gfx_err=0
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: back from sleep, boot object resumes 1 -> 2
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: wake source: SMC.OutboxNotEmpty
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: PMGR: 3 words on at the commit were off at the wake: 0x110 0x418 0xc00
+2026-12-10T03:46:52+11:00 aurora kernel: apple-sleep 23b700000.sleep: AON PMGR: 2 words on at the commit were off at the wake: 0xb0 0xb8
+2026-12-10T03:46:52+11:00 aurora kernel: macsmc 23e400000.smc: wake record: MBSE 0x10030, MBSW 00 20 00 00 00 00 00 00: wifibt
+2026-12-10T03:46:52+11:00 aurora kernel: brcmfmac 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
+2026-12-10T03:46:52+11:00 aurora kernel: brcmfmac 0000:01:00.0: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x39008fcb, shared 0x8e2068, was 0x8e2068)
+2026-12-10T03:46:52+11:00 aurora kernel: PM: suspend exit
