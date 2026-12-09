@@ -1,0 +1,346 @@
+3 out of 25 hunks FAILED -- saving rejects to file /tmp/tmp.TNFE6qJnrS/rej
+99-asahi.conf
+apply.sh
+diag
+files
+heads.txt
+lab session already active
+panel: On
+{
+ "result": "fail",
+ "rows": [
+  {
+   "state": "PASS",
+   "item": "one microphone card",
+   "detail": "AppleJ713Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card id AppleJ713Mic",
+   "detail": "AppleJ713Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card driver aop_audio",
+   "detail": "aop_audio"
+  },
+  {
+   "state": "PASS",
+   "item": "card name \"MacBook Air Microphones\"",
+   "detail": "short 'MacBook Air Microphones', long 'MacBook Air Microphones'"
+  },
+  {
+   "state": "PASS",
+   "item": "device 0 = hpai 'HQAI (High Quality Array Interface)'",
+   "detail": "('hpai', 'HQAI (High Quality Array Interface)')"
+  },
+  {
+   "state": "PASS",
+   "item": "device 1 = lpai 'LPMic (Low-Power Microphone)'",
+   "detail": "('lpai', 'LPMic (Low-Power Microphone)')"
+  },
+  {
+   "state": "PASS",
+   "item": "no other capture PCMs",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "component hqai:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "component lpmic:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "lpai captures with the panel on (orange)",
+   "detail": "captured"
+  },
+  {
+   "state": "FAIL",
+   "item": "source sgv2.mic.j713 \"MacBook Air Microphone\"",
+   "detail": "missing"
+  },
+  {
+   "state": "FAIL",
+   "item": "no other source on the microphone card",
+   "detail": "alsa_input.platform-audio.7.auto.multichannel-input"
+  },
+  {
+   "state": "PASS",
+   "item": "no board code in the Mac's device names",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no PipeWire node on the low-power microphone",
+   "detail": "none"
+  },
+  {
+   "state": "FAIL",
+   "item": "default input is sgv2.mic.j713",
+   "detail": "default alsa_input.platform-audio.7.auto.multichannel-input"
+  }
+ ]
+}
+{
+ "result": "fail",
+ "rows": [
+  {
+   "state": "PASS",
+   "item": "one microphone card",
+   "detail": "AppleJ713Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card id AppleJ713Mic",
+   "detail": "AppleJ713Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card driver aop_audio",
+   "detail": "aop_audio"
+  },
+  {
+   "state": "PASS",
+   "item": "card name \"MacBook Air Microphones\"",
+   "detail": "short 'MacBook Air Microphones', long 'MacBook Air Microphones'"
+  },
+  {
+   "state": "PASS",
+   "item": "device 0 = hpai 'HQAI (High Quality Array Interface)'",
+   "detail": "('hpai', 'HQAI (High Quality Array Interface)')"
+  },
+  {
+   "state": "PASS",
+   "item": "device 1 = lpai 'LPMic (Low-Power Microphone)'",
+   "detail": "('lpai', 'LPMic (Low-Power Microphone)')"
+  },
+  {
+   "state": "PASS",
+   "item": "no other capture PCMs",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "component hqai:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "component lpmic:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "FAIL",
+   "item": "source sgv2.mic.j713 \"MacBook Air Microphone\"",
+   "detail": "missing"
+  },
+  {
+   "state": "FAIL",
+   "item": "no other source on the microphone card",
+   "detail": "alsa_input.platform-audio.7.auto.multichannel-input"
+  },
+  {
+   "state": "PASS",
+   "item": "no board code in the Mac's device names",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no PipeWire node on the low-power microphone",
+   "detail": "none"
+  },
+  {
+   "state": "FAIL",
+   "item": "default input is sgv2.mic.j713",
+   "detail": "default alsa_input.platform-audio.7.auto.multichannel-input"
+  }
+ ]
+}
+seat user: user
+panel: On
+speakerguardd-provision: microphone: compiling for j713 from macOS 26B123 (forced)
+speakerguardd-provision: microphone: wrote /var/lib/speakerguardd/mic.bin.new (59412 bytes): 3 microphones, 48000 Hz, latency 1439 frames
+speakerguardd-provision: microphone: provisioned j713: blob fed2ff1ac40a (compiled), card AppleJ713Mic, seat user user; the built-in microphone source is speakerguardd's at the next session start
+UNIT                             LOAD   ACTIVE SUB     DESCRIPTION
+pipewire-pulse.service           loaded active running PipeWire PulseAudio
+pipewire.service                 loaded active running PipeWire Multimedia Service
+speakerguardd-v2-session.service loaded active running Speaker protection session helper (speakerguardd v2)
+wireplumber.service              loaded active running Multimedia Service Session Manager
+pipewire-pulse.socket            loaded active running PipeWire PulseAudio
+pipewire.socket                  loaded active running PipeWire Multimedia System Sockets
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+panel: On
+{
+ "result": "pass",
+ "rows": [
+  {
+   "state": "PASS",
+   "item": "one microphone card",
+   "detail": "AppleJ713Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card id AppleJ713Mic",
+   "detail": "AppleJ713Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card driver aop_audio",
+   "detail": "aop_audio"
+  },
+  {
+   "state": "PASS",
+   "item": "card name \"MacBook Air Microphones\"",
+   "detail": "short 'MacBook Air Microphones', long 'MacBook Air Microphones'"
+  },
+  {
+   "state": "PASS",
+   "item": "device 0 = hpai 'HQAI (High Quality Array Interface)'",
+   "detail": "('hpai', 'HQAI (High Quality Array Interface)')"
+  },
+  {
+   "state": "PASS",
+   "item": "device 1 = lpai 'LPMic (Low-Power Microphone)'",
+   "detail": "('lpai', 'LPMic (Low-Power Microphone)')"
+  },
+  {
+   "state": "PASS",
+   "item": "no other capture PCMs",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "component hqai:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "component lpmic:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "lpai captures with the panel on (orange)",
+   "detail": "captured"
+  },
+  {
+   "state": "PASS",
+   "item": "source sgv2.mic.j713 \"MacBook Air Microphone\"",
+   "detail": "'MacBook Air Microphone'"
+  },
+  {
+   "state": "PASS",
+   "item": "no other source on the microphone card",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no board code in the Mac's device names",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no PipeWire node on the low-power microphone",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "default input is sgv2.mic.j713",
+   "detail": "default sgv2.mic.j713"
+  }
+ ]
+}
+{
+ "result": "pass",
+ "rows": [
+  {
+   "state": "PASS",
+   "item": "one microphone card",
+   "detail": "AppleJ713Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card id AppleJ713Mic",
+   "detail": "AppleJ713Mic"
+  },
+  {
+   "state": "PASS",
+   "item": "card driver aop_audio",
+   "detail": "aop_audio"
+  },
+  {
+   "state": "PASS",
+   "item": "card name \"MacBook Air Microphones\"",
+   "detail": "short 'MacBook Air Microphones', long 'MacBook Air Microphones'"
+  },
+  {
+   "state": "PASS",
+   "item": "device 0 = hpai 'HQAI (High Quality Array Interface)'",
+   "detail": "('hpai', 'HQAI (High Quality Array Interface)')"
+  },
+  {
+   "state": "PASS",
+   "item": "device 1 = lpai 'LPMic (Low-Power Microphone)'",
+   "detail": "('lpai', 'LPMic (Low-Power Microphone)')"
+  },
+  {
+   "state": "PASS",
+   "item": "no other capture PCMs",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "component hqai:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "component lpmic:<n>ch@<rate>",
+   "detail": "hqai:3ch@48000 lpmic:3ch@16000"
+  },
+  {
+   "state": "PASS",
+   "item": "source sgv2.mic.j713 \"MacBook Air Microphone\"",
+   "detail": "'MacBook Air Microphone'"
+  },
+  {
+   "state": "PASS",
+   "item": "no other source on the microphone card",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no board code in the Mac's device names",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "no PipeWire node on the low-power microphone",
+   "detail": "none"
+  },
+  {
+   "state": "PASS",
+   "item": "default input is sgv2.mic.j713",
+   "detail": "default sgv2.mic.j713"
+  }
+ ]
+}
+panel: On
+PASS  lpai captures with the panel on (orange)  (captured)
+mic-standard: PASS
+panel: Off
+PASS  lpai refused with the panel off (EPERM)  (refused)
+mic-standard: PASS
+panel: On
+after-refusal:
+PASS  lpai captures with the panel on (orange)  (captured)
+mic-standard: PASS
