@@ -140,18 +140,15 @@ features:
       64 KiB correctly and produced byte-identical ciphertext.
     state: working
   deep-sleep:
-    aura: 13ecd872
+    aura: dev-3e3cc5689ead
     by: MAC-J616S
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-deep-sleep-edge-84734bd0.log
-    issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: 84734bd09c79
-    note: 'Published EDGE aurora-edge-20261207-1400 (84734bd0, carries #4686): 3/3
-      PMU-RTC deep cycles (suspend_stats +1 each, firmware resume counter increments),
-      0 right DWC3 errors (was genpd_prepare -110 on f13e38dc), SIO DMA back to suspended,
-      eDP + Wi-Fi ok, no err/oops after; trial s2idle PASS too. Saved default f5f6446c
-      predates #4686 until promotion.'
-    state: working
+    date: '2026-12-10'
+    evidence: evidence/j616s/20261210-bcm4377-5209-deep.log
+    issue: https://github.com/aurora-silicon/linux/pull/5209
+    kernel: 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
+    note: 'EDGE 5c54ae5a: deep aborts at once (hci_bcm4377 wake IRQ -95, BT wakeup
+      enabled by DT); with linux#5209 (+298fb039) deep 2/2 PASS'
+    state: partial
   display:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12092308-5c54ae5a.log
