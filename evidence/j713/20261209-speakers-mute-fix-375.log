@@ -1,0 +1,68 @@
+J713 (MacBook Air M4) speakerguardd#375 mute fix, merged as speakerguardd e86879fb (2026-12-09).
+Exact-head full package (speakerguardd-v2 built from fedora-aurora's spec at 153e9b0e / 02827dd2, rpm -U over the installed 0.69, saved 0.69 restored after, same SIGMD5, rpm -V clean). 100 Hz tone into sgv2.voicing.j713, amp feed (RawSpeakers) recorded, mute/unmute edges found in the recording, 2 kHz high-pass level vs steady play.
+
+== j713-pkg
+run          steady_hp  lag_s  steps/steady  mute/steady  unmute/steady  peak|x|/steady(mute..unmute+0.3)  muted_floor
+A1            1.18e-03  -0.05       1.4x        1.6x         1.1x        2.42  1.3e-03
+A2            1.21e-03  +0.84       1.2x        6.6x         1.0x        2.43  1.2e-03
+A3            1.21e-03  +0.84       1.2x        9.4x         1.1x        2.62  1.6e-03
+B1            1.47e-03  +0.15       4.2x        0.8x         0.8x        2.20  1.4e-03
+B2            1.25e-03  +0.84       1.1x        9.8x         1.0x        2.65  1.4e-03
+B3            1.20e-03  +0.79       4.9x        8.3x         0.9x        2.30  1.2e-03
+C1            1.39e-03  +0.29       1.0x        0.9x         0.8x        0.88  1.3e-03
+C2            1.20e-03  +0.80       5.6x        1.0x         0.9x        0.97  1.3e-03
+C3            1.23e-03  +0.88       1.2x        1.2x         0.9x        0.96  1.2e-03
+== j713-head
+run          steady_hp  lag_s  steps/steady  mute/steady  unmute/steady  peak|x|/steady(mute..unmute+0.3)  muted_floor
+A1            1.28e-03  +0.27       4.6x        4.6x         1.0x        2.05  1.2e-03
+A2            1.25e-03  +0.79       1.1x        7.7x         0.9x        2.53  1.4e-03
+A3            1.26e-03  +0.86       1.1x        3.5x         1.0x        2.41  1.1e-03
+B1            1.28e-03  -0.13       1.0x        7.7x         1.1x        2.31  1.3e-03
+B2            1.49e-03  +0.81       4.9x        4.0x         0.8x        2.10  1.3e-03
+B3            1.25e-03  +0.85       1.1x        6.0x         1.0x        2.61  1.3e-03
+C1            1.17e-03  -0.22       1.2x        1.1x         1.2x        1.04  1.2e-03
+C2            1.25e-03  +0.88       1.2x        0.8x         1.0x        0.96  1.4e-03
+C3            1.40e-03  +0.81       1.0x        6.6x         0.8x        0.95  1.3e-03
+== j713-head
+run          steady_hp  lag_s  steps/steady  mute/steady  unmute/steady  peak|x|/steady(mute..unmute+0.3)  muted_floor
+A1            1.28e-03  +0.27       4.6x        4.6x         1.0x        2.05  1.2e-03
+A2            1.25e-03  +0.79       1.1x        7.7x         0.9x        2.53  1.4e-03
+A3            1.26e-03  +0.86       1.1x        3.5x         1.0x        2.41  1.1e-03
+B1            1.28e-03  -0.13       1.0x        7.7x         1.1x        2.31  1.3e-03
+B2            1.49e-03  +0.81       4.9x        4.0x         0.8x        2.10  1.3e-03
+B3            1.25e-03  +0.85       1.1x        6.0x         1.0x        2.61  1.3e-03
+C1            1.17e-03  -0.22       1.2x        1.1x         1.2x        1.04  1.2e-03
+C2            1.25e-03  +0.88       1.2x        0.8x         1.0x        0.96  1.4e-03
+C3            1.40e-03  +0.81       1.0x        6.6x         0.8x        0.95  1.3e-03
+== j713-ab
+run          steady_hp  lag_s  steps/steady  mute/steady  unmute/steady  peak|x|/steady(mute..unmute+0.3)  muted_floor
+A1            1.28e-03  +0.01       1.1x        7.4x         1.0x        2.75  1.3e-03
+A2            1.14e-03  +0.86       1.2x        6.8x         1.0x        2.43  1.1e-03
+A3            1.16e-03  +0.85       1.3x        6.8x         1.1x        2.62  1.4e-03
+B1            1.27e-03  -0.05       1.1x        1.0x         0.9x        2.31  1.1e-03
+B2            1.20e-03  +0.79       1.1x        1.0x         1.1x        2.42  1.2e-03
+B3            1.26e-03  +0.87       1.1x        0.9x         0.9x        2.30  1.5e-03
+== j473-sm
+run          steady_hp  lag_s  steps/steady  mute/steady  unmute/steady  peak|x|/steady(mute..unmute+0.3)  muted_floor
+A1            1.08e-05  -0.08       1.0x       13.8x        10.4x        2.27  2.7e-33
+A2            1.07e-05  -0.08       1.0x       15.7x        21.1x        2.37  5.7e-33
+A3            1.08e-05  -0.09       1.0x       15.6x        38.2x        2.32  0.0e+00
+C1            1.07e-05  -0.13       1.0x        1.0x         1.0x        1.02  0.0e+00
+C2            1.07e-05  -0.05       1.0x        1.0x         1.0x        1.00  0.0e+00
+C3            1.08e-05  -0.04       1.0x        1.0x         1.0x        1.00  0.0e+00
+
+j713-head-C3: the fade itself is clean (5 ms view: high band <= 0.9x through the 20 ms fade); its 6.6x is one event 135 ms before the fade starts, with the tone still steady and no supervisor/kernel log. Background: 18 events >3x in 168 s of steady play across all J713 arms (0.11/s, stock included), ~4% chance per run in the 0.35 s window. Not explained; open.
+
+== j713-rep (16:39, ab5.sh: stock x3, head 153e9b0e package + filter-graph Patch1015 x6, same session)
+run          steady_hp  lag_s  steps/steady  mute/steady  unmute/steady  peak|x|/steady(mute..unmute+0.3)  muted_floor
+A1            1.36e-03  -0.15       1.0x        2.8x         0.9x        2.58  1.3e-03
+A2            1.31e-03  +0.78       5.1x        4.5x         0.8x        2.51  1.4e-03
+A3            1.27e-03  +0.86       1.1x        0.9x         1.0x        2.22  1.1e-03
+C1            1.33e-03  -0.23       1.0x        0.9x         0.8x        1.04  1.2e-03
+C2            1.17e-03  +0.78       1.2x        1.0x         1.1x        0.99  1.2e-03
+C3            1.31e-03  +0.87       1.1x        1.0x         1.0x        0.96  1.4e-03
+C4            1.21e-03  +0.89       1.2x        1.0x         1.0x        0.95  1.4e-03
+C5            1.40e-03  +0.78       1.0x        0.8x         1.0x        0.96  1.1e-03
+C6            1.40e-03  +0.87       1.0x        0.8x         0.8x        0.96  1.3e-03
+Repeat: 6/6 fixed runs mute 0.8-1.0x, unmute 0.8-1.1x, peak 0.95-1.04. With the earlier rows: 11 of 12 fixed J713 runs <= 1.2x; the 6.6x pre-fade event did not recur.
+A = installed 0.69 (stock); B = head package with the stock PipeWire (stock-like, by design: the plugin cuts like main when PipeWire cuts the input); C = head package with libspa-filter-graph + Patch1015 (fedora-aurora#706, soft-mute = false): fade, no click.

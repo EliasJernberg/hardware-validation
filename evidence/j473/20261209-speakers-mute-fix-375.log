@@ -1,0 +1,23 @@
+J473 (Mac mini M2) speakerguardd#375 mute fix, merged as speakerguardd e86879fb (2026-12-09).
+J473 (Mac mini M2) speakerguardd#375 fallback rows, 2026-12-09 16:4x-17:1x AEDT, kernel 7.3.0-669c36d9743b aurora-edge, pipewire 1.6.11-1.fc45.aurora2 (no Patch1015).
+Near-silent: slider 0.10 (~-87 dBFS steady on the amp), steps 0.003. Full package: speakerguardd-v2 0.71 git153e9b0e (fedora spec) via rpm -U, saved 0.69 put back (SIGMD5 3868171a/507157f3), rpm -V clean.
+Row scripts: ab6.sh (j473-head-*: A stock x3, B head x3, C head + filter-graph Patch1015 x3), ab7.sh (j473-fb-*: A stock x3, B head x6).
+Edges found in the amp feed (abm6 method). Both stock and fallback mute by a one-sample cut to exact zero; the edge is proportional to the waveform value at the cut (about 46x per unit of the steady peak):
+run            cut value  mute edge   unmute edge
+head-A1 stock     0.05       4.1x        37.1x
+head-A2 stock     0.32      16.7x         4.1x
+head-A3 stock     0.33      15.2x       130.4x
+fb-A1   stock     0.89      41.8x       151.5x
+fb-A2   stock     0.62      30.5x       102.7x
+fb-A3   stock     0.98      45.2x       129.5x
+head-B1 fallback  0.98      44.9x        45.3x
+head-B2 fallback  0.98      45.0x        57.2x
+head-B3 fallback  0.98      45.1x        45.2x
+fb-B1   fallback  0.71      33.7x        77.3x
+fb-B2   fallback  0.53      24.6x        73.6x
+fb-B3   fallback  0.70      33.0x        73.7x
+fb-B4   fallback  0.33      15.3x        57.9x
+fb-B5   fallback  0.85      40.7x        57.5x
+fb-B6   fallback  0.85      40.7x        57.5x
+head-C1..C3 (head + Patch1015): 1.0x / 1.0x, peak 1.00-1.01 (fade, no cut).
+Reading: on a PipeWire without Patch1015 the head package cuts like stock (same mechanism, no fade-over-cut ring, no 661x); mute edge range stock 4.1-45.2x vs fallback 15.3-45.1x, unmute stock 4.1-152x vs fallback 45-77x. With Patch1015 both edges 1.0x.
