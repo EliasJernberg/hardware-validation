@@ -59,9 +59,10 @@ features:
     date: '2026-12-09'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave6-display-pd.log
     kernel: 7.3.0-j274-sleep+
-    note: ALSA playback verified on both card 8 (Apple HDMI, plughw:8,0) and card
-      9 (Apple USB-C DisplayPort, plughw:9,0) at 48 kHz S32_LE stereo (rc=0).
-    state: working
+    note: Completes silent 1 s 48 kHz S32_LE stereo PCM playback (rc=0) on both card
+      8 (Apple HDMI, plughw:8,0) and card 9 (Apple USB-C DisplayPort, plughw:9,0);
+      audible sink playback not separately verified.
+    state: partial
   ethernet:
     aura: 1.0.0b20
     by: sithglan
