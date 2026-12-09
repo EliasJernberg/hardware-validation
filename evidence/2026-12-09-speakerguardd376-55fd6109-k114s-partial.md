@@ -1,0 +1,3 @@
+# SpeakerGuard #376 partial silent K114s trial
+
+At exact `55fd610971deb4d4a08a72cbfe0c47ec043b6d71`, the first K114s userspace trial ran nine of twenty test binaries, with 58 passing tests and zero failures in the tests that ran. The Fedora 45 binaries require a newer glibc than the Fedora 44 host provides, which blocked the remaining binaries and the voicing check. The trial recorded zero new kernel errors and zero failed units. The owner is rebuilding for Fedora 44 to finish qualification. [Recorded trial and issue status](https://github.com/aurora-silicon/speakerguardd/issues/358#issuecomment-7525688646)
