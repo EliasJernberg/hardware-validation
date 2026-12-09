@@ -550,17 +550,17 @@ features:
       Device/0 in 1.0 s, open restores Device/1 in 1.0 s'
     state: working
   usb:
-    aura: 1.0.0b18
     by: RyanTheTide
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-checks.log
-    kernel: e7015fb2d11e
-    note: 'USB hubs and HID devices enumerate behind a USB-C/TB dock. 12-05 BOARD-SYNC:
-      receipt predates nightly 1675a623; a re-test needs USB-C device + host rows.
-      12-05 Fedora 45 exact package 73a53a40fe10 on kernel 1675a62307d2: bolt dependency,
-      user-security USB4 domain with IOMMU DMA protection, active service and enrolled
-      peripheral passed. Receipt https://github.com/aurora-silicon/fedora-aurora/pull/476#issuecomment-7431459694'
-    state: working
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/issues/5237
+    issue: https://github.com/aurora-silicon/linux/issues/5237
+    kernel: 669c36d9743b
+    note: '12-09: on EDGE 669c36d9 a USB-C port running USB3/USB2 (not USB4) is dead
+      after its partner drops: dwc3 soft reset -110 x3, Type-C revalidation fails,
+      back only after a reboot (reproduced on a clean boot by a Type-C controller
+      rebind, deterministic). USB4/CIO sessions and the first attach after boot work.
+      Fix in progress, linux#5237.'
+    state: partial
   usb-pd:
     aura: 1.0.0b19
     by: RyanTheTide
