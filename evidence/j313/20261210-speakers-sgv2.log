@@ -1,0 +1,40 @@
+# J313 (MacBook Air M1, T8103) speakerguardd v2 hardware validation evidence
+# Date: 2026-12-10
+# Kernel: 7.3.0-7-aurora (default cmdline, stock DTB)
+# Aura: Stage 1 1.0.0b17-gf52d8324, Stage 2 1.0.0b19-gb226aae1, system/OS fw 27.2
+# Package: speakerguardd-v2 1.0.0~alpha.2-5 (arm64)
+
+=== ALSA cards & I2C speaker amplifiers ===
+ 0 [AppleJ313HPAI  ]: aop_audio - MacBook Air J313 HPAI
+                      MacBook Air J313 High-Power Audio Interface
+ 1 [AppleJ313      ]: macaudio - MacBook Air J313
+                      MacBook Air J313
+/sys/bus/i2c/drivers/tas2770/: 1-0031, 2-0034
+/sys/bus/i2c/drivers/cs42l83/: 2-0048
+
+=== ALSA mixer protection interface ===
+Simple mixer control 'Speaker Protection Interface',0
+  Capabilities: enum
+  Items: 'Speaker Volume Unlock' 'Speaker Protection'
+  Item0: 'Speaker Protection'
+
+=== Direct bypass refusal (expected while v2 holds lease) ===
+aplay -D plughw:1,1 -f S32_LE -r 48000 -c 2 -> write error: Input/output error
+
+=== speakerguardd-v2.service startup & live PipeWire playback ===
+systemctl is-active speakerguardd-v2 -> active (Status: "supervising")
+
+speakerguardd-gate: starting: j313 (atsp) is gated for v2, the kernel serves both interfaces on AppleJ313 and the upgrade switched this Mac to v2: speakerguardd v2 protects the speakers
+speakerguardd-gate: 'Speaker Protection Interface' = 'Speaker Protection' on AppleJ313: speakerguardd v2 takes the lease next
+speakerguardd: self-check: j313 wiring 47f88b93b2374f0e (derived), kernel 7.3.0-7-aurora, params 7ceef6a5d2ba
+speakerguardd: V/I sense initialized: 4 switches enabled and read back
+speakerguardd: crossover declared to the kernel: true
+speakerguardd: j313: card 1 (AppleJ313), speaker PCM 1 "Secondary" (1 substreams), blob 0xfb819274 at 9000 mV full scale
+speakerguardd: protection ready: every check holds; the protect stage idles until a stream starts
+
+pw-play 1 s 48 kHz S16_LE stereo silence through PipeWire:
+speakerguardd: sense binding offered: the engine's sense input is the one the self-check proved
+speakerguardd: protection granted
+speakerguardd: nothing plays: protection released, granted again when a stream starts
+speakerguardd: protection ready: every check holds; the protect stage idles until a stream starts
+speakerguardd: sense binding withdrawn

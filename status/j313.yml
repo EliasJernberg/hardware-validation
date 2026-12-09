@@ -6,9 +6,9 @@ features:
     date: '2026-12-09'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-wave7.log
     kernel: 7.3.0-7-aurora
-    note: 'omarchy-ane-smoke add-fixture on t8103 (/dev/accel/accel0, H13): 20/20 calls
-      bit-exact (golden_sha256 5ad7eccd..., min 0.228 ms, median 0.249 ms, 0 errors,
-      0 DART faults).'
+    note: 'omarchy-ane-smoke add-fixture on t8103 (/dev/accel/accel0, H13): 20/20
+      calls bit-exact (golden_sha256 5ad7eccd..., min 0.228 ms, median 0.249 ms, 0
+      errors, 0 DART faults).'
     state: working
   battery:
     aura: 1.0.0b20
@@ -240,6 +240,17 @@ features:
     note: macsmc-hwmon (5 temp channels, 5 power rails), macsmc-ac online=1, RTCs
       (macsmc-rtc, apple-pmu-rtc), lid/power events active; fanless hardware, RTC
       wake not exercised
+    state: working
+  speakers:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261210-speakers-sgv2.log
+    kernel: 7.3.0-7-aurora
+    note: 'Stub 27.2; speakerguardd-v2 1.0.0~alpha.2-5 active (supervising) on AppleJ313
+      (dual tas2770 1-0031/2-0034): V/I sense 4 switches verified, crossover declared,
+      direct bypass refused (-EIO), PipeWire playback transitions protection granted
+      -> released cleanly.'
     state: working
   stub-272:
     aura: 1.0.0b19-ga45692f2
