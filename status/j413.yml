@@ -466,14 +466,13 @@ features:
       encode (790040 B, rc=0)'
     state: working
   wake-on-lan:
-    aura: dev-12e72d8212bb
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-wol-deep-edge-5ac04f49.log
-    kernel: 5ac04f49dc9c
-    note: 'Released Edge 5ac04f49 (linux#5214): magic packet wakes the J413 from deep
-      sleep ~1.5 s after send (SMC.OutboxNotEmpty, wake record wifibt), firmware kept/hot
-      resume, Wi-Fi associated; control deep sleep RTC-only. #5214 exact-head row:
-      150/150 relayed deep sleeps, 0 resets. WoWLAN from s2idle unchanged.'
+    aura: dev-3e3cc5689ead
+    by: MAC-J413
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261210-wol-saved-edge-5c54ae5a.log
+    kernel: 7.3.0-5c54ae5ad223
+    note: 'saved default EDGE-A aurora-edge-20261209-1223: magic packet woke deep
+      sleep in ~1 s via SMC (wifibt), hot resume; RTC control clean'
     state: working
   wifi:
     date: '2026-12-10'
