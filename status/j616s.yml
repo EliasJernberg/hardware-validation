@@ -550,15 +550,14 @@ features:
       Device/0 in 1.0 s, open restores Device/1 in 1.0 s'
     state: working
   usb:
-    by: RyanTheTide
+    by: J616S-DWC3
     date: '2026-12-09'
     evidence: https://github.com/aurora-silicon/linux/pull/5261
-    issue: https://github.com/aurora-silicon/linux/issues/5237
-    kernel: 669c36d9743b
-    note: '12-09: saved EDGE 669c36d9: a USB-C port at USB3/USB2 (not USB4) is dead
-      after its partner drops (dwc3 soft reset -110), linux#5237. Fix linux#5261 proven
-      at 8930b414 (one-shot): 6 Right + 2 USB4-port drops and a real partner reboot
-      (debug USB re-enumerated), 0 failures. Becomes working once #5261 is in EDGE.'
+    issue: '5237'
+    kernel: 669c36d9
+    note: 'Right port dead after a partner drop (dwc3 -110) on EDGE 669c36d9. Fixed
+      on main 9e763ab9 (#5261): 8 drops + 2 real partner drops passed at 8930b414.
+      Becomes working once EDGE carries it.'
     state: partial
   usb-pd:
     aura: 1.0.0b19
