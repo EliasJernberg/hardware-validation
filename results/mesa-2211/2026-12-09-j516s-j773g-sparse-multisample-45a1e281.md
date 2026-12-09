@@ -1,0 +1,4 @@
+# Mesa #2211 sparse multisample binding on J516s and J773g
+
+- Exact head `45a1e281f5a27b640397b304bc42a3e6f81fcba5`. J516s (G15S B1) and J773g (G16G B0) each passed 22 supported sparse multisample binding cases and 148 supported cases in each 2D and 2D-array block-shape group. The machines each reported 1,110/1,110 sparse image format checks, 1,186/1,186 image format checks and 8/8 API smoke cases. Both had zero reported failures or GPU faults. [J516s receipt](https://github.com/aurora-silicon/mesa/pull/2211#issuecomment-7538435068) · [J773g receipt](https://github.com/aurora-silicon/mesa/pull/2211#issuecomment-7538460412)
+- Both machines skipped all 44 multisample residency cases. These rows establish binding and format behavior on G15S and G16G. They do not exercise sparse fetch residency codes on either GPU. [Review](https://github.com/aurora-silicon/mesa/pull/2211#pullrequestreview-6253274532)
