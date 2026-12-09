@@ -1,5 +1,22 @@
 # Status for j813. Edit with tools/hv set; history: git log -p status/j813.yml
 features:
+  ane:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: /dev/accel/accel0 bound (device-level check only, no inference run).
+    state: partial
+  battery:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: 'macsmc-battery: 99%, 6 cycles, 49.93/53.47 Wh, charge_control_end_threshold=80
+      active.'
+    state: working
   bluetooth:
     aura: 1.0.0b19
     by: itspollo
@@ -20,6 +37,32 @@ features:
       on 27.2 stub: 10 CPUs online, GPU bound to aurora (card0/card1/renderD128),
       Omarchy Hyprland desktop boots cleanly.'
     state: working
+  cpu-info:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: 'lscpu + cpufreq: 6 E-cores (300-2964 MHz) + 4 P-cores (300-4464 MHz), 10/10
+      online.'
+    state: working
+  cpufreq:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: 'schedutil active on 10/10 CPUs: policy0 P-cluster 300-4464 MHz, policy1
+      E-cluster 300-2964 MHz.'
+    state: working
+  crypto-aes:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: ctr/cbc/ecb-aes-apple-sio hardware AES drivers selftest passed in /proc/crypto.
+    state: working
   display:
     aura: 1.0.0b19
     by: itspollo
@@ -31,6 +74,17 @@ features:
       (omacom/omarchy-pkgs#4336); XR24 primary-plane support on fw 27.2 tracked in
       linux#4715.
     state: partial
+  gpu:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/mesa/issues/1326#issuecomment-7550380883
+    kernel: e89765077333
+    note: 'G17G C0 Vulkan 1.4.363 (Borealis 4f45b40fcb) on /dev/dri/renderD128: 823/823
+      supported dEQP cases PASS (color_write_enable, early_fragment, glsl.demote,
+      sample_mask, alpha_to_coverage, dynamic_rendering local_read) + standalone R32_UINT
+      readback, 0 GPU faults.'
+    state: working
   headphones:
     aura: 1.0.0b19
     by: itspollo
@@ -38,6 +92,31 @@ features:
     evidence: https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241
     kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
     note: Headphone jack audio and automatic output switching work on -56.
+    state: working
+  input:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: Apple MTP keyboard, multi-touch trackpad, Force Click, and SMC power/lid
+      events bound (haptic Force Click not separately exercised).
+    state: partial
+  jpeg:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: apple-jpeg bound on /dev/video10-11 (device-level check only).
+    state: partial
+  kbd-backlight:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: kbd_backlight sysfs write 0 -> 64 -> 0 verified (max 255).
     state: working
   mics:
     aura: 1.0.0b19
@@ -47,6 +126,33 @@ features:
     kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
     note: Internal microphone works on -56.
     state: working
+  nvme:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: 'APPLE SSD AP0512Z: 128 MiB direct+fsync write 1.8 GB/s, SHA-256 verified,
+      2T discard.'
+    state: working
+  perf-pmu:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: apple_t8142_pmu counts cycles (501,444) and instructions (908,405) via perf
+      stat.
+    state: working
+  prores:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: apple-prores and apple-prores-decode bound on /dev/video13-14 (device-level
+      check only).
+    state: partial
   s2idle:
     aura: 1.0.0b19
     by: itspollo
@@ -54,6 +160,23 @@ features:
     evidence: https://github.com/aurora-silicon/omarchy-aurora/issues/30#issuecomment-7457713241
     kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
     note: Suspend and resume work cleanly with audio on -56.
+    state: working
+  sensors-aop:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: AOP IIO sensors (las, devmotion6, als-temp, als) bound in /sys/bus/iio/devices/.
+    state: working
+  smc:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: macsmc_hwmon (59 temp channels, 4 power rails), macsmc-ac online=1, apple-pmu-rtc
+      wakeup enabled + macsmc-rtc; fanless hardware.
     state: working
   speakers:
     aura: 1.0.0b19
@@ -71,6 +194,30 @@ features:
     note: Live OS stub and system firmware both 27.2 (26B123). Debian minimal booted
       from internal NVMe with 0 failed units on kernel 7.3.0-1-aurora.
     state: working
+  usb-pd:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: tps6598x dual Type-C ports bound (port0/port1 + partners), source-psy online=1.
+    state: working
+  video:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: avd bound on /dev/video15 (device-level check only).
+    state: partial
+  video-enc:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
+    kernel: e89765077333
+    note: apple-ave bound on /dev/video12 (device-level check only).
+    state: partial
   wifi:
     aura: 1.0.0b19
     by: itspollo

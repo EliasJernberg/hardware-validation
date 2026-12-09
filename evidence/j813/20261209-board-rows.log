@@ -1,0 +1,60 @@
+# J813 (MacBook Air 13-inch M5, 2026, T8142 / G17G C0) board rows, 2026-12-09
+# Debian testing, kernel 7.3.0-aurora-j813-mlvnr+ (e89765077333),
+# aura 1.0.0b18-100-g99488019, stub 27.2 (asahi,os-fw-version=27.2, asahi,system-fw-version=27.2),
+# mBoot-20457.41.3, Mesa Borealis git-4f45b40fcb (Vulkan 1.4.363).
+# Non-destructive read-only / reversible sysfs checks only (no reboot, no /dev/mem).
+# Redacted: hostname, user name, ESP UUID, MAC/BT addresses, SSID/BSSID, IPs.
+
+### gpu
+/dev/dri/card1 /dev/dri/card2 /dev/dri/renderD128
+vulkaninfo: deviceName=Apple M5 (G17G C0), driverName=Borealis, driverInfo=Mesa 26.3.0-devel (git-4f45b40fcb), apiVersion=1.4.363
+CTS verification on this host (aurora-silicon/mesa#1326): 823/823 supported dEQP cases PASS (color_write_enable 576/576, early_fragment 27/27, glsl.demote 30/30, sample_mask 48/48, alpha_to_coverage 14/14, dynamic_rendering.*.local_read 128/128) + standalone VK_FORMAT_R32_UINT VK_EXT_color_write_enable exact readback, 0 GPU faults.
+RESULT gpu working: G17G C0 Vulkan 1.4.363 active on /dev/dri/renderD128, 823/823 supported CTS cases PASS (mesa#1326).
+
+### smc & battery & usb-pd
+hwmon0: macsmc_hwmon (59 temp channels, 4 power rails); hwmon1..4: tas2764
+macsmc-ac: type=Mains online=1
+macsmc-battery: status=Not charging cap=99% cycles=6 energy=49.93/53.47 Wh charge_control_end_threshold=80
+tps6598x-source-psy-2-0a: type=USB online=0
+tps6598x-source-psy-2-0c: type=USB online=1
+rtc0: apple-pmu-rtc (wakeup=enabled); rtc1: macsmc-rtc (wakeup=none)
+RESULT smc working: macsmc_hwmon (59 temp channels, 4 power rails), macsmc-ac online=1, apple-pmu-rtc wakeup enabled + macsmc-rtc.
+RESULT battery working: macsmc-battery reports 99%, 6 cycles, 49.93/53.47 Wh, charge_control_end_threshold=80 active.
+RESULT usb-pd working: tps6598x dual Type-C ports bound (port0/port1 + partners), source-psy online=1.
+
+### input & kbd-backlight
+/proc/bus/input/devices: Apple SMC power/lid events, Apple MTP keyboard, Apple MTP multi-touch, Apple MTP multi-touch Force Click, MacBook Air J813 Headphone Jack
+kbd_backlight: orig=0 -> set=64 -> restored=0 (max 255)
+RESULT input partial: Apple MTP keyboard, trackpad, Force Click, and SMC power/lid events bound (haptic Force Click not separately exercised).
+RESULT kbd-backlight working: kbd_backlight sysfs write 0 -> 64 -> 0 verified.
+
+### cpufreq & perf-pmu & cpu-info
+nproc=10 (On-line CPU(s) list: 0-9)
+policy0 (cpus 0,7-9 P-cluster): schedutil 300-4464 MHz (cur 2820 MHz)
+policy1 (cpus 1-6 E-cluster): schedutil 300-2964 MHz (cur 2352 MHz)
+PMU: apple_t8142_pmu; perf stat -e cycles,instructions -- true -> 501,444 cycles / 908,405 instructions
+RESULT cpufreq working: schedutil active on 10/10 CPUs (E-cluster 300-2964 MHz, P-cluster 300-4464 MHz).
+RESULT perf-pmu working: apple_t8142_pmu counts cycles (501,444) and instructions (908,405) cleanly.
+RESULT cpu-info working: lscpu + cpufreq confirm 6 E-cores (300-2964 MHz) + 4 P-cores (300-4464 MHz), 10/10 online.
+
+### nvme
+nvme0n1: APPLE SSD AP0512Z 465.9G, DISC-MAX=2T
+dd if=/dev/zero of=/tmp/hv_nvme_test bs=1M count=128 oflag=direct conv=fsync -> 1.8 GB/s
+sha256=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917 (MATCH)
+RESULT nvme working: APPLE SSD AP0512Z 128 MiB direct+fsync write 1.8 GB/s, SHA-256 verified, 2T discard.
+
+### crypto-aes
+/proc/crypto: ctr-aes-apple-sio, cbc-aes-apple-sio, ecb-aes-apple-sio selftest passed.
+RESULT crypto-aes working: ctr/cbc/ecb-aes-apple-sio hardware AES drivers selftest passed.
+
+### sensors-aop
+/sys/bus/iio/devices: iio:device0=aop-sensors-las, iio:device1=aop-sensors-devmotion6, iio:device2=aop-sensors-als-temp, iio:device3=aop-sensors-als
+RESULT sensors-aop working: AOP IIO sensors (las, devmotion6, als-temp, als) bound in sysfs.
+
+### ane, video, video-enc, jpeg, prores (device-level probe)
+/dev/accel/accel0 present; /dev/video10-11 apple-jpeg, /dev/video12 apple-ave, /dev/video13-14 apple-prores(-decode), /dev/video15 avd.
+RESULT ane partial: /dev/accel/accel0 bound (device-level check only, no inference run).
+RESULT video partial: avd bound on /dev/video15 (device-level check only).
+RESULT video-enc partial: apple-ave bound on /dev/video12 (device-level check only).
+RESULT jpeg partial: apple-jpeg bound on /dev/video10-11 (device-level check only).
+RESULT prores partial: apple-prores and apple-prores-decode bound on /dev/video13-14 (device-level check only).
