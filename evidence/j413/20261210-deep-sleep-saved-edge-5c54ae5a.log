@@ -1,0 +1,43 @@
+# J413 (MacBook Air 13" M2, macOS 27.2 firmware) plain deep sleep on the SAVED default install, EDGE-A aurora-edge-20261209-1223
+# kernel 7.3.0-5c54ae5ad223 (contains linux#5110), aura dev-3e3cc5689ead; default cmdline; no boot change; one boot.
+# Each cycle: WoWLAN disabled on the live wiphy (cold path), Wi-Fi associated, rtcwake -m mem (deep) on the PMU RTC.
+# The J413's left USB-C port is PD source to a second Mac over a USB-C cable (forced via typec power_role = source).
+# Phase 1: 260 plain cycles. Phase 2: 8 cycles in which the second Mac is rebooted so its kernel starts 7-14 s before
+# the J413 RTC wake (the linux#5215 reset pattern). Phase 3: 132 plain cycles. Pass = no reset (boot_id unchanged).
+2026-12-10T03:47:50+11:00 pre: 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge dev-3e3cc5689ead 53b526198c892a75  boot_success=1 next_entry= Enforcing 0 notry ; deep so far this boot: 2
+2026-12-10T03:48:01+11:00 port2 role: [source] sink (tries 2)
+2026-12-10T05:52:08+11:00 phase 1 rc=0: 260 plain ok; deep this boot: 262
+2026-12-10T05:52:09+11:00 second Mac (saved default) before the events: 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge  boot_success=1 next_entry= Enforcing 0 notry 
+2026-12-10T07:05:45+11:00 RESULT: phase1 260 ok, lock-wait plain 0 ok, events 8/8 ok, phase2 132 ok; deep this boot: 402; reset: none
+2026-12-10T07:05:46+11:00 final: 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge dev-3e3cc5689ead 53b526198c892a75  boot_success=1 next_entry= Enforcing 0 notry 
+## phase 1 (first/last 3 cycles; all 260 ok)
+2026-12-10T03:48:02+11:00 start boot_id b134dc0f-8aba-4f3f-b926-c4176416e7ac 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge N=260
+2026-12-10T03:48:27+11:00 cycle 1 ok +25s 1
+2026-12-10T03:48:56+11:00 cycle 2 ok +25s 1
+2026-12-10T05:51:34+11:00 cycle 259 ok +25s 1
+2026-12-10T05:52:03+11:00 cycle 260 ok +25s 1
+2026-12-10T05:52:06+11:00 done: 260/260 plain deep cycles, no reset
+## phase 2 (8 events)
+2026-12-10T05:52:26+11:00 cycle e1 (event): second Mac reboot at 05:52:11, J413 sleep started +15.12s later (target d=5 s after the second Mac kernel start)
+2026-12-10T05:53:06+11:00 cycle e1 (event) ok; second Mac boot 1b163e5c->04b20a15; actual d=12.0s (J413 resume log - second Mac first kernel log)       1 PM: suspend exit       1 wake source: NUB.SPMI0.SW3  
+2026-12-10T05:53:29+11:00 cycle e2 (event): second Mac reboot at 05:53:13, J413 sleep started +16.54s later (target d=7 s after the second Mac kernel start)
+2026-12-10T05:54:08+11:00 cycle e2 (event) ok; second Mac boot 04b20a15->09fcf00d; actual d=8.0s (J413 resume log - second Mac first kernel log)       1 PM: suspend exit       1 wake source: NUB.SPMI0.SW3  
+2026-12-10T05:54:34+11:00 cycle e3 (event): second Mac reboot at 05:54:15, J413 sleep started +18.58s later (target d=9 s after the second Mac kernel start)
+2026-12-10T05:55:13+11:00 cycle e3 (event) ok; second Mac boot 09fcf00d->5bbce230; actual d=11.0s (J413 resume log - second Mac first kernel log)       1 PM: suspend exit       1 wake source: NUB.SPMI0.SW3  
+2026-12-10T05:55:41+11:00 cycle e4 (event): second Mac reboot at 05:55:20, J413 sleep started +20.94s later (target d=11 s after the second Mac kernel start)
+2026-12-10T05:56:19+11:00 cycle e4 (event) ok; second Mac boot 5bbce230->d762b984; actual d=14.0s (J413 resume log - second Mac first kernel log)       1 PM: suspend exit       1 wake source: NUB.SPMI0.SW3  
+2026-12-10T05:56:42+11:00 cycle e5 (event): second Mac reboot at 05:56:26, J413 sleep started +15.82s later (target d=6 s after the second Mac kernel start)
+2026-12-10T05:57:21+11:00 cycle e5 (event) ok; second Mac boot d762b984->ecaecff1; actual d=8.0s (J413 resume log - second Mac first kernel log)       1 PM: suspend exit       1 wake source: NUB.SPMI0.SW3  
+2026-12-10T05:57:45+11:00 cycle e6 (event): second Mac reboot at 05:57:27, J413 sleep started +17.68s later (target d=8 s after the second Mac kernel start)
+2026-12-10T05:58:24+11:00 cycle e6 (event) ok; second Mac boot ecaecff1->0ad946e0; actual d=10.0s (J413 resume log - second Mac first kernel log)       1 PM: suspend exit       1 wake source: NUB.SPMI0.SW3  
+2026-12-10T05:58:52+11:00 cycle e7 (event): second Mac reboot at 05:58:31, J413 sleep started +20.9s later (target d=10 s after the second Mac kernel start)
+2026-12-10T05:59:31+11:00 cycle e7 (event) ok; second Mac boot 0ad946e0->2af7fb99; actual d=13.0s (J413 resume log - second Mac first kernel log)       1 PM: suspend exit       1 wake source: NUB.SPMI0.SW3  
+2026-12-10T05:59:53+11:00 cycle e8 (event): second Mac reboot at 05:59:38, J413 sleep started +14.56s later (target d=5 s after the second Mac kernel start)
+2026-12-10T06:00:31+11:00 cycle e8 (event) ok; second Mac boot 2af7fb99->2c39d6c2; actual d=7.0s (J413 resume log - second Mac first kernel log)       1 PM: suspend exit       1 wake source: NUB.SPMI0.SW3  
+## phase 3 (first/last 3 cycles; all 132 ok)
+2026-12-10T06:02:44+11:00 start boot_id b134dc0f-8aba-4f3f-b926-c4176416e7ac 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge N=132
+2026-12-10T06:03:10+11:00 cycle 1 ok +25s 1
+2026-12-10T06:03:39+11:00 cycle 2 ok +25s 1
+2026-12-10T07:05:12+11:00 cycle 131 ok +25s 1
+2026-12-10T07:05:41+11:00 cycle 132 ok +26s 1
+2026-12-10T07:05:44+11:00 done: 132/132 plain deep cycles, no reset
