@@ -1,0 +1,27 @@
+# J873g (Mac mini M6, T8152) Wave 7 live verification log: video-enc (H.264, HEVC VBR/CBR, MCTF)
+# Merged PRs: aurora-silicon/linux#5346 (1f278cfd1c33, head c2a74b8668ba) and #5347 (4688a2296d3b, head 7cd1e13a0c98)
+# Date: 2026-12-09
+# Firmware: apple-ave fw 26B123 (CRC 0x90325b61, DART stream 12) + MSR23 lossless AL8V scaler
+
+=== 1. Gen 19 HEVC VBR/CBR fix (linux#5346, c2a74b8668ba, diff_cu_qp_delta_depth = 3) ===
+Hardware: J873g (Apple M6 Mac mini, T8152), kernel 7.3.0-aurora-j873-ave-hevc+ (c2a74b8668ba)
+Baseline before fix (7.3.0-aurora-j873-ave+, diff_cu_qp_delta_depth = 2):
+  HEVC 640x480@30 VBR 4M: 20.28 dB PSNR
+  HEVC 1920x1080@30 VBR 6M: 29.61 dB PSNR
+After fix (c2a74b8668ba, diff_cu_qp_delta_depth = 3):
+  HEVC 640x480@30 VBR 4M (30/30 frames): 57.47 dB PSNR (+37.19 dB)
+  HEVC 1920x1080@30 VBR 6M (30/30 frames): 44.25 dB PSNR (+14.64 dB)
+  H.264 640x480@30 VBR: 49.38 dB PSNR (no regression)
+  H.264 1920x1080@30 VBR: 41.17 dB PSNR (no regression)
+  dmesg: 0 DART faults, 0 AVE faults
+
+=== 2. T8152 26B123 MCTF temporal noise filter (linux#5347, 7cd1e13a0c98) ===
+Hardware: J873g (Apple M6 Mac mini, T8152), kernel 7.3.0-aurora-j873-mctf+ (7cd1e13a0c98)
+mctf-stream.py --frames 30 --level -1 (auto):
+  30/30 frames in 0.66 s (45.8 fps, median 21.55 ms)
+  static-region luma diff SD: 11.32 -> 4.33 (output/input = 0.38)
+  moving square preserved: 235 -> 235; 0 blank outputs
+mctf-stream.py --frames 15 --level 0 (pass-through):
+  15/15 frames, output/input = 1.00
+Coexistence: H.264 encode 49.64 dB PSNR followed by second MCTF run (output/input = 0.38)
+dart_audit: all streams safe; 0 DART/AVE faults

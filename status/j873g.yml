@@ -313,12 +313,16 @@ features:
       VP9 VP9F (44.95 dB PSNR).'
     state: working
   video-enc:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log
-    note: 'apple-ave (/dev/video11, fw 26B123) ffmpeg V4L2 M2M encodes 30/30 640x480@30
-      (2 Mbps): H.264 49.64 dB PSNR (243639 B); HEVC 24.65 dB PSNR (255741 B, lower
-      quality than H.264); MCTF untested.'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave7-video-enc.log
+    kernel: 4688a2296d3b
+    note: 'apple-ave (fw 26B123, linux#5346 1f278cfd1c33 + linux#5347 4688a2296d3b):
+      HEVC VBR 480p30 57.47 dB / 1080p30 44.25 dB, H.264 480p30 49.38 dB / 1080p30
+      41.17 dB, and T8152 MCTF 30/30 frames @ 45.8 fps (noise ratio 0.38, dart_audit
+      clean).'
+    state: working
   wifi:
     aura: 1.0.0b19-g4d795572
     by: sithglan
