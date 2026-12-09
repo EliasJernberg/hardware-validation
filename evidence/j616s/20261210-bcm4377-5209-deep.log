@@ -1,0 +1,25 @@
+# J616s deep sleep A/B for linux#5209 (+ review fix 298fb039) on EDGE 5c54ae5a, one boot, 2026-12-10, MAC-J616S
+# appledrm = #5321+#5322 test module (MSI on DP-2 attached); hci_bcm4377 swapped at runtime (rmmod/insmod), stock module restored after; power/wakeup enabled (DT default)
+7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
+BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-5c54ae5ad223-48282995863.1-aurora-edge root=UUID=33697d9e-a7ef-4df5-b1eb-dfd15a37c666 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60
+01cb792b4cabe89fb43f22d5198a8c745e1ed580
+wakeup=enabled DP-2 connected
+stock-bcm4377 mem rc=1 dt=0s success 0->0 fail 0->1
+arm_fail_count=1
+insmod_rc=0
+bt_build_id=6adfc3564f01e240f66fc8ec61a042cced271319
+hci0 auto 	Powered: yes
+wakeup=enabled
+fix-bcm4377 mem rc=0 dt=22s success 0->1 fail 1->1
+fix-bcm4377 mem rc=0 dt=23s success 1->2 fail 1->1
+fix-bcm4377 freeze rc=0 dt=22s success 2->3 fail 1->1
+after: 	Powered: yes DP-2 connected enabled
+--- counts this boot
+Failed to arm Bluetooth wake IRQ = 1
+no handler for compact service = 0
+setPowerState(0) timeout = 0
+co-processor has crashed = 0
+PM: suspend entry (deep) = 3
+Oops = 0
+BUG: = 0
+restored_bt_build_id=a173c9ca8058d98ba7e8ecd9ce06b09770a67ebc
