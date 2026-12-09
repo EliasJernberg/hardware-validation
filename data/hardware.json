@@ -374,7 +374,7 @@
    "chip_name": "M1",
    "gpu_gen": "G13G",
    "validation": {
-    "working": 1,
+    "working": 12,
     "applicable": 45,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md"
    }
