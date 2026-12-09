@@ -1,15 +1,15 @@
 # Status for j313. Edit with tools/hv set; history: git log -p status/j313.yml
 features:
   ane:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: ane driver bound to 26bc04000.ane (H13), /dev/accel/accel0 present (wedged=0,
-      power_state=suspended), 0 kernel errors; device-level check only, no inference
-      run
-    state: partial
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-wave7.log
+    kernel: 7.3.0-7-aurora
+    note: 'omarchy-ane-smoke add-fixture on t8103 (/dev/accel/accel0, H13): 20/20 calls
+      bit-exact (golden_sha256 5ad7eccd..., min 0.228 ms, median 0.249 ms, 0 errors,
+      0 DART faults).'
+    state: working
   battery:
     aura: 1.0.0b20
     by: Yasuno-5555
@@ -281,14 +281,15 @@ features:
       power-out not separately tested
     state: working
   video:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: AVD via GStreamer v4l2slh264dec (libopenh264, 30/30 frames) and v4l2slvp9dec
-      (libvpx-vp9, 30/30 frames) bit-exact vs software decode (HEVC not exercised)
-    state: partial
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-wave7.log
+    kernel: 7.3.0-7-aurora
+    note: 'avd (269080000.avd) via GStreamer libgstv4l2codecs (v4l2slh264dec, v4l2slvp9dec,
+      v4l2slh265dec): all 3 codecs decode 30/30 640x480@30 frames (13824000 B I420)
+      bit-exact vs software decode with 0 AVD/DART faults.'
+    state: working
   video-enc:
     aura: 1.0.0b19-gb226aae1
     by: sithglan

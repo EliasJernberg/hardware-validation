@@ -1,0 +1,28 @@
+# J274 (Mac mini M1, T8103) Wave 7 live verification log
+# Kernel: 7.3.0-j274-sleep+
+# Date: 2026-12-09
+
+=== 1. ANE inference (omarchy-ane-smoke on /dev/accel/accel0, H13) ===
+omarchy-ane-smoke: add-fixture on t8103: 20/20 calls bit-exact, min 0.058 ms, median 0.063 ms
+{"name": "add-fixture", "chip": "t8103", "die": 0, "available": true, "golden_sha256": "5ad7eccd2977a88a375f123fe42c6780855953a1e9df4ac442cae383bc240dd6", "errors": 0, "min_ms": 0.058, "median_ms": 0.063}
+rc=0
+
+=== 2. GPU hardware render & compute/transfer (Apple M1 G13G B1, /dev/dri/renderD128) ===
+EGL 1.5
+GL_VENDOR:   Mesa
+GL_RENDERER: Apple M1 (G13G B1)
+GL_VERSION:  OpenGL ES 3.2 Mesa 26.3.0~devel.202612070125.73256d5c5e0-2 (git-73256d5c5e)
+bg(2,2)=00 00 ff ff  fg(32,32)=00 ff 00 ff
+RESULT: PASS
+
+Vulkan device: Apple M1 (G13G B1) (API 1.4.363)
+vkCmdFillBuffer 64x u32 = 0xcafebabe..0xcafebabe -> PASS
+
+=== 3. AVD hardware decode (GStreamer v4l2sl*, 640x480@30, 30 frames bit-exact vs SW decode) ===
+H.264 v4l2slh264dec: 30/30 frames (13824000 bytes) BIT-EXACT PASS
+VP9 v4l2slvp9dec: 30/30 frames (13824000 bytes) BIT-EXACT PASS
+HEVC v4l2slh265dec: 30/30 frames (13824000 bytes) BIT-EXACT PASS
+
+=== 4. AVE hardware encode (ffmpeg v4l2m2m, 640x480@30, 30 frames) ===
+H.264 VBR 2M (259812 B): PSNR y:49.060493 u:47.426171 v:47.536976 average:48.467942 min:45.165289 max:51.226670
+HEVC VBR 2M (260376 B, 30/30 frames) raw YUV PSNR: Y=52.05 dB U=49.34 dB V=49.48 dB (minY=45.23 maxY=56.61)

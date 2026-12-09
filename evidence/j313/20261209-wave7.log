@@ -1,0 +1,18 @@
+# J313 (MacBook Air M1, T8103) Wave 7 live verification log
+# Kernel: 7.3.0-7-aurora
+# Date: 2026-12-09
+
+=== 1. ANE inference (omarchy-ane-smoke on /dev/accel/accel0, H13) ===
+omarchy-ane-smoke: add-fixture on t8103: 20/20 calls bit-exact, min 0.228 ms, median 0.249 ms
+{"name": "add-fixture", "chip": "t8103", "die": 0, "available": true, "golden_sha256": "5ad7eccd2977a88a375f123fe42c6780855953a1e9df4ac442cae383bc240dd6", "errors": 0, "min_ms": 0.228, "median_ms": 0.249}
+rc=0
+# dmesg: ane 26bc04000.ane: DART containment armed: 3; [drm] Initialized ane 1.0.0; 0 DART faults
+
+=== j313 video (AVD stateless H.264 + VP9 + HEVC bit-exact decode) ===
+Kernel: 7.3.0-7-aurora (J313, Apple M1 MacBook Air)
+Pipeline: libgstreamer-1.0.so.0 (libgstv4l2codecs.so) v4l2sl{h264,vp9,h265}dec ! videoconvert ! video/x-raw,format=I420 vs ffmpeg software reference (640x480@30, 30 frames, 13824000 bytes raw I420)
+H.264 : bit= 118290B sw=13824000B hw=13824000B exact=True sha256=48341a7771f4314e
+VP9   : bit= 143412B sw=13824000B hw=13824000B exact=True sha256=4a0df021fdb09917
+HEVC  : bit=  90413B sw=13824000B hw=13824000B exact=True sha256=929974d02f1beb70
+ALL 3 CODECS BIT-EXACT PASS
+dmesg: avd 269080000.avd: using open-queue transport (7 frames in flight); 0 AVD/DART faults
