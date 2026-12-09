@@ -122,13 +122,13 @@ features:
       cbc/ctr-aes-ce, decrypt OK'
     state: working
   deep-sleep:
-    aura: dev-3e3cc5689ead
+    aura: dev-ca25fefb583e
     by: MAC-J413
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/3ad8b7b0580e9dcb8c61bd3b599a1ba96a29fdbf/evidence/j413/20261210-deep-sleep-saved-edge-5c54ae5a.log
-    kernel: 7.3.0-5c54ae5ad223
-    note: 400/400 plain deep cycles on the saved EDGE-A default incl. 8 tether-partner
-      reboots timed at the wake; linux#5215 fixed in aurora-edge-20261209-1223
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/8e64d4ac020ac743e5f144117f9ebdd456e8e750/evidence/j413/20261210-deep-sleep-saved-edge-864126f1.log
+    kernel: 7.3.0-864126f1e305-48356847381.1-aurora-edge
+    note: 'saved default (EDGE aurora-edge-20261209-2000): 50/50 plain deep RTC cycles,
+      no reset (after 400/400 on 5c54ae5a, linux#5215 closed)'
     state: working
   display:
     date: '2026-12-10'
