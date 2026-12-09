@@ -144,6 +144,16 @@ features:
     kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
     note: Internal microphone works on -56.
     state: working
+  notch:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave3-rows.log
+    kernel: e89765077333
+    note: 'apple,notch-height=0x40 (64 px), asahi,show-notch=0: apple-dcp detects
+      64 px notch (hidden) and drives eDP-1 at 2560x1600@60; shown-notch mode not
+      exercised.'
+    state: partial
   nvme:
     aura: 1.0.0b18-100-g99488019
     by: sithglan
@@ -170,6 +180,15 @@ features:
     kernel: e89765077333
     note: apple_t8142_pmu counts cycles (501,444) and instructions (908,405) via perf
       stat.
+    state: working
+  power-profiles:
+    aura: 1.0.0b18-100-g99488019
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave3-rows.log
+    kernel: e89765077333
+    note: apple-clpc platform-profile-0 live switched balanced -> low-power -> performance
+      -> balanced with exact readback.
     state: working
   prores:
     aura: 1.0.0b18-100-g99488019

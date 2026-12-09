@@ -44,6 +44,15 @@ features:
     note: 'All 12 CPUs online: policy0 P/M-cluster 1440-4788 MHz, policy1 E-cluster
       972-2940 MHz.'
     state: working
+  cpuidle:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5334
+    kernel: b1687f73c8a8
+    note: apple_idle bound across all 12 CPUs (cpu0-11) with WFI state1 active, s2idle
+      state1 usage=1, and cluster_pwrgate probed (linux#5334).
+    state: working
   crypto-aes:
     aura: 1.0.0b19-g4d795572
     by: sithglan
@@ -107,6 +116,26 @@ features:
     note: HDMI output connected at 1920x1200 (card0-DP-1, link rate 0x1e, 4 lanes,
       0 pcon/ADT errors) at boot and after s2idle resume.
     state: working
+  jpeg:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log
+    kernel: 024e3c75e959
+    note: Both T8152 engines (3a5000000/3a5060000.jpeg, HWREV 0x120008) encode 1920x1080
+      NV12 -> 42373 B baseline JPEG (54.21 dB Y-PSNR vs source); encode queues only,
+      no hardware JPEG decode.
+    state: partial
+  mte:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log
+    kernel: 024e3c75e959
+    note: 'ARM64 MTE verified in userspace (524 MiB mte-tag-storage, AT_HWCAP2 MTE=1,
+      PR_GET_TAGGED_ADDR_CTRL=0x7fff3): granule tag readback 5/9, matching rw OK,
+      mismatched tag raises SIGSEGV SEGV_MTESERR.'
+    state: working
   nfc:
     aura: 1.0.0b19-g4d795572
     by: sithglan
@@ -153,6 +182,16 @@ features:
     note: T8152 CLPC low-power profile and SMC notice merged in linux#5089 and verified
       on J873g.
     state: working
+  prores:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log
+    kernel: 024e3c75e959
+    note: 'apple-prores (3a1000000.prores, id 0x40028, prores-t8152-init.bin): 1080p
+      NV16 -> 351153 B icpf encode (/dev/video12) and hardware decode (/dev/video13,
+      Y-PSNR 75.05 dB, UV-PSNR 99.90 dB).'
+    state: working
   s2idle:
     aura: 1.0.0b19-g4d795572
     by: sithglan
@@ -171,6 +210,16 @@ features:
     note: T8152 MSR26 apple-scaler merged in linux#5276; NV12->AB24 and BA24 DMA-BUF
       conversions verified on J873g.
     state: working
+  sep:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log
+    kernel: 024e3c75e959
+    note: apple_sep ready in 1433 ms (12 endpoints incl. hdcp, key store open, xART
+      writes enabled, hwrng=apple-sep 32 B read, trusted key applesep seal/unseal
+      PASS, 102/102 KUnit PASS; no Touch ID on Mac mini).
+    state: working
   smc:
     aura: 1.0.0b19-g4d795572
     by: sithglan
@@ -178,6 +227,15 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
     kernel: 63108936100b
     note: macsmc_hwmon exposes 125 temp channels and 1 fan; apple-pmu-rtc wakeup enabled.
+    state: working
+  sme:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log
+    kernel: 024e3c75e959
+    note: 'SMSTART/RDSVL/SMSTOP executed in userspace on M6 (AT_HWCAP2 SME=1 SME2=1,
+      sme/sme2/sme2p1): streaming vector length 64 bytes.'
     state: working
   speakers:
     aura: 1.0.0b19-g4d795572
@@ -203,6 +261,15 @@ features:
     kernel: 63108936100b
     note: 8 USB 2.0/3.0 root hubs enumerated; Apple USB2.0/3.1 hubs and HID keyboard/mouse
       active.
+    state: working
+  usb-pd:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log
+    kernel: 63108936100b
+    note: sn201202x bound on all 3 rear USB-C ports (port0-port2); active USB PD partner
+      negotiation on port0-partner (usb_pd=yes).
     state: working
   video:
     aura: 1.0.0b19-g4d795572

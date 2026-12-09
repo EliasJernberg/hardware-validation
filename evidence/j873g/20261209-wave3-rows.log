@@ -1,0 +1,47 @@
+# Hardware verification evidence for J873g (Mac mini M6, T8152) - wave 3
+# Date: 2026-12-09
+# Kernel (aurora/main): 024e3c75e959 (sep, sme, mte, prores, jpeg)
+# Kernel (linux#5334): b1687f73c8a8 (cpuidle)
+# Kernel (stock): 63108936100b (usb-pd)
+# Aura: 1.0.0b19-g4d795572
+
+## sep (aurora/main 024e3c75e959)
+- OF: reserved mem: 0x0000010010f08000..0x00000100114c3fff (5872 KiB) map non-reusable sep-firmware
+- apple_sep: SEP DART changeset applied (offset BIT(40), range 0..4 GiB, status okay)
+- apple_sep 28a600000.sep: SEP platform profile: T8152/J804
+- apple_sep 28a600000.sep: xART: APFS-resolved .gl extent; 170 slots, 12 live records, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+- apple_sep 28a600000.sep: ready in 1433 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+- apple_sep 28a600000.sep: bringup: the device tree describes no fingerprint sensor; /dev/sep-bio is not published (apple,no-biometric-sensor)
+- apple_sep 28a600000.sep: hwrng: registered after ready-phase survey (attempt 1); rng_current=apple-sep; /dev/hwrng 32 B read OK
+- trusted_key: source 'applesep' registered; add_key("trusted", "new 32") -> 226 B sealed blob + add_key("trusted", "load ...") unseal PASS
+- Built-in SEP KUnit suites: 102/102 pass, 0 fail (ecies_open 2, registration 24, pm 6, key_handle 19, attach 5, control 25, transfer 16, ratelimit 5)
+
+## sme (aurora/main 024e3c75e959, CONFIG_ARM64_SME=y)
+- CPU features: detected: SME2
+- SME: minimum/maximum/default available vector length 64 bytes per vector
+- /proc/cpuinfo Features include: sme sme2 sme2p1 smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 smei16i32 smebi32i32 smeb16b16 smef16f16 smelutv2 smef8f16 smef8f32
+- Userspace test: AT_HWCAP2=0xf8f17e53fbc6181 SME=1 SME2=1; SMSTART SM / RDSVL / SMSTOP PASS: SVL=64 bytes
+
+## mte (aurora/main 024e3c75e959, CONFIG_ARM64_MTE=y)
+- OF: reserved mem: 0x00000103bf000000..0x00000103defeffff (524224 KiB) nomap non-reusable mte-tag-storage@103bf000000
+- CPU features: detected: Store Only MTE Tag Check; detected: FAR on MTE Tag Check Fault
+- Userspace test: AT_HWCAP2=0xf8f17e53fbc6181 MTE=1, PR_GET_TAGGED_ADDR_CTRL=0x7fff3
+- mmap(PROT_MTE) granule tag write/readback 5/9 OK, matching tagged r/w OK, mismatched tag access triggers SIGSEGV (SEGV_MTESERR) PASS
+
+## prores (aurora/main 024e3c75e959 + /lib/firmware/apple/prores-t8152-init.bin)
+- apple-prores 3a1000000.prores: initialization rows from apple/prores-t8152-init.bin; ProRes codec, id 0x40028
+- /dev/video12 (Apple ProRes encoder): 1920x1080 NV16 -> 351153 B ProRes frame (valid icpf header) PASS
+- /dev/video13 (Apple ProRes decoder): 351153 B -> 4177920 B NV16 (Y-PSNR 75.05 dB, UV-PSNR 99.90 dB vs source) PASS
+
+## jpeg (aurora/main 024e3c75e959)
+- apple-jpeg 3a5000000.jpeg (/dev/video10) and 3a5060000.jpeg (/dev/video11): JPEG encoder, HWREV 0x120008
+- Both engines encode 1920x1080 NV12 -> 42373 B baseline JPEG (valid SOI/EOI); ffmpeg decode Y-PSNR 54.21 dB vs source
+- Encode queues only (NV12/NV16/NV24/GREY -> JPEG); no hardware JPEG decode on this revision
+
+## cpuidle (linux#5334, b1687f73c8a8)
+- /proc/device-tree/soc/power-gate@300724000 present; apple-sleep: probe: pwrgate wake 0x80000000 0x80000000
+- cpuidle driver=apple_idle; all 12 CPUs (cpu0..11) enter state1 (WFI); s2idle state1 s2idle_usage=1 with clean wake
+
+## usb-pd (stock 63108936100b)
+- sn201202x bound on all 3 rear USB-C ports (/sys/class/typec/port0, port1, port2)
+- Active USB PD partner negotiation on port0-partner (usb_pd=yes)

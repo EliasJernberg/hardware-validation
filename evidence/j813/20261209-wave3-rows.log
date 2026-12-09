@@ -1,0 +1,14 @@
+# Hardware verification evidence for J813 (MacBook Air 13" M5, T8142) - wave 3
+# Date: 2026-12-09
+# Kernel (stock): 7.3.0-aurora-j813-mlvnr+ (e89765077333)
+# Aura: 1.0.0b18-100-g99488019
+
+## power-profiles (stock e89765077333)
+- /sys/class/platform-profile/platform-profile-0: name=apple-clpc, choices="low-power balanced performance"
+- Live profile switching verified: balanced -> low-power (readback: low-power) -> performance (readback: performance) -> balanced (readback: balanced)
+
+## notch (stock e89765077333)
+- DT: /proc/device-tree/soc/dcp@286e00000/apple,notch-height = 0x40 (64 px), /proc/device-tree/chosen/asahi,show-notch = 0
+- apple-dcp 286e00000.dcp: Detected display with notch of 64 pixel (hidden)
+- apple-dcp 286e00000.dcp: set_digital_out_mode(color:1 timing:2) "2560x1600": 60 Hz (2560x1664 native panel cropped below notch)
+- Shown-notch mode not exercised
