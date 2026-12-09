@@ -1,0 +1,88 @@
+# J615 USB-C host row via M1 Pro NCM gadget, EDGE-A 5c54ae5a both ends (2026-12-10 01:51)
+What: J615 (T8122) port0 host/source <-> M1 Pro (T6000) port0 device/sink, configfs NCM gadget on M1 Pro UDC 702280000.usb (default max_speed).
+How: work/mac-j615/j615-usb-host-row-v4.sh (fixture work/linux/MAC-ROWS-peer-row/g4311.sh), no reboot, roles restored.
+Result: FAIL. J615 enumerates 'J615-Host-Row NCM' 1d6b:0104 at 480M (descriptors + strings read), then 'usb 1-1: can't set config #1, error -110' 5 s later; no cdc_ncm bind, no interface. M1 Pro UDC reports configured/high-speed; at teardown 'dwc3-apple 702280000.usb: wait for SETUP phase timed out' (ep0 stuck in the SET_CONFIGURATION status stage).
+A/B ../20261210-j615-usb-host-5c54ae5a-hs (gadget max_speed=high-speed, right after): gadget never attached within 18 s (likely stuck ep0 left by run 1).
+Same signature as traces/usb/20261120-j713-io (host -110) and 20261120-j615-io-typec-usb4-dp (device side 'SETUP phase timed out').
+Who: MAC-J615, board cell j615/usb. Tainted: no.
+
+=== J615 preflight ===
+KERNEL 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
+AURA dev-3e3cc5689ead
+BOOT d3c9247e-96a7-4134-a1a3-a1907319d17a
+HEALTH selinux=Enforcing failed=0
+ROLE port0 1-0c data=[host] device power=[source] sink partner=present prod=0x73092170
+ROLE port1 1-08 data=[device] power=[sink] partner=present prod=0x00000000
+ROLE port2 1-0a data=[host] device power=[source] sink partner=present prod=0x73213102
+ROUTES 71e42314a8f1a5244c6bde1ef0f77c811b2dc7e7f3eb51c6b789801d512d23e2
+=== M1PRO preflight ===
+KERNEL 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
+AURA dev-3e3cc5689ead
+BOOT ce091531-8c0d-408a-8ad7-acbdc3f3f0dc
+HEALTH selinux=Enforcing failed=0
+ROLE port0 7-0038 data=host [device] power=source [sink] partner=present prod=0x73143063
+ROLE port1 7-003f data=host [device] power=source [sink] partner=absent prod=
+ROLE port2 7-003b data=host [device] power=source [sink] partner=absent prod=
+ROLE port3 7-003a data=[device] power=[sink] partner=absent prod=
+UDC 702280000.usb state=not attached speed=UNKNOWN
+ROUTES d203ec15b6d1682236e6cc0eae157b0963dc1edb3b6477202f8818deffb70a4b
+Tether ports: J615=port0 M1PRO=port0
+=== Active roles ===
+J615: ROLE port0 1-0c data=[host] device power=[source] sink partner=present prod=0x73092170
+J615: ROLE port1 1-08 data=[device] power=[sink] partner=present prod=0x00000000
+J615: ROLE port2 1-0a data=[host] device power=[source] sink partner=present prod=0x73213102
+M1PRO: ROLE port0 7-0038 data=host [device] power=source [sink] partner=present prod=0x73143063
+M1PRO: ROLE port1 7-003f data=host [device] power=source [sink] partner=absent prod=
+M1PRO: ROLE port2 7-003b data=host [device] power=source [sink] partner=absent prod=
+M1PRO: ROLE port3 7-003a data=[device] power=[sink] partner=absent prod=
+M1PRO: UDC 702280000.usb state=not attached speed=UNKNOWN
+M1_UDC=702280000.usb
+gadget up max_speed=super-speed-plus (default, not overridden)
+bound 702280000.usb
+udc 702280000.usb state=not attached speed=UNKNOWN ifname=usb0
+elapsed=1s state=not attached speed=UNKNOWN
+elapsed=2s state=not attached speed=UNKNOWN
+elapsed=3s state=not attached speed=UNKNOWN
+elapsed=4s state=not attached speed=UNKNOWN
+elapsed=5s state=not attached speed=UNKNOWN
+elapsed=6s state=not attached speed=UNKNOWN
+elapsed=7s state=not attached speed=UNKNOWN
+elapsed=8s state=not attached speed=UNKNOWN
+elapsed=9s state=not attached speed=UNKNOWN
+elapsed=10s state=not attached speed=UNKNOWN
+elapsed=11s state=configured speed=high-speed
+DEV_IFACE=usb0
+=== lsusb -t ===
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+=== dmesg usb tail ===
+[  746.741198] xhci-hcd xhci-hcd.9.auto: remove, state 4
+[  746.741205] usb usb3: USB disconnect, device number 1
+[  746.742105] xhci-hcd xhci-hcd.9.auto: USB bus 3 deregistered
+[  748.748776] xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+[  748.748925] xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 3
+[  748.749165] xhci-hcd xhci-hcd.9.auto: hcc params 0x0238ffcd hci version 0x110 quirks 0x0010808000000010
+[  748.749184] xhci-hcd xhci-hcd.9.auto: irq 149, io mem 0xb02280000
+[  748.749261] xhci-hcd xhci-hcd.9.auto: xHCI Host Controller
+[  748.749368] xhci-hcd xhci-hcd.9.auto: new USB bus registered, assigned bus number 4
+[  748.750074] xhci-hcd xhci-hcd.9.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[  748.750107] usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+[  748.750185] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[  748.750188] usb usb3: Product: xHCI Host Controller
+[  748.750191] usb usb3: Manufacturer: Linux 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge xhci-hcd
+[  748.750194] usb usb3: SerialNumber: xhci-hcd.9.auto
+[  748.753853] hub 3-0:1.0: USB hub found
+[  748.754050] usb usb4: We don't know the algorithms for LPM for this host, disabling LPM.
+[  748.754053] usb usb4: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+[  748.754086] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[  748.754089] usb usb4: Product: xHCI Host Controller
+[  748.754091] usb usb4: Manufacturer: Linux 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge xhci-hcd
+[  748.754093] usb usb4: SerialNumber: xhci-hcd.9.auto
+[  748.754377] hub 4-0:1.0: USB hub found
+[  834.907774] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[  835.031233] usb 1-1: New USB device found, idVendor=1d6b, idProduct=0104, bcdDevice= 7.03
+[  835.031932] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[  835.031936] usb 1-1: Product: J615-Host-Row NCM

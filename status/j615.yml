@@ -440,16 +440,16 @@ features:
       Device/0 in 1.0 s, open restores Device/1 in 1.0 s'
     state: working
   usb:
-    aura: dev-12e72d8212bb
+    aura: dev-3e3cc5689ead
     by: MAC-J615
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-usb-device.log
-    kernel: 669c36d9743b
-    note: 'PROMOTED DEFAULT 669c36d9743b (carries #4311 + #5035): dwc3 DEVICE mode
-      PASS zero-workaround (b02280000.usb NCM gadget -> neo-dev host 480M, USB2_HW_LPM=n/a,
-      bidirectional ICMP + 256 KiB TCP SHA-256 MATCH; USB4 tbnet 8.59/7.48 Gb/s).
-      Host mode awaits M1 Pro peer promotion to a #5035 kernel or a physical USB-C
-      peripheral (MORNING.md).'
+    date: '2026-12-10'
+    evidence: evidence/j615/20261210-usb-host-m1pro-gadget-5c54ae5a.log
+    issue: https://github.com/aurora-silicon/linux/issues/5327
+    kernel: 7.3.0-5c54ae5ad223
+    note: 'EDGE-A 5c54ae5a: dwc3 device mode works (12-09); host mode enumerates the
+      M1 Pro NCM gadget at 480M but SET_CONFIGURATION times out (-110), gadget ep0
+      stuck (linux#5327). Needs a non-dwc3 device (USB stick) to separate host vs
+      gadget fault.'
     state: partial
   usb-pd:
     aura: 1.0.0b19
