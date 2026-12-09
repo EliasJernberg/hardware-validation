@@ -165,9 +165,9 @@ cpu_ext:
   -2 3428f4cd70f54510adde8ac60f9d6c13 Mon 2026-12-07 20:18:44 AEDT Mon 2026-12-07 20:19:05 AEDT
   -1 159ab9c4356c44a8982a33b716b64fb1 Mon 2026-12-07 20:19:22 AEDT Mon 2026-12-07 22:04:34 AEDT
    0 39cb89f9819b4709b22be3bcc5a51969 Mon 2026-12-07 22:04:45 AEDT Mon 2026-12-07 23:57:51 AEDT
-2026-12-07T22:04:34+11:00 2404-e80-4f74-2-bc0b-4a9c-d78d-57a6.v6.dyn.launtel.au systemd-shutdown[1]: Watchdog running with a hardware timeout of 2min.
-2026-12-07T22:04:34+11:00 2404-e80-4f74-2-bc0b-4a9c-d78d-57a6.v6.dyn.launtel.au systemd-shutdown[1]: Syncing filesystems and block devices.
-2026-12-07T22:04:34+11:00 2404-e80-4f74-2-bc0b-4a9c-d78d-57a6.v6.dyn.launtel.au systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+2026-12-07T22:04:34+11:00 aurora systemd-shutdown[1]: Watchdog running with a hardware timeout of 2min.
+2026-12-07T22:04:34+11:00 aurora systemd-shutdown[1]: Syncing filesystems and block devices.
+2026-12-07T22:04:34+11:00 aurora systemd-shutdown[1]: Sending SIGTERM to remaining processes...
 prev_boot_kernel: Linux version 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
 watchdog0 identity=Apple SoC Watchdog timeout=30 state=inactive
 mtd: dev:    size   erasesize  name;mtd0: 00004000 00004000 "aura_stage1.log";mtd1: 00004000 00004000 "aura_stage2.log";mtd2: 00060000 00004000 "adt";mtd3: 00100000 00001000 "nvram";mtd4: 00700000 00001000 "firmware";

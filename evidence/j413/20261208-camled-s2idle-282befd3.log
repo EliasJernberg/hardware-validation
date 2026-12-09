@@ -10,10 +10,10 @@ rtcwake: wakeup from "freeze" using rtc1 at Mon Dec  7 13:49:14 2026
 post_s2idle dpms=On
 POST_S2IDLE_MAIN dev=/dev/video0 frames=60/60 rc=0 dur_ms=3248 samples=110 lit=75 first_frame_ms=1235 first_lit_ms=1051 frame_before_lit=0 after=off
 --- kernel log since row start ---
-[  291.087046] 2404-e80-4f74-2-bc0b-4a9c-d78d-57a6.v6.dyn.launtel.au kernel: apple-isp 22a000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
-[  295.516759] 2404-e80-4f74-2-bc0b-4a9c-d78d-57a6.v6.dyn.launtel.au kernel: apple-dcp 231c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14820: set_run_mode_safe: deferring: 4 -> 1
-[  295.516922] 2404-e80-4f74-2-bc0b-4a9c-d78d-57a6.v6.dyn.launtel.au kernel: apple-dcp 231c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14735: virtual IOMFBStatus IOMFB::UPPipeDCP_H13P::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode chang
-[  295.521528] 2404-e80-4f74-2-bc0b-4a9c-d78d-57a6.v6.dyn.launtel.au kernel: apple-dcp 231c00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:295: bool VideoInterfaceIOAV::open_ioav_gated(): IOAVVideoInterface open failed
-[  295.524889] 2404-e80-4f74-2-bc0b-4a9c-d78d-57a6.v6.dyn.launtel.au kernel: apple-dcp 231c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14820: set_run_mode_safe: deferring: 2 -> 4
-[  295.525017] 2404-e80-4f74-2-bc0b-4a9c-d78d-57a6.v6.dyn.launtel.au kernel: apple-dcp 231c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14735: virtual IOMFBStatus IOMFB::UPPipeDCP_H13P::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode chang
-[  295.525519] 2404-e80-4f74-2-bc0b-4a9c-d78d-57a6.v6.dyn.launtel.au kernel: apple-dcp 231c00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)
+[  291.087046] aurora kernel: apple-isp 22a000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
+[  295.516759] aurora kernel: apple-dcp 231c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14820: set_run_mode_safe: deferring: 4 -> 1
+[  295.516922] aurora kernel: apple-dcp 231c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14735: virtual IOMFBStatus IOMFB::UPPipeDCP_H13P::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode chang
+[  295.521528] aurora kernel: apple-dcp 231c00000.dcp: RTKit: syslog message: eoInterfaceIOAV.cpp:295: bool VideoInterfaceIOAV::open_ioav_gated(): IOAVVideoInterface open failed
+[  295.524889] aurora kernel: apple-dcp 231c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14820: set_run_mode_safe: deferring: 2 -> 4
+[  295.525017] aurora kernel: apple-dcp 231c00000.dcp: RTKit: syslog message: PPipeDCP_H13P.cpp:14735: virtual IOMFBStatus IOMFB::UPPipeDCP_H13P::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode chang
+[  295.525519] aurora kernel: apple-dcp 231c00000.dcp: RTKit: syslog message: UPPipe.cpp:5862: IOMFB read_pmu_data_sync: pmu ram read error (e00800d8)

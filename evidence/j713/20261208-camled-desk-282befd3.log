@@ -15,6 +15,6 @@ post_s2idle dpms=On
 POST_S2IDLE_MAIN dev=/dev/video0 frames=60/60 rc=0 dur_ms=3391 samples=119 lit=109 first_frame_ms=538 first_lit_ms=277 frame_before_lit=0 after=off
 POST_S2IDLE_DESK dev=/dev/video1 frames=30/30 rc=0 dur_ms=1884 samples=66 lit=56 first_frame_ms=533 first_lit_ms=272 frame_before_lit=0 after=off
 --- kernel log since row start ---
-[  267.004030] 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-isp 48c000000.isp: ch 0: sensor 0x958, 13 configs, platform 0x17, setfile apple/isp_2224_01XX.dat
-[  267.004894] 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-isp 48c000000.isp: ch 0: per-module LSC 19x17 (8-bit)
-[  267.265132] 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-isp 48c000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it
+[  267.004030] aurora kernel: apple-isp 48c000000.isp: ch 0: sensor 0x958, 13 configs, platform 0x17, setfile apple/isp_2224_01XX.dat
+[  267.004894] aurora kernel: apple-isp 48c000000.isp: ch 0: per-module LSC 19x17 (8-bit)
+[  267.265132] aurora kernel: apple-isp 48c000000.isp: best-effort software camera indicator via the DCP; not a privacy guarantee, the camera does not depend on it

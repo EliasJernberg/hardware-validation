@@ -26,23 +26,23 @@ WoWLAN is enabled:
  * wake up on magic packet
 --- JOURNAL
 Dec 07 14:40:00.028680 aurora kernel: brcmfmac: brcmf_cfg80211_update_country: country AU set in firmware (AU rev 0)
-Dec 07 14:44:35.286677 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend entry (deep)
-Dec 07 14:44:36.220018 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: ieee80211 phy0: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it
-Dec 07 14:44:36.224055 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
-Dec 07 14:44:36.224986 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
-Dec 07 14:44:36.278301 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend exit
-Dec 07 14:44:39.499898 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
-Dec 07 14:44:46.446777 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend entry (deep)
-Dec 07 14:45:57.208295 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
-Dec 07 14:45:57.208872 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 00 00 00 00 04 00 00: USB-C_plug
-Dec 07 14:45:57.216660 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend exit
-Dec 07 14:45:57.599012 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
+Dec 07 14:44:35.286677 aurora kernel: PM: suspend entry (deep)
+Dec 07 14:44:36.220018 aurora kernel: ieee80211 phy0: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it
+Dec 07 14:44:36.224055 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 07 14:44:36.224986 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+Dec 07 14:44:36.278301 aurora kernel: PM: suspend exit
+Dec 07 14:44:39.499898 aurora kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
+Dec 07 14:44:46.446777 aurora kernel: PM: suspend entry (deep)
+Dec 07 14:45:57.208295 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 07 14:45:57.208872 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 00 00 00 00 04 00 00: USB-C_plug
+Dec 07 14:45:57.216660 aurora kernel: PM: suspend exit
+Dec 07 14:45:57.599012 aurora kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
 rtcwake: assuming RTC uses UTC ...
 rtcwake: wakeup from "mem" using rtc1 at Mon Dec  7 14:47:17 2026
 2 0 
 0
 Enforcing
-wld0             UP             10.1.1.192/24 2404:e80:4f74:2:43a:e9ff:fec8:48ca/64 fe80::43a:e9ff:fec8:48ca/64 
+wld0             UP             10.1.1.192/24 <ipv6>/64 fe80::43a:e9ff:fec8:48ca/64 
 Connected to d2:21:f9:43:59:ed (on wld0)
 	SSID: WiFiOnNeoGoBrr
 	freq: 5745.0
@@ -75,33 +75,33 @@ WoWLAN is enabled:
 WoWLAN is enabled:
  * wake up on magic packet
 --- JOURNAL
-Dec 07 14:44:35.286677 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend entry (deep)
-Dec 07 14:44:36.220018 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: ieee80211 phy0: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it
-Dec 07 14:44:36.224055 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
-Dec 07 14:44:36.224986 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
-Dec 07 14:44:36.278301 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend exit
-Dec 07 14:44:39.499898 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
-Dec 07 14:44:46.446777 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend entry (deep)
-Dec 07 14:45:57.208295 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
-Dec 07 14:45:57.208872 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 00 00 00 00 04 00 00: USB-C_plug
-Dec 07 14:45:57.216660 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend exit
-Dec 07 14:45:57.599012 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
-Dec 07 14:46:17.417010 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend entry (deep)
-Dec 07 14:46:39.002398 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
-Dec 07 14:46:39.002914 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 00 00 00 00 04 00 00: USB-C_plug
-Dec 07 14:46:39.011749 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend exit
-Dec 07 14:46:39.411112 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
-Dec 07 14:46:46.008111 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend entry (deep)
-Dec 07 14:49:16.954906 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-sleep 380700000.sleep-controller: wake source: NUB.SPMI0.SW3
-Dec 07 14:49:16.955094 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: macsmc 38c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
-Dec 07 14:49:16.959444 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend exit
-Dec 07 14:49:17.381363 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
+Dec 07 14:44:35.286677 aurora kernel: PM: suspend entry (deep)
+Dec 07 14:44:36.220018 aurora kernel: ieee80211 phy0: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it
+Dec 07 14:44:36.224055 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 07 14:44:36.224986 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+Dec 07 14:44:36.278301 aurora kernel: PM: suspend exit
+Dec 07 14:44:39.499898 aurora kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
+Dec 07 14:44:46.446777 aurora kernel: PM: suspend entry (deep)
+Dec 07 14:45:57.208295 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 07 14:45:57.208872 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 00 00 00 00 04 00 00: USB-C_plug
+Dec 07 14:45:57.216660 aurora kernel: PM: suspend exit
+Dec 07 14:45:57.599012 aurora kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
+Dec 07 14:46:17.417010 aurora kernel: PM: suspend entry (deep)
+Dec 07 14:46:39.002398 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 07 14:46:39.002914 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 00 00 00 00 04 00 00: USB-C_plug
+Dec 07 14:46:39.011749 aurora kernel: PM: suspend exit
+Dec 07 14:46:39.411112 aurora kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
+Dec 07 14:46:46.008111 aurora kernel: PM: suspend entry (deep)
+Dec 07 14:49:16.954906 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: NUB.SPMI0.SW3
+Dec 07 14:49:16.955094 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+Dec 07 14:49:16.959444 aurora kernel: PM: suspend exit
+Dec 07 14:49:17.381363 aurora kernel: brcmfmac: brcmf_cfg80211_update_country: country AU already set in firmware (AU rev 0)
 rtcwake: assuming RTC uses UTC ...
 rtcwake: wakeup from "mem" using rtc1 at Mon Dec  7 14:49:16 2026
 4 0 
 0
 Enforcing
-wld0             UP             10.1.1.192/24 2404:e80:4f74:2:43a:e9ff:fec8:48ca/64 fe80::43a:e9ff:fec8:48ca/64 
+wld0             UP             10.1.1.192/24 <ipv6>/64 fe80::43a:e9ff:fec8:48ca/64 
 Connected to d2:21:f9:43:59:ed (on wld0)
 	SSID: WiFiOnNeoGoBrr
 	freq: 5745.0
@@ -152,42 +152,42 @@ Dec 07 14:54:30.195248 aurora kernel: brcmfmac: brcmf_c_process_cal_blob: Calibr
 Dec 07 14:54:30.211248 aurora kernel: brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4388/6 wl0: Aug 26 2026 05:28:29 version 23.10.1042.0.41.51.242 FWID 01-ba1b359c
 Dec 07 14:54:30.630249 aurora kernel: brcmfmac 0000:01:00.0 wld0: renamed from wlan0
 Dec 07 14:54:36.092300 aurora kernel: brcmfmac: brcmf_cfg80211_update_country: country AU set in firmware (AU rev 0)
-Dec 07 14:59:24.692398 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend entry (deep)
-Dec 07 14:59:25.777578 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
-Dec 07 14:59:25.779002 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
-Dec 07 14:59:25.779814 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
-Dec 07 14:59:25.801177 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x469000, was 0x469000)
-Dec 07 14:59:25.804280 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend exit
-Dec 07 14:59:35.943987 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend entry (deep)
-Dec 07 15:00:07.548388 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
-Dec 07 15:00:07.549135 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
-Dec 07 15:00:07.549674 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
-Dec 07 15:00:07.555373 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x469000, was 0x469000)
-Dec 07 15:00:07.557384 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend exit
+Dec 07 14:59:24.692398 aurora kernel: PM: suspend entry (deep)
+Dec 07 14:59:25.777578 aurora kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+Dec 07 14:59:25.779002 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 07 14:59:25.779814 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+Dec 07 14:59:25.801177 aurora kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x469000, was 0x469000)
+Dec 07 14:59:25.804280 aurora kernel: PM: suspend exit
+Dec 07 14:59:35.943987 aurora kernel: PM: suspend entry (deep)
+Dec 07 15:00:07.548388 aurora kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+Dec 07 15:00:07.549135 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 07 15:00:07.549674 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+Dec 07 15:00:07.555373 aurora kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x469000, was 0x469000)
+Dec 07 15:00:07.557384 aurora kernel: PM: suspend exit
 rtcwake: assuming RTC uses UTC ...
 rtcwake: wakeup from "mem" using rtc1 at Mon Dec  7 15:02:06 2026
 2 0 
 0
 Enforcing
-wld0             UP             10.1.1.192/24 2404:e80:4f74:2:43a:e9ff:fec8:48ca/64 fe80::43a:e9ff:fec8:48ca/64 
+wld0             UP             10.1.1.192/24 <ipv6>/64 fe80::43a:e9ff:fec8:48ca/64 
 Connected to d2:21:f9:43:59:ed (on wld0)
 	SSID: WiFiOnNeoGoBrr
 	freq: 5745.0
 === END 02:00:08.869
-ATTEMPT 1 WAKE: Dec 07 15:00:07.549135 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty Dec 07 15:00:07.549674 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt 
+ATTEMPT 1 WAKE: Dec 07 15:00:07.549135 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty Dec 07 15:00:07.549674 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt 
 === KERNEL JOURNAL ===
-2026-12-07T14:59:24+00:00 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend entry (deep)
-2026-12-07T14:59:25+00:00 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
-2026-12-07T14:59:25+00:00 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
-2026-12-07T14:59:25+00:00 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
-2026-12-07T14:59:25+00:00 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x469000, was 0x469000)
-2026-12-07T14:59:25+00:00 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend exit
-2026-12-07T14:59:35+00:00 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend entry (deep)
-2026-12-07T15:00:07+00:00 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
-2026-12-07T15:00:07+00:00 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
-2026-12-07T15:00:07+00:00 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
-2026-12-07T15:00:07+00:00 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x469000, was 0x469000)
-2026-12-07T15:00:07+00:00 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend exit
+2026-12-07T14:59:24+00:00 aurora kernel: PM: suspend entry (deep)
+2026-12-07T14:59:25+00:00 aurora kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+2026-12-07T14:59:25+00:00 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+2026-12-07T14:59:25+00:00 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+2026-12-07T14:59:25+00:00 aurora kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x469000, was 0x469000)
+2026-12-07T14:59:25+00:00 aurora kernel: PM: suspend exit
+2026-12-07T14:59:35+00:00 aurora kernel: PM: suspend entry (deep)
+2026-12-07T15:00:07+00:00 aurora kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+2026-12-07T15:00:07+00:00 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+2026-12-07T15:00:07+00:00 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt
+2026-12-07T15:00:07+00:00 aurora kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x469000, was 0x469000)
+2026-12-07T15:00:07+00:00 aurora kernel: PM: suspend exit
 WoWLAN is disabled.
 Connected to d2:21:f9:43:59:ed (on wld0)
 	SSID: WiFiOnNeoGoBrr
@@ -203,12 +203,12 @@ WoWLAN is enabled:
  * wake up on magic packet
 +12s unreachable (asleep)
 control2 back at +28s (arm +4s, alarm 25s)
-Dec 07 15:01:33.471797 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend entry (deep)
-Dec 07 15:01:57.115732 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
-Dec 07 15:01:57.117750 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
-Dec 07 15:01:57.118252 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 00 00 00 00 04 00 00: USB-C_plug
-Dec 07 15:01:57.124270 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x469000, was 0x469000)
-Dec 07 15:01:57.126370 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au kernel: PM: suspend exit
+Dec 07 15:01:33.471797 aurora kernel: PM: suspend entry (deep)
+Dec 07 15:01:57.115732 aurora kernel: brcmfmac: brcmf_pcie_pm_enter_D3: WoWLAN armed for a firmware sleep: the platform relays the wake
+Dec 07 15:01:57.117750 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty
+Dec 07 15:01:57.118252 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 00 00 00 00 04 00 00: USB-C_plug
+Dec 07 15:01:57.124270 aurora kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x469000, was 0x469000)
+Dec 07 15:01:57.126370 aurora kernel: PM: suspend exit
 WoWLAN is disabled.
 Connected to d2:21:f9:43:59:ed (on wld0)
 	SSID: WiFiOnNeoGoBrr

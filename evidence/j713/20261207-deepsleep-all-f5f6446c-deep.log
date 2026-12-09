@@ -1,5 +1,5 @@
 # J713 deep sleep measured row, DEEPSLEEP-ALL j713-f5f6-0817 (saved f5f6446c, default cmdline, no reboot)
-Linux 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
+Linux aurora 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
 cmdline: BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-f5f6446c0265-47515862135.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60
 
 21:17:42 deeprow j713-f5f6-0817 kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge rtc=rtc1 bat=/sys/class/power_supply/macsmc-battery cycles=3 sleep=20 drain=120

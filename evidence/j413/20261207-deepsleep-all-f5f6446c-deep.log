@@ -1,5 +1,5 @@
 # J413 deep sleep measured row, DEEPSLEEP-ALL j413-f5f6-0810 (saved f5f6446c, default cmdline, no reboot)
-Linux 2404-e80-4f74-2-bc0b-4a9c-d78d-57a6.v6.dyn.launtel.au 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
+Linux aurora 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
 cmdline: BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-f5f6446c0265-47515862135.1-aurora-edge root=UUID=dc792f6f-cb09-4e6c-9b99-72c8e7071928 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto user4k=on plymouth.ignore-serial-consoles rootflags=subvol=root
 
 08:10:39 deeprow j413-f5f6-0810 kernel=7.3.0-f5f6446c0265-47515862135.1-aurora-edge rtc=rtc1 bat=/sys/class/power_supply/macsmc-battery cycles=3 sleep=20 drain=120
@@ -37,6 +37,6 @@ macsmc_hwmon power6_label GPU PP1b = 161
 macsmc_hwmon power7_label PMU PP2b = 25461
 macsmc_hwmon power8_label PMU PP4b = 25886
 macsmc_hwmon power9_label PMU PP7b = 11762
-wld0             UP             10.1.1.230/24 2404:e80:4f74:2:bc0b:4a9c:d78d:57a6/64 fe80::d0d4:1007:b763:374e/64 
+wld0             UP             10.1.1.230/24 <ipv6>/64 fe80::d0d4:1007:b763:374e/64 
 Connected to d2:21:f9:43:59:ed (on wld0)
 	SSID: WiFiOnNeoGoBrr
