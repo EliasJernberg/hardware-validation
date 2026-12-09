@@ -57,10 +57,9 @@ features:
     note: controller powered, 8 s scan sees 25 devices
     state: working
   boot:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261209-edge-c12090612-d781b827.log
-    kernel: d781b827a8b4
-    note: EDGE cut c12090612-d781b827
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-edge-c12100001-5c54ae5a.log
+    note: EDGE cut c12100001-5c54ae5a
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -156,10 +155,9 @@ features:
       Enforcing.'
     state: working
   display:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261209-edge-c12090612-d781b827.log
-    kernel: d781b827a8b4
-    note: EDGE cut c12090612-d781b827
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-edge-c12100001-5c54ae5a.log
+    note: EDGE cut c12100001-5c54ae5a
     state: working
   display-audio:
     aura: 1.0.0b19
