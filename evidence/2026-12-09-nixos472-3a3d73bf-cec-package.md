@@ -1,3 +1,5 @@
 # NixOS #472 native aarch64 CEC packaging checks
 
 GX-ROWS tested `3a3d73bf25dd0b149c647b7a7de10ae5c5c1a3fa` on J473 (T8112) and J713 (T8132), both with Linux `7.3.0-669c36d9743b-47910677095.1-aurora-edge` and Python 3.15.2. The CEC archive pinned at `7a957546cf8adaa7f2ac9c9a0acc79af5edc2749` matched the package's SHA-256 `ad8a32c25a3f54f1b5d6c09b686dc19bb692fbe99ebb2bc7f7497594cf38d6e8`. Both machines passed the prefetch script compilation, all 49 packaging checks, and CEC wrapper shell syntax. J473 staged all five CEC install files. Both tests ran without a reboot. Scope is packaging source and staged install. NixOS activation, live HDMI CEC, and sleep behavior were outside this run. [Native run receipt](https://github.com/aurora-silicon/nixos-aurora/pull/472#issuecomment-7532639615)
+
+The hosted ARM CEC package check also passed for this head. It covers the package build separately from the native source and staged-install checks above. [Hosted package check](https://github.com/aurora-silicon/nixos-aurora/actions/runs/48169830950/job/147919447851)

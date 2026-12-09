@@ -1,0 +1,3 @@
+# Mesa #2187 J700, J473 and J316s sparse image views
+
+GX-ROWS exercised the exact `5258bea52665a872fd1e86f27ade4bdf32239fad` Fedora 45 overlay from build `48192791723`. The environment verified the mapped driver, SHA-256 prefix `f4da885f9b5c685d`. On J700 (G17P B1), J473 (G14G B0), and J316s (G13S C0), the feature query reported sparse 3D image views supported, and the sparse image with 2D and 2D-array views created successfully. All six normal and spill arms passed with zero new GPU faults and no reboot. These runs cover image and view creation. [Native overlay reports](https://github.com/aurora-silicon/mesa/pull/2187#issuecomment-7536076615)
