@@ -470,16 +470,15 @@ features:
       encode (790040 B, rc=0)'
     state: working
   wake-on-lan:
-    aura: 1.0.0b19
+    aura: dev-12e72d8212bb
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/pull/5214
-    kernel: d781b827a8b4
-    note: 'Deep-sleep WoWLAN back on the J413 with linux#5214 (one DT line, apple,wowl-deep-hot-resume)
-      on main d781b827: 150/150 SMC-relayed deep sleeps with magic-packet armed, 0
-      resets, 2/2 magic-packet wakes from deep (3-6 s, wake source SMC.OutboxNotEmpty/wifibt,
-      firmware kept). Partial until #5214 merges and reaches a released EDGE; current
-      default disconnects before deep (#5052), WoWLAN from s2idle works.'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-wol-deep-edge-5ac04f49.log
+    kernel: 5ac04f49dc9c
+    note: 'Released Edge 5ac04f49 (linux#5214): magic packet wakes the J413 from deep
+      sleep ~1.5 s after send (SMC.OutboxNotEmpty, wake record wifibt), firmware kept/hot
+      resume, Wi-Fi associated; control deep sleep RTC-only. #5214 exact-head row:
+      150/150 relayed deep sleeps, 0 resets. WoWLAN from s2idle unchanged.'
+    state: working
   wifi:
     date: '2026-12-09'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261209-edge-c12090520-d781b827.log
