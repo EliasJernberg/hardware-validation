@@ -1,0 +1,11 @@
+=== HOST: J616s (M4 Pro T6040) ===
+UNAME: Linux mbp 7.3.0-669c36d9743b-47910677095.1-aurora-edge #1796674960 SMP PREEMPT_DYNAMIC Mon, 7 Dec 2026 15:22:40 -0500 aarch64 GNU/Linux
+BOOT_ID_BEFORE: 8cbf5e42-09cc-48f9-b108-8dc7a4acc4ee
+--- inventory-tests.py ---
+PASS: 157 inventory rows, 49 GENERATED, every kernel rule matches
+--- ipsw-sweep-check-tests.py ---
+PASS: 93 identity constants, 8 DCP method tables, 12 GPU ABI constants equal the 14-build IPSW sweep; loaded-digest edit and new constant warn
+--- ipsw-sweep-check.py ---
+PASS: 93 identity constants, 8 DCP method tables, 12 GPU ABI constants against the 14-build sweep 20261209 (0 failure(s), 0 warning(s))
+BOOT_ID_AFTER: 8cbf5e42-09cc-48f9-b108-8dc7a4acc4ee
+ALL_5225_OK=1
