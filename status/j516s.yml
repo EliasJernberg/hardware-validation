@@ -121,15 +121,16 @@ features:
     evidence: https://github.com/aurora-silicon/linux/pull/5294#issuecomment-7551708546
     issue: https://github.com/aurora-silicon/linux/issues/5308
     kernel: 227a42b21c35
-    note: 'Works on linux main 227a42b2 with aura main (ESP build 1.0.0b20-94-g3e3cc568)
-      + a U-Boot with the MTP handover (u-boot >= 6f50fc26; alarm-aurora uboot-aurora
-      2026.07.aurora15 has it): deep is the default, MTP adopted, 3/3 deep wakes per
-      row with display/Wi-Fi/NVMe/GPU/input back, s2idle 2/2. Gaps: (1) 1 of 11 deep
-      wakes failed (machine back on its stock boot after ~88 s, no capture yet; linux#5308);
-      (2) the m3 fleet machine still boots Stage 2 b17-g683a128b, which publishes
-      no GP PCIe tunables, so its default boot refuses deep sleep; (3) stale uboot-aurora
-      2026.07.aurora11 (u-boot 250385f8) crashes MTP when used to compose a Stage
-      2.'
+    note: 'Works on linux main 227a42b2 with aura main (ESP 1.0.0b20-94-g3e3cc568)
+      + a good U-Boot: the stock-boot.bin tail (MTP handed over running) or the shipped
+      uboot-aurora 2026.07.aurora15-2 (MTP left to the OS, Linux starts it): deep
+      is the default, 3/3 deep wakes per row with display/Wi-Fi/NVMe/GPU/input back,
+      s2idle 2/2; 13 of 14 deep wakes passed. Gaps: (1) 1 of 14 wakes failed (back
+      on the stock boot ~88 s later; rate/capture/fix in progress, linux#5308); (2)
+      the m3 fleet machine still boots Stage 2 b17-g683a128b (no GP PCIe tunables,
+      deep refused) and kernel 7.3.0-f3822 (s2idle only), so its default boot has
+      no deep sleep; boot.bin swap held until a clean 30-cycle row; (3) stale uboot-aurora
+      2026.07.aurora11 (u-boot 250385f8) crashes MTP when composed into a Stage 2.'
     state: partial
   display:
     aura: 1.0.0b19-36-g9fecef9d
