@@ -1,0 +1,3 @@
+# Linux #4063 native scheduler checks on Neo and J473
+
+J700 and J473 booted matched-DTB one-shot kernels built from exact source `eacd30d681dab722f737f92041db3953e306db74` in cloud run 48213612807. CPU scheduler stress completed on J700's 2P+4E topology in 0.210 seconds and J473's 4P+4E topology in 0.233 seconds. Both recorded zero added check errors and zero failed units and returned to their saved production boots. This records functionality on the two tested systems. Tainted evidence: no. [Exact-head report](https://github.com/aurora-silicon/linux/pull/4063#issuecomment-7540560599), [matched kernel build](https://github.com/aurora-silicon/cloud-build/actions/runs/48213612807)
