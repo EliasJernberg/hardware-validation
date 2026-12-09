@@ -1,0 +1,5 @@
+# Mesa #2206 native 64-bit shared atomic results
+
+- PR head `9c4dce7da76823899b920fdee7b9662e1e313313`. J516s (G15S B1), J773g (G16G B0), J714s (G17S B1) and J700 (G17P B1) advertised `shaderSharedInt64Atomics` on the tested build. All reported zero test failures and no new GPU faults.
+- Each machine passed API atomic-int64 4/4, API smoke 8/8 and 88 supported cases in each 336-case uint64 workgroup memory suite. J516s passed 16/60 shared atomic cases with 44 unsupported. J773g, J714s and J700 each passed 48/60, including all 32 task and mesh cases, with the 12 float64 cases unsupported. [J516s](https://github.com/aurora-silicon/mesa/pull/2206) · [J773g](https://github.com/aurora-silicon/mesa/pull/2206#issuecomment-7537883794) · [J714s](https://github.com/aurora-silicon/mesa/pull/2206#issuecomment-7537911061) · [J700](https://github.com/aurora-silicon/mesa/pull/2206#issuecomment-7537949175)
+- The J516s one-lock sentinel uses 32,764 bytes of user shared storage. At an advertised 32,768 bytes of user storage, the mandatory lock exceeds the implementation cap. [Exact review](https://github.com/aurora-silicon/mesa/pull/2206#pullrequestreview-6253020860)
