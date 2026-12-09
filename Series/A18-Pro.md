@@ -6,13 +6,13 @@
 
 | Feature | MacBook Neo<br>`j700` T8140 |
 |---|---|
-| Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261209-edge-c12092308-5c54ae5a.log) |
+| Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-edge-c12092308-5c54ae5a.log) |
 | On the 27.2 stub (stub + system firmware upgraded) | [⚠️](https://github.com/aurora-silicon/aurora-installer/pull/238) |
-| Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261209-edge-c12092308-5c54ae5a.log) |
+| Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-edge-c12092308-5c54ae5a.log) |
 | External display (USB-C/TB/HDMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-ext-display.log) |
 | Audio over HDMI / DisplayPort (incl. multichannel) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-display-audio.txt) |
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | [⚠️](https://github.com/aurora-silicon/linux/issues/4990) |
-| GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261209-edge-c12092308-5c54ae5a.log) |
+| GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-edge-c12092308-5c54ae5a.log) |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log) |
 | Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/speakerguardd/pull/368#issuecomment-7519509866) |
 | Headphone jack | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log) |
@@ -20,7 +20,7 @@
 | Mic hardware disconnect on lid close (capture recovers on open) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-mic-lid-353-750aeaa9.log) |
 | Camera | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log) |
 | On-screen camera and microphone privacy indicator (GNOME) | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7485262645) |
-| Wi-Fi | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261209-edge-c12092308-5c54ae5a.log) |
+| Wi-Fi | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-edge-c12092308-5c54ae5a.log) |
 | Wi-Fi 6 GHz band (Wi-Fi 6E / 7) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-wifi-6ghz.log) |
 | Bluetooth | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log) |
 | Keyboard, trackpad, Force Touch | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
@@ -37,7 +37,7 @@
 | CPU idle states (deep idle, residency) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
 | CPU performance counters (perf on every core type) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
 | Arm SME matrix unit (M4 / A18 Pro and later) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
-| Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261209-edge-c12092308-5c54ae5a.log) |
+| Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-edge-c12092308-5c54ae5a.log) |
 | Deep sleep (SoC off) + wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log) |
 | Reboot, power off, watchdog | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log) |
 | Boot NVRAM: set startup disk, reboot to macOS / recovery | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-nfc-nvram.log) |

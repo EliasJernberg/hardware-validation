@@ -52,8 +52,8 @@ features:
     kernel: 078b889fe0b2
     state: working
   boot:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261209-edge-c12092308-5c54ae5a.log
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261210-edge-c12092308-5c54ae5a.log
     note: EDGE cut c12092308-5c54ae5a
     state: working
   cam-privacy-led:
@@ -153,8 +153,8 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261209-edge-c12092308-5c54ae5a.log
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261210-edge-c12092308-5c54ae5a.log
     note: EDGE cut c12092308-5c54ae5a
     state: working
   hdcp:
@@ -341,8 +341,8 @@ features:
       else on it is testable); test on another J316s'
     state: untested
   s2idle:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261209-edge-c12092308-5c54ae5a.log
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261210-edge-c12092308-5c54ae5a.log
     note: EDGE cut c12092308-5c54ae5a
     state: working
   scaler:
@@ -501,7 +501,7 @@ features:
       1->3, fail=0'
     state: working
   wifi:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261209-edge-c12092308-5c54ae5a.log
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261210-edge-c12092308-5c54ae5a.log
     note: EDGE cut c12092308-5c54ae5a
     state: working

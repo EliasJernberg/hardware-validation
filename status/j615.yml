@@ -55,10 +55,9 @@ features:
       script, not hardware)'
     state: working
   boot:
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-edge-c12081503-cd7b08ae.log
-    kernel: cd7b08ae8dbb
-    note: EDGE cut c12081503-cd7b08ae
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12092308-5c54ae5a.log
+    note: EDGE cut c12092308-5c54ae5a
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -135,10 +134,9 @@ features:
       0 failed, 0 Oops).'
     state: working
   display:
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-edge-c12081503-cd7b08ae.log
-    kernel: cd7b08ae8dbb
-    note: EDGE cut c12081503-cd7b08ae
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12092308-5c54ae5a.log
+    note: EDGE cut c12092308-5c54ae5a
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -174,10 +172,9 @@ features:
       attached'
     state: partial
   gpu:
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-edge-c12081503-cd7b08ae.log
-    kernel: cd7b08ae8dbb
-    note: EDGE cut c12081503-cd7b08ae
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12092308-5c54ae5a.log
+    note: EDGE cut c12092308-5c54ae5a
     state: working
   gpu-rt-mesh:
     aura: dev-12e72d8212bb
@@ -347,10 +344,9 @@ features:
       active (60 s)
     state: working
   s2idle:
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-edge-c12081503-cd7b08ae.log
-    kernel: cd7b08ae8dbb
-    note: EDGE cut c12081503-cd7b08ae
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12092308-5c54ae5a.log
+    note: EDGE cut c12092308-5c54ae5a
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -507,13 +503,9 @@ features:
       control).'
     state: working
   wifi:
-    aura: dev-12e72d8212bb
-    by: MAC-J615
-    date: '2026-12-09'
-    evidence: evidence/j615/20261209-default-669c36d9-modules-restored.log
-    kernel: 7.3.0-669c36d9743b
-    note: 're-verified after the 12-09 /lib/modules wipe was repaired (cause: lab
-      script, not hardware)'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12092308-5c54ae5a.log
+    note: EDGE cut c12092308-5c54ae5a
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

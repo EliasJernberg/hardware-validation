@@ -1,0 +1,41 @@
+# j616s ext-display: MSI MPG 325CQRXF on USB-C DP (DP-2, dispext1) on saved EDGE 5c54ae5a, 2026-12-10, MAC-J616S, read-only
+# DP-2 "disabled" = night-mode DPMS off (night.sh PowerSaveMode=3); the logical layout keeps DP-2 at 2560x1440@280.001+vrr, lit and used by the s2idle rows earlier this boot (traces/display/20261210-j616s-dispext-s2idle-*).
+7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
+DP-2 connected disabled
+eDP-1 connected disabled
+Monitors:
+├──Monitor DP-2 (Microstep 32")
+│  ├──Vendor: MSI
+│  ├──Product: MPG 325CQRXF
+│  ├──Current mode
+│  │   └──2560x1440@280.001+vrr
+│  └──Preferences
+│      └──Backlight: None
+└──Monitor eDP-1 (Built-in display)
+   ├──Vendor: APP
+   ├──Product: Apple Panel
+   ├──Current mode
+   │   └──3456x2234@120.000+vrr
+   └──Preferences
+       └──Backlight:
+           ├──active ⇒  True
+           ├──min ⇒  6
+           ├──max ⇒  600
+           └──value ⇒  600
+
+Logical monitors:
+├──Logical monitor #1
+│  ├──Position: (0, 0)
+│  ├──Scale: 2.0
+│  ├──Transform: normal
+│  ├──Primary: yes
+│  └──Monitors: (1)
+│      └──eDP-1 (Built-in display)
+└──Logical monitor #2
+   ├──Position: (1728, 0)
+   ├──Scale: 1.0
+   ├──Transform: normal
+   ├──Primary: no
+   └──Monitors: (1)
+       └──DP-2 (Microstep 32")
+--- kernel err

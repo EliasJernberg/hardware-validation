@@ -42,8 +42,8 @@ features:
       in 6 s scan, 0 HCI errors'
     state: working
   boot:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261209-edge-c12092308-5c54ae5a.log
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261210-edge-c12092308-5c54ae5a.log
     note: EDGE cut c12092308-5c54ae5a
     state: working
   cpu-info:
@@ -138,8 +138,8 @@ features:
       disconnected. A second active display is required for the two-sink row.
     state: untested
   gpu:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261209-edge-c12092308-5c54ae5a.log
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261210-edge-c12092308-5c54ae5a.log
     note: EDGE cut c12092308-5c54ae5a
     state: working
   hdcp:
@@ -264,8 +264,8 @@ features:
       with GTX 1080 eGPU active (0 failed units, Enforcing)'
     state: working
   s2idle:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261209-edge-c12092308-5c54ae5a.log
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261210-edge-c12092308-5c54ae5a.log
     note: EDGE cut c12092308-5c54ae5a
     state: working
   scaler:

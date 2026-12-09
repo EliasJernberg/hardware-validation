@@ -1,0 +1,41 @@
+# J616s (T6040) s2idle with an external USB-C DP monitor (MSI MPG 325CQRXF on DP-2, dispext1 602e00000), EDGE 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge, default cmdline, 2026-12-10, MAC-J616S
+
+## Stock appledrm (debug one-shot, appledrm.dyndbg=+p): both auth sessions announced, interface 5 retired, its AUTH_CLOSE (0:8) unanswered at power-off
+[    2.117298] apple-dcp 602e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:4752: IOMFB: power on -> off vmaod 0 aot 0
+[    4.195599] apple-dcp 602e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:4752: IOMFB: power on -> off vmaod 0 aot 0
+[    4.429401] apple-dcp 602e00000.dcp: AFK[ep:2d]: new compact service dispext1:dcpdptx-hdcp-auth-sess on interface 5
+[    4.430968] apple-dcp 602e00000.dcp: AFK[ep:2d]: new compact service dispext1:dcpdptx-hdcp-auth-sess on interface 7
+[   29.659428] apple-dcp 602e00000.dcp: iomfb_poweroff_v26_6_desktop: clear swap submitted: 28
+[   29.665517] apple-dcp 602e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:4752: IOMFB: power on -> off vmaod 0 aot 0
+[   29.690090] apple-dcp 602e00000.dcp: AFK[ep:2d]: no handler for compact service 5 call 0:8
+[   30.719456] apple-dcp 602e00000.dcp: setPowerState(0) timeout 1000 ms
+[   31.743433] apple-dcp 602e00000.dcp: failed to deassert Type-C DPTX HPD: -110
+[   46.462958] apple-dcp 602e00000.dcp: wait for power timed out, connector will be broken
+[   55.342702] apple-dcp 602e00000.dcp: iomfb_poweroff_v26_6_desktop: clear swap timed out
+[   56.382671] apple-dcp 602e00000.dcp: setPowerState(0) timeout 1000 ms
+[   57.406656] apple-dcp 602e00000.dcp: failed to deassert Type-C DPTX HPD: -110
+[   72.062297] apple-dcp 602e00000.dcp: wait for power timed out, connector will be broken
+
+## Stock, Round 4 sweep (after an HDCP row): unanswered calls stack past DCP_MAX_CALL_DEPTH
+[  299.016012] mbp kernel: WARNING: drivers/gpu/drm/apple/iomfb.c:367 at dcp_push_context+0x504/0x7b0 [appledrm], CPU#4: rtcwake/8441
+[  299.016770] mbp kernel: index 8 is out of range for type 'dcp_callback_t[8]' (aka 'void (*[8])(struct apple_dcp *, void *, void *)')
+[  299.031492] mbp kernel: apple-dcp 602e00000.dcp: RTKit: co-processor has crashed
+[  299.051374] mbp kernel: apple-dcp 602e00000.dcp: DCP has crashed
+
+## Patched appledrm (both fixes), build-id 01cb792b4cabe89fb43f22d5198a8c745e1ed580:
+card2-DP-2 connected enabled
+s2idle 1 rc=0 dt=13s success 0->1 fail=0
+ DP-2 connected enabled
+s2idle 2 rc=0 dt=13s success 1->2 fail=0
+ DP-2 connected enabled
+no handler for compact service = 0
+refused: call stack = 0
+out of range for type = 0
+dcp_push_context = 0
+co-processor has crashed = 0
+clear swap timed out = 0
+setPowerState(0) timeout = 0
+Oops = 0
+BUG: = 0
+[   41.572016] mbp kernel: apple-dcp 602e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:4665: IOMFB: power off -> on vmaod 0 aot 0
+[   41.575575] mbp kernel: apple-dcp 602e00000.dcp: RTKit: syslog message: UnifiedPipeline.h:820: HPDMonitor: // off -> on: isPlug:1 un/plug.aborted: 00 un/plug.notified:01 unplug.was_called:0
