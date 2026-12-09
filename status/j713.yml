@@ -54,8 +54,8 @@ features:
     note: controller powered, 8 s scan sees 27 devices
     state: working
   boot:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-edge-c12092308-5c54ae5a.log
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12092308-5c54ae5a.log
     note: EDGE cut c12092308-5c54ae5a
     state: working
   cam-privacy-led:
@@ -144,8 +144,8 @@ features:
       PASS (dt=17s, success 2->3, fail 0->0, 0 oops)'
     state: working
   display:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-edge-c12092308-5c54ae5a.log
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12092308-5c54ae5a.log
     note: EDGE cut c12092308-5c54ae5a
     state: working
   display-audio:
@@ -177,8 +177,8 @@ features:
       GNOME + sway; fw-27 A007 no longer sent on Type-C'
     state: working
   gpu:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-edge-c12092308-5c54ae5a.log
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12092308-5c54ae5a.log
     note: EDGE cut c12092308-5c54ae5a
     state: working
   gpu-rt-mesh:
@@ -339,8 +339,8 @@ features:
       Apple SoC Watchdog active (60 s)
     state: working
   s2idle:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-edge-c12092308-5c54ae5a.log
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12092308-5c54ae5a.log
     note: EDGE cut c12092308-5c54ae5a
     state: working
   scaler:
@@ -495,8 +495,8 @@ features:
       wifibt wakes; 3/3 pings 0% loss, Enforcing, 0 failed.'
     state: working
   wifi:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-edge-c12092308-5c54ae5a.log
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12092308-5c54ae5a.log
     note: EDGE cut c12092308-5c54ae5a
     state: working
   wifi-6ghz:
