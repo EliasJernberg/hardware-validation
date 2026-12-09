@@ -62,6 +62,15 @@ features:
     note: Opt-in T8152 S2R foundation merged in linux#5218; not yet default-enabled
       across all drivers.
     state: partial
+  display-audio:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log
+    kernel: 63108936100b
+    note: ALSA Apple DisplayPort playback PCM devices enumerated (card 1 DisplayPort,
+      card 2 DisplayPort_1); audible sink playback not separately verified.
+    state: partial
   ethernet:
     aura: 1.0.0b19-g4d795572
     by: sithglan
@@ -89,6 +98,24 @@ features:
       compute PASS), mesa#1334 (2,651 robustness/SSBO CTS cases 0 diffs, 382 folded
       shaders under nosoft, 6,800/6,800 word-fields PASS), 0 GPU faults.'
     state: working
+  hdmi-out:
+    aura: 1.0.0b20-g3e3cc568
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/aura/issues/621#issuecomment-7553387704
+    kernel: 63108936100b
+    note: HDMI output connected at 1920x1200 (card0-DP-1, link rate 0x1e, 4 lanes,
+      0 pcon/ADT errors) at boot and after s2idle resume.
+    state: working
+  nfc:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5278
+    kernel: a999d5490485
+    note: T8152 Stockholm NFC (aop_spmi0 + smc_pcio VEN GPIO) merged in linux#5278
+      and verified bound on J873g.
+    state: working
   nvme:
     aura: 1.0.0b19-g4d795572
     by: sithglan
@@ -97,6 +124,25 @@ features:
     kernel: 63108936100b
     note: 'APPLE SSD AP0256Z: 128 MiB direct+fsync write 2.8 GB/s, SHA-256 verified,
       2T discard.'
+    state: working
+  nvram:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log
+    kernel: 63108936100b
+    note: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem0 bound; write/persistence
+      not exercised.
+    state: partial
+  perf-pmu:
+    aura: 1.0.0b20-g3e3cc568
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5317
+    kernel: 4fcf78217f98
+    note: T8152 CPU PMU (apple_t8152_pmu, 8 counters) merged in linux#5317; verified
+      across all 12 CPUs, 8/9-counter runs, FIQ perf record, KUnit 25/25, and s2idle
+      resume.
     state: working
   power-profiles:
     aura: 1.0.0b19-g4d795572
@@ -115,6 +161,15 @@ features:
     kernel: 38c07fa7c742
     note: rtcwake -d /dev/rtc0 -m freeze -s 3 (apple-pmu-rtc) s2idle suspend/wake
       passed cleanly on J873g.
+    state: working
+  scaler:
+    aura: 1.0.0b19-g4d795572
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5276
+    kernel: 400ed084982c
+    note: T8152 MSR26 apple-scaler merged in linux#5276; NV12->AB24 and BA24 DMA-BUF
+      conversions verified on J873g.
     state: working
   smc:
     aura: 1.0.0b19-g4d795572
