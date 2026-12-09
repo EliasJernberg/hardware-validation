@@ -603,13 +603,12 @@ features:
     evidence: evidence/j616s/20261209-vrr-edge-5ac04f49.log
     issue: https://github.com/aurora-silicon/linux/issues/4405
     kernel: 7.3.0-5ac04f49dc9c-48183876984.1-aurora-edge
-    note: 'Released Edge 5ac04f49 (has #3361): VRR_ENABLED toggles live on the 120
-      Hz ProMotion eDP (readback matches, 0 modesets, 0 aborts, 48/48 swaps matched
-      per block, no kernel errors). Firmware VRR is armed in every 120 Hz block, but
-      swap completion pacing is the same with VRR_ENABLED on and off (72 and 90 fps
-      apps both complete at ~12.5 ms median, off the 120 Hz grid), so DRM VRR does
-      not yet change physical timing.'
-    state: partial
+    note: 'Released Edge 5ac04f49 (has #3361), 120 Hz ProMotion eDP: frames present
+      at the app rate (72 and 90 fps: completion mean = submit mean, 13.889 / 11.111
+      ms) on 240 Hz ticks, off the fixed 120 Hz grid, with every swap matched, 0 modesets,
+      0 aborts and no kernel errors. VRR_ENABLED toggles live with readback. Open:
+      VRR_ENABLED=0 does not force fixed-rate scanout (linux#4405).'
+    state: working
   wake-on-lan:
     aura: 1.0.0b19
     date: '2026-12-06'
