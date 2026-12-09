@@ -1,0 +1,179 @@
+=== HOST: K114s (M5 Pro T6050) ===
+UNAME: Linux k114s 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
+BOOT_ID_BEFORE: 0d2c0ed7-d695-453c-a993-5b9742d621bc
+--- alarm-aurora#622 ---
+BASH_N_OK=packages/mesa-aurora/PKGBUILD
+BASH_N_OK=packages/mesa-aurora-fex-guest/PKGBUILD
+BASH_N_OK=packages/aurora-flatpak-gl/PKGBUILD
+sources.json:28:    "commit": "ed8956b9e02772d5ac00689ff85fdfdaaca36c8f",
+sources.json:30:    "source_url": "https://codeload.github.com/aurora-silicon/mesa/tar.gz/ed8956b9e02772d5ac00689ff85fdfdaaca36c8f",
+sources.json:31:    "archive_root": "mesa-ed8956b9e02772d5ac00689ff85fdfdaaca36c8f",
+sources.json:156:    "commit": "ed8956b9e02772d5ac00689ff85fdfdaaca36c8f",
+sources.json:158:    "source_url": "https://codeload.github.com/aurora-silicon/mesa/tar.gz/ed8956b9e02772d5ac00689ff85fdfdaaca36c8f",
+sources.json:159:    "archive_root": "mesa-ed8956b9e02772d5ac00689ff85fdfdaaca36c8f",
+packages/mesa-aurora/PKGBUILD:4:pkgver=26.3.0_devel.202612090005.ed8956b9e02
+packages/mesa-aurora/PKGBUILD:11:_commit=ed8956b9e02772d5ac00689ff85fdfdaaca36c8f
+packages/mesa-aurora-fex-guest/PKGBUILD:4:pkgver=26.3.0_devel.202612090005.ed8956b9e02
+packages/mesa-aurora-fex-guest/PKGBUILD:10:_commit=ed8956b9e02772d5ac00689ff85fdfdaaca36c8f
+test_aurora_sep_ships_the_touch_id_reset (tests.test_pins.PinTests.test_aurora_sep_ships_the_touch_id_reset) ... ok
+test_avd_vaapi_driver_builds_from_the_aurora_fork (tests.test_pins.PinTests.test_avd_vaapi_driver_builds_from_the_aurora_fork) ... ok
+test_base_image_is_signed_and_hash_pinned (tests.test_pins.PinTests.test_base_image_is_signed_and_hash_pinned) ... ok
+test_diagnostics_are_opt_in_and_follow_their_pin (tests.test_pins.PinTests.test_diagnostics_are_opt_in_and_follow_their_pin) ... ok
+test_hardware_recipes_match_the_recorded_source_pins (tests.test_pins.PinTests.test_hardware_recipes_match_the_recorded_source_pins) ... ok
+test_kernel_depends_on_the_avd_firmware_that_fits_the_t8122_sram_window (tests.test_pins.PinTests.test_kernel_depends_on_the_avd_firmware_that_fits_the_t8122_sram_window) ... ok
+test_speakerguardd_v2_is_the_only_speaker_stack (tests.test_pins.PinTests.test_speakerguardd_v2_is_the_only_speaker_stack) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.008s
+
+OK
+AA622_OK=1
+--- fedora-aurora#707 ---
+sources.json:36:    "commit": "ed8956b9e02772d5ac00689ff85fdfdaaca36c8f",
+sources.json:38:    "source_url": "https://codeload.github.com/aurora-silicon/mesa/tar.gz/ed8956b9e02772d5ac00689ff85fdfdaaca36c8f",
+sources.json:39:    "archive_root": "mesa-ed8956b9e02772d5ac00689ff85fdfdaaca36c8f",
+sources.json:203:    "commit": "ed8956b9e02772d5ac00689ff85fdfdaaca36c8f",
+sources.json:205:    "source_url": "https://codeload.github.com/aurora-silicon/mesa/tar.gz/ed8956b9e02772d5ac00689ff85fdfdaaca36c8f",
+sources.json:206:    "archive_root": "mesa-ed8956b9e02772d5ac00689ff85fdfdaaca36c8f",
+packages/mesa-aurora/mesa-aurora.spec:1:%global commit ed8956b9e02772d5ac00689ff85fdfdaaca36c8f
+packages/mesa-aurora/mesa-aurora.spec:250:- Track aurora-silicon/mesa aurora-wip at ed8956b9e (includes mesa#2185 GCC test build fix).
+packages/mesa-aurora/f45/mesa-aurora.spec:1:%global commit ed8956b9e02772d5ac00689ff85fdfdaaca36c8f
+packages/mesa-aurora/f45/mesa-aurora.spec:252:- Track aurora-silicon/mesa aurora-wip at ed8956b9e (includes mesa#2185 GCC test build fix).
+packages/mesa-aurora-fex-guest/mesa-aurora-fex-guest.spec:13:%{!?commit:%global commit ed8956b9e02772d5ac00689ff85fdfdaaca36c8f}
+packages/mesa-aurora-fex-guest/mesa-aurora-fex-guest.spec:216:- Move with mesa-aurora 26.3.0-43 (aurora-wip ed8956b9e).
+test_authselect_profile_is_checked_with_fingerprint_on (tests.test_check_basics.CheckBasicsTests.test_authselect_profile_is_checked_with_fingerprint_on) ... ok
+test_c_locale_fails (tests.test_check_basics.CheckBasicsTests.test_c_locale_fails) ... ok
+test_comment_only_or_non_thunderbolt_bolt_udev_rule_fails (tests.test_check_basics.CheckBasicsTests.test_comment_only_or_non_thunderbolt_bolt_udev_rule_fails) ... ok
+test_complete_images_pass (tests.test_check_basics.CheckBasicsTests.test_complete_images_pass) ... ok
+test_core_with_an_early_uuid_search_fails (tests.test_check_basics.CheckBasicsTests.test_core_with_an_early_uuid_search_fails) ... ok
+test_default_gnome_picture_must_exist (tests.test_check_basics.CheckBasicsTests.test_default_gnome_picture_must_exist) ... ok
+test_disabled_networkmanager_fails (tests.test_check_basics.CheckBasicsTests.test_disabled_networkmanager_fails) ... ok
+test_executable_unit_or_drop_in_fails (tests.test_check_basics.CheckBasicsTests.test_executable_unit_or_drop_in_fails) ... ok
+test_fedora_bls_entries_and_built_in_modules (tests.test_check_basics.CheckBasicsTests.test_fedora_bls_entries_and_built_in_modules) ... ok
+test_fedora_configuration_needs_only_the_signed_cores_modules (tests.test_check_basics.CheckBasicsTests.test_fedora_configuration_needs_only_the_signed_cores_modules) ... ok
+test_fingerprint_at_the_console_login_and_su_fails (tests.test_check_basics.CheckBasicsTests.test_fingerprint_at_the_console_login_and_su_fails) ... ok
+test_fingerprint_at_the_login_screen_fails (tests.test_check_basics.CheckBasicsTests.test_fingerprint_at_the_login_screen_fails) ... ok
+test_fingerprint_that_replaces_the_password_fails (tests.test_check_basics.CheckBasicsTests.test_fingerprint_that_replaces_the_password_fails) ... ok
+test_flatpak_gl_from_another_mesa_fails (tests.test_check_basics.CheckBasicsTests.test_flatpak_gl_from_another_mesa_fails) ... ok
+test_flatpak_gl_from_the_host_mesa_passes (tests.test_check_basics.CheckBasicsTests.test_flatpak_gl_from_the_host_mesa_passes) ... ok
+test_flatpak_gl_is_only_required_when_asked (tests.test_check_basics.CheckBasicsTests.test_flatpak_gl_is_only_required_when_asked) ... ok
+test_global_gallium_environment_d_fails (tests.test_check_basics.CheckBasicsTests.test_global_gallium_environment_d_fails) ... ok
+test_global_gl_selector_fails (tests.test_check_basics.CheckBasicsTests.test_global_gl_selector_fails) ... ok
+test_grub_braces_on_their_own_lines (tests.test_check_basics.CheckBasicsTests.test_grub_braces_on_their_own_lines) ... ok
+test_grub_entry_and_function_variables_stay_inside (tests.test_check_basics.CheckBasicsTests.test_grub_entry_and_function_variables_stay_inside) ... ok
+test_grub_environment_block_must_exist_unless_tested (tests.test_check_basics.CheckBasicsTests.test_grub_environment_block_must_exist_unless_tested) ... ok
+test_grub_feature_fallback_is_not_checked (tests.test_check_basics.CheckBasicsTests.test_grub_feature_fallback_is_not_checked) ... ok
+test_grub_fonts_kernels_and_initrds_must_exist (tests.test_check_basics.CheckBasicsTests.test_grub_fonts_kernels_and_initrds_must_exist) ... ok
+test_grub_module_built_into_the_core_passes (tests.test_check_basics.CheckBasicsTests.test_grub_module_built_into_the_core_passes) ... ok
+test_grub_module_in_a_condition_fails (tests.test_check_basics.CheckBasicsTests.test_grub_module_in_a_condition_fails) ... ok
+test_grub_module_missing_from_arm64_efi_fails (tests.test_check_basics.CheckBasicsTests.test_grub_module_missing_from_arm64_efi_fails) ... ok
+test_grub_optional_files_tested_first_pass (tests.test_check_basics.CheckBasicsTests.test_grub_optional_files_tested_first_pass) ... ok
+test_grub_reads_the_boot_image_as_the_installer_writes_it (tests.test_check_basics.CheckBasicsTests.test_grub_reads_the_boot_image_as_the_installer_writes_it) ... ok
+test_grub_reads_the_environment_block_it_loads (tests.test_check_basics.CheckBasicsTests.test_grub_reads_the_environment_block_it_loads) ... ok
+test_grub_reference_it_cannot_resolve_fails_closed (tests.test_check_basics.CheckBasicsTests.test_grub_reference_it_cannot_resolve_fails_closed) ... ok
+test_grub_search_for_a_filesystem_outside_the_image_fails (tests.test_check_basics.CheckBasicsTests.test_grub_search_for_a_filesystem_outside_the_image_fails) ... ok
+test_grub_sourced_and_chained_configurations_are_checked (tests.test_check_basics.CheckBasicsTests.test_grub_sourced_and_chained_configurations_are_checked) ... ok
+test_lid_policy_and_masked_sleep_fail (tests.test_check_basics.CheckBasicsTests.test_lid_policy_and_masked_sleep_fail) ... ok
+test_lock_screen_without_fingerprint_fails (tests.test_check_basics.CheckBasicsTests.test_lock_screen_without_fingerprint_fails) ... ok
+test_masked_bolt_fails (tests.test_check_basics.CheckBasicsTests.test_masked_bolt_fails) ... ok
+test_masked_bolt_udev_rule_fails (tests.test_check_basics.CheckBasicsTests.test_masked_bolt_udev_rule_fails) ... ok
+test_missing_bolt_fails (tests.test_check_basics.CheckBasicsTests.test_missing_bolt_fails) ... ok
+test_missing_flatpak_gl_branch_fails (tests.test_check_basics.CheckBasicsTests.test_missing_flatpak_gl_branch_fails) ... ok
+test_missing_flatpak_override_fails (tests.test_check_basics.CheckBasicsTests.test_missing_flatpak_override_fails) ... ok
+test_missing_gnome_backgrounds_fails (tests.test_check_basics.CheckBasicsTests.test_missing_gnome_backgrounds_fails) ... ok
+test_missing_plasma_wallpapers_fails (tests.test_check_basics.CheckBasicsTests.test_missing_plasma_wallpapers_fails) ... ok
+test_missing_terminal_fails (tests.test_check_basics.CheckBasicsTests.test_missing_terminal_fails) ... ok
+test_nixos_session_gl_selector_fails (tests.test_check_basics.CheckBasicsTests.test_nixos_session_gl_selector_fails) ... ok
+test_nixos_system_closure_is_read_through_store_links (tests.test_check_basics.CheckBasicsTests.test_nixos_system_closure_is_read_through_store_links) ... ok
+test_no_gl_selector_or_empty_value_passes (tests.test_check_basics.CheckBasicsTests.test_no_gl_selector_or_empty_value_passes) ... ok
+test_partition_numbered_core_fails (tests.test_check_basics.CheckBasicsTests.test_partition_numbered_core_fails) ... ok
+test_plain_units_and_drop_ins_pass (tests.test_check_basics.CheckBasicsTests.test_plain_units_and_drop_ins_pass) ... ok
+test_plasma_power_button_must_suspend (tests.test_check_basics.CheckBasicsTests.test_plasma_power_button_must_suspend) ... ok
+test_plasma_without_thunderbolt_settings_fails (tests.test_check_basics.CheckBasicsTests.test_plasma_without_thunderbolt_settings_fails) ... ok
+test_power_key_that_powers_off_fails (tests.test_check_basics.CheckBasicsTests.test_power_key_that_powers_off_fails) ... ok
+test_signed_core_module_list (tests.test_check_basics.CheckBasicsTests.test_signed_core_module_list) ... skipped 'AURORA_SIGNED_GRUB_CORE is not set'
+test_stub_must_name_the_boot_uuid (tests.test_check_basics.CheckBasicsTests.test_stub_must_name_the_boot_uuid) ... ok
+test_sudo_and_polkit_without_fingerprint_fail (tests.test_check_basics.CheckBasicsTests.test_sudo_and_polkit_without_fingerprint_fail) ... ok
+test_ungenerated_locale_fails (tests.test_check_basics.CheckBasicsTests.test_ungenerated_locale_fails) ... ok
+test_unhinted_search_fails (tests.test_check_basics.CheckBasicsTests.test_unhinted_search_fails) ... ok
+test_unselected_flatpak_gl_fails (tests.test_check_basics.CheckBasicsTests.test_unselected_flatpak_gl_fails) ... ok
+test_vendor_pam_directory_is_read (tests.test_check_basics.CheckBasicsTests.test_vendor_pam_directory_is_read) ... ok
+test_a_failed_pin_is_reported (tests.test_flatpak_gl.FlatpakGlHelperTests.test_a_failed_pin_is_reported) ... ok
+test_a_failed_uninstall_is_reported (tests.test_flatpak_gl.FlatpakGlHelperTests.test_a_failed_uninstall_is_reported) ... ok
+test_a_package_without_the_repository_restores_gl_default (tests.test_flatpak_gl.FlatpakGlHelperTests.test_a_package_without_the_repository_restores_gl_default) ... ok
+test_disable_query_failure_changes_nothing_and_retries (tests.test_flatpak_gl.FlatpakGlHelperTests.test_disable_query_failure_changes_nothing_and_retries) ... ok
+test_enable_drops_a_branch_the_repository_no_longer_carries (tests.test_flatpak_gl.FlatpakGlHelperTests.test_enable_drops_a_branch_the_repository_no_longer_carries) ... ok
+test_enable_installs_every_packaged_branch (tests.test_flatpak_gl.FlatpakGlHelperTests.test_enable_installs_every_packaged_branch) ... ok
+test_failed_location_query_preserves_existing_override (tests.test_flatpak_gl.FlatpakGlHelperTests.test_failed_location_query_preserves_existing_override) ... ok
+test_overrides_cover_both_sandbox_architectures_and_disable_cleanly (tests.test_flatpak_gl.FlatpakGlHelperTests.test_overrides_cover_both_sandbox_architectures_and_disable_cleanly) ... ok
+test_partial_upgrade_both_orders_yield_one_hardware_icd_across_all_layouts (tests.test_flatpak_gl.FlatpakGlHelperTests.test_partial_upgrade_both_orders_yield_one_hardware_icd_across_all_layouts) ... ok
+test_partial_upgrade_unmasked_mixed_preserves_existing_override (tests.test_flatpak_gl.FlatpakGlHelperTests.test_partial_upgrade_unmasked_mixed_preserves_existing_override) ... ok
+test_zero_installed_branches_after_failed_install_writes_no_override (tests.test_flatpak_gl.FlatpakGlHelperTests.test_zero_installed_branches_after_failed_install_writes_no_override) ... ok
+test_absent_override_does_not_create_temporary_file (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_absent_override_does_not_create_temporary_file) ... ok
+test_actual_filter_write_failure_preserves_original_and_retries (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_actual_filter_write_failure_preserves_original_and_retries) ... ok
+test_cleans_legacy_aarch64_values_and_preserves_admin_settings (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_cleans_legacy_aarch64_values_and_preserves_admin_settings) ... ok
+test_cleans_values_of_either_vulkan_driver_name (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_cleans_values_of_either_vulkan_driver_name) ... ok
+test_content_inspection_failure_is_not_empty (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_content_inspection_failure_is_not_empty) ... ok
+test_empty_groups_only_are_removed (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_empty_groups_only_are_removed) ... ok
+test_empty_result_is_valid (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_empty_result_is_valid) ... ok
+test_empty_result_temp_cleanup_failure_preserves_original (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_empty_result_temp_cleanup_failure_preserves_original) ... ok
+test_enable_keeps_the_asahi_driver_name_for_older_mesa (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_enable_keeps_the_asahi_driver_name_for_older_mesa) ... ok
+test_enable_names_the_renamed_driver_the_extension_ships (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_enable_names_the_renamed_driver_the_extension_ships) ... ok
+test_enable_refuses_to_guess_without_a_deployment (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_enable_refuses_to_guess_without_a_deployment) ... ok
+test_failed_error_path_temp_cleanup_is_reported (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_failed_error_path_temp_cleanup_is_reported) ... ok
+test_filter_failure_preserves_original_and_retries (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_filter_failure_preserves_original_and_retries) ... ok
+test_final_removal_failure_preserves_original_and_retries (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_final_removal_failure_preserves_original_and_retries) ... ok
+test_metadata_failure_preserves_original_and_retries (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_metadata_failure_preserves_original_and_retries) ... ok
+test_no_helper_values_preserves_admin_settings (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_no_helper_values_preserves_admin_settings) ... ok
+test_preserves_admin_groups_values_and_metadata (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_preserves_admin_groups_values_and_metadata) ... ok
+test_readonly_original_keeps_restrictive_permissions (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_readonly_original_keeps_restrictive_permissions) ... ok
+test_replace_failure_preserves_original_and_retries (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_replace_failure_preserves_original_and_retries) ... ok
+test_temp_creation_failure_preserves_original_and_retries (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_temp_creation_failure_preserves_original_and_retries) ... ok
+test_temp_open_failure_is_not_an_empty_filter_result (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_temp_open_failure_is_not_an_empty_filter_result) ... skipped 'requires unprivileged filesystem permission checks'
+test_unreadable_original_preserved_and_retries (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_unreadable_original_preserved_and_retries) ... skipped 'requires unprivileged filesystem permission checks'
+test_unrelated_predictable_temp_is_untouched (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_unrelated_predictable_temp_is_untouched) ... ok
+test_unwritable_directory_preserves_original_and_retries (tests.test_flatpak_gl_overrides.OverrideCleanupTests.test_unwritable_directory_preserves_original_and_retries) ... skipped 'requires unprivileged filesystem permission checks'
+test_absent_json_target_is_rejected (tests.test_flatpak_gl_payload.PayloadValidationTests.test_absent_json_target_is_rejected) ... ok
+test_complete_payload (tests.test_flatpak_gl_payload.PayloadValidationTests.test_complete_payload) ... ok
+test_dril_layout_requires_an_internal_aurora_compatibility_alias (tests.test_flatpak_gl_payload.PayloadValidationTests.test_dril_layout_requires_an_internal_aurora_compatibility_alias) ... ok
+test_missing_driver_id_defaults_under_either_name_is_rejected (tests.test_flatpak_gl_payload.PayloadValidationTests.test_missing_driver_id_defaults_under_either_name_is_rejected) ... ok
+test_missing_gl_library_is_rejected_despite_valid_stamp (tests.test_flatpak_gl_payload.PayloadValidationTests.test_missing_gl_library_is_rejected_despite_valid_stamp) ... ok
+test_missing_vulkan_driver_under_either_name_is_rejected (tests.test_flatpak_gl_payload.PayloadValidationTests.test_missing_vulkan_driver_under_either_name_is_rejected) ... ok
+test_renamed_driver_is_the_one_checked (tests.test_flatpak_gl_payload.PayloadValidationTests.test_renamed_driver_is_the_one_checked) ... ok
+test_renamed_icd_must_name_a_shipped_library (tests.test_flatpak_gl_payload.PayloadValidationTests.test_renamed_icd_must_name_a_shipped_library) ... ok
+test_renamed_vulkan_payload_is_accepted (tests.test_flatpak_gl_payload.PayloadValidationTests.test_renamed_vulkan_payload_is_accepted) ... ok
+test_renamed_vulkan_payload_without_shadow_mask_is_rejected (tests.test_flatpak_gl_payload.PayloadValidationTests.test_renamed_vulkan_payload_without_shadow_mask_is_rejected) ... ok
+test_symlink_outside_payload_is_rejected (tests.test_flatpak_gl_payload.PayloadValidationTests.test_symlink_outside_payload_is_rejected) ... ok
+test_unstamped_driver_info_is_rejected (tests.test_flatpak_gl_payload.PayloadValidationTests.test_unstamped_driver_info_is_rejected) ... ok
+test_validate_repo_rejects_mismatched_branch_icd_names (tests.test_flatpak_gl_payload.PayloadValidationTests.test_validate_repo_rejects_mismatched_branch_icd_names) ... ok
+test_wrong_architecture_is_rejected (tests.test_flatpak_gl_payload.PayloadValidationTests.test_wrong_architecture_is_rejected) ... ok
+test_ane_archives_are_explicitly_upstream_only (tests.test_source_redistribution.SourceRedistributionTests.test_ane_archives_are_explicitly_upstream_only) ... ok
+test_upstream_only_archives_are_not_queued_for_mirroring (tests.test_source_redistribution.SourceRedistributionTests.test_upstream_only_archives_are_not_queued_for_mirroring) ... ok
+test_extra_sources_are_verified_before_the_main_archive_is_accepted (tests.test_sources.ExtraSourceTests.test_extra_sources_are_verified_before_the_main_archive_is_accepted) ... ok
+test_archive_filename_cannot_escape_the_source_directory (tests.test_sources.SourceTests.test_archive_filename_cannot_escape_the_source_directory) ... ok
+test_corrupt_cache_is_rejected_before_it_can_be_used (tests.test_sources.SourceTests.test_corrupt_cache_is_rejected_before_it_can_be_used) ... ok
+test_release_archive_keeps_its_pinned_name_and_verified_cached_bytes (tests.test_sources.SourceTests.test_release_archive_keeps_its_pinned_name_and_verified_cached_bytes) ... ok
+test_source_pins_are_immutable_and_all_have_recipes (tests.test_sources.SourceTests.test_source_pins_are_immutable_and_all_have_recipes) ... ok
+test_a_lower_version_is_refused (tests.test_track_sources.FedoraSpecTests.test_a_lower_version_is_refused) ... ok
+test_a_release_label_is_dropped_when_the_pin_moves (tests.test_track_sources.FedoraSpecTests.test_a_release_label_is_dropped_when_the_pin_moves) ... ok
+test_additional_recipes_track_their_merged_source_with_manual_review (tests.test_track_sources.FedoraSpecTests.test_additional_recipes_track_their_merged_source_with_manual_review) ... ok
+test_aura_bumps_release_and_records_a_changelog_entry (tests.test_track_sources.FedoraSpecTests.test_aura_bumps_release_and_records_a_changelog_entry) ... ok
+test_changelog_history_is_never_rewritten (tests.test_track_sources.FedoraSpecTests.test_changelog_history_is_never_rewritten) ... ok
+test_guard_snapshot_increments_its_counter_and_records_exact_evr (tests.test_track_sources.FedoraSpecTests.test_guard_snapshot_increments_its_counter_and_records_exact_evr) ... ok
+test_kernel_release_candidate_uses_an_rpm_safe_version_and_resets_release (tests.test_track_sources.FedoraSpecTests.test_kernel_release_candidate_uses_an_rpm_safe_version_and_resets_release) ... ok
+test_mesa_dispatch_builds_the_lockstep_packages (tests.test_track_sources.FedoraSpecTests.test_mesa_dispatch_builds_the_lockstep_packages) ... ok
+test_mesa_keeps_its_numeric_version (tests.test_track_sources.FedoraSpecTests.test_mesa_keeps_its_numeric_version) ... ok
+test_mesa_moves_its_fedora45_overlays_with_it (tests.test_track_sources.FedoraSpecTests.test_mesa_moves_its_fedora45_overlays_with_it) ... ok
+test_mesa_moves_the_flatpak_gl_package_with_it (tests.test_track_sources.FedoraSpecTests.test_mesa_moves_the_flatpak_gl_package_with_it) ... ok
+test_mismatched_unpack_directory_needs_review (tests.test_track_sources.FedoraSpecTests.test_mismatched_unpack_directory_needs_review) ... ok
+test_tracked_sources_have_specs (tests.test_track_sources.FedoraSpecTests.test_tracked_sources_have_specs) ... ok
+
+----------------------------------------------------------------------
+Ran 126 tests in 8.123s
+
+OK (skipped=4)
+runtime/org.freedesktop.Platform.GL.aurora/aarch64/25.08: complete AArch64 GL payload, Mesa c208afc352e9d4c10ee71c883a369a9079dd7d84
+runtime/org.freedesktop.Platform.GL.aurora/aarch64/26.08: complete AArch64 GL payload, Mesa c208afc352e9d4c10ee71c883a369a9079dd7d84
+FA707_OK=1
+BOOT_ID_AFTER: 0d2c0ed7-d695-453c-a993-5b9742d621bc
+BOTH_OK=1
