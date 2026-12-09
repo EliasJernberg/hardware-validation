@@ -38,6 +38,15 @@ features:
       8.568s (userspace) = 31.163s , Enforcing, 0 failed units, taint 4 (kvm non-architectural
       vgic); stub 13.5, aura 1.0.0b20-gfaaeed17
     state: working
+  camera:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
+    kernel: 7.3.0-7-aurora
+    note: apple-isp (/dev/video0) 1280x720 NV12, 3-frame RGB24 capture via ffmpeg
+      (8294400 B, min=0 max=195 mean=9.34)
+    state: working
   cpu-info:
     aura: 1.0.0b20
     by: Yasuno-5555
@@ -73,6 +82,15 @@ features:
     kernel: f5f6446c
     note: apple_aes SIO AES crypto drivers (ctr/cbc/ecb-aes-apple-sio, priority 150)
       selftest passed in /proc/crypto
+    state: working
+  deep-sleep:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
+    kernel: 7.3.0-7-aurora
+    note: 'rtcwake -d /dev/rtc1 -m mem -s 4 entered deep sleep and woke via NUB.SPMI0Sw3IRQ
+      (apple-sleep: back from sleep, boot object resumes 0 -> 1); Wi-Fi/SSH intact'
     state: working
   display:
     aura: 1.0.0b20
@@ -120,6 +138,15 @@ features:
     note: UPower KbdBacklight SetBrightness(96) read back 96/255 in sysfs and 96 via
       D-Bus, restored to 0/255
     state: working
+  mics:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
+    kernel: 7.3.0-7-aurora
+    note: AppleJ313HPAI hw:0,0 3-channel FLOAT_LE 48 kHz live capture (47997-47998/48000
+      non-zero samples per channel, RMS 0.000160-0.000178)
+    state: working
   nvme:
     aura: 1.0.0b20
     by: Yasuno-5555
@@ -130,6 +157,15 @@ features:
       read+sha256 MATCH, discard_max_bytes=2199023255040 + fstrim.timer active (across-sleep
       flush not tested)'
     state: working
+  nvram:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
+    kernel: 7.3.0-7-aurora
+    note: /dev/mtd1 (nvram, 1 MiB NOR) readable with valid NVV3 header; write and
+      startup-disk switch not exercised
+    state: partial
   perf-pmu:
     aura: 1.0.0b20
     by: Yasuno-5555
@@ -148,6 +184,42 @@ features:
     kernel: f5f6446c
     note: 'power-profiles-daemon + aurora-power-budget: power-saver caps policy4 to
       1956 MHz (5.97M iters/s) vs balanced 3204 MHz (8.93M iters/s); restored to balanced'
+    state: working
+  reboot:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
+    kernel: 7.3.0-7-aurora
+    note: Clean warm reboot back to stock 7.3.0-7-aurora verified; power-off and watchdog
+      reset not separately exercised
+    state: partial
+  s2idle:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
+    kernel: 7.3.0-7-aurora
+    note: rtcwake -d /dev/rtc1 -m freeze -s 4 entered s2idle and woke cleanly; Wi-Fi/SSH
+      intact and gateway ping 3/3 passed
+    state: working
+  sensors-aop:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
+    kernel: 7.3.0-7-aurora
+    note: 'aop-sensors-als (ALSCT720) live via IIO: illuminance 44.68 lux, colortemp
+      5933 K, RGBC 89/125/75/273'
+    state: working
+  sep:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
+    kernel: 7.3.0-7-aurora
+    note: apple_sep ready in 3534 ms (12 endpoints, key store open, xART writes enabled,
+      trusted keys registered, /dev/hwrng 32 B read with 30 unique non-zero bytes)
     state: working
   smc:
     aura: 1.0.0b20
@@ -168,6 +240,26 @@ features:
     note: 'Debian test boot passed on the 27.2 (26B123) stub. The same tester recorded
       updating this J313 to macOS 27.2.1 in installer PR #204.'
     state: working
+  touchid-internal:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
+    kernel: 7.3.0-7-aurora
+    note: apple-mesa spi1.0 bound (8 MHz), sbio master/owner catacombs restored (status
+      0), fprintd exposes /net/reactivated/Fprint/Device/0; interactive finger enrolment/unlock
+      not exercised remotely
+    state: partial
+  usb:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
+    kernel: 7.3.0-7-aurora
+    note: thunderbolt-apple-acio 381ac0000.cio Gen2/3 lanes 0+1 trained to CL0 with
+      USB4 peer host enumerated (thunderbolt 0-1); plain USB-C mass-storage data transfer
+      not separately exercised
+    state: partial
   usb-pd:
     aura: 1.0.0b20
     by: Yasuno-5555
@@ -186,6 +278,15 @@ features:
     kernel: f5f6446c
     note: AVD via GStreamer v4l2slh264dec (libopenh264, 30/30 frames) and v4l2slvp9dec
       (libvpx-vp9, 30/30 frames) bit-exact vs software decode (HEVC not exercised)
+    state: partial
+  video-enc:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
+    kernel: 7.3.0-7-aurora
+    note: apple-ave (/dev/video11) encoded 30 frames 640x480 H.264 via ffmpeg h264_v4l2m2m
+      (258805 B, ffprobe verified); HEVC and MCTF pre-filter not separately exercised
     state: partial
   wifi:
     aura: 1.0.0b20
