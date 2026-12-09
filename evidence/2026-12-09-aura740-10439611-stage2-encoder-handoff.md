@@ -1,0 +1,3 @@
+# Aura #740 Stage 2 encoder handoff on J473 and J316s
+
+GX-ROWS built exact `104396114d3951686f585e3ddb72834afdbc29b4` and passed its encoder-handoff Python test. Both guarded Stage 2 one-shots reported the candidate banner `1.0.0b20-85-g10439611`, SELinux enforcing, and zero failed units. J473 (T8112, trial boot `58880b00`) probed the video encoder and its DARTs with zero encoder or DART errors. J316s (T6000, trial boot `3bae648a`) reported zero kernel errors. The saved Stage 2 returned on boots `1a7ffbc7` and `d54faf76`, respectively. These are normal-handoff regression checks. Live teardown after firmware refuses the encoder remains separate from the host test. [Native results](https://github.com/aurora-silicon/aura/pull/740#issuecomment-7535808704)
