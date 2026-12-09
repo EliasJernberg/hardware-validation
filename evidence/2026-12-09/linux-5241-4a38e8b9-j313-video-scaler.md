@@ -1,0 +1,3 @@
+# Linux #5241 video scaler on J313
+
+The author tested the scaler module built at `4a38e8b97adfdfe52e61f956c68b31f53f15eb67` on the T8103 M1 J313 under a kernel based on `af0720cfb6b7`. The module SHA-256 prefix was `cd972b5f4a1a`. All 48 V4L2 memory-to-memory jobs passed. The scaler reported 48 interrupts, zero DART faults and zero kernel errors during the run. The cases covered RGB, NV12 and P010, downscaling and upscaling, color conversion, and a lossless round trip. Runtime autosuspend and resume and driver reload passed. The author also reported 37/37 scaler KUnit cases on arm64 QEMU. Tainted evidence: no. [Author's test report](https://github.com/aurora-silicon/linux/pull/5241)

@@ -1,0 +1,3 @@
+# Linux #5177 native DTB comparison for J575d
+
+J473 and J316s independently built and decompiled the device trees for Linux `53cf950b6bb3a650fd59e63e065a00cc581827b2` with DTC 1.8.1. The build hosts produced byte-identical output. The J575d DTB changed only the intended compatible properties. Its candidate SHA-256 is `21db9dde9ffd38fe06886d5ce42b46b8cd3cbf93b2170113357058362f009982`. The J713 control DTB was unchanged. These results cover native compilation and structural DT comparison. Tainted evidence: no. [Exact-head test report](https://github.com/aurora-silicon/linux/pull/5177#issuecomment-7539602615)

@@ -1,0 +1,3 @@
+# Linux #5124 silent AOP host tests and indicator DTBs
+
+The operator ran silent native arm64 tests on J700 and J316s at Linux `acfd3a30bba5d6e7ac3728b78714b513318f7e96`. Both machines passed all 11 AOP open tests and the capture-activity suite, including the admission and release controls. J473 and J316s compiled byte-identical DTBs. The decompiled J713, J700 and J616s DTBs gained the intended microphone indicator properties. The desktop J773g DTB was unchanged. This records host tests and DTB validation. Tainted evidence: no. [Exact-head native results](https://github.com/aurora-silicon/linux/pull/5124#issuecomment-7539482896)
