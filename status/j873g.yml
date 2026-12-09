@@ -9,6 +9,12 @@ features:
     note: T8152 H18G ANE driver + DART merged in linux#5211 with live J873g inference
       verification.
     state: working
+  av1:
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log
+    note: avd (/dev/video10, Kopsia 0x40030) via ffmpeg -hwaccel v4l2request decodes
+      15/15 640x480 AV1 (AV1F -> NV12, 44.06 dB PSNR).
+    state: working
   bluetooth:
     aura: 1.0.0b19-g4d795572
     by: sithglan
@@ -107,6 +113,13 @@ features:
       compute PASS), mesa#1334 (2,651 robustness/SSBO CTS cases 0 diffs, 382 folded
       shaders under nosoft, 6,800/6,800 word-fields PASS), 0 GPU faults.'
     state: working
+  hdmi-cec:
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log
+    note: T8152 iBoot dcpav-cec-interface-ep (linux#5336, 78bbe7994e1e) registers
+      /dev/cec0 on 32ae00000.display with Open + GetEdidAttrs passing; attached base-EDID
+      sink behind PS190 has no CEC PA (0xffff), so live bus TX/RX is untested.
+    state: partial
   hdmi-out:
     aura: 1.0.0b20-g3e3cc568
     by: sithglan
@@ -272,21 +285,18 @@ features:
       negotiation on port0-partner (usb_pd=yes).
     state: working
   video:
-    aura: 1.0.0b19-g4d795572
-    by: sithglan
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
-    kernel: 63108936100b
-    note: avd bound on /dev/video10 (device probe check only on this boot).
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log
+    note: 'avd (/dev/video10, Kopsia 0x40030) via ffmpeg -hwaccel v4l2request decodes
+      30/30 640x480 frames: H.264 S264 (43.65 dB PSNR), HEVC S265 (40.45 dB PSNR),
+      VP9 VP9F (44.95 dB PSNR).'
+    state: working
   video-enc:
-    aura: 1.0.0b19-g4d795572
-    by: sithglan
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
-    kernel: 63108936100b
-    note: apple-ave bound on /dev/video11 with 26B123 firmware (device probe check
-      only on this boot).
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log
+    note: 'apple-ave (/dev/video11, fw 26B123) ffmpeg V4L2 M2M encodes 30/30 640x480@30
+      (2 Mbps): H.264 49.64 dB PSNR (243639 B); HEVC 24.65 dB PSNR (255741 B, lower
+      quality than H.264); MCTF untested.'
     state: partial
   wifi:
     aura: 1.0.0b19-g4d795572
