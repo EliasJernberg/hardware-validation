@@ -1,0 +1,50 @@
+# J615 Wi-Fi/BT/USB/kbd-backlight re-verify after /lib/modules restore (MAC-J615, 2026-12-09 23:24:52 AEDT)
++ uname -r
+7.3.0-669c36d9743b-47910677095.1-aurora-edge
++ grub2-editenv list
++ grep saved
+saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-669c36d9743b-47910677095.1-aurora-edge
++ cat /proc/cmdline
+BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-669c36d9743b-47910677095.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60 user4k=on
++ ls /lib/modules
+7.3.0-669c36d9743b-47910677095.1-aurora-edge
++ lsmod
++ grep -cE '^'
+153
++ lsmod
++ grep -E '^(brcmfmac|hci_bcm4377|dwc3|xhci_plat_hcd|apple_atc|dockchannel_hid) '
+hci_bcm4377            98304  0
+brcmfmac              540672  1 brcmfmac_wcc
+dwc3                  229376  1 dwc3_apple
+xhci_plat_hcd          65536  0
+dockchannel_hid        98304  0
++ iw dev wld0 link
++ head -8
+Connected to d2:21:f9:43:59:ed (on wld0)
+	SSID: WiFiOnNeoGoBrr
+	freq: 5745.0
+	RX: 4072294 bytes (23876 packets)
+	TX: 84363 bytes (451 packets)
+	signal: -66 dBm
+	rx bitrate: 300.0 MBit/s
+	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2
++ ping -c3 -W2 10.1.1.1
++ tail -2
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.841/9.945/14.058/5.044 ms
++ bluetoothctl show
++ grep -E 'Powered|Address'
+	Powered: yes
++ timeout 12 bluetoothctl --timeout 10 scan on
++ grep -c NEW
+57
+255
++ cat /sys/class/leds/kbd_backlight/max_brightness
++ journalctl -b -p err --no-pager
++ tail -5
+Dec 09 12:17:08 m3-mba kernel: dockchannel-hid 2fab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
++ getenforce
+Enforcing
++ systemctl --failed --no-legend
++ wc -l
+0
