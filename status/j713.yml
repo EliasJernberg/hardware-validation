@@ -403,10 +403,12 @@ features:
   speakers:
     by: RyanTheTide
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-speakers-volume-mute-pops.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-speakers-mute-fix-375.log
     kernel: 669c36d9743b
-    note: 'speakerguardd-v2 0.69: volume steps clean; mute clicks (fix speakerguardd#375,
-      A/B proven); grant cycles silent'
+    note: 'speakerguardd-v2 0.69: volume steps clean; mute click fixed in speakerguardd#375
+      (merged e86879fb): exact-head package with PipeWire filter-graph soft-mute (fedora-aurora#706)
+      mute edge 0.8-1.2x of steady in 11/12 runs vs stock 1.6-9.4x; ships with the
+      co-pin requiring pipewire-speaker-graph >= 3'
     state: working
   stub-272:
     aura: 1.0.0b19
