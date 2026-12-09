@@ -597,15 +597,18 @@ features:
       dB) + H.265 encode (790301 B)'
     state: working
   vrr:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-mac-j616s-vrr-3361.log
+    aura: 12e72d82
+    by: MAC-J616S
+    date: '2026-12-09'
+    evidence: evidence/j616s/20261209-vrr-edge-5ac04f49.log
     issue: https://github.com/aurora-silicon/linux/issues/4405
-    kernel: e03f4b3b894f
-    note: 'Exact #3361 J616s desktop 26.6 replay passed 20/20 live toggles and the
-      flip after 61.008 s idle. 22 DCP swaps, 11/10 requests at 24/120 Hz, zero live
-      modesets and no scoped DCP/RTKit/DART fault. Physical adaptive timing remains
-      pending. Linked evidence retains released Edge control.'
+    kernel: 7.3.0-5ac04f49dc9c-48183876984.1-aurora-edge
+    note: 'Released Edge 5ac04f49 (has #3361): VRR_ENABLED toggles live on the 120
+      Hz ProMotion eDP (readback matches, 0 modesets, 0 aborts, 48/48 swaps matched
+      per block, no kernel errors). Firmware VRR is armed in every 120 Hz block, but
+      swap completion pacing is the same with VRR_ENABLED on and off (72 and 90 fps
+      apps both complete at ~12.5 ms median, off the 120 Hz grid), so DRM VRR does
+      not yet change physical timing.'
     state: partial
   wake-on-lan:
     aura: 1.0.0b19
