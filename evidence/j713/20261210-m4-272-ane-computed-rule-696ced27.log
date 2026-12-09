@@ -1,0 +1,13 @@
+# J713 (T8132) ANE on 27.2: computed H16 preload rule, linux#5267 exact head 696ced27
+# One-shot trial boot (matched DTB), 2026-12-10 02:24-02:33 AEDT, back on saved default after.
+## identity
+7.3.0-aurora-m4272-696ced27
+[    2.199265] aurora kernel: aurora-g16 302600000.gpu: GPU firmware build: Apple GFX 26B123 (build b000, iBoot-filled ranges zeroed)
+[    5.005329] aurora kernel: ane_t6021 500000000.ane: H16 preload identity H16 T8132 27.2 26B123 (iBoot-filled ranges zeroed) accepted
+[    5.168692] aurora kernel: ane_t6021 500000000.ane: [drm] H16 accel node ready (ABI 3, programs switch within one firmware boot)
+## add128 x1000
+loaded in 13.5 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 2, 1]
+host latency over 1000 runs: p50 121.4 us, p90 143.2 us, p99 171.7 us, mean 120.6 us
+PASS
+rc=0
+0

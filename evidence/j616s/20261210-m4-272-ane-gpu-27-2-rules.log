@@ -1,0 +1,16 @@
+# J616s (T6040) ANE + GPU on 27.2 stub: linux#5267 696ced27 (computed H16 preload rule) and linux#5274 b3846dda (GPU b000 rule)
+# One-shot trial boots on the 27.2 stub, 2026-12-10 02:34-02:43 AEDT, back on saved default after each.
+## j616s-696ced27
+kernel=7.3.0-aurora-m4272-696ced27 osfw=27.2 stage1=1.0.0b20 default=Aurora next=Aurora
+[    1.997607] aurora 28a600000.gpu: GPU firmware build: Apple GFX 26B123 for T6040 (normalized loaded image)
+2026-12-10 02:36:34 p10 ane smoke: loaded in 9.3 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 2, 1] host latency over 1000 runs: p50 172.0 us, p90 204.4 us, p99 220.7 us, mean 165.2 us PASS 
+2026-12-10 02:37:11 p10 faults after smoke: 0
+2026-12-10 02:37:11 p10 gpu: GPU-SMOKE PASS glmark2=23566 renderer=Apple M4 Pro (G16S B1) GPU-SMOKE PASS glmark2=23421 renderer=Apple M4 Pro (G16S B1) GPU-SMOKE PASS glmark2=23307 renderer=Apple M4 Pro (G16S B1) 
+[    3.722229] ane_t6021 484000000.ane: H16 preload identity H16 27.2 26B123 (iBoot-filled ranges zeroed) accepted
+## j616s-b3846dda
+kernel=7.3.0-aurora-m4272-b3846dda osfw=27.2 stage1=1.0.0b20 default=Aurora next=Aurora
+[    1.949768] aurora 28a600000.gpu: GPU firmware build: Apple GFX 26B123 for T6040 (build b000, iBoot-filled ranges zeroed)
+2026-12-10 02:41:14 p10 ane smoke: loaded in 9.7 ms: 3 surfaces, sizes [32768, 32768, 32768], directions [1, 2, 1] host latency over 1000 runs: p50 170.2 us, p90 200.6 us, p99 222.6 us, mean 163.7 us PASS 
+2026-12-10 02:41:51 p10 faults after smoke: 0
+2026-12-10 02:41:51 p10 gpu: GPU-SMOKE PASS glmark2=23383 renderer=Apple M4 Pro (G16S B1) GPU-SMOKE PASS glmark2=23449 renderer=Apple M4 Pro (G16S B1) GPU-SMOKE PASS glmark2=23454 renderer=Apple M4 Pro (G16S B1) 
+[    3.728136] ane_t6021 484000000.ane: H16 preload identity H16 27.2 26B123 J616S accepted
