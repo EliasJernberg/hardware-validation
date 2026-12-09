@@ -1,0 +1,26 @@
+=== HOST: K114s (MacBook Pro 14 M5 Pro T6050 G17S B1) ===
+UNAME: Linux k114s 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
+BOOT_ID_BEFORE: 0d2c0ed7-d695-453c-a993-5b9742d621bc
+OVERLAY_SO_SHA256: f46e3ae441da354f615cbe1fa507c8d6c556370b0f2f7a38cc9da62cba8c9b1e  /tmp/trb-2189-run/ov/usr/lib64/libvulkan_asahi.so
+GPU_ERR_BEFORE=0
+--- A: STOCK (expect 0) ---
+DEVICE=Apple M5 Pro (G17S B1) DRIVER_VER=0x6802063
+MAPS: fffedf680000-fffee0d70000 r-xp 00000000 00:27 1063023                    /usr/lib64/libvulkan_asahi.so
+variableSampleLocations=0 sampleLocationSampleCounts=0xe
+NEGATIVE_GATE_CONFIRMED (variableSampleLocations=0)
+--- B: OVERLAY NORMAL (expect 1) ---
+DEVICE=Apple M5 Pro (G17S B1) DRIVER_VER=0x6802063
+MAPS: ffffa5280000-ffffa6e9c000 r-xp 00000000 00:39 14025                      /tmp/trb-2189-run/ov/usr/lib64/libvulkan_asahi.so
+variableSampleLocations=1 sampleLocationSampleCounts=0xe
+VAR_SAMPLE_LOC: left=(64,191) right=(191,64) BAD=0
+ALL_VAR_SL_PASS=1
+--- C: OVERLAY SPILL (expect 1) ---
+DEVICE=Apple M5 Pro (G17S B1) DRIVER_VER=0x6802063
+MAPS: ffff805a0000-ffff821bc000 r-xp 00000000 00:39 14025                      /tmp/trb-2189-run/ov/usr/lib64/libvulkan_asahi.so
+variableSampleLocations=1 sampleLocationSampleCounts=0xe
+VAR_SAMPLE_LOC: left=(64,191) right=(191,64) BAD=0
+ALL_VAR_SL_PASS=1
+GPU_ERR_AFTER=0
+GPU_ERR_DELTA=0
+BOOT_ID_AFTER: 0d2c0ed7-d695-453c-a993-5b9742d621bc
+ALL_2189_OK=1

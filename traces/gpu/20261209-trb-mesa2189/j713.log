@@ -1,0 +1,26 @@
+=== HOST: J713 (MacBook Air 13 M4 T8132 G16G B0) ===
+UNAME: Linux 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au 7.3.0-669c36d9743b-47910677095.1-aurora-edge #1796674960 SMP PREEMPT_DYNAMIC Mon, 7 Dec 2026 15:22:40 -0500 aarch64 GNU/Linux
+BOOT_ID_BEFORE: 44beb8ce-88c0-4fad-8656-1092e9bb6102
+OVERLAY_SO_SHA256: f46e3ae441da354f615cbe1fa507c8d6c556370b0f2f7a38cc9da62cba8c9b1e  /tmp/trb-2189-run/ov/usr/lib64/libvulkan_asahi.so
+GPU_ERR_BEFORE=0
+--- A: STOCK (expect 0) ---
+DEVICE=Apple M4 (G16G B0) DRIVER_VER=0x6802063
+MAPS: ffffa5ca0000-ffffa7394000 r-xp 00000000 00:26 6392897                    /usr/lib64/libvulkan_asahi.so
+variableSampleLocations=0 sampleLocationSampleCounts=0x6
+NEGATIVE_GATE_CONFIRMED (variableSampleLocations=0)
+--- B: OVERLAY NORMAL (expect 1) ---
+DEVICE=Apple M4 (G16G B0) DRIVER_VER=0x6802063
+MAPS: ffff68010000-ffff69c2c000 r-xp 00000000 00:31 560                        /tmp/trb-2189-run/ov/usr/lib64/libvulkan_asahi.so
+variableSampleLocations=1 sampleLocationSampleCounts=0x6
+VAR_SAMPLE_LOC: left=(64,191) right=(191,64) BAD=0
+ALL_VAR_SL_PASS=1
+--- C: OVERLAY SPILL (expect 1) ---
+DEVICE=Apple M4 (G16G B0) DRIVER_VER=0x6802063
+MAPS: ffff9e360000-ffff9ff7c000 r-xp 00000000 00:31 560                        /tmp/trb-2189-run/ov/usr/lib64/libvulkan_asahi.so
+variableSampleLocations=1 sampleLocationSampleCounts=0x6
+VAR_SAMPLE_LOC: left=(64,191) right=(191,64) BAD=0
+ALL_VAR_SL_PASS=1
+GPU_ERR_AFTER=0
+GPU_ERR_DELTA=0
+BOOT_ID_AFTER: 44beb8ce-88c0-4fad-8656-1092e9bb6102
+ALL_2189_OK=1
