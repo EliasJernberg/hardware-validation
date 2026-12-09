@@ -122,16 +122,14 @@ features:
       cbc/ctr-aes-ce, decrypt OK'
     state: working
   deep-sleep:
-    aura: 1.0.0b19
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/issues/5215#issuecomment-7534232388
-    issue: https://github.com/aurora-silicon/linux/issues/5215
-    kernel: 669c36d9743b
-    note: 'Deep sleep (s2r, default mem_sleep) works and wakes on the PMU RTC, but
-      resets rarely: 159 plain deep RTC sleeps OK then a reset at 160 on saved 669c36d9
-      (PMU boot-error-stage 0x52 = early resume, before apple_sleep_report), ~2 in
-      ~180 plain sleeps today; 0 in 275 WoWLAN-relayed deep sleeps. linux#5215.'
-    state: partial
+    aura: dev-3e3cc5689ead
+    by: MAC-J413
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/3ad8b7b0580e9dcb8c61bd3b599a1ba96a29fdbf/evidence/j413/20261210-deep-sleep-saved-edge-5c54ae5a.log
+    kernel: 7.3.0-5c54ae5ad223
+    note: 400/400 plain deep cycles on the saved EDGE-A default incl. 8 tether-partner
+      reboots timed at the wake; linux#5215 fixed in aurora-edge-20261209-1223
+    state: working
   display:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261210-edge-c12092308-5c54ae5a.log
