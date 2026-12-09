@@ -26,3 +26,13 @@ e13c2531cb5e20a4
 ls: cannot access '/boot/efi/aura-try': No such file or directory
 Enforcing
 0
+--- reading: completion mean vs submit mean, and completion intervals in 240 Hz ticks (4.167 ms)
+arm-1 VRR_ENABLED=0 app=90fps submit_mean=11.111 compl_mean=11.111 ticks=[2, 3] first=[12.496, 8.307, 12.537, 12.471, 8.32, 12.536]
+arm-1 VRR_ENABLED=0 app=72fps submit_mean=13.889 compl_mean=13.889 ticks=[3, 4] first=[16.65, 12.501, 12.516, 16.655, 12.496, 12.516]
+arm-2 VRR_ENABLED=1 app=90fps submit_mean=11.111 compl_mean=11.111 ticks=[2, 3] first=[12.477, 8.339, 12.521, 12.476, 8.336, 12.521]
+arm-2 VRR_ENABLED=1 app=72fps submit_mean=13.889 compl_mean=13.889 ticks=[3, 4] first=[16.651, 12.498, 12.529, 16.647, 12.491, 12.53]
+arm-3 VRR_ENABLED=1 app=90fps submit_mean=11.111 compl_mean=11.111 ticks=[2, 3] first=[12.472, 8.336, 12.522, 12.475, 8.333, 12.53]
+arm-3 VRR_ENABLED=1 app=72fps submit_mean=13.889 compl_mean=13.889 ticks=[3, 4] first=[16.63, 12.502, 12.532, 16.634, 12.502, 12.529]
+arm-4 VRR_ENABLED=0 app=72fps submit_mean=13.889 compl_mean=13.889 ticks=[3, 4] first=[16.65, 12.501, 12.517, 16.65, 12.506, 12.51]
+arm-4 VRR_ENABLED=0 app=90fps submit_mean=11.111 compl_mean=11.111 ticks=[2, 3] first=[12.491, 8.313, 12.521, 12.475, 8.336, 12.529]
+=> every swap completes; frames present at the app rate on 240 Hz ticks, not on the fixed 120 Hz grid (adaptive presentation). Same with VRR_ENABLED 0 and 1: the property does not switch it off (linux#4405).
