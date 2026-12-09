@@ -118,16 +118,15 @@ features:
     aura: 1.0.0b19-40-g2cf23900
     by: DjDeveloperr
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7421965319
-    kernel: e715eccf8cdd
-    note: 'default cmdline (s2idle [deep]): bare deep sleep + post-media/NFC/dbgview
-      deep sleep (boot object resumes 0->3), Wi-Fi wld0 reconnects, AVE/scaler/ProRes/cam-LED/NFC/AOP/DWI/SEP
-      all pass post-wake. LOADER REQUIREMENT (2026-12-09): needs an aura Stage 2 that
-      publishes the apcie GP PCIe tunables, i.e. aura >= 1.0.0b19-40. The Stage 2
-      m3 boots today (b17-g683a128b, boot.bin of 12-07) publishes none, so every kernel
-      prints "T6030: no GP PCIe tunables from the loader, deep sleep refused" and
-      keeps s2idle. Current aura main resets J516s at load (bisect + fix in progress).'
-    state: working
+    issue: https://github.com/aurora-silicon/linux/issues/5308
+    kernel: 227a42b21c35
+    note: 'Broken on linux main 227a42b2 in both loader setups (2026-12-09): stock
+      m3 Stage 2 b17-g683a128b publishes no GP PCIe tunables, so deep sleep is refused
+      (s2idle only; s2idle 3/3 OK); aura b19-40 + main DTB publishes them but 37ab28000.input
+      stays deferred and deep wake 1 never returns (back on stock after ~98 s). Last
+      known-good: 12-04 e715eccf8cdd + 12-04 DTB + b19-40 (linux#4021 comment 7421965319).
+      aura main resets J516s at load (bisect in progress).'
+    state: broken
   display:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
