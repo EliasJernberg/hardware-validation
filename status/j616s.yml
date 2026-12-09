@@ -552,14 +552,13 @@ features:
   usb:
     by: RyanTheTide
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/issues/5237
+    evidence: https://github.com/aurora-silicon/linux/pull/5261
     issue: https://github.com/aurora-silicon/linux/issues/5237
     kernel: 669c36d9743b
-    note: '12-09: on EDGE 669c36d9 a USB-C port running USB3/USB2 (not USB4) is dead
-      after its partner drops: dwc3 soft reset -110 x3, Type-C revalidation fails,
-      back only after a reboot (reproduced on a clean boot by a Type-C controller
-      rebind, deterministic). USB4/CIO sessions and the first attach after boot work.
-      Fix in progress, linux#5237.'
+    note: '12-09: saved EDGE 669c36d9: a USB-C port at USB3/USB2 (not USB4) is dead
+      after its partner drops (dwc3 soft reset -110), linux#5237. Fix linux#5261 proven
+      at 8930b414 (one-shot): 6 Right + 2 USB4-port drops and a real partner reboot
+      (debug USB re-enumerated), 0 failures. Becomes working once #5261 is in EDGE.'
     state: partial
   usb-pd:
     aura: 1.0.0b19
