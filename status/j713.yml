@@ -171,15 +171,13 @@ features:
       the Mac once'
     state: partial
   ext-display:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-ext-display.log
-    issue: https://github.com/aurora-silicon/linux/issues/4682
-    kernel: f5f6446c0265
-    note: 'MSI 2560x1440 @ 240 Hz HDR shows; HDR over-exposed (#4682, same as K114s
-      #4475: native DP too, not tunnel-specific)'
-    state: partial
+    by: HDR-TYPEC
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/4716#issuecomment-7537574419
+    kernel: linux main 3791f823 (#4716 merged 12-09; in the next EDGE cut)
+    note: 'MSI over USB-C DP 2560x1440@240: HDR bt2100 correct (owner eyes-on) in
+      GNOME + sway; fw-27 A007 no longer sent on Type-C'
+    state: working
   gpu:
     date: '2026-12-09'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-edge-c12090720-d781b827.log
