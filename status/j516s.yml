@@ -196,14 +196,15 @@ features:
     aura: 35e5c4200a
     by: DjDeveloperr
     date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261208-hdmi-and-hv-sweep.log
-    issue: https://github.com/aurora-silicon/linux/issues/4117
-    kernel: cfbc380453d4
-    note: 'Live Dell S2725QC HDMI-A-1 on linux#5136 + aura@main confirms AFK[ep:29]:
-      new service DCPDPCECInterface on channel 1 announces on 2d2c00000.dcp, but /dev/cec0
-      stays absent because classic 0x29 DCPDPCECInterface is still a no-op stub in
-      av.c awaiting a wire capture (#4117).'
-    state: broken
+    evidence: https://github.com/aurora-silicon/linux/pull/5190#issuecomment-7525667335
+    issue: linux#4117
+    kernel: 5a44c6f7f2c3
+    note: 'Classic 0x29 DCPDPCECInterface (linux#5190, merged as 0754472b09fb): /dev/cec0
+      registers on HDMI-A-1 (PA 1.0.0.0, LA 4), broadcast TX and s2idle/deep-sleep
+      recovery verified via RAM-chainloaded 5a44c6f7f2c3 (22/22 CEC KUnit); Dell S2725QC
+      has no CEC responder, so no ACKed/received CEC traffic from a CEC-capable sink
+      yet.'
+    state: partial
   hdmi-hfr:
     aura: 35e5c4200a
     by: DjDeveloperr
