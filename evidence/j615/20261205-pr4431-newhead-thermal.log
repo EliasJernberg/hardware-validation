@@ -45,7 +45,7 @@ FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP mult
   libinput: MacBook Air J615 Headphone Jack -> keyboard 
 FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
 --- net
-  wld0             UP             10.1.1.120/24 2404:e80:4f74:2:74f6:47ff:fee9:def0/64 fe80::74f6:47ff:fee9:def0/64 
+  wld0             UP             10.1.1.120/24 <ipv6>/64 fe80::74f6:47ff:fee9:def0/64 
   thunderbolt0     UP             169.254.162.90/16 fe80::ea0c:51c1:9cd9:cb2d/64 
 wifi: wld0:wifi:connected:lab-wifi
 FEAT wifi_state=connected

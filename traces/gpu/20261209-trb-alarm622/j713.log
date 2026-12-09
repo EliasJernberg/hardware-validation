@@ -1,5 +1,5 @@
 === HOST: J713 (M4 Air T8132) ===
-UNAME: Linux 2404-e80-4f74-2-43a-e9ff-fec8-48ca.v6.dyn.launtel.au 7.3.0-669c36d9743b-47910677095.1-aurora-edge #1796674960 SMP PREEMPT_DYNAMIC Mon, 7 Dec 2026 15:22:40 -0500 aarch64 GNU/Linux
+UNAME: Linux aurora 7.3.0-669c36d9743b-47910677095.1-aurora-edge #1796674960 SMP PREEMPT_DYNAMIC Mon, 7 Dec 2026 15:22:40 -0500 aarch64 GNU/Linux
 BOOT_ID_BEFORE: 44beb8ce-88c0-4fad-8656-1092e9bb6102
 --- alarm-aurora#622 ---
 BASH_N_OK=packages/mesa-aurora/PKGBUILD
