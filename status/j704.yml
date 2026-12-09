@@ -1,16 +1,19 @@
 # Status for j704. Edit with tools/hv set; history: git log -p status/j704.yml
 features:
   ane:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/ane-usability.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'kernel side ready: accel0, ane_t6021 bound, apple,t8142-ane DT okay, ANE
-      firmware regions and three DARTs built; the userspace tools have no driver for
-      this chip (omarchy-ane-smoke: no omarchy-ane driver for this chip, generation
-      and firmware_version null, 0 jobs)'
-    state: partial
+    aura: 1.0.0b20
+    by: tony-nexartis
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261209-ane-h17-84734bd09c79.log
+    kernel: 84734bd09c79f298a478c7483a1ba611621d6964
+    note: 'Stub 27.2 (26B123), stock linux-aurora 7.3.0.aurora1-57 / aura 1.0.0b20-3:
+      H17 ANE (/dev/accel/accel0, DRM 3.2.0, ABI 3, chip_family=17) executed 20 calls
+      of binary_add_1x512x1x1 (hwx_subtype=9) with 512/512 active fp16 lanes bit-exact
+      (max 0 ulp, min 0.079 ms / median 0.132 ms / mean 0.144 ms / max 0.268 ms),
+      ane_stats jobs +20, wedged=0, clean return to runtime_status=suspended, and
+      0 ANE kernel errors; omarchy-ane-smoke (omarchy-ane-tools 0.5.14-1) still lacks
+      an H17/ABI-3 driver for t8142'
+    state: working
   av1:
     aura: 1.0.0b19
     by: wyr1028
