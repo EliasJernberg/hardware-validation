@@ -1,0 +1,26 @@
+# Hardware verification evidence for J813 (MacBook Air 13" M5, T8142) - wave 4
+# Date: 2026-12-09
+# Kernel: 7.3.0-aurora-j813-mlvnr+ (stock)
+
+## video (AVD stateless decode: H.264 / HEVC / VP9)
+- avd (/dev/video15), GStreamer v4l2codecs (640x480@30 testsrc2, 30 frames each, NV12 -> I420):
+  - H.264 (v4l2slh264dec): 13824000 B (30 frames), PSNR y:43.55 u:43.36 v:44.41 average:43.65 dB (min 42.79, max 45.69) PASS
+  - HEVC (v4l2slh265dec): 13824000 B (30 frames), PSNR y:40.42 u:40.78 v:40.28 average:40.45 dB (min 39.06, max 45.95) PASS
+  - VP9 (v4l2slvp9dec): 13824000 B (30 frames), PSNR y:45.33 u:44.19 v:44.36 average:44.95 dB (min 43.56, max 55.59) PASS
+
+## av1 (AVD stateless AV1 decode)
+- avd (/dev/video15), GStreamer v4l2slav1dec (libaom-av1 640x480@30, 15 frames, NV12 -> I420):
+  - AV1 (v4l2slav1dec): 6912000 B (15 frames), PSNR y:46.89 u:45.70 v:45.97 average:46.51 dB (min 45.58, max 48.53) PASS
+
+## video-enc (apple-ave H.264 / HEVC encode)
+- apple-ave (/dev/video12), ffmpeg V4L2 M2M encode (640x480@30 NV12, 2 Mbps, 30 frames):
+  - h264_v4l2m2m: 259505 B MP4, ffprobe verified h264 640x480 30 frames; PSNR y:49.07 u:47.41 v:47.52 average:48.47 dB PASS
+  - hevc_v4l2m2m: 261561 B MP4, ffprobe verified hevc 640x480 30 frames; PSNR y:51.38 u:48.71 v:48.79 average:50.32 dB PASS
+
+## prores (apple-prores encode + apple-prores-decode round-trip)
+- /dev/video13 (apple-prores): 1920x1080 NV16 -> 302263 B ProRes frame (valid icpf header) PASS
+- /dev/video14 (apple-prores-decode): 302263 B PRES -> 4177920 B NV16, MSE=0.000 vs source PASS
+
+## jpeg (apple-jpeg hardware encode)
+- /dev/video10 and /dev/video11 (apple-jpeg): both engines encode 1920x1080 NV12 -> 110068 B valid JFIF JPEG (SOI=1, EOI=1; ffprobe verified mjpeg 1920x1080 yuvj420p) PASS
+- Encode queues only (NV12/NV16/NV24/GREY -> JPEG); no hardware JPEG decode node wired on this board

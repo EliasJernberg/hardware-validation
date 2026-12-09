@@ -1,0 +1,26 @@
+# Hardware verification evidence for J873g (Mac mini M6, T8152) - wave 4
+# Date: 2026-12-09
+# Kernel (stock): 7.3.0-aurora-j873-ave+ (video, av1, video-enc)
+# Kernel (aurora/main, linux#5336): 78bbe7994e1e (hdmi-cec)
+# Aura: 1.0.0b19-g4d795572
+
+## video (AVD stateless decode: H.264 / HEVC / VP9)
+- avd 485400000.video-codec (/dev/video10): Kopsia host backend, decoder 0x40030 (polled completion)
+- ffmpeg 9.0.2-6+v4l2req2 (-hwaccel v4l2request, 640x480@30 testsrc2, 30 frames each):
+  - H.264 (S264 -> NV12): Using V4L2 media driver avd (7.3.0) for S264; PSNR y:43.55 u:43.36 v:44.41 average:43.65 dB (min 42.79, max 45.69) PASS
+  - HEVC (S265 -> NV12): Using V4L2 media driver avd (7.3.0) for S265; PSNR y:40.42 u:40.78 v:40.28 average:40.45 dB (min 39.06, max 45.95) PASS
+  - VP9 (VP9F -> NV12): Using V4L2 media driver avd (7.3.0) for VP9F; PSNR y:45.33 u:44.19 v:44.36 average:44.95 dB (min 43.56, max 55.59) PASS
+
+## av1 (AVD stateless AV1 decode)
+- avd 485400000.video-codec (/dev/video10), ffmpeg -hwaccel v4l2request (SVT-AV1 640x480@30, 15 frames):
+  - AV1 (AV1F -> NV12): Using V4L2 media driver avd (7.3.0) for AV1F; PSNR y:44.33 u:43.30 v:43.84 average:44.06 dB (min 42.18, max 50.86) PASS
+
+## video-enc (apple-ave H.264 / HEVC encode)
+- apple-ave 283064000.video-codec (/dev/video11): firmware build 26B123 (TEXT 0x14c000 CRC 90325b61, DATA 0x12c000)
+- ffmpeg V4L2 M2M encode (640x480@30 NV12, 2 Mbps, 30 frames):
+  - h264_v4l2m2m: 243639 B MP4, ffprobe verified h264 640x480 30 frames; PSNR y:50.73 u:48.02 v:48.06 average:49.64 dB PASS
+  - hevc_v4l2m2m: 255741 B MP4, ffprobe verified hevc 640x480 30 frames; PSNR y:24.19 u:29.57 v:23.78 average:24.65 dB (lower quality than H.264 / T8142 HEVC; MCTF not separately exercised)
+
+## hdmi-cec (aurora/main 78bbe7994e1e, linux#5336)
+- apple-dcp 32ae00000.display: T8152 iBoot dcpav-cec-interface-ep bound, /dev/cec0 registered
+- Open + GetEdidAttrs succeed cleanly; attached 1920x1200 base-EDID sink behind PS190 has no CEA-861 CEC physical address (0xffff), so live bus TX/RX with a CEC-capable sink is untested
