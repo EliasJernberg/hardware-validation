@@ -115,18 +115,22 @@ features:
       all selftest: passed in /proc/crypto'
     state: working
   deep-sleep:
-    aura: 1.0.0b19-40-g2cf23900
+    aura: 1.0.0b20-94-g3e3cc568
     by: DjDeveloperr
     date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5294#issuecomment-7551708546
     issue: https://github.com/aurora-silicon/linux/issues/5308
     kernel: 227a42b21c35
-    note: 'Broken on linux main 227a42b2 in both loader setups (2026-12-09): stock
-      m3 Stage 2 b17-g683a128b publishes no GP PCIe tunables, so deep sleep is refused
-      (s2idle only; s2idle 3/3 OK); aura b19-40 + main DTB publishes them but 37ab28000.input
-      stays deferred and deep wake 1 never returns (back on stock after ~98 s). Last
-      known-good: 12-04 e715eccf8cdd + 12-04 DTB + b19-40 (linux#4021 comment 7421965319).
-      aura main resets J516s at load (bisect in progress).'
-    state: broken
+    note: 'Works on linux main 227a42b2 with aura main (ESP build 1.0.0b20-94-g3e3cc568)
+      + a U-Boot with the MTP handover (u-boot >= 6f50fc26; alarm-aurora uboot-aurora
+      2026.07.aurora15 has it): deep is the default, MTP adopted, 3/3 deep wakes per
+      row with display/Wi-Fi/NVMe/GPU/input back, s2idle 2/2. Gaps: (1) 1 of 11 deep
+      wakes failed (machine back on its stock boot after ~88 s, no capture yet; linux#5308);
+      (2) the m3 fleet machine still boots Stage 2 b17-g683a128b, which publishes
+      no GP PCIe tunables, so its default boot refuses deep sleep; (3) stale uboot-aurora
+      2026.07.aurora11 (u-boot 250385f8) crashes MTP when used to compose a Stage
+      2.'
+    state: partial
   display:
     aura: 1.0.0b19-36-g9fecef9d
     by: DjDeveloperr
