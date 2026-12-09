@@ -1,0 +1,3 @@
+# ALARM #621 native speaker-package pin checks
+
+At exact `ff3dc95b0981e80e85e672141d212edf74b6dcd4`, J713 (T8132, boot `af921e34`) and J316s (T6000, boot `3ac2f276`) verified that both PKGBUILDs and the source manifest reference the same speakerguardd revision. Both recipes passed Bash syntax checks, and each machine passed all 85 targeted pin and stack tests without playback or reboot. Full discovery also reported a host-environment error on each machine, in Touch ID capacity on J713 and the SEP modprobe fixture on J316s. Native package builds and live audio testing remain separate. [Native packaging results](https://github.com/aurora-silicon/alarm-aurora/pull/621#issuecomment-7535749804)
