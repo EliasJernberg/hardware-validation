@@ -51,7 +51,7 @@ rtcwake: wakeup from "mem" using rtc1 at Tue Dec  8 13:06:08 2026
 Enforcing
 wld0             UP             10.1.1.192/24 [ipv6-redacted] fe80::43a:e9ff:fec8:48ca/64 
 Connected to [bssid-redacted] (on wld0)
-	SSID: WiFiOnNeoGoBrr
+	SSID: <ssid>
 	freq: 5745.0
 === END 00:04:10.578
 

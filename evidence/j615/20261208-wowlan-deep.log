@@ -49,7 +49,7 @@ Dec 07 14:58:35 m3-mba kernel: PM: suspend exit
 Dec 07 14:58:35 m3-mba kernel: hci_bcm4377 0000:01:00.1: hardware reset recovery completed successfully
 Dec 07 14:58:35 m3-mba kernel: hci_bcm4377 0000:01:00.1: reloading calibration and PTB after hardware reset
 Dec 07 14:58:36 m3-mba kernel: hci_bcm4377 0000:01:00.1: restoring BD_ADDR 50:a6:d8:96:d2:03 after hardware reset
-WIFI_LINK=Connected to d2:21:f9:43:59:ed (on wld0) 	SSID: WiFiOnNeoGoBrr 	freq: 5745.0 	signal: -69 dBm 
+WIFI_LINK=Connected to <bssid> (on wld0) 	SSID: <ssid> 	freq: 5745.0 	signal: -69 dBm 
 BT_POWERED=	Powered: yes
 Running as unit: mj-wol-magic-1-1796655519.service; invocation ID: 72667a93e4c04beabc7e38e1a46f0ad4
 WOL_SENT utc=2026-12-07T14:58:56Z epoch=1796655536.023 mac=76:f6:47:e9:de:f0 ip=10.1.1.120
@@ -77,7 +77,7 @@ Dec 07 14:58:57 m3-mba kernel: hci_bcm4377 0000:01:00.1: performing hardware res
 Dec 07 14:58:57 m3-mba kernel: PM: suspend exit
 Dec 07 14:58:57 m3-mba kernel: hci_bcm4377 0000:01:00.1: hardware reset recovery completed successfully
 Dec 07 14:58:57 m3-mba kernel: hci_bcm4377 0000:01:00.1: reloading calibration and PTB after hardware reset
-WIFI_LINK=Connected to d2:21:f9:43:59:ed (on wld0) 	SSID: WiFiOnNeoGoBrr 	freq: 5745.0 	signal: -65 dBm 
+WIFI_LINK=Connected to <bssid> (on wld0) 	SSID: <ssid> 	freq: 5745.0 	signal: -65 dBm 
 BT_POWERED=	Powered: no
 Running as unit: mj-wol-magic-2-1796655541.service; invocation ID: 8143e7a66a2c48f4a4c6154bd40759f3
 WOL_SENT utc=2026-12-07T14:59:17Z epoch=1796655557.864 mac=76:f6:47:e9:de:f0 ip=10.1.1.120
@@ -105,7 +105,7 @@ Dec 07 14:59:19 m3-mba kernel: hci_bcm4377 0000:01:00.1: performing hardware res
 Dec 07 14:59:19 m3-mba kernel: PM: suspend exit
 Dec 07 14:59:19 m3-mba kernel: hci_bcm4377 0000:01:00.1: hardware reset recovery completed successfully
 Dec 07 14:59:19 m3-mba kernel: hci_bcm4377 0000:01:00.1: reloading calibration and PTB after hardware reset
-WIFI_LINK=Connected to d2:21:f9:43:59:ed (on wld0) 	SSID: WiFiOnNeoGoBrr 	freq: 5745.0 	signal: -69 dBm 
+WIFI_LINK=Connected to <bssid> (on wld0) 	SSID: <ssid> 	freq: 5745.0 	signal: -69 dBm 
 BT_POWERED=	Powered: no
 
 ## Post-test health

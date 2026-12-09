@@ -163,15 +163,15 @@ Dec 06 21:26:20.727182 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-ASSOC-REJEC
 Dec 06 21:26:20.727311 m3-mba wpa_supplicant[1465]: wld0: Added BSSID 28:94:01:c1:e7:66 into ignore list, ignoring for 10 seconds
 Dec 06 21:26:20.727502 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-SSID-TEMP-DISABLED id=0 ssid="Aurora6G-Test" auth_failures=1 duration=10 reason=CONN_FAILED
 Dec 06 21:26:26.450481 m3-mba wpa_supplicant[1465]: wld0: Removed BSSID 28:94:01:c1:e7:66 from ignore list (clear)
-Dec 06 21:26:26.607293 m3-mba wpa_supplicant[1465]: wld0: Associated with d2:21:f9:43:59:ed
-Dec 06 21:26:41.562195 m3-mba wpa_supplicant[1465]: wld0: Associated with d2:21:f9:43:59:ed
-Dec 06 21:29:17.613602 m3-mba wpa_supplicant[1465]: wld0: Associated with d2:21:f9:43:59:ed
-Dec 06 21:29:32.573831 m3-mba wpa_supplicant[1465]: wld0: Associated with d2:21:f9:43:59:ed
+Dec 06 21:26:26.607293 m3-mba wpa_supplicant[1465]: wld0: Associated with <bssid>
+Dec 06 21:26:41.562195 m3-mba wpa_supplicant[1465]: wld0: Associated with <bssid>
+Dec 06 21:29:17.613602 m3-mba wpa_supplicant[1465]: wld0: Associated with <bssid>
+Dec 06 21:29:32.573831 m3-mba wpa_supplicant[1465]: wld0: Associated with <bssid>
 Dec 06 21:30:41.294989 m3-mba wpa_supplicant[1465]: wld0: Trying to associate with SSID 'Aurora6G-Test'
 Dec 06 21:30:41.519713 m3-mba wpa_supplicant[1465]: wld0: Associated with 28:94:01:c1:e7:66
 Dec 06 21:30:41.519796 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-CONNECTED - Connection to 28:94:01:c1:e7:66 completed [id=0 id_str=]
 Dec 06 21:30:55.907064 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-DISCONNECTED bssid=28:94:01:c1:e7:66 reason=3 locally_generated=1
-Dec 06 21:30:58.989421 m3-mba wpa_supplicant[1465]: wld0: Associated with d2:21:f9:43:59:ed
+Dec 06 21:30:58.989421 m3-mba wpa_supplicant[1465]: wld0: Associated with <bssid>
 Dec 06 21:32:37.665435 m3-mba wpa_supplicant[1465]: wld0: Trying to associate with SSID 'Aurora6G-Test'
 Dec 06 21:32:37.796366 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-ASSOC-REJECT bssid=28:94:01:c1:e7:66 status_code=16
 Dec 06 21:32:37.796468 m3-mba wpa_supplicant[1465]: wld0: Added BSSID 28:94:01:c1:e7:66 into ignore list, ignoring for 10 seconds
@@ -188,4 +188,4 @@ Dec 06 21:32:52.173427 m3-mba wpa_supplicant[1465]: wld0: Trying to associate wi
 Dec 06 21:32:52.361162 m3-mba wpa_supplicant[1465]: wld0: Associated with 28:94:01:c1:e7:66
 Dec 06 21:32:52.361233 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-CONNECTED - Connection to 28:94:01:c1:e7:66 completed [id=0 id_str=]
 Dec 06 21:33:02.861883 m3-mba wpa_supplicant[1465]: wld0: CTRL-EVENT-DISCONNECTED bssid=28:94:01:c1:e7:66 reason=3 locally_generated=1
-Dec 06 21:33:03.098975 m3-mba wpa_supplicant[1465]: wld0: Associated with d2:21:f9:43:59:ed
+Dec 06 21:33:03.098975 m3-mba wpa_supplicant[1465]: wld0: Associated with <bssid>

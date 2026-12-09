@@ -52,7 +52,7 @@ FEAT wifi_state=connected
 FEAT wifi_driver=brcmfmac
 wifi ping gw=10.1.1.1: 3 received
 FEAT wifi_ping=ok
-  Connected to d2:21:f9:43:59:ed (on wld0) 	freq: 5745.0 	signal: -53 dBm 	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2 
+  Connected to <bssid> (on wld0) 	freq: 5745.0 	signal: -53 dBm 	tx bitrate: 400.0 MBit/s VHT-MCS 9 40MHz short GI VHT-NSS 2 
 FEAT bt=1
 --- usb / usb-c
 typec: port0([host] device,[source] sink) port0-partner(,) port1([host] device,[source] sink) port1-partner(,) port2([device],[sink]) 

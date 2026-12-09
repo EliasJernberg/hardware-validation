@@ -14,9 +14,9 @@ card2-eDP-1 connected On enabled mode=3456x2234 nmodes=6
 vkcube 300 frames rc=0
 gpu_fault_lines=0
 ### wifi
-wld0:wifi:connected:WiFiOnNeoGoBrr
+wld0:wifi:connected:<ssid>
 	Interface wld0
-		ssid WiFiOnNeoGoBrr
+		ssid <ssid>
 		channel 149 (5745 MHz), width: 40 MHz, center1: 5755 MHz
 3 packets transmitted, 3 received, 0% packet loss, time 2002ms
 rtt min/avg/max/mdev = 14.508/16.608/20.692/2.887 ms

@@ -149,7 +149,7 @@ Dec 08 02:36:26 k114s kernel: apple-dcp 2b2e00000.dcp: dcp_poweron: DP2HDMI HPD 
 Dec 08 02:36:26 k114s kernel: apple-dcp 2b2e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14563: IOMFB updateFrequencies: minimum-frequency property not found, using getClockFrequency(0) instead.
 Dec 08 02:36:27 k114s kernel: apple-dcp 2b2e00000.dcp: ext 0: sink back (connector HDMI-A-1, mode 3840x2160@60), 8188 ms after the resume
 --- post-deep Wi-Fi ping ---
-		ssid WiFiOnNeoGoBrr
+		ssid <ssid>
 rtt min/avg/max/mdev = 3.469/44.204/74.335/29.887 ms
 Dec 08 02:33:08 k114s kernel: btcentauri_t6050 0000:01:00.2: Unable to change power state from unknown to D0, device inaccessible
 Dec 08 02:33:08 k114s kernel: apple-dcp 392e00000.dcp: AFK service DCPDP13Service admission failed: -19 (ep=0x2a interface=9 name=dcpav-service-epic unit=0)

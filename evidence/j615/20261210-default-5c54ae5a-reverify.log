@@ -75,7 +75,7 @@ Dec 09 14:41:37 m3-mba kernel: PM: suspend exit
 Dec 09 14:41:37 m3-mba kernel: hci_bcm4377 0000:01:00.1: hardware reset recovery completed successfully
 Dec 09 14:41:37 m3-mba kernel: hci_bcm4377 0000:01:00.1: reloading calibration and PTB after hardware reset
 Dec 09 14:41:37 m3-mba kernel: hci_bcm4377 0000:01:00.1: restoring BD_ADDR 50:a6:d8:96:d2:03 after hardware reset
-WIFI_LINK=Connected to d2:21:f9:43:59:ed (on wld0) 	SSID: WiFiOnNeoGoBrr 	freq: 5745.0 	signal: -62 dBm 
+WIFI_LINK=Connected to <bssid> (on wld0) 	SSID: <ssid> 	freq: 5745.0 	signal: -62 dBm 
 === WOL CYCLE magic-1 (alarm=45s send_at=12s) ===
 Running as unit: mj-wol-magic-1-1796827301.service; invocation ID: 09147e418bd345d6afcde2c614781820
 WOL_SENT utc=2026-12-09T14:41:57Z epoch=1796827317.868 mac=76:f6:47:e9:de:f0 ip=10.1.1.120
@@ -104,7 +104,7 @@ Dec 09 14:41:58 m3-mba kernel: PM: suspend exit
 Dec 09 14:41:59 m3-mba kernel: hci_bcm4377 0000:01:00.1: hardware reset recovery completed successfully
 Dec 09 14:41:59 m3-mba kernel: hci_bcm4377 0000:01:00.1: reloading calibration and PTB after hardware reset
 Dec 09 14:41:59 m3-mba kernel: hci_bcm4377 0000:01:00.1: restoring BD_ADDR 50:a6:d8:96:d2:03 after hardware reset
-WIFI_LINK=Connected to d2:21:f9:43:59:ed (on wld0) 	SSID: WiFiOnNeoGoBrr 	freq: 5745.0 	signal: -64 dBm 
+WIFI_LINK=Connected to <bssid> (on wld0) 	SSID: <ssid> 	freq: 5745.0 	signal: -64 dBm 
 === WOL CYCLE magic-2 (alarm=45s send_at=12s) ===
 Running as unit: mj-wol-magic-2-1796827323.service; invocation ID: 494441cb447145efa84ecb5858009a0b
 WOL_SENT utc=2026-12-09T14:42:19Z epoch=1796827339.660 mac=76:f6:47:e9:de:f0 ip=10.1.1.120
@@ -133,6 +133,6 @@ Dec 09 14:42:20 m3-mba kernel: PM: suspend exit
 Dec 09 14:42:21 m3-mba kernel: hci_bcm4377 0000:01:00.1: hardware reset recovery completed successfully
 Dec 09 14:42:21 m3-mba kernel: hci_bcm4377 0000:01:00.1: reloading calibration and PTB after hardware reset
 Dec 09 14:42:21 m3-mba kernel: hci_bcm4377 0000:01:00.1: restoring BD_ADDR 50:a6:d8:96:d2:03 after hardware reset
-WIFI_LINK=Connected to d2:21:f9:43:59:ed (on wld0) 	SSID: WiFiOnNeoGoBrr 	freq: 5745.0 	signal: -64 dBm 
+WIFI_LINK=Connected to <bssid> (on wld0) 	SSID: <ssid> 	freq: 5745.0 	signal: -64 dBm 
 === POST-WOL HEALTH ===
 POST_SELINUX=Enforcing POST_FAILED=0 OOPS_BUG=0

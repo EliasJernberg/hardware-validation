@@ -1,7 +1,7 @@
 k114s M5 Pro, kernel 7.3.0-f5f6446c0265, 2026-12-06 16:57Z
 AP: buildbox mt7925u hostapd, AU, 6 GHz ch 5 (5975 MHz), 802.11ax 20 MHz, WPA3-SAE (H2E), PMF required
 == k114s
-if=wlp1s0f0 home=WiFiOnNeoGoBrr 2026-12-06T05:57:41Z 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
+if=wlp1s0f0 home=<ssid> 2026-12-06T05:57:41Z 7.3.0-f5f6446c0265-47515862135.1-aurora-edge
 	SSID: Aurora6G-Test
 	freq: 5975.0
 	signal: -19 dBm

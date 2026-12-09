@@ -43,8 +43,8 @@ rtcwake: wakeup from "mem" using rtc1 at Mon Dec  7 14:47:17 2026
 0
 Enforcing
 wld0             UP             10.1.1.192/24 <ipv6>/64 fe80::43a:e9ff:fec8:48ca/64 
-Connected to d2:21:f9:43:59:ed (on wld0)
-	SSID: WiFiOnNeoGoBrr
+Connected to <bssid> (on wld0)
+	SSID: <ssid>
 	freq: 5745.0
 === END 01:45:58.456
 
@@ -102,8 +102,8 @@ rtcwake: wakeup from "mem" using rtc1 at Mon Dec  7 14:49:16 2026
 0
 Enforcing
 wld0             UP             10.1.1.192/24 <ipv6>/64 fe80::43a:e9ff:fec8:48ca/64 
-Connected to d2:21:f9:43:59:ed (on wld0)
-	SSID: WiFiOnNeoGoBrr
+Connected to <bssid> (on wld0)
+	SSID: <ssid>
 	freq: 5745.0
 === END 01:49:20.664
 
@@ -170,8 +170,8 @@ rtcwake: wakeup from "mem" using rtc1 at Mon Dec  7 15:02:06 2026
 0
 Enforcing
 wld0             UP             10.1.1.192/24 <ipv6>/64 fe80::43a:e9ff:fec8:48ca/64 
-Connected to d2:21:f9:43:59:ed (on wld0)
-	SSID: WiFiOnNeoGoBrr
+Connected to <bssid> (on wld0)
+	SSID: <ssid>
 	freq: 5745.0
 === END 02:00:08.869
 ATTEMPT 1 WAKE: Dec 07 15:00:07.549135 aurora kernel: apple-sleep 380700000.sleep-controller: wake source: SMC.OutboxNotEmpty Dec 07 15:00:07.549674 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x10050, MBSW 00 20 00 00 00 00 00 00: wifibt 
@@ -189,8 +189,8 @@ ATTEMPT 1 WAKE: Dec 07 15:00:07.549135 aurora kernel: apple-sleep 380700000.slee
 2026-12-07T15:00:07+00:00 aurora kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x469000, was 0x469000)
 2026-12-07T15:00:07+00:00 aurora kernel: PM: suspend exit
 WoWLAN is disabled.
-Connected to d2:21:f9:43:59:ed (on wld0)
-	SSID: WiFiOnNeoGoBrr
+Connected to <bssid> (on wld0)
+	SSID: <ssid>
 	freq: 5745.0
 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
 rtt min/avg/max/mdev = 2.550/6.753/11.306/3.583 ms
@@ -210,8 +210,8 @@ Dec 07 15:01:57.118252 aurora kernel: macsmc 38c600000.smc: wake record: MBSE 0x
 Dec 07 15:01:57.124270 aurora kernel: brcmfmac: brcmf_pcie_wowl_deep_report: WoWLAN firmware sleep: firmware kept, hot resume (intmask 0x390083cb, shared 0x469000, was 0x469000)
 Dec 07 15:01:57.126370 aurora kernel: PM: suspend exit
 WoWLAN is disabled.
-Connected to d2:21:f9:43:59:ed (on wld0)
-	SSID: WiFiOnNeoGoBrr
+Connected to <bssid> (on wld0)
+	SSID: <ssid>
 	freq: 5745.0
 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
 rtt min/avg/max/mdev = 2.383/8.843/12.082/4.567 ms

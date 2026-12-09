@@ -11,8 +11,8 @@ firmware-version: N/A
 expansion-rom-version: 
 bus-info: 0000:01:00.0
 wlp1s0f0         UP             86:ad:1b:61:26:b2 <BROADCAST,MULTICAST,UP,LOWER_UP> 
-Connected to d2:21:f9:43:59:ed (on wlp1s0f0)
-	SSID: WiFiOnNeoGoBrr
+Connected to <bssid> (on wlp1s0f0)
+	SSID: <ssid>
 	freq: 5745.0
 	RX: 470200 bytes (3643 packets)
 	TX: 52176 bytes (549 packets)
@@ -21,7 +21,7 @@ Interface wlp1s0f0
 	ifindex 4
 	wdev 0x1
 	addr 86:ad:1b:61:26:b2
-	ssid WiFiOnNeoGoBrr
+	ssid <ssid>
 	type managed
 	wiphy 0
 WIFI_SCAN_BSS_COUNT=19

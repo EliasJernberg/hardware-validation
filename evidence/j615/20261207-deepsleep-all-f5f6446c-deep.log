@@ -39,7 +39,7 @@ drm card1-eDP-1 connected disabled
 usb_devices 4
 link lo UNKNOWN
 link wld0 UP
-wifi wld0 Connected to d2:21:f9:43:59:ed (on wld0)
+wifi wld0 Connected to <bssid> (on wld0)
 bt hci0 
 input 6
 sound_cards 3

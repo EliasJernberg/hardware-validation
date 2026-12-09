@@ -11,14 +11,14 @@ phy#0
 		ifindex 2
 		wdev 0x1
 		addr 06:3a:e9:c8:48:ca
-		ssid WiFiOnNeoGoBrr
+		ssid <ssid>
 		type managed
 		channel 149 (5745 MHz), width: 40 MHz, center1: 5755 MHz
 		txpower 31.00 dBm
 WIFI_IFACE=wld0
 IW_LINK:
-Connected to d2:21:f9:43:59:ed (on wld0)
-	SSID: WiFiOnNeoGoBrr
+Connected to <bssid> (on wld0)
+	SSID: <ssid>
 	freq: 5745.0
 	RX: 796275 bytes (3806 packets)
 	TX: 61759 bytes (317 packets)

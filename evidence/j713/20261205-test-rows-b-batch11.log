@@ -5,8 +5,8 @@ model=Apple MacBook Air (13-inch, M4, 2025)
 selinux=Enforcing failed_units=0
 --- #4517 Centauri N1 Wi-Fi ---
 wld0             UP             06:3a:e9:c8:48:ca <BROADCAST,MULTICAST,UP,LOWER_UP> 
-Connected to d2:21:f9:43:59:ed (on wld0)
-	SSID: WiFiOnNeoGoBrr
+Connected to <bssid> (on wld0)
+	SSID: <ssid>
 	freq: 5745.0
 	RX: 609871 bytes (3388 packets)
 	TX: 54640 bytes (271 packets)
@@ -20,7 +20,7 @@ Interface wld0
 	ifindex 2
 	wdev 0x1
 	addr 06:3a:e9:c8:48:ca
-	ssid WiFiOnNeoGoBrr
+	ssid <ssid>
 	type managed
 	wiphy 0
 	channel 149 (5745 MHz), width: 40 MHz, center1: 5755 MHz

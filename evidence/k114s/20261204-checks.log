@@ -10,9 +10,9 @@ card1-eDP-1 connected On enabled mode=3024x1986 nmodes=1
 ### gpu
 gpu_fault_lines=0
 ### wifi
-wlp1s0f0:wifi:connected:WiFiOnNeoGoBrr
+wlp1s0f0:wifi:connected:<ssid>
 	Interface wlp1s0f0
-		ssid WiFiOnNeoGoBrr
+		ssid <ssid>
 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
 rtt min/avg/max/mdev = 53.518/87.795/133.633/33.712 ms
 ### bluetooth

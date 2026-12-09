@@ -11,7 +11,7 @@ s2idle [deep]
 WoWLAN is enabled:
  * wake up on magic packet
 pci_wakeup=enabled
-	SSID: WiFiOnNeoGoBrr
+	SSID: <ssid>
 	freq: 5745.0
 	signal: -55 dBm
 Enforcing
@@ -43,7 +43,7 @@ s2idle [deep]
 WoWLAN is enabled:
  * wake up on magic packet
 pci_wakeup=enabled
-	SSID: WiFiOnNeoGoBrr
+	SSID: <ssid>
 	freq: 5745.0
 	signal: -59 dBm
 Enforcing
@@ -77,5 +77,5 @@ saved_entry=ff2dc8b6098d48e3bee7933f68d3f4c4-7.3.0-f5f6446c0265-47515862135.1-au
 next_entry=
 Enforcing
 failed=0
-	SSID: WiFiOnNeoGoBrr
+	SSID: <ssid>
 	freq: 5745.0

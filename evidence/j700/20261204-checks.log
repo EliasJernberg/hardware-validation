@@ -15,7 +15,7 @@ gpu_fault_lines=0
 ### wifi
 neo-wifi0:wifi:connected:neo-wifi
 	Interface neo-wifi0
-		ssid WiFiOnNeoGoBrr
+		ssid <ssid>
 		channel 149 (5745 MHz), width: 40 MHz, center1: 5755 MHz
 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
 rtt min/avg/max/mdev = 3.392/3.713/4.274/0.398 ms

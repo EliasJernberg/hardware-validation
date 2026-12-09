@@ -20,8 +20,8 @@ xhci_plat_hcd          65536  0
 dockchannel_hid        98304  0
 + iw dev wld0 link
 + head -8
-Connected to d2:21:f9:43:59:ed (on wld0)
-	SSID: WiFiOnNeoGoBrr
+Connected to <bssid> (on wld0)
+	SSID: <ssid>
 	freq: 5745.0
 	RX: 4072294 bytes (23876 packets)
 	TX: 84363 bytes (451 packets)

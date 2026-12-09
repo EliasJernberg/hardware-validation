@@ -38,5 +38,5 @@ macsmc_hwmon power7_label PMU PP2b = 25461
 macsmc_hwmon power8_label PMU PP4b = 25886
 macsmc_hwmon power9_label PMU PP7b = 11762
 wld0             UP             10.1.1.230/24 <ipv6>/64 fe80::d0d4:1007:b763:374e/64 
-Connected to d2:21:f9:43:59:ed (on wld0)
-	SSID: WiFiOnNeoGoBrr
+Connected to <bssid> (on wld0)
+	SSID: <ssid>
