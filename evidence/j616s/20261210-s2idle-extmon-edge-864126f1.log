@@ -1,0 +1,27 @@
+# j616s s2idle with external monitor (MSI 2560x1440 on Type-C DP-2), promoted EDGE aurora-edge-20261209-2000, default cmdline, no overlay. linux#5320 fixed by #5321 + #5322.
+7.3.0-864126f1e305-48356847381.1-aurora-edge
+BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-864126f1e305-48356847381.1-aurora-edge root=UUID=33697d9e-a7ef-4df5-b1eb-dfd15a37c666 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60
+saved_entry=d00050d0adac442e80636d5a96d20cd4-7.3.0-864126f1e305-48356847381.1-aurora-edge
+card2-DP-1 disconnected disabled
+card2-DP-2 connected enabled
+card2-DP-3 disconnected disabled
+card2-eDP-1 connected enabled
+card2-HDMI-A-1 disconnected disabled
+card2-USB-1 disconnected disabled
+s2idle 1 rc=0 dt=12s success 1->2 fail=0
+ DP-2 connected enabled
+ eDP-1 connected enabled
+s2idle 2 rc=0 dt=13s success 2->3 fail=0
+ DP-2 connected enabled
+ eDP-1 connected enabled
+--- counts this boot
+no handler for compact service = 0
+refused: call stack = 0
+out of range for type = 0
+co-processor has crashed = 0
+clear swap timed out = 0
+setPowerState(0) timeout = 0
+Oops = 0
+BUG: = 0
+WARNING: = 0
+Call trace = 0

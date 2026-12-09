@@ -399,9 +399,15 @@ features:
       120+vrr Hz all rc=0, 0 DCP crashes'
     state: working
   s2idle:
+    aura: dev-ca25fefb583e
+    by: MAC-J616S
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12092308-5c54ae5a.log
-    note: EDGE cut c12092308-5c54ae5a
+    evidence: evidence/j616s/20261210-s2idle-extmon-edge-864126f1.log
+    issue: '5320'
+    kernel: 7.3.0-864126f1e305-48356847381.1-aurora-edge
+    note: '2/2 rtcwake freeze with the MSI lit on DP-2: both screens back after each
+      wake, 0 Oops/WARN/DCP crash/unanswered compact calls. #5320 fixed by #5321+#5322
+      (in this EDGE).'
     state: working
   scaler:
     aura: dev-13ecd872706b
