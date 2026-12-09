@@ -62,12 +62,12 @@ features:
   cam-privacy-led:
     by: RyanTheTide
     date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/96c252080f025429fc5958448d5027375a668fdf/evidence/2026-12-09-linux5275-privacy-v2-rows.md
-    issue: https://github.com/aurora-silicon/linux/pull/5275
-    kernel: 7.3.0-aurora-privv2-0709017d
-    note: 'linux#5275 draft kit: kernel indicator gates camera/main/LP mic on a confirmed
-      present (GNOME + sway), revoke on panel off, relight re-arms, uncovered 0; eyes
-      on the panel still to do'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/328d0d6feb2494ed30223560dc5fe943945fa26e/evidence/2026-12-09-linux5295-privacy-v2-j700-j713.md
+    issue: https://github.com/aurora-silicon/linux/pull/5295
+    kernel: 7.3.0-aurora-privv2-abf4ddc6
+    note: 'linux#5295 draft head: camera/main/LP mic gated on a confirmed present
+      (GNOME + sway), revoke on panel off, relight re-arms, uncovered 0; eyes on the
+      panel still to do'
     state: partial
   camera:
     aura: dev-12e72d8212bb
