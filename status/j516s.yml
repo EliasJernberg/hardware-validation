@@ -126,11 +126,13 @@ features:
       uboot-aurora 2026.07.aurora15-2 (MTP left to the OS, Linux starts it): deep
       is the default, 3/3 deep wakes per row with display/Wi-Fi/NVMe/GPU/input back,
       s2idle 2/2; without an external display handed over every deep wake passed
-      (dispext 0: 12/12). Gaps: (1) OPEN, linux#5308: with an external HDMI display
-      handed over (aura main + main DTB dispext 1, monitor on HDMI), a deep suspend
-      started after the machine sat idle can fail to wake: the Mac resets about 66
-      s after the alarm (6 of 15 idle-then-suspend wakes passed); workaround: disconnect
-      the external display before sleep; mechanism/fix in progress; (2)
+      (dispext 0: 12/12). Gaps: (1) linux#5308, fix in linux#5371 (open): with an external
+      HDMI display handed over (aura main + main DTB dispext 1, monitor on HDMI), a
+      deep suspend started after the machine sat idle could fail to wake (reset about
+      66 s after the alarm; 6 of 15 woke). linux#5371 holds the CPU memory floor through
+      sleep entry as macOS 27.2 does: 30/30 idle-then-suspend wakes at its head (Dell
+      on HDMI, KDE session); until it merges, disconnect the external display before
+      sleep; (2)
       the m3 fleet machine still boots Stage 2 b17-g683a128b (no GP PCIe tunables,
       deep refused) and kernel 7.3.0-f3822 (s2idle only), so its default boot has
       no deep sleep; boot.bin swap held until a clean 30-cycle row; (3) stale uboot-aurora
