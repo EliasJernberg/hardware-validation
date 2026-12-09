@@ -186,9 +186,12 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
+    by: M4-272
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12092308-5c54ae5a.log
-    note: EDGE cut c12092308-5c54ae5a
+    evidence: evidence/j616s/20261210-m4-272-ane-gpu-27-2-rules.log
+    kernel: b3846dda
+    note: '27.2 stub: GPU identifies by the 26B123 b000 rule (linux#5274, merged bc488a71);
+      glmark2 smoke x3 PASS, 0 faults'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
