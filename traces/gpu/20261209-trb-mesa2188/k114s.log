@@ -1,0 +1,28 @@
+=== HOST: K114s (M5 Pro T6050 G17S B1) ===
+UNAME: Linux k114s 7.3.0-f5f6446c0265-47515862135.1-aurora-edge #1796470963 SMP PREEMPT_DYNAMIC Sat, 5 Dec 2026 22:42:43 +1100 aarch64 GNU/Linux
+BOOT_ID_BEFORE: 0d2c0ed7-d695-453c-a993-5b9742d621bc
+OVERLAY_SO_SHA256: af90205968ae019e9f6a5f6419a3e05048104517228b88ec59951c143b4f7ded  /tmp/trb-2188-run/ov/usr/lib64/libvulkan_asahi.so
+GPU_ERR_BEFORE=0
+--- A: STOCK (expect 0) ---
+DEVICE=Apple M5 Pro (G17S B1) DRIVER_VER=0x6802063
+MAPS: ffff2c930000-ffff2e020000 r-xp 00000000 00:27 1063023                    /usr/lib64/libvulkan_asahi.so
+depthBiasControl=1 floatRepresentation=0 forceUnorm=1 exact=1
+NEGATIVE_GATE_CONFIRMED (floatRepresentation=0)
+--- B: OVERLAY NORMAL (expect 1) ---
+DEVICE=Apple M5 Pro (G17S B1) DRIVER_VER=0x6802063
+MAPS: fffef1a50000-fffef366c000 r-xp 00000000 00:39 13117                      /tmp/trb-2188-run/ov/usr/lib64/libvulkan_asahi.so
+depthBiasControl=1 floatRepresentation=1 forceUnorm=1 exact=1
+FORMAT=D32_SFLOAT z_fmt0=0.25000 z_flt_p125=0.37500 z_flt_p250=0.50000 BAD=0
+FORMAT=D16_UNORM z_fmt0=0.25000 z_flt_p125=0.37501 z_flt_p250=0.50001 BAD=0
+ALL_DEPTH_BIAS_PASS=1
+--- C: OVERLAY SPILL (expect 1) ---
+DEVICE=Apple M5 Pro (G17S B1) DRIVER_VER=0x6802063
+MAPS: ffff61580000-ffff6319c000 r-xp 00000000 00:39 13117                      /tmp/trb-2188-run/ov/usr/lib64/libvulkan_asahi.so
+depthBiasControl=1 floatRepresentation=1 forceUnorm=1 exact=1
+FORMAT=D32_SFLOAT z_fmt0=0.25000 z_flt_p125=0.37500 z_flt_p250=0.50000 BAD=0
+FORMAT=D16_UNORM z_fmt0=0.25000 z_flt_p125=0.37501 z_flt_p250=0.50001 BAD=0
+ALL_DEPTH_BIAS_PASS=1
+GPU_ERR_AFTER=0
+GPU_ERR_DELTA=0
+BOOT_ID_AFTER: 0d2c0ed7-d695-453c-a993-5b9742d621bc
+ALL_2188_OK=1

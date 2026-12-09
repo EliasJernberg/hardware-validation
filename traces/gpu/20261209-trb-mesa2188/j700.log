@@ -1,0 +1,28 @@
+=== HOST: J700 (MacBook Neo A18 Pro T8140 G17P B1) ===
+UNAME: Linux neo 7.3.0-669c36d9743b-47910677095.1-aurora-edge #1796674960 SMP PREEMPT_DYNAMIC Mon, 7 Dec 2026 15:22:40 -0500 aarch64 GNU/Linux
+BOOT_ID_BEFORE: e8579f58-9503-42c0-956c-49998139ba73
+OVERLAY_SO_SHA256: af90205968ae019e9f6a5f6419a3e05048104517228b88ec59951c143b4f7ded  /tmp/trb-2188-run/ov/usr/lib64/libvulkan_asahi.so
+GPU_ERR_BEFORE=0
+--- A: STOCK (expect 0) ---
+DEVICE=Apple A18 Pro (G17P B1) DRIVER_VER=0x6802063
+MAPS: ffff73d90000-ffff75484000 r-xp 00000000 00:26 205105152                  /usr/lib64/libvulkan_asahi.so
+depthBiasControl=1 floatRepresentation=0 forceUnorm=1 exact=1
+NEGATIVE_GATE_CONFIRMED (floatRepresentation=0)
+--- B: OVERLAY NORMAL (expect 1) ---
+DEVICE=Apple A18 Pro (G17P B1) DRIVER_VER=0x6802063
+MAPS: ffff36760000-ffff3837c000 r-xp 00000000 00:38 423                        /tmp/trb-2188-run/ov/usr/lib64/libvulkan_asahi.so
+depthBiasControl=1 floatRepresentation=1 forceUnorm=1 exact=1
+FORMAT=D32_SFLOAT z_fmt0=0.25000 z_flt_p125=0.37500 z_flt_p250=0.50000 BAD=0
+FORMAT=D16_UNORM z_fmt0=0.25000 z_flt_p125=0.37501 z_flt_p250=0.50001 BAD=0
+ALL_DEPTH_BIAS_PASS=1
+--- C: OVERLAY SPILL (expect 1) ---
+DEVICE=Apple A18 Pro (G17P B1) DRIVER_VER=0x6802063
+MAPS: fffec27c0000-fffec43dc000 r-xp 00000000 00:38 423                        /tmp/trb-2188-run/ov/usr/lib64/libvulkan_asahi.so
+depthBiasControl=1 floatRepresentation=1 forceUnorm=1 exact=1
+FORMAT=D32_SFLOAT z_fmt0=0.25000 z_flt_p125=0.37500 z_flt_p250=0.50000 BAD=0
+FORMAT=D16_UNORM z_fmt0=0.25000 z_flt_p125=0.37501 z_flt_p250=0.50001 BAD=0
+ALL_DEPTH_BIAS_PASS=1
+GPU_ERR_AFTER=0
+GPU_ERR_DELTA=0
+BOOT_ID_AFTER: e8579f58-9503-42c0-956c-49998139ba73
+ALL_2188_OK=1
