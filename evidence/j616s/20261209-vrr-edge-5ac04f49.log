@@ -1,0 +1,28 @@
+# j616s vrr on released Standard Edge 5ac04f49 (contains linux#3361 aa623320), 2026-12-09T16:20:16+11:00, MAC-J616S
+# edge.sh guarded one-shot, default cmdline, aura 12e72d82 (saved Stage 2 e13c2531); saved default restored
+7.3.0-5ac04f49dc9c-48183876984.1-aurora-edge
+BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-5ac04f49dc9c-48183876984.1-aurora-edge root=UUID=33697d9e-a7ef-4df5-b1eb-dfd15a37c666 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60
+--- kernel err (journalctl -k -p err) / oops count
+-- No entries --
+
+0
+--- pacing (eDP-1, vrr-pacing.sh; DCP swap submit/complete tracepoints)
+mode 4608x2980@120 valid True
+fixed  timing=60.0 VRR_ENABLED req=0 readback=0 fw_armed=0 app=45Hz submit_eff=45.0 compl_median=16.695ms p95=33.295 grid_dist=0.029 modesets=0 aborts=0 matched=48/48
+arm-1  timing=120.0 VRR_ENABLED req=0 readback=0 fw_armed=1 app=90Hz submit_eff=89.99 compl_median=12.495ms p95=12.537 grid_dist=2.769 modesets=0 aborts=0 matched=48/48
+arm-1  timing=120.0 VRR_ENABLED req=0 readback=0 fw_armed=1 app=72Hz submit_eff=72.0 compl_median=12.515ms p95=16.659 grid_dist=2.776 modesets=0 aborts=0 matched=48/48
+arm-2  timing=120.0 VRR_ENABLED req=1 readback=1 fw_armed=1 app=90Hz submit_eff=90.02 compl_median=12.476ms p95=12.53 grid_dist=2.762 modesets=0 aborts=0 matched=48/48
+arm-2  timing=120.0 VRR_ENABLED req=1 readback=1 fw_armed=1 app=72Hz submit_eff=72.0 compl_median=12.529ms p95=16.647 grid_dist=2.776 modesets=0 aborts=0 matched=48/48
+arm-3  timing=120.0 VRR_ENABLED req=1 readback=1 fw_armed=1 app=90Hz submit_eff=90.01 compl_median=12.476ms p95=12.526 grid_dist=2.764 modesets=0 aborts=0 matched=48/48
+arm-3  timing=120.0 VRR_ENABLED req=1 readback=1 fw_armed=1 app=72Hz submit_eff=72.0 compl_median=12.53ms p95=16.642 grid_dist=2.776 modesets=0 aborts=0 matched=48/48
+arm-4  timing=120.0 VRR_ENABLED req=0 readback=0 fw_armed=1 app=72Hz submit_eff=72.01 compl_median=12.515ms p95=16.653 grid_dist=2.777 modesets=0 aborts=0 matched=48/48
+arm-4  timing=120.0 VRR_ENABLED req=0 readback=0 fw_armed=1 app=90Hz submit_eff=89.99 compl_median=12.476ms p95=12.527 grid_dist=2.764 modesets=0 aborts=0 matched=48/48
+--- restored
+7.3.0-669c36d9743b-47910677095.1-aurora-edge
+saved_entry=d00050d0adac442e80636d5a96d20cd4-7.3.0-669c36d9743b-47910677095.1-aurora-edge
+boot_success=1
+next_entry=
+e13c2531cb5e20a4
+ls: cannot access '/boot/efi/aura-try': No such file or directory
+Enforcing
+0
