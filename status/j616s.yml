@@ -590,17 +590,14 @@ features:
       dB) + H.265 encode (790301 B)'
     state: working
   vrr:
-    aura: 12e72d82
+    aura: dev-3e3cc5689ead
     by: MAC-J616S
-    date: '2026-12-09'
-    evidence: evidence/j616s/20261209-vrr-edge-5ac04f49.log
+    date: '2026-12-10'
+    evidence: evidence/j616s/20261210-vrr-edge-5c54ae5a.log
     issue: https://github.com/aurora-silicon/linux/issues/4405
-    kernel: 7.3.0-5ac04f49dc9c-48183876984.1-aurora-edge
-    note: 'Released Edge 5ac04f49 (has #3361), 120 Hz ProMotion eDP: frames present
-      at the app rate (72 and 90 fps: completion mean = submit mean, 13.889 / 11.111
-      ms) on 240 Hz ticks, off the fixed 120 Hz grid, with every swap matched, 0 modesets,
-      0 aborts and no kernel errors. VRR_ENABLED toggles live with readback. Open:
-      VRR_ENABLED=0 does not force fixed-rate scanout (linux#4405).'
+    kernel: 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
+    note: 're-verified EDGE 5c54ae5a: adaptive pacing; VRR off not forcing fixed =
+      #4405'
     state: working
   wake-on-lan:
     aura: 1.0.0b19
