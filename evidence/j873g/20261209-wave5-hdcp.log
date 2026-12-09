@@ -1,0 +1,14 @@
+# Hardware verification evidence for J873g (Mac mini M6, T8152) - wave 5
+# Date: 2026-12-09
+# Kernel (aurora/main, linux#5339): 864126f1e305 (verified at PR head 376197bc9af3)
+# Aura: 1.0.0b19-g4d795572
+
+## hdcp (HDCP 2.2 on external HDMI output via T8152 iBoot DCP)
+- apple-dcp 32ae00000.display: HDCP: transmitter on SEP channel 7; started DP device endpoint 0x27 and HDCP interface endpoint 0x2b (all 5 T8152 role-prefixed AFK services matched, 0 unmatched warnings)
+- apple-dcp 502e00000.display: HDCP: transmitter on SEP channel 9; started DP device endpoint 0x27 and HDCP interface endpoint 0x2b
+- DRM atomic property test on card0 DP-1 (1920x1200@60 behind PS190 DP->HDMI repeater):
+  - SET Content Protection=DESIRED(1), HDCP Content Type=0 -> Content Protection=ENABLED(2)
+  - dmesg: apple-dcp 32ae00000.display: HDCP: encrypted, type 0 (repeater) PASS
+  - SET Content Protection=UNDESIRED(0) -> clean teardown back to UNDESIRED(0) PASS
+  - Type 1 request stops at write DP_HDCP_2_2_REG_V_OFFSET: -1 because the attached 1920x1200 base-EDID sink does not support Type 1
+- KUnit on J873g (42/42 PASS, 0 fail): apple-dcp-hdcp 10/10, apple-dcp-hdcp-wire 5/5, apple-dcp-iboot-drm 5/5, apple-dcp-hdcp-glue 9/9, apple-dcp-hdcp-tx 13/13
