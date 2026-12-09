@@ -1,16 +1,12 @@
 # Status for j616s. Edit with tools/hv set; history: git log -p status/j616s.yml
 features:
   ane:
-    aura: 1.0.0b19
-    by: MAC-J616S
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-media.log
-    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
-    note: 'Published Edge f60af8d4 boot 3e9aa055 matched all 16 H16G classifications,
-      with host p50 0.240 ms and zero scoped ANE/DART/AVC errors. Separate exact Lily
-      #112 9f57b7df author trial on J616s used Borealis Vulkan plus the H16 ANE. The
-      Qwen4 self-check passed and 4096p d=5 measured 35.90 to 69.65 tok/s with a digest
-      matching d=3 and d=6. This is combined GPU/ANE workload evidence. https://github.com/aurora-silicon/aurora-lily/pull/112'
+    by: M4-272
+    date: '2026-12-10'
+    evidence: evidence/j616s/20261210-m4-272-ane-gpu-27-2-rules.log
+    kernel: 696ced27
+    note: '27.2 stub: computed H16 preload rule accepted (linux#5267, merged 0e606ae1);
+      add128 x1000 PASS'
     state: working
   av1:
     aura: dev-13ecd872706b
