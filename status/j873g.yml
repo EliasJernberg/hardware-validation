@@ -113,6 +113,17 @@ features:
       compute PASS), mesa#1334 (2,651 robustness/SSBO CTS cases 0 diffs, 382 folded
       shaders under nosoft, 6,800/6,800 word-fields PASS), 0 GPU faults.'
     state: working
+  hdcp:
+    aura: 1.0.0b19-g4d795572
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave5-hdcp.log
+    kernel: 864126f1e305
+    note: 'T8152 iBoot HDCP 2.2 (linux#5339, 864126f1e305): 32ae00000.display (SEP
+      ch 7) and 502e00000.display (SEP ch 9) start endpoints 0x27/0x2b with 5/5 AFK
+      services matched; card0 DP-1 reaches Content Protection ENABLED (HDCP 2.2 Type
+      0 via PS190 repeater) and restores cleanly; attached base-EDID sink does not
+      support Type 1; 42/42 KUnit pass.'
+    state: working
   hdmi-cec:
     date: '2026-12-09'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log
