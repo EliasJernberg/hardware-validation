@@ -338,15 +338,19 @@ features:
       the Acer is on HDMI. Needs a TB dock with DP out or a TB monitor (hands)'
     state: untested
   touchid-external:
-    aura: 1.0.0b19
+    aura: dev-12e72d8212bb
     by: MAC-J473
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-touchid-external-probe.log
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/linux/pull/5204#issuecomment-7538455788
     issue: https://github.com/aurora-silicon/linux/issues/4426
-    kernel: f5f6446c0265
-    note: 'Magic Keyboard with Touch ID (029F) pairs, connects and types; no fingerprint
-      device: fprintd only covers the built-in sensor, the keyboard''s trusted-accessory
-      path (SEP stac pairing/session) is missing (linux#4426).'
+    kernel: 7ac46b3bbfe7
+    note: 'linux#5198+#5204 at 7ac46b3b (+CONFIG_HID_APPLE_TA=m, which the PR leaves
+      out of asahi.config) on the J473: hid-apple-ta + apple-sep load; over BT with
+      Fedora''s default BlueZ uhid, SET_PROTOCOL fails (-5) and the keyboard never
+      identifies (-110); with UserspaceHID=false (hidp) the M2 enclave identifies
+      the keyboard (paired=false, pairing held). Still broken on desktop Macs: no
+      built-in sensor => /dev/sep-bio not published, fprintd gate fails; pairing needs
+      per-Mac apple/stac-host-chain.der. Reported on #5198/#5204.'
     state: broken
   usb:
     aura: 1.0.0b19
