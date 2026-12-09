@@ -340,13 +340,17 @@ features:
   mic-lid-disconnect:
     aura: 1.0.0b19
     by: MAC-K114S
-    date: '2026-12-09'
+    date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261209-mic-lid-edgea-d781b827.log
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/381
     kernel: d781b827a8b4
     note: 'Works on EDGE-A candidate main d781b827 (#4833 lid jack) + speakerguardd
       main (#353/#362, runtime overlay): lid closed removes the built-in mic source,
-      lid open restores it (capture -44.9/-43.7 dBFS). Becomes working once released
-      kernel + speakerguardd packages carry both.'
+      lid open restores it (capture -44.9/-43.7 dBFS). 12-10 packaged re-check on
+      the saved default f5f6446c + speakerguardd-v2 0.71 sg377 (no overlay): mic source
+      present and capturing, but no lid jack control (f5f6446c lacks #4833), so the
+      lid half still waits for EDGE-A as the default. Default input falls to a dock
+      S/PDIF input over the built-in mic: speakerguardd#381.'
     state: partial
   mics:
     aura: 1.0.0b19
