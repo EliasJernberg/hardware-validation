@@ -19,13 +19,11 @@ features:
       vs reference YUV'
     state: working
   battery:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: capacity 74%, 29 cycles; charge_control_end_threshold 80 written, read back
-      80, restored 100
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: macsmc-battery Full 100%, 38 cycles; charge_control_end_threshold 100->80
+      (read 80)->100
     state: working
   bench-cpu:
     aura: 1.0.0b19
@@ -49,18 +47,17 @@ features:
       ; 0 GPU faults. Log: evidence/j700/20261206-bench-gpu.log'
     state: working
   bluetooth:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: Bluetooth powered, 23 devices discovered in
-      6 s scan, 0 HCI errors'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: Bluetooth powered, 13 devices discovered in 5 s scan, 0 HCI errors
     state: working
   boot:
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-edge-c12101544-6cc50cce.log
-    kernel: 6cc50cce207a
-    note: EDGE cut c12101544-6cc50cce
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: 'kernel-aurora 7.3.0-58 (boot be5b532f): SELinux Enforcing, 0 failed units,
+      Apple SoC Watchdog 60 s'
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -73,12 +70,10 @@ features:
       off, relight re-arms, uncovered 0; eyes on the panel still to do'
     state: partial
   camera:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (#4983): apple-isp /dev/video0 V4L2 20-frame
-      + GStreamer 20-frame NV12 capture PASS (raw deleted), 0 ISP/DART faults'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: apple-isp /dev/video0 v4l2-ctl 10-frame mmap capture PASS (0 ISP/DART faults)
     state: working
   capture-privacy-overlay:
     aura: 1.0.0b19
@@ -90,40 +85,31 @@ features:
       eDP scanout PASS all eight states'
     state: working
   cpu-info:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: all 6 CPUs (0-5) online, both cpufreq clusters (E 2424 MHz, P 4044 MHz)
-      listed
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: 'all 6 CPUs (0-5) online: P-cluster (cpus 0,5) 744-4044 MHz, E-cluster (cpus
+      1-4) 816-2424 MHz'
     state: working
   cpufreq:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: P-cluster 744->3924/4044 MHz (97.0%)->744; E-cluster 816->2424/2424 MHz
-      (100%)->1788 under 1-core load
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: 'schedutil: 1-core load scales P-cluster to 3864 MHz and E-cluster to 2424
+      MHz'
     state: working
   cpuidle:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'apple_idle governor menu: deep idle entered on all 6 CPUs (97.0-100.3%
-      residency)'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: 'apple_idle governor menu: deep idle active across all 6 CPUs (cpu0-5)'
     state: working
   crypto-aes:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'dm-crypt apple-sio: cbc(aes) and ctr(aes) 128/256-bit 8 MiB BIT-EXACT vs
-      cbc/ctr-aes-ce, decrypt OK'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: apple_aes (ctr/cbc/ecb-aes-apple-sio) selftest passed; LUKS dm-crypt root
+      active
     state: working
   deep-sleep:
     aura: dev-13ecd872706b
@@ -135,9 +121,10 @@ features:
     state: working
   display:
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-edge-c12101544-6cc50cce.log
-    kernel: 6cc50cce207a
-    note: EDGE cut c12101544-6cc50cce
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: eDP-1 connected, single mode 2408x1506@60 Hz (crtc-0 active), 0 notch dmesg
+      lines
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -160,17 +147,17 @@ features:
     state: working
   gpu:
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-edge-c12101544-6cc50cce.log
-    kernel: 6cc50cce207a
-    note: EDGE cut c12101544-6cc50cce
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: 'aurora bound G17P B1 (/dev/dri/renderD128) + Mesa 26.3.0-45 (07d1abe6):
+      deqp-vk api.smoke 8/8 PASS, 0 GPU faults'
     state: working
   gpu-rt-mesh:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 + Borealis Mesa 26.3.0: gpubench-rt-vk rt.rays
-      447.2 Mray/s (552.7 Mray/s gpu), 0 GPU faults'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: '7.3.0-58 + Mesa 26.3.0-45: gpubench-rt-vk rt.rays 490.0 Mray/s (621.1 Mray/s
+      gpu), 0 GPU faults'
     state: working
   hdcp:
     aura: dev-13ecd872706b
@@ -191,21 +178,17 @@ features:
     note: jack detect + correct L/R stereo (Ryan listened)
     state: working
   input:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: Apple MTP keyboard, multi-touch trackpad and SMC power/lid events enumerated
-      in libinput (no Force Touch on MacBook Neo hardware)
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: libinput enumerates Apple MTP keyboard, multi-touch trackpad, SMC power/lid
+      events, headphone jack
     state: working
   jpeg:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: V4L2 JPEG hardware encode 640x360 mjpeg PASS
-      (rc=0)'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: apple-jpeg /dev/video13 gst v4l2jpegenc 15f 640x360 NV12 PASS (267,677 B)
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b19
@@ -222,28 +205,24 @@ features:
       publish.'
     state: working
   mics:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: internal mic silent capture RMS -55.0 dBFS
-      (148276 samples, WAV deleted)'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: AppleJ700Mic hpai (card 0,0) 1 s 48 kHz capture PASS (48000 samples, RMS
+      -70.8 dBFS, WAV deleted)
     state: working
   nfc:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: apple-stockholm SPMI NFC driver enumerated'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: apple-stockholm 2-09 NCI 1.0 controller enumerated (mfr 0x04, fw 37010160)
     state: working
   nvme:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'APPLE SSD AP0512Z: 256 MiB fsync write 843 MB/s, cold read 1277 MB/s, sha
-      MATCH; fstrim 12 GiB'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: 'APPLE SSD AP0256Z (LUKS dm-crypt root): 64 MiB fsync write+read sha256
+      MATCH'
     state: working
   nvram:
     aura: 1.0.0b19
@@ -254,13 +233,10 @@ features:
     note: write/read/delete round trip of a test variable
     state: working
   perf-pmu:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'apple_t8140_pmu: cycles and instructions count on both P (cpu0) and E (cpu1)
-      clusters'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: perf stat cycles + instructions counted on both P (cpu0) and E (cpu4) clusters
     state: working
   power-profiles:
     aura: 1.0.0b18-g16648d69
@@ -286,27 +262,23 @@ features:
       PSNR Y 31.32 dB). Preserves 12-05 V4L2 7/7 decode+encode baseline.'
     state: working
   reboot:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: clean reboot of saved f5f6446c0265 in journal (boot -1 ended in systemd-shutdown);
-      Apple SoC Watchdog active (60 s)
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: clean one-shot reboot to/from 7.3.0-58; Apple SoC Watchdog active (60 s)
     state: working
   s2idle:
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-edge-c12101544-6cc50cce.log
-    kernel: 6cc50cce207a
-    note: EDGE cut c12101544-6cc50cce
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: rtcwake -d rtc0 -m freeze -s 5 PASS (same boot be5b532f, PM suspend entry/exit
+      clean, 0 oops/faults)
     state: working
   scaler:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: V4L2 apple-scaler 640x360->320x180 60 frames
-      PASS (PSNR 35.77 dB)'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: apple-scaler /dev/video12 gst v4l2convert 30f 640x360->320x180 NV12 PASS
     state: working
   secure-boot:
     aura: 21e72729
@@ -320,48 +292,37 @@ features:
       option, read-only root still open.'
     state: partial
   sensors-aop:
-    aura: 1.0.0b19
-    by: NEO-GREEN
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-sensors-aop.md
-    kernel: f5f6446c0265
-    note: ALS works (aop-sensors-als, 619 lux live); the J700 AOP has no accel/gyro/lid-angle
-      service (ADT lists only als; firmware announces only als + audio), lid via SMC
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: aop-sensors-als live via IIO (0.55 lux); J700 AOP has ALS + audio only
     state: working
   sep:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: apple_sep ready in 1451 ms (12 endpoints incl.
-      hdcp), apple-sep hwrng 64 B read OK'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: 'apple_sep ready in 1453 ms: 12 endpoints (incl. hdcp), keystore open, trusted
+      ready, /dev/hwrng 64 B read OK'
     state: working
   smc:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (#4996): T8140 apple_pmp hwmon live (41.5-49.25
-      C across 5 sensors) + macsmc_hwmon + macsmc_battery active'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: apple_pmp (6 temps) + macsmc_hwmon (92 temps) + macsmc_battery hwmon live
     state: working
   sme:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'SMSTART/RDSVL/SMSTOP executed in userspace on A18 Pro: streaming vector
-      length 64 bytes (sme/sme2)'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: A18 Pro SME/SME2 reported in /proc/cpuinfo; kernel default streaming vector
+      length 64 bytes
     state: working
   speakers:
-    aura: f220477d
-    by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/speakerguardd/pull/368#issuecomment-7519509866
-    kernel: 669c36d9743bdea172f4a5cab076cad9252cee72
-    note: 'Exact Speakerguardd #368 native offline control: four byte-identical volume
-      points, 37,094,400 bytes, active v2 and zero new kernel errors or failed units.
-      Installed playback and headphone unplug remain verified by https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: speakerguardd-v2.service active (running) after aurora-speaker-upgrade,
+      0 errors
     state: working
   stub-272:
     by: DjDeveloperr
@@ -390,24 +351,17 @@ features:
     note: fprintd removes apple-sep on lid close and re-probes it on open (3 cycles)
     state: working
   usb:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: VIA Labs 2109:2122 USB2.0 Hub enumerated on Bus 001
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: VIA Labs 2109:2122 USB2.0 Hub + USB2/USB3 root hubs enumerated via lsusb
     state: working
   usb-pd:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'port0 USB-C Left-back active PD source/host with partner; port1 USB-C Left-front
-      bound. Lab rig 2026-12-10, not a product fault: the Left-back cable to m3 (the
-      Neo''s VDM reset route) makes no CC contact since 19:49Z on 12-09. Both ends
-      are healthy toggling DRPs (TypeC state alternating 66/67), PlugPresent 0 on
-      both; the cable needs reseating.'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: port0 (sink/device, partner=1) and port1 (source/host, partner=1) active;
+      Left-back VDM route via m3 (partner 0x73213102) up (rc 0)
     state: working
   video:
     aura: dev-13ecd872706b
@@ -418,12 +372,11 @@ features:
       BIT-EXACT vs reference YUV'
     state: working
   video-enc:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: AVE V4L2 H.264 encode 60/60 frames (PSNR 21.53
-      dB) + H.265 encode (789546 B)'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: apple-ave /dev/video15 ffmpeg h264_v4l2m2m (21,841 B) + hevc_v4l2m2m (21,964
+      B) 640x360 NV12 PASS
     state: working
   wake-on-lan:
     aura: 1.0.0b19
@@ -436,9 +389,9 @@ features:
     state: working
   wifi:
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-edge-c12101544-6cc50cce.log
-    kernel: 6cc50cce207a
-    note: EDGE cut c12101544-6cc50cce
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
+    kernel: 7.3.0-58.fc44.aurora.aarch64
+    note: wld0 (mt7932-fullmac) connected with IPv4 10.0.0.252/24
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
