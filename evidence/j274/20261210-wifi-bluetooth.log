@@ -1,0 +1,45 @@
+# J274 (Mac mini M1, T8103) Wi-Fi + Bluetooth hardware validation
+# Date: 2026-12-10
+# Kernel: Linux 7.3.0-j274-sleep+ #7 SMP PREEMPT_DYNAMIC aarch64 GNU/Linux
+# Aura: 1.0.0b20
+# Stub: 27.2 (26B123)
+# Note: MAC addresses, BSSIDs, and SSIDs redacted.
+
+=== PCI devices ===
+01:00.0 Network controller [0280]: Broadcom Inc. and subsidiaries BCM4378 802.11ax Dual Band Wireless Network Adapter [14e4:4425] (rev 03)
+	Subsystem: Apple Inc. Device [106b:4378]
+	Kernel driver in use: brcmfmac
+	Kernel modules: brcmfmac
+01:00.1 Network controller [0280]: Broadcom Inc. and subsidiaries BRCM4378 Bluetooth Controller [14e4:5f69] (rev 03)
+	Subsystem: Apple Inc. Device [106b:4378]
+	Kernel driver in use: hci_bcm4377
+	Kernel modules: hci_bcm4377
+
+=== Kernel driver load (dmesg) ===
+[18449.788430] usbcore: registered new interface driver brcmfmac
+[18449.801031] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac4378b1-pcie for chip BCM4378/3
+[18450.373326] brcmfmac 0000:01:00.0: using bidirectional receive DMA
+[18450.418553] brcmfmac: brcmf_c_process_txcap_blob: TxCap blob found, loading
+[18450.421458] brcmfmac: brcmf_c_process_cal_blob: Calibration blob provided by platform, loading
+[18450.435465] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4378/3 wl0: May 13 2023 07:20:48 version 18.20.383.15.7.8.150 FWID 01-b37727a5
+[18450.689489] brcmfmac 0000:01:00.0 wld0: renamed from wlan0
+[18450.773160] Bluetooth: hci0: HCI LE Coded PHY feature bit is set, but its usage is not supported.
+[18450.831089] Bluetooth: MGMT ver 1.23
+
+=== Wi-Fi scan (iw dev wld0 scan, redacted) ===
+wld0 scan complete: total_bss=20 (2.4GHz=9, 5GHz=11)
+# AP association not exercised on this Ethernet-connected host.
+
+=== Bluetooth controller (btmgmt info, redacted) ===
+Index list with 1 item
+hci0:	Primary controller
+	addr [REDACTED] version 9 manufacturer 15 class 0x000104
+	supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr le advertising secure-conn debug-keys privacy configuration static-addr phy-configuration ll-privacy
+	current settings: powered ssp br/edr le secure-conn ll-privacy
+	short name
+hci0:	Configuration options
+	supported options: public-address
+	missing options:
+
+=== Bluetooth 6s scan (btmgmt find, redacted) ===
+btmgmt find (6s): discovered 15 devices (0 HCI errors)
