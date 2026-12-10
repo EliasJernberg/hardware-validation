@@ -270,6 +270,14 @@ features:
     note: apple-prores and apple-prores-decode nodes exist, but prores_v4l2m2m fails
       with EINVAL for both nv12 and yuv422p10le
     state: partial
+  reboot:
+    by: EliasJernberg
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/linux/discussions/142#discussioncomment-20289901
+    kernel: 14e63160a54a
+    note: 5 consecutive warm reboots back to the desktop (prs85 = prs84 + two debug
+      patches); non-default cmdline, stub 27.2
+    state: working
   refresh:
     aura: 1.0.0b19
     by: wyr1028
@@ -297,6 +305,15 @@ features:
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: v4l2request picks /dev/video16 (Apple scaler/CSC) as the format converter
       during AV1 decode
+    state: working
+  sdcard:
+    by: EliasJernberg
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/linux/discussions/142#discussioncomment-20290011
+    kernel: 14e63160a54a
+    note: sdhci-pci 17a0:9755, UHS-I SDR104 SDHC card; O_DIRECT read 32-35 MB/s, 64
+      MiB write read back with matching sha256, 0 mmc errors; non-default cmdline,
+      stub 27.2
     state: working
   sensors-aop:
     aura: 1.0.0b19
@@ -375,6 +392,15 @@ features:
       Left-front (ATC0, usb@402280000) and Right (ATC3, usb@41a280000) each register
       their host and enumerate the phone, and the pairing survives moving the cable.
       No host exists when nothing with a data role is attached'
+    state: working
+  usb4-pcie:
+    by: EliasJernberg
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/linux/discussions/142#discussioncomment-20289901
+    kernel: 14e63160a54a
+    note: HP Thunderbolt Dock G4 (gen 4, 2x20 Gb/s), PCIe tunnel with 8 devices, dock
+      Ethernet pings at 0.50 ms; prs84 tree = main f51a2d92cf1f + J704 PRs, non-default
+      cmdline, stub 27.2
     state: working
   video:
     aura: 1.0.0b19
