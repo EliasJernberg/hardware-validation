@@ -62,15 +62,15 @@ features:
     note: EDGE cut c12100001-5c54ae5a
     state: working
   cam-privacy-led:
-    aura: dev-13ecd872706b
-    by: NOTCH-PRIVACY
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7501500402
-    kernel: 4be7398fc7bf
-    note: 'Owner visual PASS on the 14-inch M5 Pro PROLED pill on native eDP, with
-      the #5088 module 747d027cc592 on the #5014 Image and matched DTB. The technical
-      camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7501276535'
-    state: working
+    by: RyanTheTide
+    date: '2026-12-10'
+    evidence: evidence/2026-12-10-linux5295-privacy-v2-k114s-proled.md
+    issue: https://github.com/aurora-silicon/linux/pull/5295
+    kernel: 7.3.0-aurora-privv2-e6512b26
+    note: 'linux#5295 head e6512b26: camera gated by default (no LED), HQ + LP mic
+      + mixed admitted on a confirmed present, revoke/relight OK, uncovered 0; eyes
+      pending; not merged'
+    state: partial
   camera:
     aura: 1.0.0b19
     by: MAC-K114S
