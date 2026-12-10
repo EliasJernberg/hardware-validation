@@ -186,7 +186,13 @@ features:
       52,931 GL CTS cases had three timing-only Pass/CompatibilityWarning changes and zero GPU firmware
       errors. https://github.com/aurora-silicon/mesa/pull/2350#issuecomment-7589378031. Mesa #2216
       exact 5ff1add3 against 07dabcf3 on kernel 3ab95c81a636: 16,027 Vulkan CTS cases per arm, 9,843
-      pass and 6,184 unsupported in both arms, with no changed cases or GPU firmware crashes. https://github.com/aurora-silicon/mesa/pull/2216#issuecomment-7587557077'
+      pass and 6,184 unsupported in both arms, with no changed cases or GPU firmware crashes. https://github.com/aurora-silicon/mesa/pull/2216#issuecomment-7587557077
+      Mesa #2351 contributor J713 row for earlier head 592b9814204a on kernel
+      7.3.0-3ab95c81a636 against bc0019eb63c0: zero failures in 400 forced-spill
+      trials compared with 207 base failures. Among 14,522 sampled CTS cases per
+      arm, four forced-spill failures became passes and normal-mode outcomes were
+      identical. Zero GPU errors or recoveries. This row covers 592b9814204a.
+      https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7590191807'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
