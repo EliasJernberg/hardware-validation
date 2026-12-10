@@ -1,9 +1,9 @@
-EDGE cut c12101544-6cc50cce on j616s (trial boot): PASS PROMOTED 7.3.0-6cc50cce207a-48460409909.1-aurora-edge + 20261210-main-10f2289c glmark2 23930->23937
+EDGE cut c12101544-6cc50cce on j616s (saved boot): PASS PROMOTED 7.3.0-6cc50cce207a-48460409909.1-aurora-edge + 20261210-main-10f2289c glmark2 23930->23937
 kernel 7.3.0-6cc50cce207a-48460409909.1-aurora-edge linux 6cc50cce207a63ea206a2af9e375ef0f19724b05
 aura aura.bin 6b583f52c8c1c19a (#dev-10f2289c6eb7)
 uname: kernel=7.3.0-6cc50cce207a-48460409909.1-aurora-edge
 FEAT stage2=dev-10f2289c6eb7
-FEAT trial=m1n1/edgetry.bin
+FEAT trial=none
 FEAT mesa=package mesa-vulkan-drivers is not installed
 FEAT enforce=Enforcing
 FEAT failed_units=[]
@@ -45,7 +45,7 @@ FEAT cpus_online=0-13
 FEAT kerr_count=0
 FEAT oops=0
 FEAT dart_faults=0
-glmark2 (3 short off-screen runs): 23937 23922 23999 
+glmark2 (3 short off-screen runs): 24027 23974 24024 
 renderer=Apple M4 Pro (G16S B1)
-rtcwake_rc=0 wall=22s success_delta=1 fail_delta=0 last_hw_sleep=
+rtcwake_rc=0 wall=23s success_delta=1 fail_delta=0 last_hw_sleep=
 SLEEP PASS
