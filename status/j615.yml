@@ -141,7 +141,13 @@ features:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12102302-a83e69cc.log
     kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    note: 'EDGE cut c12102302-a83e69cc. Linux #4795 at 90656e9f676c, tested
+      unmodified in one-shot integration e71e8adb44b8 with firmware 27.2 and
+      its matching DTB. With the display-gamut property absent, D204 requested
+      P3 (space=2) and the panel EDID reported P3 primaries. Mutter and Sway
+      scanned out at 2880x1864@60 (XR30 and XR24), matching saved plane state,
+      with no new kernel errors. Visible color and colorimetry were unmeasured.
+      https://github.com/aurora-silicon/linux/pull/4795#issuecomment-7591259212'
     state: working
   display-audio:
     aura: 1.0.0b19
