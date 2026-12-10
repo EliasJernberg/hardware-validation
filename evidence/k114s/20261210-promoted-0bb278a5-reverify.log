@@ -1,0 +1,153 @@
+=== identity ===
+7.3.0-0bb278a539f2-48450928195.1-aurora-edge
+Enforcing
+failed=0
+=== refresh (eDP-1 modes) ===
+3024x1986
+5040x3312
+5040x3312
+5040x3312
+5040x3312
+4536x2980
+4536x2980
+4536x2980
+4536x2980
+4032x2648
+4032x2648
+4032x2648
+4032x2648
+3476x2284
+3476x2284
+=== crypto-aes (apple-sio-aes) ===
+driver       : ctr-aes-apple-sio
+module       : apple_aes
+priority     : 150
+refcnt       : 1
+selftest     : passed
+--
+driver       : cbc-aes-apple-sio
+module       : apple_aes
+priority     : 150
+refcnt       : 1
+selftest     : passed
+--
+driver       : ecb-aes-apple-sio
+module       : apple_aes
+priority     : 150
+refcnt       : 1
+selftest     : passed
+=== nfc (Stockholm) ===
+/sys/bus/spmi/devices/:
+total 0
+drwxr-xr-x. 2 root root 0 Dec 10 18:05 .
+drwxr-xr-x. 4 root root 0 Dec 10 18:05 ..
+lrwxrwxrwx. 1 root root 0 Dec 10 18:05 0-0e -> ../../../devices/platform/soc@200000000/28a014000.spmi/spmi-0/0-0e
+lrwxrwxrwx. 1 root root 0 Dec 10 18:05 1-08 -> ../../../devices/platform/soc@200000000/28a188000.spmi/spmi-1/1-08
+lrwxrwxrwx. 1 root root 0 Dec 10 18:05 1-0a -> ../../../devices/platform/soc@200000000/28a188000.spmi/spmi-1/1-0a
+lrwxrwxrwx. 1 root root 0 Dec 10 18:05 1-0c -> ../../../devices/platform/soc@200000000/28a188000.spmi/spmi-1/1-0c
+lrwxrwxrwx. 1 root root 0 Dec 10 18:05 2-0c -> ../../../devices/platform/soc/28a1a8000.spmi/spmi-2/2-0c
+lrwxrwxrwx. 1 root root 0 Dec 10 18:05 3-09 -> ../../../devices/platform/soc/290914000.spmi/spmi-3/3-09
+lrwxrwxrwx. 1 root root 0 Dec 10 18:05 spmi-0 -> ../../../devices/platform/soc@200000000/28a014000.spmi/spmi-0
+lrwxrwxrwx. 1 root root 0 Dec 10 18:05 spmi-1 -> ../../../devices/platform/soc@200000000/28a188000.spmi/spmi-1
+lrwxrwxrwx. 1 root root 0 Dec 10 18:05 spmi-2 -> ../../../devices/platform/soc/28a1a8000.spmi/spmi-2
+lrwxrwxrwx. 1 root root 0 Dec 10 18:05 spmi-3 -> ../../../devices/platform/soc/290914000.spmi/spmi-3
+Dec 10 18:06:03 k114s kernel: apple-stockholm 3-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+=== sep ===
+aurora-sep: report the Secure Enclave (SEP) state on an Aurora kernel.
+
+  aurora-sep status [--json] [--summary] [--no-live] [--quiet]
+
+`status` checks every state the apple_sep driver reports and prints one
+line per check: PASS, WARN, FAIL or INFO, the value, and what it means.
+It reads the driver's diag attributes, the device nodes, the hwrng and
+the kernel log. It never opens /dev/sep-bio (that activates Touch ID)
+and never writes anything. With root and the enclave as the current
+hwrng it reads 32 random bytes from /dev/hwrng, which proves the enclave
+still answers (after a resume, too); --no-live skips that.
+
+Exit status: 0 when nothing FAILed, 1 when something did, 2 when this is
+not a Mac with a SEP driver.
+
+Environment, for tests: AURORA_SEP_SYSFS (default /sys/bus/platform/devices),
+AURORA_SEP_ROOT (prefix for /proc, /dev and /sys/class paths, default ""),
+AURORA_SEP_NO_SYSTEM=1 (skip systemctl and the kernel log).
+=== ane ===
+total 0
+drwxr-xr-x.  2 root root      60 Dec 10 18:06 .
+drwxr-xr-x. 22 root root    5340 Dec 10 18:13 ..
+crw-rw----+  1 root accel 261, 0 Dec 10 18:15 accel0
+=== desktop ===
+shell=1 flipfail=0
+=== aurora-sep status ===
+PASS driver               apple_sep bound to 502600000.sep
+INFO profile              T6050/J714s, K116s, J716c  (platform profile the driver chose)
+INFO bootstrap            warm  (cold: the driver boots the SEP; warm: iBoot left it running)
+INFO protocol             variant5  (key-store protocol)
+PASS attach               attached  (the SEP advertised its endpoints)
+PASS endpoints            13: cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac srep  (all 12 expected endpoints, as macOS lists them; also srep)
+INFO endpoint-clients     cntl=control, hwrng, sbio=Touch ID, scrd=credentials, sse=checked at boot, nothing sent, sks=key store, xarm=xART store, hibe=checked at boot, nothing sent, pnon=LocalPolicy nonce digest, skdl=checked at boot, nothing sent, stac=accessory power state, srep=checked at boot, nothing sent  (no Linux client yet: hdcp xars)
+INFO attach_ms            619  (probe to attach)
+INFO ready_ms             1453  (probe to the end of the bring-up)
+PASS keystore             open  (key store open)
+PASS keybag               present  (identity keybag present)
+PASS xart                 enabled  (the enclave's state writes reach the disk)
+PASS os-identity          chosen  (the xART exchange has an OS identity)
+PASS hwrng                registered  (the enclave's random source)
+PASS live                 32 bytes  (the enclave answered an entropy request now)
+PASS stac                 online  (the trusted-accessory service took the online state 1 time(s) (boot and each enclave wake))
+PASS pnon                 read  (the boot-policy service returned the LocalPolicy nonce digest (diag/local_policy_digest, root only))
+PASS sse                  idle  (the secure-element sharing endpoint is offered as the driver knows it; nothing is sent to it, as macOS at boot)
+PASS hibe                 idle  (the hibernation endpoint is offered as the driver knows it; nothing is sent to it outside a real hibernation)
+PASS skdl                 idle  (the kernel deny-list endpoint is offered as the driver knows it; nothing is sent to it (no Linux kext receipt or Apple Pay/FairPlay consumer))
+PASS srep                 idle  (the secure-repair endpoint is offered as the driver knows it; nothing is sent to it (no Linux consumer))
+PASS sse-events           0  (unsolicited secure-element sharing events (counted, not answered))
+PASS node/sep-bio         present  (Touch ID)
+PASS node/sep-key         present  (enclave keys)
+PASS touchid              ready  (Touch ID activated and the sensor online)
+PASS sensor               online  (fingerprint sensor on SPI)
+PASS sensor-attach        attached
+PASS restore              restored  (enrolled fingerprints restored)
+PASS matching             unverified  (the xART guard runs and has refused nothing)
+PASS xart-guard-refusals  0  (xART guard level 1)
+PASS xarm-failures        0  (xART requests the driver failed (guard refusals included))
+PASS unhandled-messages   0  (messages on endpoints without a handler)
+PASS sleep                awake  (sleep cycles since probe: 0)
+PASS aurora-sep-ready     active/success  (boot-time Touch ID activation)
+PASS log-errors           0  (no apple_sep error lines this boot)
+PASS log-warnings         0  (no apple_sep warning lines this boot)
+aurora-sep: PASS  pass 30 warn 0 fail 0
+=== eDP-1 refresh rates ===
+  File "<string>", line 7
+    print(f"{m[\x27name\x27]}@{m[\x27vrefresh\x27]:.2f}Hz clock={m[\x27clock\x27]}")
+                ^
+SyntaxError: unexpected character after line continuation character
+  File "<string>", line 7
+    print(m["name"], f"@{m[\"vrefresh\"]:.2f}Hz", f"clock={m[\"clock\"]}")
+                            ^
+SyntaxError: unexpected character after line continuation character
+3024x1986 120 1047153
+5040x3312 120 2544471
+5040x3312 60 1272234
+5040x3312 50 1204468
+5040x3312 48 1017788
+4536x2980 120 2109720
+4536x2980 60 1054859
+4536x2980 50 1009008
+4536x2980 48 843888
+4032x2648 120 1715127
+4032x2648 60 857563
+4032x2648 50 830280
+4032x2648 48 686050
+3476x2284 120 1327361
+3476x2284 60 663680
+3476x2284 50 652921
+3476x2284 48 530944
+3024x1986 60 523576
+3024x1986 60 523053
+3024x1986 50 523331
+3024x1986 48 418861
+3024x1986 48 418425
+2420x1588 120 723240
+2420x1588 60 361620
+2420x1588 50 371214
+2420x1588 48 289296
