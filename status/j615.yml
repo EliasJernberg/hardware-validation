@@ -265,12 +265,13 @@ features:
       units, Enforcing).'
     state: working
   mics:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: internal mic silent capture RMS -55.5 dBFS
-      (151552 samples, WAV deleted); CS42L84 DCID debugfs active (#4929)'
+    aura: dev-ca18bcea1b85
+    by: MAC-J615
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-default-3ab95c81-reverify.log
+    kernel: 3ab95c81a636
+    note: 'Default 3ab95c81: speakerguardd-v2 0.72 finds the AppleJ615Mic card; sgv2.mic.j615
+      is the default source; silent capture -52.6 dBFS'
     state: working
   nfc:
     aura: dev-3e3cc5689ead
