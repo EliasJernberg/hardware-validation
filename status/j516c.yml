@@ -471,7 +471,12 @@ features:
     kernel: cff875630c61
     note: '27.2 stub: AVD /dev/video12 (libva-v4l2-request-avd) H.264/VP9/AV1 1080p30
       3/3 bit-exact vs sw (IRQ-proven: 120/120/62) + JPEG enc bound; Gap: ave0/ave1
-      disabled in t6031-peripherals.dtsi'
+      disabled in t6031-peripherals.dtsi.
+      Contributor evidence for linux#5528 on combined 27.2 kernel 7d08a47ce2fb
+      with the same J516c AVD dma-coherent property: 1,860/1,860 NV12 frames
+      from nine clips were bit-exact against software decode under cache pressure.
+      Standalone exact-head J516c and J514c runs are pending.
+      https://github.com/aurora-silicon/linux/pull/5528'
     state: partial
   video-enc:
     aura: 70d844e3

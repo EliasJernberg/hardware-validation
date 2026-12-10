@@ -103,7 +103,11 @@ features:
       G16 GPU fail-stop fix, #5490 uncached compute ticks) with the RTX 5070 TB5 eGPU
       and the TB5 dock: eGPU back at 16 GT/s x4 with nvidia-smi after every wake,
       0 AER/TB/xhci/PCIe errors, dock NVMe read 481-622 MB/s. The dock''s own display
-      still needs linux#3273.'
+      still needs linux#3273. In a separate 27.2 firmware test with linux#3273
+      at 168263e9 on a combined kernel, the dock display was lit and 6/8 cycles
+      woke. Two missed RTC wake and needed VDM resets. The comparison stack
+      without #3273 woke 2/2 with the dock display dark. Wake cause open.
+      https://github.com/aurora-silicon/linux/pull/3273#issuecomment-7590511283'
     state: working
   display-audio:
     aura: 1.0.0b19-g06c581d1

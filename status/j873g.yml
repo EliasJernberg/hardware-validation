@@ -132,7 +132,12 @@ features:
       Contributor row mesa#2353 exact 533f1fac170c on 7.3.0-aurora-j873-ave+:
       multisample load/store CTS had 78 passes, zero failures and 174 unsupported
       cases, with zero GPU faults. Shader cache disabled.
-      https://github.com/aurora-silicon/mesa/pull/2353'
+      https://github.com/aurora-silicon/mesa/pull/2353
+      Contributor row mesa#2354 exact 33f6fff6e9a2 on 7.3.0-aurora-j873-ave+:
+      quad subgroup CTS had 1,680 passes and 1,735 unsupported cases. GLSL
+      derivative CTS had 1,656 passes and 18 unsupported cases. Neither group
+      recorded failures or GPU faults. Shader cache disabled.
+      https://github.com/aurora-silicon/mesa/pull/2354'
     state: working
   hdcp:
     aura: 1.0.0b19-g4d795572
