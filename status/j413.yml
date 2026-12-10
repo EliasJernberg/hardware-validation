@@ -167,14 +167,7 @@ features:
     date: '2026-12-11'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110349-75cd762b.log
     kernel: 75cd762b9107
-    note: >-
-      EDGE cut c12110349-75cd762b.
-      Mesa #2362 exact 8aa5d19745029684277683ea4fdcf29ac25e0bb9 on J413 with a Linux 7.3 main kernel:
-      4x MSAA depth-bias split direct-resolve probe improved from 4/7 at d0d4c6b1949 to 7/7.
-      The diagonal edge matched bit-for-bit, including all 32 partially covered pixels.
-      Vulkan colour-resolve CTS was unchanged at 140 pass and 62 unsupported with zero failures
-      and zero GPU faults. The probe covered split passes with a final draw.
-      https://github.com/aurora-silicon/mesa/pull/2362#issuecomment-7594012226
+    note: EDGE cut c12110349-75cd762b
     state: working
   hdcp:
     aura: dev-13ecd872706b

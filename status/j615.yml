@@ -6,12 +6,11 @@ features:
     date: '2026-12-10'
     evidence: evidence/j615/20261210-default-5c54ae5a-reverify.log
     kernel: 7.3.0-5c54ae5ad223
-    note: 'EDGE-A 5c54ae5a re-verify (zero reboot). Linux #5486 b814fc37cf3c in
-      guarded batch gxb1210c with a temporary denoise network: 16 network setups,
-      12 short reopens and four captures passed before and after s2idle. Streams
-      ran at 30 fps with zero H16 command failures or kernel warnings. This J615
-      row had no before/after control. The temporary network was removed.
-      https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7591728927'
+    note: 'EDGE-A 5c54ae5a re-verify (zero reboot). Linux #5486 b814fc37cf3c in guarded
+      batch gxb1210c with a temporary denoise network: 16 network setups, 12 short
+      reopens and four captures passed before and after s2idle. Streams ran at 30
+      fps with zero H16 command failures or kernel warnings. This J615 row had no
+      before/after control. The temporary network was removed. https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7591728927'
     state: working
   av1:
     aura: dev-13ecd872706b
@@ -60,10 +59,10 @@ features:
       script, not hardware)'
     state: working
   boot:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -84,15 +83,13 @@ features:
     note: 'Exact default and nomodeset trials delivered 20/20 V4L2 buffers each. Default
       DCP presentation preceded first completion by 172.548 ms. Nomodeset ran with
       the DCP unbound and the privacy test setting absent. Saved Aurora restored.
-      Contributor row fedora-aurora#718 exact 43d29da9f2fb: Fedora 45 CI RPMs
-      published source-path=/dev/video0 for the Apple ISP and delivered 12/12
-      1080p NV12 buffers to a null sink. Authenticated release-14 RPMs restored,
-      with saved boot, Enforcing and zero failed units verified.
-      https://github.com/aurora-silicon/fedora-aurora/pull/718#issuecomment-7590566334
-      Linux #5485 at a561a6f500eb: 1080p30 passed before and after s2idle and
-      all 12 short reopens passed. No 60 fps interval was offered with fps60 on
-      or off. Zero failed units or kernel warnings.
-      https://github.com/aurora-silicon/linux/pull/5485#issuecomment-7591733077'
+      Contributor row fedora-aurora#718 exact 43d29da9f2fb: Fedora 45 CI RPMs published
+      source-path=/dev/video0 for the Apple ISP and delivered 12/12 1080p NV12 buffers
+      to a null sink. Authenticated release-14 RPMs restored, with saved boot, Enforcing
+      and zero failed units verified. https://github.com/aurora-silicon/fedora-aurora/pull/718#issuecomment-7590566334
+      Linux #5485 at a561a6f500eb: 1080p30 passed before and after s2idle and all
+      12 short reopens passed. No 60 fps interval was offered with fps60 on or off.
+      Zero failed units or kernel warnings. https://github.com/aurora-silicon/linux/pull/5485#issuecomment-7591733077'
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
@@ -147,16 +144,10 @@ features:
     note: 'Default 3ab95c81: 3/3 deep cycles, Wi-Fi/BT back, 0 failed units, no oops'
     state: working
   display:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: 'EDGE cut c12102302-a83e69cc. Linux #4795 at 90656e9f676c, tested
-      unmodified in one-shot integration e71e8adb44b8 with firmware 27.2 and
-      its matching DTB. With the display-gamut property absent, D204 requested
-      P3 (space=2) and the panel EDID reported P3 primaries. Mutter and Sway
-      scanned out at 2880x1864@60 (XR30 and XR24), matching saved plane state,
-      with no new kernel errors. Visible color and colorimetry were unmeasured.
-      https://github.com/aurora-silicon/linux/pull/4795#issuecomment-7591259212'
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -192,10 +183,10 @@ features:
       attached'
     state: partial
   gpu:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   gpu-rt-mesh:
     aura: dev-12e72d8212bb
@@ -317,10 +308,10 @@ features:
     date: '2026-12-10'
     evidence: evidence/j615/20261210-default-5c54ae5a-reverify.log
     kernel: 7.3.0-5c54ae5ad223
-    note: 'EDGE-A 5c54ae5a re-verify (zero reboot). Separate Linux #2493 Btrfs read comparison on
-      c1cdc02a with the readahead change carried by 7588faf8: interleaved boots, QD1 O_DIRECT 1 MiB
-      throughput up 6%, cold buffered reads near baseline and zero Btrfs errors. QD32 was too variable
-      to exclude a small change. https://github.com/aurora-silicon/linux/pull/2493#issuecomment-7588613286'
+    note: 'EDGE-A 5c54ae5a re-verify (zero reboot). Separate Linux #2493 Btrfs read
+      comparison on c1cdc02a with the readahead change carried by 7588faf8: interleaved
+      boots, QD1 O_DIRECT 1 MiB throughput up 6%, cold buffered reads near baseline
+      and zero Btrfs errors. QD32 was too variable to exclude a small change. https://github.com/aurora-silicon/linux/pull/2493#issuecomment-7588613286'
     state: working
   nvram:
     aura: dev-3e3cc5689ead
@@ -366,10 +357,10 @@ features:
     note: 'Default 3ab95c81: clean reboots, 17.8 s to fully booted, 0 failed units'
     state: working
   s2idle:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -524,10 +515,10 @@ features:
       cycle counted, the other was woken by a USB-C plug event'
     state: working
   wifi:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
