@@ -132,15 +132,13 @@ features:
       residency)'
     state: working
   crypto-aes:
-    aura: 1.0.0b19
+    aura: 20261210-main-10f2289c
     by: MAC-K114S
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-combo4-crypto-aes.log
-    kernel: a3512ad64644
-    note: 'T6050 Apple SIO AES (linux#4440, merged 12-07) binds cbc/ctr/ecb(aes);
-      dm-crypt over 32 MiB with capi:cbc-aes-apple-sio-plain64 is bit-exact to the
-      ARMv8 CE cipher. Guarded one-shot of main-based a3512ad6; the saved f5f6446c
-      default predates #4440 and gets it at the next EDGE promotion.'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-promoted-0bb278a5-reverify.log
+    kernel: 0bb278a539f2
+    note: 'Promoted default 0bb278a539f2 (#4440 merged): ctr/cbc/ecb-aes-apple-sio
+      (apple_aes, priority 150) registered in /proc/crypto with selftest passed.'
     state: working
   deep-sleep:
     aura: dev-13ecd872706b
@@ -368,15 +366,14 @@ features:
       tag readback 5/9, matching rw OK, mismatch SIGSEGV(SEGV_MTESERR) PASS'
     state: working
   nfc:
-    aura: dev-413fbc9daf36
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-mac-k114s-nfc-4710.log
-    issue: https://github.com/aurora-silicon/linux/pull/4710
-    kernel: f5f6446c0265+4710-dtb
-    note: 'Stub 27.2. With linux#4710''s T6050 DT (DT-only one-shot on the saved kernel),
-      Stockholm binds at aop-spmi0 follower 0x09 (3-09) and reads back its NCI identity:
-      NCI 1.0, manufacturer 0x04, firmware 41010160, parked off; data-ready IRQ fired.
-      Saved DT: parent disabled, no NFC. Needs #4710 merged + released.'
+    aura: 20261210-main-10f2289c
+    by: MAC-K114S
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-promoted-0bb278a5-reverify.log
+    kernel: 0bb278a539f2
+    note: 'Promoted default 0bb278a539f2 + Stage 2 20261210-main-10f2289c (#4710 merged):
+      apple-stockholm 3-09 binds at boot (NCI 1.0, manufacturer 0x04, firmware 41010160,
+      parked off).'
     state: working
   notch:
     aura: 1.0.0b19
@@ -449,14 +446,13 @@ features:
       modules removed, SELinux Enforcing, GDM active, zero failed units.'
     state: working
   refresh:
-    aura: dev-413fbc9daf36
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-mac-k114s-edge0400-refresh.log
-    kernel: 758681358af7
-    note: 'Stub 27.2. Released EDGE aurora-edge-20261206-0400 (with #4059) offers
-      six internal refresh choices 47.95/48/50/59.94/60/120 Hz with VRR enabled on
-      the eDP CRTC. The fleet default f5f6446c still offers only 120 Hz until EDGE
-      is promoted.'
+    aura: 20261210-main-10f2289c
+    by: MAC-K114S
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-promoted-0bb278a5-reverify.log
+    kernel: 0bb278a539f2
+    note: 'Promoted default 0bb278a539f2 (#4059 merged): eDP-1 exposes 26 modes including
+      48/50/60/120 Hz ProMotion refresh rates, 0 DCP crashes.'
     state: working
   s2idle:
     aura: dev-13ecd872706b
@@ -508,13 +504,14 @@ features:
       No las service announced by K114s AOP (no las node under aop in K114s ADT; linux#4110).'
     state: partial
   sep:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (#4928, MAC-K114S edge84734 trial): apple_sep
-      ready in 1450 ms, all 13 endpoints (incl. srep + hdcp), keystore open, keybag
-      present, xart enabled, hwrng 32 B live read, 0 unhandled messages'
+    aura: 20261210-main-10f2289c
+    by: MAC-K114S
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-promoted-0bb278a5-reverify.log
+    kernel: 0bb278a539f2
+    note: 'Promoted default 0bb278a539f2: aurora-sep status PASS 30/30 (0 warn, 0
+      fail), 13 endpoints, hwrng 32 B live read, keystore open, keybag present, xart
+      enabled, touchid ready, 0 log errors.'
     state: working
   smc:
     aura: 1.0.0b19
