@@ -141,7 +141,12 @@ features:
       Contributor row mesa#2355 exact c44bd229d047 on 7.3.0-aurora-j873-ave+:
       robustness probes passed 4/4, bfloat16 CTS 16/16, cooperative matrix CTS
       1,009/9,437 with zero failures, and Vulkan smoke 8/8. No GPU faults.
-      https://github.com/aurora-silicon/mesa/pull/2355'
+      https://github.com/aurora-silicon/mesa/pull/2355
+      Contributor row mesa#2356 exact 86e1300ff79a on 7.3.0-aurora-j873-ave+:
+      Vulkan robustness oob_access passed 61/121 with zero failures, fixing
+      six base failures. Compute storage-image robustness passed 162/198 and
+      robustness2 72/72, with zero failures and zero GPU faults.
+      https://github.com/aurora-silicon/mesa/pull/2356'
     state: working
   hdcp:
     aura: 1.0.0b19-g4d795572
