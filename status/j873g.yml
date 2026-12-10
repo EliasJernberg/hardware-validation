@@ -1,4 +1,3 @@
-# Status for j873g. Edit with tools/hv set; history: git log -p status/j873g.yml
 features:
   ane:
     aura: 1.0.0b19-g4d795572
@@ -80,11 +79,12 @@ features:
   display-audio:
     aura: 1.0.0b19-g4d795572
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log
-    kernel: 63108936100b
-    note: ALSA Apple DisplayPort playback PCM devices enumerated (card 1 DisplayPort,
-      card 2 DisplayPort_1); audible sink playback not separately verified.
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/linux/pull/5385
+    kernel: b9363b501fd3
+    note: 'External DCP connector-type merged in linux#5385: ALSA exposes Apple HDMI
+      (card 1) and Apple USB-C DisplayPort (card 2) playback PCM devices cleanly;
+      audible sink playback not separately verified.'
     state: partial
   ethernet:
     aura: 1.0.0b19-g4d795572
@@ -257,10 +257,12 @@ features:
   smc:
     aura: 1.0.0b19-g4d795572
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log
-    kernel: 63108936100b
-    note: macsmc_hwmon exposes 125 temp channels and 1 fan; apple-pmu-rtc wakeup enabled.
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/linux/pull/5382
+    kernel: dde71d18e84f
+    note: macsmc_hwmon exposes 125 temp channels, 1 fan, and 94 live power/voltage/current
+      rails (power=35, in=35, curr=24, merged in linux#5382); apple-pmu-rtc wakeup
+      enabled.
     state: working
   sme:
     aura: 1.0.0b19-g4d795572
