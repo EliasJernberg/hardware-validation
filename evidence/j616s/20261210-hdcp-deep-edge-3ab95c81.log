@@ -1,0 +1,54 @@
+# J616s promoted EDGE 3ab95c81 + Stage 2 dev-ca18bcea1b85, plain default, no module overlay, MSI on DP-2, 2026-12-10 23:24 AEDT, MAC-J616S
+7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+26.6.2
+dev-ca18bcea1b85
+ DP-2 connected enabled dpms=On
+ eDP-1 connected enabled dpms=On
+/sys/bus/pci/drivers/hci_bcm4377/0000:01:00.1/power/wakeup enabled
+BT module: /lib/modules/7.3.0-3ab95c81a636-48483219110.1-aurora-edge/kernel/drivers/bluetooth/hci_bcm4377.ko
+	Powered: yes
+   0.005 s DP-2: Desired
+   2.564 s DP-2: Enabled
+enable type0 rc=0
+DP-2: Enabled
+   0.005 s DP-2: Desired
+   1.609 s DP-2: Enabled
+enable type1 rc=0
+DP-2: Enabled
+ DP-2 connected enabled dpms=On
+ eDP-1 connected enabled dpms=On
+rtc=rtc1
+freeze rc=0 dt=13s success 0->1 fail 0->0 last=
+ DP-2 connected enabled dpms=On
+ eDP-1 connected enabled dpms=On
+	Powered: yes
+freeze rc=0 dt=13s success 1->2 fail 0->0 last=
+ DP-2 connected enabled dpms=On
+ eDP-1 connected enabled dpms=On
+	Powered: yes
+s2idle [deep]
+mem rc=0 dt=21s success 2->3 fail 0->0 last=
+ DP-2 connected enabled dpms=On
+ eDP-1 connected enabled dpms=On
+	Powered: yes
+mem rc=0 dt=21s success 3->4 fail 0->0 last=
+ DP-2 connected enabled dpms=On
+ eDP-1 connected enabled dpms=On
+	Powered: yes
+connected
+Enforcing
+--- counts
+co-processor has crashed = 0
+no handler for compact service = 0
+Failed to arm Bluetooth wake IRQ = 0
+PM: suspend entry (deep) = 2
+PM: suspend entry (s2idle) = 2
+setPowerState(0) timeout = 0
+Oops = 0
+BUG: = 0
+WARNING: = 0
+Call trace = 0
+apple-dcp 602e00000.dcp: HDCP: transmitter on SEP channel 9
+apple-dcp 3a2e00000.dcp: HDCP: transmitter on SEP channel 7
+apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
