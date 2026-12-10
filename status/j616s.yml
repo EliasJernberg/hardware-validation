@@ -6,7 +6,11 @@ features:
     evidence: evidence/j616s/20261210-m4-272-ane-gpu-27-2-rules.log
     kernel: 696ced27
     note: '27.2 stub: computed H16 preload rule accepted (linux#5267, merged 0e606ae1);
-      add128 x1000 PASS'
+      add128 x1000 PASS.
+      Linux #5486 at b814fc37cf3c in the one-shot gxb1210c batch: 12 reopens
+      and six captures passed before and after s2idle, with zero H16 command
+      failures. The peer network was initialized twice.
+      https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7592047226'
     state: working
   av1:
     aura: dev-13ecd872706b
@@ -81,7 +85,11 @@ features:
     kernel: e6831c7639db4af420bb847a0925330b9ec2ce1c
     note: 'Camera-only proof with the default command line: 20/20 valid V4L2 buffers
       and DCP confirmed 264.031 ms before first completion. Separate boot smoke remains
-      open for Touch ID and default audio sink. Saved Aurora restored.'
+      open for Touch ID and default audio sink. Saved Aurora restored.
+      Linux #5483 at 991c0ebf51a8 in the one-shot gxb1210c batch: 3040x2880
+      delivered 90 frames at 30 fps before and after s2idle, with 1080p30
+      working alongside it and no failed units or kernel warnings.
+      https://github.com/aurora-silicon/linux/pull/5483#issuecomment-7592046526'
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
@@ -202,7 +210,12 @@ features:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12102302-a83e69cc.log
     kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    note: 'EDGE cut c12102302-a83e69cc. Linux #3704 at c460e5c2ec3d in one-shot
+      batch gxb1210c: compute passed 3/3, a 40 MB memory limit returned host OOM
+      without device loss and 90 MB and 200 MB passed. Vulkan started 5/5 after
+      killing 20 clients mid-compute. Compute passed after s2idle and deep sleep,
+      with no GPU errors, kernel warnings or failed units. Saved boot restored.
+      https://github.com/aurora-silicon/linux/pull/3704#issuecomment-7592045511'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b

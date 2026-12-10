@@ -156,7 +156,13 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
     kernel: 7.3.0-58.fc44.aurora.aarch64
     note: 'aurora bound G17P B1 (/dev/dri/renderD128) + Mesa 26.3.0-45 (07d1abe6):
-      deqp-vk api.smoke 8/8 PASS, 0 GPU faults'
+      deqp-vk api.smoke 8/8 PASS, 0 GPU faults.
+      Mesa #2351 exact 76c5b5a89d5b against bc0019eb on kernel 7.3.0-58:
+      the five targeted forced-spill cases went from 0/15 to 15/15 pass.
+      Plain CTS outcomes matched for 53,764 cases, including one shared failure.
+      In 7,268 spill-stress cases, six failures became passes and two remained
+      unchanged. No new failures, crashes, GPU faults, recoveries or timeouts.
+      https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7592051904'
     state: working
   gpu-rt-mesh:
     date: '2026-12-10'

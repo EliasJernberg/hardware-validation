@@ -137,7 +137,11 @@ features:
       quad subgroup CTS had 1,680 passes and 1,735 unsupported cases. GLSL
       derivative CTS had 1,656 passes and 18 unsupported cases. Neither group
       recorded failures or GPU faults. Shader cache disabled.
-      https://github.com/aurora-silicon/mesa/pull/2354'
+      https://github.com/aurora-silicon/mesa/pull/2354
+      Contributor row mesa#2355 exact c44bd229d047 on 7.3.0-aurora-j873-ave+:
+      robustness probes passed 4/4, bfloat16 CTS 16/16, cooperative matrix CTS
+      1,009/9,437 with zero failures, and Vulkan smoke 8/8. No GPU faults.
+      https://github.com/aurora-silicon/mesa/pull/2355'
     state: working
   hdcp:
     aura: 1.0.0b19-g4d795572
