@@ -274,16 +274,16 @@ features:
       armed and verified (1 min timeout); power-off not exercised
     state: working
   s2idle:
-    aura: 1.0.0b19-g06c581d1
+    aura: 1.0.0b18-g0745e
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log
-    issue: https://github.com/aurora-silicon/linux/issues/5299
-    kernel: 5afe919c8cc7
-    note: 's2idle entry + rtc1 wake (rtcwake -d rtc1 -m freeze -s 8) on linux@main
-      5afe919c8cc7, suspend_stats 1/0, DP-3 + USB + cpufreq parking healthy; known
-      issue: wedges with a TB5 eGPU attached (linux#5299), so not for eGPU setups
-      yet'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261210-main2-7a5c46f5-s2idle-egpu.log
+    kernel: 7a5c46f5b58b
+    note: 's2idle 3/3 (rtcwake -d rtc1 -m freeze -s 40) plus deep 1/1 on linux@main
+      7a5c46f5b58b with the RTX 5070 TB5 eGPU and a TB5 dock attached: eGPU back at
+      16 GT/s x4 with nvidia-smi after every wake, USB 14/14, 0 AER/DART/xhci/TB errors.
+      The eGPU wedge (linux#5299) is fixed by linux#5332. The dock''s own display
+      still needs linux#3273.'
     state: working
   scaler:
     aura: 1.0.0b19
