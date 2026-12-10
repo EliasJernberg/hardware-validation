@@ -483,15 +483,13 @@ features:
       capture'
     state: working
   stub-272:
-    aura: 1.0.0b19
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/apfs/issues/1#issuecomment-7435162184
-    issue: https://github.com/aurora-silicon/apfs/issues/1
-    kernel: 1675a62307d2
-    note: Staffed December 5 Startup Options attempt ended in an APFS panic before
-      Finish Installation. Read-only comparison found an unencrypted Data volume on
-      the Linux-created 27.2 stub. Saved 26.6.2 Aurora boot returned. UPGRADE-FLOW
-      owns the stub-format correction and successful 27.2 boot is outstanding.
+    by: NEO-272
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/linux/pull/5513#issuecomment-7587272208
+    kernel: 7.3.0-3ab95c81a636
+    note: 'One-shot on the 27.2 volume: display, MSI 2560x1440@280, GPU, video, camera,
+      Wi-Fi/BT, s2idle x2 and deep x2 pass. HDCP needs linux#5513. Default is still
+      26.6.2'
     state: partial
   tb-display-tunnel:
     by: FLEET-NOHANDS
