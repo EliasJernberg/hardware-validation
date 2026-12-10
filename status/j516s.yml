@@ -115,26 +115,22 @@ features:
       all selftest: passed in /proc/crypto'
     state: working
   deep-sleep:
-    aura: 1.0.0b20-94-g3e3cc568
+    aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/linux/issues/5308#issuecomment-7570290961
-    issue: https://github.com/aurora-silicon/linux/issues/5308
-    kernel: ab23532cf4db
-    note: 'Works on linux main 227a42b2 with aura main (ESP 1.0.0b20-94-g3e3cc568)
-      + a good U-Boot: the stock-boot.bin tail (MTP handed over running) or the shipped
-      uboot-aurora 2026.07.aurora15-2 (MTP left to the OS, Linux starts it): deep
-      is the default, 3/3 deep wakes per row with display/Wi-Fi/NVMe/GPU/input back,
-      s2idle 2/2; without an external display handed over every deep wake passed
-      (dispext 0: 12/12). With an external HDMI display handed over (aura main + main
-      DTB dispext 1, Dell on HDMI, KDE session), linux main ab23532c (linux#5371, fixing
-      linux#5308) wakes 30/30 from idle-then-suspend deep sleep (6/15 before). Gaps: (1)
-      closed by linux#5371; (2)
-      the m3 fleet machine still boots Stage 2 b17-g683a128b (no GP PCIe tunables,
-      deep refused) and kernel 7.3.0-f3822 (s2idle only), so its default boot has
-      no deep sleep; the clean 30-cycle row is in, so moving it to aura main + a main
-      kernel is next; (3) stale uboot-aurora
-      2026.07.aurora11 (u-boot 250385f8) crashes MTP when composed into a Stage 2.'
+    evidence: https://github.com/aurora-silicon/linux/pull/5478#issuecomment-7587456991
+    issue: https://github.com/aurora-silicon/linux/issues/5492
+    kernel: 9fb0ad4456d5
+    note: 'Default fleet boot since 2026-12-10: aura main Stage 2 1.0.0b20-g10f2289c
+      (stock U-Boot tail) + linux main 9fb0ad4456d5, deep is the default. Wakes with
+      the internal eDP and the external HDMI display back, f803=0x0 (2/2 deep + 3/3
+      s2idle on main b53d00bd in the linked row). External-HDMI wake gap linux#5308
+      is closed by linux#5371 (about 60% to about 4% misses). Gap: linux#5492, about
+      1 in 25 idle deep cycles (external display handed over, CPUs idle, Plasma stopped)
+      never wakes, next boot reads PMU f803=0x50. PMP memory floor variants do not
+      change the rate (issuecomment-7586484943); a capture kernel is being soaked.
+      Stale uboot-aurora 2026.07.aurora11 (u-boot 250385f8) still crashes MTP when
+      composed into a Stage 2.'
     state: partial
   display:
     aura: 1.0.0b19-36-g9fecef9d
@@ -508,15 +504,14 @@ features:
   usb-pd:
     aura: 1.0.0b17-g683a128b
     by: DjDeveloperr
-    date: '2026-12-06'
+    date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-main-board-upgrades.log
     kernel: 25b0cbf66e10
     note: 'port0 (1-06 MagSafe) and port2 (1-0c) PD sink, port1 (1-0a) PD source (online=1,
-      usb_type=C [PD]), port3 (2-08) 3.0A Type-C active. Lab rig 2026-12-10, not a product
-      fault: the cable from m3 USB-C Left Front (1-0a) to the Neo (its VDM reset route)
-      makes no CC contact since 19:49Z on 12-09. Both ends are healthy toggling DRPs (TypeC
-      state 0x69 alternating 66/67), PlugPresent 0 on both, unchanged after unparking the
-      port and a Gaid controller restart; the cable needs reseating.'
+      usb_type=C [PD]), port3 (2-08) 3.0A Type-C active. Lab rig: the m3 USB-C Left
+      Front (1-0a) to Neo VDM reset route works again on the 2026-12-10 default boot
+      (aura main 1.0.0b20-g10f2289c + linux main 9fb0ad4456d5); the earlier "no CC
+      contact, cable needs reseating" note was wrong.'
     state: working
   usb4-pcie:
     aura: aura:main 1.0.0b19-40-g2cf23900
