@@ -335,13 +335,12 @@ features:
       retains prior 6-profile 1080p+4K V4L2 63.3-63.5 dB validation.'
     state: working
   reboot:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: clean reboot in journal (boot -1 ended in systemd-shutdown); Apple SoC Watchdog
-      active (60 s)
+    aura: dev-ca18bcea1b85
+    by: MAC-J615
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-default-3ab95c81-reverify.log
+    kernel: 3ab95c81a636
+    note: 'Default 3ab95c81: clean reboots, 17.8 s to fully booted, 0 failed units'
     state: working
   s2idle:
     date: '2026-12-10'
