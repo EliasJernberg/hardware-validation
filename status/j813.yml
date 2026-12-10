@@ -129,7 +129,11 @@ features:
       render-pass coherence cases passed, including 3,200 stress-loop renders
       with zero mismatches. Vulkan CTS had 1,910 passes and 93 unsupported
       cases, with zero failures or GPU faults.
-      https://github.com/aurora-silicon/mesa/pull/2358'
+      https://github.com/aurora-silicon/mesa/pull/2358
+      Mesa #2361 exact 2eb1338dc8c9: 1,239/1,308 Vulkan CTS passed, with 69
+      unsupported cases and zero failures or GPU faults. The run included
+      vertex and fragment gradient sampling, robustness and Vulkan smoke.
+      https://github.com/aurora-silicon/mesa/pull/2361'
     state: working
   gpu-neural:
     aura: 1.0.0b18-100-g99488019

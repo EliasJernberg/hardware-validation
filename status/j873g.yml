@@ -158,7 +158,11 @@ features:
       CTS and smoke cases passed with zero failures. The broader robustness2
       sample passed 2,174/2,970 with zero command-buffer end or data failures.
       There were 256 pre-existing pipeline creation refusals.
-      Zero GPU faults. https://github.com/aurora-silicon/mesa/pull/2360'
+      Zero GPU faults. https://github.com/aurora-silicon/mesa/pull/2360
+      Mesa #2361 exact 2eb1338dc8c9: 1,727/2,404 Vulkan CTS passed, with 677
+      unsupported cases and zero failures or GPU faults. The focused 2D vertex
+      robustness group gained 36 passes by eliminating all baseline packer
+      refusals. https://github.com/aurora-silicon/mesa/pull/2361'
     state: working
   hdcp:
     aura: 1.0.0b19-g4d795572
