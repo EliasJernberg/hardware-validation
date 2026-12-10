@@ -1,4 +1,3 @@
-# Status for j313. Edit with tools/hv set; history: git log -p status/j313.yml
 features:
   ane:
     aura: 1.0.0b19-gb226aae1
@@ -146,6 +145,17 @@ features:
     kernel: 7.3.0-7-aurora
     note: AppleJ313HPAI hw:0,0 3-channel FLOAT_LE 48 kHz live capture (47997-47998/48000
       non-zero samples per channel, RMS 0.000160-0.000178)
+    state: working
+  nfc:
+    aura: 1.0.0b19-gb226aae1
+    by: sithglan
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/linux/pull/5390
+    kernel: 50e0d10a0f89
+    note: T8103 Stockholm NFC (aop_spmi1 apple,response-vector=<192>) merged in linux#5390;
+      apple-stockholm 1-0c bound cleanly on J313 (NCI 1.0, manufacturer 0x04, firmware
+      ba0102b2, 5 RF interfaces, parked off, IRQ 166 count=2, error IRQ 163 count=0),
+      s2idle via /dev/rtc1 + post-resume unbind/rebind PASS.
     state: working
   nvme:
     aura: 1.0.0b20
