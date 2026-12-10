@@ -7,7 +7,7 @@
 | Feature | MacBook Neo<br>`j700` T8140 |
 |---|---|
 | Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-edge-c12101102-c8ef7b72.log) |
-| On the 27.2 stub (stub + system firmware upgraded) | [⚠️](https://github.com/aurora-silicon/aurora-installer/pull/238) |
+| On the 27.2 stub (stub + system firmware upgraded) | [⚠️](https://github.com/aurora-silicon/apfs/pull/90) |
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-edge-c12101102-c8ef7b72.log) |
 | External display (USB-C/TB/HDMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-ext-display.log) |
 | Audio over HDMI / DisplayPort (incl. multichannel) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-display-audio.txt) |
@@ -63,7 +63,7 @@
 
 ## Not working / partial
 
-- ⚠️ **j700** On the 27.2 stub (stub + system firmware upgraded): stub + system fw 26.6.2; revive pending (DFU host role fix) (https://github.com/aurora-silicon/aurora-installer/pull/238)
+- ⚠️ **j700** On the 27.2 stub (stub + system firmware upgraded): Stub + system fw 26.6.2 (live FDT 12-10). Owner decision 12-09: Neo stays on the 26.6.2 stub; system fw goes to 27.2 later by a native macOS Software Update (Macintosh HD boot object back to stock first), then the 27.2 stub. No DFU revive. (https://github.com/aurora-silicon/apfs/pull/90)
 - ⚠️ **j700** HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it): Released EDGE 84734bd09c79 (#4946+#4947+#5005): SEP transmitter ch7, HDCP interface ep 0x2d started, Content Protection property exposed (Undesired/type0) on DP-1; no HDCP 2.2 sink attached in lab (https://github.com/aurora-silicon/linux/issues/4990)
 - ⚠️ **j700** Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused): Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE: unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module, kexec, /dev/mem refused. Enforcing Stage 1 enrolment, release keys, installer option, read-only root still open. (https://github.com/aurora-silicon/aurora-platform/issues/57)
 - ⚠️ **j700** Camera privacy indicator LED: linux#5295 draft (head before the camera-route commit; Neo route unchanged): camera/main/LP mic gated on a confirmed present (GNOME + sway), revoke on panel off, relight re-arms, uncovered 0; eyes on the panel still to do (https://github.com/aurora-silicon/linux/pull/5295)
