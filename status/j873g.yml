@@ -122,7 +122,17 @@ features:
       D32/S8 renderpass2 dedicated and suballocation each passed 129/129, versus a
       device-lost abort on the baseline. D32 and D16 each passed 45/45, and dynamic
       stencil passed 72/72. Zero GPU faults or admission rejections.
-      https://github.com/aurora-silicon/mesa/pull/2347'
+      https://github.com/aurora-silicon/mesa/pull/2347
+      Contributor row mesa#2349 exact 37b7916444b1 on 7.3.0-aurora-j873-ave+:
+      renderpass2 suballocation and dedicated groups each passed 219/219, and
+      dynamic-rendering basics passed 240/240. Five depth/stencil workloads at
+      600,000 triangles had zero GPU faults or bad pixels. Deliberately exceeding
+      the parameter-buffer limit triggered kernel recovery.
+      https://github.com/aurora-silicon/mesa/pull/2349
+      Contributor row mesa#2353 exact 533f1fac170c on 7.3.0-aurora-j873-ave+:
+      multisample load/store CTS had 78 passes, zero failures and 174 unsupported
+      cases, with zero GPU faults. Shader cache disabled.
+      https://github.com/aurora-silicon/mesa/pull/2353'
     state: working
   hdcp:
     aura: 1.0.0b19-g4d795572

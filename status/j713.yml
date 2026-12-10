@@ -76,7 +76,12 @@ features:
     kernel: 163e7e4ed47c
     note: 'Exact #5088 with the matched J713 DTB. V4L2 delivered 20/20 discarded buffers.
       DCP confirmed the camera indicator 258.144 ms before the first completed buffer.
-      Saved EDGE restored.'
+      Saved EDGE restored. Contributor row fedora-aurora#718 at exact
+      43d29da9f2fb19d867a8e6800cff2c9f07bdca98: Fedora 45 CI RPMs published
+      source-path=/dev/video0 for the Apple ISP and delivered 12/12 1080p NV12
+      buffers to a null sink. The authenticated stock packages were reinstalled
+      and the saved boot and denoise source were verified.
+      https://github.com/aurora-silicon/fedora-aurora/pull/718'
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb

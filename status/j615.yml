@@ -76,9 +76,14 @@ features:
     date: '2026-12-09'
     evidence: https://github.com/aurora-silicon/linux/pull/5149#issuecomment-7519009696
     kernel: e6831c7639db4af420bb847a0925330b9ec2ce1c
-    note: Exact default and nomodeset trials delivered 20/20 V4L2 buffers each. Default
+    note: 'Exact default and nomodeset trials delivered 20/20 V4L2 buffers each. Default
       DCP presentation preceded first completion by 172.548 ms. Nomodeset ran with
       the DCP unbound and the privacy test setting absent. Saved Aurora restored.
+      Contributor row fedora-aurora#718 exact 43d29da9f2fb: Fedora 45 CI RPMs
+      published source-path=/dev/video0 for the Apple ISP and delivered 12/12
+      1080p NV12 buffers to a null sink. Authenticated release-14 RPMs restored,
+      with saved boot, Enforcing and zero failed units verified.
+      https://github.com/aurora-silicon/fedora-aurora/pull/718#issuecomment-7590566334'
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
