@@ -497,17 +497,15 @@ features:
       not yet trialled on T6050; routed to SECBOOT-SHIP.'
     state: broken
   sensors-aop:
-    aura: 1.0.0b19
+    aura: 20261210-main-10f2289c
     by: MAC-K114S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/4441#issuecomment-7437615590
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/linux/issues/4110#issuecomment-7578458732
     issue: https://github.com/aurora-silicon/linux/issues/4110
-    kernel: c14a147e039b7e1df42d49ea62664a2070b205c7
-    note: 'Merged #4441 as 80e614ffc62e. Exact guarded one-shot: accelerometer and
-      gyroscope at 100 Hz, all three calibration properties each, 18/18 raw axis reads,
-      static acceleration 9.775–9.786 m/s². Saved control showed neither motion device,
-      while saved ALS and color temperature worked. Lid angle, devmotion6 and controlled
-      tilt/rotation remain open.'
+    kernel: 0bb278a539f2
+    note: 'Promoted 0bb278a539f2 (#4441): all 5 AOP IIO devices live and reading cleanly
+      on default install (als, als-temp, accel 9.804 m/s^2, devmotion6 50 Hz, gyro).
+      No las service announced by K114s AOP (no las node under aop in K114s ADT; linux#4110).'
     state: partial
   sep:
     aura: dev-13ecd872706b
