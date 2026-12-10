@@ -56,7 +56,12 @@ features:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12102302-a83e69cc.log
     kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    note: 'EDGE cut c12102302-a83e69cc. Guarded Combo36 d7506312 with Stage 2
+      0f369acd on firmware 26.6.2 passed GPU 3/3, internal and external displays,
+      Wi-Fi and one 22-second PMU RTC s2idle wake. USB peripheral data transfer
+      was unscored. Saved kernel 3ab95c81 and Stage 2 43d7431c restored, with
+      firmware 26.6.2 verified.
+      https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-combo36-guarded.log'
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -215,8 +220,12 @@ features:
     issue: https://github.com/aurora-silicon/linux/issues/5517
     kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
     note: 'EDGE 3ab95c81: the first request reaches Enabled, but a later one on the
-      same link stays Desired and type 0 re-authenticates every 1.5 s. Fixed by linux#5526
-      (30/30 Enabled on the trial); waits for a merge and EDGE'
+      same link stays Desired and type 0 re-authenticates every 1.5 s. Earlier
+      linux#5526 trial reached Enabled 30/30. At exact 2cf25a9793e1, the updated
+      module on EDGE 3ab95c81 and firmware 26.6.2 reached Enabled 13/13 and passed
+      7/7 sleep checks. Two deep sleeps with HDCP active returned without reset
+      and re-established encryption. Waits for merge and EDGE.
+      https://github.com/aurora-silicon/linux/pull/5526'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19

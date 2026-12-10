@@ -162,7 +162,11 @@ features:
     note: 'Released EDGE 84734bd09c79 (#4946+#4947+#5005): SEP transmitters ch5/ch7,
       eps 0x27/0x2b started, Content Protection property exposed on HDMI-A-1 + DP-1..2;
       HDMI-A-1 transitions to Desired on Type 0/DPMS/Type 1 (non-HDCP-2.2 Acer sink
-      returns -125; needs HDCP 2.2 sink for Enabled)'
+      returns -125; needs HDCP 2.2 sink for Enabled).
+      Separate linux#5526 module trial at 2cf25a9793e1: HDMI picture, GNOME and
+      two s2idle cycles passed with no warnings. HDCP stayed Desired in both
+      the trial and control on that HDMI sink.
+      https://github.com/aurora-silicon/linux/pull/5526'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19

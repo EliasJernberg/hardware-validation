@@ -1,0 +1,18 @@
+J616s MacBook Pro M4 Pro, 2026-12-11 AEDT
+Guarded Combo36 Stage 2 trial on firmware 26.6.2
+Linux source: d7506312b94b3ea05b8cc8f80050e477bb377263
+Trial kernel: 7.3.0-aurora-m2combo36
+Trial Stage 2 SHA-256: 0f369acd65b70648789e988af46f87a116e007e405e4d1b6c4edf1baaec5de75
+
+The trial booted. Apple G16S renderer passed three runs (23624, 23691, 23533).
+All three DCP endpoints bound, eDP was connected at 3456x2234, and DP-2 was
+connected at 2560x1440. Wi-Fi ping passed. A 22-second PMU RTC s2idle test
+added one success and zero failures. No AVCs, oopses, or DART faults occurred.
+
+There were four USB root hubs at baseline, on trial and after wake, and two
+after a clean saved reboot. Port 1 returned in device role on the saved boot.
+No external USB devices were present, so peripheral data transfer was unscored.
+
+Restored saved kernel 3ab95c81a636 and production Stage 2 43d7431c. Verified
+firmware 26.6.2. GRUB boot success was set, next entry empty, SELinux Enforcing,
+Speaker Guard active, failed units zero, and trial marker absent.
