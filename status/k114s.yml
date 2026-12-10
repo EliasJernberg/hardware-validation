@@ -160,15 +160,14 @@ features:
     note: EDGE cut c12100001-5c54ae5a
     state: working
   display-audio:
-    aura: 1.0.0b19
     by: MAC-K114S
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-saved-display-audio-eld.log
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Acer DP and tunneled MSI each expose an active DP ALSA card with jack present
-      and valid two-channel ELD. Native HDMI is disconnected. Prior silent PCM advanced
-      its hardware pointer; line-out capture remains unverified.
-    state: partial
+    date: '2026-12-10'
+    evidence: evidence/k114s/20261210-hdmi-audio-heard-0bb278a5.log
+    kernel: 0bb278a539f2
+    note: 'Native HDMI audio heard on the saved default 0bb278a5: tone + 45 s music
+      on card 8 (Apple HDMI, plughw:8,0) played clearly on the Samsung S90F (Ryan
+      12-10, via AirPods on the TV). DP/tunneled ELD + jack OK since 12-05.'
+    state: working
   egpu:
     aura: 1.0.0b19
     by: MAC-K114S

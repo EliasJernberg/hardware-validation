@@ -1,0 +1,2 @@
+RYAN: (14:35) HDMI AUDIO PASS: tone + 45 s music (ORCH5 aplay plughw:8,0, card 8 Apple HDMI) heard clearly on his AirPods via the S90F; -18 dB music at AirPods 100% = comfortable. hv: k114s hdmi-audio working.
+kernel: 7.3.0-0bb278a539f2-48450928195.1-aurora-edge (saved default after the 12-10 promote). Sink: Samsung S90F on the native HDMI port; Ryan listened via AirPods connected to the TV.
