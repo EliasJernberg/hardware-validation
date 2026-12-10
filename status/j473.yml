@@ -47,7 +47,14 @@ features:
     kernel: a83e69cc592b
     note: 'EDGE cut c12102302-a83e69cc. Separate Aura #788 exact Stage 2 one-shot c4fa6c0f with the
       installed kernel: desktop up, 0 failed units, GPU errors, DART faults or oops. Production Stage
-      2 checksum unchanged on return. https://github.com/aurora-silicon/aura/pull/788#issuecomment-7588943105'
+      2 checksum unchanged on return. https://github.com/aurora-silicon/aura/pull/788#issuecomment-7588943105
+      Combined one-shot Stage 2 trial bed2af97 with Aura #784 4371e6da0848 and
+      #785 e0fecbd9efd1, changed files matching both heads, on kernel 3ab95c81a636.
+      Boot and HDMI worked, GPU render passed 3/3 with no GPU errors, DART faults
+      or oopses. Geoclue timed out only on the trial. Production loader and saved
+      entry were restored byte-for-byte. The trial covered normal boot on T8112.
+      https://github.com/aurora-silicon/aura/pull/784#issuecomment-7588463208
+      https://github.com/aurora-silicon/aura/pull/785#issuecomment-7588463878'
     state: working
   cpu-info:
     aura: 1.0.0b19

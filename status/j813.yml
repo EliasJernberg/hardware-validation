@@ -120,7 +120,11 @@ features:
     note: 'G17G C0 Vulkan 1.4.363 (Borealis 4f45b40fcb) on /dev/dri/renderD128: 823/823
       supported dEQP cases PASS (color_write_enable, early_fragment, glsl.demote,
       sample_mask, alpha_to_coverage, dynamic_rendering local_read) + standalone R32_UINT
-      readback, 0 GPU faults.'
+      readback, 0 GPU faults.
+      Contributor row mesa#2347 exact 0febcd49fd4f on 7.3.0-aurora-j813-mlvnr+:
+      D32/S8 renderpass2 dedicated and suballocation each passed 129/129, and D32
+      and D16 each passed 45/45. Zero GPU faults or admission rejections.
+      https://github.com/aurora-silicon/mesa/pull/2347'
     state: working
   gpu-neural:
     aura: 1.0.0b18-100-g99488019

@@ -57,7 +57,11 @@ features:
     kernel: a83e69cc592b
     note: 'EDGE cut c12102302-a83e69cc. Separate Aura #788 exact Stage 2 one-shot c4fa6c0f with the
       installed kernel: desktop up, 0 failed units, GPU errors, DART faults or oops. Production Stage
-      2 checksum unchanged on return. https://github.com/aurora-silicon/aura/pull/788#issuecomment-7588943105'
+      2 checksum unchanged on return. https://github.com/aurora-silicon/aura/pull/788#issuecomment-7588943105
+      Installer #381 exact 884ab065e283 on Linux arm64: AuthorizationCheck passed
+      3/3 and with an extra inherited fd. Control using older drain logic aborted
+      3/3. Userland fixture, no reboot.
+      https://github.com/aurora-silicon/aurora-installer/pull/381#issuecomment-7590297354'
     state: working
   cam-privacy-led:
     by: RyanTheTide

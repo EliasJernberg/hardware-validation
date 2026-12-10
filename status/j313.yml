@@ -106,8 +106,11 @@ features:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
     kernel: f5f6446c
-    note: aurora DRM driver on G13G B1 (/dev/dri/card0, renderD128), Borealis Vulkan
-      1.4.363 (vkcube 10 frames OK) + OpenGL 4.6 (Mesa 26.3.0-40, glxgears OK)
+    note: 'aurora DRM driver on G13G B1 (/dev/dri/card0, renderD128), Borealis Vulkan
+      1.4.363 (vkcube 10 frames OK) + OpenGL 4.6 (Mesa 26.3.0-40, glxgears OK).
+      Contributor row mesa#2347 exact 0febcd49fd4f on 7.3.0-7-aurora: D32/S8
+      renderpass2 dedicated and suballocation each passed 129/129. Zero GPU faults
+      or admission rejections. https://github.com/aurora-silicon/mesa/pull/2347'
     state: working
   input:
     aura: 1.0.0b20

@@ -117,7 +117,12 @@ features:
       exposed 1x/2x/4x storage-image samples, 0/200 bad imageLoad iterations,
       and three multisample CTS runs each had 78 passes, zero failures and 174
       unsupported cases. Zero GPU faults or admission rejections.
-      https://github.com/aurora-silicon/mesa/pull/2352'
+      https://github.com/aurora-silicon/mesa/pull/2352
+      Contributor row mesa#2347 exact 0febcd49fd4f on 7.3.0-aurora-j873-ave+:
+      D32/S8 renderpass2 dedicated and suballocation each passed 129/129, versus a
+      device-lost abort on the baseline. D32 and D16 each passed 45/45, and dynamic
+      stencil passed 72/72. Zero GPU faults or admission rejections.
+      https://github.com/aurora-silicon/mesa/pull/2347'
     state: working
   hdcp:
     aura: 1.0.0b19-g4d795572
