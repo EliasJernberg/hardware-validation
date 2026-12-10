@@ -1,0 +1,21 @@
+J413 MacBook Air M2, 2026-12-11 AEDT
+Guarded Combo36 Stage 2 trial on firmware 27.2
+Linux source: d7506312b94b3ea05b8cc8f80050e477bb377263
+Trial kernel: 7.3.0-aurora-m2combo36
+Trial Stage 2 SHA-256: 51b9dc3f788e45261800f43452d144be18e466a45eec9b19179e2d1e6ea880f5
+
+The trial booted with three Apple G14G renderer passes (6481, 6622, 6474),
+2560x1664 internal display, two DCP endpoints bound, and working Wi-Fi and ping.
+One Apple PMU RTC wake completed in 22 seconds with one additional success and
+zero failures. The wake command used freeze and the kernel logged s2idle entry.
+The display and Wi-Fi were still connected on return. Boot kernel error and AVC
+counts matched the saved baseline at two each.
+
+Port 1 changed from host to device, and two USB root hubs disappeared. The
+changed role and root-hub inventory persisted after rebooting to the saved
+system. No external USB devices were present during these observations.
+USB data functionality was unscored, and the cause of the role change is open.
+
+Saved kernel a83e69cc592b and production Stage 2 8359eee5 were restored. GRUB
+reported boot success and an empty next entry. SELinux was Enforcing, no units
+had failed, and the trial entry and marker were absent.
