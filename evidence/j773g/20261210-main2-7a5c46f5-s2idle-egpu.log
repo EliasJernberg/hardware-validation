@@ -1,0 +1,60 @@
+# J773g (M4 mini) linux@main 7a5c46f5b58b (7.3.0-j773g-main2, full main+ config, nvidia-open 620.85.02), 2026-12-10
+# s2idle x3 + deep x1 with RTX 5070 TB5 eGPU (Back Middle 401ac0000) and TB5 dock (Back Right 419ac0000) attached
+# dock 'dpin0: DP tunnel setup failed: -95' = dock display needs linux#3273 (not on main); pre-existing, not a sleep error
+
+== boot-check.txt
+Linux alarm 7.3.0-j773g-main2 #2 SMP PREEMPT_DYNAMIC Thu Dec 10 01:57:17 EST 2026 aarch64 GNU/Linux
+nvidia_drm            163840  28
+aurora               4833280  10
+nvidia-smi (as dj): GPU 0: NVIDIA GeForce RTX 5070 (UUID: GPU-d1d49b39-dd22-947f-1df2-d3feaa6b3c10)
+greeter_kwin_errs: 0
+wait_egpu: wait-egpu-ready: eGPU ready after 3 s;
+failed_units: 0
+
+== check-1.txt
+CHK tk=40.090s/1 entry=0 exit=1 bo= cop= ws= wr= floor_line=0 aer=0 edac=0 dart=0 atc=0 dwc3=0 xhci=0 pcie=0 tb=0 warn=0 m3port=0 nvflip=0 rtkit=8 other=0 dock=1 enum=0
+  D thunderbolt-apple-acio 419ac0000.cio: dpin0: DP tunnel setup failed: -95
+  > PM: suspend entry (s2idle)
+  > Timekeeping suspended for 40.090 seconds
+  > PM: suspend exit
+
+== gpu-1.txt
+egpu=0002:03:00.0 link=16.0 GT/s PCIe x4 cfg=[ 0002:01:00.0=57868086 0002:02:00.0=57868086 0002:03:00.0=2f0410de ] smi=[GPU 0: NVIDIA GeForce RTX 5070 (UUID: GPU-d1d49b39-dd22-947f-1df2-d3feaa6b3c10)] bad_lines=0 usb=14 nvdrm_flip_warn=0 partner_port_restarts=0
+GPU_OK
+
+== check-2.txt
+CHK tk=39.534s/1 entry=0 exit=1 bo= cop= ws= wr= floor_line=0 aer=0 edac=0 dart=0 atc=0 dwc3=0 xhci=0 pcie=0 tb=0 warn=0 m3port=0 nvflip=0 rtkit=8 other=0 dock=1 enum=0
+  D thunderbolt-apple-acio 419ac0000.cio: dpin0: DP tunnel setup failed: -95
+  > PM: suspend entry (s2idle)
+  > Timekeeping suspended for 39.534 seconds
+  > PM: suspend exit
+
+== gpu-2.txt
+egpu=0002:03:00.0 link=16.0 GT/s PCIe x4 cfg=[ 0002:01:00.0=57868086 0002:02:00.0=57868086 0002:03:00.0=2f0410de ] smi=[GPU 0: NVIDIA GeForce RTX 5070 (UUID: GPU-d1d49b39-dd22-947f-1df2-d3feaa6b3c10)] bad_lines=0 usb=14 nvdrm_flip_warn=0 partner_port_restarts=0
+GPU_OK
+
+== check-3.txt
+CHK tk=40.017s/1 entry=0 exit=1 bo= cop= ws= wr= floor_line=0 aer=0 edac=0 dart=0 atc=0 dwc3=0 xhci=0 pcie=0 tb=0 warn=0 m3port=0 nvflip=0 rtkit=8 other=0 dock=1 enum=0
+  D thunderbolt-apple-acio 419ac0000.cio: dpin0: DP tunnel setup failed: -95
+  > PM: suspend entry (s2idle)
+  > Timekeeping suspended for 40.017 seconds
+  > PM: suspend exit
+
+== gpu-3.txt
+egpu=0002:03:00.0 link=16.0 GT/s PCIe x4 cfg=[ 0002:01:00.0=57868086 0002:02:00.0=57868086 0002:03:00.0=2f0410de ] smi=[GPU 0: NVIDIA GeForce RTX 5070 (UUID: GPU-d1d49b39-dd22-947f-1df2-d3feaa6b3c10)] bad_lines=0 usb=14 nvdrm_flip_warn=0 partner_port_restarts=0
+GPU_OK
+
+== check-4.txt
+CHK tk=38.992s/1 entry=1 exit=1 bo=0->1; cop=11 ws=NUB.SPMI0.SW3; wr=MBSE0x10650,MBSW0000000000000000 floor_line=0 aer=0 edac=0 dart=0 atc=0 dwc3=0 xhci=0 pcie=0 tb=0 warn=0 m3port=0 nvflip=0 rtkit=11 other=1 dock=1 enum=0
+  D thunderbolt-apple-acio 419ac0000.cio: dpin0: DP tunnel setup failed: -95
+  ~ apple-pmgr-pwrstate 380700000.power-management:power-controller@250: GFX target=0xf written=0xf00200f actual=0xf0023ff error=0
+  > PM: suspend entry (deep)
+  > Timekeeping suspended for 38.992 seconds
+  > PM: suspend exit
+
+== gpu-4.txt
+egpu=0002:03:00.0 link=16.0 GT/s PCIe x4 cfg=[ 0002:01:00.0=57868086 0002:02:00.0=57868086 0002:03:00.0=2f0410de ] smi=[GPU 0: NVIDIA GeForce RTX 5070 (UUID: GPU-d1d49b39-dd22-947f-1df2-d3feaa6b3c10)] bad_lines=0 usb=14 nvdrm_flip_warn=0 partner_port_restarts=0
+GPU_OK
+
+== status
+COMPLETE
