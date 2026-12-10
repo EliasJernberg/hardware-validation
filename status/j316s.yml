@@ -55,7 +55,9 @@ features:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261210-edge-c12102302-a83e69cc.log
     kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    note: 'EDGE cut c12102302-a83e69cc. Separate Aura #788 exact Stage 2 one-shot c4fa6c0f with the
+      installed kernel: desktop up, 0 failed units, GPU errors, DART faults or oops. Production Stage
+      2 checksum unchanged on return. https://github.com/aurora-silicon/aura/pull/788#issuecomment-7588943105'
     state: working
   cam-privacy-led:
     by: RyanTheTide
