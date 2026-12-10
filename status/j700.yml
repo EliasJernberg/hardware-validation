@@ -396,8 +396,11 @@ features:
     date: '2026-12-07'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-hw-validate-night.log
     kernel: f5f6446c0265
-    note: port0 USB-C Left-back active PD source/host with partner; port1 USB-C Left-front
-      bound
+    note: 'port0 USB-C Left-back active PD source/host with partner; port1 USB-C Left-front
+      bound. Lab rig 2026-12-10, not a product fault: the Left-back cable to m3 (the Neo''s
+      VDM reset route) makes no CC contact since 19:49Z on 12-09. Both ends are healthy
+      toggling DRPs (TypeC state alternating 66/67), PlugPresent 0 on both; the cable needs
+      reseating.'
     state: working
   video:
     aura: dev-13ecd872706b

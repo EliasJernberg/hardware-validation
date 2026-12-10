@@ -511,8 +511,12 @@ features:
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-main-board-upgrades.log
     kernel: 25b0cbf66e10
-    note: port0 (1-06 MagSafe) and port2 (1-0c) PD sink, port1 (1-0a) PD source (online=1,
-      usb_type=C [PD]), port3 (2-08) 3.0A Type-C active
+    note: 'port0 (1-06 MagSafe) and port2 (1-0c) PD sink, port1 (1-0a) PD source (online=1,
+      usb_type=C [PD]), port3 (2-08) 3.0A Type-C active. Lab rig 2026-12-10, not a product
+      fault: the cable from m3 USB-C Left Front (1-0a) to the Neo (its VDM reset route)
+      makes no CC contact since 19:49Z on 12-09. Both ends are healthy toggling DRPs (TypeC
+      state 0x69 alternating 66/67), PlugPresent 0 on both, unchanged after unparking the
+      port and a Gaid controller restart; the cable needs reseating.'
     state: working
   usb4-pcie:
     aura: aura:main 1.0.0b19-40-g2cf23900
