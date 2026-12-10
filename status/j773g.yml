@@ -157,7 +157,11 @@ features:
       incl. aliased 6/6, ray_query 84/84, ssbo 303/303, sync/sync2 127/127, statistics_query 18775/18775,
       0 faults). Separate Mesa #2341 ce21ad97 forced-spill CTS on J773g, kernel 7.3.0-j773g-main3:
       five #2338 cases failed 5/15 on head versus 7/15 on f805dfd3. Two sampled compute cases went
-      from pass to fail. Both arms had 0 GPU faults or recoveries. https://github.com/aurora-silicon/mesa/pull/2341#issuecomment-7587837109'
+      from pass to fail. Both arms had 0 GPU faults or recoveries. https://github.com/aurora-silicon/mesa/pull/2341#issuecomment-7587837109
+      Follow-up diagnostic libraries on the same J773g boot: full async serialization plus a control-flow
+      drain passed 100/100 case runs. A control-flow drain alone still failed 18/20 and 19/20 in the
+      per-class run, while retiring outstanding operations before a local store gave 0/20 failures
+      in both cases. https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7587916341 https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7588108687'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19-g06c581d1
