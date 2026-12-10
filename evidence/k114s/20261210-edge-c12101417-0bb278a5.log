@@ -1,9 +1,9 @@
-EDGE cut c12101417-0bb278a5 on k114s (trial boot): PASS PROMOTED 7.3.0-0bb278a539f2-48450928195.1-aurora-edge + 20261210-main-10f2289c sep=SEP_OK s2idle=S2IDLE_OK CAMERA-GATE PASS dev=/dev/video0 frames=20 dt_ci=yes/proc/device-tree/soc/isp@580000000/apple,camera-indicator MIC-GATE PASS pcm=hw:0,0 id=hpai dt_mi=yes/proc/device-tree/soc@200000000/aop@290c00000/audio/apple,hpai-indicator /proc/device-tree/soc@200000000/aop@290c00000/audio/apple,lpai-indicator  | uname=7.3.0-0bb278a539f2-48450928195.1-aurora-edge btrfs_nonzero_stats=0 btrfs_kerr=0 boot_ctxr=afe08ceca61eb45d boot_bin=afe08ceca61eb45d | CONN card1-DP-2 status=connected enabled=enabled modes=34 top=[1920x1080 1920x1080 1920x1080 ] uhd=[];CONN card1-eDP-1 status=connected enabled=enabled modes=26 top=[3024x1986 5040x3312 5040x3312 ] uhd=[];CONN card1-HDMI-A-1 status=connected enabled=enabled modes=65 top=[3840x2160 4096x2160 4096x2160 ] uhd=[3840x2160 3840x2160 3840x2160 3840x2160 3840x2160 ];
+EDGE cut c12101417-0bb278a5 on k114s (saved boot): PASS PROMOTED 7.3.0-0bb278a539f2-48450928195.1-aurora-edge + 20261210-main-10f2289c sep=SEP_OK s2idle=S2IDLE_OK CAMERA-GATE PASS dev=/dev/video0 frames=20 dt_ci=yes/proc/device-tree/soc/isp@580000000/apple,camera-indicator MIC-GATE PASS pcm=hw:0,0 id=hpai dt_mi=yes/proc/device-tree/soc@200000000/aop@290c00000/audio/apple,hpai-indicator /proc/device-tree/soc@200000000/aop@290c00000/audio/apple,lpai-indicator  | uname=7.3.0-0bb278a539f2-48450928195.1-aurora-edge btrfs_nonzero_stats=0 btrfs_kerr=0 boot_ctxr=afe08ceca61eb45d boot_bin=afe08ceca61eb45d | CONN card1-DP-2 status=connected enabled=enabled modes=34 top=[1920x1080 1920x1080 1920x1080 ] uhd=[];CONN card1-eDP-1 status=connected enabled=enabled modes=26 top=[3024x1986 5040x3312 5040x3312 ] uhd=[];CONN card1-HDMI-A-1 status=connected enabled=enabled modes=65 top=[3840x2160 4096x2160 4096x2160 ] uhd=[3840x2160 3840x2160 3840x2160 3840x2160 3840x2160 ];
 kernel 7.3.0-0bb278a539f2-48450928195.1-aurora-edge linux 0bb278a539f2997d8b186062d51e83600c5e8b0a
 aura aura.bin 6b583f52c8c1c19a (#dev-10f2289c6eb7)
 uname: kernel=7.3.0-0bb278a539f2-48450928195.1-aurora-edge
 FEAT stage2=dev-10f2289c6eb7
-FEAT trial=m1n1/edgetry.bin
+FEAT trial=none
 FEAT mesa=package mesa-vulkan-drivers is not installed
 FEAT enforce=Enforcing
 FEAT failed_units=[]
