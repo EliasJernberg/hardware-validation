@@ -1,0 +1,67 @@
+# J700 (MacBook Neo / T8140 / G17P) live hardware-validation refresh on kernel-aurora 7.3.0-58
+Date: 2026-12-10T06:00:34Z
+Kernel: Linux aurora 7.3.0-58.fc44.aurora.aarch64 #1 SMP PREEMPT_DYNAMIC Wed Dec  9 15:08:51 UTC 2026 aarch64 GNU/Linux
+Boot ID: be5b532f-0426-4666-8472-bdb14d9ade3e (one-shot boot; clean reboot to/from default 7.3.0+)
+Mesa: mesa-aurora-vulkan-drivers-26.3.0-45.fc44.aurora.aarch64 (git-07d1abe6e6), mesa-aurora-dri-drivers-26.3.0-45, mesa-aurora-libOpenCL-26.3.0-45
+SELinux: Enforcing
+Failed units: 0
+Watchdog: Apple SoC Watchdog (/dev/watchdog0), RuntimeWatchdogUSec=1min
+
+[display]
+card2-eDP-1: status=connected enabled=enabled modes=2408x1506
+crtc[41]: crtc-0 enable=1 active=1 mode: "2408x1506": 60 240000 2408 2416 2468 2476 1506 1566 1574 1616 0x48 0x5
+card2-DP-1: status=disconnected
+dmesg "Detected display with notch": 0
+
+[gpu / gpu-rt-mesh]
+modules: aurora, appledrm; /dev/dri/{card1,card2,renderD128}
+deqp-vk dEQP-VK.api.smoke.*: Passed 8/8 (100.0%), Failed 0/8
+gpubench-rt-vk rt.rays (medium, 262144 rays, 10 meshes, 256 instances): 490.0 Mray/s (621.1 Mray/s gpu), 0 GPU faults
+
+[cpu-info / cpufreq / cpuidle / sme / perf-pmu]
+online_cpus: 0-5
+policy0 (P-cluster cpus 0,5): 744000..4044000 kHz, gov=schedutil, 1-core load -> 3864000 kHz
+policy1 (E-cluster cpus 1..4): 816000..2424000 kHz, gov=schedutil, 1-core load -> 2424000 kHz
+cpuidle: driver=apple_idle gov=menu; deep idle active across all 6 CPUs (cpu0..cpu5)
+SME: kernel dmesg "SME: default vector length 64 bytes per vector"; /proc/cpuinfo features include sme, sme2
+perf-pmu: perf stat -e cycles,instructions counted on both P (cpu0: 131,169 cycles / 133,087 insns) and E (cpu4: 461,106 cycles / 407,047 insns)
+
+[battery / smc / sensors-aop]
+macsmc-battery: status=Full capacity=100% cycle_count=38; charge_control_end_threshold 100 -> 80 (read back 80) -> restored 100
+hwmon: apple_pmp (6 temps, temp1=60.0 C), macsmc_hwmon (92 temps, temp1=56.7 C), macsmc_battery (31.5 C)
+iio:device0: aop-sensors-als lux=0.550399
+
+[nvme / crypto-aes]
+nvme0n1: APPLE SSD AP0256Z (LUKS dm-crypt root mounted); 64 MiB fsync write+read sha256 MATCH
+/proc/crypto apple_aes: ctr-aes-apple-sio, cbc-aes-apple-sio, ecb-aes-apple-sio all selftest=passed
+
+[input / usb / usb-pd]
+libinput: Apple SMC power/lid events, Apple MTP multi-touch, Apple MTP keyboard, MacBook Neo J700 Headphone Jack
+lsusb: Bus 001 Device 002 VIA Labs 2109:2122 USB2.0 Hub, Bus 001/002 root hubs
+typec: port0 power=source [sink] data=host [device] partner=1; port1 power=[source] sink data=[host] device partner=1 (VDM route via m3 partner 0x73213102 active, rc 0)
+
+[wifi / bluetooth]
+wld0 (mt7932-fullmac): connected ("Welcome 89"), IPv4 10.0.0.252/24
+bluetooth: Powered=yes, 13 devices discovered in 5s scan, 0 HCI errors
+
+[sep / nfc / ane]
+apple_sep 282600000.sep: profile=T8140/J700, ready in 1453 ms, 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), keystore=open, trusted=ready, hwrng=registered, /dev/hwrng 64 B read OK (pnon=absent on 26.6.2 stub)
+apple-stockholm 2-09: NCI 1.0 controller, manufacturer 0x04, firmware 37010160
+ane_t6021 400000000.ane: H17 ANE accel node /dev/accel/accel0 ready (ABI 3)
+
+[speakers / mics / camera / media]
+speakerguardd-v2.service: active (running) after aurora-speaker-upgrade
+mics: AppleJ700Mic hpai (card 0,0) 1s capture PASS (48000 samples, RMS -70.8 dBFS, WAV deleted)
+camera: apple-isp /dev/video0 v4l2-ctl --stream-mmap=3 --stream-count=10 PASS (raw to /dev/null, 0 ISP/DART faults)
+video-enc: apple-ave /dev/video15 ffmpeg h264_v4l2m2m (21841 B) + hevc_v4l2m2m (21964 B) 640x360 nv12 30f PASS
+jpeg: apple-jpeg /dev/video13 gst-launch-1.0 v4l2jpegenc 15f 640x360 NV12 PASS (267677 B)
+scaler: apple-scaler /dev/video12 gst-launch-1.0 v4l2convert 30f 640x360->320x180 NV12 PASS
+prores/avd: /dev/video10 (apple-prores), /dev/video11 (apple-prores-decode), /dev/video19 (avd) bound
+
+[s2idle]
+rtcwake -d rtc0 -m freeze -s 5: PASS (same_boot=YES, PM: suspend entry (s2idle) -> PM: suspend exit, 0 oops/faults)
+
+[skipped on this boot (person / external hardware / out-of-scope)]
+cam-privacy-led (needs eyes on panel + linux#5295 draft), hdcp (no HDCP 2.2 sink in lab), headphones (ears),
+ext-display / display-audio (external MSI monitor), touchid-internal / touchid-lid-disable (finger/lid),
+wifi-6ghz (6 GHz AP), wake-on-lan (deep sleep magic packet), secure-boot (boot chain), stub-272 (owner macOS update).
