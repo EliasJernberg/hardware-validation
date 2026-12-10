@@ -286,8 +286,10 @@ features:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-hw-validate-night.log
     kernel: f5f6446c0265
-    note: 'APPLE SSD AP1024R: 256 MiB fsync write 1663 MB/s, cold read 1421 MB/s,
-      sha MATCH; fstrim 44.3 GiB'
+    note: 'APPLE SSD AP1024R: 256 MiB fsync write 1663 MB/s, cold read 1421 MB/s, sha MATCH; fstrim
+      44.3 GiB. Separate Linux #2493 Btrfs read comparison on c1cdc02a with the readahead change carried
+      by 7588faf8: interleaved boots, QD1 O_DIRECT 1 MiB throughput up 19%, cold buffered reads near
+      baseline and zero Btrfs errors. QD32 was too variable to exclude a small change. https://github.com/aurora-silicon/linux/pull/2493#issuecomment-7588613286'
     state: working
   nvram:
     aura: 1.0.0b19
