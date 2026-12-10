@@ -1,0 +1,119 @@
+# J616s EDGE 3ab95c81 (default), MSI DP-2: stock findings, then the fixes. From traces/display/20261211-j616s-hdcp-5517
+## deep with HDCP on, stock: Mac reset 2/2
+## fixes #5526 + #5527 soak
+== SOAK
+   0.958 s DP-2: Enabled
+   0.907 s DP-2: Enabled
+   0.957 s DP-2: Enabled
+   0.907 s DP-2: Enabled
+   0.908 s DP-2: Enabled
+   0.907 s DP-2: Enabled
+== hold
+   0.957 s DP-2: Enabled
+== switch while on
+   0.957 s DP-2: Enabled
+   0.958 s DP-2: Enabled
+   0.957 s DP-2: Enabled
+== freeze
+s2idle [deep]
+   1.208 s DP-2: Enabled
+   0.907 s DP-2: Enabled
+   0.957 s DP-2: Enabled
+   0.957 s DP-2: Enabled
+   0.907 s DP-2: Enabled
+   0.909 s DP-2: Enabled
+== hold
+   0.957 s DP-2: Enabled
+== switch while on
+   0.910 s DP-2: Enabled
+   0.958 s DP-2: Enabled
+   0.957 s DP-2: Enabled
+== mem
+s2idle [deep]
+   0.005 s DP-2: Enabled
+   0.907 s DP-2: Enabled
+   0.957 s DP-2: Enabled
+   0.958 s DP-2: Enabled
+   0.907 s DP-2: Enabled
+   0.958 s DP-2: Enabled
+== hold
+   0.957 s DP-2: Enabled
+== switch while on
+   0.908 s DP-2: Enabled
+   0.957 s DP-2: Enabled
+   0.957 s DP-2: Enabled
+== freeze
+s2idle [deep]
+   1.264 s DP-2: Enabled
+[   88.320028] mbp unknown: MARK SOAK
+[   94.392035] sn201202x 1-0a: DP partner raised IRQ_HPD
+[   94.648129] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[   96.360034] sn201202x 1-0a: DP partner raised IRQ_HPD
+[   96.616219] apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
+[  102.296098] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  102.552274] apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
+[  105.264200] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  105.520218] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  110.208044] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  110.456035] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  112.128385] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  112.384210] apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
+[  117.401210] mbp unknown: MARK hold
+[  118.064035] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  118.320210] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  126.375028] mbp unknown: MARK switch while on
+[  127.032029] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  127.289088] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  130.000621] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  130.256203] apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
+[  134.968034] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  135.224257] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  143.349022] mbp unknown: MARK freeze
+[  159.978044] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  160.232093] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  161.952024] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  162.200026] apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
+[  163.882016] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  164.136139] apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
+[  168.864044] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  169.122724] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  169.832228] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  170.088569] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  172.760026] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  173.017572] apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
+[  178.038037] mbp unknown: MARK hold
+[  178.696032] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  178.952148] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  187.017038] mbp unknown: MARK switch while on
+[  187.672029] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  187.928212] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  190.592111] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  190.848199] apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
+[  195.560029] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  195.817546] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  203.929023] mbp unknown: MARK mem
+[  208.161030] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  208.416124] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  220.480026] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  220.736146] apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
+[  223.416035] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  223.672220] apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
+[  229.392232] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  229.649398] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  233.368308] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  233.616036] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  236.304030] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  236.560261] apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
+[  236.617154] mbp unknown: MARK hold
+[  237.272434] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  237.528188] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  245.596034] mbp unknown: MARK switch while on
+[  246.240036] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  246.496089] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  249.168036] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  249.424187] apple-dcp 602e00000.dcp: HDCP: encrypted, type 1
+[  254.136026] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  254.392139] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
+[  262.521025] mbp unknown: MARK freeze
+[  279.104095] sn201202x 1-0a: DP partner raised IRQ_HPD
+[  279.360161] apple-dcp 602e00000.dcp: HDCP: encrypted, type 0
