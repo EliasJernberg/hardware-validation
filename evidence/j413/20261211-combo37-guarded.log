@@ -1,0 +1,19 @@
+J413 MacBook Air M2, 2026-12-11 AEDT
+Guarded Combo37 Stage 2 trial on firmware 27.2
+Linux source: 057e997c420009e103cc927a8ff5c430572a8e3a
+Trial Stage 2 SHA-256: 3783c1042894a40eb4e20758b6bc629fa3c5ee12560c7040296031e28966dcd1
+
+The trial booted. Apple G14G rendered three smoke runs (6191, 6403, 6342).
+Both DCP endpoints bound, eDP was active at 2560x1664, and Wi-Fi ping passed.
+The Apple PMU RTC s2idle wake took 22 seconds and added one success and zero
+failures. Boot identity and display connection persisted across the wake.
+Kernel error and AVC counts were two each on both baseline and trial, with
+zero oopses or DART faults.
+
+The baseline had two USB root hubs and the trial and saved reboot had zero.
+Port roles differed between observations. No non-root peripherals were
+present, so USB peripheral data transfer was unscored.
+
+Restored saved kernel a83e69cc592b and production Stage 2 8359eee5. Verified
+GRUB boot success, empty next entry, SELinux Enforcing, zero failed units,
+active Speaker Guard and absence of a trial marker.

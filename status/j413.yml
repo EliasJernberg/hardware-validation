@@ -62,7 +62,11 @@ features:
       passed GPU 3/3, internal display, Wi-Fi and one 22-second PMU RTC s2idle
       wake. Port 1 role and USB root-hub changes persisted after saved reboot;
       USB functionality was unscored. Saved boot and Stage 2 restored.
-      https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-combo36-guarded.log'
+      https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-combo36-guarded.log
+      Guarded Combo37 057e997c with Stage 2 3783c104 and firmware 27.2 passed
+      GPU 3/3, display, Wi-Fi and one 22-second PMU RTC s2idle wake. USB transfer
+      was unscored and saved boot and Stage 2 were restored.
+      https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-combo37-guarded.log'
     state: working
   cam-privacy-led:
     aura: 5bea9d15

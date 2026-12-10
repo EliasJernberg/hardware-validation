@@ -124,7 +124,12 @@ features:
       Contributor row mesa#2347 exact 0febcd49fd4f on 7.3.0-aurora-j813-mlvnr+:
       D32/S8 renderpass2 dedicated and suballocation each passed 129/129, and D32
       and D16 each passed 45/45. Zero GPU faults or admission rejections.
-      https://github.com/aurora-silicon/mesa/pull/2347'
+      https://github.com/aurora-silicon/mesa/pull/2347
+      Mesa #2358 at exact c2b23060882c on 7.3.0-aurora-j813-mlvnr+: five
+      render-pass coherence cases passed, including 3,200 stress-loop renders
+      with zero mismatches. Vulkan CTS had 1,910 passes and 93 unsupported
+      cases, with zero failures or GPU faults.
+      https://github.com/aurora-silicon/mesa/pull/2358'
     state: working
   gpu-neural:
     aura: 1.0.0b18-100-g99488019
