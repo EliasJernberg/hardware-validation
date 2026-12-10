@@ -32,8 +32,11 @@ features:
     date: '2026-12-08'
     evidence: https://browser.geekbench.com/v6/cpu/19569688
     kernel: f5f6446c0265
-    note: Geekbench 6.7.1 CPU PASS on saved EDGE f5f6446c0265 on AC (82%, rc 0); full
-      log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-night-r2.log
+    note: 'Geekbench 6.7.1 CPU PASS on saved EDGE f5f6446c0265 on AC (82%, rc 0); full log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-night-r2.log.
+      Separate Linux #4063 contributor scheduler A/B at source f6064765 on J700 (base d5f79185, trial
+      9b687c4d carrying #5240): rotation attempts fell 73–82%, int10 throughput fell 0.15%, and short
+      and long 10-thread finish-time spread rose 4.45% and 15.73%. Both arms recorded zero scheduler
+      warnings. https://github.com/aurora-silicon/linux/pull/4063#issuecomment-7576136717'
     state: working
   bench-gpu:
     aura: 1.0.0b19

@@ -1,0 +1,13 @@
+# Status for j716s. Edit with tools/hv set; history: git log -p status/j716s.yml
+features:
+  wifi:
+    by: jvdp11
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/linux/pull/5515
+    issue: https://github.com/aurora-silicon/linux/issues/5506
+    kernel: 7.3.0-1-57-ARCH
+    note: Contributor test with driver module from fea90747b4b7, N1 firmware 92.4.10
+      and iwd 3.12. WPA2-Enterprise connected on boot, on rejoin and after a 30 s
+      s2idle, with 0% ping loss. Personal-network switching passed. Exact full-kernel
+      build, rekey and roaming are untested.
+    state: partial
