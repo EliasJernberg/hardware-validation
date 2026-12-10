@@ -1,6 +1,7 @@
 # J274 (Mac mini M1, T8103) Wi-Fi + Bluetooth hardware validation
 # Date: 2026-12-10
 # Kernel: Linux 7.3.0-j274-sleep+ #7 SMP PREEMPT_DYNAMIC aarch64 GNU/Linux
+# Kernel commit: 5e681293b7fb2f6cba4aa43f10aa701f715330b9 (aurora-silicon/linux main)
 # Aura: 1.0.0b20
 # Stub: 27.2 (26B123)
 # Note: MAC addresses, BSSIDs, and SSIDs redacted.

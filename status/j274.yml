@@ -15,7 +15,7 @@ features:
     by: sithglan
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261210-wifi-bluetooth.log
-    kernel: 7.3.0-j274-sleep+
+    kernel: 5e681293b7fb
     note: hci_bcm4377 (01:00.1, BCM4378, hci0) powered (SSP, BR/EDR, LE, secure-conn,
       ll-privacy); 6 s btmgmt find discovered 15 devices with 0 HCI errors.
     state: working
@@ -216,7 +216,7 @@ features:
     by: sithglan
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261210-wifi-bluetooth.log
-    kernel: 7.3.0-j274-sleep+
+    kernel: 5e681293b7fb
     note: 'brcmfmac (01:00.0, BCM4378/3, fw 18.20.383.15.7.8.150 FWID 01-b37727a5,
       TxCap + platform calibration blobs loaded, wld0): active scan discovered 20
       BSSes (9 on 2.4 GHz, 11 on 5 GHz) with 0 driver errors; AP association not exercised
