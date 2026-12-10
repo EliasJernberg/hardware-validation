@@ -1,0 +1,22 @@
+seat0: c1 gdm-greeter wayland
+== temp GDM autologin
+user wayland
+== 2026-12-10T17:32:39+11:00 k114s 7.3.0-0bb278a539f2-48450928195.1-aurora-edge speakerguardd-v2-1.0.0~alpha.2-0.71.20261209gitee46424cfd15.sg377.fc44.aarch64 user=user card=0(AppleK114Mic)
+== PACKAGED (no overlay)
+[17:32:39] pkg lid open: card=0(AppleK114Mic) jack=values=on nodes=['sgv2.mic.k114', 'sgv2.mic.k114.in', 'sgv2.mic.raw.k114'] default=alsa_input.usb-DisplayLink_Plugable_UD-ULTC4K_[serial redacted]-02.iec958-stereo chain=2
+[17:32:43] pkg-open capture sgv2.mic.raw.k114: frames=190464 ch=2 peak=-63.5 dBFS rms=-75.4 dBFS chpeak=[-63.5,-63.6] nonzero=366403
+17:32:44 lid closed
+[17:32:51] pkg lid CLOSED (fake): card=0(AppleK114Mic) jack=values=off nodes=['sgv2.mic.raw.k114'] default=alsa_input.usb-DisplayLink_Plugable_UD-ULTC4K_[serial redacted]-02.iec958-stereo chain=1
+[17:32:55] pkg-closed capture sgv2.mic.raw.k114: frames=190464 ch=2 peak=-62.8 dBFS rms=-75.0 dBFS chpeak=[-62.8,-63.2] nonzero=366414
+17:33:00 lid open
+[17:33:07] pkg lid open again: card=0(AppleK114Mic) jack=values=on nodes=['sgv2.mic.k114', 'sgv2.mic.k114.in', 'sgv2.mic.raw.k114'] default=alsa_input.usb-DisplayLink_Plugable_UD-ULTC4K_[serial redacted]-02.iec958-stereo chain=2
+[17:33:11] pkg-reopen capture sgv2.mic.raw.k114: frames=190464 ch=2 peak=-62.6 dBFS rms=-75.5 dBFS chpeak=[-62.6,-62.9] nonzero=366414
+custom.conf-restored
+seat0: gdm-greeter greeter
+7.3.0-0bb278a539f2-48450928195.1-aurora-edge
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-0bb278a539f2-48450928195.1-aurora-edge
+next_entry=
+Enforcing
+failed=0
+rpmV-clean
+desktop: shell=1 pageflip_fail=0
