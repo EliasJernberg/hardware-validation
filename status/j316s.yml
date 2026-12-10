@@ -52,16 +52,10 @@ features:
     kernel: 078b889fe0b2
     state: working
   boot:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: 'EDGE cut c12102302-a83e69cc. Separate Aura #788 exact Stage 2 one-shot c4fa6c0f with the
-      installed kernel: desktop up, 0 failed units, GPU errors, DART faults or oops. Production Stage
-      2 checksum unchanged on return. https://github.com/aurora-silicon/aura/pull/788#issuecomment-7588943105
-      Installer #381 exact 884ab065e283 on Linux arm64: AuthorizationCheck passed
-      3/3 and with an extra inherited fd. Control using older drain logic aborted
-      3/3. Userland fixture, no reboot.
-      https://github.com/aurora-silicon/aurora-installer/pull/381#issuecomment-7590297354'
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -152,11 +146,10 @@ features:
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-ext-display.log
     kernel: f5f6446c0265
-    note: 'MSI 2560x1440 @ 280 Hz, HDR correct (Ryan). Linux #5393 at
-      d9074c81eadd on 7.3.0-sharedrate brought up both 1080p60 dock displays
-      at HBR2 after about ten seconds of relinks, with zero DPTX FIFO errors,
-      SELinux denials or failed units. The baseline did not reproduce the bug
-      with this display pair. https://github.com/aurora-silicon/linux/pull/5393'
+    note: 'MSI 2560x1440 @ 280 Hz, HDR correct (Ryan). Linux #5393 at d9074c81eadd
+      on 7.3.0-sharedrate brought up both 1080p60 dock displays at HBR2 after about
+      ten seconds of relinks, with zero DPTX FIFO errors, SELinux denials or failed
+      units. The baseline did not reproduce the bug with this display pair. https://github.com/aurora-silicon/linux/pull/5393'
     state: working
   ext-display-max:
     by: RyanTheTide
@@ -164,10 +157,10 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   hdcp:
     aura: 1.0.0b19
@@ -296,10 +289,11 @@ features:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-hw-validate-night.log
     kernel: f5f6446c0265
-    note: 'APPLE SSD AP1024R: 256 MiB fsync write 1663 MB/s, cold read 1421 MB/s, sha MATCH; fstrim
-      44.3 GiB. Separate Linux #2493 Btrfs read comparison on c1cdc02a with the readahead change carried
-      by 7588faf8: interleaved boots, QD1 O_DIRECT 1 MiB throughput up 19%, cold buffered reads near
-      baseline and zero Btrfs errors. QD32 was too variable to exclude a small change. https://github.com/aurora-silicon/linux/pull/2493#issuecomment-7588613286'
+    note: 'APPLE SSD AP1024R: 256 MiB fsync write 1663 MB/s, cold read 1421 MB/s,
+      sha MATCH; fstrim 44.3 GiB. Separate Linux #2493 Btrfs read comparison on c1cdc02a
+      with the readahead change carried by 7588faf8: interleaved boots, QD1 O_DIRECT
+      1 MiB throughput up 19%, cold buffered reads near baseline and zero Btrfs errors.
+      QD32 was too variable to exclude a small change. https://github.com/aurora-silicon/linux/pull/2493#issuecomment-7588613286'
     state: working
   nvram:
     aura: 1.0.0b19
@@ -355,10 +349,10 @@ features:
       else on it is testable); test on another J316s'
     state: untested
   s2idle:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   scaler:
     aura: 1.0.0b19
@@ -516,8 +510,8 @@ features:
       1->3, fail=0'
     state: working
   wifi:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working

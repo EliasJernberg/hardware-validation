@@ -51,22 +51,10 @@ features:
       in 6 s scan, 0 HCI errors'
     state: working
   boot:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: 'EDGE cut c12102302-a83e69cc. Installer #381 exact 884ab065e283 on
-      Linux arm64: AuthorizationCheck passed 3/3 and with an extra inherited fd.
-      Control using older drain logic aborted 3/3. Userland fixture, no reboot.
-      https://github.com/aurora-silicon/aurora-installer/pull/381#issuecomment-7590297354
-      Guarded Combo36 d7506312 with Stage 2 51b9dc3f on firmware 27.2 booted and
-      passed GPU 3/3, internal display, Wi-Fi and one 22-second PMU RTC s2idle
-      wake. Port 1 role and USB root-hub changes persisted after saved reboot;
-      USB functionality was unscored. Saved boot and Stage 2 restored.
-      https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-combo36-guarded.log
-      Guarded Combo37 057e997c with Stage 2 3783c104 and firmware 27.2 passed
-      GPU 3/3, display, Wi-Fi and one 22-second PMU RTC s2idle wake. USB transfer
-      was unscored and saved boot and Stage 2 were restored.
-      https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-combo37-guarded.log'
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   cam-privacy-led:
     aura: 5bea9d15
@@ -144,10 +132,10 @@ features:
       no reset (after 400/400 on 5c54ae5a, linux#5215 closed)'
     state: working
   display:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -176,13 +164,10 @@ features:
       an eyes-on HDR row.'
     state: partial
   gpu:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: 'EDGE cut c12102302-a83e69cc. ALARM #628 exact 0ef11e049f54 native
-      packages from run 48561617916 on J413 G14G: Vulkan smoke 3/3, 64-bit SPIR-V
-      CTS 10/10 in plain mode and 10/10 with forced spill. Zero GPU faults.
-      https://github.com/aurora-silicon/alarm-aurora/pull/628#issuecomment-7591136148'
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   hdcp:
     aura: dev-13ecd872706b
@@ -287,10 +272,11 @@ features:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log
     kernel: f5f6446c0265
-    note: 'APPLE SSD AP0256Z: 256 MiB fsync write 1315 MB/s, cold read 1288 MB/s, sha MATCH; fstrim
-      50.1 GiB. Separate Linux #2493 Btrfs read comparison on c1cdc02a with the readahead change carried
-      by 7588faf8: interleaved boots, QD1 O_DIRECT 1 MiB throughput up 7%, cold buffered reads near
-      baseline and zero Btrfs errors. QD32 was effectively flat. https://github.com/aurora-silicon/linux/pull/2493#issuecomment-7588613286'
+    note: 'APPLE SSD AP0256Z: 256 MiB fsync write 1315 MB/s, cold read 1288 MB/s,
+      sha MATCH; fstrim 50.1 GiB. Separate Linux #2493 Btrfs read comparison on c1cdc02a
+      with the readahead change carried by 7588faf8: interleaved boots, QD1 O_DIRECT
+      1 MiB throughput up 7%, cold buffered reads near baseline and zero Btrfs errors.
+      QD32 was effectively flat. https://github.com/aurora-silicon/linux/pull/2493#issuecomment-7588613286'
     state: working
   nvram:
     aura: 1.0.0b19
@@ -341,10 +327,10 @@ features:
       Apple SoC Watchdog present
     state: working
   s2idle:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -400,11 +386,10 @@ features:
       two matched byte-for-byte across 74,188,800 bytes per revision. Saved Aurora,
       active v2, Enforcing and zero new kernel errors, denials or failed units. Prior
       protected playback receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log
-      Contributor silent greeter test for speakerguardd#382 at exact
-      aa5ccbd58bd95ce13b98ca857bf5f7196c18befa, Fedora 45 kernel a83e69cc592b:
-      four login/logout moves took under 1 s each, with graph and protection ready,
-      thermal state carried, zero trips and zero AVCs. Audible chime test pending.
-      https://github.com/aurora-silicon/speakerguardd/pull/382#issuecomment-7589880444'
+      Contributor silent greeter test for speakerguardd#382 at exact aa5ccbd58bd95ce13b98ca857bf5f7196c18befa,
+      Fedora 45 kernel a83e69cc592b: four login/logout moves took under 1 s each,
+      with graph and protection ready, thermal state carried, zero trips and zero
+      AVCs. Audible chime test pending. https://github.com/aurora-silicon/speakerguardd/pull/382#issuecomment-7589880444'
     state: working
   stub-272:
     aura: 1.0.0b19
@@ -500,8 +485,8 @@ features:
       RTC control clean; no reset'
     state: working
   wifi:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working

@@ -55,14 +55,10 @@ features:
       in 6 s scan, 0 HCI errors'
     state: working
   boot:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc. Guarded Combo36 d7506312 with Stage 2 0f369acd
-      on firmware 26.6.2 passed GPU 3/3, internal and external displays, Wi-Fi and
-      one 22-second PMU RTC s2idle wake. USB peripheral data transfer was unscored.
-      Saved kernel 3ab95c81 and Stage 2 43d7431c restored, with firmware 26.6.2 verified.
-      https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-combo36-guarded.log
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -160,10 +156,10 @@ features:
       crashes, flip or swap timeouts, oops or WARN. Saved default restored. https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7591051538'
     state: working
   display:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   display-audio:
     date: '2026-12-11'
@@ -196,14 +192,10 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: 'EDGE cut c12102302-a83e69cc. Linux #3704 at c460e5c2ec3d in one-shot batch
-      gxb1210c: compute passed 3/3, a 40 MB memory limit returned host OOM without
-      device loss and 90 MB and 200 MB passed. Vulkan started 5/5 after killing 20
-      clients mid-compute. Compute passed after s2idle and deep sleep, with no GPU
-      errors, kernel warnings or failed units. Saved boot restored. https://github.com/aurora-silicon/linux/pull/3704#issuecomment-7592045511'
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
@@ -414,10 +406,10 @@ features:
       120+vrr Hz all rc=0, 0 DCP crashes'
     state: working
   s2idle:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -617,10 +609,10 @@ features:
       on the same boot and association. Signed saved return verified.'
     state: working
   wifi:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

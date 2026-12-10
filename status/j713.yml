@@ -6,13 +6,11 @@ features:
     evidence: evidence/j713/20261210-m4-272-ane-computed-rule-696ced27.log
     kernel: 696ced27
     note: '27.2: computed H16 preload rule accepted (linux#5267, merged 0e606ae1);
-      add128 x1000 PASS.
-      Linux #5486 exact changed files at b814fc37cf3c in one-shot batch gxb1210c:
-      with the same temporary denoise network, saved EDGE failed from the second
-      reopen and the trial completed 21 network setups with zero failures across
-      12 short reopens and eight longer captures. Five ANE opens and one s2idle
-      passed. Saved kernel restored and the network removed.
-      https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7591405400'
+      add128 x1000 PASS. Linux #5486 exact changed files at b814fc37cf3c in one-shot
+      batch gxb1210c: with the same temporary denoise network, saved EDGE failed from
+      the second reopen and the trial completed 21 network setups with zero failures
+      across 12 short reopens and eight longer captures. Five ANE opens and one s2idle
+      passed. Saved kernel restored and the network removed. https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7591405400'
     state: working
   av1:
     aura: dev-13ecd872706b
@@ -59,10 +57,10 @@ features:
     note: controller powered, 8 s scan sees 27 devices
     state: working
   boot:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -82,21 +80,17 @@ features:
     kernel: 163e7e4ed47c
     note: 'Exact #5088 with the matched J713 DTB. V4L2 delivered 20/20 discarded buffers.
       DCP confirmed the camera indicator 258.144 ms before the first completed buffer.
-      Saved EDGE restored. Contributor row fedora-aurora#718 at exact
-      43d29da9f2fb19d867a8e6800cff2c9f07bdca98: Fedora 45 CI RPMs published
-      source-path=/dev/video0 for the Apple ISP and delivered 12/12 1080p NV12
-      buffers to a null sink. The authenticated stock packages were reinstalled
-      and the saved boot and denoise source were verified.
-      https://github.com/aurora-silicon/fedora-aurora/pull/718
-      Linux #5483 changed files at 991c0ebf51a8 in one-shot batch gxb1210c:
-      3040x2880 delivered 90 frames at 30 fps before and after s2idle, with
-      1080p30 working after each switch and zero camera or GPU errors.
-      https://github.com/aurora-silicon/linux/pull/5483#issuecomment-7591403925
-      Linux #5485 changed files at a561a6f500eb in the same batch: 1080p60
-      delivered 180 frames at 60 fps before and after s2idle, and the paired
-      1080p30 runs delivered 90 each. Toggling fps60 removed and restored the
-      60 fps intervals. Zero camera errors. Saved kernel restored for both rows.
-      https://github.com/aurora-silicon/linux/pull/5485#issuecomment-7591404664'
+      Saved EDGE restored. Contributor row fedora-aurora#718 at exact 43d29da9f2fb19d867a8e6800cff2c9f07bdca98:
+      Fedora 45 CI RPMs published source-path=/dev/video0 for the Apple ISP and delivered
+      12/12 1080p NV12 buffers to a null sink. The authenticated stock packages were
+      reinstalled and the saved boot and denoise source were verified. https://github.com/aurora-silicon/fedora-aurora/pull/718
+      Linux #5483 changed files at 991c0ebf51a8 in one-shot batch gxb1210c: 3040x2880
+      delivered 90 frames at 30 fps before and after s2idle, with 1080p30 working
+      after each switch and zero camera or GPU errors. https://github.com/aurora-silicon/linux/pull/5483#issuecomment-7591403925
+      Linux #5485 changed files at a561a6f500eb in the same batch: 1080p60 delivered
+      180 frames at 60 fps before and after s2idle, and the paired 1080p30 runs delivered
+      90 each. Toggling fps60 removed and restored the 60 fps intervals. Zero camera
+      errors. Saved kernel restored for both rows. https://github.com/aurora-silicon/linux/pull/5485#issuecomment-7591404664'
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
@@ -164,10 +158,10 @@ features:
       PASS (dt=17s, success 2->3, fail 0->0, 0 oops)'
     state: working
   display:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -198,26 +192,10 @@ features:
       GNOME + sway; fw-27 A007 no longer sent on Type-C'
     state: working
   gpu:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: 'EDGE cut c12102302-a83e69cc. Mesa #2350 exact eb79e3a4 on J713, kernel 3ab95c81: base set
-      FEW_PRIMITIVES on 110-draw renders; the head cleared it, and both kept it for small renders.
-      52,931 GL CTS cases had three timing-only Pass/CompatibilityWarning changes and zero GPU firmware
-      errors. https://github.com/aurora-silicon/mesa/pull/2350#issuecomment-7589378031. Mesa #2216
-      exact 5ff1add3 against 07dabcf3 on kernel 3ab95c81a636: 16,027 Vulkan CTS cases per arm, 9,843
-      pass and 6,184 unsupported in both arms, with no changed cases or GPU firmware crashes. https://github.com/aurora-silicon/mesa/pull/2216#issuecomment-7587557077
-      Mesa #2351 contributor J713 row for earlier head 592b9814204a on kernel
-      7.3.0-3ab95c81a636 against bc0019eb63c0: zero failures in 400 forced-spill
-      trials compared with 207 base failures. Among 14,522 sampled CTS cases per
-      arm, four forced-spill failures became passes and normal-mode outcomes were
-      identical. Zero GPU errors or recoveries. This row covers 592b9814204a.
-      https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7590191807
-      Rerun at exact replacement 76c5b5a89d5b on the same kernel and base: zero
-      failures in 400 forced-spill trials versus 203 base failures. Across 14,522
-      forced-spill CTS cases per arm, four failures became passes and the rest
-      matched. Zero GPU recoveries. The normal-mode sample covers the earlier head.
-      https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7591044753'
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
@@ -377,10 +355,10 @@ features:
       Apple SoC Watchdog active (60 s)
     state: working
   s2idle:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -424,12 +402,11 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
     kernel: 84734bd09c79
     note: 'Released EDGE 84734bd09c79: apple_pmp + macsmc_hwmon + macsmc_soc_die +
-      macsmc_battery hwmon active.
-      Linux #4857 shared thermal path regression test at 57936cb5a243 in one-shot
-      batch gxb1210c: all three thermal zones read normally, cooling states stayed
-      at zero and both CPU clusters retained their full ceiling around GPU load
-      and s2idle. The no-trip run covered the shared code on T8132. Saved kernel
-      restored. https://github.com/aurora-silicon/linux/pull/4857#issuecomment-7591406079'
+      macsmc_battery hwmon active. Linux #4857 shared thermal path regression test
+      at 57936cb5a243 in one-shot batch gxb1210c: all three thermal zones read normally,
+      cooling states stayed at zero and both CPU clusters retained their full ceiling
+      around GPU load and s2idle. The no-trip run covered the shared code on T8132.
+      Saved kernel restored. https://github.com/aurora-silicon/linux/pull/4857#issuecomment-7591406079'
     state: working
   sme:
     aura: 1.0.0b19
@@ -539,10 +516,10 @@ features:
       wifibt wakes; 3/3 pings 0% loss, Enforcing, 0 failed.'
     state: working
   wifi:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12102302-a83e69cc.log
-    kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261211-edge-c12110349-75cd762b.log
+    kernel: 75cd762b9107
+    note: EDGE cut c12110349-75cd762b
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
