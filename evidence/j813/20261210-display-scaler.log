@@ -1,0 +1,48 @@
+# J813 (MacBook Air 13-inch M5, T8142) — Display (XR24, linux#4715) & Scaler Evidence
+Date: 2026-12-10
+Kernel: 7.3.0-aurora-j813-xr24+ (aurora-silicon/linux main 312df2d12fd3, includes merged linux#4715)
+Aura Stage 1 / Stage 2: 1.0.0b18-100-g99488019
+Stub / System firmware: 27.2
+Boot: one-shot aura-try, 0 failed systemd units
+
+## Internal Display + Brightness (linux#4715 XR24 on fw 27.2)
+dmesg (apple-dcp 286e00000.dcp):
+  apple-dcp 286e00000.dcp: Detected display with notch of 64 pixel (hidden)
+  apple-dcp 286e00000.dcp: set_digital_out_mode(color:1 timing:2) "2560x1600": 60 277042 2560 2568 2600 2640 1600 1633 1705 1749 0x48 0x5
+  apple-dcp 286e00000.dcp: set_digital_out_mode() color mode depth:8 format:0 colorimetry:16 eotf:0 range:0 vrr:0
+  apple-dcp 286e00000.dcp: inheriting the bootloader's display mode (1 fixed timing(s))
+  apple-dcp 286e00000.dcp: set_digital_out_mode finished:2125
+  apple-dcp 286e00000.dcp: boot scanout retired by displayed swap 5
+  apple-dcp 286e00000.dcp: opaque X property 0x4f set
+  (0 DCP/IOMFB swap refusals or errors)
+
+modetest -M apple -p (Primary plane 35 on crtc 47 / eDP-1):
+  id=35 type=Primary crtc=47 fb=85 possible_crtcs=0x1
+  formats: AB4H AR30 XR24 AR24 XB24 AB24 NV12 NV16 NV24 P010 P210 P030 P230
+  IN_FORMATS:
+    XR24: APPLE_UNKNOWN_MODIFIER(0xc00000000000003) LINEAR(0x0)
+    XB24: APPLE_UNKNOWN_MODIFIER(0xc00000000000003) LINEAR(0x0)
+
+/sys/kernel/debug/dri/display-subsystem/state (active Sway Wayland compositor):
+  plane[35]: plane-0, crtc=crtc-0, fb=85 (allocated by sway.distrib)
+    format=XR24 little-endian (0x34325258), modifier=0x0, size=2560x1600, pitch=10240
+  crtc[47]: crtc-0, enable=1, active=1, mode="2560x1600": 60
+  connector[49]: eDP-1, crtc=crtc-0
+
+Backlight (/sys/class/backlight/apple-panel-bl):
+  max_brightness=500, live write/readback verified: 250 -> 200 -> 250.
+
+## Hardware Scaler / CSC (apple-scaler, MSR23)
+dmesg:
+  platform 305000000.scaler: Adding to iommu group 15
+  apple-scaler 305000000.scaler: MSR23: job path up: video16
+
+v4l2-ctl -d /dev/video16:
+  Driver name: apple-scaler, Card type: Apple scaler/CSC, Bus info: platform:305000000.scaler
+  Formats (output + capture multiplanar): NM12, NV12, P010, AR24, NV16, NV24, GREY, AL8V
+
+GStreamer v4l2convert (videotestsrc pattern=smpte, 3 frames each):
+  NV12 640x480 -> BGRA 640x480 (1:1):     3686400 B (exact), frame0 nonzero 916912/1228800, 256 unique byte values
+  NV12 640x480 -> BGRA 320x240 (down):     921600 B (exact), frame0 nonzero 239055/307200,  254 unique byte values
+  NV12 640x480 -> BGRA 1280x720 (up):    11059200 B (exact), frame0 nonzero 2857197/3686400, 256 unique byte values
+  0 scaler or DART faults.
