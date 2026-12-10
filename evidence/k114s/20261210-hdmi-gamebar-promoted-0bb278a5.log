@@ -1,0 +1,42 @@
+# k114s promoted 0bb278a5 (saved default): Samsung S90F on native HDMI
+kernel 7.3.0-0bb278a539f2-48450928195.1-aurora-edge
+card1-DP-2       connected enabled modes=34 first=1920x1080
+card1-eDP-1      connected enabled modes=26 first=3024x1986
+card1-HDMI-A-1   connected enabled modes=65 first=3840x2160
+gnome-shell=1 sessions: gdm-greeter root 
+boot: nomodes=0 pageflip_fail_15min=0
+1011133 /sys/kernel/debug/dri/1/HDMI-A-1/TimingElements
+1011133 /sys/kernel/debug/dri/display-subsystem/HDMI-A-1/TimingElements
+2022266 total
+11
+3840x2160
+ 1 60578 gdm-greeter -     2174 manager-early -    no -
+45     0 root        -     7469 manager-early -    no -
+48     0 root        -     7893 user          -    no -
+c1 60578 gdm-greeter seat0 2109 greeter       tty1 no -
+
+## Ryan's desktop login, read-only color_state + gnome-shell
+14:29:59 timing_id: 191 color_id: 213 eotf: PQ (2) vrr_enabled: 0 output_pq: 1 
+crtc: 
+0
+Dec 10 14:29:15 k114s gnome-shell[8183]: Page flip failed: drmModeAtomicCommit: Invalid argument
+Dec 10 14:29:15 k114s gnome-shell[8183]: Page flip failed: drmModeAtomicCommit: Invalid argument
+Dec 10 14:29:15 k114s gnome-shell[8183]: Page flip failed: drmModeAtomicCommit: Invalid argument
+Dec 10 14:29:15 k114s gnome-shell[8183]: Failed to post KMS update: drmModeAtomicCommit: Invalid argument
+Dec 10 14:29:40 k114s gnome-shell[8183]: libinput error: event7  - Apple MTP multi-touch: kernel bug: Touch jump detected and discarded.
+      1 14:24:20.582545 gnome-shell[2252]: Will monitor session c1
+      1 14:24:20.582594 gnome-shell[2252]: Will monitor session c1
+      1 14:29:05.166964 gnome-shell[8183]: Will monitor session 49
+      1 14:29:05.429302 gnome-shell[8183]: Page flip failed: drmModeAtomicCommit: Invalid argument
+      1 14:29:05.429311 gnome-shell[8183]: Page flip failed: drmModeAtomicCommit: Invalid argument
+      1 14:29:05.429315 gnome-shell[8183]: Page flip failed: drmModeAtomicCommit: Invalid argument
+      1 14:29:05.429317 gnome-shell[8183]: Failed to post KMS update: drmModeAtomicCommit: Invalid argument
+      1 14:29:15.234389 gnome-shell[8183]: Page flip failed: drmModeAtomicCommit: Invalid argument
+      1 14:29:15.234412 gnome-shell[8183]: Page flip failed: drmModeAtomicCommit: Invalid argument
+      1 14:29:15.234424 gnome-shell[8183]: Page flip failed: drmModeAtomicCommit: Invalid argument
+      1 14:29:15.234433 gnome-shell[8183]: Failed to post KMS update: drmModeAtomicCommit: Invalid argument
+now 14:30:50
+6
+
+## Bars (HDMI-HDR-TRACE 14:31, kernel 0bb278a5): 3840x2160@144 timing 191 colour 213 PQ HDR infoframe on, vrr_enabled 1
+RYAN 14:31: Game Bar 3840x2160, 144 Hz, HDR ON, VRR ON. Desktop: 4K144 HDR, VRR off (GNOME external VRR fullscreen-only). FULL PASS.

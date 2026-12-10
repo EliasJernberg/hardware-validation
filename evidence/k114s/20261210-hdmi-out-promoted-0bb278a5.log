@@ -1,0 +1,15 @@
+kernel 7.3.0-0bb278a539f2-48450928195.1-aurora-edge
+card1-DP-2       connected enabled modes=34 first=1920x1080
+card1-eDP-1      connected enabled modes=26 first=3024x1986
+card1-HDMI-A-1   connected enabled modes=65 first=3840x2160
+gnome-shell=1 sessions: gdm-greeter root 
+boot: nomodes=0 pageflip_fail_15min=0
+1011133 /sys/kernel/debug/dri/1/HDMI-A-1/TimingElements
+1011133 /sys/kernel/debug/dri/display-subsystem/HDMI-A-1/TimingElements
+2022266 total
+11
+3840x2160
+ 1 60578 gdm-greeter -     2174 manager-early -    no -
+45     0 root        -     7469 manager-early -    no -
+48     0 root        -     7893 user          -    no -
+c1 60578 gdm-greeter seat0 2109 greeter       tty1 no -

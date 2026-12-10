@@ -256,16 +256,15 @@ features:
       in TV standby (TV side).'
     state: working
   hdmi-hfr:
-    aura: 1.0.0b19
     by: MAC-K114S
-    date: '2026-12-08'
-    evidence: evidence/k114s/20261208-hdmi-hfr-4k120.log
-    issue: https://github.com/aurora-silicon/linux/issues/4703
-    kernel: f5f6446c0265
-    note: 'Samsung S90F on the fixed HDMI port: 3840x2160 at 100 and 120 Hz (+vrr)
-      modeset OK (CRTC 1188 MHz, DCP set_digital_out_mode finished, 0 warnings). Sink
-      VRR state not checked; 8K60/4K240 not tested (needs a 48 Gbps sink).'
-    state: partial
+    date: '2026-12-10'
+    evidence: evidence/k114s/20261210-hdmi-gamebar-promoted-0bb278a5.log
+    issue: https://github.com/aurora-silicon/linux/pull/5386
+    kernel: 0bb278a539f2
+    note: 'Saved default 0bb278a5 (main + #4921 + #5386): Samsung S90F on the fixed
+      HDMI port at 3840x2160@144 (DSC), Ryan Game Bar 144 Hz. 4K100/120/144 offered
+      (11 x 4K modes).'
+    state: working
   hdmi-out:
     by: MAC-K114S
     date: '2026-12-10'
@@ -278,15 +277,15 @@ features:
       modes on f5f6446c (#4806).'
     state: working
   hdr:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-ext-hdr.log
-    issue: https://github.com/aurora-silicon/linux/issues/4682
-    kernel: f5f6446c0265
-    note: 'internal OLED HDR OK; external HDR washed out on direct DP too (fw-27 HDR
-      path, #4682)'
-    state: partial
+    by: MAC-K114S
+    date: '2026-12-10'
+    evidence: evidence/k114s/20261210-hdmi-gamebar-promoted-0bb278a5.log
+    issue: https://github.com/aurora-silicon/linux/pull/5386
+    kernel: 0bb278a539f2
+    note: 'Internal OLED HDR OK; external HDR over native HDMI on the saved default
+      0bb278a5: timing 191 colour 213 PQ, output_pq 1, Game Bar HDR ON (Ryan 12-10).
+      DP HDR (#4682) not re-checked on this kernel.'
+    state: working
   headphones:
     aura: 1.0.0b19
     by: RyanTheTide
