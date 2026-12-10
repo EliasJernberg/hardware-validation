@@ -56,8 +56,9 @@ features:
     state: working
   boot:
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12092308-5c54ae5a.log
-    note: EDGE cut c12092308-5c54ae5a
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12101102-c8ef7b72.log
+    kernel: c8ef7b72ed21
+    note: EDGE cut c12101102-c8ef7b72
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -133,8 +134,9 @@ features:
     state: working
   display:
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12092308-5c54ae5a.log
-    note: EDGE cut c12092308-5c54ae5a
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12101102-c8ef7b72.log
+    kernel: c8ef7b72ed21
+    note: EDGE cut c12101102-c8ef7b72
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -170,14 +172,10 @@ features:
       attached'
     state: partial
   gpu:
-    by: MAC-J615
     date: '2026-12-10'
-    evidence: evidence/j615/20261210-edge-c12101102-c8ef7b72-gpu-idle.log
-    issue: https://github.com/aurora-silicon/linux/issues/5340
-    kernel: 7.3.0-c8ef7b72ed21-48409914958.1-aurora-edge
-    note: 'EDGE c12101102-c8ef7b72 (first with linux#5185): GPU domain gates at cold
-      idle (ps_gfx 0x1000230f) and again after glmark2 load; after a committed deep
-      it stays on until reboot (linux#5340, open)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12101102-c8ef7b72.log
+    kernel: c8ef7b72ed21
+    note: EDGE cut c12101102-c8ef7b72
     state: working
   gpu-rt-mesh:
     aura: dev-12e72d8212bb
@@ -346,8 +344,9 @@ features:
     state: working
   s2idle:
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12092308-5c54ae5a.log
-    note: EDGE cut c12092308-5c54ae5a
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12101102-c8ef7b72.log
+    kernel: c8ef7b72ed21
+    note: EDGE cut c12101102-c8ef7b72
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -502,8 +501,9 @@ features:
     state: working
   wifi:
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12092308-5c54ae5a.log
-    note: EDGE cut c12092308-5c54ae5a
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-edge-c12101102-c8ef7b72.log
+    kernel: c8ef7b72ed21
+    note: EDGE cut c12101102-c8ef7b72
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
