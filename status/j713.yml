@@ -197,7 +197,12 @@ features:
       trials compared with 207 base failures. Among 14,522 sampled CTS cases per
       arm, four forced-spill failures became passes and normal-mode outcomes were
       identical. Zero GPU errors or recoveries. This row covers 592b9814204a.
-      https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7590191807'
+      https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7590191807
+      Rerun at exact replacement 76c5b5a89d5b on the same kernel and base: zero
+      failures in 400 forced-spill trials versus 203 base failures. Across 14,522
+      forced-spill CTS cases per arm, four failures became passes and the rest
+      matched. Zero GPU recoveries. The normal-mode sample covers the earlier head.
+      https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7591044753'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b

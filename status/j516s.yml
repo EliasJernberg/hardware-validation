@@ -172,7 +172,12 @@ features:
     kernel: 35ddf947b124
     note: 'Borealis aurora-wip 2a823d9921ed: vkcube + gpubench 14/14 ok, 0 bad CRCs,
       0 faults/recoveries pre- and post-4 deep + s2idle + 120s hold (render.deferred
-      2990/5850 -> 2960/5780 fps, copy.bw 52.01/61.74 -> 51.00/61.74 GB/s)'
+      2990/5850 -> 2960/5780 fps, copy.bw 52.01/61.74 -> 51.00/61.74 GB/s).
+      ALARM #628 exact 0ef11e049f54 CI packages on 7.3.0-m9fb0ad4456d5:
+      native Vulkan Wayland cube rendered 60 frames and 93/93 CTS cases passed.
+      No GPU faults, recoveries or timeouts. The FEX guest package installed and
+      its overlay hook completed. Stock package versions were restored.
+      https://github.com/aurora-silicon/alarm-aurora/pull/628#issuecomment-7590576987'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b17-g683a128b

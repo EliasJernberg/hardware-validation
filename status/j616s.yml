@@ -143,9 +143,14 @@ features:
     evidence: evidence/j616s/20261211-hdcp-5517-3ab95c81.log
     issue: https://github.com/aurora-silicon/linux/pull/5527
     kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
-    note: 'EDGE 3ab95c81: deep 2/2, screens, BT and Wi-Fi back. Exception: deep with
-      HDCP on resets the Mac 2/2; fixed by linux#5527 (deep 2/2 on the trial), waits
-      for a merge'
+    note: 'EDGE 3ab95c81: deep 2/2, screens, BT and Wi-Fi back. Deep with HDCP
+      active reset the Mac 2/2. A linux#5527 trial resumed 2/2; that PR closed
+      and linux#5526 carries the follow-up.
+      Separate linux#5017 row at 5d2e20eadb5e: tested appledrm.ko carrying the
+      driver diff on saved Edge 3ab95c81 and firmware 27.2. The eDP and external
+      DSC displays returned after 2/2 s2idle and 2/2 deep cycles. Zero DCP
+      crashes, flip or swap timeouts, oops or WARN. Saved default restored.
+      https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7591051538'
     state: working
   display:
     date: '2026-12-10'
