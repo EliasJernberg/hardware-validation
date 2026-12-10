@@ -175,7 +175,10 @@ features:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261210-edge-c12102302-a83e69cc.log
     kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    note: 'EDGE cut c12102302-a83e69cc. ALARM #628 exact 0ef11e049f54 native
+      packages from run 48561617916 on J413 G14G: Vulkan smoke 3/3, 64-bit SPIR-V
+      CTS 10/10 in plain mode and 10/10 with forced spill. Zero GPU faults.
+      https://github.com/aurora-silicon/alarm-aurora/pull/628#issuecomment-7591136148'
     state: working
   hdcp:
     aura: dev-13ecd872706b
