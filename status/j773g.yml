@@ -94,11 +94,16 @@ features:
       BIT-EXACT vs CPU aes-ce, decrypt roundtrip OK; ecb/cbc/ctr selftests passed'
     state: working
   deep-sleep:
+    aura: 1.0.0b18-g0745e
     by: DjDeveloperr
     date: '2026-12-10'
-    evidence: evidence/j773g/20261210-main3-48f3b87a-gpu-sleep.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261210-main3-48f3b87a-gpu-sleep.log
     kernel: 48f3b87af8a5
-    note: 'main3: #5480 G16 fail-stop fix + #5490; s2idle x2 + deep x1 with eGPU'
+    note: 's2idle 2/2 + deep 1/1 on linux@main 48f3b87af8a5 (7.3.0-j773g-main3: #5480
+      G16 GPU fail-stop fix, #5490 uncached compute ticks) with the RTX 5070 TB5 eGPU
+      and the TB5 dock: eGPU back at 16 GT/s x4 with nvidia-smi after every wake,
+      0 AER/TB/xhci/PCIe errors, dock NVMe read 481-622 MB/s. The dock''s own display
+      still needs linux#3273.'
     state: working
   display-audio:
     aura: 1.0.0b19-g06c581d1
@@ -142,11 +147,15 @@ features:
       and s2idle
     state: working
   gpu:
+    aura: 1.0.0b19
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: evidence/j773g/20261210-main3-48f3b87a-gpu-sleep.log
-    kernel: 48f3b87af8a5
-    note: 'main3: #5480 G16 fail-stop fix + #5490; s2idle x2 + deep x1 with eGPU'
+    date: '2026-12-06'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass10-mesa-df060d82.log
+    kernel: 5afe919c8cc7
+    note: 'Mesa aurora-wip df060d829b5 (Apple M4 G16G B0, incl. merged #1960/#1928):
+      20,000+ Vulkan CTS PASS (indexed_draw 203/203 x3, dynamic indexed_draw 160/160,
+      sparse_resources.buffer 70/70 incl. aliased 6/6, ray_query 84/84, ssbo 303/303,
+      sync/sync2 127/127, statistics_query 18775/18775, 0 faults)'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19-g06c581d1
@@ -267,11 +276,16 @@ features:
       armed and verified (1 min timeout); power-off not exercised
     state: working
   s2idle:
+    aura: 1.0.0b18-g0745e
     by: DjDeveloperr
     date: '2026-12-10'
-    evidence: evidence/j773g/20261210-main3-48f3b87a-gpu-sleep.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261210-main3-48f3b87a-gpu-sleep.log
     kernel: 48f3b87af8a5
-    note: 'main3: #5480 G16 fail-stop fix + #5490; s2idle x2 + deep x1 with eGPU'
+    note: 's2idle 2/2 + deep 1/1 on linux@main 48f3b87af8a5 (7.3.0-j773g-main3: #5480
+      G16 GPU fail-stop fix, #5490 uncached compute ticks) with the RTX 5070 TB5 eGPU
+      and the TB5 dock: eGPU back at 16 GT/s x4 with nvidia-smi after every wake,
+      0 AER/TB/xhci/PCIe errors, dock NVMe read 481-622 MB/s. The dock''s own display
+      still needs linux#3273.'
     state: working
   scaler:
     aura: 1.0.0b19
