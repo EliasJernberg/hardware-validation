@@ -1,0 +1,638 @@
+=== 1. BOOT, STUB-272, NOTCH, PMU, DCP/DCPEXT, FAILED UNITS ===
+Linux alarm 7.3.0-s3stack9 #1 SMP PREEMPT_DYNAMIC Thu Dec 10 11:50:14 EST 2026 aarch64 GNU/Linux
+BOOT_IMAGE=/trial-s3stack9-Image root=UUID=57ca7eaf-9894-4f90-916c-5d79cec3093d rw rootflags=subvol=root plymouth.ignore-serial-consoles user4k=on loglevel=4 rd.udev.log_level=3 systemd.show_status=auto console=tty0
+boot_id_pre=46d6f279-65a8-434d-9f1a-cf63379464f8
+apple-sleep 3642d4000.sleep-controller: T6030: PMU boot stage 0xf801=0x30 0xf803=0x0 0xf808=00000000
+apple-sleep 3642d4000.sleep-controller: T6030: OS firmware 27.2 SoC perf 0x1222 -> 0x1222
+apple-sleep 3642d4000.sleep-controller: T6030: PMU boot stage 0xf801=0x30 0xf803=0x0 0xf808=00000000
+apple-sleep 3642d4000.sleep-controller: deep sleep is the default: boot object resumes 0
+apple-dcp 28ec00000.dcp: Detected display with notch of 74 pixel (shown)
+  DT notch property present
+-- watchdog / reboot --
+crw------- 1 root root 248, 0 Dec 10 12:02 /dev/watchdog0
+RuntimeWatchdogUSec=1min
+RebootWatchdogUSec=2min
+-- failed units --
+● speakersafetyd.service loaded failed failed Speaker Protection Daemon
+-- DCP/DCPEXT bind & probe --
+OF: reserved mem: 0x000001045bcf0000..0x000001045cceffff (16384 KiB) nomap non-reusable dcpext1-heap@1045bcf0000
+OF: reserved mem: 0x000001045ccf0000..0x000001045cf83fff (2640 KiB) nomap non-reusable dcpext1-data@1045ccf0000
+OF: reserved mem: 0x000001045cf84000..0x000001045df83fff (16384 KiB) nomap non-reusable dcpext0-heap@1045cf84000
+OF: reserved mem: 0x000001045df84000..0x000001045e217fff (2640 KiB) nomap non-reusable dcpext0-data@1045df84000
+apple-t6030-display: enabled dcpext0 (/soc/dcp@2d2c00000) with PMP DISPEXT0 request, CPU power floor, display DART /soc/iommu@2d1304000 and its Type-C routes; started by the display driver on first use
+apple-t6030-display: enabled dcpext1 (/soc/dcp@2d6c00000) with PMP DISPEXT1 request, CPU power floor, display DART /soc/iommu@2d5304000 and its Type-C routes; started by the display driver on first use
+apple-pmp-report 3503c0000.pmp-report: memory floor 0x2004000200000000: waiting for the PMP before admission
+apple-pmp-report 3503c0000.pmp-report: T6030 PMP handed over: requests 0x10380; starting it now
+apple-dart 289004000.iommu: params be313026 31221003 2a2a0200 00100010, version 0200, 16 streams, AS 42 -> 42, protect 00000002/00000002, diag lock 00000000; 26 tunables, 0 bypass streams, CTC flush off
+apple-dart 2ca4a8000.iommu: params 1e313020 31221003 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 00000002/00000002, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart 2ca4b4000.iommu: params 2e313020 30110063 2a2a0200 00100010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables, 0 bypass streams, CTC flush off
+apple-dart 2ca4bc000.iommu: params 4e313010 30100043 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart 30b010000.iommu: params 2e313036 30110023 2a2a0200 00100010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 25 tunables, 0 bypass streams, CTC flush off
+apple-dart 374818000.iommu: params 3e312020 31221003 2a2a0200 00100010, version 0200, 16 streams, AS 42 -> 42, protect 00000002/00000002, diag lock 00000000; 26 tunables, 0 bypass streams, CTC flush off
+apple-dart 37a808000.iommu: params 1e311020 31111007 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 0000001a/0000001a, diag lock 00000000; 10 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart 594000000.iommu: params 9e313020 30110023 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 10 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart 595000000.iommu: params 9e313020 30110023 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 10 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart 702f00000.iommu: params 8e311020 30111003 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart 702f80000.iommu: params 8e311020 30111003 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart b02f00000.iommu: params 8e311020 30111003 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart b02f80000.iommu: params 8e311020 30111003 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart f02f00000.iommu: params 8e311020 30111003 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart f02f80000.iommu: params 8e311020 30111003 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart 391200000.iommu: params 2e313040 30110023 2a2a0200 00100010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 27 tunables, 0 bypass streams, CTC flush off
+apple-dart 299004000.iommu: params 0e313020 30110023 2a2a0200 00010001, version 0200, 1 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart 29900c000.iommu: params 0e313020 30110023 2a2a0200 00010001, version 0200, 1 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart 2cd030000.iommu: params 2e313040 30110063 2a2a0200 00100010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 26 tunables, 0 bypass streams, CTC flush off
+apple-dart 2cd040000.iommu: params 1e313020 31121003 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 00000002/00000002, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart 30d028000.iommu: params 6e313044 30110063 2a2a0200 00100010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 25 tunables, 0 bypass streams, CTC flush off
+apple-dart 309800000.iommu: params 1e313020 31221003 2a2a0200 00010010, version 0200, 16 streams, AS 42 -> 42, protect 00000002/00000002, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-dart 309810000.iommu: params 2e313088 30120023 2a2a0200 00100010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables, 0 bypass streams, CTC flush off
+apple-dart 309820000.iommu: params 2e313044 30210023 2a2a0200 00100010, version 0200, 16 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables, 0 bypass streams, CTC flush off
+apple-dart 29cac0000.iommu: params 1e311020 31110003 2a2a0200 00010002, version 0200, 2 streams, AS 42 -> 42, protect 00000000/00000000, diag lock 00000000; 9 tunables (no client partitions), 0 bypass streams, CTC flush off
+apple-pmp-report 3503c0000.pmp-report: PMP halted, firmware 5d66805b-e4ad-335e-bdc3-26828c682aac; PTD status 0x0 request 0x10380 ack 0x0
+apple-pmp-report 3503c0000.pmp-report: starting the PMP with request 0x10380
+apple-sio 289c00000.dma-controller: RTKit: Initializing (protocol version 12)
+apple-sio 289c00000.dma-controller: SIO protocol v10
+apple-dcp 2d2c00000.dcp: typec_mux_set() returned: 0
+apple-dcp 28ec00000.dcp: Detected display with notch of 74 pixel (shown)
+apple-dcp 28ec00000.dcp: panel peak luminance 1600 nits (ADT)
+apple-dcp 28ec00000.dcp: panel ADT: parsed, panel node absent, dimensions 346x223 mm
+apple-dcp 28ec00000.dcp: panel EDR headroom up to 16.000
+apple-pmp-report 3503c0000.pmp-report: PMP ready: PTD status 0x1 request 0x10380 ack 0x10380
+apple-pmp-report 3503c0000.pmp-report: memory floor owner admitted: PACC0 update +0x10908, client 1, initial 0x0, DVFS-STATE 0x30200/0x0/0x30200/0x0; governor 0x2004000200000000 cpu>=80% gpu>=40% x2 hold 500 ms
+apple-dcp 28ec00000.dcp: PMP acknowledged the display request
+apple-dcp 28ec00000.dcp: RTKit: Initializing (protocol version 12)
+apple-dcp 28ec00000.dcp: shmem_setup: iova: 1000999f000 -> pa: 1045e467000 -> iomem: ffff800088543000
+apple-dcp 28ec00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff800087ddc000
+apple-dcp 28ec00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff800087de4000
+apple-dcp 28ec00000.dcp: shmem_setup: iova: 100099b7000 -> pa: 1045e47f000 -> iomem: ffff800088533000
+apple-drm display-subsystem: bound 28ec00000.dcp (ops dcp_comp_ops [appledrm])
+apple-dcp 2d2c00000.dcp: DCP index:1 dptx target phy: 3 dptx die: 0
+apple-dcp 28ec00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4267: IOMFB LACS_ERROR: DCP took too long to respond to LAS stats
+apple-dcp 2d2c00000.dcp: no boot framebuffer
+apple-dcp 2d2c00000.dcp: PMP acknowledged the display request
+apple-dcp 28ec00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4307: IOMFB: BLM LTS data hasn't been read in more than 10 secs
+apple-dcp 2d2c00000.dcp: RTKit: Initializing (protocol version 12)
+apple-dcp 2d2c00000.dcp: shmem_setup: iova: 1000999f000 -> pa: 1045e1d3000 -> iomem: ffff800088583000
+apple-dcp 2d2c00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff800087e14000
+apple-dcp 2d2c00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff800087e1c000
+apple-dcp 2d2c00000.dcp: shmem_setup: iova: 100099b7000 -> pa: 1045e1eb000 -> iomem: ffff800088573000
+apple-drm display-subsystem: bound 2d2c00000.dcp (ops dcp_comp_ops [appledrm])
+apple-drm display-subsystem: bound audio-controller-1 (ops dcpaud_comp_ops [appledrm])
+apple-dcp 2d6c00000.dcp: DCP index:2 dptx target phy: 0 dptx die: 0
+apple-dcp 2d6c00000.dcp: no boot framebuffer
+apple-dcp 2d6c00000.dcp: PMP acknowledged the display request
+apple-dcp 2d6c00000.dcp: RTKit: Initializing (protocol version 12)
+apple-dcp 2d6c00000.dcp: shmem_setup: iova: 1000999f000 -> pa: 1045cf3f000 -> iomem: ffff8000885c3000
+apple-dcp 2d6c00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff800087e44000
+apple-dcp 2d6c00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff800087bbc000
+apple-dcp 2d6c00000.dcp: shmem_setup: iova: 100099b7000 -> pa: 1045cf57000 -> iomem: ffff8000885b3000
+apple-drm display-subsystem: bound 2d6c00000.dcp (ops dcp_comp_ops [appledrm])
+apple-drm display-subsystem: bound audio-controller-2 (ops dcpaud_comp_ops [appledrm])
+apple-dcp 2d2c00000.dcp: HDCP: transmitter on SEP channel 7
+apple-dcp 2d6c00000.dcp: HDCP: transmitter on SEP channel 9
+apple-dcp 2d6c00000.dcp: firmware 27: DPTX controller on 0x24, ports on 0x2a (advertised)
+apple-dcp 28ec00000.dcp: V27: waited 0 ms for the PMP before the IOMFB start: 0
+apple-dcp 2d2c00000.dcp: firmware 27: DPTX controller on 0x24, ports on 0x2a (advertised)
+apple-dcp 28ec00000.dcp: AFK[ep:20]: new service system on channel 1
+apple-dcp 28ec00000.dcp: AFK[ep:20]: new service powerlog-service on channel 3
+-- dmesg err/BUG --
+apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 1
+dockchannel-hid 37ab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+apple_sep 29e400000.sep: matching unavailable this boot: cold-match preparation, SCRD credential, Catacomb restore, or identity proof did not complete; template state is unproven
+=== 2. DISPLAYS (NATIVE MODES), KDE SESSION, VKCUBE + #5474/#5499 GPU VM/TEARDOWN ===
+  card1-DP-1: status=disconnected enabled=disabled top_mode=
+  card1-DP-2: status=disconnected enabled=disabled top_mode=
+  card1-DP-3: status=disconnected enabled=disabled top_mode=
+  card1-DP-4: status=disconnected enabled=disabled top_mode=
+  card1-DP-5: status=disconnected enabled=disabled top_mode=
+  card1-DP-6: status=disconnected enabled=disabled top_mode=
+  card1-HDMI-A-1: status=connected enabled=enabled top_mode=3840x2160
+  card1-eDP-1: status=connected enabled=enabled top_mode=3456x2234
+dj          1564    1378  0 12:02 ?        00:00:00 /usr/bin/kwin_wayland_wrapper --xwayland
+dj          1567    1564  0 12:02 ?        00:00:00 /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland
+dj          1576    1378  1 12:02 ?        00:00:02 /usr/bin/plasmashell --no-respawn
+dj          3288    1378  0 12:02 ?        00:00:00 /usr/lib/kf6/kioworker /usr/lib/qt6/plugins/kf6/kio/tags.so tags  local:/run/user/1000/plasmashellxhldMs.1.kioworker.socket
+dj          3292    1378  0 12:02 ?        00:00:00 /usr/lib/kf6/kioworker /usr/lib/qt6/plugins/kf6/kio/desktop.so desktop  local:/run/user/1000/plasmashellkqWPRY.2.kioworker.socket
+WLSOCK=/run/user/1000/wayland-1
+Output: 1 HDMI-A-1 52a90011-5ca5-4777-b5dc-1fd62688050e
+	enabled
+	connected
+	priority 1
+	HDMI
+	replication source:0
+	Modes:  1:3840x2160@60.00*!  10:2560x1440@120.00  11:2560x1440@59.95  12:1920x1080@120.00  13:1920x1080@119.88  14:1920x1080@60.00  15:1920x1080@59.94  16:1920x1080@50.00  17:1920x1080@25.00  18:1920x1080@24.00  19:1920x1080@23.98  2:3840x2160@120.00  20:1600x1200@60.00  21:1600x900@60.00  22:1280x1024@75.00  23:1280x1024@60.00  24:1152x864@75.00  25:1280x720@60.00  26:1280x720@59.94  27:1280x720@50.00  28:1024x768@75.00  29:1024x768@60.00  3:3840x2160@119.88  30:800x600@75.00  31:800x600@60.00  32:720x576@50.00  33:720x480@60.00  34:720x480@59.94  35:640x480@75.00  36:640x480@60.00  37:640x480@59.94  4:3840x2160@59.94  5:3840x2160@30.00  6:3840x2160@29.97  7:3840x2160@25.00  8:3840x2160@24.00  9:3840x2160@23.98 
+	Custom modes: None
+	Geometry: 0,0 3840x2160
+	Scale: 1
+	Rotation: 1
+	Overscan: 0
+	Vrr: Automatic
+	RgbRange: Automatic
+	HDR: disabled
+	Wide Color Gamut: disabled
+	ICC profile: none
+	Color profile source: sRGB
+	Color power preference: prefer efficiency and performance
+	Brightness control: supported, set to 100% and dimming to 100%
+	Color resolution: automatic (10), range: [8; 12] bits per color
+	Allow EDR: unsupported
+	Sharpness control: unsupported
+	Automatic brightness: supported, disabled
+	Auto Rotate Policy: incapable
+	Adaptive backlight modulation: unsupported
+Output: 2 eDP-1 3e39c031-cffb-4e2f-a056-1fa559b1ac6e
+	enabled
+	connected
+	priority 2
+	Panel
+	replication source:0
+	Modes:  38:3456x2234@120.00*!  39:3456x2234@60.00  40:3456x2234@59.94  41:3456x2234@50.00  42:3456x2234@48.00  43:3456x2234@47.95  44:1600x1200@59.87  45:1600x1200@119.82  46:1280x1024@59.90  47:1280x1024@119.83  48:1024x768@59.92  49:1024x768@119.80  50:2560x1600@59.99  51:2560x1600@119.93  52:1920x1200@59.88  53:1920x1200@119.90  54:1280x800@59.81  55:1280x800@119.85  56:3200x1800@59.96  57:3200x1800@119.96  58:2880x1620@59.96  59:2880x1620@119.95  60:2560x1440@59.96  61:2560x1440@119.95  62:1920x1080@59.96  63:1920x1080@119.93  64:1600x900@59.95  65:1600x900@119.95  66:1368x768@59.88  67:1368x768@119.83  68:1280x720@59.85  69:1280x720@119.86 
+	Custom modes: None
+	Geometry: 0,0 2033x1315
+	Scale: 1.7
+	Rotation: 1
+	Overscan: 0
+	Vrr: Never
+	RgbRange: unknown
+-- vkcube --wsi wayland --c 60 (3 runs to exercise #5474 VM setup + #5499 teardown TLBI) --
+Selected GPU 0: Apple M3 Pro (G15S B1), type: IntegratedGpu, apiVersion: 4211051 (1.4.363), driverVersion: 109060195 (26.2.99) 
+Selected GPU 0: Apple M3 Pro (G15S B1), type: IntegratedGpu, apiVersion: 4211051 (1.4.363), driverVersion: 109060195 (26.2.99) 
+Selected GPU 0: Apple M3 Pro (G15S B1), type: IntegratedGpu, apiVersion: 4211051 (1.4.363), driverVersion: 109060195 (26.2.99) 
+-- dEQP-VK.api.smoke.* --
+  Pass (Rendering succeeded)
+
+DONE!
+
+Test run totals:
+  Passed:        8/8 (100.0%)
+  Failed:        0/8 (0.0%)
+  Not supported: 0/8 (0.0%)
+  Warnings:      0/8 (0.0%)
+  Waived:        0/8 (0.0%)
+-- GPU faults/recoveries pre-sleep --
+raid6: using neon recovery algorithm
+aurora-g16 292400000.gpu: G16: probing
+aurora-g16 292400000.gpu: GPU firmware image: UUID A0EA5119-604D-3372-B38F-528F9E967970, TEXT 0x60000 DATA 0x134000 entropy 0x5be64/0x5bf47 (45 boot-filled ranges zeroed) sha256 31c7c77a2485887b662ea22de6ccc5f9f687a24b07bdbddf95211a06cd5f573b
+aurora-g16 292400000.gpu: GPU firmware build: Apple GFX 26B123 G15S (build b000, iBoot-filled ranges zeroed)
+aurora-g16 292400000.gpu: M4 original ADT performance source PA=0x10003d88000 bytes=0x84000 sha256=491421ee43fed6084c77ac6a6b0a63faa23323fceb16f20f78abcfcd7a4a28a7 states=14
+aurora-g16 292400000.gpu: M4: firmware identity accepted (26B123 G15S layout)
+aurora-g16 292400000.gpu: T6030 GPU admitted, ASC=0x0
+aurora-g16 292400000.gpu: G16: cooling power actor active (8 states, 6037..43261 mW)
+aurora-g16 292400000.gpu: G16: 26B123: starting without PMP AGX vote
+aurora-g16 292400000.gpu: T6030: power acknowledged, version=0x7031100 counts=0x110209 core-mask=0x7fdff
+aurora-g16 292400000.gpu: T6030: 18 cores enabled
+aurora-g16 292400000.gpu: G16: UAT leaf self-check passed (9 classes)
+aurora-g16 292400000.gpu: GPU ADT DVFS: 14 source states -> 9 firmware rows (9-row layout), top 1380 MHz
+aurora-g16 292400000.gpu: GPU ADT DVFS S0: main=0 MHz auxiliary=0 MHz core=125 mV SRAM=810 mV
+aurora-g16 292400000.gpu: GPU ADT DVFS S1: main=338 MHz auxiliary=338 MHz core=650 mV SRAM=810 mV
+aurora-g16 292400000.gpu: GPU ADT DVFS S2: main=618 MHz auxiliary=618 MHz core=690 mV SRAM=810 mV
+aurora-g16 292400000.gpu: GPU ADT DVFS S3: main=796 MHz auxiliary=796 MHz core=710 mV SRAM=810 mV
+aurora-g16 292400000.gpu: GPU ADT DVFS S4: main=924 MHz auxiliary=832 MHz core=750 mV SRAM=810 mV
+aurora-g16 292400000.gpu: GPU ADT DVFS S5: main=1056 MHz auxiliary=952 MHz core=825 mV SRAM=825 mV
+aurora-g16 292400000.gpu: GPU ADT DVFS S6: main=1182 MHz auxiliary=1064 MHz core=875 mV SRAM=875 mV
+=== 3. #5441/#5465 PMP-REPORT + #5455/#5496 APPLE-SIO (AES + AUDIO) ===
+apple-pmp-report 3503c0000.pmp-report: memory floor 0x2004000200000000: waiting for the PMP before admission
+apple-pmp-report 3503c0000.pmp-report: T6030 PMP handed over: requests 0x10380; starting it now
+apple-pmp-report 3503c0000.pmp-report: PMP halted, firmware 5d66805b-e4ad-335e-bdc3-26828c682aac; PTD status 0x0 request 0x10380 ack 0x0
+apple-pmp-report 3503c0000.pmp-report: starting the PMP with request 0x10380
+apple-sio 289c00000.dma-controller: RTKit: Initializing (protocol version 12)
+apple-sio 289c00000.dma-controller: SIO protocol v10
+apple-pmp-report 3503c0000.pmp-report: PMP ready: PTD status 0x1 request 0x10380 ack 0x10380
+apple-pmp-report 3503c0000.pmp-report: memory floor owner admitted: PACC0 update +0x10908, client 1, initial 0x0, DVFS-STATE 0x30200/0x0/0x30200/0x0; governor 0x2004000200000000 cpu>=80% gpu>=40% x2 hold 500 ms
+apple-sio-aes-crypto 28900c000.crypto: will run requests pump with realtime priority
+apple-sio-aes-crypto 28900c000.crypto: AES engine rev 5 ready (readiness 0x01023f80, 42-bit DMA, ECB/CBC/CTR, priority 150)
+-- /proc/crypto apple-sio --
+driver       : ctr-aes-apple-sio
+module       : apple_aes
+priority     : 150
+refcnt       : 1
+selftest     : passed
+internal     : no
+type         : skcipher
+--
+driver       : cbc-aes-apple-sio
+module       : apple_aes
+priority     : 150
+refcnt       : 1
+selftest     : passed
+internal     : no
+type         : skcipher
+--
+driver       : ecb-aes-apple-sio
+module       : apple_aes
+priority     : 150
+refcnt       : 1
+selftest     : passed
+internal     : no
+type         : skcipher
+-- ALSA cards --
+**** List of PLAYBACK Hardware Devices ****
+card 1: AppleJ516 [MacBook Pro J516], device 0: Primary (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 1: AppleJ516 [MacBook Pro J516], device 1: Secondary (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 8: HDMI [Apple HDMI], device 0: Apple HDMI [Apple HDMI]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 9: USBC [Apple USB-C DisplayPort], device 0: Apple USB-C DisplayPort [Apple USB-C DisplayPort]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+-- brief silent HDMI audio test on plughw:8,0 --
+=== 4. #5497 NVME-APPLE (64 MiB FSYNC WRITE/READ SHA256 PRE-SLEEP) ===
+  pre-sleep 64 MiB sha256=af0366b41047dccb843eeb271f1beae7cde392ff0d32ca697b3043edf49e1443
+  nvme errors: NONE
+=== 5. #5512 ANE H16 BACKEND ===
+total 0
+drwxr-xr-x  2 root root       60 Dec 10 12:02 .
+drwxr-xr-x 20 root root     4300 Dec 10 12:02 ..
+crw-rw-rw-  1 root render 261, 0 Dec 10 12:02 accel0
+  /sys/bus/platform/drivers/ane_t6021/308000000.ane runtime_status=suspended
+ane_t6021 308000000.ane: H16 preload identity H15 T6030 27.2 26B123 (iBoot-filled ranges zeroed) accepted
+ane_t6021 308000000.ane: H16 power ACTUAL 0 f0023ff
+ane_t6021 308000000.ane: H16 power ACTUAL 1 f0003ff
+ane_t6021 308000000.ane: H16 power ACTUAL 2 3ff
+ane_t6021 308000000.ane: H16 power ACTUAL 3 3ff
+ane_t6021 308000000.ane: H16 power ACTUAL 4 3ff
+ane_t6021 308000000.ane: H16 power ACTUAL 0 f0023ff
+ane_t6021 308000000.ane: H16 power ACTUAL 1 f0003ff
+ane_t6021 308000000.ane: H16 power ACTUAL 2 3ff
+ane_t6021 308000000.ane: H16 power ACTUAL 3 3ff
+ane_t6021 308000000.ane: H16 power ACTUAL 4 3ff
+ane_t6021 308000000.ane: H16 CPU control/RVBAR 0 10000000001
+ane_t6021 308000000.ane: H16 DART PARAMS3 0 2a2a0200
+ane_t6021 308000000.ane: H16 DART PARAMS3 1 2a2a0200
+ane_t6021 308000000.ane: H16 DART PARAMS3 2 2a2a0200
+ane_t6021 308000000.ane: H16 DART preflight protect 0 2
+ane_t6021 308000000.ane: H16 DART preflight protect 1 0
+ane_t6021 308000000.ane: H16 DART preflight protect 2 0
+ane_t6021 308000000.ane: H16 DART status 0 10b00000
+ane_t6021 308000000.ane: H16 DART address 0 66ed2f672f
+=== 6. #5516 DWC3-APPLE USB/TYPE-C/USB4 STATE (PRE-SLEEP) ===
+  dwc3-apple bound: 702280000.usb b02280000.usb f02280000.usb 
+  port0: data_role=[[device]] power_role=[[sink]] partner
+  port0-partner: data_role=[] power_role=[] none
+  port1: data_role=[host [device]] power_role=[source [sink]] partner
+  port1-partner: data_role=[] power_role=[] none
+  port2: data_role=[host [device]] power_role=[source [sink]] partner
+  port2-partner: data_role=[] power_role=[] none
+  port3: data_role=[host [device]] power_role=[source [sink]] partner
+  port3-partner: data_role=[] power_role=[] none
+  thunderbolt devices: 0-0 0-1 0-1.0 domain0 
+  usb devices pre-sleep count=0
+  dwc3/xhci errors: NONE
+=== 7. #5519 APPLE-DART + APPLE-AVE ===
+  AVE node: /dev/video14 (	Card type        : Apple AVE video encoder)
+  AVE node: /dev/video16 (	Card type        : Apple AVE MCTF)
+  dart/ave errors: NONE
+=== 7b. HV STALE-ROW RECHECKS (PRE-SLEEP: CPU, IDLE, BATTERY, MAGSAFE, KBD, SMC, POWER-PROFILES, PMU, WIFI, BT, CAMERA, SPEAKERS/MICS, AOP, SEP, NFC) ===
+-- cpu-info & cpufreq --
+  online=0-11
+  policy0: cpus=0 7 8 9 10 11 gov=schedutil min=696000 max=4056000 idle_cur=4056000
+  policy1: cpus=1 2 3 4 5 6 gov=schedutil min=744000 max=2748000 idle_cur=2748000
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 353, in main
+    code = _serve_one(child_r, fds,
+                      unused_fds,
+                      old_handlers)
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 393, in _serve_one
+    code = spawn._main(child_r, parent_sentinel)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 132, in _main
+    self = reduction.pickle.load(from_parent)
+AttributeError: module '__main__' has no attribute 'spin'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 353, in main
+    code = _serve_one(child_r, fds,
+                      unused_fds,
+                      old_handlers)
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 393, in _serve_one
+    code = spawn._main(child_r, parent_sentinel)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 132, in _main
+    self = reduction.pickle.load(from_parent)
+AttributeError: module '__main__' has no attribute 'spin'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 353, in main
+    code = _serve_one(child_r, fds,
+                      unused_fds,
+                      old_handlers)
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 393, in _serve_one
+    code = spawn._main(child_r, parent_sentinel)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 132, in _main
+    self = reduction.pickle.load(from_parent)
+AttributeError: module '__main__' has no attribute 'spin'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 353, in main
+    code = _serve_one(child_r, fds,
+                      unused_fds,
+                      old_handlers)
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 393, in _serve_one
+    code = spawn._main(child_r, parent_sentinel)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 132, in _main
+    self = reduction.pickle.load(from_parent)
+AttributeError: module '__main__' has no attribute 'spin'
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 353, in main
+    code = _serve_one(child_r, fds,
+                      unused_fds,
+                      old_handlers)
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 393, in _serve_one
+    code = spawn._main(child_r, parent_sentinel)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 132, in _main
+    self = reduction.pickle.load(from_parent)
+AttributeError: module '__main__' has no attribute 'spin'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 353, in main
+    code = _serve_one(child_r, fds,
+                      unused_fds,
+                      old_handlers)
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 393, in _serve_one
+    code = spawn._main(child_r, parent_sentinel)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 132, in _main
+    self = reduction.pickle.load(from_parent)
+AttributeError: module '__main__' has no attribute 'spin'
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 353, in main
+    code = _serve_one(child_r, fds,
+                      unused_fds,
+                      old_handlers)
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 393, in _serve_one
+    code = spawn._main(child_r, parent_sentinel)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 132, in _main
+    self = reduction.pickle.load(from_parent)
+AttributeError: module '__main__' has no attribute 'spin'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 353, in main
+    code = _serve_one(child_r, fds,
+                      unused_fds,
+                      old_handlers)
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 393, in _serve_one
+    code = spawn._main(child_r, parent_sentinel)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 132, in _main
+    self = reduction.pickle.load(from_parent)
+AttributeError: module '__main__' has no attribute 'spin'
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 353, in main
+    code = _serve_one(child_r, fds,
+                      unused_fds,
+                      old_handlers)
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 393, in _serve_one
+    code = spawn._main(child_r, parent_sentinel)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 132, in _main
+    self = reduction.pickle.load(from_parent)
+AttributeError: module '__main__' has no attribute 'spin'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 353, in main
+    code = _serve_one(child_r, fds,
+                      unused_fds,
+                      old_handlers)
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 393, in _serve_one
+    code = spawn._main(child_r, parent_sentinel)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 132, in _main
+    self = reduction.pickle.load(from_parent)
+AttributeError: module '__main__' has no attribute 'spin'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 353, in main
+    code = _serve_one(child_r, fds,
+                      unused_fds,
+                      old_handlers)
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 393, in _serve_one
+    code = spawn._main(child_r, parent_sentinel)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 132, in _main
+    self = reduction.pickle.load(from_parent)
+AttributeError: module '__main__' has no attribute 'spin'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 353, in main
+    code = _serve_one(child_r, fds,
+                      unused_fds,
+                      old_handlers)
+  File "/usr/lib/python3.14/multiprocessing/forkserver.py", line 393, in _serve_one
+    code = spawn._main(child_r, parent_sentinel)
+  File "/usr/lib/python3.14/multiprocessing/spawn.py", line 132, in _main
+    self = reduction.pickle.load(from_parent)
+AttributeError: module '__main__' has no attribute 'spin'
+  policy0 busy_cur=696000
+  policy1 busy_cur=2748000
+-- cpuidle (2s idle delta across all 12 cores) --
+  cpuidle CPU PD: active_cores=12/12 total_delta_ms=22076.5
+  cpuidle WFI: active_cores=11/12 total_delta_ms=191.0
+-- battery, magsafe & usb-pd --
+  macsmc-battery: status=Full online= cap=100 V=12850000 I=0 usb_type= thresholds=100/100
+  macsmc-ac: status= online=1 cap= V= I= usb_type= thresholds=/
+  tps6598x-source-psy-1-06: status= online=1 cap= V= I= usb_type=C [PD] thresholds=/
+  tps6598x-source-psy-1-0a: status= online=1 cap= V= I= usb_type=C [PD] thresholds=/
+  tps6598x-source-psy-1-0c: status= online=1 cap= V= I= usb_type=C [PD] thresholds=/
+  tps6598x-source-psy-2-08: status= online=1 cap= V= I= usb_type=C [PD] thresholds=/
+-- kbd-backlight round-trip --
+  white:kbd_backlight: orig=85 -> 255 -> 0 -> restored=85 (svc=active)
+-- power-profiles round-trip --
+  platform_profile choices=[low-power balanced performance] orig=balanced -> low-power -> performance -> restored=balanced
+-- perf-pmu --
+  pmu: apple_t6030_pmu type=10
+-- smc hwmon --
+  hwmon hwmon1 (macsmc_battery): 4 inputs
+  hwmon hwmon11 (macsmc_soc_die): 1 inputs
+  hwmon hwmon2 (macsmc_ac): 1 inputs
+  hwmon hwmon6 (macsmc_hwmon): 31 inputs
+-- wifi (pre-sleep) --
+wld0             UP             10.0.0.167/24 
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 11.965/12.242/12.520/0.277 ms
+-- bluetooth (pre-sleep) --
+  bluetooth scan lines (5s): 22
+  bluetooth known devices: 9
+-- camera (apple-isp 30 frames pre-sleep) --
+  ISP node: /dev/video0
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+  ISP errors: NONE
+-- speakers & mics (speakerguardd + 1kHz 5% tone + mic capture pre-sleep) --
+inactive
+active
+  pw-play rc=0
+  mic pre-sleep: frames=190464 nonzero=166176 rms=3.1
+  audio amp errors: NONE
+-- sensors-aop (pre-sleep) --
+  iio:device0: name=aop-sensors-als-temp label= sample=[in_temp_input=30562]
+  iio:device1: name=aop-sensors-accel label=accel-base sample=[in_accel_x_raw=-615]
+  iio:device2: name=aop-sensors-devmotion6 label= sample=[in_rot_quaternion_raw=1073726528 -1976859 -5376657 -9899 ]
+  iio:device3: name=aop-sensors-las label= sample=[in_angl_raw=13]
+  iio:device4: name=aop-sensors-als label= sample=[in_colortemp_input=7900.337890]
+  iio:device5: name=aop-sensors-gyro label= sample=[in_anglvel_x_raw=4000]
+-- sep & nfc (pre-sleep) --
+  hwrng 32B len=64
+apple-stockholm 3-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+apple_sep: unknown parameter 'xart_writes' ignored
+apple_sep: unknown parameter 'provision_keybag' ignored
+apple_sep: apple_sep: SEP DART state: enabled=true, apple,dma-offset present=true, apple,dma-range present=true
+apple_sep: apple_sep: SEP DART already enabled and configured
+apple_sep: apple_sep: SEP node already enabled
+apple_sep 29e400000.sep: SEP platform profile: T6030
+apple_sep: xART guard level 1: 10 session records exist, 0 created by Linux; the other 10 are protected
+apple_sep 29e400000.sep: xART: APFS-resolved .gl extent (base 0x4d4000); 170 slots, 12 live records, max revision 23789, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+apple_sep 29e400000.sep: trusted-keys: registering "trusted" key type backed by the SEP ref-key seal
+apple_sep 29e400000.sep: attach: 7 endpoints advertised in 18 messages
+apple_sep 29e400000.sep: xART: using /chosen/apfs-preboot-uuid
+apple_sep 29e400000.sep: ready in 3116 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+apple_sep 29e400000.sep: hwrng: registered after ready-phase survey (attempt 1)
+apple_sep: apple_sep: sensor node present in the device tree; enabling it and its SPI bus
+apple_sep 29e400000.sep: sensor: power via the sensor node's own gpios property
+apple_sep 29e400000.sep: sbio: identity count 0 before the cold-match preparation
+apple_sep 29e400000.sep: sks: snapshot identity bound to recovered and designated bag; generated lookup false
+apple_sep 29e400000.sep: scrd: cold-match credential established true (1 live)
+apple_sep 29e400000.sep: sbio: pre-restore special unlock true, SCRD match context true
+=== 8. BASE MAIN HDCP (#5513 + #5526) CHECK ON HDMI-A-1 ===
+apple-dcp 2d2c00000.dcp: HDCP: transmitter on SEP channel 7
+apple-dcp 2d6c00000.dcp: HDCP: transmitter on SEP channel 9
+apple-dcp 28ec00000.dcp: V27 panel: ep 27 iface 1: dcpav-device-epic (DCPDPDevice)
+apple-dcp 28ec00000.dcp: AFK[ep:27]: new service DCPDPDevice on channel 1
+apple-dcp 28ec00000.dcp: V27 panel: ep 27 iface 3: dcpdp-device-epic (DCPDPDevice)
+apple-dcp 28ec00000.dcp: AFK[ep:27]: new service DCPDPDevice on channel 3
+apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 1: dcpdptx-hdcp-interface (AppleDCPDPTXController)
+apple-dcp 28ec00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXController on channel 1
+apple-dcp 2d2c00000.dcp: HDCP: started the DP device endpoint 0x27
+apple-dcp 2d6c00000.dcp: HDCP: started the DP device endpoint 0x27
+apple-dcp 2d2c00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+apple-dcp 2d6c00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXController on channel 1
+apple-dcp 2d6c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXController on channel 1
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXController on channel 3
+apple-dcp 2d6c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXController on channel 3
+apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 1
+apple-dcp 2d2c00000.dcp: AFK[ep:27]: new service DCPDPDevice on channel 3
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 5
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 7
+apple_sep 29e400000.sep: ready in 3116 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 9
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 11
+88	87	connected	HDMI-A-1       	600x340		37	87
+		value:
+		enums: On=0 Standby=1 Suspend=2 Off=3
+		value: 0
+		enums: Good=0 Bad=1
+		value: 0
+		value: 0
+		value:
+		value: 1
+		enums: Default=0 SMPTE_170M_YCC=1 BT709_YCC=2 XVYCC_601=3 XVYCC_709=4 SYCC_601=5 opYCC_601=6 opRGB=7 BT2020_CYCC=8 BT2020_RGB=9 BT2020_YCC=10 DCI-P3_RGB_D65=11 DCI-P3_RGB_Theater=12
+		value: 0
+		value:
+		enums: Automatic=0 Full=1 Limited 16:235=2
+		value: 0
+		enums: AUTO=0 RGB=1 YUV 4:4:4=2 YUV 4:2:2=3 YUV 4:2:0=4
+		value: 0
+		value: 10
+		enums: None=0 Full=1 Center=2 Full aspect=3
+		value: 0
+	95 Content Protection:
+		enums: Undesired=0 Desired=1 Enabled=2
+		value: 0
+	96 HDCP Content Type:
+		enums: HDCP Type0=0 HDCP Type1=1
+		value: 0
+		value:
+		enums: On=0 Standby=1 Suspend=2 Off=3
+		value: 0
+		enums: Good=0 Bad=1
+		value: 0
+  HDMI-A-1 conn_id=88
+  -- active HDCP negotiation check (Type 0, Type 1, repeat x2) via modetest --
+  HDCP try [pre-type0-1] type=0 -> Content Protection value=1 (after 8s)
+  HDCP try [pre-type1-2] type=1 -> Content Protection value=1 (after 8s)
+  HDCP try [pre-type0-3] type=0 -> Content Protection value=1 (after 8s)
+apple-dcp 2d2c00000.dcp: HDCP: transmitter on SEP channel 7
+apple-dcp 2d6c00000.dcp: HDCP: transmitter on SEP channel 9
+apple-dcp 28ec00000.dcp: V27 panel: ep 2b iface 1: dcpdptx-hdcp-interface (AppleDCPDPTXController)
+apple-dcp 28ec00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXController on channel 1
+apple-dcp 2d2c00000.dcp: HDCP: started the DP device endpoint 0x27
+apple-dcp 2d6c00000.dcp: HDCP: started the DP device endpoint 0x27
+apple-dcp 2d2c00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+apple-dcp 2d6c00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXController on channel 1
+apple-dcp 2d6c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXController on channel 1
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXController on channel 3
+apple-dcp 2d6c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXController on channel 3
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 5
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 7
+apple_sep 29e400000.sep: ready in 3116 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 9
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 11
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 13
+apple-dcp 2d2c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 15
+apple-dcp 2d2c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+apple-dcp 2d2c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+apple-dcp 2d2c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+apple-dcp 2d2c00000.dcp: HDCP: authentication failed at wait for DCP event: -125
+=== 9. 3 S2IDLE + 2 DEEP CYCLES (EXERCISES #5498 RTKIT + #5516 DWC3 + #5497 NVME + #5534 MACSMC/RTC + DCP/DCPEXT) ===
+rtcwake: wakeup from "mem" using /dev/rtc0 at Thu Dec 10 17:06:31 2026
+  s2idle#1 rtcwake_rc=0 success: 0 -> 1 boot_id_match=YES
+    card1-eDP-1: connected / enabled
+    card1-HDMI-A-1: connected / enabled
+rtcwake: wakeup from "mem" using /dev/rtc0 at Thu Dec 10 17:06:43 2026
+  s2idle#2 rtcwake_rc=0 success: 1 -> 2 boot_id_match=YES
+    card1-eDP-1: connected / enabled
+    card1-HDMI-A-1: connected / enabled
+rtcwake: wakeup from "mem" using /dev/rtc0 at Thu Dec 10 17:06:55 2026
+  s2idle#3 rtcwake_rc=0 success: 2 -> 3 boot_id_match=YES
+    card1-eDP-1: connected / enabled
+    card1-HDMI-A-1: connected / enabled
+rtcwake: wakeup from "mem" using /dev/rtc0 at Thu Dec 10 17:07:34 2026
+  deep#1 rtcwake: rc=0 success: 3 -> 4 boot_id_match=YES
+pmu f800: 00 fe 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | fault 867b: 00 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | o2w 271c: 00 00 | rtc 2000: 01 02 20 5c 55 92 ee 00 51 92 ee 00 00 00 01 00 
+fault-shadow bits: 12 13
+    card1-eDP-1: connected / enabled
+    card1-HDMI-A-1: connected / enabled
+rtcwake: wakeup from "mem" using /dev/rtc0 at Thu Dec 10 17:08:15 2026
+  deep#2 rtcwake: rc=0 success: 4 -> 5 boot_id_match=YES
+pmu f800: 00 fe 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | fault 867b: 00 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | o2w 271c: 00 00 | rtc 2000: 01 02 a0 5b 7e 92 ee 00 7a 92 ee 00 00 00 01 00 
+fault-shadow bits: 12 13
+    card1-eDP-1: connected / enabled
+    card1-HDMI-A-1: connected / enabled
+=== 10. POST-SLEEP VERIFICATION (NVME, USB, WIFI, BT, HDMI-AUDIO, CAMERA, AOP, SEP, GPU, RTKIT, ANE, DART/AVE, ERRORS) ===
+  post-sleep 64 MiB sha256=af0366b41047dccb843eeb271f1beae7cde392ff0d32ca697b3043edf49e1443 (match=YES)
+  usb devices post-sleep count=0
+wld0             DOWN           10.0.0.167/24 
+2 packets transmitted, 2 received, 0% packet loss, time 1053ms
+rtt min/avg/max/mdev = 1036.293/1562.304/2088.315/526.011 ms, pipe 2
+-- post-sleep silent HDMI audio test on plughw:8,0 --
+  post-sleep HDMI audio rc=0
+-- post-sleep camera 15 frames --
+<<<<<<<<<<<<<<<
+  post-sleep iio:device0: aop-sensors-als-temp in_temp_input=30125
+  post-sleep iio:device1: aop-sensors-accel in_accel_x_raw=-606
+  post-sleep iio:device2: aop-sensors-devmotion6 in_rot_quaternion_raw=1073726528 -1976859 -5376657 -9899 
+  post-sleep iio:device3: aop-sensors-las in_angl_raw=13
+  post-sleep iio:device4: aop-sensors-als in_colortemp_input=7256.008300
+  post-sleep iio:device5: aop-sensors-gyro in_anglvel_x_raw=8000
+  post-sleep hwrng 32B len=64
+  post-sleep ANE /sys/bus/platform/drivers/ane_t6021/308000000.ane runtime_status=suspended
+Selected GPU 0: Apple M3 Pro (G15S B1), type: IntegratedGpu, apiVersion: 4211051 (1.4.363), driverVersion: 109060195 (26.2.99) 
+-- post-sleep kernel errors/RTKit/warnings --
+apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 1
+dockchannel-hid 37ab28000.input: output report 0x40 to iface 0 (comm) failed with err 0xe00002c2
+apple_sep 29e400000.sep: matching unavailable this boot: cold-match preparation, SCRD credential, Catacomb restore, or identity proof did not complete; template state is unproven
+apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 5
+apple-dcp 2d2c00000.dcp: error opening audio service: -22
+apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 9
+apple-dcp 2d2c00000.dcp: error opening audio service: -22
+  NONE
+S3STACK9_ROW_DONE
+=== 11. SUPPLEMENT: PERF-PMU, CPUFREQ BUSY/IDLE, POST-SLEEP WIFI/BT/SEP/USB-PD ===
+  perf_event_open cycles: errno=13
+  perf_event_open instructions: errno=13
+  policy0 busy_cur=4056000 max=4056000
+  policy1 busy_cur=2748000 max=2748000
+  policy0 idle_cur=1596000 min=696000
+  policy1 idle_cur=2748000 min=744000
+wld0             UP             10.0.0.167/24 
+Controller 60:3E:5F:4A:E8:C8 (public)
+	Powered: yes
+	PowerState: on
+Linux version 7.3.0-s3stack9 (dj@pc) (clang version 23.1.3, LLD 23.1.3) #1 SMP PREEMPT_DYNAMIC Thu Dec 10 11:50:14 EST 2026
+Kernel command line: BOOT_IMAGE=/trial-s3stack9-Image root=UUID=57ca7eaf-9894-4f90-916c-5d79cec3093d rw rootflags=subvol=root plymouth.ignore-serial-consoles user4k=on loglevel=4 rd.udev.log_level=3 systemd.show_status=auto console=tty0
+mem auto-init: stack:off, heap alloc:off, heap free:off
+apple-stockholm 3-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+apple_sep 29e400000.sep: ready in 3116 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+apple_sep 29e400000.sep: the enclave is back from its sleep request
+apple_sep 29e400000.sep: the enclave is back from its sleep request
+  perf_event_open (root) cycles: 8823936 (work=0)
+  perf_event_open (root) instructions: 34455988 (work=0)
