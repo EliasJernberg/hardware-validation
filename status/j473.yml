@@ -45,15 +45,14 @@ features:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261210-edge-c12102302-a83e69cc.log
     kernel: a83e69cc592b
-    note: 'EDGE cut c12102302-a83e69cc. Separate Aura #788 exact Stage 2 one-shot c4fa6c0f with the
-      installed kernel: desktop up, 0 failed units, GPU errors, DART faults or oops. Production Stage
-      2 checksum unchanged on return. https://github.com/aurora-silicon/aura/pull/788#issuecomment-7588943105
-      Combined one-shot Stage 2 trial bed2af97 with Aura #784 4371e6da0848 and
-      #785 e0fecbd9efd1, changed files matching both heads, on kernel 3ab95c81a636.
-      Boot and HDMI worked, GPU render passed 3/3 with no GPU errors, DART faults
-      or oopses. Geoclue timed out only on the trial. Production loader and saved
-      entry were restored byte-for-byte. The trial covered normal boot on T8112.
-      https://github.com/aurora-silicon/aura/pull/784#issuecomment-7588463208
+    note: 'EDGE cut c12102302-a83e69cc. Separate Aura #788 exact Stage 2 one-shot
+      c4fa6c0f with the installed kernel: desktop up, 0 failed units, GPU errors,
+      DART faults or oops. Production Stage 2 checksum unchanged on return. https://github.com/aurora-silicon/aura/pull/788#issuecomment-7588943105
+      Combined one-shot Stage 2 trial bed2af97 with Aura #784 4371e6da0848 and #785
+      e0fecbd9efd1, changed files matching both heads, on kernel 3ab95c81a636. Boot
+      and HDMI worked, GPU render passed 3/3 with no GPU errors, DART faults or oopses.
+      Geoclue timed out only on the trial. Production loader and saved entry were
+      restored byte-for-byte. The trial covered normal boot on T8112. https://github.com/aurora-silicon/aura/pull/784#issuecomment-7588463208
       https://github.com/aurora-silicon/aura/pull/785#issuecomment-7588463878'
     state: working
   cpu-info:
@@ -103,14 +102,14 @@ features:
       restored cleanly.'
     state: working
   display-audio:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: Apple HDMI ALSA card 8 completes silent 1 s
-      48 kHz stereo S16_LE PCM playback (rc=0) to Acer QG270 S3; audible multichannel/sink
-      verification still pending daytime/hands'
-    state: partial
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/fb07f88/evidence/j473/20261129-pipewire-monitor-audio.log
+    kernel: a384e81f
+    note: 'Signed PipeWire aurora2 and UCM 10-7: EDID names, GNOME switching and 618
+      continuous XRUN-free stereo seconds on each isolated USB-C DP and native HDMI
+      output. Separate multichannel and simultaneous-output coverage remains outside
+      this result.'
+    state: working
   egpu:
     aura: 1.0.0b19
     date: '2026-12-08'
@@ -162,11 +161,9 @@ features:
     note: 'Released EDGE 84734bd09c79 (#4946+#4947+#5005): SEP transmitters ch5/ch7,
       eps 0x27/0x2b started, Content Protection property exposed on HDMI-A-1 + DP-1..2;
       HDMI-A-1 transitions to Desired on Type 0/DPMS/Type 1 (non-HDCP-2.2 Acer sink
-      returns -125; needs HDCP 2.2 sink for Enabled).
-      Separate linux#5526 module trial at 2cf25a9793e1: HDMI picture, GNOME and
-      two s2idle cycles passed with no warnings. HDCP stayed Desired in both
-      the trial and control on that HDMI sink.
-      https://github.com/aurora-silicon/linux/pull/5526'
+      returns -125; needs HDCP 2.2 sink for Enabled). Separate linux#5526 module trial
+      at 2cf25a9793e1: HDMI picture, GNOME and two s2idle cycles passed with no warnings.
+      HDCP stayed Desired in both the trial and control on that HDMI sink. https://github.com/aurora-silicon/linux/pull/5526'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19
