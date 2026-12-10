@@ -21,6 +21,10 @@ features:
     date: '2026-12-03'
     evidence: https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614
     kernel: e7109a0e77bd
+    note: 'Separate contributor SPMI boot check with Linux #5511 source ff9968c3 on
+      7.3.0-j616c-272-next1+: both disabled buses produced 0 deferred-probe timeouts
+      and devices_deferred was empty. The running kernel commit was not reported.
+      https://github.com/aurora-silicon/linux/pull/5511'
     state: working
   deep-sleep:
     aura: 1.0.0b19-g70d844e3
