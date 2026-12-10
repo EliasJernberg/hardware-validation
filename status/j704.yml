@@ -303,6 +303,15 @@ features:
     note: v4l2request picks /dev/video16 (Apple scaler/CSC) as the format converter
       during AV1 decode
     state: working
+  sdcard:
+    by: EliasJernberg
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/linux/discussions/142#discussioncomment-20290011
+    kernel: 14e63160a54a
+    note: sdhci-pci 17a0:9755, UHS-I SDR104 SDHC card; O_DIRECT read 32-35 MB/s, 64
+      MiB write read back with matching sha256, 0 mmc errors; non-default cmdline,
+      stub 27.2
+    state: working
   sensors-aop:
     aura: 1.0.0b19
     by: wyr1028
