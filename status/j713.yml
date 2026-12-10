@@ -6,7 +6,13 @@ features:
     evidence: evidence/j713/20261210-m4-272-ane-computed-rule-696ced27.log
     kernel: 696ced27
     note: '27.2: computed H16 preload rule accepted (linux#5267, merged 0e606ae1);
-      add128 x1000 PASS'
+      add128 x1000 PASS.
+      Linux #5486 exact changed files at b814fc37cf3c in one-shot batch gxb1210c:
+      with the same temporary denoise network, saved EDGE failed from the second
+      reopen and the trial completed 21 network setups with zero failures across
+      12 short reopens and eight longer captures. Five ANE opens and one s2idle
+      passed. Saved kernel restored and the network removed.
+      https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7591405400'
     state: working
   av1:
     aura: dev-13ecd872706b
@@ -81,7 +87,16 @@ features:
       source-path=/dev/video0 for the Apple ISP and delivered 12/12 1080p NV12
       buffers to a null sink. The authenticated stock packages were reinstalled
       and the saved boot and denoise source were verified.
-      https://github.com/aurora-silicon/fedora-aurora/pull/718'
+      https://github.com/aurora-silicon/fedora-aurora/pull/718
+      Linux #5483 changed files at 991c0ebf51a8 in one-shot batch gxb1210c:
+      3040x2880 delivered 90 frames at 30 fps before and after s2idle, with
+      1080p30 working after each switch and zero camera or GPU errors.
+      https://github.com/aurora-silicon/linux/pull/5483#issuecomment-7591403925
+      Linux #5485 changed files at a561a6f500eb in the same batch: 1080p60
+      delivered 180 frames at 60 fps before and after s2idle, and the paired
+      1080p30 runs delivered 90 each. Toggling fps60 removed and restored the
+      60 fps intervals. Zero camera errors. Saved kernel restored for both rows.
+      https://github.com/aurora-silicon/linux/pull/5485#issuecomment-7591404664'
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
@@ -409,7 +424,12 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
     kernel: 84734bd09c79
     note: 'Released EDGE 84734bd09c79: apple_pmp + macsmc_hwmon + macsmc_soc_die +
-      macsmc_battery hwmon active'
+      macsmc_battery hwmon active.
+      Linux #4857 shared thermal path regression test at 57936cb5a243 in one-shot
+      batch gxb1210c: all three thermal zones read normally, cooling states stayed
+      at zero and both CPU clusters retained their full ceiling around GPU load
+      and s2idle. The no-trip run covered the shared code on T8132. Saved kernel
+      restored. https://github.com/aurora-silicon/linux/pull/4857#issuecomment-7591406079'
     state: working
   sme:
     aura: 1.0.0b19
