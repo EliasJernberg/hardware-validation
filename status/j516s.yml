@@ -77,8 +77,11 @@ features:
     date: '2026-12-03'
     evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
     kernel: cff875630c61+4056+4057
-    note: apple-isp sensor 0x558, 1920x1080 NV12, 30 frames at 29.98 fps, no repeats
-      (v4l2, portal not run)
+    note: 'apple-isp sensor 0x558, 1920x1080 NV12, 30 frames at 29.98 fps, no repeats
+      (v4l2, portal not run). Linux #5485 regression row at a561a6f500eb on
+      7.3.0-s3stack8: 30 fps listed first in all NV12 modes, no 60 fps interval,
+      30 frames captured with zero ISP errors, 3/3 s2idle and 2/2 deep passed.
+      https://github.com/aurora-silicon/linux/pull/5485#issuecomment-7587459574'
     state: working
   cpu-info:
     aura: 1.0.0b17-g683a128b

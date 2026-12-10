@@ -6,7 +6,12 @@ features:
     date: '2026-12-10'
     evidence: evidence/j615/20261210-default-5c54ae5a-reverify.log
     kernel: 7.3.0-5c54ae5ad223
-    note: EDGE-A 5c54ae5a re-verify (zero reboot)
+    note: 'EDGE-A 5c54ae5a re-verify (zero reboot). Linux #5486 b814fc37cf3c in
+      guarded batch gxb1210c with a temporary denoise network: 16 network setups,
+      12 short reopens and four captures passed before and after s2idle. Streams
+      ran at 30 fps with zero H16 command failures or kernel warnings. This J615
+      row had no before/after control. The temporary network was removed.
+      https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7591728927'
     state: working
   av1:
     aura: dev-13ecd872706b
@@ -83,7 +88,11 @@ features:
       published source-path=/dev/video0 for the Apple ISP and delivered 12/12
       1080p NV12 buffers to a null sink. Authenticated release-14 RPMs restored,
       with saved boot, Enforcing and zero failed units verified.
-      https://github.com/aurora-silicon/fedora-aurora/pull/718#issuecomment-7590566334'
+      https://github.com/aurora-silicon/fedora-aurora/pull/718#issuecomment-7590566334
+      Linux #5485 at a561a6f500eb: 1080p30 passed before and after s2idle and
+      all 12 short reopens passed. No 60 fps interval was offered with fps60 on
+      or off. Zero failed units or kernel warnings.
+      https://github.com/aurora-silicon/linux/pull/5485#issuecomment-7591733077'
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
