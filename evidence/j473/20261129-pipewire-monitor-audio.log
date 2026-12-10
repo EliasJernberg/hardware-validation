@@ -1,0 +1,4 @@
+Saved m2combo30 a384e81f, signed PipeWire 1.6.11 aurora2 and ALSA UCM 10-7.
+MSI USB-C DP and Acer native HDMI each exposed an EDID-derived sink name.
+GNOME Quick Settings selected the exact PipeWire sink for each output and restored the original default.
+Separate 620 s stereo digital-zero streams recorded 618 continuous PCM seconds per output, no sampled XRUNs or interruptions, and probe exit 0. Multichannel was outside this run.

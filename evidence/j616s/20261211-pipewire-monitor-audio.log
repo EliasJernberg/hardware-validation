@@ -1,0 +1,4 @@
+Saved Edge 3ab95c81a636.
+MSI DisplayPort sink named from EDID. GNOME Quick Settings selected the exact sink and restored the original default.
+620 s stereo digital-zero stream recorded 619 running samples, 618 continuous PCM seconds, PipeWire ERR 0 to 0, no sampled XRUNs or interruptions, and probe exit 0.
+Native HDMI was disconnected during this run. Native HDMI follow-up is tracked at linux#4702.

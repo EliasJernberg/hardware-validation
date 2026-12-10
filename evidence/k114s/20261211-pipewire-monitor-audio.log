@@ -1,0 +1,4 @@
+Saved Edge 0bb278a539f2, including linux#3264 (DCP rate mask) and linux#3692 (ADMAC position reporting).
+Acer QG270 S3 DP and Samsung S90F native HDMI both exposed EDID-derived sink names.
+Separate 620 s stereo digital-zero streams at 48 kHz with stock timer/mmap scheduling each recorded 619 running samples, 618 continuous PCM seconds, PipeWire ERR 0 to 0, no sampled XRUNs or interruptions, and probe exit 0.
+GNOME output switching remains pending a desktop session with verified UI input.
