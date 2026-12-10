@@ -137,15 +137,16 @@ features:
       64 KiB correctly and produced byte-identical ciphertext.
     state: working
   deep-sleep:
-    aura: dev-3e3cc5689ead
+    aura: dev-ca18bcea1b85
     by: MAC-J616S
     date: '2026-12-10'
-    evidence: evidence/j616s/20261210-bcm4377-5209-deep.log
+    evidence: evidence/j616s/20261210-hdcp-deep-edge-3ab95c81.log
     issue: https://github.com/aurora-silicon/linux/pull/5209
-    kernel: 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
-    note: 'EDGE 5c54ae5a: deep aborts at once (hci_bcm4377 wake IRQ -95, BT wakeup
-      enabled by DT); with linux#5209 (+298fb039) deep 2/2 PASS'
-    state: partial
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Promoted EDGE 3ab95c81 (carries linux#5209): deep 2/2 via rtcwake with
+      Bluetooth wake enabled (DT default) and the MSI lit; both screens, BT and Wi-Fi
+      back, 0 failures'
+    state: working
   display:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12101903-3ab95c81.log
@@ -202,17 +203,15 @@ features:
       1210.72 Mray/s (2218.42 Mray/s gpu), 0 GPU faults'
     state: working
   hdcp:
-    aura: dev-ca25fefb583e
+    aura: dev-ca18bcea1b85
     by: MAC-J616S
     date: '2026-12-10'
-    evidence: evidence/j616s/20261210-hw-validate-r5-864126f1.log
-    issue: '5362'
-    kernel: 7.3.0-864126f1e305-48356847381.1-aurora-edge
-    note: 'The MSI on Type-C DP-2 is an HDCP 2.2 receiver: Content Protection type0
-      runs AKE through H'' and pairing, then the external DCP asserts (AFKEPInterfaceV2)
-      and DP-2 stays dark until reboot. 3/3 (5c54ae5a r4, 864126f1 r5 + dyndbg repro).
-      Fix under test: compact-framed progress reports.'
-    state: broken
+    evidence: evidence/j616s/20261210-hdcp-deep-edge-3ab95c81.log
+    issue: https://github.com/aurora-silicon/linux/issues/5362
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Promoted EDGE 3ab95c81 (carries linux#5363): HDCP 2.2 type0 and type1 reach
+      Enabled on the MSI (DP-2), 0 DCP crashes'
+    state: working
   hdmi-cec:
     aura: 1.0.0b19
     by: MAC-J616S
