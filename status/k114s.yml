@@ -93,16 +93,17 @@ features:
       centre. Automatic kernel ownership remains under test. Optical receipt https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7511597902
     state: working
   center-stage:
-    aura: 1.0.0b19
-    by: CAMLED-ALL
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/camera-denoise/pull/25#issuecomment-7468982054
+    aura: 20261210-main-10f2289c
+    by: MAC-K114S
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/linux/issues/4398#issuecomment-7578281181
     issue: https://github.com/aurora-silicon/linux/issues/4398
-    kernel: f5f6446c0265
-    note: 'Center Stage framing plugin merged (camera-denoise#25 @7dbd8037). Head
-      row on saved f5f6446c: live apple-isp 1080p NV12 through the plugin, 578 frames,
-      a face detected every second, 3.8-9.8 ms/frame. Still partial: not in the distro
-      package yet (fedora-aurora#673) and no moving-face row.'
+    kernel: 0bb278a539f2
+    note: 'Signed aurora-camera-denoise-framing 0.1.0-14.fc44 on promoted 0bb278a539f2:
+      matches [sensor:imx958-uw], publishes 5 formats + camera.framing.supported=true
+      and accepts camera.framing=true once /sys/class/video4linux/video0/device/sensor
+      is populated after first open. Still partial: fresh-boot -ENODATA before first
+      capture rejects framing, plus moving-face row and Desk View open (linux#4398).'
     state: partial
   cpu-info:
     aura: 1.0.0b19
