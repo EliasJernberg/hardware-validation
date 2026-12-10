@@ -152,7 +152,11 @@ features:
     date: '2026-12-06'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-ext-display.log
     kernel: f5f6446c0265
-    note: MSI 2560x1440 @ 280 Hz, HDR correct (Ryan)
+    note: 'MSI 2560x1440 @ 280 Hz, HDR correct (Ryan). Linux #5393 at
+      d9074c81eadd on 7.3.0-sharedrate brought up both 1080p60 dock displays
+      at HBR2 after about ten seconds of relinks, with zero DPTX FIFO errors,
+      SELinux denials or failed units. The baseline did not reproduce the bug
+      with this display pair. https://github.com/aurora-silicon/linux/pull/5393'
     state: working
   ext-display-max:
     by: RyanTheTide

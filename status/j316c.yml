@@ -149,9 +149,13 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/linux/issues/4593
     kernel: 1675a623
-    note: 2560x1440 DP monitor in USB-C alt mode and a second one through a Dell WD22TB4
+    note: '2560x1440 DP monitor in USB-C alt mode and a second one through a Dell WD22TB4
       (one display per port) both work; HDMI not tested. stub 13.5, system firmware
-      27.2
+      27.2. Linux #5393 at d9074c81eadd with two 2560x1440@165 monitors on one
+      WD22TB4 dock: 7/7 attaches showed both pictures versus 0/7 on base, with
+      equal HBR2 rates and zero FIFO lines versus 1,208. Attach took 11.2 to
+      13.0 seconds except one 19.2-second case, with self-recovering link faults.
+      https://github.com/aurora-silicon/linux/pull/5393'
     state: working
   ext-display-max:
     aura: 1.0.0b20
