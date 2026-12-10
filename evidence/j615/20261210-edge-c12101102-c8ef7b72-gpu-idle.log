@@ -1,0 +1,78 @@
+# J615 linux#5185 re-verify on EDGE c12101102-c8ef7b72 (2026-12-10)
+
+What: first EDGE cut carrying linux#5185 (605f899e, T8122 G15G firmware-managed GPU idle power-off). J615 (M3 Air 15, T8122, 26B123),
+kernel 7.3.0-c8ef7b72ed21-48409914958.1-aurora-edge as a grub2-reboot one-shot (live aura Stage 2 + U-Boot, EDGE j615 DTB), default cmdline.
+How: work/mac-j615/run-5185-edge.frozen.sh (trio-mj.frozen-5340.sh compose/stage/trial/restore/unstage + kmod-guard). ps_gfx = PMGR
+0x2d0700000+0x1e0 via the debugfs regmap. Files: drive.log (full run), 5340-row.log (the row).
+Result: cold idle 0x1000230f (gated) x4; glmark2 load 0x1f0023ff; post-load idle 0x1000230f -> #5185 PASS on EDGE.
+After one committed deep (rtc mem 10 s): 0x1f0023ff stays on = known linux#5340 (not a #5185 regression). Health: Enforcing, 0 failed, 0 oops.
+Restored saved default 864126f1 (verified), lock released 11:22.
+Users: lane MAC-J615, hardware-validation j615 gpu cell, linux#5185/#5340. Tainted: no (our own measurements).
+
+--- row log ---
+=== 1. COLD-BOOT IDLE (+5s) ===
+SYSFS: agx_stats 'utilisation_status valid\nutil_tiler_percent 0\nutil_renderer_percent 0\nutil_device_percent 0\npstate_status unsupported\npstate unsupported\nrequested_frequency_hz '
+PS_GFX 001e0: 1000230f
+GENPD gfx on 0
+GENPD  292400000.gpu active 0 SW
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S0: main=0 MHz auxiliary=0 MHz core=125 mV SRAM=790 mV
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S1: main=338 MHz auxiliary=338 MHz core=635 mV SRAM=790 mV
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S2: main=618 MHz auxiliary=618 MHz core=675 mV SRAM=790 mV
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S3: main=796 MHz auxiliary=796 MHz core=720 mV SRAM=790 mV
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S4: main=928 MHz auxiliary=836 MHz core=760 mV SRAM=790 mV
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S5: main=1056 MHz auxiliary=952 MHz core=795 mV SRAM=795 mV
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S6: main=1170 MHz auxiliary=1053 MHz core=850 mV SRAM=850 mV
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S7: main=1278 MHz auxiliary=1152 MHz core=890 mV SRAM=890 mV
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: GPU ADT DVFS S8: main=1338 MHz auxiliary=1204 MHz core=915 mV SRAM=915 mV
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: M4 initdata (26B123 G15G): 31 objects, 12 submit channel pairs, 46 register-map slots, S1 startup (S8 tables)
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: G16: stopped UAT epoch published, root[0..2]=0x0 0x0 0x101fff74003
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: RTKit: Initializing (protocol version 12)
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: mapped firmware crash storage 0x1000192c000/0x8000
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: G16: firmware PPL magic 0x4b1d000000000003 after 1256 us
+Dec 10 00:18:39 m3-mba kernel: aurora-g16 292400000.gpu: G16: 27.2 host block published, scratch 0xb656689
+Dec 10 00:18:40 m3-mba kernel: aurora-g16 292400000.gpu: M4 firmware accepted owned initdata root0xfffffc2000000000, NOP and policy; READY (scheduler 0)
+Dec 10 00:18:40 m3-mba kernel: aurora-g16 292400000.gpu: G16: firmware at READY, starting the backend
+Dec 10 00:18:40 m3-mba kernel: aurora-g16 292400000.gpu: G16: M4 queue/resource graphs initialized
+Dec 10 00:18:42 m3-mba systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+Dec 10 00:18:42 m3-mba systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+PS_GFX 001e0: 1000230f
+PS_GFX 001e0: 1000230f
+PS_GFX 001e0: 1000230f
+=== 2. ACTIVE GLMARK2 ===
+SYSFS: agx_stats 'utilisation_status valid\nutil_tiler_percent 97\nutil_renderer_percent 97\nutil_device_percent 97\npstate_status unsupported\npstate unsupported\nrequested_frequency_'
+PS_GFX 001e0: 1f0023ff
+GENPD gfx on 0
+GENPD  292400000.gpu active 0 SW
+    Surface Size:   800x600 windowed
+=======================================================
+[build] duration=4: FPS: 8411 FrameTime: 0.119 ms
+=======================================================
+                                  glmark2 Score: 8410 
+=======================================================
+=== 3. POST-LOAD IDLE (+5s) ===
+SYSFS: agx_stats 'utilisation_status valid\nutil_tiler_percent 0\nutil_renderer_percent 0\nutil_device_percent 0\npstate_status unsupported\npstate unsupported\nrequested_frequency_hz '
+PS_GFX 001e0: 1000230f
+GENPD gfx on 0
+GENPD  292400000.gpu active 0 SW
+s2idle [deep]
+=== 4. REAL COMMITTED DEEP (pm_test=none) ===
+[none] core processors platform devices freezer
+rtcwake: wakeup from "mem" using rtc1 at Thu Dec 10 00:20:14 2026
+RC=0
+-- 4. REAL COMMITTED DEEP idle +5s
+PS_GFX 001e0: 1f0023ff
+Dec 10 00:20:03 m3-mba kernel: PM: suspend entry (deep)
+Dec 10 00:20:15 m3-mba kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+Dec 10 00:20:15 m3-mba kernel: PM: suspend devices took 0.787 seconds
+Dec 10 00:20:15 m3-mba kernel: aurora-g16 292400000.gpu: GPU domain after the wake: 0x1f0023ff (floor 0, saved 0x1f0023ff)
+Dec 10 00:20:15 m3-mba kernel: aurora-g16 292400000.gpu: RTKit: Initializing (protocol version 12)
+Dec 10 00:20:15 m3-mba kernel: aurora-g16 292400000.gpu: GPU firmware back in 2526 us
+Dec 10 00:20:15 m3-mba kernel: PM: resume devices took 0.570 seconds
+Dec 10 00:20:15 m3-mba kernel: PM: suspend exit
+                                  glmark2 Score: 10415 
+-- 4. REAL COMMITTED DEEP post-load idle +5s
+PS_GFX 001e0: 1f0023ff
+PS_GFX 001e0: 1f0023ff
+PS_GFX 001e0: 1f0023ff
+PS_GFX 001e0: 1f0023ff
+POST_HEALTH selinux=Enforcing failed=0 oops=0
