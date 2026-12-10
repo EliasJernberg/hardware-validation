@@ -150,7 +150,15 @@ features:
       Mesa #2357 exact b3c428ec673c on the same kernel: 3,628/4,420 Vulkan
       CTS pass with zero failures or GPU faults. The run covered fragment
       side effects, atomics, subgroups, rasterization and derivatives.
-      https://github.com/aurora-silicon/mesa/pull/2357'
+      https://github.com/aurora-silicon/mesa/pull/2357
+      Mesa #2359 exact a3f87a2382f5 on the same kernel: 36/36 texel-fetch bounds
+      cases and 1,319/3,005 Vulkan CTS cases passed, with zero failures or GPU
+      faults. https://github.com/aurora-silicon/mesa/pull/2359
+      Mesa #2360 exact b4358bfc637e on the same kernel: 602/734 push-descriptor
+      CTS and smoke cases passed with zero failures. The broader robustness2
+      sample passed 2,174/2,970 with zero command-buffer end or data failures.
+      There were 256 pre-existing pipeline creation refusals.
+      Zero GPU faults. https://github.com/aurora-silicon/mesa/pull/2360'
     state: working
   hdcp:
     aura: 1.0.0b19-g4d795572
