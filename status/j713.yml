@@ -184,7 +184,9 @@ features:
     note: 'EDGE cut c12102302-a83e69cc. Mesa #2350 exact eb79e3a4 on J713, kernel 3ab95c81: base set
       FEW_PRIMITIVES on 110-draw renders; the head cleared it, and both kept it for small renders.
       52,931 GL CTS cases had three timing-only Pass/CompatibilityWarning changes and zero GPU firmware
-      errors. https://github.com/aurora-silicon/mesa/pull/2350#issuecomment-7589378031'
+      errors. https://github.com/aurora-silicon/mesa/pull/2350#issuecomment-7589378031. Mesa #2216
+      exact 5ff1add3 against 07dabcf3 on kernel 3ab95c81a636: 16,027 Vulkan CTS cases per arm, 9,843
+      pass and 6,184 unsupported in both arms, with no changed cases or GPU firmware crashes. https://github.com/aurora-silicon/mesa/pull/2216#issuecomment-7587557077'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
