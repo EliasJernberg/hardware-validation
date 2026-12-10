@@ -160,13 +160,12 @@ features:
     note: EDGE cut c12101417-0bb278a5
     state: working
   display-audio:
-    by: MAC-K114S
-    date: '2026-12-10'
-    evidence: evidence/k114s/20261210-hdmi-audio-heard-0bb278a5.log
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/fb07f88/evidence/k114s/20261211-pipewire-monitor-audio.log
     kernel: 0bb278a539f2
-    note: 'Native HDMI audio heard on the saved default 0bb278a5: tone + 45 s music
-      on card 8 (Apple HDMI, plughw:8,0) played clearly on the Samsung S90F (Ryan
-      12-10, via AirPods on the TV). DP/tunneled ELD + jack OK since 12-05.'
+    note: Acer DP and Samsung native HDMI named from EDID and each ran 618 continuous
+      stereo seconds with ERR 0 to 0 and no sampled XRUNs. Earlier audible native-HDMI
+      check also passed. GNOME switching remains pending.
     state: working
   egpu:
     aura: 1.0.0b19
@@ -206,15 +205,15 @@ features:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
     kernel: f5f6446c0265
-    note: 'Apple M5 Pro (G17S B1) Mesa 26.3.0-devel (d1c183b2c3): gpubench-vk render.light 130.3 us/submit
-      rc 0, gpubench-gl 134.7 us/submit rc 0, 0 GPU faults. Mesa #2216 exact 5ff1add3 against 07dabcf3
-      on kernel 0bb278a539f2: 16,027 Vulkan CTS cases per arm, 9,843 pass and 6,184 unsupported in
-      both arms, with no changed cases or GPU firmware crashes. https://github.com/aurora-silicon/mesa/pull/2216#issuecomment-7587557077
+    note: 'Apple M5 Pro (G17S B1) Mesa 26.3.0-devel (d1c183b2c3): gpubench-vk render.light
+      130.3 us/submit rc 0, gpubench-gl 134.7 us/submit rc 0, 0 GPU faults. Mesa #2216
+      exact 5ff1add3 against 07dabcf3 on kernel 0bb278a539f2: 16,027 Vulkan CTS cases
+      per arm, 9,843 pass and 6,184 unsupported in both arms, with no changed cases
+      or GPU firmware crashes. https://github.com/aurora-silicon/mesa/pull/2216#issuecomment-7587557077
       Mesa #2350 exact eb79e3a4eb61 on kernel 0bb278a539f2: all 8,153 GL CTS case
       outcomes matched base (7,798 pass, 323 unsupported, 28 failures in each arm).
-      The 110-draw control produced 50 correct frames in each arm and zero GPU
-      errors. The base already omitted FEW_PRIMITIVES here.
-      https://github.com/aurora-silicon/mesa/pull/2350#issuecomment-7590578852'
+      The 110-draw control produced 50 correct frames in each arm and zero GPU errors.
+      The base already omitted FEW_PRIMITIVES here. https://github.com/aurora-silicon/mesa/pull/2350#issuecomment-7590578852'
     state: working
   gpu-neural:
     aura: 1.0.0b19
@@ -548,17 +547,14 @@ features:
     note: 'Stub 27.2. AppleK114 audio card is present. SpeakerGuard v2 is enabled
       but inactive because the AID49 admission condition refuses unqualified playback.
       Speakers remain muted at the kernel floor. Exact #343 passed on a virtual null
-      sink with physical speakers silent.
-      Contributor row asahi-audio#64, rule text matching
-      9a29a71689138bbb5c83912d9e0fe789438800ed, tested as a WirePlumber drop-in
-      on kernel 0bb278a539f2 with a Plugable dock. At the login screen with no
-      saved default, selection changed from dock S/PDIF (1108) to internal
-      speakers (1000). The test was silent and covered default sink selection.
-      https://github.com/aurora-silicon/asahi-audio/pull/64
-      Contributor silent greeter test for speakerguardd#382 at exact
-      aa5ccbd58bd95ce13b98ca857bf5f7196c18befa, Fedora 44 kernel 0bb278a539f2:
-      greeter graph present, protection ready and zero trips. Audible chime test pending.
-      https://github.com/aurora-silicon/speakerguardd/pull/382#issuecomment-7589880444'
+      sink with physical speakers silent. Contributor row asahi-audio#64, rule text
+      matching 9a29a71689138bbb5c83912d9e0fe789438800ed, tested as a WirePlumber drop-in
+      on kernel 0bb278a539f2 with a Plugable dock. At the login screen with no saved
+      default, selection changed from dock S/PDIF (1108) to internal speakers (1000).
+      The test was silent and covered default sink selection. https://github.com/aurora-silicon/asahi-audio/pull/64
+      Contributor silent greeter test for speakerguardd#382 at exact aa5ccbd58bd95ce13b98ca857bf5f7196c18befa,
+      Fedora 44 kernel 0bb278a539f2: greeter graph present, protection ready and zero
+      trips. Audible chime test pending. https://github.com/aurora-silicon/speakerguardd/pull/382#issuecomment-7589880444'
     state: partial
   stub-272:
     aura: 1.0.0b19
