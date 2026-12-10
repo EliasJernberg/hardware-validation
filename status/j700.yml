@@ -11,12 +11,13 @@ features:
       (+64 IRQs) and 40/40 exact p50 119.7 us post-s2idle (+71 IRQs), 0 errors'
     state: working
   av1:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: V4L2 AVD AV1 decode 60/60 frames BIT-EXACT
-      vs reference YUV'
+    aura: 1.0.0b20-gfaaeed17
+    by: DjDeveloperr
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
+    kernel: 7.3.0+
+    note: 'Default 7.3.0+ (731845f6): V4L2 AVD v4l2slav1dec 60/60 frames BIT-EXACT
+      vs SW reference (md5 8b6d5c01e007)'
     state: working
   battery:
     date: '2026-12-10'
@@ -112,12 +113,14 @@ features:
       active
     state: working
   deep-sleep:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: rtcwake -d rtc0 (apple-pmu-rtc) -m mem -s 15
-      PASS (dt=16s, success 2->3, fail 0->0, 0 oops)'
+    aura: 1.0.0b20-gfaaeed17
+    by: DjDeveloperr
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
+    kernel: 7.3.0+
+    note: 'Default 7.3.0+ (731845f6): 3/3 rtcwake -d rtc0 -m mem -s 10 (mem_sleep=deep)
+      PASS (dt=11s each, success 0->3, fail 0, boot object resumes 0->3, f702=00,
+      0 oops)'
     state: working
   display:
     date: '2026-12-10'
@@ -191,18 +194,13 @@ features:
     note: apple-jpeg /dev/video13 gst v4l2jpegenc 15f 640x360 NV12 PASS (267,677 B)
     state: working
   mic-lid-disconnect:
-    aura: 1.0.0b19
-    by: NEO-GREEN
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-mic-lid-353-750aeaa9.log
-    issue: https://github.com/aurora-silicon/speakerguardd/pull/353
-    kernel: f5f6446c0265
-    note: 'speakerguardd#353 merged (30876bef, exact head 750aeaa9): the SGv2 mic
-      follows Internal Mic Jack, so with the lid closed it leaves the graph and Settings,
-      and returns as the default input on open. Exact-head J700 row PASS (lid via
-      uinput SW_LID). Kernel cut already worked (closed capture = silence). Pinned
-      in Fedora by fedora-aurora#653 (3bcdab9b); reaches installs with the next signed
-      publish.'
+    aura: 1.0.0b20-gfaaeed17
+    by: DjDeveloperr
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
+    kernel: 7.3.0+
+    note: 'Default 7.3.0+ (731845f6), speakerguardd-v2 0.72: uinput SW_LID close removes
+      sgv2.mic.j700 from PipeWire; open restores it as default source'
     state: working
   mics:
     date: '2026-12-10'
@@ -225,12 +223,13 @@ features:
       MATCH'
     state: working
   nvram:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-nfc-nvram.log
-    kernel: f5f6446c0265
-    note: write/read/delete round trip of a test variable
+    aura: 1.0.0b20-gfaaeed17
+    by: DjDeveloperr
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
+    kernel: 7.3.0+
+    note: 'Default 7.3.0+ (731845f6): asahi-nvram on /dev/mtd3 write/read/delete round-trip
+      PASS'
     state: working
   perf-pmu:
     date: '2026-12-10'
@@ -239,27 +238,23 @@ features:
     note: perf stat cycles + instructions counted on both P (cpu0) and E (cpu4) clusters
     state: working
   power-profiles:
-    aura: 1.0.0b18-g16648d69
+    aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-pass19-main-fb973d77-mesa-9a6982bc-e2e.log
-    kernel: fb973d7754c19
-    note: 'CLPC power profiles + SMC low-power notice zETM (linux#4955, linux@main
-      fb973d7754c19): balanced <-> low-power switches P-cluster ceiling 4044 <-> 3144
-      MHz with zETM records 0->1->2 pre-sleep and 3->4 post-s2idle (update errors:
-      0). Live ADT /arm-io/aon-ptd ptd_data_table lacks IFtb/2PCR (no apple-aon-ptd-hwmon
-      on J700).'
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
+    kernel: 7.3.0+
+    note: 'Default 7.3.0+ (731845f6): tuned-adm + UPower.PowerProfiles switch P-cluster
+      ceiling 4044 <-> 3144 MHz cleanly across balanced/powersave/aurora-performance'
     state: working
   prores:
-    aura: 1.0.0b19
-    by: VENC-ALL
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261207-prores-parity-f5f6446c.log
-    kernel: f5f6446c0265
-    note: 'apple-prores on saved EDGE f5f6446c + ffmpeg-free-9.0.2-4.fc45.aurora2
-      / gstreamer1-plugins-good-1.28.9-1.fc45.aurora1: ffmpeg prores_v4l2m2m HQ 1080p
-      (0 errors, PSNR Y 36.09 dB) and GStreamer v4l2proresenc Proxy 1080p (0 errors,
-      PSNR Y 31.32 dB). Preserves 12-05 V4L2 7/7 decode+encode baseline.'
+    aura: 1.0.0b20-gfaaeed17
+    by: DjDeveloperr
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
+    kernel: 7.3.0+
+    note: 'Default 7.3.0+ (731845f6): apple-prores (/dev/video10, id 0x40010) V4L2
+      M2M NV16->PRES 4/4 1920x1088 HQ frames (1.13 MB, 0 ffmpeg decode errors, PSNR
+      avg 22.71 dB)'
     state: working
   reboot:
     date: '2026-12-10'
@@ -364,12 +359,13 @@ features:
       Left-back VDM route via m3 (partner 0x73213102) up (rc 0)
     state: working
   video:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: V4L2 AVD H.264/HEVC/VP9 decode 60/60 frames
-      BIT-EXACT vs reference YUV'
+    aura: 1.0.0b20-gfaaeed17
+    by: DjDeveloperr
+    date: '2026-12-10'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
+    kernel: 7.3.0+
+    note: 'Default 7.3.0+ (731845f6): V4L2 AVD H.264/HEVC/VP9 decode 60/60 frames
+      each BIT-EXACT vs SW reference'
     state: working
   video-enc:
     date: '2026-12-10'

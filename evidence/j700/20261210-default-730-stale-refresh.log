@@ -1,0 +1,59 @@
+# J700 (MacBook Neo / T8140 / G17P) live hardware-validation refresh on default 7.3.0+
+Date: 2026-12-10T12:20:38Z
+Kernel: Linux aurora 7.3.0+ #4 SMP PREEMPT_DYNAMIC Sun Dec  6 23:22:43 EST 2026 aarch64 GNU/Linux
+Boot ID: 731845f6-25cc-46cd-9fe2-6be33265f764 (default j700-aurora boot; module_blacklist=aurora,asahi)
+Aura: aura 1.0.0b20-gfaaeed17 / U-Boot 2026.07
+SELinux: Enforcing
+Failed units: 0
+Watchdog: Apple SoC Watchdog (/dev/watchdog0), RuntimeWatchdogUSec=1min during deep-sleep cycles; VDM route m3 USB-C Left Front partner=0x73213102; f702=00 before and after
+
+[av1 / video]
+V4L2 node: /dev/video19 (/dev/media1, avd hw version 40018, open-queue transport, 7 frames in flight)
+GStreamer v4l2codecs stateless decode (320x240, 60 frames each) vs software ffmpeg I420 reference:
+  dec_h264 (v4l2slh264dec): rc=0 frames=60 hw_md5=6fbcbf84d593 ref_md5=6fbcbf84d593 BIT-EXACT
+  dec_hevc (v4l2slh265dec): rc=0 frames=60 hw_md5=6c8ba870a46c ref_md5=6c8ba870a46c BIT-EXACT
+  dec_vp9  (v4l2slvp9dec):  rc=0 frames=60 hw_md5=c3e6c0d9afa9 ref_md5=c3e6c0d9afa9 BIT-EXACT
+  dec_av1  (v4l2slav1dec):  rc=0 frames=60 hw_md5=8b6d5c01e007 ref_md5=8b6d5c01e007 BIT-EXACT
+
+[prores]
+V4L2 nodes: /dev/video10 (apple-prores encoder, id 0x40010, NV16/P216/NV24/P416 -> PRES), /dev/video11 (apple-prores decoder)
+Live V4L2 M2M encode (/dev/video10, 1920x1088 NV16 -> PRES, 4 frames):
+  output: 1,125,835 bytes, 4 icpf frames [277335, 279556, 282658, 286286]
+  ffmpeg decode verification: codec_name=prores profile=HQ 1920x1088 yuv422p10le nb_frames=4, 0 decode errors
+  PSNR vs source: y:21.33 u:26.32 v:23.60 average:22.71 dB
+
+[power-profiles]
+Services: tuned.service active, tuned-ppd.service active
+tuned-adm transitions (policy0 P-cluster scaling_max_freq):
+  balanced -> 4044000 kHz
+  powersave -> 3144000 kHz
+  aurora-performance -> 4044000 kHz
+  balanced (restored) -> 4044000 kHz
+UPower.PowerProfiles D-Bus transitions:
+  power-saver -> 3144000 kHz
+  balanced (restored) -> 4044000 kHz
+
+[nvram]
+MTD: /dev/mtd3 ("nvram", 0x1d0000 bytes, spi0.0)
+asahi-nvram write/read/delete round-trip:
+  write system:aurora-hv-test=ok-20261210 -> read: system:aurora-hv-test=ok-20261210
+  delete system:aurora-hv-test -> read: VariableNotFound
+
+[mic-lid-disconnect]
+Package: speakerguardd-v2-1.0.0~alpha.2-0.72.20261208gitb89f38e0f756.fc44.aarch64
+Virtual lid cycle via uinput SW_LID (wpctl status):
+  lid-open-before:   sgv2.mic.j700.in + * sgv2.mic.j700 (default Audio/Source)
+  lid-closed-uinput: wpctl_sgv2_mic=[] (removed from PipeWire graph)
+  lid-open-restored: sgv2.mic.j700.in + * sgv2.mic.j700 (restored as default Audio/Source)
+
+[deep-sleep]
+mem_sleep: s2idle [deep]; apple-sleep 300700000.sleep-controller: deep sleep is the default: boot object resumes 0
+3x rtcwake -d rtc0 -m mem -s 10:
+  cycle 1/3: dt=11s success=0->1 fail=0->0 (boot object resumes 0 -> 1, wake source: NUB.SPMI0.SW3, 99/212 AP pins restored)
+  cycle 2/3: dt=11s success=1->2 fail=0->0 (boot object resumes 1 -> 2, wake source: NUB.SPMI0.SW3, 99/212 AP pins restored)
+  cycle 3/3: dt=11s success=2->3 fail=0->0 (boot object resumes 2 -> 3, wake source: NUB.SPMI0.SW3, 99/212 AP pins restored)
+f702: 00 before and after; 0 oops/BUG/panic
+
+[not refreshed on this boot]
+- ane: /dev/accel/accel0 bound (ane 3.2.0, ABI 3 ready), no add128 execution binary installed on Neo F44; kept 12-06 add128 row.
+- capture-privacy-overlay: F45 package (fedora-aurora#680, 51.1-1.fc45.aurora6) not installed on Neo F44 (aurora-platform-44-67); kept 12-08 F45 row.
