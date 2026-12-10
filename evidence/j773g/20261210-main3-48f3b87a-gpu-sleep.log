@@ -1,0 +1,39 @@
+# J773g (Mac mini M4) 7.3.0-j773g-main3 = aurora-silicon/linux main 48f3b87af8a5 (#5480 G16 fail-stop fix, #5490 uncached compute ticks), full main+ config + nvidia-open 620.85.02
+# 2026-12-10 ~13:00-13:20Z, minihw, boot 917e7674; RTX 5070 eGPU on the TB5 dock (Back Middle), dock display + Satechi NVMe on Back Right
+
+## Boot
+Linux alarm 7.3.0-j773g-main3 #2 SMP PREEMPT_DYNAMIC Thu Dec 10 06:22:35 EST 2026 aarch64 GNU/Linux
+nvidia_drm            163840  28
+aurora               4849664  10
+nvidia-smi (as dj): GPU 0: NVIDIA GeForce RTX 5070 (UUID: GPU-d1d49b39-dd22-947f-1df2-d3feaa6b3c10)
+greeter_kwin_errs: 0
+wait_egpu: wait-egpu-ready: eGPU ready after 3 s;
+failed_units: 0
+
+## Cycle 1: SLEEP 1 none s2idle started at 1796907713
+CHK tk=40.345s/20 entry=0 exit=1 bo= cop= ws= wr= floor_line=0 aer=0 edac=0 dart=0 atc=0 dwc3=0 xhci=0 pcie=0 tb=0 warn=0 m3port=0 nvflip=0 rtkit=8 other=0 dock=2 enum=0
+      1   > PM: suspend entry (s2idle)
+      1   > PM: suspend exit
+egpu=0002:03:00.0 link=16.0 GT/s PCIe x4 cfg=[ 0002:01:00.0=57868086 0002:02:00.0=57868086 0002:03:00.0=2f0410de ] smi=[GPU 0: NVIDIA GeForce RTX 5070 (UUID: GPU-d1d49b39-dd22-947f-1df2-d3feaa6b3c10)] bad_lines=0 usb=14 nvdrm_flip_warn=0 partner_port_restarts=0
+GPU_OK
+NVME read rc=0 ro=1 268435456 bytes (268 MB, 256 MiB) copied, 0.557754 s, 481 MB/s
+
+## Cycle 2: SLEEP 2 none s2idle started at 1796907796
+CHK tk=39.874s/1 entry=0 exit=1 bo= cop= ws= wr= floor_line=0 aer=0 edac=0 dart=0 atc=0 dwc3=0 xhci=0 pcie=0 tb=0 warn=0 m3port=0 nvflip=0 rtkit=8 other=0 dock=1 enum=0
+      1   > PM: suspend entry (s2idle)
+      1   > PM: suspend exit
+egpu=0002:03:00.0 link=16.0 GT/s PCIe x4 cfg=[ 0002:01:00.0=57868086 0002:02:00.0=57868086 0002:03:00.0=2f0410de ] smi=[GPU 0: NVIDIA GeForce RTX 5070 (UUID: GPU-d1d49b39-dd22-947f-1df2-d3feaa6b3c10)] bad_lines=0 usb=14 nvdrm_flip_warn=0 partner_port_restarts=0
+GPU_OK
+NVME read rc=0 ro=1 268435456 bytes (268 MB, 256 MiB) copied, 0.464761 s, 578 MB/s
+
+## Cycle 3: SLEEP 3 none deep started at 1796907873
+CHK tk=4.543s/1 entry=1 exit=1 bo=0->1; cop=11 ws=SMC.OutboxNotEmpty; wr=MBSE0x10050,MBSW0000000000010000:USB-C_plug floor_line=0 aer=0 edac=0 dart=0 atc=0 dwc3=0 xhci=0 pcie=0 tb=0 warn=0 m3port=0 nvflip=0 rtkit=16 other=1 dock=1 enum=0
+      1   > PM: suspend entry (deep)
+      1   > PM: suspend exit
+egpu=0002:03:00.0 link=16.0 GT/s PCIe x4 cfg=[ 0002:01:00.0=57868086 0002:02:00.0=57868086 0002:03:00.0=2f0410de ] smi=[GPU 0: NVIDIA GeForce RTX 5070 (UUID: GPU-d1d49b39-dd22-947f-1df2-d3feaa6b3c10)] bad_lines=0 usb=14 nvdrm_flip_warn=0 partner_port_restarts=0
+GPU_OK
+NVME read rc=0 ro=1 268435456 bytes (268 MB, 256 MiB) copied, 0.431703 s, 622 MB/s
+
+## linux#5490 post-merge row (GPU, G16G aurora)
+Timestamp CTS 67831 cases, 0 non-pass; fdinfo compute time max 69151676 ns (grows under compute load); 100 trigger rounds, no wedge (the same trigger set wedged main2, pre-#5480, at --jobs 1).
+Posted: https://github.com/aurora-silicon/linux/pull/5490#issuecomment-7587331053

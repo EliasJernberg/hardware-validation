@@ -94,14 +94,11 @@ features:
       BIT-EXACT vs CPU aes-ce, decrypt roundtrip OK; ecb/cbc/ctr selftests passed'
     state: working
   deep-sleep:
-    aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log
-    kernel: 5afe919c8cc7
-    note: 'SoC-off deep sleep (rtcwake -d rtc1 -m mem -s 10) on linux@main 5afe919c8cc7:
-      same boot, suspend_stats 2/0, GPU FW back in 5775 us, DP-3 connected/enabled,
-      cpufreq idle parking active post-wake'
+    date: '2026-12-10'
+    evidence: evidence/j773g/20261210-main3-48f3b87a-gpu-sleep.log
+    kernel: 48f3b87af8a5
+    note: 'main3: #5480 G16 fail-stop fix + #5490; s2idle x2 + deep x1 with eGPU'
     state: working
   display-audio:
     aura: 1.0.0b19-g06c581d1
@@ -145,15 +142,11 @@ features:
       and s2idle
     state: working
   gpu:
-    aura: 1.0.0b19
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass10-mesa-df060d82.log
-    kernel: 5afe919c8cc7
-    note: 'Mesa aurora-wip df060d829b5 (Apple M4 G16G B0, incl. merged #1960/#1928):
-      20,000+ Vulkan CTS PASS (indexed_draw 203/203 x3, dynamic indexed_draw 160/160,
-      sparse_resources.buffer 70/70 incl. aliased 6/6, ray_query 84/84, ssbo 303/303,
-      sync/sync2 127/127, statistics_query 18775/18775, 0 faults)'
+    date: '2026-12-10'
+    evidence: evidence/j773g/20261210-main3-48f3b87a-gpu-sleep.log
+    kernel: 48f3b87af8a5
+    note: 'main3: #5480 G16 fail-stop fix + #5490; s2idle x2 + deep x1 with eGPU'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19-g06c581d1
@@ -274,16 +267,11 @@ features:
       armed and verified (1 min timeout); power-off not exercised
     state: working
   s2idle:
-    aura: 1.0.0b18-g0745e
     by: DjDeveloperr
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261210-main2-7a5c46f5-s2idle-egpu.log
-    kernel: 7a5c46f5b58b
-    note: 's2idle 3/3 (rtcwake -d rtc1 -m freeze -s 40) plus deep 1/1 on linux@main
-      7a5c46f5b58b with the RTX 5070 TB5 eGPU and a TB5 dock attached: eGPU back at
-      16 GT/s x4 with nvidia-smi after every wake, USB 14/14, 0 AER/DART/xhci/TB errors.
-      The eGPU wedge (linux#5299) is fixed by linux#5332. The dock''s own display
-      still needs linux#3273.'
+    evidence: evidence/j773g/20261210-main3-48f3b87a-gpu-sleep.log
+    kernel: 48f3b87af8a5
+    note: 'main3: #5480 G16 fail-stop fix + #5490; s2idle x2 + deep x1 with eGPU'
     state: working
   scaler:
     aura: 1.0.0b19
