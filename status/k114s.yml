@@ -672,17 +672,15 @@ features:
       PASS, 0 faults. MSR23/MSR24 apple-scaler AL8V follow-up tracked in linux#5041.'
     state: working
   vrr:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261205-mac-k114s-4059-exact.log
-    issue: https://github.com/aurora-silicon/linux/issues/3107
-    kernel: b94d89221e03718b08ebe71f4a1212466d8fdf38
-    note: 'Stub 27.2. Exact #4059 one-shot EDID 24–121 Hz and 48 Hz VRR control passed:
-      48.001 Hz, 226/229 intervals off the fixed 120 Hz grid. Greeter restored to
-      120 Hz variable. Result is DRM flip delivery cadence. Saved-release qualification
-      remains tracked under #3107.'
-    state: partial
+    by: MAC-K114S
+    date: '2026-12-10'
+    evidence: evidence/k114s/20261210-hdmi-gamebar-promoted-0bb278a5.log
+    issue: https://github.com/aurora-silicon/linux/pull/5386
+    kernel: 0bb278a539f2
+    note: 'HDMI VRR 48-144 Hz on the saved default 0bb278a5: vrr_enabled 1, Game Bar
+      VRR ON with 4K144 HDR (Ryan 12-10). GNOME desktop keeps external VRR off outside
+      fullscreen (mutter policy).'
+    state: working
   wake-on-lan:
     aura: 1.0.0b19
     by: MAC-K114S
