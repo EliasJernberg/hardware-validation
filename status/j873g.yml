@@ -111,7 +111,13 @@ features:
     note: 'G18G B1 Vulkan 1.4.363 (Borealis) on /dev/dri/renderD128: mesa#1554 (+123
       Fail->Pass, 0 regressions), mesa#611 (bit 52 compute + 64/64 private-scratch
       compute PASS), mesa#1334 (2,651 robustness/SSBO CTS cases 0 diffs, 382 folded
-      shaders under nosoft, 6,800/6,800 word-fields PASS), 0 GPU faults.'
+      shaders under nosoft, 6,800/6,800 word-fields PASS), 0 GPU faults.
+      Contributor row mesa#2352 exact 8e461ea7a06484ad0354eb83c1a3dfda84e9a3bf
+      on G18G B1, 7.3.0-aurora-j873-ave+, shader cache disabled: vulkaninfo
+      exposed 1x/2x/4x storage-image samples, 0/200 bad imageLoad iterations,
+      and three multisample CTS runs each had 78 passes, zero failures and 174
+      unsupported cases. Zero GPU faults or admission rejections.
+      https://github.com/aurora-silicon/mesa/pull/2352'
     state: working
   hdcp:
     aura: 1.0.0b19-g4d795572
