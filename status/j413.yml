@@ -384,7 +384,12 @@ features:
       at four volume points. Two channels inverted with all magnitudes preserved and
       two matched byte-for-byte across 74,188,800 bytes per revision. Saved Aurora,
       active v2, Enforcing and zero new kernel errors, denials or failed units. Prior
-      protected playback receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log'
+      protected playback receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log
+      Contributor silent greeter test for speakerguardd#382 at exact
+      aa5ccbd58bd95ce13b98ca857bf5f7196c18befa, Fedora 45 kernel a83e69cc592b:
+      four login/logout moves took under 1 s each, with graph and protection ready,
+      thermal state carried, zero trips and zero AVCs. Audible chime test pending.
+      https://github.com/aurora-silicon/speakerguardd/pull/382#issuecomment-7589880444'
     state: working
   stub-272:
     aura: 1.0.0b19

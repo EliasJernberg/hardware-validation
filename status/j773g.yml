@@ -164,7 +164,12 @@ features:
       in both cases. https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7587916341 https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7588108687
       Mesa #2351 at exact 592b9814 on the J773g: 15/15 targeted forced-spill passes (8/15 base), 40/40
       passes in each of the two loaded cases, unchanged sampled plain mode, and zero GPU faults or
-      recoveries. https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7589125607'
+      recoveries. https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7589125607
+      At exact replacement 76c5b5a89d5b1bcc9bf7fe7ca3b3a57999cf6626 on kernel
+      7.3.0-j773g-main3, each loaded forced-spill case passed 20/20 and the five-case
+      set passed 15/15. Plain-mode samples of compute (4,223 cases) and subgroups
+      (3,039 cases) matched base per case. Zero GPU faults or recoveries.
+      https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7589930450'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19-g06c581d1
