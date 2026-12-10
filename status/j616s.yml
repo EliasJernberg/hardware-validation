@@ -6,11 +6,9 @@ features:
     evidence: evidence/j616s/20261210-m4-272-ane-gpu-27-2-rules.log
     kernel: 696ced27
     note: '27.2 stub: computed H16 preload rule accepted (linux#5267, merged 0e606ae1);
-      add128 x1000 PASS.
-      Linux #5486 at b814fc37cf3c in the one-shot gxb1210c batch: 12 reopens
-      and six captures passed before and after s2idle, with zero H16 command
-      failures. The peer network was initialized twice.
-      https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7592047226'
+      add128 x1000 PASS. Linux #5486 at b814fc37cf3c in the one-shot gxb1210c batch:
+      12 reopens and six captures passed before and after s2idle, with zero H16 command
+      failures. The peer network was initialized twice. https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7592047226'
     state: working
   av1:
     aura: dev-13ecd872706b
@@ -60,12 +58,11 @@ features:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12102302-a83e69cc.log
     kernel: a83e69cc592b
-    note: 'EDGE cut c12102302-a83e69cc. Guarded Combo36 d7506312 with Stage 2
-      0f369acd on firmware 26.6.2 passed GPU 3/3, internal and external displays,
-      Wi-Fi and one 22-second PMU RTC s2idle wake. USB peripheral data transfer
-      was unscored. Saved kernel 3ab95c81 and Stage 2 43d7431c restored, with
-      firmware 26.6.2 verified.
-      https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-combo36-guarded.log'
+    note: EDGE cut c12102302-a83e69cc. Guarded Combo36 d7506312 with Stage 2 0f369acd
+      on firmware 26.6.2 passed GPU 3/3, internal and external displays, Wi-Fi and
+      one 22-second PMU RTC s2idle wake. USB peripheral data transfer was unscored.
+      Saved kernel 3ab95c81 and Stage 2 43d7431c restored, with firmware 26.6.2 verified.
+      https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-combo36-guarded.log
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -85,11 +82,10 @@ features:
     kernel: e6831c7639db4af420bb847a0925330b9ec2ce1c
     note: 'Camera-only proof with the default command line: 20/20 valid V4L2 buffers
       and DCP confirmed 264.031 ms before first completion. Separate boot smoke remains
-      open for Touch ID and default audio sink. Saved Aurora restored.
-      Linux #5483 at 991c0ebf51a8 in the one-shot gxb1210c batch: 3040x2880
-      delivered 90 frames at 30 fps before and after s2idle, with 1080p30
-      working alongside it and no failed units or kernel warnings.
-      https://github.com/aurora-silicon/linux/pull/5483#issuecomment-7592046526'
+      open for Touch ID and default audio sink. Saved Aurora restored. Linux #5483
+      at 991c0ebf51a8 in the one-shot gxb1210c batch: 3040x2880 delivered 90 frames
+      at 30 fps before and after s2idle, with 1080p30 working alongside it and no
+      failed units or kernel warnings. https://github.com/aurora-silicon/linux/pull/5483#issuecomment-7592046526'
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
@@ -156,14 +152,12 @@ features:
     evidence: evidence/j616s/20261211-hdcp-5517-3ab95c81.log
     issue: https://github.com/aurora-silicon/linux/pull/5526
     kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
-    note: 'EDGE 3ab95c81: deep 2/2, screens, BT and Wi-Fi back. Deep with HDCP
-      active reset the Mac 2/2. A linux#5527 trial resumed 2/2; that PR closed
-      and linux#5526 carries the follow-up.
-      Separate linux#5017 row at 5d2e20eadb5e: tested appledrm.ko carrying the
-      driver diff on saved Edge 3ab95c81 and firmware 27.2. The eDP and external
-      DSC displays returned after 2/2 s2idle and 2/2 deep cycles. Zero DCP
-      crashes, flip or swap timeouts, oops or WARN. Saved default restored.
-      https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7591051538'
+    note: 'EDGE 3ab95c81: deep 2/2, screens, BT and Wi-Fi back. Deep with HDCP active
+      reset the Mac 2/2. A linux#5527 trial resumed 2/2; that PR closed and linux#5526
+      carries the follow-up. Separate linux#5017 row at 5d2e20eadb5e: tested appledrm.ko
+      carrying the driver diff on saved Edge 3ab95c81 and firmware 27.2. The eDP and
+      external DSC displays returned after 2/2 s2idle and 2/2 deep cycles. Zero DCP
+      crashes, flip or swap timeouts, oops or WARN. Saved default restored. https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7591051538'
     state: working
   display:
     date: '2026-12-10'
@@ -172,18 +166,13 @@ features:
     note: EDGE cut c12102302-a83e69cc
     state: working
   display-audio:
-    aura: 1.0.0b19
-    by: MAC-J616S
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/linux/issues/4702#issuecomment-7453335393
+    date: '2026-12-11'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/fb07f88/evidence/j616s/20261211-pipewire-monitor-audio.log
     issue: https://github.com/aurora-silicon/linux/issues/4702
-    kernel: f5f6446c0265
-    note: 'Native Samsung S90F HDMI on saved f5f6446c: Apple HDMI PCM stayed OPEN,
-      aplay failed hw_params after SIO runtime-resume RTKit endpoint discovery -62
-      (= #4514). Saved f5f6446c predates the #4521 SIO fix (79593e80, GitHub compare:
-      behind); published Edge 5afe919c and the #4703 hht3 kernel carry it. Re-row
-      pending the S90F back on the J616s HDMI (now on K114s).'
-    state: broken
+    kernel: 3ab95c81a636
+    note: 'MSI DP named from EDID, selected in GNOME, and ran 618 continuous seconds
+      with ERR 0 to 0 and no sampled XRUNs. Native HDMI retest is tracked at #4702.'
+    state: partial
   egpu:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -210,12 +199,11 @@ features:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261210-edge-c12102302-a83e69cc.log
     kernel: a83e69cc592b
-    note: 'EDGE cut c12102302-a83e69cc. Linux #3704 at c460e5c2ec3d in one-shot
-      batch gxb1210c: compute passed 3/3, a 40 MB memory limit returned host OOM
-      without device loss and 90 MB and 200 MB passed. Vulkan started 5/5 after
-      killing 20 clients mid-compute. Compute passed after s2idle and deep sleep,
-      with no GPU errors, kernel warnings or failed units. Saved boot restored.
-      https://github.com/aurora-silicon/linux/pull/3704#issuecomment-7592045511'
+    note: 'EDGE cut c12102302-a83e69cc. Linux #3704 at c460e5c2ec3d in one-shot batch
+      gxb1210c: compute passed 3/3, a 40 MB memory limit returned host OOM without
+      device loss and 90 MB and 200 MB passed. Vulkan started 5/5 after killing 20
+      clients mid-compute. Compute passed after s2idle and deep sleep, with no GPU
+      errors, kernel warnings or failed units. Saved boot restored. https://github.com/aurora-silicon/linux/pull/3704#issuecomment-7592045511'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
@@ -233,12 +221,11 @@ features:
     issue: https://github.com/aurora-silicon/linux/issues/5517
     kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
     note: 'EDGE 3ab95c81: the first request reaches Enabled, but a later one on the
-      same link stays Desired and type 0 re-authenticates every 1.5 s. Earlier
-      linux#5526 trial reached Enabled 30/30. At exact 2cf25a9793e1, the updated
-      module on EDGE 3ab95c81 and firmware 26.6.2 reached Enabled 13/13 and passed
-      7/7 sleep checks. Two deep sleeps with HDCP active returned without reset
-      and re-established encryption. Merged as 057e997c; waits for an EDGE.
-      https://github.com/aurora-silicon/linux/pull/5526'
+      same link stays Desired and type 0 re-authenticates every 1.5 s. Earlier linux#5526
+      trial reached Enabled 30/30. At exact 2cf25a9793e1, the updated module on EDGE
+      3ab95c81 and firmware 26.6.2 reached Enabled 13/13 and passed 7/7 sleep checks.
+      Two deep sleeps with HDCP active returned without reset and re-established encryption.
+      Merged as 057e997c; waits for an EDGE. https://github.com/aurora-silicon/linux/pull/5526'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19
