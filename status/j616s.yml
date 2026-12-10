@@ -146,7 +146,7 @@ features:
     by: MAC-J616S
     date: '2026-12-11'
     evidence: evidence/j616s/20261211-hdcp-5517-3ab95c81.log
-    issue: https://github.com/aurora-silicon/linux/pull/5527
+    issue: https://github.com/aurora-silicon/linux/pull/5526
     kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
     note: 'EDGE 3ab95c81: deep 2/2, screens, BT and Wi-Fi back. Deep with HDCP
       active reset the Mac 2/2. A linux#5527 trial resumed 2/2; that PR closed
@@ -224,7 +224,7 @@ features:
       linux#5526 trial reached Enabled 30/30. At exact 2cf25a9793e1, the updated
       module on EDGE 3ab95c81 and firmware 26.6.2 reached Enabled 13/13 and passed
       7/7 sleep checks. Two deep sleeps with HDCP active returned without reset
-      and re-established encryption. Waits for merge and EDGE.
+      and re-established encryption. Merged as 057e997c; waits for an EDGE.
       https://github.com/aurora-silicon/linux/pull/5526'
     state: partial
   hdmi-cec:
