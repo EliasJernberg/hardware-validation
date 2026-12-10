@@ -1,0 +1,25 @@
+# J813 (MacBook Air 13-inch M5, T8142) — Wi-Fi & Bluetooth Evidence
+Date: 2026-12-10
+Kernel: 7.3.0-aurora-j813-mlvnr+ (e89765077333)
+Aura Stage 2: 1.0.0b18-100-g99488019
+Stub / System firmware: 27.2
+
+## Wi-Fi (apple_centauri)
+Driver: apple_centauri
+Interface: wlp1s0f0 (type managed, wiphy 0)
+Channel: 44 (5220 MHz), width: 80 MHz, center1: 5210 MHz, txpower 16.00 dBm
+Link rate: 866.7 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 2, signal -38 dBm
+Counters: RX 438625623 bytes (7864224 packets), TX 3869366332 bytes (2864425 packets)
+
+Gateway ping (IP/SSID/BSSID redacted):
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 2.509/2.831/3.446/0.434 ms
+
+## Bluetooth (btcentauri)
+Driver: btcentauri
+Controller: hci0 (Primary, Bus: PCI, UP RUNNING)
+btmgmt info (BD address redacted):
+  supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr le advertising secure-conn debug-keys privacy configuration static-addr phy-configuration wide-band-speech cis-central
+  current settings: powered ssp br/edr le secure-conn wide-band-speech cis-central
+HCI counters: RX events 174, TX commands 174, errors 0
+Active scan (`timeout 6 btmgmt find`, device addresses/names redacted): 13 devices discovered, 0 HCI errors.
