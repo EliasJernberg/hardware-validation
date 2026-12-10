@@ -500,7 +500,7 @@ features:
     aura: 20261210-main-10f2289c
     by: MAC-K114S
     date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/linux/issues/4110#issuecomment-7578458732
+    evidence: https://github.com/aurora-silicon/linux/issues/4110#issuecomment-7578397977
     issue: https://github.com/aurora-silicon/linux/issues/4110
     kernel: 0bb278a539f2
     note: 'Promoted 0bb278a539f2 (#4441): all 5 AOP IIO devices live and reading cleanly
