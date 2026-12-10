@@ -181,7 +181,10 @@ features:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261210-edge-c12102302-a83e69cc.log
     kernel: a83e69cc592b
-    note: EDGE cut c12102302-a83e69cc
+    note: 'EDGE cut c12102302-a83e69cc. Mesa #2350 exact eb79e3a4 on J713, kernel 3ab95c81: base set
+      FEW_PRIMITIVES on 110-draw renders; the head cleared it, and both kept it for small renders.
+      52,931 GL CTS cases had three timing-only Pass/CompatibilityWarning changes and zero GPU firmware
+      errors. https://github.com/aurora-silicon/mesa/pull/2350#issuecomment-7589378031'
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
