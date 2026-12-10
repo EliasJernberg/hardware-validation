@@ -54,5 +54,8 @@ shows it as not applicable. No status row is added.
 boards.yml (Apple spec 126322): 13.0" 2408 x 1506 LCD, `refresh_max_hz: 60`, `promotion: false`. `refresh`
 (ProMotion switching) lists only ProMotion Macs, and J700 is not in it. No status row is added.
 
-Still to read on Neo once it is free (userspace only): the eDP-1 DRM mode list (expected: one 2408x1506 60 Hz
-mode) and the kernel log for the absence of the DCP "Detected display with notch" line.
+Live userspace and kernel-log reads on Neo (2026-12-10 04:05Z, stock `7.3.0-41.fc44.aurora.aarch64`, boot `905bbcaf`):
+
+- `/sys/class/drm/card2-eDP-1/status`: `connected`; `/sys/class/drm/card2-eDP-1/modes`: single mode `2408x1506`.
+- `/sys/kernel/debug/dri/2/state` (`crtc-0` -> `connector[43]: eDP-1`): `mode: "2408x1506": 60 240000 2408 2416 2468 2476 1506 1566 1574 1616 0x48 0x5` (single 2408x1506 60 Hz mode).
+- `dmesg` DCP probe: `apple-dcp 412e00000.dcp: panel ADT: parsed, panel node absent, dimensions 279x175 mm`; `dmesg | grep -ic "Detected display with notch"` = `0` (absent).
