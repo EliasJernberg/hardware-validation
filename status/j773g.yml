@@ -161,7 +161,10 @@ features:
       Follow-up diagnostic libraries on the same J773g boot: full async serialization plus a control-flow
       drain passed 100/100 case runs. A control-flow drain alone still failed 18/20 and 19/20 in the
       per-class run, while retiring outstanding operations before a local store gave 0/20 failures
-      in both cases. https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7587916341 https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7588108687'
+      in both cases. https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7587916341 https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7588108687
+      Mesa #2351 at exact 592b9814 on the J773g: 15/15 targeted forced-spill passes (8/15 base), 40/40
+      passes in each of the two loaded cases, unchanged sampled plain mode, and zero GPU faults or
+      recoveries. https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7589125607'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19-g06c581d1
