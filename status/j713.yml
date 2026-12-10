@@ -59,13 +59,13 @@ features:
     state: working
   cam-privacy-led:
     by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/328d0d6feb2494ed30223560dc5fe943945fa26e/evidence/2026-12-09-linux5295-privacy-v2-j700-j713.md
+    date: '2026-12-10'
+    evidence: evidence/2026-12-10-linux5295-privacy-v2-j713-camera-light.md
     issue: https://github.com/aurora-silicon/linux/pull/5295
-    kernel: 7.3.0-aurora-privv2-abf4ddc6
-    note: 'linux#5295 draft head: camera/main/LP mic gated on a confirmed present
-      (GNOME + sway), revoke on panel off, relight re-arms, uncovered 0; eyes on the
-      panel still to do'
+    kernel: 7.3.0-aurora-privv2-e6512b26
+    note: 'linux#5295 head e6512b26: camera-light policy confirmed by eyes (LED camera
+      ungated in auto, mic red, both = red only, camera=on opt-in = green dot); crisp
+      outline; not merged yet'
     state: partial
   camera:
     aura: dev-12e72d8212bb
