@@ -364,11 +364,14 @@ features:
       Installed playback and headphone unplug remain verified by https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log'
     state: working
   stub-272:
-    by: ORCH5
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261204-stub-versions.log
-    issue: https://github.com/aurora-silicon/aurora-installer/pull/238
-    note: stub + system fw 26.6.2; revive pending (DFU host role fix)
+    by: DjDeveloperr
+    date: '2026-12-09'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-stub-fw-kbd-notch-refresh.md
+    issue: https://github.com/aurora-silicon/apfs/pull/90
+    note: 'Stub + system fw 26.6.2 (live FDT 12-10). Owner decision 12-09: Neo stays
+      on the 26.6.2 stub; system fw goes to 27.2 later by a native macOS Software
+      Update (Macintosh HD boot object back to stock first), then the 27.2 stub. No
+      DFU revive.'
     state: partial
   touchid-internal:
     aura: 1.0.0b19
